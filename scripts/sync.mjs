@@ -12,7 +12,10 @@ if(!res.ok){console.error("Błąd Supabase",res.status,await res.text());process
 const rows=await res.json();
 const CZAS=new Date().toISOString(); // do tej chwili zmiany z bazy są przerobione – strona (index.html) pokazuje od razu tylko nowsze zmiany okładek
 // opis gry: najwyżej 1500 znaków; dłuższy kończymy na ostatnim pełnym zdaniu (wcześniej ucinało w pół słowa na 500 znakach)
-const opisCut=t=>{t=String(t||"").trim();if(t.length<=1500)return t;const c=t.slice(0,1500),m=[...c.matchAll(/[.!?…](?=\s|$)/g)].pop();return m&&m.index>300?c.slice(0,m.index+1).trim():c.replace(/\s+\S*$/,"")+"…"};
+// + stare opisy ucięte na dokładnie ~500 znakach (w pół słowa, także te nanoszone co przebieg ze starych edycji) kończymy na ostatnim pełnym zdaniu
+const opisCut=t=>{t=String(t||"").trim();const zd=c=>{const m=[...c.matchAll(/[.!?…](?=\s|$)/g)].pop();return m&&m.index>100?c.slice(0,m.index+1).trim():null};
+  if(t.length>1500)return zd(t.slice(0,1500))||t.slice(0,1500).replace(/\s+\S*$/,"")+"…";
+  if(t.length>=480&&t.length<=500&&!/[.!?…)”"»]$/.test(t))return zd(t)||t;return t};
 const list=JSON.parse(fs.readFileSync("spolszczenia.json","utf8")),before=JSON.stringify(list,null,2);
 for(const g of list)if(g.status==="W toku")g.status="Beta";
 const TYPES=["Napisy","Dubbing + napisy","Dubbing"],DUBST=["Gotowe","Beta","Testy"],EDIT=["status","ver","author","genre","link","prog"];
@@ -95,6 +98,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
  for(const [a,b] of renames){let t=b,n=0;while(!cur.has(t)&&nxt.has(t)&&n++<10)t=nxt.get(t);const g=cur.get(t);if(!g||cur.has(a))continue;
   const al=new Set(g.aliasy||[]);al.add(a);g.aliasy=[...al].sort()}
  for(const g of list)if(g.aliasy){const me=slug(g.game||"");g.aliasy=g.aliasy.filter(a=>a&&a!==me&&!cur.has(a));if(!g.aliasy.length)delete g.aliasy}}
+for(const g of list)if(g.opis)g.opis=opisCut(g.opis);
 // dawne nazwy gatunków (np. z wcześniejszych edycji w panelu, które automat nanosi przy każdym przebiegu) -> obecne
 const GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","Survival":"Akcja"};
 for(const g of list)if(GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre];

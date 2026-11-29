@@ -356,3 +356,14 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 /* lista „+ Obserwuj grę” w lewym menu nad stopką strony (29.11) */
 .twl{z-index:30}
 .twl .twglist{z-index:40}
+/* emoji przy pisaniu (29.11) */
+.twemo.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.twemop{position:absolute;z-index:200;width:332px;max-width:calc(100vw - 16px);max-height:300px;overflow:auto;box-sizing:border-box;padding:8px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:twemo .14s ease-out;overscroll-behavior:contain}
+@keyframes twemo{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.twemoh{position:sticky;top:-8px;margin:0 -10px;padding:6px 12px 4px;background:var(--surface);font-size:12px;font-weight:700;color:var(--muted);z-index:1}
+.twemog{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:4px}
+.twemog button{border:0;background:none;border-radius:10px;font-size:22px;line-height:1;padding:6px 0;cursor:pointer;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;transition:background-color .12s,transform .12s}
+.twemog button:hover,.twemog button:focus-visible{background:color-mix(in srgb,var(--accent) 16%,transparent);transform:scale(1.15);outline:none}
+.twbr{display:none}
+/* telefon: ikonki w jednym rzędzie, „Anuluj” i „Opublikuj” w drugim, do prawej (29.11) */
+@media (max-width:480px){.twx2.on .twtool{flex-wrap:wrap;row-gap:8px}.twx2.on .twbr{display:block;flex-basis:100%;height:0}.twtool .twic{min-width:34px;padding:0 6px}}

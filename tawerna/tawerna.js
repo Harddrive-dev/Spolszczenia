@@ -259,6 +259,36 @@ document.addEventListener("input",function(e){var t=e.target;if(t&&(t.id==="twsz
 document.addEventListener("keydown",function(e){var t=e.target;if(!t||(t.id!=="twsz"&&t.id!=="twszm"))return;
   if(e.key==="Enter"){e.preventDefault();szIdz(t.value,true)}else if(e.key==="Escape"){t.value="";szIdz("",true);t.blur()}});
 document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("[data-act=szx]");if(!x)return;e.preventDefault();var i=x.parentNode.querySelector("input");if(i){i.value="";i.focus()}szIdz("",true)});
+
+// ---------- emoji przy pisaniu (29.11) – przycisk 😊 jak na X: okienko z emoji, wstawia w miejscu kursora ----------
+var EMO=[["Buźki","😀 😁 😂 🤣 😅 😊 🙂 😉 😍 🥰 😎 🤩 🥳 😜 🤪 🤔 🤨 😏 😒 🙄 😬 😮 😱 😳 🥺 😢 😭 😤 😡 🤬 🤯 😴 🤢 🥶 🥵 🤡 💀 👻 🤖 👽"],
+  ["Gesty","👍 👎 👏 🙌 🙏 👋 🤝 ✌️ 🤞 👌 🤙 💪 👀 🫡 🤷 🤦 ✍️ 👉"],
+  ["Gry","🎮 🕹️ 👾 🏆 🥇 🎯 🎲 🧩 ⚔️ 🛡️ 🏹 🗡️ 💣 🧙 🧟 🐉 🏰 🗺️ 🚀 🏎️ ⚽ 💰 💎 🍄"],
+  ["Inne","❤️ 🧡 💔 🔥 💯 ✨ ⭐ 🎉 ✅ ❌ ⚠️ ❓ ❗ 💡 🐛 🔧 ⚙️ 💾 📦 📸 🎬 💬 📝 ⏳ 🇵🇱 🍺 🍕 ☕"]];
+var EMOT=null;  // pole, do którego wstawiamy (ostatnio używane pole pisania)
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&t.closest("#tw")&&(t.tagName==="TEXTAREA"||t.id==="twt"))EMOT=t});
+function emoRecent(){try{return JSON.parse(localStorage.getItem("tw.emo")||"[]").slice(0,16)}catch(e){return []}}
+function emoClose(){var p=document.querySelector(".twemop");if(p)p.remove();document.querySelectorAll(".twemo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-expanded","false")})}
+function emoOpen(btn){if(document.querySelector(".twemop")){var was=document.querySelector(".twemo.on")===btn;emoClose();if(was)return}
+  var box=btn.closest("#twbox,.twrf,[id^=rf-],[data-tx]");if(box&&box.id==="twbox")compOpen();
+  var t=EMOT&&box&&box.contains(EMOT)?EMOT:box&&(box.querySelector("textarea")||box.querySelector("input"));if(!t)return;EMOT=t;
+  var rec=emoRecent(),sec=(rec.length?[["Ostatnio używane",rec.join(" ")]]:[]).concat(EMO);
+  var p=document.createElement("div");p.className="twemop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Emoji");
+  p.innerHTML=sec.map(function(x){return '<div class="twemoh">'+x[0]+'</div><div class="twemog">'+x[1].split(" ").map(function(e){return '<button type="button" data-emo="'+e+'" aria-label="'+e+'">'+e+'</button>'}).join("")+'</div>'}).join("");
+  p.style.width=Math.min(332,document.documentElement.clientWidth-16)+"px";document.body.appendChild(p);btn.classList.add("on");btn.setAttribute("aria-expanded","true");
+  var r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(8,Math.min(r.left-8,document.documentElement.clientWidth-w-8)),y=r.bottom+6;
+  if(y+h>window.innerHeight-8&&r.top-h-6>8)y=r.top-h-6;
+  p.style.left=(x+window.pageXOffset)+"px";p.style.top=(y+window.pageYOffset)+"px";
+  p.addEventListener("mousedown",function(e){e.preventDefault()});
+  p.addEventListener("click",function(e){var b=e.target.closest("[data-emo]");if(!b)return;emoWstaw(b.getAttribute("data-emo"))})}
+function emoWstaw(em){var t=EMOT;if(!t||!t.isConnected){emoClose();return}var a=t.selectionStart,b=t.selectionEnd,v=t.value;
+  if(a==null){a=b=v.length}if(t.maxLength>0&&v.length-(b-a)+em.length>t.maxLength)return;
+  t.value=v.slice(0,a)+em+v.slice(b);t.focus();t.setSelectionRange(a+em.length,a+em.length);t.dispatchEvent(new Event("input",{bubbles:true}));
+  try{var r=emoRecent().filter(function(x){return x!==em});r.unshift(em);localStorage.setItem("tw.emo",JSON.stringify(r.slice(0,16)))}catch(e){}}
+document.addEventListener("mousedown",function(e){var b=e.target.closest&&e.target.closest(".twemo");if(b)e.preventDefault();else if(!(e.target.closest&&e.target.closest(".twemop")))emoClose()},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-act=emoji]");if(!b)return;e.preventDefault();e.stopPropagation();emoOpen(b)},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.querySelector(".twemop")){emoClose();if(EMOT)EMOT.focus()}});
+window.addEventListener("resize",emoClose);
 // ---------- profil w Tawernie ----------
 var PROF={id:null,d:null};
 function renderProfil(){var c=$("twc"),u=me();if(!c)return;
@@ -343,6 +373,7 @@ function dKey(){var u=me();return "tw.d."+(u?u.id:"")}
 // Pole wpisu jak na X: jedno pole „Co słychać…” – po kliknięciu płynnie rozwija się reszta (rodzaj, gra, szczegóły, zdjęcia);
 // przycisk „Opublikuj” jest wyszarzony, dopóki nie ma tytułu. Puste pole po wyjściu z niego zwija się z powrotem.
 var CI={
+  emo:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg>',
   img:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
   yt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>',
   gra:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.6 1.4a2.5 2.5 0 0 1-4.2.6L15 15H9l-1.8 2a2.5 2.5 0 0 1-4.2-.6L2.4 15A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>',
@@ -367,10 +398,12 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
     '</div></div>'+
     '<div class="twtool">'+
       '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+
+      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
       '<button type="button" class="twic'+(yt?' on':'')+'" data-act="yt" title="Film YouTube" aria-label="Dodaj film YouTube">'+CI.yt+'</button>'+
       '<button type="button" class="twic'+(S.graSel?' on':'')+'" data-act="cgra" title="Gra" aria-label="Wybierz grę">'+CI.gra+'</button>'+
       '<button type="button" class="twic twrzb r-'+S.rz+'" data-act="crz" title="Rodzaj wpisu" aria-label="Rodzaj wpisu">'+CI.rz+'<span>'+RZ[S.rz]+'</span></button>'+
       '<span class="twcnt" id="twn"></span>'+
+      '<span class="twbr" aria-hidden="true"></span>'+
       '<button type="button" class="twsmall twanul" data-act="anuluj">Anuluj</button>'+
       '<button type="button" class="twpub" id="twpub" data-act="publikuj"'+((d.t||"").trim().length<3?' disabled':'')+'>Opublikuj</button>'+
     '</div>'+
@@ -382,7 +415,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
   t.onfocus=compOpen;b.onfocus=compOpen;
   box.addEventListener("mousedown",function(e){if(!e.target.closest("input,textarea,button,label,a,.twglist")){e.preventDefault();(box.classList.contains("on")&&!t.value?t:(box.classList.contains("on")?b:t)).focus()}});
   t.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();b.focus()}};
-  box.addEventListener("focusout",function(){setTimeout(function(){if(!box.isConnected||box.contains(document.activeElement)||document.querySelector(".twov"))return;
+  box.addEventListener("focusout",function(){setTimeout(function(){if(!box.isConnected||box.contains(document.activeElement)||document.querySelector(".twov,.twemop"))return;
     if(!t.value.trim()&&!b.value.trim()&&!(y&&y.value.trim())&&!S.imgs.length&&!S.graSel)compClose()},160)});
   if(g){g.oninput=gpick;g.onfocus=gpick;g.onkeydown=gkey;g.onblur=function(){setTimeout(function(){var l=$("twgl");if(l)l.hidden=true},180)}}
   save();if(b.value)grow();if(t.value)simSoon()}
@@ -495,7 +528,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;var u=me(),mineW
 function replyForm(box,parent){if(!box)return;var u=me();
   if(!u){box.innerHTML='<div class="twlog"><p>Zaloguj się, żeby odpowiedzieć.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"";
-  box.innerHTML='<textarea class="twin" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><p class="twerr" hidden></p><div class="twrow">'+(parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+'<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'">Odpowiedz</button></div>';
+  box.innerHTML='<textarea class="twin" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><p class="twerr" hidden></p><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+(parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+'<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'">Odpowiedz</button></div>';
   var ta=box.querySelector("textarea");ta.oninput=function(){store(k,ta.value.trim()?ta.value:null)};if(parent)ta.focus()}
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim();
   if(!v){e.textContent="Wpisz treść odpowiedzi.";e.hidden=false;return}var u=me();if(!u){login();return}

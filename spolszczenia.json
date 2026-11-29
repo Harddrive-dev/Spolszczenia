@@ -18772,7 +18772,7 @@
     "platform": "PC",
     "type": "Napisy",
     "status": "W trakcie",
-    "prog": 53,
+    "prog": 55,
     "ver": "—",
     "author": "Grupa Baxa",
     "link": "https://bazaspolszczen.pl/games/humanitz/grupa-baxa",
@@ -18796,8 +18796,8 @@
       }
     ],
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-15"
+      "kto": "🤖 Bot",
+      "dzien": "2026-11-29"
     }
   },
   {
@@ -25595,7 +25595,7 @@
     "platform": "PC",
     "type": "Napisy",
     "status": "W trakcie",
-    "prog": 70,
+    "prog": 80,
     "ver": "—",
     "author": "Grupa Karambola",
     "link": "https://bazaspolszczen.pl/games/touhou-koumakyou-new-classic-the-embodiment-of-scarlet-d/grupa-karambola",
@@ -25604,7 +25604,11 @@
     "img": "https://cdn.grypopolsku.pl/okladki/touhou-koumakyou-new-classic-the-embodiment-of-scarlet-devil-623349e2.webp",
     "opis": "Touhou Koumakyou: New Classic - the Embodiment of Scarlet Devil to wydany w 2026 roku pełny remake (odświeżona wersja) kultowej japońskiej gry z 2002 roku, stanowiącej szóstą odsłonę serii Touhou Project (a zarazem pierwszą wydaną na systemy Windows).",
     "steam": 4659620,
-    "upd": "2026-11-26"
+    "upd": "2026-11-26",
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-11-29"
+    }
   },
   {
     "game": "Crysis Remastered",

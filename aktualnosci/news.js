@@ -335,17 +335,20 @@ async function ocRate(){var p=window.__ocPending;if(!p)return;var u=me();
     favToast(prev?"Zmieniono ocenę na "+p.v+"/5.":"Dzięki za ocenę ("+p.v+"/5)!");if(window.__ocRefresh)window.__ocRefresh()}
   catch(e){if(prev)my[p.sp]=prev;else delete my[p.sp];if(window.__ocDraw)window.__ocDraw();var em=String(e&&e.message||"");favToast(/limit/i.test(em)?"Możesz ocenić najwyżej 3 spolszczenia dziennie. Wróć jutro! (Zmiana swojej oceny nie liczy się do limitu.)":"Nie udało się zapisać oceny: "+esc(plErr(em)),true)}}
 window.__ocRate=ocRate;
+// Tawerna (i inne podstrony ze swoim skryptem) używają tego samego połączenia, logowania i roli; „gp-auth” = zmiana zalogowania/roli
+window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole},login:function(){openLogin()},av:av,toast:function(t,e){favToast(t,e)}};
+function gpAuth(){window.__gp.ready=1;try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
 function boot(){
   var pg=document.body.getAttribute("data-page");
   if(pg==="list")initList();
-  if(!sb){renderUser();if(pg==="post")initPost();return}
+  if(!sb){renderUser();if(pg==="post")initPost();gpAuth();return}
   sb.auth.getSession().then(function(r){session=r.data.session;renderUser();favCheck();ocMine();
     // sesja zamknięta na serwerze (np. „Wyloguj” na innym urządzeniu) → wylogowanie tylko tutaj, żeby strona nie udawała zalogowania
     if(session)setTimeout(function(){sb.auth.getUser().then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))sb.auth.signOut({scope:"local"})}).catch(function(){})},1500);
-    return loadRole()}).then(function(){if(pg==="post"){initPost()}else renderUser()},function(){renderUser();if(pg==="post")initPost()});
+    return loadRole()}).then(function(){if(pg==="post"){initPost()}else renderUser();gpAuth()},function(){renderUser();if(pg==="post")initPost();gpAuth()});
   sb.auth.onAuthStateChange(function(ev,s){var was=me(),wasId=was&&was.id,rolaPrzed=myRole;session=s;if(s&&s.user){try{sessionStorage.removeItem("wroc")}catch(e){}}setTimeout(function(){renderUser();if(!!was!==!!me()){favCheck();ocMine()}
   // ta sama osoba (np. odświeżenie sesji po powrocie do karty) – nie rysujemy od nowa pola komentarza i listy (wpisany tekst zostaje)
-  if(wasId&&me()&&me().id===wasId)return;loadRole().then(function(){if(pg==="post"&&KEY){renderForm();renderList()}})},0)});
+  if(wasId&&me()&&me().id===wasId)return;loadRole().then(function(){if(pg==="post"&&KEY){renderForm();renderList()}gpAuth()})},0)});
 }
 boot();
 })();

@@ -301,29 +301,56 @@ function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.y
 
 // ---------- pisanie wpisu ----------
 function dKey(){var u=me();return "tw.d."+(u?u.id:"")}
+// Pole wpisu jak na X: jedno pole „Co słychać…” – po kliknięciu płynnie rozwija się reszta (rodzaj, gra, szczegóły, zdjęcia);
+// przycisk „Opublikuj” jest wyszarzony, dopóki nie ma tytułu. Puste pole po wyjściu z niego zwija się z powrotem.
+var CI={
+  img:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+  yt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>',
+  gra:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.6 1.4a2.5 2.5 0 0 1-4.2.6L15 15H9l-1.8 2a2.5 2.5 0 0 1-4.2-.6L2.4 15A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>',
+  rz:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'};
 function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
   if(!u){c.innerHTML='<div class="twcomp twlog"><p>🍺 Zaloguj się, żeby napisać wpis, odpowiadać i głosować. Czytać może każdy.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null;
-  if(!S.comp){c.innerHTML='<div class="twcomp zw">'+av(a,nick)+'<div class="twcf"><button type="button" class="twstart" data-act="nowy">Co słychać w spolszczeniach?</button><div class="twrow twtools"><button type="button" class="twrb" data-act="nowy">Rodzaj: '+RZ[S.rz]+' ▾</button><button type="button" class="twrb" data-act="nowy">🎮 '+(S.gra?esc(graNazwa(S.gra)):"Gra")+'</button><button type="button" class="twrb" data-act="nowy">📷 Zdjęcia</button><button type="button" class="twrb" data-act="nowy">▶ Film YouTube</button><button type="button" class="twpub" data-act="nowy">Napisz wpis</button></div></div></div>';return}
   var d=store(dKey())||{};if(!S.graSel&&S.gra)S.graSel=S.gra;if(d.rz&&RZ[d.rz]&&!S.rzSet)S.rz=d.rz;
-  var gs=S.graSel?gra(S.graSel):null;
-  c.innerHTML='<div class="twcomp">'+av(a,nick)+'<div class="twcf">'+
-    '<div class="twrow" role="radiogroup" aria-label="Rodzaj wpisu">'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rz===k?" on":"")+'" role="radio" aria-checked="'+(S.rz===k)+'" data-rz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>'+
-    '<div class="twgpick" id="twgp">'+(S.graSel?'<span class="twgsel">🎮 '+esc(gs?gs.n:S.graSel)+'<button type="button" data-act="grax" aria-label="Usuń grę">✕</button></span>':'<input class="twin" id="twg" type="search" autocomplete="off" placeholder="Gra (opcjonalnie) – zacznij wpisywać nazwę…" aria-label="Gra"><div class="twglist" id="twgl" hidden></div>')+'</div>'+
-    '<input class="twin t" id="twt" maxlength="150" placeholder="Tytuł – krótko, o co chodzi" aria-label="Tytuł" value="'+esc(d.t||"")+'">'+
-    '<div id="twsim"></div>'+
-    '<textarea class="twin" id="twb" maxlength="10000" placeholder="Opisz dokładniej: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
-    '<div class="twimgin" id="twimgs">'+imgsHtml()+'</div>'+
-    (S.ytOn||d.y?'<input class="twin" id="twy" placeholder="Link do filmu YouTube" aria-label="Link do filmu YouTube" value="'+esc(d.y||"")+'">':'')+
-    '<p class="twerr" id="twe" hidden></p>'+
-    '<div class="twrow"><label class="twrb twfile'+(S.imgs.length>=4?' off':'')+'">📷 Zdjęcia'+(S.imgs.length?' ('+S.imgs.length+'/4)':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+'></label>'+(S.ytOn||d.y?'':'<button type="button" class="twrb" data-act="yt">▶ Film YouTube</button>')+'<span class="twcnt" id="twn"></span><button type="button" class="twsmall" data-act="anuluj">Anuluj</button><button type="button" class="twpub" id="twpub" data-act="publikuj">Opublikuj</button></div>'+
+  if(d.t||d.b||d.y||S.imgs.length)S.comp=true;   // rozpoczęty szkic – od razu rozwinięte
+  var gs=S.graSel?gra(S.graSel):null,yt=S.ytOn||d.y;
+  c.innerHTML='<div class="twcomp twx2'+(S.comp?' on':' zw')+'" id="twbox">'+av(a,nick)+'<div class="twcf">'+
+    '<input class="twtt" id="twt" maxlength="150" autocomplete="off" placeholder="'+(S.comp?"Tytuł – krótko, o co chodzi?":"Co słychać w spolszczeniach?")+'" aria-label="Tytuł wpisu" value="'+esc(d.t||"")+'">'+
+    '<div class="twexp" aria-hidden="'+(!S.comp)+'"><div class="twexpi">'+
+      '<span class="twhint">'+CI.rz+'Rodzaj wpisu:</span>'+
+      '<div class="twrow" role="radiogroup" aria-label="Rodzaj wpisu">'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rz===k?" on":"")+'" role="radio" aria-checked="'+(S.rz===k)+'" data-rz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>'+
+      '<div class="twgpick" id="twgp">'+(S.graSel?'<span class="twgsel">🎮 '+esc(gs?gs.n:S.graSel)+'<button type="button" data-act="grax" aria-label="Usuń grę">✕</button></span>':'<input class="twin" id="twg" type="search" autocomplete="off" placeholder="Gra (opcjonalnie) – zacznij wpisywać nazwę…" aria-label="Gra"><div class="twglist" id="twgl" hidden></div>')+'</div>'+
+      '<div id="twsim"></div>'+
+      '<textarea class="twtb" id="twb" maxlength="10000" rows="3" placeholder="Dodaj szczegóły: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
+      '<div class="twimgin" id="twimgs">'+imgsHtml()+'</div>'+
+      (yt?'<input class="twin" id="twy" placeholder="Link do filmu YouTube" aria-label="Link do filmu YouTube" value="'+esc(d.y||"")+'">':'')+
+      '<p class="twerr" id="twe" hidden></p>'+
+    '</div></div>'+
+    '<div class="twtool">'+
+      '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+
+      '<button type="button" class="twic'+(yt?' on':'')+'" data-act="yt" title="Film YouTube" aria-label="Dodaj film YouTube">'+CI.yt+'</button>'+
+      '<button type="button" class="twic'+(S.graSel?' on':'')+'" data-act="cgra" title="Gra" aria-label="Wybierz grę">'+CI.gra+'</button>'+
+      '<button type="button" class="twic twrzb r-'+S.rz+'" data-act="crz" title="Rodzaj wpisu" aria-label="Rodzaj wpisu">'+CI.rz+'<span>'+RZ[S.rz]+'</span></button>'+
+      '<span class="twcnt" id="twn"></span>'+
+      '<button type="button" class="twsmall twanul" data-act="anuluj">Anuluj</button>'+
+      '<button type="button" class="twpub" id="twpub" data-act="publikuj"'+((d.t||"").trim().length<3?' disabled':'')+'>Opublikuj</button>'+
+    '</div>'+
   '</div></div>';
-  var t=$("twt"),b=$("twb"),g=$("twg"),y=$("twy");
-  function save(){var o={t:t.value,b:b.value,y:y?y.value:"",rz:S.rz};if(!o.t&&!o.b&&!o.y)store(dKey(),null);else store(dKey(),o);$("twn").textContent=b.value.length>9000?b.value.length+" / 10000":""}
-  t.oninput=function(){save();simSoon()};b.oninput=save;if(y)y.oninput=save;var fi=$("twfile");if(fi)fi.onchange=function(){imgsAdd(fi.files);fi.value=""};
+  var box=$("twbox"),t=$("twt"),b=$("twb"),g=$("twg"),y=$("twy");
+  function save(){var o={t:t.value,b:b.value,y:y?y.value:"",rz:S.rz};if(!o.t&&!o.b&&!o.y)store(dKey(),null);else store(dKey(),o);$("twn").textContent=b.value.length>9000?b.value.length+" / 10000":"";$("twpub").disabled=t.value.trim().length<3}
+  function grow(){b.style.height="auto";b.style.height=Math.min(b.scrollHeight+2,420)+"px"}
+  t.oninput=function(){save();simSoon()};b.oninput=function(){save();grow()};if(y)y.oninput=save;var fi=$("twfile");if(fi)fi.onchange=function(){compOpen();imgsAdd(fi.files);fi.value=""};
+  t.onfocus=compOpen;b.onfocus=compOpen;
+  box.addEventListener("mousedown",function(e){if(!e.target.closest("input,textarea,button,label,a,.twglist")){e.preventDefault();(box.classList.contains("on")&&!t.value?t:(box.classList.contains("on")?b:t)).focus()}});
+  t.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();b.focus()}};
+  box.addEventListener("focusout",function(){setTimeout(function(){if(!box.isConnected||box.contains(document.activeElement)||document.querySelector(".twov"))return;
+    if(!t.value.trim()&&!b.value.trim()&&!(y&&y.value.trim())&&!S.imgs.length&&!S.graSel)compClose()},160)});
   if(g){g.oninput=gpick;g.onfocus=gpick;g.onkeydown=gkey;g.onblur=function(){setTimeout(function(){var l=$("twgl");if(l)l.hidden=true},180)}}
-  save();if(t.value)simSoon()}
-function openComp(){if(S.view!=="feed"){go(feedUrl(),true);setTimeout(openComp,50);return}if(!me()){login();return}S.comp=true;renderComp();var c=$("twcomp");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){var t=$("twt");if(t)t.focus({preventScroll:true})},250)}
+  save();if(b.value)grow();if(t.value)simSoon()}
+function compOpen(){var box=$("twbox");if(!box||box.classList.contains("on"))return;S.comp=true;box.classList.add("on");box.classList.remove("zw");var tt=$("twt");if(tt)tt.placeholder="Tytuł – krótko, o co chodzi?";var x=box.querySelector(".twexp");if(x)x.setAttribute("aria-hidden","false")}
+function compClose(){var box=$("twbox");if(!box)return;S.comp=false;box.classList.remove("on");box.classList.add("zw");var tt=$("twt");if(tt)tt.placeholder="Co słychać w spolszczeniach?";var x=box.querySelector(".twexp");if(x)x.setAttribute("aria-hidden","true");var e=$("twe");if(e)e.hidden=true}
+function openComp(){if(S.view!=="feed"||S.tryb){if(S.tryb){S.tryb="";history.pushState({tw:1},"",feedUrl());route(true)}else go(feedUrl(),true);setTimeout(openComp,60);return}if(!me()){login();return}
+  if(!$("twbox"))renderComp();compOpen();var c=$("twcomp");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){var t=$("twt");if(t)t.focus({preventScroll:true})},250)}
 var gIdx=-1;
 // wyszukiwarka gier z katalogu (pole „Gra” przy pisaniu wpisu i „+ Obserwuj grę” w menu)
 function gpick(e){var g=e&&e.target&&e.target.id?e.target:$("twg");if(!g)return;var l=$(g.id+"l"),attr=g.id==="twog"?"data-gko":"data-gk";if(!l)return;var q=slug(g.value).replace(/-/g," ").trim();if(q.length<2){l.hidden=true;return}
@@ -344,7 +371,7 @@ function sim(){var t=$("twt"),box=$("twsim");if(!t||!box||!sb)return;var w=slug(
 // ---------- zdjęcia: przeglądarka zmniejsza (najwyżej 1600 px) i zapisuje jako WebP, funkcja „tawerna-zdjecie” wgrywa na R2 ----------
 var MAXZ=4;
 function imgsHtml(){return S.imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button>'+(x.err?'<i>!</i>':'')+'</span>'}).join("")}
-function imgsPaint(){var b=$("twimgs");if(b)b.innerHTML=imgsHtml();var l=document.querySelector(".twfile");if(l){l.firstChild.textContent="📷 Zdjęcia"+(S.imgs.length?" ("+S.imgs.length+"/4)":"");l.classList.toggle("off",S.imgs.length>=MAXZ);var f=$("twfile");if(f)f.disabled=S.imgs.length>=MAXZ}}
+function imgsPaint(){var b=$("twimgs");if(b)b.innerHTML=imgsHtml();var l=document.querySelector(".twfile");if(l){var n=l.querySelector("b");if(S.imgs.length){if(!n){n=document.createElement("b");l.insertBefore(n,l.querySelector("input"))}n.textContent=S.imgs.length}else if(n)n.remove();l.classList.toggle("off",S.imgs.length>=MAXZ);var f=$("twfile");if(f)f.disabled=S.imgs.length>=MAXZ}}
 function imgPrep(f){return new Promise(function(ok,no){if(!/^image\/(jpeg|png|webp)$/i.test(f.type||""))return no(new Error("„"+f.name+"” – wybierz JPG, PNG albo WebP."));if(f.size>25*1024*1024)return no(new Error("„"+f.name+"” jest za duże (najwyżej 25 MB)."));
   (window.createImageBitmap?createImageBitmap(f):Promise.reject()).then(function(bm){var w=bm.width,h=bm.height,M=1600,k=Math.min(1,M/Math.max(w,h)),src=bm;
     // zmniejszanie po połowie = ostrzejsze zdjęcie
@@ -497,7 +524,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   var zb=t.closest("[data-zgl]");if(zb){e.preventDefault();zglAkcja(zb);return}
   var ptb=t.closest("[data-ptab]");if(ptb){S.ptab=ptb.getAttribute("data-ptab");history.replaceState({tw:1},"",feedUrl());document.querySelectorAll("[data-ptab]").forEach(function(b){b.classList.toggle("on",b===ptb)});$("twlist").innerHTML='<div class="twsk"></div>';profList();return}
   var srt=t.closest("[data-sort]");if(srt){S.sort=srt.getAttribute("data-sort");history.replaceState({tw:1},"",feedUrl());renderFeed();return}
-  var rz=t.closest("[data-rz]");if(rz){S.rz=rz.getAttribute("data-rz");S.rzSet=true;document.querySelectorAll("[data-rz]").forEach(function(b){var on=b===rz;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});var d=store(dKey())||{};d.rz=S.rz;store(dKey(),d);return}
+  var rz=t.closest("[data-rz]");if(rz){S.rz=rz.getAttribute("data-rz");S.rzSet=true;document.querySelectorAll("[data-rz]").forEach(function(b){var on=b===rz;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});var d=store(dKey())||{};d.rz=S.rz;store(dKey(),d);var rb=document.querySelector(".twrzb");if(rb){rb.className="twic twrzb r-"+S.rz;rb.querySelector("span").textContent=RZ[S.rz]}return}
   var gko=t.closest("[data-gko]");if(gko){var kk=gko.getAttribute("data-gko");if(ME.obs.indexOf(kk)<0)toggleObs(kk);else toast("Już obserwujesz tę grę.");return}
   var gk=t.closest("[data-gk]");if(gk){S.graSel=gk.getAttribute("data-gk");var t0=$("twt"),b0=$("twb"),y0=$("twy");var d2={t:t0.value,b:b0.value,y:y0?y0.value:"",rz:S.rz};store(dKey(),d2);renderComp();simSoon();return}
   var a=t.closest("[data-act]");
@@ -511,8 +538,10 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
       case "obs":toggleObs(a.getAttribute("data-g"));return;
       case "obsdodaj":var ob=$("twobox");if(ob){ob.hidden=!ob.hidden;var oi=$("twog");if(!ob.hidden&&oi){oi.oninput=gpick;oi.onfocus=gpick;oi.onkeydown=gkey;oi.focus()}}return;
       case "nowy":openComp();return;case "zaloguj":login();return;case "wiecej":a.disabled=true;a.textContent="Wczytywanie…";loadMore(false);return;
-      case "anuluj":S.comp=false;S.imgs=[];renderComp();return;case "publikuj":publish();return;
-      case "yt":S.ytOn=true;var d3={t:$("twt").value,b:$("twb").value,y:"",rz:S.rz};store(dKey(),d3);renderComp();setTimeout(function(){var y=$("twy");if(y)y.focus()},0);return;
+      case "anuluj":S.comp=false;S.imgs=[];S.graSel=S.gra||"";S.ytOn=false;store(dKey(),null);renderComp();return;
+      case "cgra":compOpen();setTimeout(function(){var g=$("twg");if(g)g.focus()},200);return;
+      case "crz":compOpen();setTimeout(function(){var r=document.querySelector("[data-rz].on")||document.querySelector("[data-rz]");if(r)r.focus()},200);return;case "publikuj":publish();return;
+      case "yt":S.ytOn=true;S.comp=true;var d3={t:$("twt").value,b:$("twb").value,y:$("twy")?$("twy").value:"",rz:S.rz};store(dKey(),d3);renderComp();setTimeout(function(){var y=$("twy");if(y)y.focus()},0);return;
       case "grax":S.graSel="";var d4={t:$("twt").value,b:$("twb").value,y:$("twy")?$("twy").value:"",rz:S.rz};store(dKey(),d4);renderComp();return;
       case "kopiuj":e.preventDefault();e.stopPropagation();kopiuj(a.getAttribute("data-u"));return;
       case "wstecz":e.preventDefault();if(history.state&&history.state.tw&&history.length>1&&S.cameFromFeed){history.back()}else go(feedUrl(),true);return;

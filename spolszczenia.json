@@ -3638,7 +3638,7 @@
     ],
     "zmiana": {
       "kto": "kokos324",
-      "dzien": "2026-11-22"
+      "dzien": "2026-11-29"
     },
     "tworcy": [
       "Qjon",
@@ -3694,10 +3694,10 @@
         "author": "Grupa SMG",
         "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4788",
         "type": "Napisy",
-        "status": "Beta",
+        "status": "Gotowe",
         "prog": 100,
         "ver": "—",
-        "upd": "2026-11-16",
+        "upd": "2026-11-29",
         "dodano": "2026-11-16"
       }
     ],

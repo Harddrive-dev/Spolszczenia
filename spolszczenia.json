@@ -17130,10 +17130,14 @@
     "link": "https://vetspolszczenia.pl/projekt.html?id=evil-genius-2-world-domination-2",
     "dodano": "2026-09-22",
     "upd": "2026-09-22",
-    "img": "https://cdn.grypopolsku.pl/okladki/evil-genius-2-world-domination-22f8c010.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/evil-genius-2-world-domination-54866388.webp",
     "steam": 700600,
     "opis": "Evil Genius 2: World Domination to satyryczna gra konstrukcyjna studia Rebellion w stylu filmów szpiegowskich. Gracz wciela się w geniusza zła, który chce zawładnąć światem. Buduje tajną bazę na tropikalnej wyspie, szkoli pomagierów i broni się przed agentami Sił Sprawiedliwości. Gra jest kontynuacją kultowego Evil Genius z 2004 roku.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-29"
+    }
   },
   {
     "game": "F.I.S.T.: Forged In Shadow Torch",

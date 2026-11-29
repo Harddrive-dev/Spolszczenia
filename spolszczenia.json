@@ -12317,7 +12317,7 @@
     "opis": "Queen's Domain to mroczna gra Action-RPG w stylu retro dark fantasy, mocno inspirowana kultową serią King’s Field od studia FromSoftware oraz klasycznymi produkcjami z epoki pierwszego PlayStation.",
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-27"
+      "dzien": "2026-11-29"
     },
     "zrzuty": [
       {
@@ -12340,7 +12340,8 @@
     "zrzutyOd": [
       "Harddrive"
     ],
-    "yt": "https://youtu.be/hZ_7j9nQvXk"
+    "yt": "https://youtu.be/hZ_7j9nQvXk",
+    "instrPaczka": 1
   },
   {
     "game": "Batman: The Enemy Within",
@@ -25664,6 +25665,22 @@
     "upd": "2026-11-28"
   },
   {
+    "game": "Call of Duty 2: Big Red One",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=call-of-duty-2-big-red-one",
+    "genre": "Strzelanka",
+    "dodano": "2026-11-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/call-of-duty-2-big-red-one-12c2ae14.webp",
+    "opis": "Call of Duty 2: Big Red One to konsolowa strzelanka pierwszoosobowa (FPS) osadzona w realiach II wojny światowej, wyprodukowana przez studio Treyarch i wydana w listopadzie 2005 roku przez Activision. Gra ukazała się wyłącznie na konsole PlayStation 2, Xbox oraz GameCube (równolegle z wydaniem głównego Call of Duty 2 na PC i Xbox 360), stanowiąc jego samodzielną opowieść poboczną.",
+    "instrPaczka": 1,
+    "upd": "2026-11-29"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -25682,21 +25699,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Call of Duty 2: Big Red One",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=call-of-duty-2-big-red-one",
-    "genre": "Strzelanka",
-    "dodano": "2026-11-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/call-of-duty-2-big-red-one-12c2ae14.webp",
-    "opis": "Call of Duty 2: Big Red One to konsolowa strzelanka pierwszoosobowa (FPS) osadzona w realiach II wojny światowej, wyprodukowana przez studio Treyarch i wydana w listopadzie 2005 roku przez Activision. Gra ukazała się wyłącznie na konsole PlayStation 2, Xbox oraz GameCube (równolegle z wydaniem głównego Call of Duty 2 na PC i Xbox 360), stanowiąc jego samodzielną opowieść poboczną.",
-    "instrPaczka": 1,
-    "upd": "2026-11-29"
   }
 ]

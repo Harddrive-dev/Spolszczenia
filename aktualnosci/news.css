@@ -14,7 +14,7 @@ h2.pt,h1.pt{font-size:26px;margin:0 0 12px;letter-spacing:normal}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 13px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
 .etag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;border:1px solid currentColor;vertical-align:middle}
-.c-premiera{color:var(--pur)}.c-nowe{color:var(--ok)}.c-akt{color:var(--blue)}.c-strona{color:var(--accent)}.c-ogl{color:var(--warn)}
+.c-premiera{color:var(--pur)}.c-nowe{color:var(--ok)}.c-akt{color:var(--blue)}.c-strona{color:var(--accent)}.c-ogl{color:var(--warn)}.c-pods{color:#2aa198}
 .d{color:var(--muted);font-size:13px}
 .hero{display:grid;grid-template-columns:220px 1fr;gap:18px;border:1px solid var(--accent);border-radius:14px;padding:16px;margin-bottom:8px;background:var(--bg)}
 .cov{background:linear-gradient(135deg,#3a2a3f,#5a3320);border-radius:10px;display:grid;place-items:center;font-weight:800;color:#ffffff66;font-size:44px;overflow:hidden;min-height:130px}

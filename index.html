@@ -1057,6 +1057,8 @@ var PLSK=[[/switch 2/i,"Switch 2"],[/switch/i,"Switch"],[/3ds/i,"3DS"],[/nds/i,"
   [/psp/i,"PSP"],[/ps5/i,"PS5"],[/ps3/i,"PS3"],[/ps2/i,"PS2"],[/psx|ps1/i,"PS1"],[/meta quest/i,"Quest"],[/vr pc/i,"VR"],[/dreamcast/i,"Dreamcast"],[/mega drive/i,"Mega Drive"],[/xbox/i,"Xbox"],[/android/i,"Android"],[/java/i,"Java"],[/amiga/i,"Amiga"],[/n-gage/i,"N-Gage"],[/^pc/i,"PC"]];
 function platSkrot(p){var a=String(p||"").split(/\s*,\s*/).filter(Boolean),f=a[0]||"",s="";for(var i=0;i<PLSK.length;i++)if(PLSK[i][0].test(f)){s=PLSK[i][1];break}if(!s)s=f.slice(0,10);return s+(a.length>1?" +"+(a.length-1):"")}
 function thumbPk(g){var k=platSkrot(g.platform);return k?'<span class="thw">'+thumb(g)+'<i class="pk" title="'+esc(g.platform)+'">'+esc(k)+'</i></span>':thumb(g)}
+// opis gry: najwyżej 1500 znaków, dłuższy kończymy na ostatnim pełnym zdaniu (tak samo jak scripts/sync.mjs)
+function opisCut(t){t=String(t||"").trim();if(t.length<=1500)return t;var c=t.slice(0,1500),i=-1,re=/[.!?…](?=\s|$)/g,m;while((m=re.exec(c)))i=m.index;return i>300?c.slice(0,i+1).trim():c.replace(/\s+\S*$/,"")+"…"}
 function thumb(g){var l=esc((g.game||"?").charAt(0).toUpperCase());
   return imgOk(g.img)?zPaskiem(g,'<img class="thumb" loading="lazy" alt="" data-l="'+l+'" src="'+esc(g.img)+'">'):'<span class="thumb ph">'+l+'</span>'}
 document.addEventListener("error",function(e){var t=e.target;if(!t||!t.classList)return;if(t.tagName==="IMG"&&t.closest&&t.closest(".pod")){var pi=document.createElement("div");pi.className="pimg";pi.textContent=(t.parentNode.querySelector("b")||{textContent:"?"}).textContent.charAt(0).toUpperCase();t.replaceWith(pi);return}if(t.tagName==="IMG"&&t.classList.contains("vth")){var vp=document.createElement("div");vp.className="vth";vp.textContent=t.getAttribute("data-l")||"?";t.replaceWith(vp);return}if(t.classList.contains("thumb")){var p=document.createElement("span");p.className="thumb ph";p.textContent=t.getAttribute("data-l")||"?";t.replaceWith(p)}else if(t.classList.contains("fimg")){var q=document.createElement("div");q.className="fcover";q.textContent=t.getAttribute("data-l")||"?";t.replaceWith(q)}},true);
@@ -1693,7 +1695,7 @@ function sfOpts(k,cur){var a=k==="genre"?[""].concat(GENRES):k==="type"?TYPY.sli
   return a.map(function(o){return '<option value="'+esc(o)+'"'+(o===cur?' selected':'')+'>'+esc(o||"— brak —")+'</option>'}).join("")}
 function editRows(x){var d=x.data||{};if(!d.game)d=Object.assign({},d,{game:x.game});
   return '<div class="sfg">'+SF.map(function(f){var v=d[f[0]]==null?"":String(d[f[0]]);
-    if(f[2]==="a")return '<div class="sf" data-f="'+f[0]+'" data-t="a" data-v="'+esc(v)+'" data-o="'+esc(v)+'"><span class="sk">'+f[1]+'</span><span class="sv"><textarea maxlength="500" rows="3" style="width:100%" placeholder="Wklej opis gry (do 500 znaków) – albo zostaw puste">'+esc(v)+'</textarea></span></div>'; // opis od razu do wklejenia
+    if(f[2]==="a")return '<div class="sf" data-f="'+f[0]+'" data-t="a" data-v="'+esc(v)+'" data-o="'+esc(v)+'"><span class="sk">'+f[1]+'</span><span class="sv"><textarea maxlength="1500" rows="3" style="width:100%" placeholder="Wklej opis gry (do 1500 znaków) – albo zostaw puste">'+esc(v)+'</textarea></span></div>'; // opis od razu do wklejenia
     return '<div class="sf" data-f="'+f[0]+'" data-t="'+f[2]+'" data-v="'+esc(v)+'" data-o="'+esc(v)+'"><span class="sk">'+f[1]+'</span><span class="sv">'+(v?esc(v):"—")+'</span><button class="mini" type="button" data-fedit="1">Zmień</button></div>'}).join("")+
   '<div class="sf" data-r="1"><span class="sk">Link *</span><input type="url" id="sl_'+x.id+'" maxlength="500" value="'+esc(d.link||"")+'"></div></div>'}
 var EDPOLA={status:"Status",prog:"Postęp (%)",ver:"Wersja",author:"Autor / grupa",genre:"Gatunek",link:"Link"};
@@ -1836,7 +1838,7 @@ function addFormHtml(){
    '<label>🎬 Film z YouTube (link, opcjonalnie)<input id="a_yt" type="url" maxlength="300"></label>'+
    '<label>Podpis filmu (opcjonalnie)<input id="a_ytt" maxlength="80"></label>'+
    '<label style="grid-column:1/-1">Adres okładki (opcjonalnie: https://… lub img/nazwa.jpg)<input id="a_img" maxlength="500"><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Skąd wziąć: wejdź na <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener">steamgriddb.com</a>, wyszukaj grę i otwórz zakładkę „Grids”. Kliknij wybraną okładkę prawym przyciskiem myszy i wybierz „Kopiuj adres obrazu”, a potem wklej go tutaj. Zwykle są to adresy zaczynające się od <code>https://cdn2.steamgriddb.com/…</code></small></label>'+
-   '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="a_opis" rows="2" maxlength="500" style="width:100%;display:block"></textarea></label>'+
+   '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="a_opis" rows="2" maxlength="1500" style="width:100%;display:block"></textarea></label>'+
    '<label style="grid-column:1/-1">Instrukcja instalacji (opcjonalnie)<textarea id="a_instr" rows="4" maxlength="3000" style="width:100%;display:block"></textarea><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Pokaże się na stronie gry jako sekcja „Jak zainstalować” (puste = brak sekcji). Pusty wiersz = nowy akapit, <code>## Tytuł</code> = nagłówek, <code>1. </code> = kroki, <code>- </code> = lista, <code>**pogrubienie**</code>, <code>[tekst](https://adres)</code>.</small></label>'+
    '<label style="grid-column:1/-1">Numer Steam albo link do sklepu Steam (opcjonalnie)<input id="a_steam" maxlength="300" autocomplete="off" placeholder="np. 1030840 albo https://store.steampowered.com/app/1030840/">'+STEAM_HINT+'</label>'+steamFindHtml("a")+
    '</div><p class="msg" id="a_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="a_go">Dodaj do katalogu</button><button class="btn nob" type="button" id="a_close">Wróć do katalogu</button></p>')}
@@ -1880,7 +1882,7 @@ var ADD_TRYB=null;
 function plSlug(p){var a=String(p||"PC").split(",")[0].trim().split(/\s+/);return slug(a[a.length-1]||"pc")||"pc"}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-addtryb]");if(!b)return;ADD_TRYB=b.getAttribute("data-addtryb");var g=$("a_go");if(g)g.click()});
 // ====== AKTUALNOŚCI: wpisy (tylko administrator) ======
-var NCATS=["Ogłoszenie","Premiera","Nowe spolszczenie","Aktualizacja","Strona"],nEdit=null,nRows=[];
+var NCATS=["Ogłoszenie","Premiera","Nowe spolszczenie","Aktualizacja","Podsumowanie","Strona"],nEdit=null,nRows=[];
 function nHead(){return VBACK+'<h2>Aktualności – wpisy</h2>'}
 function nFmt(t,e){return '<p class="msg'+(e?' err':'')+'">'+t+'</p>'}
 function renderNews(){
@@ -2020,7 +2022,7 @@ function openModEdit(g){
    '<label>Podpis filmu (opcjonalnie)<input id="e_ytt" maxlength="80" value="'+v("ytt")+'"></label>'+
    '<label style="grid-column:1/-1">Adres okładki (https://… lub img/nazwa.jpg)<input id="e_img" maxlength="500" value="'+v("img")+'"><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Obrazek znajdziesz na <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener">steamgriddb.com</a> (zakładka „Grids”, prawy przycisk myszy → „Kopiuj adres obrazu”). Puste pole usuwa okładkę.</small></label>'+
    (pasekDla(g)?'<label style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input id="e_opas" type="checkbox" style="width:auto"'+(g.okladkaPasek?' checked':'')+'> Okładka ma już pasek platformy (np. PSP na górze) – nie dokładaj drugiego</label>':'')+
-   '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="e_opis" rows="2" maxlength="500" style="width:100%;display:block">'+v("opis")+'</textarea></label>'+
+   '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="e_opis" rows="2" maxlength="1500" style="width:100%;display:block">'+v("opis")+'</textarea></label>'+
    '<p class="msg" style="grid-column:1/-1;margin:0">Instrukcję, linki do autorów i twórców spolszczenia edytujesz w menu ⋯ → „📋 Informacje o spolszczeniu”.</p>'+
    '<label style="grid-column:1/-1">Numer Steam albo link do sklepu Steam (puste = brak)<input id="e_steam" maxlength="300" autocomplete="off" value="'+esc(steamStr(g))+'" placeholder="np. 1030840 albo https://store.steampowered.com/app/1030840/">'+STEAM_HINT+'</label>'+steamFindHtml("e")+
    '<div style="grid-column:1/-1"><b>Dodatkowe spolszczenia tej gry</b><p class="msg" style="margin:2px 0 8px">Główne spolszczenie jest w polach powyżej. Tutaj dodajesz inne, np. od drugiej grupy.</p><div id="e_sp">'+spNorm(spExtra(g)).map(spRow).join("")+'</div><button class="btn" type="button" id="e_spadd">➕ Dodaj kolejne spolszczenie</button></div>'+
@@ -2191,7 +2193,7 @@ function gameByKey(k){return items.filter(function(x){return keyOf(x)===k})[0]}
 function voteRows(rows,mine,max,thumbs){
   return rows.map(function(r){var g=gameByKey(r.k);if(!g)return "";var w=max?Math.round(r.v/max*100):0;
     var th=thumbs?(imgOk(g.img)?'<img class="vth" alt="" loading="lazy" src="'+esc(g.img)+'">':'<div class="vth vph">'+esc((g.game||"?").charAt(0).toUpperCase())+'</div>'):"";
-    return '<div class="vrow'+(thumbs?' vt':'')+'">'+th+'<b><a class="vlink" href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a></b><span>'+(mine===r.k?'<span class="vb vbs mine">✓ Twój głos</span> ':'')+'<span class="vcnt">'+r.v+' głos'+(r.v===1?'':(r.v%10>=2&&r.v%10<=4&&(r.v%100<12||r.v%100>14)?'y':'ów'))+'</span> '+(mine===r.k?'':'<button class="vb vbs" data-vote="'+esc(r.k)+'">'+(mine?'Zmień głos':'Głosuj')+'</button>')+'</span><div class="vbar"><i style="width:'+w+'%"></i></div></div>'}).join("")}
+    return '<div class="vrow'+(thumbs?' vt':'')+'">'+th+'<b><a class="vlink" href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a></b><span><span class="vcnt">'+r.v+' głos'+(r.v===1?'':(r.v%10>=2&&r.v%10<=4&&(r.v%100<12||r.v%100>14)?'y':'ów'))+'</span> '+(mine===r.k?'<span class="vb vbs mine">✓ Twój głos</span>':'<button class="vb vbs" data-vote="'+esc(r.k)+'">'+(mine?'Zmień głos':'Głosuj')+'</button>')+'</span><div class="vbar"><i style="width:'+w+'%"></i></div></div>'}).join("")}
 function voteResults(res,mine,total){
   var n=function(v){return v+' głos'+(v===1?'':(v%10>=2&&v%10<=4&&(v%100<12||v%100>14)?'y':'ów'))};
   return '<p class="vrcnt">Znaleziono: '+total+(total>res.length?' (pokazano '+res.length+', wpisz więcej liter, aby zawęzić)':'')+'</p><div class="vres">'+res.map(function(r){var g=gameByKey(r.k);if(!g)return "";
@@ -3137,7 +3139,7 @@ function mergeApproved(rows){
       var e={game:name,platform:d.platform||"PC",type:TYPES.indexOf(d.type)>-1?d.type:"Napisy",status:d.status||"Gotowe",prog:Math.max(0,Math.min(100,+d.prog||0)),ver:d.ver||"—",author:d.author||"—"};
       if(/^https?:\/\//i.test(link))e.link=link;if(gOf){e.pl="of";delete e.status}if(/^https?:\/\//i.test(d.lore||""))e.lore=d.lore;if(/^https?:\/\//i.test(d.gamereader||""))e.gamereader=d.gamereader;if(/^https?:\/\//i.test(d.dub||"")){e.dub=d.dub;if(d.dubAuthor)e.dubAuthor=String(d.dubAuthor).slice(0,100);if(DUBST.indexOf(d.dubStatus)>-1)e.dubStatus=d.dubStatus}if(ytId(d.yt))e.yt=d.yt;if(d.ytt)e.ytt=String(d.ytt).slice(0,80);
       if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=day;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=String(d.img);var bi=baseItems.filter(function(x){return keyOf(x)===(nid||slug(name))})[0];if(bi&&/^https:\/\/cdn\.grypopolsku\.pl\//.test(bi.img||"")&&!(Date.parse(r.created_at||"")>JSON_T))e.img=bi.img; // okładka już przeniesiona na R2 (jak r2img w sync.mjs)
-      if(d.opis)e.opis=String(d.opis).slice(0,500);var est=steamParse(Array.isArray(d.steam)?d.steam.join(","):d.steam);if(est&&est.length)steamSet(e,est);if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);e.upd=d.upd||day;if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
+      if(d.opis)e.opis=opisCut(d.opis);var est=steamParse(Array.isArray(d.steam)?d.steam.join(","):d.steam);if(est&&est.length)steamSet(e,est);if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);e.upd=d.upd||day;if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
     else if(r.kind==="edit"){var g=find(d.key);if(!g)return;var przedE={ver:g.ver,status:g.status};
       (d.changes||[]).forEach(function(c){if(EDIT.indexOf(c.field)<0)return;var v=String(c.to==null?"":c.to).trim();
         if(c.field==="link"&&!/^https?:\/\//i.test(v))return;if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre});
@@ -3164,7 +3166,7 @@ function mergeApproved(rows){
         if(f==="img"){if(/^https:\/\/cdn\.grypopolsku\.pl\//.test(gm.img||"")&&!/^https:\/\/cdn\.grypopolsku\.pl\//.test(v)&&!(Date.parse(r.created_at||"")>JSON_T))return; // okładka już na R2 – zmiana, którą automat już przerobił (starsza niż katalog-czas.json), jej nie cofa; nowa okładka moderatora pokazuje się od razu, a automat w ciągu 30 min przenosi ją na R2
           if(!v)delete gm.img;else if(/^(https?:\/\/|img\/)/i.test(v))gm.img=v;return}
         if(f==="premiera"){if(/^\d{4}-\d{2}-\d{2}$/.test(v))gm.premiera=v;else if(!v)delete gm.premiera;return}
-        if(f==="genre"||f==="opis"){if(v)gm[f]=f==="opis"?v.slice(0,500):v;else delete gm[f];return}
+        if(f==="genre"||f==="opis"){if(v)gm[f]=f==="opis"?opisCut(v):v;else delete gm[f];return}
         if(f==="type"){if(TYPES.indexOf(v)>-1)gm.type=v;return}
         if(f==="prog"){gm.prog=Math.max(0,Math.min(100,+v||0));return}
         if(f==="author"||f==="ver"){gm[f]=v||"—";return} // puste pole = brak autora / wersji (wcześniej puste pole nic nie zmieniało)

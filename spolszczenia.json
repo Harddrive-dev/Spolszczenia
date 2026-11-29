@@ -20,7 +20,7 @@
     "platform": "PC Steam",
     "type": "Napisy",
     "status": "Gotowe",
-    "prog": 90,
+    "prog": 100,
     "ver": "1.0",
     "author": "Ogród Balamb",
     "upd": "2025-10-28",
@@ -16892,7 +16892,7 @@
     "genre": "Horror",
     "type": "Napisy",
     "status": "Gotowe",
-    "prog": 10,
+    "prog": 100,
     "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=daymare-1998",
@@ -16900,7 +16900,7 @@
     "upd": "2026-10-25",
     "img": "https://cdn.grypopolsku.pl/okladki/daymare-1998-226e2753.webp",
     "steam": 842100,
-    "opis": "Daymare: 1998 to klasyczny survival horror z widokiem z trzeciej osoby (TPP), stanowiący duchowego spadkobiercę zombijowych serii z lat 90. (szczególnie Resident Evil 2).\n\nGra przenosi cię do małego miasteczka opanowanego przez śmiertelny wirus zmieniający ludzi w krwiożercze potwory. Rozgrywka ukazuje historię z perspektywy trzech różnych postaci i stawia na mroczną atmosferę, twarde zarządzanie mocno ograniczoną amunicją i zasobami, wymagające zagadki środowiskowe oraz bezkompromisowy poziom t",
+    "opis": "Daymare: 1998 to klasyczny survival horror z widokiem z trzeciej osoby (TPP), stanowiący duchowego spadkobiercę zombijowych serii z lat 90. (szczególnie Resident Evil 2).\n\nGra przenosi cię do małego miasteczka opanowanego przez śmiertelny wirus zmieniający ludzi w krwiożercze potwory.",
     "lore": "https://lorespeak.pl/games/daymare-1998",
     "yt": "https://www.youtube.com/watch?v=c31w7JwlqHI",
     "zmiana": {
@@ -19169,7 +19169,7 @@
     "genre": "Akcja",
     "dodano": "2026-11-07",
     "img": "https://cdn.grypopolsku.pl/okladki/star-wars-outlaws-9f2e08da.webp",
-    "opis": "Star Wars Outlaws to pierwsza w historii franczyzy przygodowa gra akcji w całkowicie otwartym świecie, osadzona w uniwersum Gwiezdnych Wojen.\n\nWcielasz się w rolę Kay Vess – sprytnej łotrzycy, która wraz ze swoim małym kompanem Nixem próbuje przeprowadzić jeden z największych skoków w historii Zewnętrznych Rubieży. Gra skupia się na przestępczym podziemiu Galaktyki, oferując dynamiczne strzelaniny, skradanie się, eksplorację różnorodnych planet na ścigaczu oraz kosmiczne walki na pokładzie statk",
+    "opis": "Star Wars Outlaws to pierwsza w historii franczyzy przygodowa gra akcji w całkowicie otwartym świecie, osadzona w uniwersum Gwiezdnych Wojen.\n\nWcielasz się w rolę Kay Vess – sprytnej łotrzycy, która wraz ze swoim małym kompanem Nixem próbuje przeprowadzić jeden z największych skoków w historii Zewnętrznych Rubieży.",
     "steam": 2842040,
     "upd": "2026-11-07"
   },
@@ -23453,7 +23453,7 @@
     "genre": "Strategia",
     "dodano": "2026-11-13",
     "img": "https://cdn.grypopolsku.pl/okladki/kingdom-two-crowns-8c988649.webp",
-    "opis": "Kingdom Two Crowns to klimatyczna gra strategiczna 2D z piękną oprawą pixel-art, w której wcielasz się w monarchę budującego własne królestwo od zera.\n\nPrzemierzając krainę na wierzchowcu, rekrutujesz poddanych, wznosisz mury, rozwijasz gospodarkę i odkrywasz nowe wyspy, by w nocy odpierać fale potworów czyhających na Twoją koronę. Całość opiera się na intuicyjnym sterowaniu i systemie zarządzania monetami, a unikalny tryb kooperacji pozwala przeżyć tę przygodę solo lub wspólnie z drugim graczem",
+    "opis": "Kingdom Two Crowns to klimatyczna gra strategiczna 2D z piękną oprawą pixel-art, w której wcielasz się w monarchę budującego własne królestwo od zera.\n\nPrzemierzając krainę na wierzchowcu, rekrutujesz poddanych, wznosisz mury, rozwijasz gospodarkę i odkrywasz nowe wyspy, by w nocy odpierać fale potworów czyhających na Twoją koronę. Całość opiera się na intuicyjnym sterowaniu i systemie zarządzania monetami, a unikalny tryb kooperacji pozwala przeżyć tę przygodę solo lub wspólnie z drugim graczem.",
     "steam": 701160,
     "upd": "2026-11-13",
     "instrPaczka": 1
@@ -23470,7 +23470,7 @@
     "genre": "Strategia",
     "dodano": "2026-11-13",
     "img": "https://cdn.grypopolsku.pl/okladki/kingdom-classic-140bb547.webp",
-    "opis": "Kingdom: Classic to minimalistyczna, dwuwymiarowa gra strategiczna z nastrojową oprawą pixel-art, która zapoczątkowała całą serię.\n\nJako monarcha przemierzający krainę na wierzchowcu, musisz zbudować swoje królestwo od podstaw za pomocą prostego systemu wydawania złotych monet. Za dnia rekrutujesz poddanych, wznosisz mury i rozwijasz gospodarkę, by nocą odpierać coraz silniejsze ataki tajemniczych stworów czyhających na Twoją koronę. Gra stawia na samodzielne odkrywanie zasad i wysokie wyzwanie",
+    "opis": "Kingdom: Classic to minimalistyczna, dwuwymiarowa gra strategiczna z nastrojową oprawą pixel-art, która zapoczątkowała całą serię.\n\nJako monarcha przemierzający krainę na wierzchowcu, musisz zbudować swoje królestwo od podstaw za pomocą prostego systemu wydawania złotych monet. Za dnia rekrutujesz poddanych, wznosisz mury i rozwijasz gospodarkę, by nocą odpierać coraz silniejsze ataki tajemniczych stworów czyhających na Twoją koronę. Gra stawia na samodzielne odkrywanie zasad i wysokie wyzwanie.",
     "steam": 368230,
     "upd": "2026-11-13",
     "instrPaczka": 1
@@ -23487,7 +23487,7 @@
     "genre": "Strategia",
     "dodano": "2026-11-13",
     "img": "https://cdn.grypopolsku.pl/okladki/kingdom-new-lands-e1e3ff5a.webp",
-    "opis": "Kingdom: New Lands to nastrojowa, dwuwymiarowa gra strategiczna z oprawą pixel-art, rozwijająca pomysły znane z pierwowzoru o rozbudowany element odkrywania nieznanego.\n\nJako monarcha przemierzasz konno kolejne wyspy, rekrutując poddanych, wznosząc umocnienia i odpierając nocne ataki tajemniczych stworów czyhających na Twoją koronę. Twoim głównym celem jest nie tylko obrona obozu przed coraz silniejszymi falami wrogów oraz surową zimą, ale też odbudowa wraku statku, który pozwala wyruszyć w dals",
+    "opis": "Kingdom: New Lands to nastrojowa, dwuwymiarowa gra strategiczna z oprawą pixel-art, rozwijająca pomysły znane z pierwowzoru o rozbudowany element odkrywania nieznanego.\n\nJako monarcha przemierzasz konno kolejne wyspy, rekrutując poddanych, wznosząc umocnienia i odpierając nocne ataki tajemniczych stworów czyhających na Twoją koronę.",
     "steam": 496300,
     "upd": "2026-11-13",
     "instrPaczka": 1
@@ -23504,7 +23504,7 @@
     "genre": "Przygodowa",
     "dodano": "2026-11-13",
     "img": "https://cdn.grypopolsku.pl/okladki/over-the-hill-75809077.webp",
-    "opis": "Over the Hill to relaksująca gra wyścigowo-eksploracyjna w otwartym świecie, stworzona przez autorów ciepło przyjętego art of rally (studio Funselektor).\n\nZasiadasz w niej za kierownicą klasycznych samochodów terenowych z lat 60., 70. i 80., by w spokojnym tempie przemierzać malownicze doliny, góry i bezdroża inspirowane prawdziwymi krajobrazami. Gra stawia na odkrywanie ukrytych szlaków, radzenie sobie ze zmienną pogodą i cyklem dnia i nocy, a także rozbijanie obozowisk i wykonywanie prostych w",
+    "opis": "Over the Hill to relaksująca gra wyścigowo-eksploracyjna w otwartym świecie, stworzona przez autorów ciepło przyjętego art of rally (studio Funselektor).\n\nZasiadasz w niej za kierownicą klasycznych samochodów terenowych z lat 60., 70. i 80., by w spokojnym tempie przemierzać malownicze doliny, góry i bezdroża inspirowane prawdziwymi krajobrazami.",
     "steam": 2929250,
     "upd": "2026-11-29",
     "tworcy": [
@@ -24356,7 +24356,7 @@
     "genre": "Akcja",
     "dodano": "2026-11-18",
     "img": "https://cdn.grypopolsku.pl/okladki/deliver-at-all-costs-95300f05.webp",
-    "opis": "Deliver At All Costs to izometryczna gra akcji / zręcznościowa gra samochodowa z otwartym światem, silnym naciskiem na destrukcję otoczenia oraz czarny humor i narrację.\n\nRozgrywka łączy klasyczne, zręcznościowe prowadzenie pojazdów (przypominające pierwsze odsłony Grand Theft Auto czy Crazy Taxi) z misjami kurierskimi opartymi na fizyce – gracz wciela się w kuriera z lat 50., który musi dostarczyć niezwykle nietypowe, niebezpieczne lub absurdalne ładunki, przebijając się dosłownie przez budynki",
+    "opis": "Deliver At All Costs to izometryczna gra akcji / zręcznościowa gra samochodowa z otwartym światem, silnym naciskiem na destrukcję otoczenia oraz czarny humor i narrację.\n\nRozgrywka łączy klasyczne, zręcznościowe prowadzenie pojazdów (przypominające pierwsze odsłony Grand Theft Auto czy Crazy Taxi) z misjami kurierskimi opartymi na fizyce – gracz wciela się w kuriera z lat 50., który musi dostarczyć niezwykle nietypowe, niebezpieczne lub absurdalne ładunki, przebijając się dosłownie przez budynki.",
     "steam": 1880610,
     "upd": "2026-11-18",
     "tworcy": [
@@ -24924,7 +24924,7 @@
     "genre": "RPG",
     "dodano": "2026-11-22",
     "img": "https://cdn.grypopolsku.pl/okladki/nte-neverness-to-everness-83754486.webp",
-    "opis": "Neverness to Everness (NTE) to darmowa gra action RPG z otwartym światem (często określana jako urban open-world RPG lub supernatural urban RPG) w stylistyce anime, z elementami symulacji życia i monetyzacją typu gacha.\n\nRozgrywka często porównywana jest do połączenia Genshin Impact z serią Grand Theft Auto – gracz eksploruje tętniącą życiem współczesną metropolię (Hethereau), walczy z nadprzyrodzonymi anomaliami w dynamicznym systemie walki w czasie rzeczywistym, a dodatkowo może kupować i tunn",
+    "opis": "Neverness to Everness (NTE) to darmowa gra action RPG z otwartym światem (często określana jako urban open-world RPG lub supernatural urban RPG) w stylistyce anime, z elementami symulacji życia i monetyzacją typu gacha.",
     "steam": 4508340,
     "upd": "2026-11-22",
     "zrzuty": [
@@ -25295,7 +25295,7 @@
     "genre": "Horror",
     "dodano": "2026-11-25",
     "img": "https://cdn.grypopolsku.pl/okladki/terrible-lizards-c0b70d44.webp",
-    "opis": "Terrible Lizards to pierwszoosobowa gra parkourowa z elementami survival horroru, stworzona przez niezależne studio Brainlag Games (twórców Voivod: The Nuclear Warrior).\n\nAkcja gry toczy się w latach 90. w USA, przy słynnej trasie Route 66. Gracz wciela się w mężczyznę o imieniu Ray, którego samochód psuje się na pustkowiu. Szukając pomocy, trafia on do podupadłej, na wpół opuszczonej przydrożnej atrakcji turystycznej – parku tematycznego z dinozaurami (Dinosaur Land). Szybko okazuje się, że w",
+    "opis": "Terrible Lizards to pierwszoosobowa gra parkourowa z elementami survival horroru, stworzona przez niezależne studio Brainlag Games (twórców Voivod: The Nuclear Warrior).\n\nAkcja gry toczy się w latach 90. w USA, przy słynnej trasie Route 66. Gracz wciela się w mężczyznę o imieniu Ray, którego samochód psuje się na pustkowiu. Szukając pomocy, trafia on do podupadłej, na wpół opuszczonej przydrożnej atrakcji turystycznej – parku tematycznego z dinozaurami (Dinosaur Land).",
     "steam": 2920220,
     "upd": "2026-11-23",
     "zmiana": {
@@ -25334,7 +25334,7 @@
     "genre": "RPG",
     "dodano": "2026-11-25",
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-eternia-remastered-switch-2ddb16ff.webp",
-    "opis": "Oficjalna gra o tytule Tales of Eternia Remastered nie została dotąd wydana ani zapowiedziana przez firmę Bandai Namco Entertainment.\n\nWspomniany tytuł odnosi się do klasycznej gry Tales of Eternia (wydanej pierwotnie w 2000 roku na pierwszą konsolę PlayStation – w Ameryce Północnej błędnie zatytułowanej jako Tales of Destiny II – a w 2005/2006 roku przeniesionej na konsolę PlayStation Portable). Jest to trzecia główna odsłona cyklu jRPG akcji z serii Tales of, stworzona przez studio Wolf Team (",
+    "opis": "Oficjalna gra o tytule Tales of Eternia Remastered nie została dotąd wydana ani zapowiedziana przez firmę Bandai Namco Entertainment.\n\nWspomniany tytuł odnosi się do klasycznej gry Tales of Eternia (wydanej pierwotnie w 2000 roku na pierwszą konsolę PlayStation – w Ameryce Północnej błędnie zatytułowanej jako Tales of Destiny II – a w 2005/2006 roku przeniesionej na konsolę PlayStation Portable).",
     "steam": 3470960,
     "upd": "2026-11-23"
   },
@@ -25366,7 +25366,7 @@
     "genre": "RPG",
     "dodano": "2026-11-25",
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-eternia-remastered-switch-2ddb16ff.webp",
-    "opis": "Oficjalna gra o tytule Tales of Eternia Remastered nie została dotąd wydana ani zapowiedziana przez firmę Bandai Namco Entertainment.\n\nWspomniany tytuł odnosi się do klasycznej gry Tales of Eternia (wydanej pierwotnie w 2000 roku na pierwszą konsolę PlayStation – w Ameryce Północnej błędnie zatytułowanej jako Tales of Destiny II – a w 2005/2006 roku przeniesionej na konsolę PlayStation Portable). Jest to trzecia główna odsłona cyklu jRPG akcji z serii Tales of, stworzona przez studio Wolf Team (",
+    "opis": "Oficjalna gra o tytule Tales of Eternia Remastered nie została dotąd wydana ani zapowiedziana przez firmę Bandai Namco Entertainment.\n\nWspomniany tytuł odnosi się do klasycznej gry Tales of Eternia (wydanej pierwotnie w 2000 roku na pierwszą konsolę PlayStation – w Ameryce Północnej błędnie zatytułowanej jako Tales of Destiny II – a w 2005/2006 roku przeniesionej na konsolę PlayStation Portable).",
     "upd": "2026-11-29",
     "id": "tales-of-eternia-remastered-switch",
     "osobna": true,
@@ -25489,7 +25489,7 @@
     "genre": "Strategia",
     "dodano": "2026-11-25",
     "img": "https://cdn.grypopolsku.pl/okladki/dwarf-fortress-f140d9dc.webp",
-    "opis": "Dwarf Fortress to legendarna, niezwykle rozbudowana gra strategiczno-ekonomiczna i symulator zarządzania kolonią z elementami roguelike, rozwijana nieprzerwanie od 2002 roku (pierwsza wersja alfa ukazała się w 2006 roku) przez braci Tarna i Zacha Adamsów (studio Bay 12 Games). W grudniu 2022 roku gra zadebiutowała w komercyjnej wersji na platformie Steam (wydanej przez Kitfox Games), zyskując pełną oprawę graficzną piksel-art oraz obsługę myszy w miejsce klasycznej grafiki opartej na znakach ASC",
+    "opis": "Dwarf Fortress to legendarna, niezwykle rozbudowana gra strategiczno-ekonomiczna i symulator zarządzania kolonią z elementami roguelike, rozwijana nieprzerwanie od 2002 roku (pierwsza wersja alfa ukazała się w 2006 roku) przez braci Tarna i Zacha Adamsów (studio Bay 12 Games).",
     "steam": 975370,
     "upd": "2026-11-25",
     "instrPaczka": 1

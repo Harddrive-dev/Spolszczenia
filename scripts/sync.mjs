@@ -11,6 +11,8 @@ const res=await fetch(URL_+"/rest/v1/rpc/approved_changes",{method:"POST",header
 if(!res.ok){console.error("Błąd Supabase",res.status,await res.text());process.exit(1)}
 const rows=await res.json();
 const CZAS=new Date().toISOString(); // do tej chwili zmiany z bazy są przerobione – strona (index.html) pokazuje od razu tylko nowsze zmiany okładek
+// opis gry: najwyżej 1500 znaków; dłuższy kończymy na ostatnim pełnym zdaniu (wcześniej ucinało w pół słowa na 500 znakach)
+const opisCut=t=>{t=String(t||"").trim();if(t.length<=1500)return t;const c=t.slice(0,1500),m=[...c.matchAll(/[.!?…](?=\s|$)/g)].pop();return m&&m.index>300?c.slice(0,m.index+1).trim():c.replace(/\s+\S*$/,"")+"…"};
 const list=JSON.parse(fs.readFileSync("spolszczenia.json","utf8")),before=JSON.stringify(list,null,2);
 for(const g of list)if(g.status==="W toku")g.status="Beta";
 const TYPES=["Napisy","Dubbing + napisy","Dubbing"],DUBST=["Gotowe","Beta","Testy"],EDIT=["status","ver","author","genre","link","prog"];
@@ -44,7 +46,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
   if(!name||(!URLOK(link)&&!gOf&&!URLOK(d.lore)&&!URLOK(d.gamereader)&&!URLOK(d.dub)))continue;
   const e={game:name,platform:d.platform||"PC",type:TYPES.includes(d.type)?d.type:"Napisy",status:(d.status==="W toku"?"Beta":d.status)||"Gotowe",prog:Math.max(0,Math.min(100,+d.prog||0)),ver:d.ver||"—",author:d.author||"—"};
   if(URLOK(link))e.link=link;if(gOf){e.pl="of";delete e.status}if(URLOK(d.lore))e.lore=d.lore;if(URLOK(d.gamereader))e.gamereader=d.gamereader;if(URLOK(d.dub)){e.dub=d.dub;if(d.dubAuthor)e.dubAuthor=String(d.dubAuthor).slice(0,100);if(DUBST.includes(d.dubStatus))e.dubStatus=d.dubStatus}if(YT(d.yt))e.yt=d.yt;if(d.ytt)e.ytt=String(d.ytt).slice(0,80);
-  if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=day;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=r2img(String(d.img));if(d.opis)e.opis=String(d.opis).slice(0,500);{const st=steamParse(d.steam);if(st&&st.length)steamSet(e,st)}if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);if(/vetspolszczenia/i.test(e.author))e.instrPaczka=1;/* 27.11: VetSpolszczenia zawsze ma instrukcję w paczce – nowe gry tej grupy dostają ptaszek same (potem można go odznaczyć) */e.upd=d.upd||day;if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
+  if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=day;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=r2img(String(d.img));if(d.opis)e.opis=opisCut(d.opis);{const st=steamParse(d.steam);if(st&&st.length)steamSet(e,st)}if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);if(/vetspolszczenia/i.test(e.author))e.instrPaczka=1;/* 27.11: VetSpolszczenia zawsze ma instrukcję w paczce – nowe gry tej grupy dostają ptaszek same (potem można go odznaczyć) */e.upd=d.upd||day;if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
  else if(r.kind==="edit"){const g=find(d.key);if(!g)continue;const przed={ver:g.ver,status:g.status};
   for(const c of d.changes||[]){if(!EDIT.includes(c.field))continue;const v=String(c.to==null?"":c.to).trim();
    if(c.field==="link"&&!/^https?:\/\//i.test(v))continue;if(c.field==="prog"){if(/^\d{1,3}$/.test(v))g.prog=Math.min(100,+v);continue}/* postęp jako liczba (zmiany od bota, 26.11) */if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre}
@@ -71,7 +73,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
    if(f==="link"){if(/^https?:\/\//i.test(v))g.link=v;else if(!v&&((d.changes||[]).some(x=>x.field==="pl"&&x.to==="of")||g.pl==="of"))delete g.link;continue}
    if(f==="img"){if(!v)delete g.img;else if(/^(https?:\/\/|img\/)/i.test(v))g.img=r2img(v);continue}
    if(f==="premiera"){if(/^\d{4}-\d{2}-\d{2}$/.test(v))g.premiera=v;else if(!v)delete g.premiera;continue}
-   if(f==="genre"||f==="opis"){if(v)g[f]=f==="opis"?v.slice(0,500):v;else delete g[f];continue}
+   if(f==="genre"||f==="opis"){if(v)g[f]=f==="opis"?opisCut(v):v;else delete g[f];continue}
    if(f==="type"){if(TYPES.includes(v))g.type=v;continue}
    if(f==="prog"){g.prog=Math.max(0,Math.min(100,+v||0));continue}
    if(f==="author"||f==="ver"){g[f]=v||"—";continue} // puste pole = brak autora / wersji

@@ -25191,7 +25191,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.3",
+    "ver": "1.4",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-cross",
     "yt": "https://www.youtube.com/watch?v=qfVx_I1NhSk",
@@ -25200,7 +25200,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-cross-the-radical-dreamers-edition-switch-33194b6d.webp",
     "opis": "Chrono Cross: The Radical Dreamers Edition to wydana w kwietniu 2022 roku odświeżona wersja kultowej gry jRPG Chrono Cross (z 1999 roku na PlayStation) stworzonej przez studio Square (obecnie Square Enix). Produkcja jest luźną kontynuacją klasycznego Chrono Trigger i zawiera dodatkowo nigdy wcześniej niewydaną poza Japonią powieść wizualną Radical Dreamers.",
     "steam": 1133760,
-    "upd": "2026-11-22",
+    "upd": "2026-11-29",
     "linki": [
       {
         "t": "▶️ Kanał YouTube",
@@ -25213,8 +25213,8 @@
     ],
     "instrPaczka": 1,
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-22"
+      "kto": "🤖 Bot",
+      "dzien": "2026-11-29"
     },
     "tworcy": [
       "TalesOfManiac"
@@ -25226,7 +25226,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.4",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-cross",
     "yt": "https://www.youtube.com/watch?v=qfVx_I1NhSk",
@@ -25234,7 +25234,7 @@
     "dodano": "2026-11-22",
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-cross-the-radical-dreamers-edition-switch-33194b6d.webp",
     "opis": "Chrono Cross: The Radical Dreamers Edition to wydana w kwietniu 2022 roku odświeżona wersja kultowej gry jRPG Chrono Cross (z 1999 roku na PlayStation) stworzonej przez studio Square (obecnie Square Enix). Produkcja jest luźną kontynuacją klasycznego Chrono Trigger i zawiera dodatkowo nigdy wcześniej niewydaną poza Japonią powieść wizualną Radical Dreamers.",
-    "upd": "2026-11-22",
+    "upd": "2026-11-29",
     "id": "chrono-cross-the-radical-dreamers-edition-switch",
     "osobna": true,
     "linki": [
@@ -25250,7 +25250,7 @@
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-22"
+      "dzien": "2026-11-29"
     },
     "tworcy": [
       "TalesOfManiac"

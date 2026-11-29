@@ -51,7 +51,7 @@ function page({title,desc,url,main,image,ld,w,robots}){
   '<footer>Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/gra/">Wszystkie gry A–Z</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>\n</div>\n'+
   '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n</body></html>\n'}
 
-const kolumny=srodek=>'<aside class="twl" id="twl"></aside><section class="twc" id="twc">'+srodek+'</section><aside class="twr" id="twr"></aside>';
+const kolumny=srodek=>'<aside class="twl" id="twl"></aside><section class="twc" id="twc">'+srodek+'</section><aside class="twr" id="twra"><div class="twrc" id="twr"></div></aside>';
 fs.mkdirSync(OUT,{recursive:true});
 
 // strona główna Tawerny – lista dla Google: ostatnie wpisy jako zwykłe linki (tawerna.js zamienia je na pełną listę)

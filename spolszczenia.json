@@ -25358,7 +25358,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0—",
+    "ver": "1.0",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-eternia-remastered",
     "yt": "https://www.youtube.com/watch?v=Te74vh1qpYs",
@@ -25366,9 +25366,13 @@
     "dodano": "2026-11-25",
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-eternia-remastered-switch-2ddb16ff.webp",
     "opis": "Oficjalna gra o tytule Tales of Eternia Remastered nie została dotąd wydana ani zapowiedziana przez firmę Bandai Namco Entertainment.\n\nWspomniany tytuł odnosi się do klasycznej gry Tales of Eternia (wydanej pierwotnie w 2000 roku na pierwszą konsolę PlayStation – w Ameryce Północnej błędnie zatytułowanej jako Tales of Destiny II – a w 2005/2006 roku przeniesionej na konsolę PlayStation Portable). Jest to trzecia główna odsłona cyklu jRPG akcji z serii Tales of, stworzona przez studio Wolf Team (",
-    "upd": "2026-11-23",
+    "upd": "2026-11-29",
     "id": "tales-of-eternia-remastered-switch",
-    "osobna": true
+    "osobna": true,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-29"
+    }
   },
   {
     "game": "Tales of the World: Summoner's Lineage",

@@ -16027,13 +16027,18 @@
         "link": "https://bazaspolszczen.pl/games/life-is-strange-reunion/s3rafin",
         "type": "Napisy",
         "status": "W trakcie",
-        "prog": 60,
+        "prog": 75,
         "ver": "—",
-        "upd": "2026-11-02"
+        "upd": "2026-11-02",
+        "dodano": ""
       }
     ],
     "steam": 2624870,
-    "opis": "Life is Strange: Reunion to przygodowa gra studia Deck Nine, w której znów spotykają się Max Caulfield i Chloe Price. Max pracuje na uczelni Caledon University, gdy pojawia się tam dręczona koszmarami Chloe. W ciągu trzech dni kampus ma strawić śmiercionośny pożar, a Max musi temu zapobiec. Gracz kieruje na zmianę Max i Chloe, a jego decyzje wpływają na finał ich historii."
+    "opis": "Life is Strange: Reunion to przygodowa gra studia Deck Nine, w której znów spotykają się Max Caulfield i Chloe Price. Max pracuje na uczelni Caledon University, gdy pojawia się tam dręczona koszmarami Chloe. W ciągu trzech dni kampus ma strawić śmiercionośny pożar, a Max musi temu zapobiec. Gracz kieruje na zmianę Max i Chloe, a jego decyzje wpływają na finał ich historii.",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-29"
+    }
   },
   {
     "game": "Norse: Oath of Blood",
@@ -25634,6 +25639,23 @@
     "upd": "2026-11-28"
   },
   {
+    "game": "Dino Crisis 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=dino-crisis-2",
+    "genre": "Przygodowa",
+    "dodano": "2026-11-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/dino-crisis-2-ec615e36.webp",
+    "opis": "Dino Crisis 2 to gra przygodowa akcji z elementami strzelanki stworzona i wydana przez firmę Capcom w 2000 roku (początkowo na konsolę PlayStation, a później także na PC oraz współczesne platformy cyfrowe, takie jak GOG czy Steam). W przeciwieństwie do pierwszej części, która była klasycznym survival horrorem w stylu Resident Evil, kontynuacja postawiła na dynamiczną, zręcznościową akcję i walkę z całymi hordami prehistorycznych gadów.",
+    "steam": 4249140,
+    "instrPaczka": 1,
+    "upd": "2026-11-28"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -25652,22 +25674,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Dino Crisis 2",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=dino-crisis-2",
-    "genre": "Przygodowa",
-    "dodano": "2026-11-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/dino-crisis-2-ec615e36.webp",
-    "opis": "Dino Crisis 2 to gra przygodowa akcji z elementami strzelanki stworzona i wydana przez firmę Capcom w 2000 roku (początkowo na konsolę PlayStation, a później także na PC oraz współczesne platformy cyfrowe, takie jak GOG czy Steam). W przeciwieństwie do pierwszej części, która była klasycznym survival horrorem w stylu Resident Evil, kontynuacja postawiła na dynamiczną, zręcznościową akcję i walkę z całymi hordami prehistorycznych gadów.",
-    "steam": 4249140,
-    "instrPaczka": 1,
-    "upd": "2026-11-28"
   }
 ]

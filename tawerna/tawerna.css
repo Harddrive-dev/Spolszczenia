@@ -353,3 +353,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twszg a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 .twszg img{width:40px;aspect-ratio:460/215;object-fit:cover;border-radius:999px;flex:none}
 .twszg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* lista „+ Obserwuj grę” w lewym menu nad stopką strony (29.11) */
+.twl{z-index:30}
+.twl .twglist{z-index:40}

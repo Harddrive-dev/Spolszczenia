@@ -157,7 +157,7 @@ function renderRight(){var r=$("twr");if(!r)return;
     if(!g)gryLoad().then(function(){if(gra(S.gra))renderRight()});return}
   r.innerHTML='<div class="twbox"><h3>🍺 Witaj w Tawernie!</h3><p>Pytaj o instalację i problemy, zgłaszaj błędy w tłumaczeniach, pokazuj zrzuty i dziel się poradnikami.</p><p>Dobre wpisy i odpowiedzi podbijaj strzałką ▲. Autor pytania oznacza odpowiedź, która pomogła, jako <b style="color:var(--ok)">✓ Rozwiązane</b>.</p></div>'+
     (S.tryb==="czas"?'':'<div class="twbox" id="twtop"><h3>Na czasie</h3>'+(GRYTOP?topHtml():'<p>Wczytywanie…</p>')+'</div>')+
-    '<div class="twbox"><h3>Zasady Tawerny</h3><ul class="twrules"><li>Tylko spolszczenia – bez linków do pirackich gier i plików ISO.</li><li>Szanujemy tłumaczy – błędy zgłaszamy rzeczowo.</li><li>Długie dyskusje o projektach spolszczeń – na forach twórców (np. GPP); tu pomagamy graczom.</li><li>Porządku pilnują ADMIN, moderatorzy i opiekunowie platform. Coś nie tak? Kliknij „Zgłoś”.</li></ul></div>';
+    '<div class="twbox"><h3>Zasady Tawerny</h3><ul class="twrules"><li>Tylko spolszczenia – bez linków do pirackich gier i plików ISO.</li><li>Szanujemy tłumaczy – błędy zgłaszamy rzeczowo.</li><li>Porządku pilnują ADMIN, moderatorzy i opiekunowie platform. Coś nie tak? Kliknij „Zgłoś”.</li></ul></div>';
   if(!GRYTOP)topLoad()}
 function czasTxt(t){return t.w+" "+(t.w===1?"wpis":t.w%10>=2&&t.w%10<=4&&(t.w%100<10||t.w%100>=20)?"wpisy":"wpisów")+(t.o?" · "+odpN(t.o):"")}
 function topHtml(){if(!GRYTOP.length)return '<p>Jeszcze żadna gra nie ma wpisów. Napisz pierwszy!</p>';

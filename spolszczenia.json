@@ -17585,16 +17585,16 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=lucius-ii",
     "dodano": "2026-10-27",
-    "upd": "2026-11-28",
+    "upd": "2026-11-29",
     "img": "https://cdn.grypopolsku.pl/okladki/lucius-ii-b94c6ba3.webp",
     "steam": 296830,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-28"
+      "dzien": "2026-11-29"
     },
     "opis": "Lucius II: The Prophecy to horror akcji studia Shiver Games, kontynuacja gry Lucius. Lucius, syn diabła, budzi się w szpitalu psychiatrycznym po wydarzeniach z pierwszej części. Ucieka z niego i wyrusza do miasta, aby wypełnić swoje mroczne przeznaczenie. Wykorzystuje nadprzyrodzone moce, a ofiary może eliminować w pomysłowy sposób.",
     "instrPaczka": 1
@@ -18921,18 +18921,18 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "0.0.19a",
+    "ver": "0.0.20a",
     "author": "Arima",
     "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3619908590",
     "genre": "RPG",
     "dodano": "2026-11-04",
     "img": "https://cdn.grypopolsku.pl/okladki/where-winds-meet-20cee151.webp",
-    "upd": "2026-11-26",
+    "upd": "2026-11-29",
     "opis": "RPG akcji w otwartym świecie, osadzone w Chinach z czasów X wieku. Jako młody wojownik poznajesz sztuki walki wuxia i odkrywasz tajemnice swojej przeszłości.",
     "steam": 3564740,
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-11-26"
+      "dzien": "2026-11-29"
     }
   },
   {
@@ -23492,7 +23492,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=over-the-hill",
     "genre": "Przygodowa",
@@ -23500,12 +23500,16 @@
     "img": "https://cdn.grypopolsku.pl/okladki/over-the-hill-75809077.webp",
     "opis": "Over the Hill to relaksująca gra wyścigowo-eksploracyjna w otwartym świecie, stworzona przez autorów ciepło przyjętego art of rally (studio Funselektor).\n\nZasiadasz w niej za kierownicą klasycznych samochodów terenowych z lat 60., 70. i 80., by w spokojnym tempie przemierzać malownicze doliny, góry i bezdroża inspirowane prawdziwymi krajobrazami. Gra stawia na odkrywanie ukrytych szlaków, radzenie sobie ze zmienną pogodą i cyklem dnia i nocy, a także rozbijanie obozowisk i wykonywanie prostych w",
     "steam": 2929250,
-    "upd": "2026-11-13",
+    "upd": "2026-11-29",
     "tworcy": [
       "Misstgun",
       "Lisa_"
     ],
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-29"
+    }
   },
   {
     "game": "Definitely Not Fried Chicken",
@@ -25648,5 +25652,22 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Dino Crisis 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=dino-crisis-2",
+    "genre": "Przygodowa",
+    "dodano": "2026-11-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/dino-crisis-2-ec615e36.webp",
+    "opis": "Dino Crisis 2 to gra przygodowa akcji z elementami strzelanki stworzona i wydana przez firmę Capcom w 2000 roku (początkowo na konsolę PlayStation, a później także na PC oraz współczesne platformy cyfrowe, takie jak GOG czy Steam). W przeciwieństwie do pierwszej części, która była klasycznym survival horrorem w stylu Resident Evil, kontynuacja postawiła na dynamiczną, zręcznościową akcję i walkę z całymi hordami prehistorycznych gadów.",
+    "steam": 4249140,
+    "instrPaczka": 1,
+    "upd": "2026-11-28"
   }
 ]

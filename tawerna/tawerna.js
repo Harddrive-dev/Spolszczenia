@@ -217,7 +217,7 @@ function profList(){var id=S.prof,l=$("twlist");if(!l)return;
       sb.from("tawerna_wpisy").select("id,tytul,rozwiazanie_id").in("id",ids).then(function(t){var m={};(t.data||[]).forEach(function(x){m[x.id]=x});if(S.ptab!=="o"||S.prof!==id)return;
         l.innerHTML='<div class="twbox twpwl">'+o.map(function(x){var w=m[x.wpis_id]||{id:x.wpis_id,tytul:"wpis"},sol=w.rozwiazanie_id===x.id;return '<a class="twpw" href="'+wUrl(w)+'#odp-'+x.id+'"><span class="twpi">'+(sol?"✅":"💬")+'</span><span class="twpx"><span>'+(sol?'<b style="color:var(--ok)">Rozwiązanie</b> w':'Odpowiedź w')+' <b>„'+esc(String(w.tytul).slice(0,90))+'”</b></span><span class="twpq">„'+esc(String(x.tresc).replace(/\s+/g," ").slice(0,160))+'”</span><span class="d">▲ '+(+x.glosy||0)+' · '+ago(x.created_at)+'</span></span></a>'}).join("")+'</div>'})},function(){});return}
   // wpisy (albo zapisane) – zwykła lista kart
-  S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}
+  S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}
 // ---------- lista wpisów ----------
 function renderFeed(){var c=$("twc");if(!c)return;if(S.tryb==="pow")return renderPow();if(S.tryb==="profil"||S.tryb==="osoba")return renderProfil();if(S.gra&&!GRY){c.innerHTML='<div class="twsk"></div><div class="twsk"></div>';gryLoad().then(function(){if(S.view==="feed"){renderRight();renderFeed()}});return}
   var zwykly=!S.tryb;
@@ -230,7 +230,7 @@ function renderFeed(){var c=$("twc");if(!c)return;if(S.tryb==="pow")return rende
       '<button type="button" class="twchip'+(S.tryb==="zap"?" on":"")+'" '+(me()?'data-nav="zap"':'data-act="zaloguj"')+'>Zapisane</button>'+'</div>'+
     (zwykly?'<div class="twrz-row">'+'<button type="button" class="twrb'+(!S.rodzaj?" on":"")+'" data-nav="'+(S.gra?"g:"+esc(S.gra):"")+'">Wszystkie</button>'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'')+
     '<div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div><div class="twsk"></div></div>';
-  if(zwykly)renderComp();S.rows=[];S.od=0;S.koniec=false;S.busy=false;
+  if(zwykly)renderComp();S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;
   if(S.tryb==="czas"){GRYTOP=null;topLoad();return}
   loadMore(true)}
 function gameHead(k,feed){var g=gra(k);
@@ -246,14 +246,14 @@ function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTM
   else if(S.tryb==="obs")q=ME.obs.length?T.in("gra",ME.obs).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1):Promise.resolve({data:[]});
   else if(S.tryb==="zap")q=zid.length?T.in("id",zid).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1):Promise.resolve({data:[]});
   else q=sb.rpc("tawerna_lista",{p_sort:S.sort,p_gra:S.gra||null,p_rodzaj:S.rodzaj||null,p_od:S.od,p_ile:ILE});
-  var key=feedUrl();
-  Promise.all([q,gryLoad()]).then(function(a){var r=a[0];S.busy=false;if(key!==feedUrl()||S.view!=="feed")return;if(r.error)throw r.error;var rows=r.data||[];
+  var key=feedUrl(),tok=S.tok;
+  Promise.all([q,gryLoad()]).then(function(a){var r=a[0];S.busy=false;if(key!==feedUrl()||S.view!=="feed"||tok!==S.tok)return;if(r.error)throw r.error;var rows=r.data||[];
     S.od+=rows.length;if(rows.length<ILE)S.koniec=true;S.rows=S.rows.concat(rows);
     var sid=rows.map(function(w){return w.rozwiazanie_id}).filter(Boolean),ids=rows.map(function(w){return w.user_id});
     var bezG=rows.filter(function(w){return w.moj_glos===undefined}).map(function(w){return w.id});
     var p3=bezG.length&&me()?sb.from("tawerna_glosy").select("obiekt_id,glos").eq("obiekt","w").in("obiekt_id",bezG).then(function(x){var m={};(x.data||[]).forEach(function(g){m[g.obiekt_id]=g.glos});rows.forEach(function(w){if(w.moj_glos===undefined)w.moj_glos=m[w.id]||null})},function(){}):null;
     var p2=sid.length?sb.from("tawerna_odp").select("id,user_id,author,rola,ranga,tresc").in("id",sid).then(function(x){(x.data||[]).forEach(function(o){S.sol[o.id]=o})},function(){}):null;
-    return Promise.all([p2,p3,lvLoad(ids)]).then(function(){drawList(first)})}).catch(function(e){S.busy=false;var l=$("twlist");if(l&&first)l.innerHTML='<div class="twempty"><b>Nie udało się wczytać wpisów</b>'+esc(plErr(e))+'</div>';else toast("Nie udało się wczytać: "+plErr(e),true)})}
+    return Promise.all([p2,p3,lvLoad(ids)]).then(function(){if(tok===S.tok)drawList(first)})}).catch(function(e){S.busy=false;var l=$("twlist");if(l&&first)l.innerHTML='<div class="twempty"><b>Nie udało się wczytać wpisów</b>'+esc(plErr(e))+'</div>';else toast("Nie udało się wczytać: "+plErr(e),true)})}
 function drawList(){var l=$("twlist");if(!l)return;
   if(!S.rows.length){l.innerHTML='<div class="twempty"><b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Brak zapisanych wpisów":"Brak wpisów w Tawernie"):S.tryb==="moje"?"Nie masz jeszcze wpisów":S.tryb==="obs"?(ME.obs.length?"Na razie brak wpisów o obserwowanych grach":"Nie obserwujesz jeszcze żadnej gry"):S.tryb==="zap"?"Nie masz zapisanych wpisów":S.gra?"O tej grze nikt jeszcze nie pisał":S.sort==="bez"?"Wszystkie wpisy mają odpowiedzi 🎉":"Tu jeszcze pusto")+'</b>'+(S.tryb==="osoba"||S.tryb==="profil"?(me()&&me().id===S.prof?"Kliknij „Napisz wpis”, żeby zacząć.":"Ten gracz jeszcze nic tu nie napisał."):S.tryb==="obs"?"Wejdź w grę i kliknij „Obserwuj grę” albo użyj „+ Obserwuj grę” w menu.":S.tryb==="zap"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":S.sort==="bez"?"Zajrzyj później.":"Bądź pierwszy – kliknij „Napisz wpis”.")+'</div>';return}
   l.innerHTML=S.rows.map(card).join("")+(S.koniec?'':'<button type="button" class="twmore" data-act="wiecej">Pokaż więcej wpisów</button>')}
@@ -465,9 +465,9 @@ window.addEventListener("popstate",function(){readUrl();route(false)});
 var lastAuth=null;
 function onAuth(){var u=me(),k=(u?u.id:"")+"|"+(role()||""),uid=u?u.id:"";if(k===lastAuth)return;
   var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;
-  renderLeft();renderBottom();meLoad().then(function(){renderBottom();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap")){S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
+  renderLeft();renderBottom();meLoad().then(function(){renderBottom();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap")){S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
   if(S.view==="feed"&&(S.tryb==="profil"||S.tryb==="pow"||S.tryb==="osoba")){renderFeed();return}
-  if(S.view==="feed"){if(!S.comp||!uid)renderComp();if(first||prevUid===uid){if(S.rows.length)drawList()}else{S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}}
+  if(S.view==="feed"){if(!S.comp||!uid)renderComp();if(first||prevUid===uid){if(S.rows.length)drawList()}else{S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}}
   else if(first||prevUid===uid){if(S.wpis)drawThread()}else renderThread()}
 document.addEventListener("gp-auth",onAuth);
 

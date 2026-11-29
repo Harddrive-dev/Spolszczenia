@@ -135,7 +135,7 @@ function tarcza(sp){
   if((czy.opis||[]).length)li.push(tzL("info")+"<span><b>W paczce / co robi:</b> "+czy.opis.map(esc).join("; ")+"</span>");
   const mb=r.rozmiar>=1048576?(r.rozmiar/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round((r.rozmiar||0)/1024))+" KB";
   const kiedy=/^\d{4}-\d\d-\d\d/.test(r.sprawdzono||"")?r.sprawdzono.slice(0,10).split("-").reverse().join("."):"";
-  const tresc='<h3><span class="tzh '+st[0]+'">'+tzIk(st[0])+'</span>Bezpieczeństwo pliku <span class="tz '+st[0]+'">'+st[2]+'</span></h3><ul>'+li.map(x=>"<li>"+x+"</li>").join("")+'</ul><small>Sprawdzono '+kiedy+' · '+esc(r.plik||"plik")+', '+mb+'</small>'+(r.werdykt==="🔴"?'<p style="margin:8px 0 0"><b>Pobieranie jest wstrzymane</b>, dopóki nie sprawdzimy tego ręcznie.</p>':'')+VT_PODP;
+  const tresc='<h3><span class="tzh '+st[0]+'">'+tzIk(st[0])+'</span>Bezpieczeństwo pliku</h3><ul>'+li.map(x=>"<li>"+x+"</li>").join("")+'</ul><small>Sprawdzono '+kiedy+' · '+esc(r.plik||"plik")+', '+mb+'</small>'+(r.werdykt==="🔴"?'<p style="margin:8px 0 0"><b>Pobieranie jest wstrzymane</b>, dopóki nie sprawdzimy tego ręcznie.</p>':'')+VT_PODP;
   return {html:'<button type="button" class="tz '+st[0]+'" aria-expanded="false" aria-controls="'+id+'">'+tzIk(st[0])+st[1]+' ›</button><div class="tzc" id="'+id+'">'+tresc+'</div>',stop:r.werdykt==="🔴"};
 }
 // okienko: na komputerze pod plakietką, na telefonie wysuwane od dołu; zamykanie ✕ / Esc / klik obok

@@ -18001,10 +18001,14 @@
     "link": "https://vetspolszczenia.pl/projekt.html?id=the-bureau-xcom-declassified",
     "dodano": "2026-08-06",
     "upd": "2026-08-18",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-bureau-xcom-declassified-4346fa7a.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-bureau-xcom-declassified-b412a184.webp",
     "steam": 65930,
     "opis": "The Bureau: XCOM Declassified to taktyczna strzelanka trzecioosobowa 2K Marin, osadzona w świecie XCOM. Jest rok 1962, a ściśle tajna jednostka zwana Biurem bada serię tajemniczych ataków obcych. Gracz jako agent William Carter wydaje rozkazy dwóm członkom swojego oddziału w trakcie walki. Gra opowiada o początkach organizacji XCOM w realiach zimnej wojny.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-29"
+    }
   },
   {
     "game": "The Dark Queen of Mortholme",

@@ -222,6 +222,12 @@ function zglAkcja(b){var o=b.getAttribute("data-o"),id=+b.getAttribute("data-id"
   dialog(o==="w"?"Usunąć ten wpis?":"Usunąć tę odpowiedź?",o==="w"?"Razem z wpisem znikną wszystkie odpowiedzi i zgłoszenia. Tego nie da się cofnąć.":"Tego nie da się cofnąć.",{ok:"Usuń"}).then(function(ok){if(!ok)return;
     sb.from(o==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id).then(function(r){if(r.error)throw r.error;toast(o==="w"?"Wpis usunięty.":"Odpowiedź usunięta.");GRYTOP=null;renderZgl()}).catch(function(e){toast("Nie udało się usunąć: "+plErr(e),true)})})}
 
+// pasek postępu poziomu dookoła zdjęcia (29.11) – progi jak na stronie: 2=30, 3=80, 4=150, 5=250, dalej co 50
+function lvProg(n){return n<=1?0:n===2?30:n===3?80:n===4?150:250+(n-5)*50}
+function lvRing(id,pkt,html){pkt=+pkt;if(!isFinite(pkt)||pkt<0)return html;
+  var n=LV[id]||1;if(!LV[id])while(pkt>=lvProg(n+1))n++;
+  var a=lvProg(n),b=lvProg(n+1),p=Math.max(0,Math.min(1,(pkt-a)/(b-a))),zost=Math.max(0,b-pkt);
+  return '<div class="twring" style="--p:'+(p*100).toFixed(1)+'" title="Poziom '+n+' – '+pkt+' / '+b+' pkt ('+zost+' do poziomu '+(n+1)+')" aria-label="Postęp poziomu: '+Math.round(p*100)+'%">'+html+'</div>'}
 // ---------- profil w Tawernie ----------
 var PROF={id:null,d:null};
 function renderProfil(){var c=$("twc"),u=me();if(!c)return;
@@ -229,7 +235,7 @@ function renderProfil(){var c=$("twc"),u=me();if(!c)return;
   var id=S.prof,wl=!!(u&&u.id===id);
   if(PROF.id!==id){PROF={id:id,d:null,av:undefined,n:null}}
   function head(){var d=PROF.d||{},nick=d.nick||PROF.nick||"Gracz",n=PROF.n||{};
-    return '<div class="twbox twph">'+av(PROF.av||null,nick)+'<div class="twgt"><h2>'+esc(nick)+lv(id)+badge(d)+'</h2><span class="d">'+(d.dolaczyl?"Na stronie od "+esc(new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})):"&nbsp;")+'</span>'+
+    return '<div class="twbox twph">'+lvRing(id,d.punkty,av(PROF.av||null,nick))+'<div class="twgt"><h2>'+esc(nick)+lv(id)+badge(d)+'</h2><span class="d">'+(d.dolaczyl?"Na stronie od "+esc(new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})):"&nbsp;")+'</span>'+
       '<div class="twst"><span><b>'+(n.w==null?"…":n.w)+'</b> '+pl(n.w,"wpis","wpisy","wpisów")+'</span><span><b>'+(n.o==null?"…":n.o)+'</b> '+pl(n.o,"odpowiedź","odpowiedzi","odpowiedzi")+'</span><span><b>'+(n.r==null?"…":n.r)+'</b> '+pl(n.r,"rozwiązanie","rozwiązania","rozwiązań")+'</span>'+(d.punkty!=null?'<span><b>'+esc(d.punkty)+'</b> pkt</span>':'')+'</div></div>'+
       '<div class="twgb"><a class="twsmall" href="/#/profil/'+esc(id)+'">Pełny profil</a>'+(wl?'':'<a class="twsmall" href="/#/profil/'+esc(id)+'/wiadomosci">✉️ Napisz</a>')+'</div></div>'}
   var tabs=[["w","Wpisy"],["o","Odpowiedzi"]];if(wl)tabs.push(["z","Zapisane"]);

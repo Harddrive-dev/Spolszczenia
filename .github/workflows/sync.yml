@@ -85,6 +85,17 @@ jobs:
       - name: Generuj Tawernę
         if: always()
         run: node scripts/tawerna.mjs
+      - name: Sprzątanie zdjęć Tawerny na R2
+        # usuwa zdjęcia, których nie używa żaden wpis (starsze niż 24 h) – scripts/tawerna-r2.py
+        if: always()
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          [ -x /tmp/okl/bin/python ] || { python3 -m venv /tmp/okl && /tmp/okl/bin/pip install -q pillow boto3; }
+          /tmp/okl/bin/python scripts/tawerna-r2.py
       - name: Generuj strony gier (test)
         if: always()
         run: node scripts/gry.mjs

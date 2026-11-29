@@ -22,7 +22,7 @@ if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWE
 else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
-  wpisy=await get("tawerna_wpisy?select=id,user_id,author,rola,ranga,rodzaj,gra,tytul,tresc,yt,przypiety,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at&order=created_at.desc&limit=5000")||[];
+  wpisy=await get("tawerna_wpisy?select=id,user_id,author,rola,ranga,rodzaj,gra,tytul,tresc,yt,zdjecia,przypiety,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at&order=created_at.desc&limit=5000")||[];
   odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,author,rola,ranga,tresc,glosy,created_at&order=created_at.asc&limit=20000")||[]):[];
 }
 wpisy=wpisy.filter(w=>w&&Number.isInteger(+w.id)&&w.tytul);
@@ -69,11 +69,13 @@ for(const w of wpisy){
   const s=wSlug(w),url=SITE+"/tawerna/"+s+"/",od=odpW[w.id]||[],g=w.gra&&GRY[w.gra];zrobione.add(s);
   const desc=krotko(w.tresc||(RZ[w.rodzaj]+(g?" – "+g.n:"")+": "+w.tytul),155)||w.tytul;
   const sol=w.rozwiazanie_id&&od.find(o=>o.id===w.rozwiazanie_id);
+  const zdj=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(u=>/^https:\/\/cdn\.grypopolsku\.pl\/tawerna\//.test(u)).slice(0,4);
+  const galeria=zdj.length?'<div class="twgal n'+zdj.length+'">'+zdj.map((u,i)=>'<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="Zrzut ekranu '+(i+1)+' – '+esc(w.tytul)+'" loading="lazy"></button>').join("")+'</div>':"";
   const odpHtml=od.map(o=>'<div class="twa'+(o.parent_id?" rep":"")+(sol&&o.id===sol.id?" sol":"")+'" id="odp-'+o.id+'"><div class="twam">'+(sol&&o.id===sol.id?'<div class="twmeta"><span class="twok" style="margin-left:0">✓ Rozwiązanie</span></div>':'')+
     '<div class="twau"><b>'+esc(o.author||"Gracz")+'</b>'+badge(o)+'<span class="d">· '+dataPl(o.created_at)+'</span></div><div class="twtx">'+tx(o.tresc)+'</div></div></div>').join("");
   const art='<a class="twback" href="/tawerna/">← Tawerna</a><div id="twth" data-pre="1"><article class="twp'+(w.przypiety?" pin":"")+'" id="wpis"><div class="twbody">'+
     '<div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(g?'<a class="twga" href="/gra/'+esc(w.gra)+'/">'+esc(g.n)+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
-    '<div class="twau"><b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataPl(w.created_at)+'</span></div><h1>'+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+tx(w.tresc)+'</div>':'')+
+    '<div class="twau"><b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataPl(w.created_at)+'</span></div><h1>'+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+tx(w.tresc)+'</div>':'')+galeria+
     (g?'<a class="twgame" href="/gra/'+esc(w.gra)+'/" style="text-decoration:none;color:inherit;padding:8px">'+(g.img?'<img src="'+esc(g.img)+'" alt="" style="width:90px">':'')+'<div><span class="d">Spolszczenie</span><div style="font-weight:700">'+esc(g.n)+'</div></div></a>':'')+
     '</div></article><div class="twbox twans" id="odpowiedzi"><h3>'+od.length+' '+(od.length===1?"odpowiedź":"odpowiedzi")+'</h3>'+odpHtml+'</div></div>';
   const autorLd=x=>({"@type":"Person",name:x.author||"Gracz"});
@@ -82,7 +84,7 @@ for(const w of wpisy){
     comment:od.slice(0,50).map(o=>({"@type":"Comment",text:o.tresc,datePublished:o.created_at,author:autorLd(o)}))};
   if(g)ld.about={"@type":"VideoGame",name:g.n,url:SITE+"/gra/"+w.gra+"/"};
   const dir=path.join(OUT,s);fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,"index.html"),page({title:w.tytul+" – Tawerna – GryPoPolsku.pl",desc,url,main:kolumny(art),image:g&&g.img||SITE+"/icon-192.png",ld,w:w.id,
+  fs.writeFileSync(path.join(dir,"index.html"),page({title:w.tytul+" – Tawerna – GryPoPolsku.pl",desc,url,main:kolumny(art),image:zdj[0]||g&&g.img||SITE+"/icon-192.png",ld:zdj.length?Object.assign(ld,{image:zdj}):ld,w:w.id,
     robots:(w.tresc||"").length<20&&!od.length?"noindex,follow":null}));   // pusty wpis bez odpowiedzi – Google go nie pokazuje (jest w Tawernie dla ludzi)
 }
 // sprzątanie: usunięte wpisy i stare adresy po zmianie tytułu (stary link i tak trafi do wpisu – 404.html przekierowuje po numerze)

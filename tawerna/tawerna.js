@@ -74,7 +74,7 @@ function vote(kind,x,mine){var v=+mine||0;
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 
 // ---------- stan ----------
-var S={view:"feed",sort:"gorace",rodzaj:"",gra:"",tryb:"",rows:[],od:0,koniec:false,busy:false,sol:{},wpis:null,odp:[],mojeG:{},comp:false,graSel:"",ytOn:false,rz:"dyskusja"};
+var S={view:"feed",sort:"gorace",rodzaj:"",gra:"",tryb:"",rows:[],od:0,koniec:false,busy:false,sol:{},wpis:null,odp:[],mojeG:{},comp:false,graSel:"",ytOn:false,rz:"dyskusja",imgs:[]};
 var ILE=20;
 // widoki z lewego paska: obserwowane gry, na czasie, zapisane, moje wpisy (adres ?widok=…)
 var TRYB={obs:"obserwowane",czas:"na-czasie",zap:"zapisane",moje:"moje",pow:"powiadomienia",profil:"profil"};
@@ -261,7 +261,7 @@ function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.y
   return '<article class="twp kl'+(w.przypiety?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+(w.gra?'<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc(graNazwa(w.gra))+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span></div>'+
-    '<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>'+(w.tresc?'<p class="twtx twcut">'+tx(w.tresc)+'</p>':'')+y+
+    '<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>'+(w.tresc?'<p class="twtx twcut">'+tx(w.tresc)+'</p>':'')+galHtml(w.zdjecia)+y+
     (s?'<div class="twsol"><div class="h"><b>Rozwiązanie</b><span class="d">od</span><b>'+esc(s.author)+'</b>'+badge(s)+'</div><p class="twcut">'+tx(String(s.tresc).slice(0,400))+'</p></div>':'')+
     '<div class="twact">'+pill("w",w,w.moj_glos)+'<a class="twab" href="'+u+'#odpowiedzi">'+IC.odp+odpN(w.odpowiedzi)+'</a><button type="button" class="twab twsh" data-act="kopiuj" data-u="'+u+'">'+IC.link+'Udostępnij</button>'+zapBtn(w.id)+(w.gra&&gra(w.gra)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
 
@@ -270,7 +270,7 @@ function dKey(){var u=me();return "tw.d."+(u?u.id:"")}
 function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
   if(!u){c.innerHTML='<div class="twcomp twlog"><p>🍺 Zaloguj się, żeby napisać wpis, odpowiadać i głosować. Czytać może każdy.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null;
-  if(!S.comp){c.innerHTML='<div class="twcomp zw">'+av(a,nick)+'<div class="twcf"><button type="button" class="twstart" data-act="nowy">Co słychać w spolszczeniach?</button><div class="twrow twtools"><button type="button" class="twrb" data-act="nowy">Rodzaj: '+RZ[S.rz]+' ▾</button><button type="button" class="twrb" data-act="nowy">🎮 '+(S.gra?esc(graNazwa(S.gra)):"Gra")+'</button><button type="button" class="twrb" data-act="nowy">▶ Film YouTube</button><button type="button" class="twpub" data-act="nowy">Napisz wpis</button></div></div></div>';return}
+  if(!S.comp){c.innerHTML='<div class="twcomp zw">'+av(a,nick)+'<div class="twcf"><button type="button" class="twstart" data-act="nowy">Co słychać w spolszczeniach?</button><div class="twrow twtools"><button type="button" class="twrb" data-act="nowy">Rodzaj: '+RZ[S.rz]+' ▾</button><button type="button" class="twrb" data-act="nowy">🎮 '+(S.gra?esc(graNazwa(S.gra)):"Gra")+'</button><button type="button" class="twrb" data-act="nowy">📷 Zdjęcia</button><button type="button" class="twrb" data-act="nowy">▶ Film YouTube</button><button type="button" class="twpub" data-act="nowy">Napisz wpis</button></div></div></div>';return}
   var d=store(dKey())||{};if(!S.graSel&&S.gra)S.graSel=S.gra;if(d.rz&&RZ[d.rz]&&!S.rzSet)S.rz=d.rz;
   var gs=S.graSel?gra(S.graSel):null;
   c.innerHTML='<div class="twcomp">'+av(a,nick)+'<div class="twcf">'+
@@ -279,13 +279,14 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
     '<input class="twin t" id="twt" maxlength="150" placeholder="Tytuł – krótko, o co chodzi" aria-label="Tytuł" value="'+esc(d.t||"")+'">'+
     '<div id="twsim"></div>'+
     '<textarea class="twin" id="twb" maxlength="10000" placeholder="Opisz dokładniej: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
+    '<div class="twimgin" id="twimgs">'+imgsHtml()+'</div>'+
     (S.ytOn||d.y?'<input class="twin" id="twy" placeholder="Link do filmu YouTube" aria-label="Link do filmu YouTube" value="'+esc(d.y||"")+'">':'')+
     '<p class="twerr" id="twe" hidden></p>'+
-    '<div class="twrow">'+(S.ytOn||d.y?'':'<button type="button" class="twrb" data-act="yt">▶ Film YouTube</button>')+'<span class="twcnt" id="twn"></span><button type="button" class="twsmall" data-act="anuluj">Anuluj</button><button type="button" class="twpub" id="twpub" data-act="publikuj">Opublikuj</button></div>'+
+    '<div class="twrow"><label class="twrb twfile'+(S.imgs.length>=4?' off':'')+'">📷 Zdjęcia'+(S.imgs.length?' ('+S.imgs.length+'/4)':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+'></label>'+(S.ytOn||d.y?'':'<button type="button" class="twrb" data-act="yt">▶ Film YouTube</button>')+'<span class="twcnt" id="twn"></span><button type="button" class="twsmall" data-act="anuluj">Anuluj</button><button type="button" class="twpub" id="twpub" data-act="publikuj">Opublikuj</button></div>'+
   '</div></div>';
   var t=$("twt"),b=$("twb"),g=$("twg"),y=$("twy");
   function save(){var o={t:t.value,b:b.value,y:y?y.value:"",rz:S.rz};if(!o.t&&!o.b&&!o.y)store(dKey(),null);else store(dKey(),o);$("twn").textContent=b.value.length>9000?b.value.length+" / 10000":""}
-  t.oninput=function(){save();simSoon()};b.oninput=save;if(y)y.oninput=save;
+  t.oninput=function(){save();simSoon()};b.oninput=save;if(y)y.oninput=save;var fi=$("twfile");if(fi)fi.onchange=function(){imgsAdd(fi.files);fi.value=""};
   if(g){g.oninput=gpick;g.onfocus=gpick;g.onkeydown=gkey;g.onblur=function(){setTimeout(function(){var l=$("twgl");if(l)l.hidden=true},180)}}
   save();if(t.value)simSoon()}
 function openComp(){if(S.view!=="feed"){go(feedUrl(),true);setTimeout(openComp,50);return}if(!me()){login();return}S.comp=true;renderComp();var c=$("twcomp");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){var t=$("twt");if(t)t.focus({preventScroll:true})},250)}
@@ -306,16 +307,45 @@ function sim(){var t=$("twt"),box=$("twsim");if(!t||!box||!sb)return;var w=slug(
   if(S.graSel)q=q.eq("gra",S.graSel);
   q.then(function(r){if(!r.data||!r.data.length){box.innerHTML="";return}
     box.innerHTML='<div class="twsim"><b>Czy chodzi Ci o któryś z tych wpisów?</b>'+r.data.map(function(x){return '<a href="'+wUrl(x)+'" target="_blank">'+esc(x.tytul)+' <span class="d">· '+odpN(x.odpowiedzi)+(x.rozwiazanie_id?' · ✓ rozwiązane':'')+'</span></a>'}).join("")+'</div>'},function(){})}
+// ---------- zdjęcia: przeglądarka zmniejsza (najwyżej 1600 px) i zapisuje jako WebP, funkcja „tawerna-zdjecie” wgrywa na R2 ----------
+var MAXZ=4;
+function imgsHtml(){return S.imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button>'+(x.err?'<i>!</i>':'')+'</span>'}).join("")}
+function imgsPaint(){var b=$("twimgs");if(b)b.innerHTML=imgsHtml();var l=document.querySelector(".twfile");if(l){l.firstChild.textContent="📷 Zdjęcia"+(S.imgs.length?" ("+S.imgs.length+"/4)":"");l.classList.toggle("off",S.imgs.length>=MAXZ);var f=$("twfile");if(f)f.disabled=S.imgs.length>=MAXZ}}
+function imgPrep(f){return new Promise(function(ok,no){if(!/^image\/(jpeg|png|webp)$/i.test(f.type||""))return no(new Error("„"+f.name+"” – wybierz JPG, PNG albo WebP."));if(f.size>25*1024*1024)return no(new Error("„"+f.name+"” jest za duże (najwyżej 25 MB)."));
+  (window.createImageBitmap?createImageBitmap(f):Promise.reject()).then(function(bm){var w=bm.width,h=bm.height,M=1600,k=Math.min(1,M/Math.max(w,h)),src=bm;
+    // zmniejszanie po połowie = ostrzejsze zdjęcie
+    while(Math.max(w,h)*k<Math.max(w,h)/2&&Math.max(w,h)>M*2){var c0=document.createElement("canvas");w=Math.round(w/2);h=Math.round(h/2);c0.width=w;c0.height=h;var x0=c0.getContext("2d");x0.imageSmoothingQuality="high";x0.drawImage(src,0,0,w,h);src=c0;k=Math.min(1,M/Math.max(w,h))}
+    var W=Math.round(w*k),H=Math.round(h*k),cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,W,H);if(bm.close)bm.close();
+    var typ="image/webp",u=cv.toDataURL(typ,.82);
+    if(u.indexOf("data:image/webp")!==0){var j=document.createElement("canvas");j.width=W;j.height=H;var y=j.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,W,H);y.drawImage(cv,0,0);typ="image/jpeg";u=j.toDataURL(typ,.85)}   // starsze Safari bez WebP
+    var dane=u.split(",")[1];ok({typ:typ,dane:dane,src:u,kb:Math.max(1,Math.round(dane.length*3/4/1024)),w:W,h:H})},function(){no(new Error("Nie udało się odczytać „"+f.name+"”."))})})}
+function imgsAdd(files){var a=[].slice.call(files||[]),e=$("twe"),miejsce=MAXZ-S.imgs.length;if(!a.length)return;
+  if(a.length>miejsce){if(e){e.textContent="Najwyżej "+MAXZ+" zdjęcia w jednym wpisie.";e.hidden=false}a=a.slice(0,miejsce)}
+  var b=$("twimgs");if(b)b.insertAdjacentHTML("beforeend",'<span class="twcnt" id="twprep">Przygotowuję zdjęcia…</span>');
+  a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(x){S.imgs.push(x)},function(err){if(e){e.textContent=err.message;e.hidden=false}})})},Promise.resolve()).then(imgsPaint)}
+function imgUpload(x){return sb.functions.invoke("tawerna-zdjecie",{body:{action:"wgraj",typ:x.typ,dane:x.dane}}).then(function(r){if(r.error){return(r.error.context&&r.error.context.json?r.error.context.json().catch(function(){return{}}):Promise.resolve({})).then(function(j){throw new Error(j&&j.error||r.error.message||"Błąd")})}
+  if(!r.data||!r.data.url)throw new Error(r.data&&r.data.error||"Brak adresu zdjęcia");return r.data.url})}
 function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=$("twy"),e=$("twe"),btn=$("twpub");
   var tytul=t.value.trim(),tresc=b.value.trim(),yv=y?y.value.trim():"",yid=yv?ytId(yv):"";
   function err(m){e.textContent=m;e.hidden=false}
   if(tytul.length<3)return err("Wpisz tytuł (co najmniej 3 znaki).");
   if(yv&&!yid)return err("To nie wygląda na link do filmu YouTube.");
   if(S.rz==="pomoc"&&tresc.length<10)return err("Opisz problem trochę dokładniej – łatwiej będzie pomóc.");
+  if(S.rz==="zrzuty"&&!S.imgs.length&&!yid)return err("Przy „Zrzutach” dodaj co najmniej jedno zdjęcie (📷 Zdjęcia).");
   e.hidden=true;btn.disabled=true;btn.textContent="Publikuję…";
-  sb.from("tawerna_wpisy").insert({rodzaj:S.rz,gra:S.graSel||null,tytul:tytul,tresc:tresc,yt:yid||null}).select().single().then(function(r){
-    if(r.error)throw r.error;store(dKey(),null);S.comp=false;S.graSel="";S.ytOn=false;GRYTOP=null;odswiez();toast("Wpis opublikowany!");go(wUrl(r.data),true)
+  // zdjęcia po kolei (już wgrane mają adres – ponowna próba nie wgrywa ich drugi raz)
+  S.imgs.reduce(function(p,x,i){return p.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+S.imgs.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve()).then(function(){btn.textContent="Publikuję…";
+  return sb.from("tawerna_wpisy").insert({rodzaj:S.rz,gra:S.graSel||null,tytul:tytul,tresc:tresc,yt:yid||null,zdjecia:S.imgs.map(function(x){return x.url})}).select().single()}).then(function(r){
+    if(r.error)throw r.error;store(dKey(),null);S.comp=false;S.graSel="";S.ytOn=false;S.imgs=[];GRYTOP=null;odswiez();toast("Wpis opublikowany!");go(wUrl(r.data),true)
   }).catch(function(x){btn.disabled=false;btn.textContent="Opublikuj";err("Nie udało się opublikować: "+plErr(x))})}
+// galeria we wpisie: 1 zdjęcie – duże, 2–4 – siatka; kliknięcie – powiększenie (strzałki, Esc)
+function galHtml(z){z=(z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);if(!z.length)return "";
+  return '<div class="twgal n'+z.length+'">'+z.map(function(u,i){return '<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>'}).join("")+'</div>'}
+function galOpen(btn){var g=btn.closest(".twgal"),a=[].slice.call(g.querySelectorAll("img")).map(function(i){return i.src}),i=+btn.getAttribute("data-gal"),o=document.createElement("div");o.className="twlb";o.setAttribute("role","dialog");o.setAttribute("aria-label","Zdjęcie");
+  function show(){o.innerHTML='<img src="'+esc(a[i])+'" alt="">'+(a.length>1?'<button type="button" class="p" aria-label="Poprzednie">‹</button><button type="button" class="n" aria-label="Następne">›</button><span>'+(i+1)+' / '+a.length+'</span>':'')+'<button type="button" class="x" aria-label="Zamknij">✕</button>'}
+  function end(){o.remove();document.removeEventListener("keydown",kd)}function kd(e){if(e.key==="Escape")end();else if(e.key==="ArrowLeft"&&a.length>1){i=(i+a.length-1)%a.length;show()}else if(e.key==="ArrowRight"&&a.length>1){i=(i+1)%a.length;show()}}
+  o.onclick=function(e){var t=e.target;if(t.classList.contains("p")){i=(i+a.length-1)%a.length;show()}else if(t.classList.contains("n")){i=(i+1)%a.length;show()}else if(t.tagName!=="IMG")end()};
+  document.addEventListener("keydown",kd);show();document.body.appendChild(o)}
 // po nowym wpisie automat od razu przygotowuje jego stronę dla Google (jak przy innych zmianach na stronie)
 function odswiez(){try{if(sb&&sb.functions)sb.functions.invoke("odswiez",{body:{}}).catch(function(){})}catch(e){}}
 
@@ -351,7 +381,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;var u=me(),mineW
   t.innerHTML=(w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+(w.gra?'<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc(graNazwa(w.gra))+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-    '<h1 data-tx="t">'+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx" data-tx="w">'+tx(w.tresc)+'</div>':'<div class="twtx" data-tx="w"></div>')+(w.yt?ytBox(w.yt):'')+
+    '<h1 data-tx="t">'+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx" data-tx="w">'+tx(w.tresc)+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+
     '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+'<button type="button" class="twab" data-act="kopiuj" data-u="'+wUrl(w)+'">'+IC.link+'Udostępnij</button>'+zapBtn(w.id)+
     (canEdit(w)?'<button type="button" class="twab" data-act="edw">'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
@@ -426,6 +456,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   var bz=t.closest("#twbn [data-act=zaloguj]");if(bz){e.preventDefault();login();return}
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){return}
   var yt=t.closest(".twyt");if(yt&&!yt.querySelector("iframe")){e.preventDefault();e.stopPropagation();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.getAttribute("data-yt")+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.title="Film YouTube";yt.innerHTML="";yt.appendChild(f);return}
+  var gi=t.closest(".twgi");if(gi){e.preventDefault();e.stopPropagation();galOpen(gi);return}
   var vb=t.closest(".twvb");if(vb){e.preventDefault();e.stopPropagation();doVote(vb);return}
   var nav=t.closest("[data-nav]");if(nav&&nav.closest("#tw,.twfab,#twbn")){e.preventDefault();e.stopPropagation();navTo(nav.getAttribute("data-nav"));return}
   var ptb=t.closest("[data-ptab]");if(ptb){S.ptab=ptb.getAttribute("data-ptab");history.replaceState({tw:1},"",feedUrl());document.querySelectorAll("[data-ptab]").forEach(function(b){b.classList.toggle("on",b===ptb)});$("twlist").innerHTML='<div class="twsk"></div>';profList();return}
@@ -438,12 +469,13 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   if(a&&a.closest(".twddm"))ddClose(null);
   if(a){var act=a.getAttribute("data-act"),id=+a.getAttribute("data-id");if(a.tagName==="A"&&act!=="kopiuj")e.preventDefault();
     switch(act){
+      case "imgx":S.imgs.splice(id,1);imgsPaint();return;
       case "dd":var m=a.nextSibling;ddClose(m);m.hidden=!m.hidden;a.setAttribute("aria-expanded",String(!m.hidden));return;
       case "zap":e.preventDefault();e.stopPropagation();toggleZap(id);return;
       case "obs":toggleObs(a.getAttribute("data-g"));return;
       case "obsdodaj":var ob=$("twobox");if(ob){ob.hidden=!ob.hidden;var oi=$("twog");if(!ob.hidden&&oi){oi.oninput=gpick;oi.onfocus=gpick;oi.onkeydown=gkey;oi.focus()}}return;
       case "nowy":openComp();return;case "zaloguj":login();return;case "wiecej":a.disabled=true;a.textContent="Wczytywanie…";loadMore(false);return;
-      case "anuluj":S.comp=false;renderComp();return;case "publikuj":publish();return;
+      case "anuluj":S.comp=false;S.imgs=[];renderComp();return;case "publikuj":publish();return;
       case "yt":S.ytOn=true;var d3={t:$("twt").value,b:$("twb").value,y:"",rz:S.rz};store(dKey(),d3);renderComp();setTimeout(function(){var y=$("twy");if(y)y.focus()},0);return;
       case "grax":S.graSel="";var d4={t:$("twt").value,b:$("twb").value,y:$("twy")?$("twy").value:"",rz:S.rz};store(dKey(),d4);renderComp();return;
       case "kopiuj":e.preventDefault();e.stopPropagation();kopiuj(a.getAttribute("data-u"));return;

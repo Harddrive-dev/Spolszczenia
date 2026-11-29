@@ -139,14 +139,14 @@ function tarcza(sp){
   return {html:'<button type="button" class="tz '+st[0]+'" aria-expanded="false" aria-controls="'+id+'">'+tzIk(st[0])+st[1]+' ›</button><div class="tzc" id="'+id+'">'+tresc+'</div>',stop:r.werdykt==="🔴"};
 }
 // okienko: na komputerze pod plakietką, na telefonie wysuwane od dołu; zamykanie ✕ / Esc / klik obok
-const TZJS='<script>(function(){var o=null,b=null,t=null;function k(e){if(e.key==="Escape")zamk(1)}'+
- 'function zamk(f){if(o){o.remove();o=null}if(t){t.remove();t=null}if(b){b.setAttribute("aria-expanded","false");if(f)b.focus();b=null}document.removeEventListener("keydown",k)}'+
+const TZJS='<script>(function(){var o=null,b=null,t=null,mysz=0;function k(e){if(e.key==="Escape")zamk(1)}'+
+ 'function zamk(f){if(o){o.remove();o=null}if(t){t.remove();t=null}if(b){b.setAttribute("aria-expanded","false");if(f&&!mysz)b.focus();b=null}document.removeEventListener("keydown",k)}'+
  'function otworz(x){var c=document.getElementById(x.getAttribute("aria-controls"));if(!c)return;b=x;b.setAttribute("aria-expanded","true");o=document.createElement("div");o.className="tzp";o.setAttribute("role","dialog");o.setAttribute("aria-label","Bezpieczeństwo pliku");o.innerHTML=\'<button type="button" class="tzx" aria-label="Zamknij">✕</button>\'+c.innerHTML;'+
  'if(innerWidth<600){o.classList.add("tzs");t=document.createElement("div");t.className="tzo";document.body.appendChild(t);document.body.appendChild(o)}else{var r=b.getBoundingClientRect();document.body.appendChild(o);o.style.left=Math.max(12,Math.min(r.left+scrollX-14,scrollX+innerWidth-o.offsetWidth-12))+"px";o.style.top=(r.bottom+scrollY+10)+"px"}'+
  'document.addEventListener("keydown",k);o.querySelector(".tzx").focus()}'+
  'document.addEventListener("click",function(e){var el=e.target,x=el.closest&&el.closest("button.tz[aria-controls]");'+
  'if(o){if(el.closest&&el.closest(".tzx")){zamk(1);return}if(el.closest&&el.closest(".tzp"))return;var by=b;zamk(0);if(!x||x===by)return}'+
- 'if(x)otworz(x)})})()</script>';
+ 'if(x){mysz=e.detail>0;otworz(x);if(mysz)o.querySelector(".tzx").blur()}})})()</script>';
 for(const g of games){
   const s=pslug(g);if(!s)continue;
   const key=g.id||s,url=SITE+"/gra/"+s+"/",plat=g.platform||"PC";

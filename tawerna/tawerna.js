@@ -466,6 +466,7 @@ var lastAuth=null;
 function onAuth(){var u=me(),k=(u?u.id:"")+"|"+(role()||""),uid=u?u.id:"";if(k===lastAuth)return;
   var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;
   renderLeft();renderBottom();meLoad().then(function(){renderBottom();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap")){S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
+  if(S.view==="feed"&&(S.tryb==="profil"||S.tryb==="pow"||S.tryb==="osoba")){renderFeed();return}
   if(S.view==="feed"){if(!S.comp||!uid)renderComp();if(first||prevUid===uid){if(S.rows.length)drawList()}else{S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}}
   else if(first||prevUid===uid){if(S.wpis)drawThread()}else renderThread()}
 document.addEventListener("gp-auth",onAuth);

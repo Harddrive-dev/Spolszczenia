@@ -319,3 +319,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twx2.on .twtool .twcnt{margin-left:0}
 .twpub[disabled]{opacity:.45;cursor:default;filter:none!important;transform:none!important}
 @media (max-width:760px){.twic.twrzb span{display:none}}
+/* pole „Dodaj szczegóły” – widoczne jak pozostałe pola (29.11) */
+.twtb{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:96px;transition:border-color .15s,box-shadow .15s}
+.twtb:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.twtb:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}

@@ -103,7 +103,7 @@ let SKAN={};
 {const kopia=path.join(OUT,"skan.json");
  try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/skan-wyniki.json",{signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;SKAN=(await r.json()).pliki||{};fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(kopia,JSON.stringify(SKAN)+"\n")}
  catch(e){try{SKAN=JSON.parse(fs.readFileSync(kopia,"utf8"))}catch(e2){SKAN={}}}}
-const skanKlucz=u=>{const v=String(u||"").match(/vetspolszczenia\.(?:pl|pages\.dev)\/projekt\.html\?id=([^&#\s]+)/i);if(v){let id=v[1];try{id=decodeURIComponent(id)}catch(e){}return "vet:"+id}return ""};
+const skanKlucz=u=>{const v=String(u||"").match(/vetspolszczenia\.(?:pl|pages\.dev)\/projekt\.html\?id=([^&#\s]+)/i);if(v){let id=v[1];try{id=decodeURIComponent(id)}catch(e){}return "vet:"+id}const b=String(u||"").match(/bazarowespolszczenia\.pl\/gra\/([^/?#\s]+)/i);if(b)return "bz:"+b[1].toLowerCase();return ""};
 const verNorm=v=>String(v||"").replace(",",".").replace(/^v/i,"").trim();
 // małe ikonki w okienku (zamiast emoji, które na Windows wyglądają inaczej niż reszta strony)
 const TZL={ok:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m7.8 12.3 2.7 2.7 5.6-5.8" fill="none" stroke="#1f1513" stroke-width="2.4"/>',

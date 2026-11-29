@@ -25686,7 +25686,20 @@
     "img": "https://cdn.grypopolsku.pl/okladki/call-of-duty-2-big-red-one-12c2ae14.webp",
     "opis": "Call of Duty 2: Big Red One to konsolowa strzelanka pierwszoosobowa (FPS) osadzona w realiach II wojny światowej, wyprodukowana przez studio Treyarch i wydana w listopadzie 2005 roku przez Activision. Gra ukazała się wyłącznie na konsole PlayStation 2, Xbox oraz GameCube (równolegle z wydaniem głównego Call of Duty 2 na PC i Xbox 360), stanowiąc jego samodzielną opowieść poboczną.",
     "instrPaczka": 1,
-    "upd": "2026-11-29"
+    "upd": "2026-11-29",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-2-big-red-one/1.webp?v=b4f055e5",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-2-big-red-one/1-miniatura.webp?v=ab156011"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-2-big-red-one/2.webp?v=97fab5c7",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-2-big-red-one/2-miniatura.webp?v=b4f53890"
+      }
+    ],
+    "zrzutyOd": [
+      "Harddrive"
+    ]
   },
   {
     "game": "MADiSON",

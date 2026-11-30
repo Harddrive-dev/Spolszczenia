@@ -807,7 +807,11 @@ header.hbar,.jes header.hbar,.hw header.hbar{display:grid;grid-template-columns:
 @media (hover:hover){.hbar .themes:hover .tb:not(.cur):not([data-t="halloween"]),.hwev .hbar .themes:hover .tb[data-t="halloween"]:not(.cur){display:inline-flex!important}}
 .hbar .themes .tb:not(.cur){box-shadow:0 6px 16px rgba(0,0,0,.35)}
 /* węższy ekran: menu w drugim rzędzie, przesuwane palcem */
-@media (max-width:1320px){header.hbar,.jes header.hbar,.hw header.hbar{grid-template-columns:1fr auto;row-gap:10px}.hbar .btns{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}.hbar .btns::-webkit-scrollbar{display:none}}
+/* dwa rzędy, gdy menu się nie mieści – klasę „dwa” dodaje skrypt (mierzy prawdziwą szerokość, czcionki i powiększenie), a na wąskich ekranach zawsze */
+header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1fr auto;row-gap:10px}.hbar.dwa .btns{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}.hbar.dwa .btns::-webkit-scrollbar{display:none}
+/* jeden rząd: podpis pod logo w dwóch linijkach (węższe logo = więcej miejsca na menu) */
+.hbar:not(.dwa) .hlogo{max-width:205px}.hbar:not(.dwa) .tag{white-space:normal;line-height:1.25;margin-top:3px}
+@media (max-width:900px){header.hbar,.jes header.hbar,.hw header.hbar{grid-template-columns:1fr auto;row-gap:10px}.hbar .btns{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}.hbar .btns::-webkit-scrollbar{display:none}}
 @media (max-width:560px){.hbar .tag{display:none}.hbar h1,.hbar .lh,.jes .hbar h1,.jes .hbar .lh,.hw .hbar h1,.hw .hbar .lh{font-size:22px}.hbar .unm{display:none}.hbar .ubtn{padding-right:2px}.hbar .hright,.hbar .uchip{gap:6px}.hbar .sbtn{padding:0 9px}.hbar .themes{width:36px;height:36px}.hbar .themes .tb{width:36px;height:36px}.jes .hbar #jlvs{display:none}}
 @media (max-width:560px){.hbar .ubtn:has(.uav svg) .unm{display:inline}.hbar .uchip:has(.uav svg) .sbtn{display:none}}
 </style>
@@ -3358,7 +3362,14 @@ function sync(){if(H.classList.contains("jes")){init();cv.resume();place();start
 var o=window.__setTheme;window.__setTheme=function(x){o(x);sync()};
 /* animacja startuje, gdy strona jest już gotowa (nie spowalnia ładowania) */if(window.requestIdleCallback)requestIdleCallback(sync,{timeout:1000});else setTimeout(sync,300)})();
 </script>
-<script>(function(){document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".hbar .themes .tb"),w=document.querySelector(".hbar .themes");if(!w)return;
+<script>(function(){var kol=0;function fit(){var h=document.querySelector("header.hbar");if(!h)return;var b=h.querySelector(".btns"),l=h.querySelector(".hlogo"),r=h.querySelector(".hright");if(!b)return;
+  h.classList.remove("dwa");var bb=b.getBoundingClientRect(),za=b.scrollWidth>b.clientWidth+2||(l&&l.scrollWidth>l.clientWidth+2)||(l&&l.getBoundingClientRect().right>bb.left+2)||(r&&bb.right>r.getBoundingClientRect().left+2);
+  if(za)h.classList.add("dwa")}
+  function plan(){if(kol)return;kol=requestAnimationFrame(function(){kol=0;fit()})}
+  window.__fitHbar=fit;addEventListener("resize",plan);
+  function start(){fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var r=document.querySelector("header.hbar .hright");if(r&&window.ResizeObserver)new ResizeObserver(plan).observe(r)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
+(function(){document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".hbar .themes .tb"),w=document.querySelector(".hbar .themes");if(!w)return;
   if(t&&t.classList.contains("cur")&&!w.classList.contains("open")){w.classList.add("open");return}w.classList.remove("open")})})();</script>
 </body>
 </html>

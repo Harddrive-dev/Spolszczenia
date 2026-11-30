@@ -367,3 +367,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twbr{display:none}
 /* telefon: ikonki w jednym rzędzie, „Anuluj” i „Opublikuj” w drugim, do prawej (29.11) */
 @media (max-width:480px){.twx2.on .twtool{flex-wrap:wrap;row-gap:8px}.twx2.on .twbr{display:block;flex-basis:100%;height:0}.twtool .twic{min-width:34px;padding:0 6px}}
+/* nick, poziom i ranga bliżej siebie (30.11) */
+.twau .ulv,.twau .modb,.twau .devb,.twau .opb{margin-left:-3px}
+.twau .ulv+.modb,.twau .ulv+.devb,.twau .ulv+.opb{margin-left:-4px}

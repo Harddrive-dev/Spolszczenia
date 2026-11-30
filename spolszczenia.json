@@ -25787,7 +25787,7 @@
     "tworcy": [
       "Harddrive"
     ],
-    "instr": "## Wymagania\n\n- Windows 10 lub 11 (64-bit)\n- port CoD3Recomp w wersji 0.5.0 (plik CoD3SP_s.exe z GitHuba: https://github.com/FrankHUN88453/CoD3Recomp)\n- własny obraz ISO wersji Xbox 360 „Call of Duty 3 (USA, Europe)”\n\n## Instalacja\n\n1. Zainstaluj i uruchom grę w CoD3Recomp. Przy pierwszym starcie port poprosi o obraz ISO i sam zainstaluje grę do folderu **game**.\n2. Zamknij grę.\n3. Rozpakuj archiwum ze spolszczeniem do folderu gry, czyli tam, gdzie jest **CoD3SP_s.exe** i folder **game**.\n4. W folderze **Spolszczenie** uruchom **Zainstaluj.bat** i poczekaj na komunikat „Spolszczenie zainstalowane”.\n5. W grze włącz w opcjach **NAPISY**, żeby widzieć tłumaczenie filmików i rozmów.\n\nJeśli Windows wyświetli „System Windows ochronił ten komputer”, kliknij „Więcej informacji”, a potem „Uruchom mimo to”.",
+    "instr": "## Instalacja\n\n1. Uruchom CoD3SP_s.exe (dwuklikiem, nie przeciągaj na niego pliku ISO). W kreatorze wybierz 1 (Fresh install), wskaż obraz ISO i folder, do którego port ma rozpakować grę.\n2. Zamknij grę.\n3. Rozpakuj archiwum ze spolszczeniem do folderu, w którym jest CoD3SP_s.exe. Gra może leżeć obok exe (foldery **sp**, **save**) albo w podfolderze **game**, bo instalator znajdzie ją w obu przypadkach.\n4. W folderze **Spolszczenie** uruchom **Zainstaluj.bat** i poczekaj na komunikat „Spolszczenie zainstalowane”.\n5. W opcjach gry włącz **NAPISY**, aby widzieć tłumaczenie filmików i rozmów.\n\nJeśli instalator nie znajdzie gry, sam poprosi o wskazanie folderu: tego, w którym jest plik default.xex i folder sp.",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-30"

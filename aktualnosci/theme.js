@@ -5,7 +5,7 @@
   var qa=location.search.match(/[?&]jesien=(\d)/),au=qa?qa[1]==="1":(m===11&&n>=3&&n<=30);
   window.__hwEvent=on;window.__auEvent=au;var cur=null;
   function store(){return localStorage}
-  function mark(){var b=document.querySelectorAll(".tb");for(var i=0;i<b.length;i++){var a=b[i].getAttribute("data-t")===(cur||"auto");b[i].className="tb"+(b[i].getAttribute("data-t")==="halloween"?" tb-hw":"")+(a?" on":"");b[i].setAttribute("aria-pressed",a?"true":"false")}}
+  function mark(){var b=document.querySelectorAll(".tb");for(var i=0;i<b.length;i++){var a=b[i].getAttribute("data-t")===(cur||"auto"),c=b[i].getAttribute("data-t")===(cur||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));b[i].className="tb"+(b[i].getAttribute("data-t")==="halloween"?" tb-hw":"")+(a?" on":"")+(c?" cur":"");b[i].setAttribute("aria-pressed",a?"true":"false")}}
   function apply(x){cur=x;h.classList.remove("hw");h.classList.remove("jes");h.removeAttribute("data-theme");
     if(x==="halloween")h.classList.add("hw");else if(x==="autumn")h.classList.add("jes");else if(x==="light"||x==="dark")h.setAttribute("data-theme",x);mark()}
   window.__setTheme=function(x){try{store().setItem("theme",x)}catch(e){}apply(x)};
@@ -16,3 +16,5 @@
   if(on){h.classList.add("hwev");var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Creepster&display=swap";document.head.appendChild(l)}
   if(au)h.classList.add("auev");
   apply(x)})();
+(function(){document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".hbar .themes .tb"),w=document.querySelector(".hbar .themes");if(!w)return;
+  if(t&&t.classList.contains("cur")&&!w.classList.contains("open")){w.classList.add("open");return}w.classList.remove("open")})})();

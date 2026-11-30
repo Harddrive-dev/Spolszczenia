@@ -45,8 +45,8 @@ function page({title,desc,url,main,image,ld,w,robots}){
   '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(desc)+'">\n'+
   (ld?'<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,"\\u003c")+'</script>\n':'')+
   '<link rel="stylesheet" href="/aktualnosci/news.css?v='+V.css+'"><link rel="stylesheet" href="/tawerna/tawerna.css?v='+V.tcss+'"><script src="/aktualnosci/theme.js?v='+V.theme+'"></script></head>\n'+
-  '<body data-page="tawerna"'+(w?' data-w="'+w+'"':'')+'>\n<div class="uchip" id="uchip"></div>\n'+THEMES_HTML+'\n<div class="wrap">\n'+
-  '<header><div class="lh"><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></div><p class="tag">Katalog fanowskich polskich wersji językowych gier</p>\n'+btns()+'</header>\n'+
+  '<body data-page="tawerna"'+(w?' data-w="'+w+'"':'')+'>\n<div class="wrap">\n'+
+  '<header class="hbar"><div class="hlogo"><div class="lh"><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></div><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>\n'+btns()+'<div class="hright"><div class="uchip" id="uchip"></div>'+THEMES_HTML+'</div></header>\n'+
   '<main class="main tw" id="tw">'+main+'</main>\n'+
   '<footer>Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/gra/">Wszystkie gry A–Z</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>\n</div>\n'+
   '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n</body></html>\n'}

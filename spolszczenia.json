@@ -25773,5 +25773,21 @@
     "opis": "The Last Gas Station to niezależna, dwuwymiarowa gra symulacyjna (typu life sim / zarządzanie) z elementami tajemnicy, stworzona i wydana przez studio Alawar w kwietniu 2026 roku. Produkcja łączy przytulną rozgrywkę polegającą na prowadzeniu biznesu z niepokojącą atmosferą po zapadnięciu zmroku.",
     "steam": 3690030,
     "upd": "2026-11-30"
+  },
+  {
+    "game": "Tales of the World: Narikiri Dungeon 3",
+    "platform": "Game Boy Advance",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-narikiri-dungeon-3",
+    "yt": "https://www.youtube.com/watch?v=ee1GFZsPZoQ",
+    "genre": "RPG",
+    "dodano": "2026-11-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/tales-of-the-world-narikiri-dungeon-3-1d6bf598.webp",
+    "opis": "Tales of the World: Narikiri Dungeon 3 to japońska gra fabularna z elementami strategii (S-RPG), stworzona przez studio Alfa System i wydana przez firmę Namco w styczniu 2005 roku wyłącznie na konsolę Game Boy Advance. Tytuł stanowi poboczną odsłonę (spin-off) popularnej serii Tales i łączy w sobie bohaterów z wielu głównych części cyklu.",
+    "upd": "2026-11-30"
   }
 ]

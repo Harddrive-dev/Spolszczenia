@@ -25789,5 +25789,20 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Call of Duty 3",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "GryPoPolsku",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/pc/call-of-duty-3/CoD3_Spolszczenie_v1.0.zip",
+    "genre": "Strzelanka",
+    "dodano": "2026-11-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/call-of-duty-3-7b75906d.webp",
+    "opis": "Call of Duty 3 to strzelanka pierwszoosobowa (FPS) osadzona w realiach II wojny światowej, wydana w listopadzie 2006 roku. Za jej stworzenie odpowiadało studio Treyarch (w przeciwieństwie do dwóch pierwszych części, nad którymi pracowało Infinity Ward).\n\nGra jest wyjątkowa na tle całej serii z jednego głównego powodu: nigdy nie ukazała się na komputery osobiste (PC). Została wydana wyłącznie na konsole (PlayStation 2, PlayStation 3, Xbox, Xbox 360 oraz Nintendo Wii).",
+    "upd": "2026-11-30"
   }
 ]

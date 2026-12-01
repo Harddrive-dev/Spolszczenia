@@ -302,3 +302,13 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 .swi .hbar .logo{position:relative;display:inline-block}
 .swi .hbar .logo::before{content:"";position:absolute;left:-9px;top:-26px;width:44px;height:33px;transform:rotate(-10deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f04650'/%3E%3Cstop offset='.55' stop-color='%23d1222c'/%3E%3Cstop offset='1' stop-color='%239c121b'/%3E%3C/linearGradient%3E%3CradialGradient id='w' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23dfe3e8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M7 33C8 20 17 8 31 6c8-1 15 3 19 10 2 4 3 8 2 12l-5 0c0-4-2-8-5-10-3-2-6-2-8 0-4 4-6 10-6 15z' fill='url(%23r)'/%3E%3Cpath d='M38 9c6 1 11 5 13 12l-4 1c-1-5-4-9-9-10z' fill='%23ffffff' opacity='.14'/%3E%3Cpath d='M28 33c0-5 2-11 6-15-6 2-10 8-11 15z' fill='%23000' opacity='.16'/%3E%3Cg stroke='rgba(0,0,0,.25)' stroke-width='1' fill='url(%23w)'%3E%3Cpath d='M3 34c0-3 3-5 6-4 1-3 5-3 7-1 2-2 6-2 8 0 2-2 6-2 8 0 3-1 6 1 6 4 0 3-2 5-5 5-1 3-5 3-7 1-2 2-6 2-8 0-2 2-6 2-8 0-3 1-6-1-6-4-1 0-1-1-1-1z'/%3E%3Ccircle cx='50' cy='31' r='6.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
 @media (max-width:560px){.swi header.hbar{padding-top:22px}.swi .hbar .logo::before{left:-7px;top:-20px;width:34px;height:25px}}
+/* przycisk „💬 Pogadaj w Tawernie” na stronie gry (1.12): dwie linijki – nazwa i liczba wpisów */
+.ngame .gb a.twz{flex-direction:column;line-height:1.15;gap:2px;padding:6px 18px}
+.ngame .gb a.twz small{font-size:11.5px;font-weight:600;opacity:.8}
+/* serduszko pod komentarzem (1.12, jak w Tawernie) */
+.act button.lkh{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;margin-left:-7px;border-radius:999px;transition:color .15s,background-color .15s}
+.act button.lkh:hover,.act button.lkh:focus-visible{color:#f91880;background:rgba(249,24,128,.12)}
+.act button.lkh.liked{color:#f91880;font-weight:700}
+.act button.lkh.liked svg{animation:lkh .3s ease-out}
+@keyframes lkh{40%{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.act button.lkh.liked svg{animation:none}}

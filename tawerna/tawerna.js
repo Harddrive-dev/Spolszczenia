@@ -197,7 +197,7 @@ function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}
 
 // ---------- powiadomienia w Tawernie ----------
 function renderPow(){var c=$("twc"),u=me();if(!c)return;
-  c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("pow")+'</span><div class="twgt"><h2>Powiadomienia</h2><span class="d">Odpowiedzi na Twoje wpisy oraz 👍 i odpowiedzi pod Twoimi komentarzami</span></div></div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
+  c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("pow")+'</span><div class="twgt"><h2>Powiadomienia</h2><span class="d">Odpowiedzi na Twoje wpisy oraz ❤️ i odpowiedzi pod Twoimi komentarzami</span></div></div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
   if(!u){$("twlist").innerHTML='<div class="twempty"><b>Zaloguj się</b>Powiadomienia widzi tylko właściciel konta.</div>';return}
   var sn=powSeen();
   Promise.all([twPowLoad(),sb.rpc("moje_powiadomienia",{p_ile:60}).then(function(r){return r.data||[]},function(){return []}),gryLoad()]).then(function(a){if(S.tryb!=="pow")return;var tw=a[0],km=a[1],items=[];
@@ -205,9 +205,9 @@ function renderPow(){var c=$("twc"),u=me();if(!c)return;
     var grp={};km.forEach(function(x){var t=new Date(x.created_at).getTime(),k=String(x.gra||""),href=/^news:/.test(k)?"/aktualnosci/"+k.slice(5)+"/#komentarz-"+x.kom_id:k?"/gra/"+encodeURIComponent(k)+"/#komentarz-"+x.kom_id:"#",gn=/^news:/.test(k)?"Aktualności":graNazwa(k);
       if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;if(t>o.t)o.t=t;return}o=grp[x.kom_id]={n:1,t:t,x:x,href:href,gn:gn};items.push(o);return}
       items.push({t:t,h:'<a class="twpw'+(sn&&t>sn?" nw":"")+'" href="'+href.replace("#komentarz-","#komentarze-c")+'"><span class="twpi">💬</span><span class="twpx"><span><b>'+esc(x.kto||"Gracz")+'</b> odpowiada na Twój komentarz</span><span class="twpq">„'+esc(String(x.tresc||"").replace(/\s+/g," ").slice(0,140))+'”</span><span class="d">'+esc(gn)+' · '+ago(x.created_at)+'</span></span></a>'})});
-    items.forEach(function(o){if(!o.h)o.h='<a class="twpw'+(sn&&o.t>sn?" nw":"")+'" href="'+o.href+'"><span class="twpi">👍</span><span class="twpx"><span>Twój komentarz '+(o.n>1?"dostał <b>"+o.n+" × 👍</b>":"dostał 👍")+'</span><span class="twpq">„'+esc(String(o.x.moj||"").replace(/\s+/g," ").slice(0,100))+'”</span><span class="d">'+esc(o.gn)+' · '+ago(new Date(o.t).toISOString())+'</span></span></a>'});
+    items.forEach(function(o){if(!o.h)o.h='<a class="twpw'+(sn&&o.t>sn?" nw":"")+'" href="'+o.href+'"><span class="twpi">❤️</span><span class="twpx"><span>Twój komentarz '+(o.n>1?"dostał <b>"+o.n+" × ❤️</b>":"dostał ❤️")+'</span><span class="twpq">„'+esc(String(o.x.moj||"").replace(/\s+/g," ").slice(0,100))+'”</span><span class="d">'+esc(o.gn)+' · '+ago(new Date(o.t).toISOString())+'</span></span></a>'});
     items.sort(function(a,b){return b.t-a.t});
-    $("twlist").innerHTML=items.length?'<div class="twbox twpwl">'+items.slice(0,80).map(function(o){return o.h}).join("")+'</div>':'<div class="twempty"><b>Na razie cisza</b>Tu zobaczysz odpowiedzi na swoje wpisy i 👍 pod komentarzami.</div>';
+    $("twlist").innerHTML=items.length?'<div class="twbox twpwl">'+items.slice(0,80).map(function(o){return o.h}).join("")+'</div>':'<div class="twempty"><b>Na razie cisza</b>Tu zobaczysz odpowiedzi na swoje wpisy i ❤️ pod komentarzami.</div>';
     // przeczytane: Tawerna (pamięć przeglądarki) + powiadomienia strony (jak po wejściu w profil)
     try{localStorage.setItem("tw.pw."+u.id,String(Date.now()))}catch(e){}ME.twn=0;ME.twSeen=Date.now();
     sb.rpc("tawerna_przeczytane").then(function(){},function(){});

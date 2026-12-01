@@ -68,7 +68,7 @@ async function steamCount(){var u=me();if(!u)return;try{var r=await sb.from("ste
 var LVM={};
 async function lvFetch(ids){ids=(ids||[]).filter(function(i){return i&&!(i in LVM)});if(!sb||!ids.length)return false;
   ids.forEach(function(i){LVM[i]=0});try{var r=await sb.rpc("poziomy",{p_ids:ids.slice(0,200)});if(r.error||!r.data)return false;r.data.forEach(function(x){LVM[x.user_id]=+x.poziom||1});return true}catch(e){return false}}
-// Nowe powiadomienia (👍 i odpowiedzi pod Twoimi komentarzami) – funkcja „powiad_nowe”; zerują się po wejściu na profil
+// Nowe powiadomienia (❤️ i odpowiedzi pod Twoimi komentarzami) – funkcja „powiad_nowe”; zerują się po wejściu na profil
 var POWN={u:null,n:0,m:0};
 // liczniki przy nicku zapamiętane w przeglądarce (wspólne ze stroną główną: „hdr.c”) – czerwona liczba od razu, w tle sprawdzamy zmiany
 function hdrC(id){try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");return c&&c.u===id?c:{u:id}}catch(e){return {u:id}}}
@@ -239,10 +239,12 @@ function initList(){
 // ---- komentarze ----
 var KEY="",armed=null,rows=[],likes=[],openT={},drafts={};
 function can(c){var u=me();return !!u&&(c.user_id===u.id||myRole==="mod"||myRole==="admin")}
+// serduszko pod komentarzem (1.12: zamiast 👍 – takie samo jak w Tawernie)
+var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"');
 function cHtml(c,rep,n){
   var u=me(),lk=likes.filter(function(l){return l.comment_id===c.id}),mine=!!u&&lk.some(function(l){return l.user_id===u.id});
   var tb=rep?'':'<button type="button" data-a="thread" data-i="'+c.id+'">'+(n?'Odpowiedzi ('+n+') '+(openT[c.id]?'▴':'▾'):'Odpowiedz')+'</button>';
-  return '<div class="cmt'+(rep?' rep':'')+'" data-id="'+c.id+'">'+av(c.avatar_url,c.author)+'<div class="cmain"><div class="cmeta"><b>'+(c.user_id?'<a class="cnick" href="/#/profil/'+esc(c.user_id)+'" title="Zobacz profil">'+esc(c.author)+'</a>':esc(c.author))+'</b>'+lvBadge(c.user_id)+(c.is_mod?'<span class="modb">'+(ROLM[c.user_id]==="admin"?"Admin":"Moderator")+'</span>':c.ranga?(c.ranga==="DEV"?'<span class="devb">DEV</span>':'<span class="opb">'+esc(c.ranga)+'</span>'):'')+' · '+esc(new Date(c.created_at).toLocaleString("pl-PL"))+'</div><div class="cbody">'+esc(c.body)+'</div><div class="act"><button type="button" data-a="like" data-i="'+c.id+'" class="'+(mine?'liked':'')+'">👍 '+lk.length+'</button>'+tb+(can(c)?'<button type="button" data-a="del" data-i="'+c.id+'">Usuń</button>':'')+'</div></div></div>'}
+  return '<div class="cmt'+(rep?' rep':'')+'" data-id="'+c.id+'">'+av(c.avatar_url,c.author)+'<div class="cmain"><div class="cmeta"><b>'+(c.user_id?'<a class="cnick" href="/#/profil/'+esc(c.user_id)+'" title="Zobacz profil">'+esc(c.author)+'</a>':esc(c.author))+'</b>'+lvBadge(c.user_id)+(c.is_mod?'<span class="modb">'+(ROLM[c.user_id]==="admin"?"Admin":"Moderator")+'</span>':c.ranga?(c.ranga==="DEV"?'<span class="devb">DEV</span>':'<span class="opb">'+esc(c.ranga)+'</span>'):'')+' · '+esc(new Date(c.created_at).toLocaleString("pl-PL"))+'</div><div class="cbody">'+esc(c.body)+'</div><div class="act"><button type="button" data-a="like" data-i="'+c.id+'" class="lkh'+(mine?' liked':'')+'" aria-pressed="'+!!mine+'" title="Lubię to">'+(mine?SERCE_ON:SERCE)+'<span>'+lk.length+'</span></button>'+tb+(can(c)?'<button type="button" data-a="del" data-i="'+c.id+'">Usuń</button>':'')+'</div></div></div>'}
 function threadHtml(c,reps){
   var form=me()?'<div class="rform"><textarea class="t" id="rb'+c.id+'" maxlength="1000" placeholder="Twoja odpowiedź…" style="min-height:60px"></textarea><p style="margin:6px 0 0"><button class="btn pri" type="button" data-a="rsend" data-i="'+c.id+'">Wyślij odpowiedź</button></p><p class="msg" id="rm'+c.id+'"></p></div>'
     :'<div class="rform"><p class="msg">Aby odpowiedzieć, <button class="linkb" type="button" data-a="login">zaloguj się</button>.</p></div>';

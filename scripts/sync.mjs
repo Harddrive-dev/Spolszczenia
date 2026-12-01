@@ -113,6 +113,11 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
  if(tw.length===1){if(pusty)g.author=tw[0]} // (22.11) jedna osoba wpisana ręcznie zostaje i pokazuje się jako „Twórca spolszczenia”
  else if(pusty)g.author=tw[0]+" i inni";
  else if(!/ i (inni|in\.)$/.test(au)&&!au.includes(",")&&!GRUPA_RE.test(au))g.author=au+" i inni"}
+// (1.12) Linki autorów w „Informacje o spolszczeniu” przy wszystkich ich grach (także przyszłych) – prośba właściciela.
+// Klucz = nick autora małymi literami (szukany w polu Autor i w Twórcach). Link dokładamy tylko, gdy go jeszcze nie ma.
+const AUTOR_LINKI={"na100procent":[{t:"▶️ Kanał YouTube autora",u:"https://www.youtube.com/@Na100procent"}]};
+for(const g of list){const kto=[g.author,...(Array.isArray(g.tworcy)?g.tworcy:[])].join(" | ").toLowerCase();
+ for(const [a,lk] of Object.entries(AUTOR_LINKI)){if(!kto.includes(a))continue;const L=Array.isArray(g.linki)?g.linki:[];for(const x of lk)if(!L.some(y=>y&&y.u===x.u)&&L.length<10)L.push(x);if(L.length)g.linki=L}}
 const after=JSON.stringify(list,null,2);
 if(after===before){console.log("Brak zmian");process.exit(0)}
 fs.writeFileSync("spolszczenia.json",after+"\n");fs.writeFileSync("katalog-czas.json",JSON.stringify({t:CZAS})+"\n");console.log("Zaktualizowano spolszczenia.json, wpisów:",list.length);

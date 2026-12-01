@@ -23430,7 +23430,11 @@
     "opis": "CarX Street to dynamiczna gra wyścigowa w otwartym świecie, skupiająca się na nielegalnych wyścigach ulicznych, drifcie oraz zaawansowanym tuningu samochodów.",
     "steam": 1114150,
     "upd": "2026-11-12",
-    "instrPaczka": 1
+    "instr": "CarX Street – spolszczenie V1.0_Vetix tymczasowo nie działa (błąd E3239-000)\n\nspolszczenie CarX Street przestało działać. Po jego instalacji gra pokazuje błąd „a loading error occurred… error code E3239-000” i nie da się grać.\n\nDlaczego?\nGra korzysta z zabezpieczenia EasyAntiCheat. Zostało ono zaktualizowane po stronie serwera, bez aktualizacji samej gry, i teraz blokuje każdą zmianę w plikach gry, także spolszczenie. Nie jest to błąd w Waszej instalacji ani w wersji gry. Oficjalny system modów (Warsztat Steam) też nie pozwala podmieniać tekstów, więc spolszczenia nie da się wydać jako moda.\n\nNie instalujcie V1.0_Vetix. Jeśli macie je zainstalowane, wróćcie do czystej gry:\n\n1. Jeśli ustawialiście automat (AUTOMAT_STEAM.bat): Steam → prawy przycisk na CarX Street → Właściwości → Ogólne → wyczyśćcie Opcje uruchamiania. Zróbcie to najpierw, bo inaczej automat przy starcie znowu wgra polskie pliki.\n2. Jeśli macie wersję z instalatorem: uruchomcie ODINSTALUJ.bat w folderze gry.\n3. W obu wersjach: Steam → prawy przycisk na CarX Street → Właściwości → Zainstalowane pliki → Sprawdź spójność plików gry.\n4. Usuńcie z folderu gry foldery SpolszczenieCarX i _SpolszczenieKopia.\n\nPo tych krokach gra uruchomi się normalnie, po angielsku.\n\nCo dalej?\nTłumaczenie jest kompletne i nie przepadło. Szukam sposobu na polską wersję zgodnego z zasadami gry, który nie naraża Waszych kont. Gdy coś się zmieni, dam znać tutaj.\n\nVetix – VetSpolszczenia",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-01"
+    }
   },
   {
     "game": "The Necromancer’s Tale",

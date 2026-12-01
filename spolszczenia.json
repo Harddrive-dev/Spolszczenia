@@ -4081,6 +4081,15 @@
     "tworcy": [
       "vigo",
       "Usiula"
+    ],
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/inkheart/1.webp?v=6873ed3d",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/inkheart/1-miniatura.webp?v=f766bbb0"
+      }
+    ],
+    "zrzutyOd": [
+      "Harddrive"
     ]
   },
   {
@@ -17788,21 +17797,22 @@
     "platform": "PC",
     "genre": "RPG",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 60,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=persona-5-strikers",
     "dodano": "2026-10-25",
-    "upd": "2026-11-25",
+    "upd": "2026-12-01",
     "img": "https://cdn.grypopolsku.pl/okladki/persona-5-strikers-c4242444.webp",
     "opis": "Złodzieje Widmowi ruszają w wakacyjną podróż po Japonii, ale wpadają w nową intrygę. Kontynuacja Persony 5 z dynamiczną walką z wieloma przeciwnikami.",
     "steam": 1382330,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-25"
+      "dzien": "2026-12-01"
     },
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "ukonczono": "2026-12-01"
   },
   {
     "game": "Pumpkin Jack",

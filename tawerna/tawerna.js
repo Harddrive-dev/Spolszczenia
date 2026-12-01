@@ -92,7 +92,10 @@ function powN(){return (ME.pn||0)+(ME.twn||0)}
 // „przeczytane do” – zapisane na koncie (tabela tawerna_seen), więc telefon i komputer wiedzą to samo; pamięć przeglądarki tylko jako zapas
 function powSeen(){var l=0;try{l=+localStorage.getItem("tw.pw."+(ME.u||""))||0}catch(e){}return Math.max(ME.twSeen||0,l)}
 // odpowiedzi innych osób na moje wpisy i moje odpowiedzi w Tawernie (to są powiadomienia Tawerny – bez nowych tabel)
+// powiadomienia Tawerny = odpowiedzi na moje wpisy + ❤️ pod moimi wpisami i odpowiedziami (1.12, z nickiem jak na X)
 function twPowLoad(){var u=me();if(!u||!sb)return Promise.resolve([]);
+  return Promise.all([twOdpLoad(),sb.rpc("tawerna_moje_serca",{p_ile:60}).then(function(r){return r.data||[]},function(){return []})]).then(function(a){return a[0].concat(a[1].map(function(x){x.serce=true;return x}))})}
+function twOdpLoad(){var u=me();if(!u||!sb)return Promise.resolve([]);
   return Promise.all([sb.from("tawerna_wpisy").select("id,tytul").eq("user_id",u.id).order("created_at",{ascending:false}).limit(300),sb.from("tawerna_odp").select("id,wpis_id").eq("user_id",u.id).order("created_at",{ascending:false}).limit(500)]).then(function(a){
     var w=a[0].data||[],o=a[1].data||[];if(!w.length&&!o.length)return [];var or=[];if(w.length)or.push("wpis_id.in.("+w.map(function(x){return x.id}).join(",")+")");if(o.length)or.push("parent_id.in.("+o.map(function(x){return x.id}).join(",")+")");
     var mojeO={};o.forEach(function(x){mojeO[x.id]=1});
@@ -197,11 +200,15 @@ function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}
 
 // ---------- powiadomienia w Tawernie ----------
 function renderPow(){var c=$("twc"),u=me();if(!c)return;
-  c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("pow")+'</span><div class="twgt"><h2>Powiadomienia</h2><span class="d">Odpowiedzi na Twoje wpisy oraz ❤️ i odpowiedzi pod Twoimi komentarzami</span></div></div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
+  c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("pow")+'</span><div class="twgt"><h2>Powiadomienia</h2><span class="d">Odpowiedzi i ❤️ pod Twoimi wpisami oraz pod Twoimi komentarzami</span></div></div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
   if(!u){$("twlist").innerHTML='<div class="twempty"><b>Zaloguj się</b>Powiadomienia widzi tylko właściciel konta.</div>';return}
   var sn=powSeen();
   Promise.all([twPowLoad(),sb.rpc("moje_powiadomienia",{p_ile:60}).then(function(r){return r.data||[]},function(){return []}),gryLoad()]).then(function(a){if(S.tryb!=="pow")return;var tw=a[0],km=a[1],items=[];
-    tw.forEach(function(x){var t=new Date(x.created_at).getTime();items.push({t:t,h:'<a class="twpw'+(sn&&t>sn?" nw":"")+'" href="'+wUrl(x.wpis)+'#odp-'+x.id+'">'+av(x.avatar_url,x.author)+'<span class="twpx"><span><b>'+esc(x.author||"Gracz")+'</b>'+badge(x)+' '+(x.naOdp?"odpowiada na Twoją odpowiedź w":"odpowiada na Twój wpis")+' <b>„'+esc(String(x.wpis.tytul).slice(0,80))+'”</b></span><span class="twpq">„'+esc(String(x.tresc).replace(/\s+/g," ").slice(0,140))+'”</span><span class="d">🍺 Tawerna · '+ago(x.created_at)+'</span></span></a>'})});
+    // ❤️: kilka serduszek pod tym samym wpisem / odpowiedzią = jedno powiadomienie „Ola.gra i 2 inne osoby dają ❤️ …”
+    var sg={};tw.forEach(function(x){if(!x.serce)return;var k=x.obiekt+x.obiekt_id,t=new Date(x.created_at).getTime(),g=sg[k];if(g){g.n++;if(t>g.t){g.t=t;g.x=x}return}sg[k]={t:t,n:1,x:x}});
+    Object.keys(sg).forEach(function(k){var g=sg[k],x=g.x,w={id:x.wpis_id,tytul:x.tytul||"wpis"},kto='<b>'+esc(x.author||"Gracz")+'</b>'+badge(x)+(g.n>1?' i <b>'+(g.n-1)+' '+(g.n-1===1?"inna osoba":(g.n-1)%10>=2&&(g.n-1)%10<=4&&((g.n-1)%100<10||(g.n-1)%100>=20)?"inne osoby":"innych osób")+'</b> dają':' daje');
+      items.push({t:g.t,h:'<a class="twpw'+(sn&&g.t>sn?" nw":"")+'" href="'+wUrl(w)+(x.obiekt==="o"?'#odp-'+x.obiekt_id:'')+'">'+av(x.avatar_url,x.author)+'<span class="twpx"><span>'+kto+' ❤️ '+(x.obiekt==="o"?'Twojej odpowiedzi w':'Twojemu wpisowi')+' <b>„'+esc(String(w.tytul).slice(0,80))+'”</b></span>'+(x.obiekt==="o"&&x.tresc?'<span class="twpq">„'+esc(String(x.tresc).replace(/\s+/g," ").slice(0,140))+'”</span>':'')+'<span class="d">❤️ Tawerna · '+ago(new Date(g.t).toISOString())+'</span></span></a>'})});
+    tw.forEach(function(x){if(x.serce)return;var t=new Date(x.created_at).getTime();items.push({t:t,h:'<a class="twpw'+(sn&&t>sn?" nw":"")+'" href="'+wUrl(x.wpis)+'#odp-'+x.id+'">'+av(x.avatar_url,x.author)+'<span class="twpx"><span><b>'+esc(x.author||"Gracz")+'</b>'+badge(x)+' '+(x.naOdp?"odpowiada na Twoją odpowiedź w":"odpowiada na Twój wpis")+' <b>„'+esc(String(x.wpis.tytul).slice(0,80))+'”</b></span><span class="twpq">„'+esc(String(x.tresc).replace(/\s+/g," ").slice(0,140))+'”</span><span class="d">🍺 Tawerna · '+ago(x.created_at)+'</span></span></a>'})});
     var grp={};km.forEach(function(x){var t=new Date(x.created_at).getTime(),k=String(x.gra||""),href=/^news:/.test(k)?"/aktualnosci/"+k.slice(5)+"/#komentarz-"+x.kom_id:k?"/gra/"+encodeURIComponent(k)+"/#komentarz-"+x.kom_id:"#",gn=/^news:/.test(k)?"Aktualności":graNazwa(k);
       if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;if(t>o.t)o.t=t;return}o=grp[x.kom_id]={n:1,t:t,x:x,href:href,gn:gn};items.push(o);return}
       items.push({t:t,h:'<a class="twpw'+(sn&&t>sn?" nw":"")+'" href="'+href.replace("#komentarz-","#komentarze-c")+'"><span class="twpi">💬</span><span class="twpx"><span><b>'+esc(x.kto||"Gracz")+'</b> odpowiada na Twój komentarz</span><span class="twpq">„'+esc(String(x.tresc||"").replace(/\s+/g," ").slice(0,140))+'”</span><span class="d">'+esc(gn)+' · '+ago(x.created_at)+'</span></span></a>'})});

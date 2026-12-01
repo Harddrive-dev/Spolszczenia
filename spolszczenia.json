@@ -19510,7 +19510,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7.1",
+    "ver": "1.9",
     "genre": "Akcja",
     "author": "Na100procent",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4931",
@@ -19522,10 +19522,10 @@
     ],
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-27"
+      "dzien": "2026-12-01"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-11-27"
+    "upd": "2026-12-01"
   },
   {
     "game": "Re-Volt",
@@ -25676,7 +25676,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
+    "ver": "1.13",
     "author": "Na100procent",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5014",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
@@ -25684,7 +25684,11 @@
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
     "opis": "GTA 2: Definitive Retro Edition to nieoficjalne, darmowe, fanowskie odświeżenie kultowej gry akcji Grand Theft Auto 2 z 1999 roku, przygotowane na PC przez polskiego moddera i opublikowane w listopadzie 2026 roku (m.in. za pośrednictwem społeczności Graj Po Polsku). Projekt powstał jako kontynuacja analogicznej inicjatywy odświeżającej pierwszą część serii (GTA 1: Definitive Retro Edition).",
-    "upd": "2026-11-28"
+    "upd": "2026-11-28",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-01"
+    }
   },
   {
     "game": "Dino Crisis 2",
@@ -25855,6 +25859,22 @@
     "img": "https://cdn.grypopolsku.pl/okladki/avowed-2fd51a54.webp",
     "opis": "Avowed to pierwszoosobowa gra akcji RPG w klimacie fantasy, stworzona przez studio Obsidian Entertainment i wydana przez Xbox Game Studios. Produkcja zadebiutowała w lutym 2025 roku na PC oraz Xbox Series X|S, a w lutym 2026 roku trafiła także na PlayStation 5.",
     "steam": 2457220,
+    "upd": "2026-12-01"
+  },
+  {
+    "game": "KULT: HERETIC KINGDOMS",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Na100procent",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50025#p50025",
+    "genre": "RPG",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/kult-heretic-kingdoms-2bd108e0.webp",
+    "opis": "Kult: Heretic Kingdoms (wydana w Ameryce Północnej także pod tytułem Heretic Kingdoms: The Inquisition) to izometryczna gra akcji RPG z 2004 roku, stworzona przez słowackie studio Games Farm. Produkcja wyróżnia się nietypowym światem dark fantasy pozbawionym bogów oraz oryginalnymi mechanikami rozwoju postaci i leczenia.",
+    "steam": 277650,
     "upd": "2026-12-01"
   }
 ]

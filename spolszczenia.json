@@ -25909,6 +25909,21 @@
     "upd": "2026-12-01"
   },
   {
+    "game": "MDK – Polish Edition",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.4",
+    "author": "Voxar",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=49963#p49963",
+    "genre": "RPG",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/pokemon-firered-b23ad467.webp",
+    "opis": "Pokémon FireRed to japońska gra fabularna (RPG) stworzona przez studio Game Freak i wydana przez Nintendo w 2004 roku na konsolę Game Boy Advance (wraz z bliźniaczą wersją Pokémon LeafGreen). Tytuł jest odświeżoną wersją (remakiem) klasycznej gry Pokémon Red z 1996 roku, wprowadzającą ulepszoną grafikę, nową zawartość fabularną oraz mechaniki z trzeciej generacji serii.",
+    "upd": "2026-12-01"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -25941,6 +25956,21 @@
     "dodano": "2026-12-01",
     "img": "https://cdn.grypopolsku.pl/okladki/pokemon-firered-b23ad467.webp",
     "opis": "Pokémon FireRed to japońska gra fabularna (RPG) stworzona przez studio Game Freak i wydana przez Nintendo w 2004 roku na konsolę Game Boy Advance (wraz z bliźniaczą wersją Pokémon LeafGreen). Tytuł jest odświeżoną wersją (remakiem) klasycznej gry Pokémon Red z 1996 roku, wprowadzającą ulepszoną grafikę, nową zawartość fabularną oraz mechaniki z trzeciej generacji serii.",
+    "upd": "2026-12-01"
+  },
+  {
+    "game": "Jeż Mgiełka 2 Kłujący Kosmos / Туманный Ёж 2 Колючий Космос",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Itami",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5029",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/jez-mgielka-2-klujacy-kosmos-2-b66df5d5.webp",
+    "opis": "Jeż Mgiełka 2: Kłujący Kosmos (oryg. Туманный ёж 2: Колючий космос) to gra przygodowa typu point-and-click (w rosyjskiej terminologii określana jako quest) z elementami edukacyjnymi i zręcznościowymi, skierowana głównie do młodszych odbiorców.",
     "upd": "2026-12-01"
   }
 ]

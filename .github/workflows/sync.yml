@@ -31,6 +31,8 @@ jobs:
           s="$CZEKAJ"; case "$s" in ''|*[!0-9]*) s=0;; esac; [ "$s" -gt 300 ] && s=300
           echo "Czekam $s s"; sleep "$s"
       - uses: actions/checkout@v4
+        with:
+          ref: main   # zawsze najnowszy stan (przy kilku przebiegach pod rząd – np. zatwierdzanie zgłoszeń – nie stan z chwili uruchomienia: inaczej podwójne ogłoszenia i duplikaty)
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -125,7 +127,7 @@ jobs:
             # Gdy w międzyczasie ktoś coś wgrał (np. zmiana kodu strony), dociągamy ją i próbujemy jeszcze raz (do 3 razy).
             # Przy sporze o ten sam plik wygrywa świeżo wygenerowana wersja automatu.
             for i in 1 2 3; do
-              if git push; then echo "PUSHED=1" >> "$GITHUB_ENV"; break; fi
+              if git push; then echo "PUSHED=1" >> "$GITHUB_ENV"; echo "PRE=$(git rev-parse HEAD~1)" >> "$GITHUB_ENV"; break; fi   # PRE = stan tuż przed naszym commitem (także po dociągnięciu cudzych zmian) – Discord ogłasza tylko to, co dodał ten przebieg
               [ "$i" = 3 ] && exit 1
               git pull --rebase -X theirs || { git rebase --abort; exit 1; }
             done

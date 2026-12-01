@@ -18,6 +18,9 @@ const opisCut=t=>{t=String(t||"").trim();const zd=c=>{const m=[...c.matchAll(/[.
   if(t.length>=480&&t.length<=500&&!/[.!?…)”"»]$/.test(t))return zd(t)||t;return t};
 const list=JSON.parse(fs.readFileSync("spolszczenia.json","utf8")),before=JSON.stringify(list,null,2);
 for(const g of list)if(g.status==="W toku")g.status="Beta";
+// (1.12) Bez duplikatów: ta sama gra na tę samą platformę tylko raz (zostaje pierwszy wpis). Duplikaty powstawały, gdy dwa przebiegi automatu
+// dodały tę samą grę, a git połączył obie zmiany. Klucz jak przy sprawdzaniu liczby gier: id || nazwa + platforma.
+{const wid=new Set();for(let i=0;i<list.length;i++){const k=keyOf(list[i])+"|"+(list[i].platform||"");if(wid.has(k)){console.log("Usunięto duplikat:",list[i].game,"(",list[i].platform,")");list.splice(i--,1)}else wid.add(k)}}
 const TYPES=["Napisy","Dubbing + napisy","Dubbing"],DUBST=["Gotowe","Beta","Testy"],EDIT=["status","ver","author","genre","link","prog"];
 const YT=u=>/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/.test(String(u||"").trim());
 const find=k=>list.find(g=>keyOf(g)===k);

@@ -1392,7 +1392,10 @@ function renderSide(){
   var oc=OST.map(function(x){return {x:x,g:gameByKey(x.gra)}}).filter(function(o){return o.g}).slice(0,3);
   ob.innerHTML='<h3>⭐ Ostatnio ocenione<a class="mall" href="#/oceny">Wszystkie →</a></h3>'+(oc.length?oc.map(function(o){var a=ocAutSp(o.g,o.x.sp);return '<a class="mitem" href="/gra/'+esc(keyOf(o.g))+'/">'+thumb(o.g)+'<span class="tx"><b>'+esc(o.g.game)+'</b><span>'+ocGwiazdki(o.x.ocena)+(a?' · '+esc(a):'')+'</span></span><span class="ago">'+esc(komAgo(o.x.kiedy))+'</span></a>'}).join(""):'<p class="mnote">Oceniaj spolszczenia w skali 1–5 gwiazdek na stronach gier. Tutaj pokażą się najnowsze oceny graczy.</p>');
 }
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-kseen]");if(a){komBase=new Date().toISOString();komSeen(komBase)}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-kseen]");if(a){komBase=new Date().toISOString();komSeen(komBase);if(CM&&me())sb.rpc("kom_przeczytane").then(function(){},function(){})}});
+// Zalogowani: „widziane do” zapisane też na koncie (kom_seen_at / kom_przeczytane) – przeczytane na telefonie gaśnie na komputerze i odwrotnie
+async function komSync(){if(!CM||!me())return;try{var r=await sb.rpc("kom_seen_at");if(r.error||!r.data||!me())return;var s=new Date(r.data).toISOString();if(s>(komSeen()||"")){komSeen(s);komBase=s;renderHome()}}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)komSync()});
 async function loadKom(){try{var r=await sb.from("comments").select("id,game_key,author,body,created_at").not("game_key","like","news:%").order("created_at",{ascending:false}).limit(30);if(r.error||!r.data)return;var zm=JSON.stringify(r.data)!==JSON.stringify(kom);kom=r.data;hC("kom",r.data);if(!komSeen()&&kom.length)komSeen(new Date().toISOString());if(zm)renderHome()}catch(e){}}
 async function loadWiesci(){try{var r=await sb.from("news").select("slug,title,category,created_at").eq("published",true).order("created_at",{ascending:false}).limit(3);if(r.error||!r.data)return;var zm=JSON.stringify(r.data)!==JSON.stringify(wiesci);wiesci=r.data;hC("wie",r.data);if(zm)renderHome()}catch(e){}}
 function rowBtn(g){return '<button class="mini rowmenu" type="button" data-rk="'+esc(keyOf(g))+'" aria-label="Więcej akcji" aria-haspopup="true">⋯</button>'}
@@ -1548,7 +1551,7 @@ function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");c.style.display="";se
   $("unm").textContent=n;box.innerHTML="";
   if(/^https:\/\//i.test(av)){var im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";im.onerror=function(){box.textContent=n.charAt(0).toUpperCase()};im.src=av;box.appendChild(im)}
   else box.textContent=n.charAt(0).toUpperCase();
-  if(typeof loadMyLv==="function"){loadMyLv(u.id);loadPowN();loadMsgN()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key&&!PRF.data)showProf("");
+  if(typeof loadMyLv==="function"){loadMyLv(u.id);loadPowN();loadMsgN();komSync()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key&&!PRF.data)showProf("");
   if(typeof steamUI==="function")steamUI()}
 function renderForm(){
   $("cform").innerHTML=me()?'<div class="cformrow">'+avHtml(myAvatar(),nick())+'<div class="cin"><div class="cwho">Komentujesz jako <b>'+esc(nick())+'</b></div><textarea id="cbody" rows="3" maxlength="1000" placeholder="Twój komentarz…" style="width:100%;margin-top:8px"></textarea><p class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn on" id="csend">Dodaj komentarz</button></p><p class="msg" id="cmsg"></p></div></div>':'<p class="msg">Aby komentować, musisz się zalogować.</p><button class="btn on" id="gologin">Zaloguj się</button>'}
@@ -2825,7 +2828,9 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 // 50 wiadomości dziennie, „Zablokuj”. Każdy widzi tylko swoje rozmowy.
 var WM={z:null,list:null,msgs:null,more:false,p:null,st:null,err:"",busy:false,usun:0},MSGN=0;
 async function loadMsgN(){if(!CM||!me()){MSGN=0;powUI();return}if(!MSGN){MSGN=hdrC("msg");powUI()}try{var r=await sb.rpc("wiadomosci_nowe");if(!r.error&&me()){MSGN=+r.data||0;hdrC("msg",MSGN)}}catch(e){}powUI()}
-setInterval(function(){if(!document.hidden&&me()){loadMsgN();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}},30000);
+// powiadomienia i wiadomości: co 30 s + od razu po powrocie do karty (przeczytane na innym urządzeniu znikają bez odświeżania)
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&me()){loadPowN();loadMsgN()}});
+setInterval(function(){if(!document.hidden&&me()){loadPowN();loadMsgN();komSync();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}},30000);
 function wmKiedy(t){var d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):pfDzien(t)}
 function wmAv(url,n,cl){return /^https:\/\//i.test(url||"")?'<span class="wmav '+(cl||"")+'" style="background:hsl('+avHue(n)+',70%,70%)"><img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">'+esc(String(n||"?").charAt(0).toUpperCase())+'</span>':'<span class="wmav '+(cl||"")+'" style="background:hsl('+avHue(n)+',70%,70%)">'+esc(String(n||"?").charAt(0).toUpperCase())+'</span>'}
 function wmListHtml(d){var L=WM.list;if(!L)return '<p class="msg"><span class="spn"></span>Wczytywanie…</p>';

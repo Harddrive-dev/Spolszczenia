@@ -72,6 +72,9 @@ async function lvFetch(ids){ids=(ids||[]).filter(function(i){return i&&!(i in LV
 var POWN={u:null,n:0,m:0};
 // liczniki przy nicku zapamiętane w przeglądarce (wspólne ze stroną główną: „hdr.c”) – czerwona liczba od razu, w tle sprawdzamy zmiany
 function hdrC(id){try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");return c&&c.u===id?c:{u:id}}catch(e){return {u:id}}}
+// liczniki przy nicku: po powrocie do karty i co minutę (przeczytane na telefonie gaśnie też na komputerze)
+document.addEventListener("visibilitychange",function(){var u=me();if(!document.hidden&&u)powFetch(u.id)});
+setInterval(function(){var u=me();if(!document.hidden&&u)powFetch(u.id)},60000);
 async function powFetch(id){var c=hdrC(id),p0=+c.pow||0,m0=+c.msg||0;POWN={u:id,n:p0,m:m0};try{var r=await Promise.all([sb.rpc("powiad_nowe"),sb.rpc("wiadomosci_nowe")]);if(me()&&me().id===id){if(!r[0].error)POWN.n=+r[0].data||0;if(!r[1].error)POWN.m=+r[1].data||0;
   c=hdrC(id);c.pow=POWN.n;c.msg=POWN.m;try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.n!==p0||POWN.m!==m0)renderUser()}}catch(e){}}
 // ADMIN zamiast „Moderator” przy komentarzach admina (rola z funkcji „profil”, pytamy tylko o autorów z is_mod)

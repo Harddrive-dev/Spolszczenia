@@ -113,7 +113,7 @@ function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return P
     renderLeft();paintMine();zglLicz();
     return twPowLoad().then(function(l){if(!me()||me().id!==uid)return;ME.tw=l;var sn=powSeen();ME.twn=sn?l.filter(function(x){return new Date(x.created_at).getTime()>sn}).length:Math.min(l.length,9);renderLeft();renderBottom()})},function(){})}
 // przyciski „Zapisz” i „Obserwuj grę” po wczytaniu moich danych / po kliknięciu
-function paintMine(){document.querySelectorAll("[data-act=zap]").forEach(function(b){var on=!!ME.zap[b.getAttribute("data-id")];b.classList.toggle("on",on);b.innerHTML=(on?IC.zapOn:IC.zap)+(on?"Zapisane":"Zapisz")});
+function paintMine(){document.querySelectorAll("[data-act=zap]").forEach(function(b){var on=!!ME.zap[b.getAttribute("data-id")];b.classList.toggle("on",on);b.innerHTML=(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span>';b.title=on?"Zapisane":"Zapisz na później"});
   document.querySelectorAll("[data-act=obs]").forEach(function(b){var on=ME.obs.indexOf(b.getAttribute("data-g"))>=0;b.classList.toggle("on",on);b.textContent=on?"✓ Obserwujesz":"Obserwuj grę"})}
 function zapBtn(id){var on=!!ME.zap[id];return '<button type="button" class="twab twzap'+(on?" on":"")+'" data-act="zap" data-id="'+id+'" title="'+(on?"Zapisane":"Zapisz na później")+'">'+(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span></button>'}
 function serBtn(kind,x,on){return '<button type="button" class="twab twser'+(on?" on":"")+'" data-act="serce" data-o="'+kind+'" data-id="'+x.id+'" aria-pressed="'+!!on+'" title="Lubię to">'+(on?IC.serceOn:IC.serce)+'<b>'+(+x.serca||0)+'</b></button>'}

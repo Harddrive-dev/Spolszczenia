@@ -19656,8 +19656,12 @@
     "author": "Na100procent",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4936",
     "dodano": "2026-10-22",
-    "img": "https://cdn.grypopolsku.pl/okladki/nox-d56796db.webp",
-    "opis": "Nox to fabularna gra akcji studia Westwood, wydana w 2000 roku. Jack Mower, zwykły chłopak z Ziemi, zostaje wciągnięty przez telewizor do magicznego świata Nox. Aby wrócić do domu, musi powstrzymać złą nekromantkę Hecubah. Gracz wybiera jedną z trzech klas – wojownika, czarodzieja lub przywoływacza – a każda ma własną kampanię."
+    "img": "https://cdn.grypopolsku.pl/okladki/nox-d7625bc6.webp",
+    "opis": "Nox to fabularna gra akcji studia Westwood, wydana w 2000 roku. Jack Mower, zwykły chłopak z Ziemi, zostaje wciągnięty przez telewizor do magicznego świata Nox. Aby wrócić do domu, musi powstrzymać złą nekromantkę Hecubah. Gracz wybiera jedną z trzech klas – wojownika, czarodzieja lub przywoływacza – a każda ma własną kampanię.",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-01"
+    }
   },
   {
     "game": "Saint Seiya: Ougon Densetsu Kanketsu Hen",
@@ -25829,6 +25833,22 @@
     "game": "Avowed",
     "platform": "PC",
     "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/avowed",
+    "genre": "RPG",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/avowed-2fd51a54.webp",
+    "opis": "Avowed to pierwszoosobowa gra akcji RPG w klimacie fantasy, stworzona przez studio Obsidian Entertainment i wydana przez Xbox Game Studios. Produkcja zadebiutowała w lutym 2025 roku na PC oraz Xbox Series X|S, a w lutym 2026 roku trafiła także na PlayStation 5.",
+    "steam": 2457220,
+    "upd": "2026-12-01"
+  },
+  {
+    "game": "KULT: HERETIC KINGDOMS",
+    "platform": "PC",
+    "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "1.0",
@@ -25909,34 +25929,18 @@
     }
   },
   {
-    "game": "MDK – Polish Edition",
-    "platform": "PC",
+    "game": "Pokémon FireRed",
+    "platform": "Game Boy Advance",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.0",
-    "author": "pleban23",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5039",
-    "genre": "Strzelanka",
-    "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/mdk-polish-edition-1df10c6e.webp",
-    "opis": "MDK to kultowa, trzecioosobowa strzelanka science-fiction z 1997 roku, stworzona przez studio Shiny Entertainment (twórców Earthworm Jim). Produkcja łączy szybką akcję z elementami platformowymi, zagadkami środowiskowymi oraz dużą dawką surrealistycznego humoru.",
-    "upd": "2026-12-01"
-  },
-  {
-    "game": "Deck of Ashes",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.1",
-    "author": "ghs",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5036",
+    "ver": "0.4",
+    "author": "Voxar",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=49963#p49963",
     "genre": "RPG",
     "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/deck-of-ashes-e7c135ec.webp",
-    "opis": "Deck of Ashes to mroczna gra przygodowa RPG z elementami roguelike oraz taktyczną walką karcianą (deckbuilder). Produkcja została stworzona przez niezależne studio AYGames i przenosi gracza do przeklętego świata fantasy, w którym grupa wyrzutków szuka odkupienia.",
-    "steam": 1016730,
+    "img": "https://cdn.grypopolsku.pl/okladki/pokemon-firered-b23ad467.webp",
+    "opis": "Pokémon FireRed to japońska gra fabularna (RPG) stworzona przez studio Game Freak i wydana przez Nintendo w 2004 roku na konsolę Game Boy Advance (wraz z bliźniaczą wersją Pokémon LeafGreen). Tytuł jest odświeżoną wersją (remakiem) klasycznej gry Pokémon Red z 1996 roku, wprowadzającą ulepszoną grafikę, nową zawartość fabularną oraz mechaniki z trzeciej generacji serii.",
     "upd": "2026-12-01"
   }
 ]

@@ -83,7 +83,8 @@ var TRYBD={szukaj:"",obs:"Wpisy o grach, które obserwujesz",czas:"Gry, o który
 // moje dane: obserwowane gry, zapisane wpisy, nowe powiadomienia
 var ME={u:null,obs:[],zap:{},pn:0,tw:[],twn:0};
 function powN(){return (ME.pn||0)+(ME.twn||0)}
-function powSeen(){try{return +localStorage.getItem("tw.pw."+(ME.u||""))||0}catch(e){return 0}}
+// „przeczytane do” – zapisane na koncie (tabela tawerna_seen), więc telefon i komputer wiedzą to samo; pamięć przeglądarki tylko jako zapas
+function powSeen(){var l=0;try{l=+localStorage.getItem("tw.pw."+(ME.u||""))||0}catch(e){}return Math.max(ME.twSeen||0,l)}
 // odpowiedzi innych osób na moje wpisy i moje odpowiedzi w Tawernie (to są powiadomienia Tawerny – bez nowych tabel)
 function twPowLoad(){var u=me();if(!u||!sb)return Promise.resolve([]);
   return Promise.all([sb.from("tawerna_wpisy").select("id,tytul").eq("user_id",u.id).order("created_at",{ascending:false}).limit(300),sb.from("tawerna_odp").select("id,wpis_id").eq("user_id",u.id).order("created_at",{ascending:false}).limit(500)]).then(function(a){
@@ -101,8 +102,8 @@ function readUrl(){var p=new URLSearchParams(location.search),m=location.pathnam
 function feedUrl(){var p=new URLSearchParams();if(S.tryb==="osoba")p.set("profil",S.prof);else if(S.tryb==="szukaj")p.set("szukaj",S.q||"");else if(S.tryb)p.set("widok",TRYB[S.tryb]);if((S.tryb==="osoba"||S.tryb==="profil")&&S.ptab!=="w")p.set("tab",S.ptab==="o"?"odpowiedzi":"zapisane");if(!S.tryb){if(S.sort!=="gorace")p.set("sort",S.sort);if(S.rodzaj)p.set("rodzaj",S.rodzaj);if(S.gra)p.set("gra",S.gra)}var q=p.toString();return "/tawerna/"+(q?"?"+q:"")}
 
 function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return Promise.resolve()}var uid=u.id;
-  return Promise.all([sb.from("tawerna_obserwuj").select("gra").order("created_at",{ascending:true}),sb.from("tawerna_zapisane").select("wpis_id"),sb.rpc("powiad_nowe")]).then(function(a){if(!me()||me().id!==uid)return;
-    ME={u:uid,obs:(a[0].data||[]).map(function(x){return x.gra}),zap:{},pn:+a[2].data||0,tw:[],twn:0};(a[1].data||[]).forEach(function(x){ME.zap[x.wpis_id]=1});
+  return Promise.all([sb.from("tawerna_obserwuj").select("gra").order("created_at",{ascending:true}),sb.from("tawerna_zapisane").select("wpis_id"),sb.rpc("powiad_nowe"),sb.rpc("tawerna_seen_at").then(function(r){return r},function(){return {}})]).then(function(a){if(!me()||me().id!==uid)return;
+    ME={u:uid,obs:(a[0].data||[]).map(function(x){return x.gra}),zap:{},pn:+a[2].data||0,tw:[],twn:0,twSeen:(a[3]&&a[3].data&&Date.parse(a[3].data))||0};(a[1].data||[]).forEach(function(x){ME.zap[x.wpis_id]=1});
     renderLeft();paintMine();zglLicz();
     return twPowLoad().then(function(l){if(!me()||me().id!==uid)return;ME.tw=l;var sn=powSeen();ME.twn=sn?l.filter(function(x){return new Date(x.created_at).getTime()>sn}).length:Math.min(l.length,9);renderLeft();renderBottom()})},function(){})}
 // przyciski „Zapisz” i „Obserwuj grę” po wczytaniu moich danych / po kliknięciu
@@ -188,7 +189,8 @@ function renderPow(){var c=$("twc"),u=me();if(!c)return;
     items.sort(function(a,b){return b.t-a.t});
     $("twlist").innerHTML=items.length?'<div class="twbox twpwl">'+items.slice(0,80).map(function(o){return o.h}).join("")+'</div>':'<div class="twempty"><b>Na razie cisza</b>Tu zobaczysz odpowiedzi na swoje wpisy i 👍 pod komentarzami.</div>';
     // przeczytane: Tawerna (pamięć przeglądarki) + powiadomienia strony (jak po wejściu w profil)
-    try{localStorage.setItem("tw.pw."+u.id,String(Date.now()))}catch(e){}ME.twn=0;
+    try{localStorage.setItem("tw.pw."+u.id,String(Date.now()))}catch(e){}ME.twn=0;ME.twSeen=Date.now();
+    sb.rpc("tawerna_przeczytane").then(function(){},function(){});
     sb.rpc("powiad_przeczytane").then(function(){ME.pn=0;renderLeft();renderBottom()},function(){});renderLeft();renderBottom()})}
 
 // ---------- zgłoszenia (tylko ADMIN i moderatorzy) ----------
@@ -642,4 +644,6 @@ document.addEventListener("gp-auth",onAuth);
 
 readUrl();route(false);
 if(G.ready)onAuth();   // sesja mogła się wczytać, zanim ten skrypt zaczął nasłuchiwać
+// powrót do karty po dłuższej chwili: odśwież liczniki powiadomień (przeczytane na innym urządzeniu znikają)
+(function(){var ost=Date.now();document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||!me()||Date.now()-ost<30000)return;ost=Date.now();meLoad()})})();
 })();

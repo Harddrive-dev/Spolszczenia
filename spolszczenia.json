@@ -25791,7 +25791,24 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-01"
-    }
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-3/1.webp?v=258a6b0d",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-3/1-miniatura.webp?v=6f8099c7"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-3/2.webp?v=0f3f69e3",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-3/2-miniatura.webp?v=4e1e1906"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-3/3.webp?v=4391f2b7",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-3/3-miniatura.webp?v=011d34da"
+      }
+    ],
+    "zrzutyOd": [
+      "Harddrive"
+    ]
   },
   {
     "game": "MADiSON",

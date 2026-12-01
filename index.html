@@ -1223,7 +1223,7 @@ function nwMeta(g){if(g.pl==='of'&&!g.link){var l=[];if(g.lore)l.push('LoreSpeak
 function featPills(f){var h='<span class="pill">'+esc(f.platform||"PC")+'</span>'+(f.genre?'<span class="pill gen">'+esc(f.genre)+'</span>':"");
   if(f.pl==="of")h+='<span class="pill ofi">Oficjalna PL</span>';
   else{if(f.type)h+='<span class="pill">'+esc(f.type)+'</span>';if(f.status&&hasSp(f))h+='<span class="pill '+cls(f.status)+'">'+esc(stText(f))+'</span>'}
-  if(hasLk(f))h+='<span class="pill lkp">🎙️ Polski lektor</span>';
+  // (1.12) bez plakietki „🎙️ Polski lektor” – niżej i tak jest wiersz „Polski lektor: …” z nazwą lektora
   if(dubPill(f))h+=dubPill(f);return h}
 function featMeta(f){var h="",au=authorsOf(f);
   if(f.pl==="of"&&!f.link)h+='<p class="fmeta">Polska wersja od wydawcy – w grze wystarczy wybrać język polski.</p>';

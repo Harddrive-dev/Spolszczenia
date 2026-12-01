@@ -19447,7 +19447,13 @@
     "img": "https://cdn.grypopolsku.pl/okladki/system-shock-2-25th-anniversary-remaster-00691b01.webp",
     "opis": "System Shock 2: 25th Anniversary Remaster (znany również jako Enhanced Edition) to kompletne odświeżenie kultowej arcydzieła gatunku Immersive Sim z 1999 roku, przygotowane przez Nightdive Studios na silniku KEX Engine.",
     "steam": 866570,
-    "upd": "2026-11-11"
+    "upd": "2026-11-11",
+    "linki": [
+      {
+        "t": "▶️ Kanał YouTube autora",
+        "u": "https://www.youtube.com/@Na100procent"
+      }
+    ]
   },
   {
     "game": "Silent Hill Origins",
@@ -19525,7 +19531,13 @@
       "dzien": "2026-12-01"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-01"
+    "upd": "2026-12-01",
+    "linki": [
+      {
+        "t": "▶️ Kanał YouTube autora",
+        "u": "https://www.youtube.com/@Na100procent"
+      }
+    ]
   },
   {
     "game": "Re-Volt",
@@ -19627,8 +19639,12 @@
         "dodano": "2026-10-25"
       }
     ],
-    "img": "https://cdn.grypopolsku.pl/okladki/stunt-gp-5909a15e.webp",
-    "opis": "Stunt GP to zręcznościowa gra wyścigowa studia Team17, wydana na PC i konsole na początku XXI wieku. Gracz ściga się zdalnie sterowanymi autkami po torach pełnych ramp, pętli i skoczni. Za efektowne akrobacje w powietrzu dostaje punkty i dodatkowe przyspieszenie. Zarobione pieniądze można wydawać na nowe i lepsze samochody."
+    "img": "https://cdn.grypopolsku.pl/okladki/stunt-gp-c49fb7f6.webp",
+    "opis": "Stunt GP to zręcznościowa gra wyścigowa studia Team17, wydana na PC i konsole na początku XXI wieku. Gracz ściga się zdalnie sterowanymi autkami po torach pełnych ramp, pętli i skoczni. Za efektowne akrobacje w powietrzu dostaje punkty i dodatkowe przyspieszenie. Zarobione pieniądze można wydawać na nowe i lepsze samochody.",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-01"
+    }
   },
   {
     "game": "NieR: Automata",
@@ -19661,7 +19677,13 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-01"
-    }
+    },
+    "linki": [
+      {
+        "t": "▶️ Kanał YouTube autora",
+        "u": "https://www.youtube.com/@Na100procent"
+      }
+    ]
   },
   {
     "game": "Saint Seiya: Ougon Densetsu Kanketsu Hen",
@@ -25692,7 +25714,13 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-01"
-    }
+    },
+    "linki": [
+      {
+        "t": "▶️ Kanał YouTube autora",
+        "u": "https://www.youtube.com/@Na100procent"
+      }
+    ]
   },
   {
     "game": "Dino Crisis 2",
@@ -25859,7 +25887,13 @@
     "img": "https://cdn.grypopolsku.pl/okladki/kult-heretic-kingdoms-2bd108e0.webp",
     "opis": "Kult: Heretic Kingdoms (wydana w Ameryce Północnej także pod tytułem Heretic Kingdoms: The Inquisition) to izometryczna gra akcji RPG z 2004 roku, stworzona przez słowackie studio Games Farm. Produkcja wyróżnia się nietypowym światem dark fantasy pozbawionym bogów oraz oryginalnymi mechanikami rozwoju postaci i leczenia.",
     "steam": 277650,
-    "upd": "2026-12-01"
+    "upd": "2026-12-01",
+    "linki": [
+      {
+        "t": "▶️ Kanał YouTube autora",
+        "u": "https://www.youtube.com/@Na100procent"
+      }
+    ]
   },
   {
     "game": "MDK – Polish Edition",

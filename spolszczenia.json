@@ -25980,5 +25980,39 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "The Mortuary Assistant",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-mortuary-assistant",
+    "genre": "Horror",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-mortuary-assistant-456755c9.webp",
+    "opis": "The Mortuary Assistant to pierwszoosobowy horror psychologiczny z elementami symulatora, stworzony przez niezależne studio DarkStone Digital (za projekt odpowiada głównie Brian Clarke) i wydany przez DreadXP w sierpniu 2022 roku. Gra zdobyła dużą popularność dzięki nietypowemu połączeniu realistycznych procedur zakładu pogrzebowego z nieprzewidywalnymi zjawiskami paranormalnymi.",
+    "steam": 1295920,
+    "instrPaczka": 1,
+    "upd": "2026-12-01"
+  },
+  {
+    "game": "Melvor Idle 2: A RuneScape Adventure",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=melvor-idle-2-a-runescape-adventure",
+    "genre": "RPG",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/melvor-idle-2-a-runescape-adventure-606a8a32.webp",
+    "opis": "Melvor Idle 2: A RuneScape Adventure to rozbudowana gra RPG typu idle (inkrementalna) stworzona przez niezależne studio Games by Malcs i wydana przez firmę Jagex. Produkcja zadebiutowała we wczesnym dostępie (Early Access) na platformie Steam 17 listopada 2026 roku i stanowi bezpośrednią kontynuację popularnego Melvor Idle z 2021 roku oraz oficjalny spin-off kultowego uniwersum RuneScape.",
+    "steam": 3218350,
+    "instrPaczka": 1,
+    "upd": "2026-12-01"
   }
 ]

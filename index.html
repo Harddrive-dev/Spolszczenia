@@ -804,7 +804,7 @@ header.hbar,.jes header.hbar,.hw header.hbar{display:grid;grid-template-columns:
 .hbar .themes .tb.cur{order:-1}
 .hbar .themes .tb::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:10px}
 .hbar .themes:not(.open) .tb:not(.cur){display:none!important}
-@media (hover:hover){.hbar .themes:hover .tb:not(.cur):not([data-t="halloween"]),.hwev .hbar .themes:hover .tb[data-t="halloween"]:not(.cur){display:inline-flex!important}}
+@media (hover:hover){.hbar .themes:hover .tb:not(.cur):not([data-t="halloween"]):not([data-t="autumn"]):not([data-t="xmas"]),.hwev .hbar .themes:hover .tb[data-t="halloween"]:not(.cur),.auev .hbar .themes:hover .tb[data-t="autumn"]:not(.cur),.swev .hbar .themes:hover .tb[data-t="xmas"]:not(.cur){display:inline-flex!important}}
 .hbar .themes .tb:not(.cur){box-shadow:0 6px 16px rgba(0,0,0,.35)}
 /* węższy ekran: menu w drugim rzędzie, przesuwane palcem */
 /* dwa rzędy, gdy menu się nie mieści – klasę „dwa” dodaje skrypt (mierzy prawdziwą szerokość, czcionki i powiększenie), a na wąskich ekranach zawsze */
@@ -814,25 +814,42 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 @media (max-width:900px){header.hbar,.jes header.hbar,.hw header.hbar{grid-template-columns:1fr auto;row-gap:10px}.hbar .btns{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}.hbar .btns::-webkit-scrollbar{display:none}}
 @media (max-width:560px){.hbar .tag{display:none}.hbar h1,.hbar .lh,.jes .hbar h1,.jes .hbar .lh,.hw .hbar h1,.hw .hbar .lh{font-size:22px}.hbar .unm{display:none}.hbar .ubtn{padding-right:2px}.hbar .hright,.hbar .uchip{gap:6px}.hbar .sbtn{padding:0 9px}.hbar .themes{width:36px;height:36px}.hbar .themes .tb{width:36px;height:36px}.jes .hbar #jlvs{display:none}}
 @media (max-width:560px){.hbar .ubtn:has(.uav svg) .unm{display:inline}.hbar .uchip:has(.uav svg) .sbtn{display:none}}
+/* === Motyw świąteczny „Czerwone święta” (1.12–6.01): bordo i złoto, laska cukrowa pod nagłówkiem, czapka Mikołaja na „G” === */
+.tb[data-t="xmas"]{background:#36141a;display:none}
+.swev .tb[data-t="xmas"]{display:inline-flex}
+:root.swi,:root.swi[data-theme="light"],:root.swi[data-theme="dark"]{--bg:#240c10;--surface:#36141a;--text:#fff3ea;--muted:#dcb7ad;--line:#57232b;--accent:#f2c14e;--ok:#7ccf98;--warn:#f2c14e;--bad:#b89a96;--pur:#c99bff;--blue:#7cc4ff;--onacc:#2a1500;color-scheme:dark}
+:root.swi #month{--accent:#f2c14e;--bg:#240c10}
+:root.swi .rndb{--rc:#f2c14e}
+.swi body{position:relative;background:radial-gradient(ellipse 60% 420px at 20% 0,rgba(242,193,78,.14),rgba(36,12,16,0) 70%) no-repeat,var(--bg)}
+.swi .wrap{position:relative;z-index:1}
+.swi .btn,.swi .fbtn,.swi .fbadge,.swi .pill,.swi .lkb,.swi .chip{border-radius:999px}
+.swi .btns .btn{color:#ffe3a3;font-weight:600}
+.swi header.hbar{position:relative;padding-top:28px;border-bottom:0}
+.swi header.hbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:7px;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(-45deg,#e0303b 0 9px,#fff6ee 9px 18px);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.swi .hbar .logo{position:relative;display:inline-block}
+.swi .hbar .logo::before{content:"";position:absolute;left:-9px;top:-26px;width:44px;height:33px;transform:rotate(-10deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f04650'/%3E%3Cstop offset='.55' stop-color='%23d1222c'/%3E%3Cstop offset='1' stop-color='%239c121b'/%3E%3C/linearGradient%3E%3CradialGradient id='w' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23dfe3e8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M7 33C8 20 17 8 31 6c8-1 15 3 19 10 2 4 3 8 2 12l-5 0c0-4-2-8-5-10-3-2-6-2-8 0-4 4-6 10-6 15z' fill='url(%23r)'/%3E%3Cpath d='M38 9c6 1 11 5 13 12l-4 1c-1-5-4-9-9-10z' fill='%23ffffff' opacity='.14'/%3E%3Cpath d='M28 33c0-5 2-11 6-15-6 2-10 8-11 15z' fill='%23000' opacity='.16'/%3E%3Cg stroke='rgba(0,0,0,.25)' stroke-width='1' fill='url(%23w)'%3E%3Cpath d='M3 34c0-3 3-5 6-4 1-3 5-3 7-1 2-2 6-2 8 0 2-2 6-2 8 0 3-1 6 1 6 4 0 3-2 5-5 5-1 3-5 3-7 1-2 2-6 2-8 0-2 2-6 2-8 0-3 1-6-1-6-4-1 0-1-1-1-1z'/%3E%3Ccircle cx='50' cy='31' r='6.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+@media (max-width:560px){.swi header.hbar{padding-top:22px}.swi .hbar .logo::before{left:-7px;top:-20px;width:34px;height:25px}}
 </style>
 <script>
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
-// Jesień (jeż pod jabłonią) jest domyślna 3–30.11 (podgląd: ?jesien=1, wyłączenie: ?jesien=0). Przycisk liścia w prawym górnym rogu przełącza motyw.
+// Jesień (jeż pod jabłonią) jest domyślna 3–30.11 (podgląd: ?jesien=1, wyłączenie: ?jesien=0), Święta (czapka Mikołaja) 1.12–6.01 (podgląd: ?swieta=1, wyłączenie: ?swieta=0).
+// Przycisk w prawym górnym rogu przełącza motyw.
 (function(){var d=new Date(),m=d.getMonth()+1,n=d.getDate(),h=document.documentElement;
   var q=location.search.match(/[?&]halloween=(\d)/),on=q?q[1]==="1":((m===10&&n>=24)||(m===11&&n<=2));
   var qa=location.search.match(/[?&]jesien=(\d)/),au=qa?qa[1]==="1":(m===11&&n>=3&&n<=30);
-  window.__hwEvent=on;window.__auEvent=au;var cur=null;
+  var qs=location.search.match(/[?&]swieta=(\d)/),sw=qs?qs[1]==="1":(m===12||(m===1&&n<=6));
+  window.__hwEvent=on;window.__auEvent=au;window.__swEvent=sw;var cur=null;
   function store(){return localStorage}
   function mark(){var b=document.querySelectorAll(".tb");for(var i=0;i<b.length;i++){var a=b[i].getAttribute("data-t")===(cur||"auto"),c=b[i].getAttribute("data-t")===(cur||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));b[i].className="tb"+(b[i].getAttribute("data-t")==="halloween"?" tb-hw":"")+(a?" on":"")+(c?" cur":"");b[i].setAttribute("aria-pressed",a?"true":"false")}}
-  function apply(x){cur=x;h.classList.remove("hw");h.classList.remove("jes");h.removeAttribute("data-theme");
-    if(x==="halloween")h.classList.add("hw");else if(x==="autumn")h.classList.add("jes");else if(x==="light"||x==="dark")h.setAttribute("data-theme",x);mark()}
+  function apply(x){cur=x;h.classList.remove("hw");h.classList.remove("jes");h.classList.remove("swi");h.removeAttribute("data-theme");
+    if(x==="halloween")h.classList.add("hw");else if(x==="autumn")h.classList.add("jes");else if(x==="xmas")h.classList.add("swi");else if(x==="light"||x==="dark")h.setAttribute("data-theme",x);mark()}
   window.__setTheme=function(x){try{store().setItem("theme",x)}catch(e){}apply(x)};
   window.__markTheme=mark;
   var x=null;try{x=store().getItem("theme")}catch(e){}
-  if(!on&&x==="halloween")x=null;if(!au&&x==="autumn")x=null;
-  if(!x)x=on?"halloween":(au?"autumn":null);
+  if(!on&&x==="halloween")x=null;if(!au&&x==="autumn")x=null;if(!sw&&x==="xmas")x=null;
+  if(!x)x=on?"halloween":(au?"autumn":(sw?"xmas":null));
   if(on){h.classList.add("hwev");var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Creepster&display=swap";document.head.appendChild(l)}
-  if(au)h.classList.add("auev");
+  if(au)h.classList.add("auev");if(sw)h.classList.add("swev");
   apply(x)})();
 </script>
 </head>
@@ -855,6 +872,7 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
   <button type="button" class="tb" data-t="dark" aria-label="Motyw ciemny (brązowy)" title="Ciemny"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="#d9b88a"/></svg></button>
   <button type="button" class="tb tb-hw" data-t="halloween" aria-label="Motyw Halloween" title="Halloween"><svg width="24" height="22" viewBox="0 0 72 64" aria-hidden="true"><path d="M36 14c-3-6-1-10 4-12" stroke="#7cc14a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="38" rx="18" ry="22" fill="#e8730c"/><ellipse cx="50" cy="38" rx="18" ry="22" fill="#e8730c"/><ellipse cx="36" cy="38" rx="16" ry="24" fill="#ff8a1f"/><path d="M24 34l6 6-9 1zM48 34l-6 6 9 1z" fill="#ffe27a"/></svg></button>
   <button type="button" class="tb" data-t="autumn" aria-label="Motyw jesienny" title="Jesień"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4.5 4.2-7 8.8-3.6 14.2.9 1.4 2 2.5 3.6 3.8 1.6-1.3 2.7-2.4 3.6-3.8C18.9 10.8 16.5 6.2 12 2z" fill="#e8742a"/><path d="M12 7v15M12 12.5l-3-2.5M12 15.5l3.2-2.6" stroke="#7a2e10" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></button>
+  <button type="button" class="tb" data-t="xmas" aria-label="Motyw świąteczny" title="Święta"><svg width="24" height="20" viewBox="0 0 60 44" aria-hidden="true"><defs><linearGradient id="swr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04650"/><stop offset=".55" stop-color="#d1222c"/><stop offset="1" stop-color="#9c121b"/></linearGradient><radialGradient id="sww" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe3e8"/></radialGradient></defs><path d="M7 33C8 20 17 8 31 6c8-1 15 3 19 10 2 4 3 8 2 12l-5 0c0-4-2-8-5-10-3-2-6-2-8 0-4 4-6 10-6 15z" fill="url(#swr)"/><path d="M38 9c6 1 11 5 13 12l-4 1c-1-5-4-9-9-10z" fill="#ffffff" opacity=".14"/><path d="M28 33c0-5 2-11 6-15-6 2-10 8-11 15z" fill="#000" opacity=".16"/><g stroke="rgba(0,0,0,.25)" stroke-width="1" fill="url(#sww)"><path d="M3 34c0-3 3-5 6-4 1-3 5-3 7-1 2-2 6-2 8 0 2-2 6-2 8 0 3-1 6 1 6 4 0 3-2 5-5 5-1 3-5 3-7 1-2 2-6 2-8 0-2 2-6 2-8 0-3 1-6-1-6-4-1 0-1-1-1-1z"/><circle cx="50" cy="31" r="6.2"/></g></svg></button>
 </div></div>
 </header>
 

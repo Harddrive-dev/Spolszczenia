@@ -277,7 +277,7 @@ header.hbar,.jes header.hbar,.hw header.hbar{display:grid;grid-template-columns:
 .hbar .themes .tb.cur{order:-1}
 .hbar .themes .tb::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:10px}
 .hbar .themes:not(.open) .tb:not(.cur){display:none!important}
-@media (hover:hover){.hbar .themes:hover .tb:not(.cur):not([data-t="halloween"]),.hwev .hbar .themes:hover .tb[data-t="halloween"]:not(.cur){display:inline-flex!important}}
+@media (hover:hover){.hbar .themes:hover .tb:not(.cur):not([data-t="halloween"]):not([data-t="autumn"]):not([data-t="xmas"]),.hwev .hbar .themes:hover .tb[data-t="halloween"]:not(.cur),.auev .hbar .themes:hover .tb[data-t="autumn"]:not(.cur),.swev .hbar .themes:hover .tb[data-t="xmas"]:not(.cur){display:inline-flex!important}}
 .hbar .themes .tb:not(.cur){box-shadow:0 6px 16px rgba(0,0,0,.35)}
 /* węższy ekran: menu w drugim rzędzie, przesuwane palcem */
 /* dwa rzędy, gdy menu się nie mieści – klasę „dwa” dodaje skrypt (mierzy prawdziwą szerokość, czcionki i powiększenie), a na wąskich ekranach zawsze */
@@ -287,3 +287,18 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 @media (max-width:900px){header.hbar,.jes header.hbar,.hw header.hbar{grid-template-columns:1fr auto;row-gap:10px}.hbar .btns{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}.hbar .btns::-webkit-scrollbar{display:none}}
 @media (max-width:560px){.hbar .tag{display:none}.hbar h1,.hbar .lh,.jes .hbar h1,.jes .hbar .lh,.hw .hbar h1,.hw .hbar .lh{font-size:22px}.hbar .unm{display:none}.hbar .ubtn{padding-right:2px}.hbar .hright,.hbar .uchip{gap:6px}.hbar .sbtn{padding:0 9px}.hbar .themes{width:36px;height:36px}.hbar .themes .tb{width:36px;height:36px}.jes .hbar #jlvs{display:none}}
 @media (max-width:560px){.hbar .ubtn:has(.uav svg) .unm{display:inline}.hbar .uchip:has(.uav svg) .sbtn{display:none}}
+/* === Motyw świąteczny „Czerwone święta” (1.12–6.01): bordo i złoto, laska cukrowa pod nagłówkiem, czapka Mikołaja na „G” === */
+.tb[data-t="xmas"]{background:#36141a;display:none}
+.swev .tb[data-t="xmas"]{display:inline-flex}
+:root.swi,:root.swi[data-theme="light"],:root.swi[data-theme="dark"]{--bg:#240c10;--surface:#36141a;--text:#fff3ea;--muted:#dcb7ad;--line:#57232b;--accent:#f2c14e;--ok:#7ccf98;--warn:#f2c14e;--bad:#b89a96;--pur:#c99bff;--blue:#7cc4ff;--onacc:#2a1500;color-scheme:dark}
+:root.swi #month{--accent:#f2c14e;--bg:#240c10}
+:root.swi .rndb{--rc:#f2c14e}
+.swi body{position:relative;background:radial-gradient(ellipse 60% 420px at 20% 0,rgba(242,193,78,.14),rgba(36,12,16,0) 70%) no-repeat,var(--bg)}
+.swi .wrap{position:relative;z-index:1}
+.swi .btn,.swi .fbtn,.swi .fbadge,.swi .pill,.swi .lkb,.swi .chip{border-radius:999px}
+.swi .btns .btn{color:#ffe3a3;font-weight:600}
+.swi header.hbar{position:relative;padding-top:28px;border-bottom:0}
+.swi header.hbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:7px;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(-45deg,#e0303b 0 9px,#fff6ee 9px 18px);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.swi .hbar .logo{position:relative;display:inline-block}
+.swi .hbar .logo::before{content:"";position:absolute;left:-9px;top:-26px;width:44px;height:33px;transform:rotate(-10deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f04650'/%3E%3Cstop offset='.55' stop-color='%23d1222c'/%3E%3Cstop offset='1' stop-color='%239c121b'/%3E%3C/linearGradient%3E%3CradialGradient id='w' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23dfe3e8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M7 33C8 20 17 8 31 6c8-1 15 3 19 10 2 4 3 8 2 12l-5 0c0-4-2-8-5-10-3-2-6-2-8 0-4 4-6 10-6 15z' fill='url(%23r)'/%3E%3Cpath d='M38 9c6 1 11 5 13 12l-4 1c-1-5-4-9-9-10z' fill='%23ffffff' opacity='.14'/%3E%3Cpath d='M28 33c0-5 2-11 6-15-6 2-10 8-11 15z' fill='%23000' opacity='.16'/%3E%3Cg stroke='rgba(0,0,0,.25)' stroke-width='1' fill='url(%23w)'%3E%3Cpath d='M3 34c0-3 3-5 6-4 1-3 5-3 7-1 2-2 6-2 8 0 2-2 6-2 8 0 3-1 6 1 6 4 0 3-2 5-5 5-1 3-5 3-7 1-2 2-6 2-8 0-2 2-6 2-8 0-3 1-6-1-6-4-1 0-1-1-1-1z'/%3E%3Ccircle cx='50' cy='31' r='6.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+@media (max-width:560px){.swi header.hbar{padding-top:22px}.swi .hbar .logo::before{left:-7px;top:-20px;width:34px;height:25px}}

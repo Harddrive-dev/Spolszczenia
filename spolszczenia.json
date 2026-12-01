@@ -25840,5 +25840,21 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Avowed",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/avowed",
+    "genre": "RPG",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/avowed-2fd51a54.webp",
+    "opis": "Avowed to pierwszoosobowa gra akcji RPG w klimacie fantasy, stworzona przez studio Obsidian Entertainment i wydana przez Xbox Game Studios. Produkcja zadebiutowała w lutym 2025 roku na PC oraz Xbox Series X|S, a w lutym 2026 roku trafiła także na PlayStation 5.",
+    "steam": 2457220,
+    "upd": "2026-12-01"
   }
 ]

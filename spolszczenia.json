@@ -25893,22 +25893,6 @@
     "upd": "2026-12-01"
   },
   {
-    "game": "KULT: HERETIC KINGDOMS",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "Na100procent",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50025#p50025",
-    "genre": "RPG",
-    "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/kult-heretic-kingdoms-2bd108e0.webp",
-    "opis": "Kult: Heretic Kingdoms (wydana w Ameryce Północnej także pod tytułem Heretic Kingdoms: The Inquisition) to izometryczna gra akcji RPG z 2004 roku, stworzona przez słowackie studio Games Farm. Produkcja wyróżnia się nietypowym światem dark fantasy pozbawionym bogów oraz oryginalnymi mechanikami rozwoju postaci i leczenia.",
-    "steam": 277650,
-    "upd": "2026-12-01"
-  },
-  {
     "game": "Pokémon FireRed",
     "platform": "Game Boy Advance",
     "type": "Napisy",
@@ -25921,6 +25905,21 @@
     "dodano": "2026-12-01",
     "img": "https://cdn.grypopolsku.pl/okladki/pokemon-firered-b23ad467.webp",
     "opis": "Pokémon FireRed to japońska gra fabularna (RPG) stworzona przez studio Game Freak i wydana przez Nintendo w 2004 roku na konsolę Game Boy Advance (wraz z bliźniaczą wersją Pokémon LeafGreen). Tytuł jest odświeżoną wersją (remakiem) klasycznej gry Pokémon Red z 1996 roku, wprowadzającą ulepszoną grafikę, nową zawartość fabularną oraz mechaniki z trzeciej generacji serii.",
+    "upd": "2026-12-01"
+  },
+  {
+    "game": "Jeż Mgiełka 2 Kłujący Kosmos / Туманный Ёж 2 Колючий Космос",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Itami",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5029",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/jez-mgielka-2-klujacy-kosmos-2-b66df5d5.webp",
+    "opis": "Jeż Mgiełka 2: Kłujący Kosmos (oryg. Туманный ёж 2: Колючий космос) to gra przygodowa typu point-and-click (w rosyjskiej terminologii określana jako quest) z elementami edukacyjnymi i zręcznościowymi, skierowana głównie do młodszych odbiorców.",
     "upd": "2026-12-01"
   },
   {
@@ -25942,35 +25941,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Jeż Mgiełka 2 Kłujący Kosmos / Туманный Ёж 2 Колючий Космос",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "Itami",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5029",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/jez-mgielka-2-klujacy-kosmos-2-b66df5d5.webp",
-    "opis": "Jeż Mgiełka 2: Kłujący Kosmos (oryg. Туманный ёж 2: Колючий космос) to gra przygodowa typu point-and-click (w rosyjskiej terminologii określana jako quest) z elementami edukacyjnymi i zręcznościowymi, skierowana głównie do młodszych odbiorców.",
-    "upd": "2026-12-01"
-  },
-  {
-    "game": "Jeż Mgiełka 2 Kłujący Kosmos / Туманный Ёж 2 Колючий Космос",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "Itami",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5029",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/jez-mgielka-2-klujacy-kosmos-2-b66df5d5.webp",
-    "opis": "Jeż Mgiełka 2: Kłujący Kosmos (oryg. Туманный ёж 2: Колючий космос) to gra przygodowa typu point-and-click (w rosyjskiej terminologii określana jako quest) z elementami edukacyjnymi i zręcznościowymi, skierowana głównie do młodszych odbiorców.",
-    "upd": "2026-12-01"
   }
 ]

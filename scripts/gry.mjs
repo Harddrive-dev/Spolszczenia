@@ -106,6 +106,11 @@ let SKAN={};
 {const kopia=path.join(OUT,"skan.json");
  try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/skan-wyniki.json",{signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;SKAN=(await r.json()).pliki||{};fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(kopia,JSON.stringify(SKAN)+"\n")}
  catch(e){try{SKAN=JSON.parse(fs.readFileSync(kopia,"utf8"))}catch(e2){SKAN={}}}}
+// (2.12) wyniki z programu na komputerze właściciela (Kopia i skaner spolszczeń: ClamAV + Microsoft Defender) – skan-pc.json w tym samym repozytorium
+let SKANPC={};
+{const kopia=path.join(OUT,"skan-pc.json");
+ try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/skan-pc.json",{signal:AbortSignal.timeout(15000)});if(r.status===404){SKANPC={}}else{if(!r.ok)throw 0;SKANPC=(await r.json()).pliki||{}}fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(kopia,JSON.stringify(SKANPC)+"\n")}
+ catch(e){try{SKANPC=JSON.parse(fs.readFileSync(kopia,"utf8"))}catch(e2){SKANPC={}}}}
 const skanKlucz=u=>{const v=String(u||"").match(/vetspolszczenia\.(?:pl|pages\.dev)\/projekt\.html\?id=([^&#\s]+)/i);if(v){let id=v[1];try{id=decodeURIComponent(id)}catch(e){}return "vet:"+id}const b=String(u||"").match(/bazarowespolszczenia\.pl\/gra\/([^/?#\s]+)/i);if(b)return "bz:"+b[1].toLowerCase();return u?"u:"+crypto.createHash("sha1").update(String(u).trim()).digest("hex").slice(0,12):""};
 // 1.12: ile wpisów w Tawernie ma każda gra – przycisk „💬 Pogadaj w Tawernie” na stronie gry (klucz gry w Tawernie = adres strony gry)
 let TWN={};
@@ -129,8 +134,14 @@ const TZZN={ok:"m8.6 12.2 2.4 2.4 4.5-4.8",uw:"M12 8v4.6M12 16h.01",zl:"m9.5 9.5
 const tzIk=k=>'<svg class="tzi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.5 3.5 4.8v6.4c0 5.2 3.6 9.6 8.5 11.3 4.9-1.7 8.5-6.1 8.5-11.3V4.8z" fill="currentColor"/><path d="M12 4 6 6.4v4.8c0 3.8 2.6 7 6 8.3" fill="#fff" fill-opacity=".22"/><path d="'+TZZN[k]+'" fill="none" stroke="#1f1513" stroke-width="2.6"/></svg>';
 // plakietka 🛡️ przy spolszczeniu + ukryta treść okienka; zwraca też, czy wstrzymać przycisk „Pobierz” (🔴)
 function tarcza(sp){
-  const r=SKAN[skanKlucz(sp.link)];
-  const aktualny=r&&!r.blad&&r.werdykt&&(!r.wersja||!sp.ver||sp.ver==="—"||verNorm(r.wersja)===verNorm(sp.ver));
+  const k=skanKlucz(sp.link);
+  const akt=x=>x&&!x.blad&&x.werdykt&&x.werdykt!=="✗"&&(!x.wersja||!sp.ver||sp.ver==="—"||verNorm(x.wersja)===verNorm(sp.ver));
+  // (2.12) chmura (ClamAV + czujnik) i komputer właściciela (ClamAV + Microsoft Defender + czujnik): gorszy wynik wygrywa
+  const rc=akt(SKAN[k])?SKAN[k]:null,rp=akt(SKANPC[k])?SKANPC[k]:null,ZLE={"🔴":3,"🟡":2,"🟢":1};
+  const r=rc||rp?{...(rp||{}),...(rc||{}),werdykt:[rc&&rc.werdykt,rp&&rp.werdykt].filter(Boolean).sort((a,b)=>(ZLE[b]||0)-(ZLE[a]||0))[0],
+    clam:(rc&&rc.clam)||(rp&&rp.clam),defender:rp&&rp.defender,czujnik:(rc&&rc.czujnik)||(rp&&rp.czujnik),
+    sprawdzono:[rc&&rc.sprawdzono,rp&&rp.sprawdzono].filter(Boolean).sort().pop()}:null;
+  const aktualny=!!r;
   const id="tz"+(++tzN);
   if(!aktualny){
     return {html:'<button type="button" class="tz nn" aria-expanded="false" aria-controls="'+id+'">'+tzIk("nn")+'Nie sprawdzone automatycznie · jak sprawdzić? ›</button><div class="tzc" id="'+id+'"><h3><span class="tzh nn">'+tzIk("nn")+'</span>Bezpieczeństwo pliku</h3><p style="margin:0">Tego pliku nie sprawdzamy automatycznie (np. leży na stronie wymagającej logowania albo w folderze).</p>'+VT_PODP+'</div>',stop:false};
@@ -140,6 +151,8 @@ function tarcza(sp){
   const li=[];
   const c=r.clam||{};
   li.push(c.wynik==="czysty"?tzL("ok")+"<span><b>Antywirus ClamAV</b> – brak zagrożeń</span>":c.wynik==="ZAGROŻENIE"?tzL("zl")+"<span><b>Antywirus ClamAV</b> – wykrył: "+esc(c.nazwa||"zagrożenie")+"</span>":tzL("info")+"<span><b>Antywirus ClamAV</b> – nie udało się sprawdzić</span>");
+  const df=r.defender;
+  if(df)li.push(df.wynik==="czysty"?tzL("ok")+"<span><b>Antywirus Microsoft Defender</b> – brak zagrożeń</span>":df.wynik==="ZAGROŻENIE"?(df.lagodne?tzL("uw")+"<span><b>Antywirus Microsoft Defender</b> – ostrzeżenie: "+esc(df.nazwa||"?")+" (przy łatkach gier to często fałszywy alarm)</span>":tzL("zl")+"<span><b>Antywirus Microsoft Defender</b> – wykrył: "+esc(df.nazwa||"zagrożenie")+"</span>"):tzL("info")+"<span><b>Antywirus Microsoft Defender</b> – nie udało się sprawdzić</span>");
   if(r.mb&&r.mb.wynik==="ZNANY WIRUS")li.push(tzL("zl")+"<span><b>Baza złośliwych plików</b> – plik jest znany jako: "+esc(r.mb.nazwa||"wirus")+"</span>");
   li.push(red.length?tzL("zl")+"<span><b>Skrypty instalacyjne</b> – "+red.map(z=>esc(z.opis)).join("; ")+"</span>":yel.length?tzL("uw")+"<span><b>Skrypty instalacyjne</b> – "+yel.map(z=>esc(z.opis)).join("; ")+"</span>":tzL("ok")+"<span><b>Skrypty instalacyjne</b> – nic podejrzanego</span>");
   if((czy.opis||[]).length)li.push(tzL("info")+"<span><b>W paczce / co robi:</b> "+czy.opis.map(esc).join("; ")+"</span>");

@@ -405,6 +405,7 @@ function renderProfil(){var c=$("twc"),u=me();if(!c)return;
       sb.from("tawerna_wpisy").select("id",{count:"exact",head:true}).eq("user_id",id),sb.from("tawerna_odp").select("id").eq("user_id",id).limit(1000),lvLoad([id])]).then(function(a){if(PROF.id!==id)return;
     PROF.d=a[0]||{};var oid=(a[3].data||[]).map(function(x){return x.id});PROF.n={w:a[2].count||0,o:oid.length,r:PROF.n&&PROF.n.r!=null&&oid.length?PROF.n.r:null};
     if(a[1]&&typeof a[1].url==="string")PROF.av=a[1].url||"";
+    else if(PROF.d.avatar)PROF.av=PROF.d.avatar;   // (2.12) bez własnego zdjęcia – zdjęcie z konta (Google/Discord), jak w czacie i przy odpowiedziach
     var done=function(){var h=$("twph");if(PROF.av!==undefined)pavSet(id,PROF.av);if(PROF.id!==id)return;put(h,head());pm("tw.pf",id,{u:me()&&me().id===id?1:0,d:PROF.d,n:PROF.n,nick:PROF.nick},30);document.title=(PROF.d.nick||"Profil")+" – Tawerna – GryPoPolsku.pl"};
     if(PROF.av===undefined){sb.from("tawerna_wpisy").select("avatar_url,author").eq("user_id",id).order("created_at",{ascending:false}).limit(1).then(function(r){var x=r.data&&r.data[0];if(x){PROF.av=x.avatar_url;PROF.nick=x.author}done()},function(){})}
     if(oid.length)sb.from("tawerna_wpisy").select("id",{count:"exact",head:true}).in("rozwiazanie_id",oid).then(function(r){PROF.n.r=r.count||0;done()},function(){});else PROF.n.r=0;
@@ -666,7 +667,12 @@ function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),t
   btn.disabled=true;btn.textContent="Wysyłam…";
   sb.from("tawerna_odp").insert({wpis_id:S.wid,parent_id:p,tresc:v}).select().single().then(function(r){if(r.error)throw r.error;
     store("tw.r."+u.id+"."+S.wid+"."+(p||0),null);S.odp.push(r.data);S.wpis.odpowiedzi=S.odp.length;lvLoad([u.id]).then(function(){drawThread();var el=$("odp-"+r.data.id);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("hl")}})
-  }).catch(function(x){btn.disabled=false;btn.textContent="Odpowiedz";e.textContent="Nie udało się wysłać: "+plErr(x);e.hidden=false})}
+  }).catch(function(x){btn.disabled=false;btn.textContent="Odpowiedz";
+    // (2.12) odpowiedź, na którą odpowiadasz, została w międzyczasie usunięta (np. autor ją poprawił, usuwając i pisząc od nowa):
+    // tekst przenosimy do pola na górze, wątek wczytujemy na nowo
+    if(p&&/parent_id_fkey|foreign key/i.test(String(x&&x.message||x))){store("tw.r."+u.id+"."+S.wid+".0",v);store("tw.r."+u.id+"."+S.wid+"."+p,null);
+      toast("Ta odpowiedź została przed chwilą usunięta albo zmieniona. Twój tekst jest w polu na górze – możesz wysłać go jeszcze raz.",true);renderThread();return}
+    e.textContent="Nie udało się wysłać: "+plErr(x);e.hidden=false})}
 
 // ---------- okienko (zamiast okienek przeglądarki) ----------
 function dialog(title,text,opts){return new Promise(function(res){var o=document.createElement("div");o.className="twov";

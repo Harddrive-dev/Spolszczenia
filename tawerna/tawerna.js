@@ -614,7 +614,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   function one(o,rep){var sol=o.id===w.rozwiazanie_id;
     return '<div class="twa'+(rep?" rep":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
       '<div class="twau">'+autor(o)+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-      '<div class="twtx" data-tx="o'+o.id+'">'+tx(o.tresc)+'</div>'+
+      '<div class="twtx" data-tx="o'+o.id+'">'+tx(o.tresc)+'</div>'+galHtml(o.zdjecia)+   // (2.12) zdjęcia w odpowiedzi
       '<div class="twact">'+pill("o",o,S.mojeG["o"+o.id])+serBtn("o",o,S.mojeS["o"+o.id])+'<button type="button" class="twab" data-act="odpodp" data-id="'+o.id+'">'+IC.odp+'Odpowiedz</button>'+
       (canSol?'<button type="button" class="twab'+(sol?" ok":"")+'" data-act="rozw" data-id="'+o.id+'">'+IC.ok+(sol?"Cofnij rozwiązanie":"To rozwiązanie")+'</button>':'')+
       dd((canEdit(o)?'<button type="button" data-act="edo" data-id="'+o.id+'">'+IC.ed+'Edytuj</button><button type="button" data-act="delo" data-id="'+o.id+'">'+IC.del+'Usuń</button>':'')+
@@ -650,22 +650,33 @@ function replyFormX(box,parent){var u=me(),w=S.wpis||{};
     komu=parent?((S.odp||[]).find(function(o){return o.id===parent})||{}).author:w.author,dis=d.trim()?'':' disabled';
   if(parent)box.className="twrf twbox twrfx twrfx-z";
   box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k"><span>Odpowiadasz <b>'+esc(komu||"autorowi")+'</b></span></div>'+
-    '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea></div>'+
+    '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><div class="twimgin twrfi"></div></div>'+
     (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
-    '<div class="twrfx-t"><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+
+    '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+
+    '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button></span>'+
     (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
     '<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'"'+dis+'>Odpowiedz</button></div></div>';
   var ta=box.querySelector("textarea"),bt=box.querySelectorAll('[data-act="wyslij"]');
   function rosnij(){var h0=ta.offsetHeight;ta.style.height="auto";var h=Math.min(Math.max(ta.scrollHeight+2,box.classList.contains("on")?72:0),400);ta.style.height=h0+"px";void ta.offsetHeight;ta.style.height=h+"px"}   // płynnie z obecnej wysokości
-  function stan(){var ok=!!ta.value.trim();bt.forEach(function(b){b.disabled=!ok})}
+  box._imgs=[];var fi=box.querySelector(".twrfz input"),gal=box.querySelector(".twrfi"),er=box.querySelector(".twerr");
+  function stan(){var ok=!!ta.value.trim()||box._imgs.length>0;bt.forEach(function(b){b.disabled=!ok})}
+  // (2.12) zdjęcia w odpowiedzi jak na X – do 4, zmniejszane w przeglądarce (imgPrep), wgrywane przy wysyłaniu
+  box._paint=function(){gal.innerHTML=box._imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="rimgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button></span>'}).join("");
+    var l=box.querySelector(".twrfz");l.classList.toggle("off",box._imgs.length>=MAXZ);fi.disabled=box._imgs.length>=MAXZ;stan()};
+  fi.onchange=function(){var a=[].slice.call(fi.files||[]),miejsce=MAXZ-box._imgs.length;fi.value="";if(!a.length)return;box.classList.add("on");
+    if(a.length>miejsce){er.textContent="Najwyżej "+MAXZ+" zdjęcia w jednej odpowiedzi.";er.hidden=false;a=a.slice(0,miejsce)}else er.hidden=true;
+    gal.insertAdjacentHTML("beforeend",'<span class="twcnt">Przygotowuję zdjęcia…</span>');
+    a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(x){box._imgs.push(x)},function(e2){er.textContent=e2.message;er.hidden=false})})},Promise.resolve()).then(box._paint)};
   ta.oninput=function(){store(k,ta.value.trim()?ta.value:null);stan();rosnij()};
   ta.onfocus=function(){if(!box.classList.contains("on")){box.classList.add("on");rosnij()}};
   if(parent){requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add("on");rosnij();ta.focus()})})}   // wysuwa się jak pole nowego wpisu
   else if(d){box.classList.add("on");rosnij()}}
-function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim();
-  if(!v){e.textContent="Wpisz treść odpowiedzi.";e.hidden=false;return}var u=me();if(!u){login();return}
+function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim(),im=box._imgs||[];
+  if(!v&&!im.length){e.textContent="Wpisz treść odpowiedzi albo dodaj zdjęcie.";e.hidden=false;return}var u=me();if(!u){login();return}
   btn.disabled=true;btn.textContent="Wysyłam…";
-  sb.from("tawerna_odp").insert({wpis_id:S.wid,parent_id:p,tresc:v}).select().single().then(function(r){if(r.error)throw r.error;
+  // najpierw zdjęcia (funkcja „tawerna-zdjecie” → R2), potem odpowiedź z ich adresami
+  im.reduce(function(pr,x,i){return pr.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+im.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve()).then(function(){btn.textContent="Wysyłam…";
+  return sb.from("tawerna_odp").insert({wpis_id:S.wid,parent_id:p,tresc:v,zdjecia:im.map(function(x){return x.url})}).select().single()}).then(function(r){if(r.error)throw r.error;
     store("tw.r."+u.id+"."+S.wid+"."+(p||0),null);S.odp.push(r.data);S.wpis.odpowiedzi=S.odp.length;lvLoad([u.id]).then(function(){drawThread();var el=$("odp-"+r.data.id);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("hl")}})
   }).catch(function(x){btn.disabled=false;btn.textContent="Odpowiedz";
     // (2.12) odpowiedź, na którą odpowiadasz, została w międzyczasie usunięta (np. autor ją poprawił, usuwając i pisząc od nowa):
@@ -755,6 +766,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   if(a){var act=a.getAttribute("data-act"),id=+a.getAttribute("data-id");if(a.tagName==="A"&&act!=="kopiuj")e.preventDefault();
     switch(act){
       case "imgx":S.imgs.splice(id,1);imgsPaint();return;
+      case "rimgx":var rb=a.closest(".twrf");if(rb&&rb._imgs){rb._imgs.splice(id,1);rb._paint()}return;
       case "dd":var m=a.nextSibling;ddClose(m);m.hidden=!m.hidden;a.setAttribute("aria-expanded",String(!m.hidden));return;
       case "zap":e.preventDefault();e.stopPropagation();toggleZap(id);return;
       case "obs":toggleObs(a.getAttribute("data-g"));return;

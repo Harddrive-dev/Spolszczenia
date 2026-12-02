@@ -159,6 +159,9 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twrfx.on .twrfx-b{display:none}
 .twrfx .twpub:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
 .twrfx-zal{flex:1;color:var(--muted)}
+.twrfx-ik{display:flex;gap:2px;margin-right:auto}
+.twrfi{margin:2px 0 8px}
+.twrfx .twa .twgal,.twa .twgal{margin-top:8px}
 .twsmall{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,color .15s}
 .twsmall:hover{border-color:var(--accent);color:var(--accent)}
 .twed{font-size:12px;color:var(--muted)}

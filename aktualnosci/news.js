@@ -255,8 +255,8 @@ function rzOdpN(n){return n===1?"odpowiedź":"odpowiedzi"}
 function rzBadge(x){var r=x.rola;if(r==="admin")return '<span class="modb">Admin</span>';if(r==="mod")return '<span class="modb">Moderator</span>';if(r==="dev"||x.ranga==="DEV")return '<span class="devb">DEV</span>';if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ''}
 function rzKto(x){return '<b>'+(x.user_id?'<a class="cnick" href="/#/profil/'+esc(x.user_id)+'" title="Zobacz profil">'+esc(x.author||"Gracz")+'</a>':esc(x.author||"Gracz"))+'</b>'+lvBadge(x.user_id)+rzBadge(x)}
 function rzSerce(k,x){var on=!!MS[k+x.id];return '<button type="button" data-a="serce" data-o="'+k+'" data-i="'+x.id+'" class="lkh'+(on?' liked':'')+'" aria-pressed="'+on+'" title="Lubię to">'+(on?SERCE_ON:SERCE)+'<span>'+(+x.serca||0)+'</span></button>'}
-function rzImg(w){var z=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);return z.length?'<a class="rzimg n'+z.length+'" href="'+rzUrl(w)+'">'+z.map(function(u){return '<img src="'+esc(u)+'" alt="Zrzut ekranu" loading="lazy">'}).join("")+'</a>':''}
-function odpHtml(o,w){return '<div class="cmt rep" id="odp-'+o.id+'">'+av(o.avatar_url,o.author)+'<div class="cmain"><div class="cmeta">'+rzKto(o)+' · '+esc(rzKiedy(o.created_at))+(w.rozwiazanie_id===o.id?' · <span class="rzok">✓ Rozwiązanie</span>':'')+'</div><div class="cbody">'+rzTx(o.tresc)+'</div>'+
+function rzImg(w,wp){var z=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);return z.length?'<a class="rzimg n'+z.length+'" href="'+(wp?rzUrl(wp)+"#odp-"+w.id:rzUrl(w))+'">'+z.map(function(u){return '<img src="'+esc(u)+'" alt="Zrzut ekranu" loading="lazy">'}).join("")+'</a>':''}
+function odpHtml(o,w){return '<div class="cmt rep" id="odp-'+o.id+'">'+av(o.avatar_url,o.author)+'<div class="cmain"><div class="cmeta">'+rzKto(o)+' · '+esc(rzKiedy(o.created_at))+(w.rozwiazanie_id===o.id?' · <span class="rzok">✓ Rozwiązanie</span>':'')+'</div>'+(o.tresc?'<div class="cbody">'+rzTx(o.tresc)+'</div>':'')+rzImg(o,w)+
   '<div class="act">'+rzSerce("o",o)+'<button type="button" data-a="reply" data-i="'+w.id+'" data-p="'+o.id+'">Odpowiedz</button>'+(can(o)?'<button type="button" data-a="del" data-o="o" data-i="'+o.id+'">Usuń</button>':'')+'</div></div></div>'}
 function threadHtml(w,reps){
   var rp=RP[w.id],na=rp&&O.filter(function(o){return o.id===rp})[0];
@@ -301,7 +301,7 @@ async function loadComments(){
     var r=await sb.from("tawerna_wpisy").select(RZW).eq("gra",KEY).order("created_at",{ascending:false}).limit(200);
     if(r.error)throw r.error;
     var ids=r.data.map(function(w){return w.id}),o={data:[]};
-    if(ids.length){o=await sb.from("tawerna_odp").select("id,wpis_id,parent_id,user_id,author,avatar_url,rola,ranga,tresc,serca,created_at").in("wpis_id",ids).order("created_at",{ascending:true}).limit(3000);if(o.error)throw o.error}
+    if(ids.length){o=await sb.from("tawerna_odp").select("id,wpis_id,parent_id,user_id,author,avatar_url,rola,ranga,tresc,zdjecia,serca,created_at").in("wpis_id",ids).order("created_at",{ascending:true}).limit(3000);if(o.error)throw o.error}
     var ms={},u=me();if(u&&ids.length){var s=await sb.from("tawerna_serca").select("obiekt,obiekt_id").eq("user_id",u.id).limit(5000);if(!s.error)s.data.forEach(function(x){ms[x.obiekt+x.obiekt_id]=1})}
     var zm=JSON.stringify(r.data)!==JSON.stringify(W)||JSON.stringify(o.data)!==JSON.stringify(O)||JSON.stringify(ms)!==JSON.stringify(MS)||!(kc&&kc.w&&kc.w.length);/* (2.12) bez wpisów w pamięci zawsze rysujemy – inaczej zostawało „Wczytywanie rozmów…” */W=r.data;O=o.data;MS=ms;kcSet();
     if(zm)renderList();

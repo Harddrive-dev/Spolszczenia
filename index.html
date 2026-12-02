@@ -2994,19 +2994,21 @@ function pulN(n){return (+n||0).toLocaleString("pl-PL")}
 function pulZakres(z){var t=Date.now();return {"24h":t-864e5,"7d":t-7*864e5,"30d":t-30*864e5,"12m":t-365*864e5,"all":Date.parse(PUL_START)}[z]}
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
 function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj()}
-async function pulLaduj(){if(!CM||!me()||!isAdmin())return;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
+async function pulLaduj(){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
+  PUL.wTrakcie=PUL.zakres;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
   try{
     var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
     if(!PUL.gc.all)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});
     var calls=[pulGC(zap)];
     if(!PUL.baza)calls.push(sb.rpc("pulpit_baza"));
     if(!PUL.rozm)calls.push(sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6));
-    var a=await Promise.all(calls);if(t!==PUL.t)return;var w=a[0];
+    var a=await Promise.all(calls);if(t!==PUL.t){if(PUL.wTrakcie===z)PUL.wTrakcie=null;return}var w=a[0];
     PUL.gc.hits=w[0];PUL.gc.refs=w[1];PUL.gc.loc=w[2];if(w[3])PUL.gc.all=w[3];
     var i=1;if(!PUL.baza){if(a[i].error)throw a[i].error;PUL.baza=a[i].data;i++}
     if(!PUL.rozm){PUL.rozm=(a[i]&&a[i].data)||[]}
     if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else PUL.err="";
-  }catch(er){if(t!==PUL.t)return;PUL.err=String(er&&er.message||er)}
+  }catch(er){if(t===PUL.t)PUL.err=String(er&&er.message||er)}
+  if(PUL.wTrakcie===z)PUL.wTrakcie=null;if(t!==PUL.t)return;
   renderPul()}
 // dzienne odwiedziny z GoatCountera: {"2026-11-25":103,...} i godzinowe [[dzien, [24]]]
 function pulDni(){var o={},h=[];((PUL.gc.all||{}).stats||[]).forEach(function(s){o[s.day]=+s.daily||0;h.push([s.day,s.hourly||[]])});return {d:o,h:h}}
@@ -3023,6 +3025,7 @@ function pulKraj(id,nm){var f=/^[A-Z]{2}$/.test(id||"")?String.fromCodePoint.app
   var n=nm||"nieznany";try{if(id)n=new Intl.DisplayNames(["pl"],{type:"region"}).of(id)||n}catch(e){}return f+" "+n}
 function pulLista(L,pokaz){if(!L||!L.length)return '<p class="msg">Brak danych w tym okresie.</p>';var mx=Math.max.apply(0,L.map(function(x){return x.n}).concat([1]));
   return '<div class="putop">'+L.map(function(x){return '<'+(x.href?'a href="'+esc(x.href)+'"':'div')+' class="putp" style="--w:'+(x.n/mx*100).toFixed(1)+'%"><span>'+esc(x.t)+'</span><b>'+pulN(x.n)+'</b></'+(x.href?'a':'div')+'>'}).join("")+'</div>'}
+function pulBlad(x){return x&&x.error?'<p class="msg">GoatCounter chwilowo nie odpowiedział – kliknij zakres jeszcze raz.</p>':''}
 function pulBars(dane){ // dane: [[etykieta, liczba, podpis-dymka]]
   var mx=Math.max.apply(0,dane.map(function(x){return x[1]}).concat([1])),n=dane.length;
   return '<div class="pubars" role="img" aria-label="Wykres odwiedzin">'+dane.map(function(x){return '<span tabindex="0" data-tip="'+esc(x[2])+'" style="height:'+Math.max(1,x[1]/mx*100).toFixed(1)+'%"></span>'}).join("")+'</div>'+
@@ -3082,7 +3085,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   var tabs=[["24h","24 godziny"],["7d","7 dni"],["30d","30 dni"],["12m","12 miesięcy"],["all","Cały czas"]];
   var stat='<div class="pucard"><h3>📈 Statystyki odwiedzin</h3><div class="putabs">'+tabs.map(function(t){return '<button type="button" data-pz="'+t[0]+'" class="'+(PUL.zakres===t[0]?'on':'')+'">'+t[1]+'</button>'}).join("")+'</div>'+
     '<div class="put4"><div><small>Odwiedzający (okres)</small><b>'+pulN(okres)+'</b></div><div><small>Odwiedzający (cały czas)</small><b>'+pulN(razem)+'</b></div></div>'+pulBars(pulWykres(o,D.h))+
-    '<h3>Najczęściej odwiedzane</h3>'+pulLista(hits)+'<h3>Skąd przychodzą</h3>'+pulLista(refs)+'<h3>Kraje</h3>'+pulLista(locs)+
+    '<h3>Najczęściej odwiedzane</h3>'+(pulBlad(PUL.gc.hits)||pulLista(hits))+'<h3>Skąd przychodzą</h3>'+(pulBlad(PUL.gc.refs)||pulLista(refs))+'<h3>Kraje</h3>'+(pulBlad(PUL.gc.loc)||pulLista(locs))+
     (boty.length?'<p class="puwarn">⚠️ Wejścia z: '+boty.map(function(x){return esc(x.t)}).join(", ")+' – mogą to być w dużej części boty.</p>':'')+
     '<p class="msg" style="font-size:12.5px;margin:10px 0 0">GoatCounter liczy odwiedzających (jedno wejście na stronę na osobę dziennie) i odrzuca boty, które rozpozna. Dane od 23 października 2026.</p></div>';
   // miesięczne

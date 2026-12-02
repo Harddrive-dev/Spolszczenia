@@ -3005,7 +3005,7 @@ async function pulLaduj(){if(!CM||!me()||!isAdmin())return;var t=++PUL.t,z=PUL.z
     PUL.gc.hits=w[0];PUL.gc.refs=w[1];PUL.gc.loc=w[2];if(w[3])PUL.gc.all=w[3];
     var i=1;if(!PUL.baza){if(a[i].error)throw a[i].error;PUL.baza=a[i].data;i++}
     if(!PUL.rozm){PUL.rozm=(a[i]&&a[i].data)||[]}
-    PUL.err=(PUL.gc.all&&PUL.gc.all.error)?"GoatCounter: "+PUL.gc.all.error:"";
+    if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else PUL.err="";
   }catch(er){if(t!==PUL.t)return;PUL.err=String(er&&er.message||er)}
   renderPul()}
 // dzienne odwiedziny z GoatCountera: {"2026-11-25":103,...} i godzinowe [[dzien, [24]]]
@@ -3076,7 +3076,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     return '<a class="pukm" href="'+esc(pulRozmUrl(w))+'"><b>'+esc(w.author||"Gracz")+'</b><small>'+esc(gdzie)+' · '+esc(komAgo(w.created_at))+'</small><span>'+esc(String(w.bez_tytulu?w.tresc:w.tytul||"").replace(/\s+/g," ").slice(0,110))+'</span></a>'}).join("")||'<p class="msg">Jeszcze nikt nic nie napisał.</p>';
   var zs=pulDzien(pulZakres(PUL.zakres)),okres=PUL.zakres==="24h"?(function(){var s=0;pulWykres(o,D.h).forEach(function(x){s+=x[1]});return s})():pulSuma(o,zs,dzis);
   var hits=((PUL.gc.hits||{}).hits||[]).filter(function(x){return !x.event}).slice(0,8).map(function(x){return {t:pulTytul(x),n:+x.count||0,href:x.path}});
-  var refs=((PUL.gc.refs||{}).stats||[]).map(function(x){var n=x.name||"";return {t:!n?"Bezpośrednio / brak źródła":/chatgpt/i.test(n)?"ChatGPT":/bing/i.test(n)?"Bing":/discord/i.test(n)?"Discord":/youtube|youtu\.be/i.test(n)?"YouTube":/facebook|fb\./i.test(n)?"Facebook":n,n:+x.count||0}});
+  var refs=((PUL.gc.refs||{}).stats||[]).map(function(x){var n=x.name||"";return {t:!n?"Bezpośrednio / brak źródła":/chatgpt/i.test(n)?"ChatGPT":/bing/i.test(n)?"Bing":/discord/i.test(n)?"Discord":/youtube|youtu\.be/i.test(n)?"YouTube":/facebook|fb\./i.test(n)?"Facebook":n.replace(/^www\./,""),n:+x.count||0}}).reduce(function(a,x){var j=a.filter(function(y){return y.t===x.t})[0];if(j)j.n+=x.n;else a.push(x);return a},[]).sort(function(a,b){return b.n-a.n});
   var locs=((PUL.gc.loc||{}).stats||[]).map(function(x){return {t:pulKraj(x.id,x.name),n:+x.count||0,id:x.id}}),sumL=locs.reduce(function(a,x){return a+x.n},0);
   var boty=locs.filter(function(x){return ["AR","BD","PK","IN","ID","VN","BR","NG","EG","PH"].indexOf(x.id)>-1&&x.n>sumL*.01});
   var tabs=[["24h","24 godziny"],["7d","7 dni"],["30d","30 dni"],["12m","12 miesięcy"],["all","Cały czas"]];

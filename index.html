@@ -2705,7 +2705,8 @@ async function pfAktLoad(){if(!CM||!me())return;var t=PRF.t,od=new Date();od.set
   try{var r=await Promise.all([sb.from("oceny").select("gra",{count:"exact",head:true}).eq("user_id",me().id).gte("created_at",od.toISOString()),sb.rpc("my_vote")]);if(t!==PRF.t)return;
     PRF.akt={oc:r[0].error?null:(r[0].count||0),gl:r[1].error?null:(r[1].data?(typeof r[1].data==="string"?r[1].data:(r[1].data.game_key||true)):false)};if(onProf&&!PRF.sub)renderProf()}catch(e){}}
 // ranga z platformą (np. „OPIEKUN PSP”) – funkcja „profil” zwraca ją w polu „ranga”
-function pfRanga(d){return d&&d.ranga?String(d.ranga).toUpperCase():(d&&PF_RANGA[d.rola])||""}
+function pfRanga(d){if(d&&d.rola==="dev")return "DEV"+(d.ranga&&d.ranga!=="DEV"?" · "+d.ranga:"");   // (2.12) DEV z nazwą grupy (funkcja profil: ranga = grupa)
+  return d&&d.ranga?String(d.ranga).toUpperCase():(d&&PF_RANGA[d.rola])||""}
 function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
   if(!PRF.key&&!PRF.data){if(authWait()||(me()&&!PRF.err)){v.innerHTML=hd+'<div class="pfc"><p class="msg"><span class="spn"></span>Wczytywanie profilu…</p></div>';return}

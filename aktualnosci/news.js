@@ -301,7 +301,7 @@ async function loadComments(){
     var ids=r.data.map(function(w){return w.id}),o={data:[]};
     if(ids.length){o=await sb.from("tawerna_odp").select("id,wpis_id,parent_id,user_id,author,avatar_url,rola,ranga,tresc,serca,created_at").in("wpis_id",ids).order("created_at",{ascending:true}).limit(3000);if(o.error)throw o.error}
     var ms={},u=me();if(u&&ids.length){var s=await sb.from("tawerna_serca").select("obiekt,obiekt_id").eq("user_id",u.id).limit(5000);if(!s.error)s.data.forEach(function(x){ms[x.obiekt+x.obiekt_id]=1})}
-    var zm=JSON.stringify(r.data)!==JSON.stringify(W)||JSON.stringify(o.data)!==JSON.stringify(O)||JSON.stringify(ms)!==JSON.stringify(MS)||!kc;W=r.data;O=o.data;MS=ms;kcSet();
+    var zm=JSON.stringify(r.data)!==JSON.stringify(W)||JSON.stringify(o.data)!==JSON.stringify(O)||JSON.stringify(ms)!==JSON.stringify(MS)||!(kc&&kc.w&&kc.w.length);/* (2.12) bez wpisów w pamięci zawsze rysujemy – inaczej zostawało „Wczytywanie rozmów…” */W=r.data;O=o.data;MS=ms;kcSet();
     if(zm)renderList();
     lvFetch(W.map(function(x){return x.user_id}).concat(O.map(function(x){return x.user_id}))).then(function(ok){if(ok)renderList()})}
   catch(e){if(!(kc&&kc.w&&kc.w.length))$("clist").innerHTML='<p class="msg err">Nie udało się wczytać rozmów.</p>'}}

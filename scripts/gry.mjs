@@ -33,7 +33,7 @@ let LAZY_JS="";
 function page({title,desc,url,body,image,ld,key,pg}){
   if(!LAZY_JS)LAZY_JS='<script>(function(){var done=0;function add(src,cb){var s=document.createElement("script");s.src=src;s.onload=s.onerror=cb;document.body.appendChild(s)}'+
    'function go(){if(done)return;done=1;add("'+SUPA_JS+'",function(){add("/aktualnosci/news.js?v='+V.js+'",function(){if(window.__gpWantLogin){var t=0,iv=setInterval(function(){var b=document.getElementById("ulogin");var ok=b&&b.onclick&&!b.getAttribute("onclick");if(ok||++t>40){clearInterval(iv);if(ok)b.click()}},75)}})})}'+
-   'window.__gpLoad=go;if(window.__gpLogged||/komentarz/.test(location.hash)){go();return}'+
+   'window.__gpLoad=go;if(window.__gpLogged||/komentarz|rozmowy|^#(wpis|odp)-/.test(location.hash)){go();return}'+
    'var c=document.getElementById("komentarze");if(c&&"IntersectionObserver" in window){var o=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){o.disconnect();go();return}},{rootMargin:"600px 0px"});o.observe(c)}else go();'+
    '["pointerdown","keydown","touchstart"].forEach(function(t){addEventListener(t,go,{once:true,passive:true})})})()</script>';
   return '<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+
@@ -109,7 +109,8 @@ let TWN={};
 try{const A="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";const r=await fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy?select=gra&gra=not.is.null&limit=10000",{headers:{apikey:A,Authorization:"Bearer "+A},signal:AbortSignal.timeout(15000)});
  if(r.ok)for(const x of await r.json())if(x&&x.gra)TWN[x.gra]=(TWN[x.gra]||0)+1}catch(e){}
 const twBtn=s=>{const n=TWN[s]||0,w=n===1?"wpis":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"wpisy":"wpisów";
-  return '<a class="twz" href="/tawerna/?gra='+encodeURIComponent(s)+'">💬 Pogadaj w Tawernie<small>'+(n?n+" "+w+" o tej grze":"Zacznij pierwszą rozmowę")+'</small></a>'};
+  // (2.12) rozmowy są teraz na stronie gry (sekcja „Rozmowy o grze” = wpisy z Tawerny) – przycisk przewija do niej
+  return '<a class="twz" href="#rozmowy">💬 Rozmowy o grze<small>'+(n?n+" "+w+" o tej grze":"Zacznij pierwszą rozmowę")+'</small></a>'};
 const verNorm=v=>String(v||"").replace(",",".").replace(/^v/i,"").trim();
 // małe ikonki w okienku (zamiast emoji, które na Windows wyglądają inaczej niż reszta strony)
 const TZL={ok:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m7.8 12.3 2.7 2.7 5.6-5.8" fill="none" stroke="#1f1513" stroke-width="2.4"/>',
@@ -226,7 +227,7 @@ for(const g of games){
    '<dl class="gl">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join("")+'</dl>'+
    wzBar+spSec+'<div class="gb">'+(hasSp?''+(Array.isArray(g.extra)?g.extra.filter(x=>x&&/^https?:\/\//.test(x.u||"")).slice(0,4).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(String(x.t||"Pobierz").slice(0,30))+' ↗</a>').join(""):""):'')+(dub?'<a'+(hasSp?'':' class="p"')+' href="'+esc(safe(dub))+'" target="_blank" rel="noopener">Pobierz dubbing ↗</a>':'')+'<a href="/#/glosowanie?g='+encodeURIComponent(key)+'">🗳️ Głosuj na grę tygodnia</a>'+twBtn(s)+'</div>'+((lore||gr)?'<div class="gb" style="margin-top:10px">'+(lore?lgBtn(lore,"LoreSpeak","lorespeak"):'')+(gr?lgBtn(gr,"GameReader 2.0","gamereader"):'')+'</div>':'')+
    '</div></div></article>'+(g.zmiana&&g.zmiana.kto?kto("Ostatnia zmiana wpisu",g.zmiana.kto,/^\d{4}-\d{2}-\d{2}$/.test(g.zmiana.dzien||"")?g.zmiana.dzien.split("-").reverse().join("."):""):"")+'</div>'+opisSec+instrSec+zrzSec+ytSec+newsSec+qaSec+autSec+simSec+
-   '<div class="panel" id="komentarze"><h2 class="ch">Komentarze (<span id="ccount">0</span>)</h2><div id="cform"></div><div id="clist"><p class="msg">Wczytywanie komentarzy…</p></div></div>'+(hasSp?OCJS+TZJS:'');
+   '<div class="panel" id="komentarze"><span id="rozmowy"></span><h2 class="ch">💬 Rozmowy o grze (<span id="ccount">'+(TWN[s]||0)+'</span>)</h2><div id="cform"></div><div id="clist"><p class="msg">Wczytywanie rozmów…</p></div></div>'+(hasSp?OCJS+TZJS:'');
   const ld={"@context":"https://schema.org","@type":"WebPage",name:title,url,inLanguage:"pl",description:desc,breadcrumb:{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"GryPoPolsku.pl",item:SITE+"/"},{"@type":"ListItem",position:2,name:"Katalog gier",item:SITE+"/#katalog"},{"@type":"ListItem",position:3,name:g.game,item:url}]},about:{"@type":"VideoGame",name:g.game,gamePlatform:plat,inLanguage:"pl",genre:g.genre||undefined,image:img||undefined},isPartOf:{"@type":"WebSite",name:"GryPoPolsku.pl",url:SITE+"/"}};
   const dir=path.join(OUT,s);fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),page({title,desc,url,body:body+(yid?YTJS:"")+(zrz.length?ZRJS:""),image:img||SITE+"/icon-192.png",ld,key}));

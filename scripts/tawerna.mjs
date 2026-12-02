@@ -22,7 +22,7 @@ if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWE
 else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
-  wpisy=await get("tawerna_wpisy?select=id,user_id,author,rola,ranga,rodzaj,gra,tytul,tresc,yt,zdjecia,przypiety,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at&order=created_at.desc&limit=5000")||[];
+  wpisy=await get("tawerna_wpisy?select=id,user_id,author,rola,ranga,rodzaj,gra,tytul,bez_tytulu,tresc,yt,zdjecia,przypiety,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at&order=created_at.desc&limit=5000")||[];
   odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,glosy,created_at&order=created_at.asc&limit=20000")||[]):[];
 }
 wpisy=wpisy.filter(w=>w&&Number.isInteger(+w.id)&&w.tytul);
@@ -57,7 +57,7 @@ fs.mkdirSync(OUT,{recursive:true});
 // strona główna Tawerny – lista dla Google: ostatnie wpisy jako zwykłe linki (tawerna.js zamienia je na pełną listę)
 const naLiscie=wpisy.slice().sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,40);
 const listaHtml='<h1 class="pt" style="margin:0">Tawerna – pytania, pomoc i rozmowy o spolszczeniach</h1><div id="twlist" class="twc">'+(naLiscie.length?naLiscie.map(w=>
-  '<article class="twp"><div class="twbody"><div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(w.gra?'<span class="twga">'+esc(GRY[w.gra]?GRY[w.gra].n:w.gra)+'</span>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
+  '<article class="twp"><div class="twbody"><div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(w.gra?'<span class="twga">'+esc(/^news:/.test(w.gra)?"📰 Aktualności":GRY[w.gra]?GRY[w.gra].n:w.gra)+'</span>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
   '<h2><a href="/tawerna/'+wSlug(w)+'/">'+esc(w.tytul)+'</a></h2>'+(w.tresc?'<p class="twtx twcut">'+esc(krotko(w.tresc,220))+'</p>':'')+'</div></article>').join(""):'<div class="twsk"></div><div class="twsk"></div>')+'</div>';
 const listDesc="Tawerna GryPoPolsku.pl: zadaj pytanie o spolszczenie, zgłoś błąd w tłumaczeniu, pokaż zrzuty i poradniki. Odpowiadają gracze i twórcy spolszczeń.";
 fs.writeFileSync(path.join(OUT,"index.html"),page({title:"Tawerna – pytania i pomoc ze spolszczeniami – GryPoPolsku.pl",desc:listDesc,url:SITE+"/tawerna/",main:kolumny(listaHtml),image:SITE+"/icon-192.png",
@@ -75,7 +75,7 @@ for(const w of wpisy){
     '<div class="twau"><b>'+esc(o.author||"Gracz")+'</b>'+badge(o)+'<span class="d">· '+dataPl(o.created_at)+'</span></div><div class="twtx">'+tx(o.tresc)+'</div></div></div>').join("");
   const art='<a class="twback" href="/tawerna/">← Tawerna</a><div id="twth" data-pre="1"><article class="twp'+(w.przypiety?" pin":"")+'" id="wpis"><div class="twbody">'+
     '<div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(g?'<a class="twga" href="/gra/'+esc(w.gra)+'/">'+esc(g.n)+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
-    '<div class="twau"><b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataPl(w.created_at)+'</span></div><h1>'+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+tx(w.tresc)+'</div>':'')+galeria+
+    '<div class="twau"><b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataPl(w.created_at)+'</span></div>'+(w.bez_tytulu?'<h1 class="twsr">':'<h1>')+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+tx(w.tresc)+'</div>':'')+galeria+
     (g?'<a class="twgame" href="/gra/'+esc(w.gra)+'/" style="text-decoration:none;color:inherit;padding:8px">'+(g.img?'<img src="'+esc(g.img)+'" alt="" style="width:90px">':'')+'<div><span class="d">Spolszczenie</span><div style="font-weight:700">'+esc(g.n)+'</div></div></a>':'')+
     '</div></article><div class="twbox twans" id="odpowiedzi"><h3>'+od.length+' '+(od.length===1?"odpowiedź":"odpowiedzi")+'</h3>'+odpHtml+'</div></div>';
   // (2.12) Google (Search Console): autor wpisu/odpowiedzi musi mieć „url” – link do jego profilu w Tawernie

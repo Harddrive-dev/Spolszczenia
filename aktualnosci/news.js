@@ -234,89 +234,110 @@ function initList(){
   q.addEventListener("input",apply);
   chips.forEach(function(c){c.onclick=function(){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply()}});
   if(!sb)return;
-  sb.from("comments").select("game_key").like("game_key","news:%").limit(2000).then(function(r){
-    if(r.error)return;var c={};r.data.forEach(function(x){c[x.game_key]=(c[x.game_key]||0)+1});
+  sb.from("tawerna_wpisy").select("gra,odpowiedzi").like("gra","news:%").limit(2000).then(function(r){   // (2.12) rozmowy = wpisy z Tawerny + odpowiedzi
+    if(r.error)return;var c={};r.data.forEach(function(x){c[x.gra]=(c[x.gra]||0)+1+(+x.odpowiedzi||0)});
     document.querySelectorAll("[data-cnt]").forEach(function(el){var n=c["news:"+el.getAttribute("data-cnt")]||0;el.textContent="💬 "+n})},function(){})}
 
-// ---- komentarze ----
-var KEY="",armed=null,rows=[],likes=[],openT={},drafts={};
+// ---- ROZMOWY (2.12): pod grą i pod wpisem w Aktualnościach są wpisy z Tawerny (tawerna_wpisy z gra = klucz strony).
+// Wpis napisany tutaj trafia też do Tawerny (bez tytułu – „krótki wpis”). Odpowiedzi i ❤️ wspólne z Tawerną. Stare komentarze = archiwum.
+var KEY="",armed=null,W=[],O=[],MS={},openT={},drafts={},RP={},RZS="nowe";
 function can(c){var u=me();return !!u&&(c.user_id===u.id||myRole==="mod"||myRole==="admin")}
-// serduszko pod komentarzem (1.12: zamiast 👍 – takie samo jak w Tawernie)
+// serduszko (1.12: zamiast 👍 – takie samo jak w Tawernie)
 var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"');
-function cHtml(c,rep,n){
-  var u=me(),lk=likes.filter(function(l){return l.comment_id===c.id}),mine=!!u&&lk.some(function(l){return l.user_id===u.id});
-  var tb=rep?'':'<button type="button" data-a="thread" data-i="'+c.id+'">'+(n?'Odpowiedzi ('+n+') '+(openT[c.id]?'▴':'▾'):'Odpowiedz')+'</button>';
-  return '<div class="cmt'+(rep?' rep':'')+'" data-id="'+c.id+'">'+av(c.avatar_url,c.author)+'<div class="cmain"><div class="cmeta"><b>'+(c.user_id?'<a class="cnick" href="/#/profil/'+esc(c.user_id)+'" title="Zobacz profil">'+esc(c.author)+'</a>':esc(c.author))+'</b>'+lvBadge(c.user_id)+(c.is_mod?'<span class="modb">'+(ROLM[c.user_id]==="admin"?"Admin":"Moderator")+'</span>':c.ranga?(c.ranga==="DEV"?'<span class="devb">DEV</span>':'<span class="opb">'+esc(c.ranga)+'</span>'):'')+' · '+esc(new Date(c.created_at).toLocaleString("pl-PL"))+'</div><div class="cbody">'+esc(c.body)+'</div><div class="act"><button type="button" data-a="like" data-i="'+c.id+'" class="lkh'+(mine?' liked':'')+'" aria-pressed="'+!!mine+'" title="Lubię to">'+(mine?SERCE_ON:SERCE)+'<span>'+lk.length+'</span></button>'+tb+(can(c)?'<button type="button" data-a="del" data-i="'+c.id+'">Usuń</button>':'')+'</div></div></div>'}
-function threadHtml(c,reps){
-  var form=me()?'<div class="rform"><textarea class="t" id="rb'+c.id+'" maxlength="1000" placeholder="Twoja odpowiedź…" style="min-height:60px"></textarea><p style="margin:6px 0 0"><button class="btn pri" type="button" data-a="rsend" data-i="'+c.id+'">Wyślij odpowiedź</button></p><p class="msg" id="rm'+c.id+'"></p></div>'
+var RZM=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
+function rzKiedy(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min";if(m<1440)return Math.floor(m/60)+" godz.";if(m<2880)return "wczoraj";return d.getDate()+" "+RZM[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
+function rzTx(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){var c=u.replace(/[.,;:!?)\]]+$/,"");return '<a href="'+c+'" target="_blank" rel="nofollow ugc noopener">'+c+'</a>'+u.slice(c.length)})}
+function rzUrl(w){var s=stSlug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}   // tak samo jak wUrl() w tawerna.js
+function rzOdpN(n){return n===1?"odpowiedź":"odpowiedzi"}
+function rzBadge(x){var r=x.rola;if(r==="admin")return '<span class="modb">Admin</span>';if(r==="mod")return '<span class="modb">Moderator</span>';if(r==="dev"||x.ranga==="DEV")return '<span class="devb">DEV</span>';if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ''}
+function rzKto(x){return '<b>'+(x.user_id?'<a class="cnick" href="/#/profil/'+esc(x.user_id)+'" title="Zobacz profil">'+esc(x.author||"Gracz")+'</a>':esc(x.author||"Gracz"))+'</b>'+lvBadge(x.user_id)+rzBadge(x)}
+function rzSerce(k,x){var on=!!MS[k+x.id];return '<button type="button" data-a="serce" data-o="'+k+'" data-i="'+x.id+'" class="lkh'+(on?' liked':'')+'" aria-pressed="'+on+'" title="Lubię to">'+(on?SERCE_ON:SERCE)+'<span>'+(+x.serca||0)+'</span></button>'}
+function rzImg(w){var z=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);return z.length?'<a class="rzimg n'+z.length+'" href="'+rzUrl(w)+'">'+z.map(function(u){return '<img src="'+esc(u)+'" alt="Zrzut ekranu" loading="lazy">'}).join("")+'</a>':''}
+function odpHtml(o,w){return '<div class="cmt rep" id="odp-'+o.id+'">'+av(o.avatar_url,o.author)+'<div class="cmain"><div class="cmeta">'+rzKto(o)+' · '+esc(rzKiedy(o.created_at))+(w.rozwiazanie_id===o.id?' · <span class="rzok">✓ Rozwiązanie</span>':'')+'</div><div class="cbody">'+rzTx(o.tresc)+'</div>'+
+  '<div class="act">'+rzSerce("o",o)+'<button type="button" data-a="reply" data-i="'+w.id+'" data-p="'+o.id+'">Odpowiedz</button>'+(can(o)?'<button type="button" data-a="del" data-o="o" data-i="'+o.id+'">Usuń</button>':'')+'</div></div></div>'}
+function threadHtml(w,reps){
+  var rp=RP[w.id],na=rp&&O.filter(function(o){return o.id===rp})[0];
+  var form=me()?'<div class="rform">'+(na?'<p class="msg rzna">Odpowiadasz <b>'+esc(na.author||"Gracz")+'</b> <button class="linkb" type="button" data-a="nopar" data-i="'+w.id+'">✕</button></p>':'')+'<textarea class="t" id="rb'+w.id+'" maxlength="3000" placeholder="Twoja odpowiedź…" style="min-height:60px"></textarea><p style="margin:6px 0 0"><button class="btn pri" type="button" data-a="rsend" data-i="'+w.id+'">Wyślij odpowiedź</button></p><p class="msg" id="rm'+w.id+'"></p></div>'
     :'<div class="rform"><p class="msg">Aby odpowiedzieć, <button class="linkb" type="button" data-a="login">zaloguj się</button>.</p></div>';
-  return '<div class="thread" id="th'+c.id+'"'+(openT[c.id]?'':' hidden')+'>'+reps.map(function(x){return cHtml(x,true)}).join("")+form+'</div>'}
+  return '<div class="thread" id="th'+w.id+'"'+(openT[w.id]?'':' hidden')+'>'+reps.map(function(o){return odpHtml(o,w)}).join("")+form+'</div>'}
+function wpisHtml(w,reps){var n=reps.length;
+  return '<div class="cmt rzw'+(w.przypiety?' rzpin':'')+'" id="wpis-'+w.id+'">'+av(w.avatar_url,w.author)+'<div class="cmain"><div class="cmeta">'+rzKto(w)+' · '+esc(rzKiedy(w.created_at))+(w.przypiety?' · <span class="rzpn">📌 Przypięte</span>':'')+'</div>'+
+    (w.bez_tytulu?'':'<a class="rzt" href="'+rzUrl(w)+'">'+esc(w.tytul)+'</a>')+(w.tresc?'<div class="cbody">'+rzTx(w.tresc)+'</div>':'')+rzImg(w)+(w.yt?'<a class="rzyt" href="https://www.youtube.com/watch?v='+esc(w.yt)+'" target="_blank" rel="noopener">▶ Film na YouTube</a>':'')+
+    '<div class="act">'+rzSerce("w",w)+'<button type="button" data-a="thread" data-i="'+w.id+'">'+(n?'💬 '+n+' '+rzOdpN(n)+' '+(openT[w.id]?'▴':'▾'):'Odpowiedz')+'</button>'+(w.rozwiazanie_id?'<span class="rzok">✓ Rozwiązane</span>':'')+
+    '<a class="rztw" href="'+rzUrl(w)+'">🍺 W Tawernie</a>'+(can(w)?'<button type="button" data-a="del" data-o="w" data-i="'+w.id+'">Usuń</button>':'')+'</div></div></div>'+threadHtml(w,reps)}
 function renderList(){
   document.querySelectorAll("textarea[id^=rb]").forEach(function(t){drafts[t.id]=t.value});
-  var byId={};rows.forEach(function(c){byId[c.id]=c});
-  // link z „Dyskusji” (#komentarze-c123): rozwiń wątek, w którym jest ten komentarz (widać też pole odpowiedzi)
-  // #komentarz-123 (np. ze strony głównej): tylko przewiń do komentarza – wątek otwieramy, gdy to odpowiedź (inaczej byłaby ukryta)
-  var jm0=!renderList.j&&/^#komentarz(e-c|-)(\d+)$/.exec(location.hash),jc=jm0&&byId[jm0[2]];if(jc&&(jm0[1]==="e-c"||jc.parent_id)){var jr=jc,jk=0;while(jr.parent_id&&byId[jr.parent_id]&&jk++<5)jr=byId[jr.parent_id];openT[jr.id]=true}
-  function root(c){var n=0;while(c.parent_id&&byId[c.parent_id]&&n++<5)c=byId[c.parent_id];return c}
-  var roots=rows.filter(function(c){return !c.parent_id||!byId[c.parent_id]}),rep={};
-  rows.forEach(function(c){if(c.parent_id&&byId[c.parent_id]){var r=root(c);(rep[r.id]=rep[r.id]||[]).push(c)}});
-  $("ccount").textContent=rows.length;
-  $("clist").innerHTML=roots.length?roots.map(function(c){var rs=rep[c.id]||[];return cHtml(c,false,rs.length)+threadHtml(c,rs)}).join(""):'<p class="msg">Brak komentarzy. Bądź pierwszy!</p>';
+  var rep={};O.forEach(function(o){(rep[o.wpis_id]=rep[o.wpis_id]||[]).push(o)});
+  var lst=W.slice().sort(function(a,b){if(a.przypiety!==b.przypiety)return a.przypiety?-1:1;
+    if(RZS==="pop"){var d=((+b.serca||0)+(rep[b.id]||[]).length*2)-((+a.serca||0)+(rep[a.id]||[]).length*2);if(d)return d}
+    return a.created_at<b.created_at?1:-1});
+  var c=$("ccount");if(c)c.textContent=W.length+O.length;
+  $("clist").innerHTML=(lst.length>1?'<div class="rztabs"><button type="button" data-a="sort" data-s="nowe" class="'+(RZS==="nowe"?"on":"")+'">Najnowsze</button><button type="button" data-a="sort" data-s="pop" class="'+(RZS==="pop"?"on":"")+'">Najpopularniejsze</button></div>':'')+
+    (lst.length?lst.map(function(w){return wpisHtml(w,rep[w.id]||[])}).join(""):'<p class="msg">Nikt jeszcze nic nie napisał. Bądź pierwszy!</p>')+
+    '<a class="rzmore" href="/tawerna/'+(/^news:/.test(KEY)?"":"?gra="+encodeURIComponent(KEY))+'">'+(/^news:/.test(KEY)?"Wszystkie rozmowy w Tawernie →":"Wszystkie rozmowy o tej grze w Tawernie →")+'</a>';
   Object.keys(drafts).forEach(function(k){var t=$(k);if(t&&drafts[k])t.value=drafts[k]});
-  // link ze strony „Dyskusje”: #komentarze-c123 → przewiń do tego komentarza i na chwilę go podświetl
-  var jm=!renderList.j&&/^#komentarz(?:e-c|-)(\d+)$/.exec(location.hash);if(jm){renderList.j=1;var je=document.querySelector('.cmt[data-id="'+jm[1]+'"]')||$("komentarze");if(je){je.scrollIntoView({block:"center"});je.classList.add("chl");setTimeout(function(){je.classList.remove("chl")},2600)}}
-  // link „Cała dyskusja” (#komentarze-lista): przewiń od razu do listy komentarzy (nie do pola pisania)
-  if(!renderList.j&&location.hash==="#komentarze-lista"&&rows.length){renderList.j=1;var go=function(){var l=$("clist");if(l){l.scrollIntoView({block:"start"});window.scrollBy(0,-16)}};go();setTimeout(go,500)}}
-// Komentarze tej strony zapamiętane w przeglądarce (localStorage „kc”, 20 ostatnio oglądanych stron, do 150 komentarzy) –
-// pokazujemy je od razu, a w tle pobieramy świeże i przerysowujemy tylko, gdy coś się zmieniło.
-function kcGet(){try{var c=JSON.parse(localStorage.getItem("kc")||"{}");return c[KEY]||null}catch(e){return null}}
-function kcSet(r,l){try{var c=JSON.parse(localStorage.getItem("kc")||"{}");c[KEY]={t:Date.now(),r:r.slice(-150),l:l};var k=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});k.slice(20).forEach(function(x){delete c[x]});localStorage.setItem("kc",JSON.stringify(c))}catch(e){}}
+  rzSkok()}
+// skok do wpisu / odpowiedzi z adresu: #wpis-12, #odp-5, stare #komentarz-40 i #komentarze-c40 (mapa tawerna_z_komentarzy), #komentarze-lista
+var RZJ=0;
+async function rzSkok(){if(RZJ||!W.length)return;var h=location.hash,m,el=null;
+  if((m=/^#(wpis|odp)-(\d+)$/.exec(h))){if(m[1]==="odp"){var o=O.filter(function(x){return x.id===+m[2]})[0];if(o&&!openT[o.wpis_id]){RZJ=1;openT[o.wpis_id]=true;renderList();RZJ=0}}el=$(m[1]+"-"+m[2])}
+  else if((m=/^#komentarz(e-c|-)(\d+)$/.exec(h))){RZJ=1;try{var r=await sb.from("tawerna_z_komentarzy").select("wpis_id,odp_id").eq("kom_id",+m[2]).maybeSingle();if(r.data){openT[r.data.wpis_id]=m[1]==="e-c"||!!r.data.odp_id;renderList();el=$(r.data.odp_id?"odp-"+r.data.odp_id:"wpis-"+r.data.wpis_id)}}catch(e){}}
+  else if(h==="#komentarze-lista"||h==="#rozmowy"){RZJ=1;var go=function(){var l=$("clist");if(l){l.scrollIntoView({block:"start"});window.scrollBy(0,-16)}};go();setTimeout(go,500);return}
+  else return;
+  RZJ=1;if(!el)el=$("komentarze");if(el){el.scrollIntoView({block:"center"});el.classList.add("chl");setTimeout(function(){el.classList.remove("chl")},2600)}}
+// Rozmowy tej strony zapamiętane w przeglądarce (localStorage „kr”, 20 ostatnio oglądanych stron) – pokazujemy je od razu, a w tle pobieramy świeże
+function kcGet(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}");return c[KEY]||null}catch(e){return null}}
+function kcSet(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}");c[KEY]={t:Date.now(),w:W.slice(0,60),o:O.slice(-200)};var k=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});k.slice(20).forEach(function(x){delete c[x]});localStorage.setItem("kr",JSON.stringify(c))}catch(e){}}
+try{localStorage.removeItem("kc")}catch(e){}   // stara pamięć komentarzy
+var RZW="id,user_id,author,avatar_url,rola,ranga,rodzaj,tytul,tresc,bez_tytulu,zdjecia,yt,przypiety,rozwiazanie_id,odpowiedzi,serca,created_at,edited_at";
 async function loadComments(){
-  var kc=(!rows||!rows.length)?kcGet():null;if(kc&&kc.r&&kc.r.length){rows=kc.r;likes=kc.l||[];renderList()}
+  var kc=!W.length?kcGet():null;if(kc&&kc.w&&kc.w.length){W=kc.w;O=kc.o||[];renderList()}
   try{
-    var cols="id,user_id,author,body,created_at,avatar_url,is_mod,parent_id";
-    var r=await sb.from("comments").select(cols+",ranga").eq("game_key",KEY).order("created_at",{ascending:true}).limit(500);
-    if(r.error)r=await sb.from("comments").select(cols).eq("game_key",KEY).order("created_at",{ascending:true}).limit(500);
-    if(r.error)r=await sb.from("comments").select("id,user_id,author,body,created_at").eq("game_key",KEY).order("created_at",{ascending:true}).limit(500);
+    var r=await sb.from("tawerna_wpisy").select(RZW).eq("gra",KEY).order("created_at",{ascending:false}).limit(200);
     if(r.error)throw r.error;
-    var nl=[];if(r.data.length){var l=await sb.from("comment_likes").select("comment_id,user_id").in("comment_id",r.data.map(function(c){return c.id})).limit(5000);if(!l.error)nl=l.data}
-    var zm=JSON.stringify(r.data)!==JSON.stringify(rows)||JSON.stringify(nl)!==JSON.stringify(likes)||!kc;rows=r.data;likes=nl;kcSet(rows,likes);
+    var ids=r.data.map(function(w){return w.id}),o={data:[]};
+    if(ids.length){o=await sb.from("tawerna_odp").select("id,wpis_id,parent_id,user_id,author,avatar_url,rola,ranga,tresc,serca,created_at").in("wpis_id",ids).order("created_at",{ascending:true}).limit(3000);if(o.error)throw o.error}
+    var ms={},u=me();if(u&&ids.length){var s=await sb.from("tawerna_serca").select("obiekt,obiekt_id").eq("user_id",u.id).limit(5000);if(!s.error)s.data.forEach(function(x){ms[x.obiekt+x.obiekt_id]=1})}
+    var zm=JSON.stringify(r.data)!==JSON.stringify(W)||JSON.stringify(o.data)!==JSON.stringify(O)||JSON.stringify(ms)!==JSON.stringify(MS)||!kc;W=r.data;O=o.data;MS=ms;kcSet();
     if(zm)renderList();
-    lvFetch(rows.map(function(c){return c.user_id})).then(function(ok){if(ok)renderList()});rolFetch(rows).then(function(ok){if(ok)renderList()})}catch(e){if(!(kc&&kc.r&&kc.r.length))$("clist").innerHTML='<p class="msg err">Nie udało się wczytać komentarzy.</p>'}}
-function renderForm(){var f=$("cform");
-  f.innerHTML=me()?'<div class="cform">'+av(myAvatar(),nick())+'<div class="cin"><div class="cwho">Komentujesz jako <b>'+esc(nick())+'</b></div><textarea class="t" id="cbody" maxlength="1000" placeholder="Twój komentarz…"></textarea><p style="margin:8px 0 0"><button class="btn pri" id="csend" type="button">Dodaj komentarz</button></p><p class="msg" id="cfmsg"></p></div></div>'
-   :'<p class="msg">Aby komentować, musisz się zalogować.</p><button class="btn pri" id="cgologin" type="button">Zaloguj się</button>'}
-async function send(body,parent,msgEl,btn){
-  var u=me();if(!u)return;var n=nick();body=body.trim();
-  if(!body){msgEl.textContent="Napisz komentarz.";msgEl.className="msg err";return}
+    lvFetch(W.map(function(x){return x.user_id}).concat(O.map(function(x){return x.user_id}))).then(function(ok){if(ok)renderList()})}
+  catch(e){if(!(kc&&kc.w&&kc.w.length))$("clist").innerHTML='<p class="msg err">Nie udało się wczytać rozmów.</p>'}}
+function renderForm(){var f=$("cform"),nw=/^news:/.test(KEY);
+  f.innerHTML='<p class="rzsub">'+(nw?'Co sądzisz o tym wpisie?':'Pytania, wrażenia i pomoc z instalacją.')+' Każdy wpis widać też w <a href="/tawerna/">🍺 Tawernie</a>.</p>'+
+   (me()?'<div class="cform">'+av(myAvatar(),nick())+'<div class="cin"><div class="cwho">Piszesz jako <b>'+esc(nick())+'</b></div><textarea class="t" id="cbody" maxlength="3000" placeholder="'+(nw?'Napisz, co o tym myślisz…':'Jak działa spolszczenie? Masz pytanie albo problem z instalacją?')+'"></textarea><p style="margin:8px 0 0"><button class="btn pri" id="csend" type="button">Wyślij</button></p><p class="msg" id="cfmsg"></p></div></div>'
+   :'<p class="msg">Aby pisać, musisz się zalogować.</p><button class="btn pri" id="cgologin" type="button">Zaloguj się</button>')}
+async function send(body,wpis,msgEl,btn){
+  var u=me();if(!u)return;body=body.trim();
+  if(!body){msgEl.textContent=wpis?"Napisz odpowiedź.":"Napisz coś.";msgEl.className="msg err";return}
   btn.disabled=true;btn.classList.add("busy");
-  var row={game_key:KEY,user_id:u.id,author:n,body:body},a=myAvatar();if(a)row.avatar_url=a;if(parent)row.parent_id=parent;
-  var w=await sb.from("comments").insert(row);
-  if(w.error&&a&&/avatar_url|column/i.test(w.error.message)){delete row.avatar_url;w=await sb.from("comments").insert(row)}
+  var w=wpis?await sb.from("tawerna_odp").insert({wpis_id:wpis,parent_id:RP[wpis]||null,tresc:body}):await sb.from("tawerna_wpisy").insert({rodzaj:"dyskusja",gra:KEY,bez_tytulu:true,tresc:body});
   btn.disabled=false;btn.classList.remove("busy");
-  if(w.error){msgEl.textContent=/parent_id/.test(w.error.message)?"Odpowiedzi nie są jeszcze włączone (uruchom aktualnosci.sql).":"Nie udało się dodać: "+plErr(w.error.message);msgEl.className="msg err";return}
+  if(w.error){msgEl.textContent="Nie udało się wysłać: "+plErr(w.error.message);msgEl.className="msg err";return}
   return true}
 function initPost(){
   KEY=document.body.getAttribute("data-key")||"";
-  if(!sb){$("clist").innerHTML='<p class="msg">Komentarze są chwilowo niedostępne.</p>';return}
+  if(!sb){$("clist").innerHTML='<p class="msg">Rozmowy są chwilowo niedostępne.</p>';return}
   renderForm();loadComments();
   document.addEventListener("click",async function(ev){
-    var t=ev.target.closest&&ev.target.closest("button");if(!t)return;
+    var t=ev.target.closest&&ev.target.closest("button");if(!t||!t.closest("#komentarze"))return;
     try{
       if(t.id==="cgologin"){openLogin();return}
-      if(t.id==="csend"){if(await send($("cbody").value,null,$("cfmsg"),t)){$("cbody").value="";$("cfmsg").textContent="";loadComments()}return}
+      if(t.id==="csend"){if(await send($("cbody").value,0,$("cfmsg"),t)){$("cbody").value="";$("cfmsg").textContent="";RZS="nowe";loadComments()}return}
       var a=t.getAttribute("data-a"),id=+t.getAttribute("data-i");
-      if(a==="like"){var u=me();if(!u){openLogin();return}
-        var has=likes.some(function(l){return l.comment_id===id&&l.user_id===u.id});t.disabled=true;
-        var r=has?await sb.from("comment_likes").delete().eq("comment_id",id).eq("user_id",u.id):await sb.from("comment_likes").insert({comment_id:id,user_id:u.id});
-        if(r.error){t.disabled=false;alert("Błąd: "+plErr(r.error.message));return}
-        if(has)likes=likes.filter(function(l){return !(l.comment_id===id&&l.user_id===u.id)});else likes.push({comment_id:id,user_id:u.id});renderList();return}
+      if(a==="sort"){RZS=t.getAttribute("data-s");renderList();return}
+      if(a==="serce"){var u=me();if(!u){openLogin();return}
+        var k=t.getAttribute("data-o"),on=!MS[k+id];t.disabled=true;
+        var r=await sb.rpc("tawerna_serce",{p_obiekt:k,p_id:id,p_on:on});t.disabled=false;
+        if(r.error){alert("Błąd: "+plErr(r.error.message));return}
+        if(on)MS[k+id]=1;else delete MS[k+id];(k==="w"?W:O).forEach(function(x){if(x.id===id)x.serca=+r.data||0});kcSet();renderList();return}
       if(a==="login"){openLogin();return}
       if(a==="thread"){openT[id]=!openT[id];renderList();if(openT[id]){var tx=$("rb"+id);if(tx)tx.focus()}return}
-      if(a==="rsend"){var okk=await send($("rb"+id).value,id,$("rm"+id),t);if(okk){$("rb"+id).value="";drafts["rb"+id]="";openT[id]=true;loadComments()}return}
-      if(a==="del"){
-        if(armed!==id){armed=id;t.textContent="Na pewno?";setTimeout(function(){if(armed===id){armed=null;t.textContent="Usuń"}},3000);return}
-        armed=null;var d=await sb.from("comments").delete().eq("id",id);if(d.error)alert("Błąd: "+plErr(d.error.message));else loadComments()}
+      if(a==="reply"){RP[id]=+t.getAttribute("data-p");openT[id]=true;renderList();var tr=$("rb"+id);if(tr)tr.focus();return}
+      if(a==="nopar"){delete RP[id];renderList();return}
+      if(a==="rsend"){var okk=await send($("rb"+id).value,id,$("rm"+id),t);if(okk){$("rb"+id).value="";drafts["rb"+id]="";delete RP[id];openT[id]=true;loadComments()}return}
+      if(a==="del"){var ko=t.getAttribute("data-o"),ak=ko+id;
+        if(armed!==ak){armed=ak;t.textContent="Na pewno?";setTimeout(function(){if(armed===ak){armed=null;t.textContent="Usuń"}},3000);return}
+        armed=null;var d=await sb.from(ko==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id);if(d.error)alert("Błąd: "+plErr(d.error.message));else loadComments()}
     }catch(e){alert("Błąd: "+((e&&e.message)||e))}});
   }
 

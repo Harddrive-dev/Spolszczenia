@@ -260,7 +260,7 @@ function odpHtml(o,w){return '<div class="cmt rep" id="odp-'+o.id+'">'+av(o.avat
   '<div class="act">'+rzSerce("o",o)+'<button type="button" data-a="reply" data-i="'+w.id+'" data-p="'+o.id+'">Odpowiedz</button>'+(can(o)?'<button type="button" data-a="del" data-o="o" data-i="'+o.id+'">Usuń</button>':'')+'</div></div></div>'}
 function threadHtml(w,reps){
   var rp=RP[w.id],na=rp&&O.filter(function(o){return o.id===rp})[0];
-  var form=me()?'<div class="rform">'+(na?'<p class="msg rzna">Odpowiadasz <b>'+esc(na.author||"Gracz")+'</b> <button class="linkb" type="button" data-a="nopar" data-i="'+w.id+'">✕</button></p>':'')+'<textarea class="t" id="rb'+w.id+'" maxlength="3000" placeholder="Twoja odpowiedź…" style="min-height:60px"></textarea><p style="margin:6px 0 0"><button class="btn pri" type="button" data-a="rsend" data-i="'+w.id+'">Wyślij odpowiedź</button></p><p class="msg" id="rm'+w.id+'"></p></div>'
+  var form=me()?'<div class="rform">'+(na?'<p class="msg rzna">Odpowiadasz <b>'+esc(na.author||"Gracz")+'</b> <button class="linkb" type="button" data-a="nopar" data-i="'+w.id+'">✕</button></p>':'')+'<textarea class="t" id="rb'+w.id+'" maxlength="3000" placeholder="Twoja odpowiedź…" style="min-height:60px"></textarea>'+cnarz(w.id,'<button class="btn pri" type="button" data-a="rsend" data-i="'+w.id+'">Wyślij odpowiedź</button>')+'<p class="msg" id="rm'+w.id+'"></p></div>'
     :'<div class="rform"><p class="msg">Aby odpowiedzieć, <button class="linkb" type="button" data-a="login">zaloguj się</button>.</p></div>';
   return '<div class="thread" id="th'+w.id+'"'+(openT[w.id]?'':' hidden')+'>'+reps.map(function(o){return odpHtml(o,w)}).join("")+form+'</div>'}
 function wpisHtml(w,reps){var n=reps.length;
@@ -309,16 +309,64 @@ async function loadComments(){
   catch(e){if(!(kc&&kc.w&&kc.w.length))$("clist").innerHTML='<p class="msg err">Nie udało się wczytać rozmów.</p>'}}
 function renderForm(){var f=$("cform"),nw=/^news:/.test(KEY);
   f.innerHTML='<p class="rzsub">'+(nw?'Co sądzisz o tym wpisie?':'Pytania, wrażenia i pomoc z instalacją.')+' Każdy wpis widać też w <a href="/tawerna/">🍺 Tawernie</a>.</p>'+
-   (me()?'<div class="cform">'+av(myAvatar(),nick())+'<div class="cin"><div class="cwho">Piszesz jako <b>'+esc(nick())+'</b></div><textarea class="t" id="cbody" maxlength="3000" placeholder="'+(nw?'Napisz, co o tym myślisz…':'Jak działa spolszczenie? Masz pytanie albo problem z instalacją?')+'"></textarea><p style="margin:8px 0 0"><button class="btn pri" id="csend" type="button">Wyślij</button></p><p class="msg" id="cfmsg"></p></div></div>'
+   (me()?'<div class="cform">'+av(myAvatar(),nick())+'<div class="cin"><div class="cwho">Piszesz jako <b>'+esc(nick())+'</b></div><textarea class="t" id="cbody" maxlength="3000" placeholder="'+(nw?'Napisz, co o tym myślisz…':'Jak działa spolszczenie? Masz pytanie albo problem z instalacją?')+'"></textarea>'+cnarz("c",'<button class="btn pri" id="csend" type="button">Wyślij</button>')+'<p class="msg" id="cfmsg"></p></div></div>'
    :'<p class="msg">Aby pisać, musisz się zalogować.</p><button class="btn pri" id="cgologin" type="button">Zaloguj się</button>')}
 async function send(body,wpis,msgEl,btn){
-  var u=me();if(!u)return;body=body.trim();
-  if(!body){msgEl.textContent=wpis?"Napisz odpowiedź.":"Napisz coś.";msgEl.className="msg err";return}
+  var u=me();if(!u)return;body=body.trim();var k=wpis||"c",im=CIMG[k]||[];
+  if(!body&&!(wpis&&im.length)){msgEl.textContent=wpis?"Napisz odpowiedź albo dodaj zdjęcie.":im.length?"Dopisz parę słów do zdjęcia.":"Napisz coś.";msgEl.className="msg err";return}
   btn.disabled=true;btn.classList.add("busy");
-  var w=wpis?await sb.from("tawerna_odp").insert({wpis_id:wpis,parent_id:RP[wpis]||null,tresc:body}):await sb.from("tawerna_wpisy").insert({rodzaj:"dyskusja",gra:KEY,bez_tytulu:true,tresc:body});
+  try{for(var i=0;i<im.length;i++)if(!im[i].url){msgEl.className="msg";msgEl.textContent="Wgrywam zdjęcie "+(i+1)+"/"+im.length+"…";im[i].url=await cWgraj(im[i])}}
+  catch(e){btn.disabled=false;btn.classList.remove("busy");msgEl.textContent="Nie udało się wgrać zdjęcia: "+(e.message||e);msgEl.className="msg err";return}
+  msgEl.textContent="";var zd=im.map(function(x){return x.url});
+  var w=wpis?await sb.from("tawerna_odp").insert({wpis_id:wpis,parent_id:RP[wpis]||null,tresc:body,zdjecia:zd}):await sb.from("tawerna_wpisy").insert({rodzaj:"dyskusja",gra:KEY,bez_tytulu:true,tresc:body,zdjecia:zd});
   btn.disabled=false;btn.classList.remove("busy");
   if(w.error){msgEl.textContent="Nie udało się wysłać: "+plErr(w.error.message);msgEl.className="msg err";return}
+  delete CIMG[k];var th=$("cth-"+k);if(th)th.innerHTML="";
   return true}
+// ---- (2.12) emoji i zdjęcia w rozmowach pod grą / wpisem – jak w Tawernie (zdjęcia: WebP w przeglądarce, funkcja „tawerna-zdjecie” → R2, do 4) ----
+var CEMO=[["Buźki","😀 😁 😂 🤣 😅 😊 🙂 😉 😍 🥰 😎 🤩 🥳 😜 🤪 🤔 🤨 😏 😒 🙄 😬 😮 😱 😳 🥺 😢 😭 😤 😡 🤬 🤯 😴 🤢 🥶 🥵 🤡 💀 👻 🤖 👽"],
+  ["Gesty","👍 👎 👏 🙌 🙏 👋 🤝 ✌️ 🤞 👌 🤙 💪 👀 🫡 🤷 🤦 ✍️ 👉"],
+  ["Gry","🎮 🕹️ 👾 🏆 🥇 🎯 🎲 🧩 ⚔️ 🛡️ 🏹 🗡️ 💣 🧙 🧟 🐉 🏰 🗺️ 🚀 🏎️ ⚽ 💰 💎 🍄"],
+  ["Inne","❤️ 🧡 💔 🔥 💯 ✨ ⭐ 🎉 ✅ ❌ ⚠️ ❓ ❗ 💡 🐛 🔧 ⚙️ 💾 📦 📸 🎬 💬 📝 ⏳ 🇵🇱 🍺 🍕 ☕"]];
+var CIK={emo:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg>',
+  img:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>'};
+var CIMG={},CEMT=null;   // zdjęcia czekające w formularzu („c” = nowy wpis, numer = odpowiedź pod wpisem); pole, do którego wstawiamy emoji
+function cthHtml(k){return (CIMG[k]||[]).map(function(x,i){return '<span class="cth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-a="cimgx" data-k="'+k+'" data-n="'+i+'" aria-label="Usuń zdjęcie">✕</button></span>'}).join("")}
+function cnarz(k,btn){var n=(CIMG[k]||[]).length;return '<div class="cths" id="cth-'+k+'">'+cthHtml(k)+'</div><div class="ctool"><label class="cic cfile'+(n>=4?' off':'')+'" title="Zdjęcia (do 4) – możesz też wkleić Ctrl+V">'+CIK.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-cf="'+k+'" aria-label="Dodaj zdjęcia"></label>'+
+  '<button type="button" class="cic" data-a="cemo" data-k="'+k+'" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CIK.emo+'</button><span class="csp"></span>'+btn+'</div>'}
+function cPole(k){return $(k==="c"?"cbody":"rb"+k)}
+function cMsg(k){return $(k==="c"?"cfmsg":"rm"+k)}
+function cRysuj(k){var th=$("cth-"+k);if(th)th.innerHTML=cthHtml(k);var f=document.querySelector('[data-cf="'+k+'"]');if(f){f.disabled=(CIMG[k]||[]).length>=4;f.parentNode.classList.toggle("off",f.disabled)}}
+function cPrep(f){return new Promise(function(ok,no){if(!/^image\/(jpeg|png|webp|gif|bmp)$/i.test(f.type||""))return no(new Error("„"+f.name+"” – wybierz JPG, PNG albo WebP."));if(f.size>25*1024*1024)return no(new Error("„"+f.name+"” jest za duże (najwyżej 25 MB)."));
+  (window.createImageBitmap?createImageBitmap(f):Promise.reject()).then(function(bm){var M=1600,k=Math.min(1,M/Math.max(bm.width,bm.height)),W=Math.round(bm.width*k),H=Math.round(bm.height*k),cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var x=cv.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(bm,0,0,W,H);if(bm.close)bm.close();var typ="image/webp",u=cv.toDataURL(typ,.82);
+    if(u.indexOf("data:image/webp")!==0){var j=document.createElement("canvas");j.width=W;j.height=H;var y=j.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,W,H);y.drawImage(cv,0,0);typ="image/jpeg";u=j.toDataURL(typ,.85)}
+    ok({typ:typ,dane:u.split(",")[1],src:u})},function(){no(new Error("Nie udało się odczytać „"+f.name+"”."))})})}
+async function cDodaj(k,files){var a=[].slice.call(files||[]),m=cMsg(k),wolne=4-(CIMG[k]||[]).length;if(!a.length)return;
+  if(!me()){openLogin();return}
+  if(a.length>wolne){if(m){m.textContent="Najwyżej 4 zdjęcia.";m.className="msg err"}a=a.slice(0,Math.max(0,wolne))}
+  for(var i=0;i<a.length;i++){try{(CIMG[k]=CIMG[k]||[]).push(await cPrep(a[i]))}catch(e){if(m){m.textContent=e.message;m.className="msg err"}}}
+  cRysuj(k)}
+async function cWgraj(x){var r=await sb.functions.invoke("tawerna-zdjecie",{body:{action:"wgraj",typ:x.typ,dane:x.dane}});
+  if(r.error){var j={};try{j=r.error.context&&r.error.context.json?await r.error.context.json():{}}catch(e){}throw new Error(j.error||r.error.message||"błąd")}
+  if(!r.data||!r.data.url)throw new Error(r.data&&r.data.error||"brak adresu zdjęcia");return r.data.url}
+function cEmoZamknij(){var p=document.querySelector(".cemop");if(p)p.remove()}
+function cEmoOtworz(b,k){if(document.querySelector(".cemop")){var by=CEMT===k;cEmoZamknij();if(by)return}CEMT=k;
+  var p=document.createElement("div");p.className="cemop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Emoji");
+  p.innerHTML=CEMO.map(function(x){return '<div class="cemoh">'+x[0]+'</div><div class="cemog">'+x[1].split(" ").map(function(e){return '<button type="button" data-emo="'+e+'" aria-label="'+e+'">'+e+'</button>'}).join("")+'</div>'}).join("");
+  document.body.appendChild(p);var r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(8,Math.min(r.left+scrollX-8,scrollX+document.documentElement.clientWidth-w-8)),y=r.bottom+scrollY+6;
+  if(r.bottom+h+10>innerHeight&&r.top>h+10)y=r.top+scrollY-h-6;p.style.left=x+"px";p.style.top=y+"px";
+  p.addEventListener("click",function(e){var e2=e.target.closest("[data-emo]");if(!e2)return;var t=cPole(CEMT);if(!t){cEmoZamknij();return}
+    var a=t.selectionStart||t.value.length,z=t.selectionEnd||a,em=e2.getAttribute("data-emo");t.value=t.value.slice(0,a)+em+t.value.slice(z);t.focus();t.setSelectionRange(a+em.length,a+em.length);t.dispatchEvent(new Event("input",{bubbles:true}))})}
+document.addEventListener("click",function(e){var p=document.querySelector(".cemop");if(p&&!p.contains(e.target)&&!(e.target.closest&&e.target.closest('[data-a="cemo"]')))cEmoZamknij()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")cEmoZamknij()});
+document.addEventListener("change",function(e){var f=e.target;if(f&&f.getAttribute&&f.hasAttribute("data-cf")){var k=f.getAttribute("data-cf");cDodaj(k==="c"?"c":+k,f.files);f.value=""}});
+// Ctrl+V ze zdjęciem (Lightshot, Print Screen, „Kopiuj obraz”)
+document.addEventListener("paste",function(e){var t=e.target;if(!t||!t.closest||!t.closest("#komentarze")||t.tagName!=="TEXTAREA")return;var cd=e.clipboardData;if(!cd)return;
+  var pl=[].slice.call(cd.files||[]).filter(function(f){return /^image\//.test(f.type)});
+  if(!pl.length)pl=[].slice.call(cd.items||[]).filter(function(i){return i.kind==="file"&&/^image\//.test(i.type)}).map(function(i){return i.getAsFile()}).filter(Boolean);
+  if(!pl.length)return;e.preventDefault();var k=t.id==="cbody"?"c":+String(t.id).replace(/^rb/,"");if(!k&&k!=="c")return;
+  cDodaj(k,pl.map(function(f,i){return new File([f],"zrzut-"+(i+1)+"."+((f.type.split("/")[1])||"png"),{type:f.type})}))});
 function initPost(){
   KEY=document.body.getAttribute("data-key")||"";
   if(!sb){$("clist").innerHTML='<p class="msg">Rozmowy są chwilowo niedostępne.</p>';return}
@@ -330,6 +378,8 @@ function initPost(){
       if(t.id==="csend"){if(await send($("cbody").value,0,$("cfmsg"),t)){$("cbody").value="";$("cfmsg").textContent="";RZS="nowe";loadComments()}return}
       var a=t.getAttribute("data-a"),id=+t.getAttribute("data-i");
       if(a==="sort"){RZS=t.getAttribute("data-s");renderList();return}
+      if(a==="cemo"){var ck=t.getAttribute("data-k");cEmoOtworz(t,ck==="c"?"c":+ck);return}
+      if(a==="cimgx"){var ik=t.getAttribute("data-k");ik=ik==="c"?"c":+ik;(CIMG[ik]||[]).splice(+t.getAttribute("data-n"),1);cRysuj(ik);return}
       if(a==="serce"){var u=me();if(!u){openLogin();return}
         var k=t.getAttribute("data-o"),on=!MS[k+id];t.disabled=true;
         var r=await sb.rpc("tawerna_serce",{p_obiekt:k,p_id:id,p_on:on});t.disabled=false;

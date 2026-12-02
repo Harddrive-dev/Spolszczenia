@@ -327,3 +327,22 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 .rzna{margin:0 0 6px}
 .rzmore{display:block;text-align:center;margin-top:12px;padding:10px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:12px;color:var(--accent);text-decoration:none;font-weight:700;transition:transform .15s,border-color .15s}
 .rzmore:hover{transform:translateY(-1px);border-color:var(--accent)}
+
+/* (2.12) emoji i zdjęcia w rozmowach pod grą / wpisem – jak w Tawernie */
+.ctool{display:flex;align-items:center;gap:4px;margin-top:8px}
+.ctool .csp{flex:1}
+.cic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:0;background:none;color:var(--accent);cursor:pointer;transition:background-color .15s,transform .15s}
+.cic:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);transform:translateY(-1px)}
+.cfile{overflow:hidden}.cfile input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.cfile.off{opacity:.45;cursor:not-allowed}.cfile.off input{cursor:not-allowed}
+.cths{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cths:empty{display:none}
+.cth{position:relative;width:96px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex:none}
+.cth img{width:100%;height:100%;object-fit:cover;display:block}
+.cth button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.cth button:hover{background:var(--accent)}
+.cemop{position:absolute;z-index:200;width:332px;max-width:calc(100vw - 16px);max-height:300px;overflow:auto;box-sizing:border-box;padding:8px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:cemo .14s ease-out}
+@keyframes cemo{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.cemoh{position:sticky;top:-8px;margin:0 -10px;padding:6px 12px 4px;background:var(--surface);font-size:12px;font-weight:700;color:var(--muted);z-index:1}
+.cemog{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:4px}
+.cemog button{border:0;background:none;border-radius:10px;font-size:22px;line-height:1;padding:6px 0;cursor:pointer;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;transition:background-color .12s,transform .12s}
+.cemog button:hover,.cemog button:focus-visible{background:color-mix(in srgb,var(--accent) 16%,transparent);transform:scale(1.15);outline:none}

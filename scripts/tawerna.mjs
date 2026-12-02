@@ -23,7 +23,7 @@ else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
   wpisy=await get("tawerna_wpisy?select=id,user_id,author,rola,ranga,rodzaj,gra,tytul,tresc,yt,zdjecia,przypiety,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at&order=created_at.desc&limit=5000")||[];
-  odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,author,rola,ranga,tresc,glosy,created_at&order=created_at.asc&limit=20000")||[]):[];
+  odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,glosy,created_at&order=created_at.asc&limit=20000")||[]):[];
 }
 wpisy=wpisy.filter(w=>w&&Number.isInteger(+w.id)&&w.tytul);
 const odpW={};for(const o of odp)(odpW[o.wpis_id]=odpW[o.wpis_id]||[]).push(o);
@@ -78,7 +78,8 @@ for(const w of wpisy){
     '<div class="twau"><b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataPl(w.created_at)+'</span></div><h1>'+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+tx(w.tresc)+'</div>':'')+galeria+
     (g?'<a class="twgame" href="/gra/'+esc(w.gra)+'/" style="text-decoration:none;color:inherit;padding:8px">'+(g.img?'<img src="'+esc(g.img)+'" alt="" style="width:90px">':'')+'<div><span class="d">Spolszczenie</span><div style="font-weight:700">'+esc(g.n)+'</div></div></a>':'')+
     '</div></article><div class="twbox twans" id="odpowiedzi"><h3>'+od.length+' '+(od.length===1?"odpowiedź":"odpowiedzi")+'</h3>'+odpHtml+'</div></div>';
-  const autorLd=x=>({"@type":"Person",name:x.author||"Gracz"});
+  // (2.12) Google (Search Console): autor wpisu/odpowiedzi musi mieć „url” – link do jego profilu w Tawernie
+  const autorLd=x=>{const o={"@type":"Person",name:x.author||"Gracz"};if(/^[0-9a-f-]{36}$/i.test(x.user_id||""))o.url=SITE+"/tawerna/?profil="+x.user_id;return o};
   const ld={"@context":"https://schema.org","@type":"DiscussionForumPosting",headline:w.tytul,text:w.tresc||w.tytul,url,datePublished:w.created_at,dateModified:w.edited_at||w.ostatnia_akt||w.created_at,author:autorLd(w),inLanguage:"pl",
     interactionStatistic:[{"@type":"InteractionCounter",interactionType:"https://schema.org/CommentAction",userInteractionCount:od.length},{"@type":"InteractionCounter",interactionType:"https://schema.org/LikeAction",userInteractionCount:Math.max(0,+w.glosy||0)}],
     comment:od.slice(0,50).map(o=>({"@type":"Comment",text:o.tresc,datePublished:o.created_at,author:autorLd(o)}))};

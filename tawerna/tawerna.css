@@ -474,3 +474,16 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
   .twczhd{padding-top:calc(8px + env(safe-area-inset-top,0px))}
 }
 @media (prefers-reduced-motion:reduce){.twczp{animation:none}}
+
+/* (2.12) Podgląd linku do Aktualności / strony gry (jak na X): artykuł – duży obrazek i tytuł pod spodem, gra – okładka z boku */
+.twlk{display:block;margin:10px 0 2px;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);text-decoration:none;background:var(--bg);transition:border-color .15s,transform .15s,box-shadow .15s}
+.twlk:hover,.twlk:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22);outline:0}
+.twlk:empty{display:none}
+.twlksk{display:block;height:84px;background:linear-gradient(90deg,var(--surface),color-mix(in srgb,var(--surface) 70%,var(--line)),var(--surface));background-size:200% 100%;animation:twsk 1.2s infinite}
+.twlki{display:block;aspect-ratio:1.91/1;background:var(--surface);overflow:hidden}.twlki img{width:100%;height:100%;object-fit:cover;display:block}
+.twlkt{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;min-width:0}
+.twlkt small{color:var(--muted);font-size:12.5px}
+.twlkt b{font-size:15px;line-height:1.3}
+.twlkt span{color:var(--muted);font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.twlkg{display:flex;align-items:stretch}.twlkg img{width:84px;flex:none;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--surface)}
+.twlkg .twlkt{justify-content:center}

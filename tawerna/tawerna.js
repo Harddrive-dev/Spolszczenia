@@ -77,6 +77,27 @@ function lv(id){return LV[id]?'<span class="ulv">Lv '+LV[id]+'</span>':""}
 function autor(x){return av(x.avatar_url,x.author)+(x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'" title="Profil w Tawernie">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)}
 function pill(kind,x,mine){var v=+mine||0;return '<div class="twv twvp" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
 function ytId(u){var m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/);return m?m[1]:""}
+// (2.12) Podgląd linku jak na X: pierwszy link do artykułu w Aktualnościach albo do strony gry na GryPoPolsku.pl → karta z obrazkiem i tytułem
+// (tylko gdy wpis nie ma własnych zdjęć ani filmu). Dane: tabela „news” (obrazek jak w podglądzie linku na Facebooku) albo katalog gier.
+var LKRE=/https?:\/\/(?:www\.)?grypopolsku\.pl\/(aktualnosci|gra)\/([a-z0-9-]+)\/?(?:[?#][^\s<]*)?(?=[\s<.,;:!?)\]'"]|$)/i,LK={};
+function lkBox(w){if(!w||!w.tresc||(w.zdjecia&&w.zdjecia.length)||w.yt)return "";var m=LKRE.exec(w.tresc);if(!m)return "";
+  var key=(m[1].toLowerCase()==="gra"?"g:":"n:")+m[2].toLowerCase(),url="/"+(key.charAt(0)==="g"?"gra":"aktualnosci")+"/"+m[2].toLowerCase()+"/";
+  return '<a class="twlk" href="'+esc(url)+'" data-lk="'+esc(key)+'">'+(LK[key]?lkIn(LK[key]):'<span class="twlksk"></span>')+'</a>'}
+// gdy link z kartą stoi na końcu wpisu, jak na X chowamy go z tekstu (karta i tak prowadzi pod ten adres)
+function lkTekst(w){var t=String(w.tresc||"");if(!lkBox(w))return t;var m=LKRE.exec(t);if(m&&t.slice(m.index+m[0].length).trim()==='')return t.slice(0,m.index).replace(/\s+$/,'');return t}
+function lkImg(u){u=String(u||"");return /^https:\/\//.test(u)?u:/^img\//.test(u)?"/"+u:""}
+function lkIn(d){if(!d||d.brak)return "";
+  return (d.g?'<span class="twlkg">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy">':'')+'<span class="twlkt"><small>grypopolsku.pl · spolszczenie</small><b>'+esc(d.t)+'</b>'+(d.o?'<span>'+esc(d.o)+'</span>':'')+'</span></span>':
+    (d.img?'<span class="twlki"><img src="'+esc(d.img)+'" alt="" loading="lazy"></span>':'')+'<span class="twlkt"><small>grypopolsku.pl · Aktualności</small><b>'+esc(d.t)+'</b>'+(d.o?'<span>'+esc(d.o)+'</span>':'')+'</span>')}
+function lkFill(){document.querySelectorAll(".twlk[data-lk]:not(.ok)").forEach(function(a){var key=a.getAttribute("data-lk");a.classList.add("ok");
+  var gotowe=function(d){LK[key]=d;document.querySelectorAll('.twlk[data-lk="'+key+'"]').forEach(function(x){if(d.brak){x.remove();return}x.innerHTML=lkIn(d);x.classList.toggle("g",!!d.g)})};
+  if(LK[key]){gotowe(LK[key]);return}
+  if(LK[key+"?"])return;LK[key+"?"]=1;var sl=key.slice(2);
+  if(key.charAt(0)==="g")gryLoad().then(function(){var g=gra(sl);gotowe(g?{g:1,t:g.n,img:lkImg(g.img),o:[g.pl,g.ty,g.st].filter(Boolean).join(" · ")}:{brak:1})});
+  else if(sb)sb.from("news").select("title,excerpt,cover,image").eq("slug",sl).eq("published",true).maybeSingle().then(function(r){var n=r.data;
+    gotowe(n?{t:n.title,img:lkImg(n.image)||lkImg(n.cover),o:String(n.excerpt||"").slice(0,140)}:{brak:1})},function(){gotowe({brak:1})});
+  else gotowe({brak:1})})}
+var lkT=null;new MutationObserver(function(){if(!document.querySelector(".twlk[data-lk]:not(.ok)"))return;clearTimeout(lkT);lkT=setTimeout(lkFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 function ytBox(id){return '<button type="button" class="twyt" data-yt="'+esc(id)+'" aria-label="Odtwórz film"><img src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button>'}
 function vote(kind,x,mine){var v=+mine||0;
   return '<div class="twv" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę" title="Dobre, przydatne">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół" title="Nie na temat, słabe">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
@@ -414,7 +435,7 @@ function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.y
   return '<article class="twp kl'+(w.przypiety?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span></div>'+
-    (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(w.tresc?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(w.tresc)+'</p>':'')+galHtml(w.zdjecia)+y+
+    (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(lkTekst(w)?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(lkTekst(w))+'</p>':'')+galHtml(w.zdjecia)+y+lkBox(w)+
     (s?'<div class="twsol"><div class="h"><b>Rozwiązanie</b><span class="d">od</span><b>'+esc(s.author)+'</b>'+badge(s)+'</div><p class="twcut">'+tx(String(s.tresc).slice(0,400))+'</p></div>':'')+
     '<div class="twact">'+pill("w",w,w.moj_glos)+'<a class="twab" href="'+u+'#odpowiedzi" aria-label="'+odpN(w.odpowiedzi)+'" title="Odpowiedzi">'+IC.odp+(+w.odpowiedzi||0)+'</a>'+serBtn("w",w,S.mojeS["w"+w.id]||w.moje_serce)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&gra(w.gra)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
 
@@ -564,7 +585,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;var u=me(),mineW
   t.innerHTML=(w.gra&&!/^news:/.test(w.gra)?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+tx(w.tresc)+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+
+    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+tx(lkTekst(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
     '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+serBtn("w",w,S.mojeS["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
     (canEdit(w)?'<button type="button" class="twab" data-act="edw">'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+

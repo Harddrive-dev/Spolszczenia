@@ -1674,6 +1674,9 @@ if(CM){
     try{
       if(t.classList.contains("cbtn")){location.href="/gra/"+encodeURIComponent(t.getAttribute("data-k"))+"/#rozmowy";return}
       if(t.id==="gologin"){return openModal(loginHtml())}
+      if(t.id==="kwyl"){$("kwylb").innerHTML='<span class="msg">Na pewno? Wylogujesz się też tutaj.</span> <button class="btn on" type="button" id="kwylt">Tak, wyloguj wszędzie</button> <button class="btn" type="button" id="kwyln">Anuluj</button>';return}
+      if(t.id==="kwyln"){$("kwylb").innerHTML='<button class="btn" type="button" id="kwyl">🔒 Wyloguj ze wszystkich urządzeń</button>';return}
+      if(t.id==="kwylt"){busy(t,"Wylogowuję…");var rw=await sb.auth.signOut({scope:"global"});if(rw&&rw.error){$("kwylb").innerHTML='<span class="msg">Nie udało się: '+esc(rw.error.message||"błąd")+'</span>';return}KWYL=1;if(onKonto)renderKonto();return}
       if(t.getAttribute("data-mode")){return openModal(loginHtml(t.getAttribute("data-mode")))}
       if(t.id==="lsend"){
         var em=$("lemail").value.trim(),pw=$("lpass").value;if(!/^\S+@\S+\.\S+$/.test(em))return cmsg("Podaj poprawny adres e-mail.",1);if(!pw)return cmsg("Podaj hasło.",1);
@@ -2965,10 +2968,11 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 // ====== USTAWIENIA KONTA (#/konto): nick na stronie (raz na 3 miesiące), hasło, dane konta ======
 function kProv(){var u=me(),a=(u&&u.app_metadata)||{},L=a.providers||(a.provider?[a.provider]:[]);return L}
 var PNM={email:"e-mail i hasło",google:"Google",discord:"Discord"};
+var KWYL=0;   // (2.12) „Wyloguj ze wszystkich urządzeń” – komunikat po wylogowaniu
 function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2>⚙️ Ustawienia konta</h2>';
   if(!CM){v.innerHTML=hd+'<p class="msg">Funkcja jest chwilowo niedostępna.</p>';return}
   if(authWait()){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam logowanie…</p>';return}
-  if(!me()){v.innerHTML=hd+'<p class="msg dsub">Zaloguj się, aby zmienić swój nick na stronie albo hasło.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p>';return}
+  if(!me()){v.innerHTML=hd+(KWYL?'<p class="msg" style="color:var(--ok,#4cc38a)">✔ Wylogowano ze wszystkich urządzeń. Na innych urządzeniach strona wyloguje się najpóźniej w ciągu godziny.</p>':'')+'<p class="msg dsub">Zaloguj się, aby zmienić swój nick na stronie albo hasło.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p>';return}
   var u=me(),pv=kProv(),ns;
   if(PROF.ok===null)ns='<p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   else if(!PROF.ok)ns='<p class="msg">Zmiana nicku będzie dostępna wkrótce.</p>';
@@ -2983,7 +2987,9 @@ function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2>⚙�
     '<div class="ksec"><h3>Nick na stronie</h3>'+ns+'</div>'+
     rolaSec()+
     '<div class="ksec"><h3>Hasło</h3>'+ps+'</div>'+
-    '<div class="ksec"><h3>Konto</h3><div class="kinfo"><span>E-mail</span><span>'+esc(u.email||"—")+'</span><span>Logowanie</span><span>'+esc(pv.map(function(x){return PNM[x]||x}).join(", ")||"—")+'</span></div></div>'}
+    '<div class="ksec"><h3>Konto</h3><div class="kinfo"><span>E-mail</span><span>'+esc(u.email||"—")+'</span><span>Logowanie</span><span>'+esc(pv.map(function(x){return PNM[x]||x}).join(", ")||"—")+'</span></div></div>'+
+    '<div class="ksec"><h3>Bezpieczeństwo</h3><p class="msg">Zalogowałeś się na cudzym komputerze albo telefonie i zapomniałeś się wylogować? Ten przycisk wyloguje Cię wszędzie – na tym urządzeniu też.</p>'+
+      '<p id="kwylb"><button class="btn" type="button" id="kwyl">🔒 Wyloguj ze wszystkich urządzeń</button></p></div>'}
 // Sekcja „Twoja rola” w Ustawieniach konta: admin / moderator / opiekun sekcji (z listą jego gier).
 function rolaSec(){if(!roleLoaded||!myRole)return "";
   if(myRole==="opiekun"){var pl=myPlat.join("/")||"sekcji",gry=items.filter(wSekcji).sort(function(a,b){return String(a.game).localeCompare(String(b.game),"pl")});

@@ -234,9 +234,6 @@ body:has(.overlay.open){overflow:hidden}
 .box h2{margin:0 28px 10px 0;font-size:18px}
 #mclose{position:absolute;top:10px;right:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1 1 200px}
-.cmt{border-top:1px solid var(--line);padding:10px 0}
-.cmeta{font-size:12px;color:var(--muted);margin-bottom:2px}
-.cbody{white-space:pre-wrap;word-break:break-word;font-size:14px}
 
 /* ====== MOTYW HALLOWEEN (włącza się sam 24.10–2.11) ====== */
 :root.hw,:root.hw[data-theme="light"],:root.hw[data-theme="dark"]{--bg:#150f1c;--surface:#211729;--text:#f6eee6;--muted:#bcaec7;--line:#3a2b47;--accent:#ff8a1f;--ok:#74b895;--warn:#f0b04a;--bad:#9a90a3;color-scheme:dark}
@@ -298,10 +295,7 @@ body:has(.overlay.open){overflow:hidden}
 @media (max-width:480px){.rsels{grid-template-columns:1fr}}
 .cav{width:40px;height:40px;border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#150f1c}
 .cav img{width:100%;height:100%;object-fit:cover;display:block}
-.cmt{display:flex;gap:12px}.cmt .cmain{min-width:0;flex:1}
 .modb{background:var(--accent);color:var(--bg);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:middle}.opb{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:0 7px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:middle}
-.cformrow{display:flex;gap:12px;align-items:flex-start}.cformrow .cin{flex:1;min-width:0}
-.cwho{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px;font-weight:700;font-size:14px}.cwho small{color:var(--muted);font-weight:400;font-size:12px}
 .sub{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.sub .subh{margin-bottom:2px}.subd{margin-top:4px;display:grid;gap:2px;overflow-wrap:anywhere}.cvmuted{color:var(--muted);font-size:13px}
 .rowmenu{margin-left:6px;padding:0 8px;font-weight:700;letter-spacing:1px}
 .rmenu{display:none;position:fixed;z-index:70;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
@@ -574,8 +568,7 @@ html{-webkit-tap-highlight-color:transparent}
 @media (min-width:901px){.vbox .vfoot{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));font-size:13.5px;color:var(--muted)}
 .vbox .vfoot .vfi{font-size:18px;flex:none}.vbox .vfoot .vft{flex:1;line-height:1.4}.vbox .vfoot b{color:var(--text);font-weight:600}
 .vbox .vfoot .vfl{flex:none;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}.vbox .vfoot .vfl:hover{text-decoration:underline}}
-/* Dyskusje (9.11.2026) */
-#dysview,#ocview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+#ocview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 #rankview{max-width:780px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 @media(max-width:600px){#rankview{padding:14px 12px;border-radius:12px}}
 .rktabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.rktabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
@@ -591,8 +584,8 @@ html{-webkit-tap-highlight-color:transparent}
 .rkgap{text-align:center;color:var(--muted);line-height:1}
 a.pfrk{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
 a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}a.pfrk b{display:block;font-size:24px;color:var(--accent)}a.pfrk small{color:var(--muted);font-size:12px}
-@media(max-width:600px){#dysview,#ocview{padding:14px 12px;border-radius:12px}}
-#dysview h2,#ocview h2{margin:6px 0 2px}#dysview .dsub,#ocview .dsub{margin:0 0 12px}
+@media(max-width:600px){#ocview{padding:14px 12px;border-radius:12px}}
+#ocview h2{margin:6px 0 2px}#ocview .dsub{margin:0 0 12px}
 .ocst{color:#f5b301;letter-spacing:1px;white-space:nowrap;font-style:normal}.ocst .o0{color:var(--line)}
 .dtabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .dtabs button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;color:var(--muted);background:var(--bg);cursor:pointer}
@@ -600,17 +593,8 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 .dtabs button:not(.on):hover{border-color:var(--accent);color:var(--text)}
 
 .dday{margin:16px 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.dkm{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.dg{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--text);min-width:0}
-.dg .thumb,.hc .thumb{width:44px;height:66px;flex:0 0 44px;border-radius:6px;object-fit:cover}
-.dnth{display:grid;place-items:center;font-size:20px}
-.dg b{display:block;font-size:14.5px;line-height:1.3}.dg small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.dg:hover b{color:var(--accent)}
-.db{min-width:0;border-left:1px solid var(--line);padding-left:14px}
-.dw{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px}.dw .cav{width:24px;height:24px;font-size:12px;flex:none}
-.dmod{font-size:10px;font-weight:800;background:var(--accent);color:#1f1513;border-radius:4px;padding:0 5px}
-.drep{font-size:12px;color:var(--muted)}.dw .ago{color:var(--muted);font-size:13px}
+.hc .thumb{width:44px;height:66px;flex:0 0 44px;border-radius:6px;object-fit:cover}
 .db p{margin:6px 0;font-size:14.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.da{display:flex;gap:16px;font-size:13px}.da a{color:var(--accent);text-decoration:none;font-weight:600}.da a:hover{text-decoration:underline}.da a:last-child{margin-left:auto}
 .dmore{display:block;margin:14px auto 0}
 .hc{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;text-decoration:none;color:var(--text);transition:border-color .18s,transform .18s}
 .hc:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -774,7 +758,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .dtabs button .tn{opacity:.7;font-weight:600;margin-left:4px}
 
 .mpanel h3 .mall{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}.mpanel h3 .mall:hover{text-decoration:underline}
-@media (max-width:700px){.dkm{grid-template-columns:minmax(0,1fr);gap:8px}.db{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px}.dg .thumb{width:34px;height:50px;flex-basis:34px}.hcnt small{display:none}}
+@media (max-width:700px){.hcnt small{display:none}}
 /* Liczniki (czerwone kółka, poziom): cyfra zawsze na środku (25.11) */
 .bn,.bd,.pftb a span,.ubtn .ulv.hv{line-height:1;font-variant-numeric:tabular-nums;text-box:trim-both cap alphabetic}
 .bn{border:0;box-shadow:0 0 0 2px var(--bg);height:18px;min-width:18px;padding:0 5px;top:-6px;right:-4px}
@@ -882,7 +866,6 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 <div id="modsview" style="display:none"></div>
 <div id="newsview" style="display:none"></div>
 <div id="steamview" style="display:none" aria-live="polite"></div>
-<div id="dysview" style="display:none"></div>
 <div id="ocview" style="display:none"></div>
 <div id="rankview" style="display:none"></div>
 <div id="nwview" style="display:none"></div>
@@ -1266,7 +1249,7 @@ function slideCat(view,d0){FLT_POS=null;clearFlt();setView(view);if(view==="all"
 function goKatalog(){var h=location.hash;if(h!=="#katalog"&&h!=="#/lektor")return;var view=h==="#/lektor"?"lk":"all";history.replaceState(null,"",location.pathname+location.search);slideCat(view,350)}
 // dawne nazwy gatunków (z wcześniejszych edycji w panelu, nanoszonych także w przeglądarce) -> obecne
 var GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","Survival":"Akcja"};
-function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(location.hash==="#katalog"||location.hash==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI();if(typeof onDys!=="undefined"&&onDys)renderDysList()}
+function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(location.hash==="#katalog"||location.hash==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
 function say(t,err){$("fmsg").textContent=t;$("fmsg").className="msg"+(err?" err":"")}
 $("openForm").onclick=function(){$("fmsg").textContent="";openAddView()};
 var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note"];
@@ -1298,9 +1281,9 @@ $("f_game").addEventListener("keydown",function(e){var bs=$("f_sugg").querySelec
   else if(e.key==="Enter"&&fSugIdx>-1){e.preventDefault();fPick(bs[fSugIdx])}else if(e.key==="Escape"){$("f_sugg").style.display="none"}});
 FIDS.forEach(function(i){var el=$(i);if(!el)return;el.addEventListener("input",function(){fUI();fSave()});el.addEventListener("change",function(){fUI();fSave()})});
 $("f_lekb").onclick=function(){$("f_lekw").style.display="";this.style.display="none";this.setAttribute("aria-expanded","true");$("f_lore").focus()};
-$("f_loginb").onclick=function(){fSave();curKey=null;openModal(loginHtml())};
+$("f_loginb").onclick=function(){fSave();openModal(loginHtml())};
 async function submitReport(kind,game,data,note){
-  if(!me()){curKey=null;openModal(loginHtml());return {err:"Aby wysłać zgłoszenie, zaloguj się."}}
+  if(!me()){openModal(loginHtml());return {err:"Aby wysłać zgłoszenie, zaloguj się."}}
   var row={kind:kind,game:game,data:data,note:note||null,user_name:nick()||null};
   var r=await sb.from("submissions").insert(row);
   if(r.error)return {err:/Zbyt szybko|limit/i.test(r.error.message)?r.error.message:"Nie udało się wysłać zgłoszenia: "+r.error.message};
@@ -1311,7 +1294,7 @@ $("send").onclick=async function(){
   if(!/^https?:\/\//i.test(v("f_link")))return say("Podaj poprawny link zaczynający się od https://",1);
   if((v("f_lore")&&!/^https?:\/\//i.test(v("f_lore")))||(v("f_gr")&&!/^https?:\/\//i.test(v("f_gr"))))return say("Linki do lektora muszą zaczynać się od https://",1);
   if(!CM)return say("Wysyłanie zgłoszeń jest chwilowo niedostępne.",1);
-  if(!me()){say("Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).",1);curKey=null;openModal(loginHtml());return}
+  if(!me()){say("Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).",1);openModal(loginHtml());return}
   var st=v("f_status");if(st==="Premiera"&&v("f_prem")&&!/^\d{4}-\d{2}-\d{2}$/.test(v("f_prem")))return say("Podaj poprawną datę premiery.",1);
   var data={game:v("f_game"),platform:v("f_platform")||"PC",genre:v("f_genre"),type:v("f_type"),status:st,prog:isProgSt(st)?Math.max(0,Math.min(100,+v("f_prog")||0)):100,ver:(wymagaProc(st)||st==="Premiera")?"":v("f_ver"),author:v("f_author"),upd:new Date().toISOString().slice(0,10),link:v("f_link")};
   if(st==="Premiera"&&v("f_prem"))data.premiera=v("f_prem");
@@ -1387,7 +1370,7 @@ $("vwlk").onclick=function(){setView("lk")};$("vwall").onclick=function(){setVie
 // ====== KOMENTARZE ======
 var CM=SUPABASE_URL.indexOf("TWOJ")<0&&SUPABASE_KEY.indexOf("TWOJ")<0&&!!window.supabase;
 var sb=CM?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-var session=null,curKey=null,armedC=null,REDIR=location.origin+location.pathname;
+var session=null,REDIR=location.origin+location.pathname;
 var PNAME={github:"GitHub",discord:"Discord",google:"Google"};
 var PICON={
 discord:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#5865F2" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>',
@@ -1434,7 +1417,7 @@ async function loadCounts(){
       if(r.error)throw r.error;
       r.data.forEach(function(x){c[x.gra]=(c[x.gra]||0)+1+(+x.odpowiedzi||0)});
       if(r.data.length<1000)break;from+=1000}
-    var zm=JSON.stringify(c)!==JSON.stringify(counts);counts=c;hC("cnt",c);if(!zm)return;odswiezLiczniki();renderHome();if(typeof onDys!=="undefined"&&onDys)renderDysList()}catch(e){}}
+    var zm=JSON.stringify(c)!==JSON.stringify(counts);counts=c;hC("cnt",c);if(!zm)return;odswiezLiczniki();renderHome()}catch(e){}}
 function me(){return recov?null:(session&&session.user)}
 var myRole=null,roleLoaded=false,authReady=false,myPlat=[];
 // Zanim Supabase odtworzy sesję (ułamek sekundy po wejściu) nie wiadomo, czy ktoś jest zalogowany.
@@ -1475,7 +1458,7 @@ async function loadRole(){
   try{var r=await sb.rpc("my_role");if(r.error)throw r.error;myRole=r.data||null;myPlat=[];
     if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];if(myRole==="dev"){var rg=await sb.rpc("my_groups");myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[]}roleLoaded=true}catch(e){roleLoaded=false}
   if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
-  updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(curKey)loadComments(curKey);if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
+  updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
 // ===== Własny nick na stronie (tabela profiles – SQL profile-nick.sql). Nick z profilu ma pierwszeństwo przed danymi z Google/Discorda. =====
 // PROF.ok: null = jeszcze nie wczytano, false = brak tabeli lub błąd (wtedy nic nie pokazujemy i działa stary podpis).
 var PROF={ok:null,row:null,u:null},NICKASKED=false,CONFIRM=false;
@@ -1484,7 +1467,7 @@ function profSave(){var u=me();if(!u)return;try{localStorage.setItem("prof.c",JS
 async function loadProfile(){var u=me();if(!CM||!u)return;loadAv();if(PROF.u===u.id)return;PROF={ok:null,row:null,u:u.id};
   try{var r=await sb.from("profiles").select("nick,nick_changed_at,nick_prompted").maybeSingle();if(r.error)throw r.error;if(PROF.u!==u.id)return;PROF.ok=true;PROF.row=r.data||null;profSave()}
   catch(e){if(PROF.u!==u.id)return;PROF.ok=false;PROF.row=null}
-  updateAuth();if(onKonto)renderKonto();if(curKey&&$("cform"))renderForm();nickAsk()}
+  updateAuth();if(onKonto)renderKonto();nickAsk()}
 function nickNext(){var r=PROF.row;if(!r||!r.nick_changed_at)return null;var t=Date.parse(r.nick_changed_at);return isNaN(t)?null:t+90*864e5}
 function plDate(t){var d=new Date(t);return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()}
 function nickPre(){var u=me(),m=(u&&u.user_metadata)||{},cc=m.custom_claims||{};if(PROF.row&&PROF.row.nick)return PROF.row.nick;
@@ -1502,13 +1485,13 @@ function nickAsk(){var u=me();if(!u||recov||PROF.ok===null||PROF.u!==u.id)return
     else partyView("Konto zostało utworzone!","Adres e-mail został potwierdzony i jesteś już zalogowany.","Super!",closeModal);
     return}
   if(!need||NICKASKED||$("cm").className.indexOf("open")>-1)return;
-  NICKASKED=true;curKey=null;openModal('<h2>Wybierz swój nick</h2><p class="msg">Na stronie pojawiła się możliwość ustawienia własnego nicku – zamiast nazwy z Google, Discorda czy adresu e-mail.</p>'+nickForm());
+  NICKASKED=true;openModal('<h2>Wybierz swój nick</h2><p class="msg">Na stronie pojawiła się możliwość ustawienia własnego nicku – zamiast nazwy z Google, Discorda czy adresu e-mail.</p>'+nickForm());
   var i=$("nknew");if(i&&!i.value)i.focus()}
 async function nickSave(btn,v,msg){var e=nickCheck(v);if(e){msg(e,1);return false}
   busy(btn,"Zapisuję…");var r=await sb.rpc("set_nick",{p_nick:v});busy(btn,0);
   if(r.error){var m=String(r.error.message||"");msg(/function|schema cache/i.test(m)?"Zmiana nicku jest chwilowo niedostępna.":/Failed to fetch|NetworkError|Load failed/i.test(m)?"Brak połączenia z serwerem.":m,1);return false}
   var old=PROF.row&&PROF.row.nick;PROF.ok=true;PROF.row={nick:v.replace(/\s+/g," ").trim(),nick_changed_at:(old&&old.toLowerCase()===v.trim().toLowerCase()&&PROF.row.nick_changed_at)||new Date().toISOString(),nick_prompted:true};
-  profSave();updateAuth();if(curKey)loadComments(curKey);return true}
+  profSave();updateAuth();return true}
 function nick(){var u=me(),m=(u&&u.user_metadata)||{},cc=m.custom_claims||{};
   if(u&&PROF.u===u.id&&PROF.row&&PROF.row.nick)return PROF.row.nick;var pc=profCache();if(pc&&pc.n)return pc.n;
   // bez nicku ustawionego na stronie: tylko pierwsze słowo nazwy z konta (imię, bez nazwiska) – tak samo jak w bazie (nick_konta)
@@ -1530,7 +1513,7 @@ function partyView(title,text,btn,onok,extra){
   var cols=["#ff9a3c","#ff4d64","#f0b04a","#4fcf8a","#8b6cf0","#4fb3ff"],c="";
   for(var i=0;i<28;i++){var l=Math.random()*100,d=(Math.random()*.5).toFixed(2),du=(1.6+Math.random()*1.4).toFixed(2),sz=6+Math.floor(Math.random()*7),rot=Math.floor(Math.random()*360);
     c+='<i style="left:'+l.toFixed(1)+'%;width:'+sz+'px;height:'+(sz*1.6).toFixed(0)+'px;background:'+cols[i%cols.length]+';animation-delay:'+d+'s;animation-duration:'+du+'s;transform:rotate('+rot+'deg)"></i>'}
-  curKey=null;openModal('<div class="party"><div class="confetti" aria-hidden="true">'+c+'</div><div class="partyin"><div class="partyemo" aria-hidden="true">🎉</div><h2>'+title+'</h2><p class="msg">'+text+'</p>'+(extra||'')+(btn?'<p class="btns" style="justify-content:center"><button class="btn on" type="button" id="partyok">'+btn+'</button></p>':'')+'</div></div>');
+  openModal('<div class="party"><div class="confetti" aria-hidden="true">'+c+'</div><div class="partyin"><div class="partyemo" aria-hidden="true">🎉</div><h2>'+title+'</h2><p class="msg">'+text+'</p>'+(extra||'')+(btn?'<p class="btns" style="justify-content:center"><button class="btn on" type="button" id="partyok">'+btn+'</button></p>':'')+'</div></div>');
   if(btn)$("partyok").onclick=onok}
 function celebrate(email){
   partyView("Konto utworzone!","Wysłaliśmy link potwierdzający na adres <b>"+esc(email)+"</b>. Kliknij go (sprawdź też spam), a potem się zaloguj.","Rozumiem",closeModal)}
@@ -1540,7 +1523,7 @@ function afterConfirm(){
   var h=location.hash||"",q=location.search||"";
   if(!(/[?&]potwierdzono=1/.test(q)||/type=signup/.test(h)))return;
   history.replaceState(null,"",location.pathname);CONFIRM=true;
-  var old=function(){CONFIRM=false;partyView("Konto zostało utworzone!","Adres e-mail został potwierdzony. Możesz się teraz zalogować.","Zaloguj się",function(){curKey=null;openModal(loginHtml("login"))})};
+  var old=function(){CONFIRM=false;partyView("Konto zostało utworzone!","Adres e-mail został potwierdzony. Możesz się teraz zalogować.","Zaloguj się",function(){openModal(loginHtml("login"))})};
   sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)nickAsk();else old()},old)}
 // Enter zatwierdza formularze w całej stronie (w polu tekstowym: Ctrl+Enter)
 document.addEventListener("keydown",function(e){
@@ -1554,9 +1537,9 @@ document.addEventListener("keydown",function(e){
   var b=bs.length?bs[bs.length-1]:null;
   if(b){e.preventDefault();b.click()}});
 var recov=false;
-function showNewPass(){recov=true;updateAuth();curKey=null;openModal('<h2>Nowe hasło</h2><div class="grid" style="grid-template-columns:1fr"><label>Nowe hasło (min. 8 znaków)<input type="password" id="pnew" maxlength="72" autocomplete="new-password"></label><label>Powtórz nowe hasło<input type="password" id="pnew2" maxlength="72" autocomplete="new-password"></label></div><p class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn on" id="psend">Zmień hasło</button></p><p class="msg" id="lmsg"></p>');var pn=$("pnew");if(pn)pn.focus()}
+function showNewPass(){recov=true;updateAuth();openModal('<h2>Nowe hasło</h2><div class="grid" style="grid-template-columns:1fr"><label>Nowe hasło (min. 8 znaków)<input type="password" id="pnew" maxlength="72" autocomplete="new-password"></label><label>Powtórz nowe hasło<input type="password" id="pnew2" maxlength="72" autocomplete="new-password"></label></div><p class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn on" id="psend">Zmień hasło</button></p><p class="msg" id="lmsg"></p>');var pn=$("pnew");if(pn)pn.focus()}
 function closeModal(){if($("nickbox")&&PROF.ok&&!(PROF.row&&PROF.row.nick_prompted)){PROF.row=PROF.row||{nick:null,nick_changed_at:null};PROF.row.nick_prompted=true;sb.rpc("nick_prompt_done").then(function(){},function(){})} // okno nicku zamknięte (X, Esc, „Nie teraz”) – więcej się nie pokaże
-  var was=recov;recov=false;$("cm").className="overlay";curKey=null;if(was&&sb){sb.auth.signOut().then(function(){updateAuth()},function(){updateAuth()})}}
+  var was=recov;recov=false;$("cm").className="overlay";if(was&&sb){sb.auth.signOut().then(function(){updateAuth()},function(){updateAuth()})}}
 function loginHtml(mode){
   var p=PROVIDERS.map(function(x){return '<button class="btn" data-oauth="'+esc(x)+'" style="display:inline-flex;align-items:center;gap:8px">'+(PICON[x]||"")+'Kontynuuj przez '+esc(PNAME[x]||x)+'</button>'}).join(" ");
   var tabs='<div class="btns" style="justify-content:flex-start;margin-bottom:10px"><button class="btn'+(mode==="reg"?'':' on')+'" data-mode="login">Logowanie</button><button class="btn'+(mode==="reg"?' on':'')+'" data-mode="reg">Załóż konto</button></div>';
@@ -1582,8 +1565,6 @@ function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");c.style.display="";se
   else box.textContent=n.charAt(0).toUpperCase();
   if(typeof loadMyLv==="function"){loadMyLv(u.id);loadPowN();loadMsgN();komSync()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key&&!PRF.data)showProf("");
   if(typeof steamUI==="function")steamUI()}
-function renderForm(){
-  $("cform").innerHTML=me()?'<div class="cformrow">'+avHtml(myAvatar(),nick())+'<div class="cin"><div class="cwho">Komentujesz jako <b>'+esc(nick())+'</b></div><textarea id="cbody" rows="3" maxlength="1000" placeholder="Twój komentarz…" style="width:100%;margin-top:8px"></textarea><p class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn on" id="csend">Dodaj komentarz</button></p><p class="msg" id="cmsg"></p></div></div>':'<p class="msg">Aby komentować, musisz się zalogować.</p><button class="btn on" id="gologin">Zaloguj się</button>'}
 function avHue(n){var h=0;String(n||"?").split("").forEach(function(c){h=(h*31+c.charCodeAt(0))%360});return h}
 function avHtml(url,name){var l=esc(String(name||"?").charAt(0).toUpperCase());
   if(/^https:\/\//i.test(url||""))return '<span class="cav" style="background:hsl('+avHue(name)+',70%,70%)"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">'+'</span>';
@@ -1598,36 +1579,7 @@ var avFor=null;
 async function loadAv(){var u=me();if(!CM||!u||avFor===u.id)return;avFor=u.id;
   try{var r=await sb.from("awatary").select("url").eq("user_id",u.id).maybeSingle();if(r.error||!me()||me().id!==u.id)return;
     var was=myAvatar();avSet(r.data?String(r.data.url||""):null);if(myAvatar()!==was)avOdswiez()}catch(e){}}
-function avOdswiez(){updateAuth();if(curKey&&$("cform"))renderForm();if(typeof onProf!=="undefined"&&onProf)renderProf()}
-var LVC={};
-// „Lv X” i link do profilu przy nickach (Ostatnie komentarze, Dyskusje). lvNeed dociąga brakujące poziomy i rysuje widok jeszcze raz.
-function lvNeed(ids,cb){if(!CM)return;ids=(ids||[]).filter(function(i,k,a){return i&&!(i in LVC)&&a.indexOf(i)===k});if(!ids.length)return;ids.forEach(function(i){LVC[i]=0});
-  sb.rpc("poziomy",{p_ids:ids.slice(0,200)}).then(function(x){if(x.error||!x.data)return;x.data.forEach(function(y){LVC[y.user_id]=+y.poziom||1});cb&&cb()})}
-var ROLC={};
-function rolNeed(rows,cb){if(!CM)return;var ids=[];(rows||[]).forEach(function(c){if(c.is_mod&&c.user_id&&!(c.user_id in ROLC)&&ids.indexOf(c.user_id)<0)ids.push(c.user_id)});if(!ids.length)return;
-  ids.forEach(function(i){ROLC[i]=null});Promise.all(ids.slice(0,20).map(function(i){return sb.rpc("profil",{p_klucz:i}).then(function(r){if(!r.error&&r.data)ROLC[i]=r.data.rola||null})})).then(function(){cb&&cb()},function(){})}
-function lvB(id){return LVC[id]?' <span class="ulv cl">Lv '+LVC[id]+'</span>':''}
-// nick wewnątrz klikalnego kafelka (nie może być drugim linkiem) – span z data-prof
-function nickIn(id,n){return id?'<span class="cnick" role="link" tabindex="0" data-prof="'+esc(id)+'" title="Zobacz profil">'+esc(n||"Gracz")+'</span>':esc(n||"Gracz")}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-prof]");if(!t)return;e.preventDefault();e.stopPropagation();goView("#/profil/"+t.getAttribute("data-prof"))},true);
-async function loadComments(key){
-  try{
-    var r=await sb.from("comments").select("id,user_id,author,body,created_at,avatar_url,is_mod,ranga").eq("game_key",key).order("created_at",{ascending:true}).limit(200);
-    if(r.error)r=await sb.from("comments").select("id,user_id,author,body,created_at,avatar_url,is_mod").eq("game_key",key).order("created_at",{ascending:true}).limit(200);
-    if(r.error)r=await sb.from("comments").select("id,user_id,author,body,created_at").eq("game_key",key).order("created_at",{ascending:true}).limit(200);
-    if(r.error)throw r.error;if(curKey!==key)return;
-    var u=me(),ids=r.data.map(function(c){return c.user_id}).filter(function(i){return i&&!(i in LVC)});
-    if(ids.length){ids.forEach(function(i){LVC[i]=0});sb.rpc("poziomy",{p_ids:ids.slice(0,200)}).then(function(x){if(x.error||!x.data)return;x.data.forEach(function(y){LVC[y.user_id]=+y.poziom||1});if(curKey===key)loadComments(key)})}
-    rolNeed(r.data,function(){if(curKey===key)loadComments(key)});
-    $("clist").innerHTML=r.data.length?r.data.map(function(c){
-      var del=u&&(c.user_id===u.id||isMod())?' <button class="mini" data-del="'+esc(c.id)+'">Usuń</button>':"";
-      return '<div class="cmt">'+avHtml(c.avatar_url,c.author)+'<div class="cmain"><div class="cmeta"><b>'+(c.user_id?'<a class="cnick" href="#/profil/'+esc(c.user_id)+'" title="Zobacz profil">'+esc(c.author)+'</a>':esc(c.author))+'</b>'+(LVC[c.user_id]?' <span class="ulv cl">Lv '+LVC[c.user_id]+'</span>':'')+(c.is_mod?'<span class="modb">'+(ROLC[c.user_id]==="admin"?"Admin":"Moderator")+'</span>':c.ranga?(c.ranga==="DEV"?'<span class="devb">DEV</span>':'<span class="opb">'+esc(c.ranga)+'</span>'):'')+' · '+esc(new Date(c.created_at).toLocaleString("pl-PL"))+del+'</div><div class="cbody">'+esc(c.body)+'</div></div></div>'}).join(""):'<p class="msg">Brak komentarzy. Bądź pierwszy!</p>';
-  }catch(e){if(curKey===key)$("clist").textContent="Nie udało się wczytać komentarzy."}
-}
-function showComments(key){
-  var g=items.filter(function(x){return keyOf(x)===key})[0];curKey=key;
-  openModal('<h2>Komentarze: '+esc(g?g.game:key)+'</h2><div id="clist" class="msg">Wczytywanie…</div><div id="cform"></div>');
-  renderForm();loadComments(key)}
+function avOdswiez(){updateAuth();if(typeof onProf!=="undefined"&&onProf)renderProf()}
 var PLERR=[
  [/For security purposes, you can only request this after (\d+) seconds?\.?/i,function(m,n){return "Ze względów bezpieczeństwa możesz ponowić tę prośbę dopiero po "+n+" s. Spróbuj za chwilę."}],
  [/email rate limit exceeded|over_email_send_rate_limit/i,function(){return "Wysłano zbyt wiele wiadomości e-mail. Spróbuj ponownie za jakiś czas."}],
@@ -1652,7 +1604,7 @@ function cmsg(t,err){var m=$("cmsg")||$("lmsg");if(m){m.textContent=plMsg(t);m.c
 $("mclose").onclick=closeModal;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 if(CM){
-  $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){curKey=null;openModal(loginHtml());return}$("umenu").classList.toggle("open")};
+  $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){openModal(loginHtml());return}$("umenu").classList.toggle("open")};
   $("umodt").onclick=function(){var o=$("umgrp").classList.toggle("open");this.classList.toggle("open",o);this.setAttribute("aria-expanded",o?"true":"false")};
   $("ulogout").onclick=function(){$("umenu").className="umenu";sb.auth.signOut({scope:"local"})}; // tylko to urządzenie (domyślnie Supabase wylogowuje wszędzie)
   document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#uchip"))$("umenu").className="umenu"});
@@ -1660,7 +1612,7 @@ if(CM){
     var t=ev.target.closest&&ev.target.closest("button");if(!t)return;
     try{
       if(t.classList.contains("cbtn")){location.href="/gra/"+encodeURIComponent(t.getAttribute("data-k"))+"/#rozmowy";return}
-      if(t.id==="gologin"){curKey=null;return openModal(loginHtml())}
+      if(t.id==="gologin"){return openModal(loginHtml())}
       if(t.getAttribute("data-mode")){return openModal(loginHtml(t.getAttribute("data-mode")))}
       if(t.id==="lsend"){
         var em=$("lemail").value.trim(),pw=$("lpass").value;if(!/^\S+@\S+\.\S+$/.test(em))return cmsg("Podaj poprawny adres e-mail.",1);if(!pw)return cmsg("Podaj hasło.",1);
@@ -1677,8 +1629,8 @@ if(CM){
         if(r2.data&&r2.data.user&&r2.data.user.identities&&!r2.data.user.identities.length)return cmsg("Konto z tym adresem e-mail już istnieje. Użyj logowania.",1);
         return r2.data&&r2.data.session?closeModal():celebrate(em2)}
       if(t.id==="lforgot"){
-        var pre=$("lemail")?$("lemail").value.trim():"";curKey=null;openModal(forgotHtml(pre));var fe=$("femail");if(fe)fe.focus();return}
-      if(t.id==="fback"){curKey=null;openModal(loginHtml("login"));return}
+        var pre=$("lemail")?$("lemail").value.trim():"";openModal(forgotHtml(pre));var fe=$("femail");if(fe)fe.focus();return}
+      if(t.id==="fback"){openModal(loginHtml("login"));return}
       if(t.id==="fgo"){
         var em3=$("femail").value.trim();if(!/^\S+@\S+\.\S+$/.test(em3))return cmsg("Wpisz poprawny adres e-mail.",1);
         if(captchaWait())return cmsg("Poczekaj chwilę na weryfikację zabezpieczeń i spróbuj ponownie.",1);busy(t,"Wysyłam…");var r3=await sb.auth.resetPasswordForEmail(em3,{redirectTo:REDIR,captchaToken:tsTok||undefined});busy(t,0);resetCaptcha();
@@ -1686,23 +1638,10 @@ if(CM){
       if(t.id==="psend"){
         var np=$("pnew").value;if(np.length<8)return cmsg("Hasło musi mieć co najmniej 8 znaków.",1);if(np!==$("pnew2").value)return cmsg("Hasła nie są takie same.",1);
         busy(t,"Zapisuję…");var r4=await sb.auth.updateUser({password:np});busy(t,0);
-        return r4.error?cmsg("Nie udało się zmienić hasła: "+r4.error.message,1):(recov=false,sb.auth.signOut().then(function(){return 0},function(){return 0}).then(function(){partyView("Hasło zostało zmienione!","Możesz się teraz zalogować nowym hasłem.","Zaloguj się",function(){curKey=null;openModal(loginHtml("login"))})}))}
+        return r4.error?cmsg("Nie udało się zmienić hasła: "+r4.error.message,1):(recov=false,sb.auth.signOut().then(function(){return 0},function(){return 0}).then(function(){partyView("Hasło zostało zmienione!","Możesz się teraz zalogować nowym hasłem.","Zaloguj się",function(){openModal(loginHtml("login"))})}))}
       if(t.getAttribute("data-oauth")){var o=await sb.auth.signInWithOAuth({provider:t.getAttribute("data-oauth"),options:{redirectTo:REDIR}});if(o.error)cmsg(o.error.message,1);return}
       if(t.id==="nksave"){var ok=await nickSave(t,$("nknew").value.trim(),cmsg);if(ok)closeModal();return}
       if(t.id==="nklater"){closeModal();return}
-      if(t.id==="csend"){
-        var nk=nick(),bd=$("cbody").value.trim();
-        if(!nk)return cmsg("Nie udało się ustalić nazwy konta.",1);if(!bd)return cmsg("Napisz komentarz.",1);
-        t.disabled=true;var key=curKey;
-        var av=myAvatar(),w=await sb.from("comments").insert(av?{game_key:key,user_id:me().id,author:nk,body:bd,avatar_url:av}:{game_key:key,user_id:me().id,author:nk,body:bd});
-        if(w.error&&av&&/avatar_url|column/i.test(w.error.message))w=await sb.from("comments").insert({game_key:key,user_id:me().id,author:nk,body:bd});
-        t.disabled=false;
-        if(w.error)return cmsg(/Zbyt szybko/.test(w.error.message)?"Zbyt szybko, poczekaj chwilę.":"Nie udało się dodać: "+w.error.message,1);
-        $("cbody").value="";cmsg("");loadComments(key);loadCounts();return}
-      if(t.getAttribute("data-del")){
-        var id=t.getAttribute("data-del");
-        if(armedC!==id){armedC=id;t.textContent="Na pewno?";setTimeout(function(){if(armedC===id){armedC=null;t.textContent="Usuń"}},3000);return}
-        armedC=null;var d=await sb.from("comments").delete().eq("id",id);if(d.error)alert("Błąd: "+d.error.message);else{loadComments(curKey);loadCounts()}}
     }catch(e){cmsg("Błąd: "+((e&&e.message)||e),1)}
   });
   loadCounts();loadOceny();loadWiesci();loadKom();
@@ -1713,7 +1652,7 @@ if(CM){
     if(wasId&&s&&s.user&&s.user.id===wasId&&ev!=="PASSWORD_RECOVERY"&&ev!=="USER_UPDATED"){setTimeout(updateAuth,0);return}
     if(ev==="SIGNED_IN"&&s&&s.user){var bk=backUrl();if(bk){try{sessionStorage.removeItem("wroc")}catch(e){}location.replace(bk);return}}setTimeout(function(){updateAuth();loadRole();
     if(ev==="PASSWORD_RECOVERY"){showNewPass();return}
-    if(curKey){renderForm();loadComments(curKey)}else if(!recov&&!wasIn&&$("cm").className.indexOf("open")>-1&&s&&!$("nickbox"))closeModal();if(onVote&&(wasIn!==!!(s&&s.user)))loadVote();if(steamBooted&&wasIn!==!!(s&&s.user))steamLoad()},0)});
+    if(!recov&&!wasIn&&$("cm").className.indexOf("open")>-1&&s&&!$("nickbox"))closeModal();if(onVote&&(wasIn!==!!(s&&s.user)))loadVote();if(steamBooted&&wasIn!==!!(s&&s.user))steamLoad()},0)});
 }
 // Logowanie z podstron Aktualności: /?zaloguj=1&wroc=/aktualnosci/adres/ -> po zalogowaniu wracamy na tę stronę
 function backUrl(){var v=null;try{v=JSON.parse(sessionStorage.getItem("wroc")||"null")}catch(e){}
@@ -1725,7 +1664,7 @@ function loginFromLink(){var q=location.search;if(!/[?&]zaloguj=1(&|$)/.test(q))
   if(me()){if(w)location.replace(w);return}
   if(w){try{sessionStorage.setItem("wroc",JSON.stringify({w:w,t:Date.now()}))}catch(e){}}
   var tm=q.match(/[?&]tryb=(reg|forgot)/);
-  curKey=null;if(tm&&tm[1]==="forgot")openModal(forgotHtml());else openModal(loginHtml(tm&&tm[1]==="reg"?"reg":undefined))}
+  if(tm&&tm[1]==="forgot")openModal(forgotHtml());else openModal(loginHtml(tm&&tm[1]==="reg"?"reg":undefined))}
 // ====== NARZĘDZIA MODERATORA (dawny plik moderacja.js, teraz wbudowane w index.html) ======
 var modLoaded=false,subCnt=0;
 // Liczniki przy nicku zapamiętane w przeglądarce (tak jak „Moje gry Steam” i poziom) – czerwona liczba pokazuje się od razu, w tle sprawdzamy zmiany
@@ -1772,7 +1711,7 @@ function subDetails(x){var d=x.data||{},h="";
 function subDelWait(x){if(x.status!=="done"||x.kind==="bug")return 0;var t=new Date(x.done_at||x.created_at).getTime();if(!t)return 0;var left=3600000-(Date.now()-t);return left>0?Math.ceil(left/60000):0}
 function subDelHtml(x){var w=subDelWait(x);return w?'<span class="cvmuted">Zatwierdzone. Usunąć można za ok. '+(w>=60?"godzinę":w+" min")+' (czas na zapis przez bota).</span>':'<button class="mini" data-subdel="'+x.id+'">Usuń</button>'}
 async function openSubs(keep){
-  if(!CM||!isMod()||!onSubs)return;curKey=null;var box=$("subview");if(!keep)box.innerHTML=SBACK+'<h2>Zgłoszenia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
+  if(!CM||!isMod()||!onSubs)return;var box=$("subview");if(!keep)box.innerHTML=SBACK+'<h2>Zgłoszenia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   try{
     var q=sb.from("submissions").select("*").order("created_at",{ascending:false}).limit(100);if(!subAll)q=q.eq("status","new");
     var r=await q;if(r.error)throw r.error;
@@ -1877,7 +1816,7 @@ function steamStr(g){var s=g&&g.steam;return (Array.isArray(s)?s:(s?[s]:[])).joi
 function steamSet(g,ids){if(ids&&ids.length)g.steam=ids.length===1?ids[0]:ids;else delete g.steam}
 var STEAM_HINT='<small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Wklej adres gry ze sklepu Steam (np. <code>https://store.steampowered.com/app/1030840/…</code>) albo sam numer. Dzięki temu gra pokaże się w „Moich grach Steam” u graczy, którzy ją mają. Kilka numerów (np. oryginał i remaster) oddziel przecinkami.</small>';
 function addMem(k,v){try{if(v===undefined)return localStorage.getItem("add."+k)||"";localStorage.setItem("add."+k,v)}catch(e){return ""}}
-function openAdd(){if(!CM||!isMod())return;curKey=null;openAddView()}
+function openAdd(){if(!CM||!isMod())return;openAddView()}
 function addFormHtml(){
   var opt=function(a,sel){return a.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>'}).join("")};
   return ('<h2>Dodaj spolszczenie</h2><p class="msg">Wpis pojawi się w katalogu od razu, a na stronie gry w ciągu ok. 3 minut. Pola z * są wymagane.</p>'+
@@ -2013,7 +1952,7 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="nw_slu
 document.addEventListener("input",function(e){if(e.target&&/^nw_/.test(e.target.id||""))nSync()});
 // ====== ZARZĄDZANIE MODERATORAMI ======
 async function openMods(){
-  if(!CM||!isAdmin()||!onMods)return;curKey=null;var box=$("modsview");box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
+  if(!CM||!isAdmin()||!onMods)return;var box=$("modsview");box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   try{var r=await sb.from("moderators").select("email,role,added_at,platformy").order("added_at",{ascending:true});if(r.error)throw r.error;
     box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg">Moderator widzi panel „Zgłoszenia", zatwierdza zgłoszenia i usuwa komentarze. Opiekun sekcji tylko poprawia wpisy i wgrywa zrzuty gier z wybranej platformy. Osoba musi logować się kontem z podanym adresem e-mail.</p>'+
      r.data.map(function(m){var owner=m.email.toLowerCase()===String(ADMIN_EMAIL).toLowerCase();return '<div class="sub" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(m.email)+'</b>'+(m.role==="opiekun"?'<span class="opb" style="margin:0">Opiekun '+esc((m.platformy||[]).join("/")||"sekcji")+'</span>':m.role==="dev"?'<span class="devb" style="margin:0">DEV · '+esc((m.platformy||[]).join(", ")||"bez grupy")+'</span>':'<span class="modb" style="margin:0">'+(m.role==="admin"?"Administrator":"Moderator")+'</span>')+''+(owner?'<span class="cvmuted">właściciel</span>':'<button class="mini" data-modrm="'+esc(m.email)+'">Usuń</button>')+'</div>'}).join("")+
@@ -2060,7 +1999,7 @@ function spRow(s){var o=function(a,c){return a.map(function(x){return '<option'+
   return '<div class="sprow" data-id="'+esc(s.id||"")+'" data-upd="'+esc(s.upd||"")+'" data-dodano="'+esc(s.dodano||"")+'"><input class="sp_a" list="al_mod" autocomplete="off" maxlength="100" placeholder="Autor / grupa" aria-label="Autor" value="'+esc(s.author&&s.author!=="—"?s.author:"")+'"><input class="sp_l" type="url" maxlength="500" placeholder="Link https://…" aria-label="Link" value="'+esc(s.link||"")+'"><select class="sp_t" aria-label="Zakres">'+o(TYPY,s.type||"Napisy")+'</select><select class="sp_s" aria-label="Status">'+o(["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],s.status||"Gotowe")+'</select><input class="sp_p" type="number" min="0" max="100" aria-label="Ukończono w procentach" title="Ukończono (%)" value="'+(s.prog==null?100:+s.prog)+'"><input class="sp_v" maxlength="40" placeholder="Wersja" aria-label="Wersja" value="'+esc(s.ver&&s.ver!=="—"?s.ver:"")+'"><button class="mini" type="button" data-spdel="1">Usuń</button></div>'}
 function spRead(){return [].slice.call(document.querySelectorAll("#e_sp .sprow")).map(function(r){var q=function(c){return r.querySelector(c).value.trim()};return{id:r.getAttribute("data-id"),author:q(".sp_a")||"—",link:q(".sp_l"),type:q(".sp_t"),status:q(".sp_s"),prog:+q(".sp_p")||0,ver:q(".sp_v")||"—",upd:r.getAttribute("data-upd"),dodano:r.getAttribute("data-dodano")}})}
 function openModEdit(g){
-  if(!CM||!mozeEdytowac(g)||!g)return;editG=g;curKey=null;
+  if(!CM||!mozeEdytowac(g)||!g)return;editG=g;
   var opt=function(a,cur){a=a.slice();if(cur&&a.indexOf(cur)<0)a.push(cur);return a.map(function(x){return '<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(x||"— brak —")+'</option>'}).join("")};
   var v=function(k){return esc(g[k]==null?"":String(g[k]))};
   openModal('<h2>Edytuj wpis</h2><p class="msg">Zmiany pojawią się w katalogu od razu, a na stronie gry w ciągu ok. 3 minut. Zmieniona nazwa nie psuje komentarzy ani głosów.</p>'+
@@ -2179,7 +2118,7 @@ function zrzList(pl){if(pl)ZRZ.pl=pl.slice(),ZRZ.cur=pl.slice();var b=$("zrzlist
   var n=$("zrzn");if(n)n.textContent=L.length}
 function zrzPrzesun(a,c){var L=ZRZ.cur;if(c<0||c>=L.length||a===c)return;var x=L.splice(a,1)[0];L.splice(c,0,x);zrzList()}
 function zrzMsg(t,err){var m=$("zrzmsg");if(m){m.textContent=t;m.className="msg"+(err?" err":"")}}
-async function openZrzuty(g){if(!CM||!mozeEdytowac(g)||!g)return;ZRZ.g=g;curKey=null;var k=keyOf(g);
+async function openZrzuty(g){if(!CM||!mozeEdytowac(g)||!g)return;ZRZ.g=g;var k=keyOf(g);
   openModal('<h2>Zrzuty ekranu</h2><p class="msg" style="margin-top:0"><b>'+esc(g.game)+'</b> · <a href="/gra/'+esc(k)+'/" target="_blank" rel="noopener">strona gry ↗</a></p>'+
    '<p class="msg">Najlepiej zrzuty z <b>polskim tekstem</b> (dialogi, menu). Kolejność zmienisz, przeciągając zrzuty za ⠇ albo strzałkami ▲▼. Na stronie gry pojawią się w ciągu ok. 3 minut (automat robi miniaturki i znak wodny). Najwyżej 12 na grę.</p>'+
    '<label class="zrzdrop" id="zrzdrop"><input type="file" id="zrzfile" accept="image/png,image/jpeg,image/webp" multiple hidden><span>➕ Wybierz obrazki albo przeciągnij je tutaj</span><small>PNG, JPG lub WebP · strona sama je zmniejszy</small></label>'+
@@ -2219,7 +2158,7 @@ function openReport(kind,g){
   if(kind==="edit")h+='<div class="rpf"><label>Status'+stField("rp_status",g.status,ST)+'</label><label>Wersja<input id="rp_ver" maxlength="30" value="'+esc(g.ver||"")+'"></label><label>Autor / grupa<input id="rp_author" list="al_mod" autocomplete="off" maxlength="80" value="'+esc(g.author||"")+'"></label><label>Gatunek'+genSelect("rp_genre",g.genre||"")+'</label><label style="grid-column:1/-1">Link do spolszczenia<input id="rp_link" type="url" maxlength="400" value="'+esc(g.link||"")+'"></label></div>';
   if(kind==="link")h+='<div class="rpf"><label style="grid-column:1/-1">Nowy, działający link (jeśli go znasz)<input id="rp_link" type="url" maxlength="400" placeholder="https://…"></label></div>';
   h+='<label class="rpw">'+(kind==="edit"?"Co się zmieniło? (np. nowa wersja)":kind==="link"?"Co jest nie tak z linkiem?":"Opisz błąd")+'<textarea id="rp_note" rows="3" maxlength="600"></textarea></label><p class="btns" style="justify-content:flex-start"><button class="btn on" id="rpsend" type="button">Wyślij zgłoszenie</button></p><p class="msg" id="rpmsg"></p><p class="msg">Zgłoszenie zostanie sprawdzone przez moderację.</p>';
-  curKey=null;openModal(h);$("cm").setAttribute("data-rk",keyOf(g));$("cm").setAttribute("data-rkind",kind)}
+  openModal(h);$("cm").setAttribute("data-rk",keyOf(g));$("cm").setAttribute("data-rkind",kind)}
 document.addEventListener("click",async function(e){
   var rb=e.target.closest&&e.target.closest(".rowmenu");
   if(rb){e.stopPropagation();var g=gameByKey(rb.getAttribute("data-rk"));if(!g)return;menuG=g;var m=$("rmenu"),r=rb.getBoundingClientRect();$("rmed").style.display=mozeEdytowac(g)?"block":"none";$("rzrz").style.display=mozeEdytowac(g)?"block":"none";$("rinfo").style.display=mozeEdytowac(g)?"block":"none";
@@ -2305,7 +2244,7 @@ var VBACK='<a class="vback" href="#/">← Wróć do katalogu</a>';
 // ===== Konto Steam: połączenie konta i „Moje gry Steam” (etap 1) =====
 // Logowanie przez Steam OpenID 2.0: Steam wraca na /?steam=cb&n=…&openid.*, a funkcja „steam” w Supabase sprawdza odpowiedź u Steama
 // i zapisuje SteamID w tabeli steam_links. Lista gier: GetOwnedGames (wymaga publicznych „Szczegółów gier” w profilu Steam).
-var STHASH="#/steam",onSteam=false,steamBooted=false,DHASH="#/ostatnie-komentarze",OLD_DHASH="#/dyskusje",onDys=false,NWHASH="#/nowosci",onNw=false,FHASH="#/ulubione",onFav=false,KHASH="#/konto",onKonto=false,OHASH="#/oceny",onOc=false,RHASH="#/ranking",onRank=false;
+var STHASH="#/steam",onSteam=false,steamBooted=false,DHASH="#/ostatnie-komentarze",OLD_DHASH="#/dyskusje",NWHASH="#/nowosci",onNw=false,FHASH="#/ulubione",onFav=false,KHASH="#/konto",onKonto=false,OHASH="#/oceny",onOc=false,RHASH="#/ranking",onRank=false;
 var STEAM={st:null,row:null,loading:false,msg:null,tab:"all",more:false,armed:false,q:"",list:[]};
 var STEAM_CB=(function(){try{var u=new URLSearchParams(location.search);if(u.get("steam")!=="cb")return null;var p={};u.forEach(function(v,k){if(k.indexOf("openid.")===0)p[k]=v});history.replaceState(null,"",location.pathname+STHASH);return{n:u.get("n")||"",p:p}}catch(e){return null}})();
 function stNorm(t){return String(t||"").toLowerCase().replace(/[™®©]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
@@ -2354,7 +2293,7 @@ async function steamFetch(force){STEAM.loading=true;steamUI();
   catch(e){STEAM.msg={t:"Nie udało się pobrać listy gier ze Steama. Spróbuj ponownie za chwilę.",err:1}}
   STEAM.loading=false;steamUI()}
 function steamConnect(){
-  if(!me()){curKey=null;openModal(loginHtml());return}
+  if(!me()){openModal(loginHtml());return}
   var n=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem("steam.n",n)}catch(e){}
   var site=location.origin+"/",q={"openid.ns":"http://specs.openid.net/auth/2.0","openid.mode":"checkid_setup","openid.return_to":site+"?steam=cb&n="+n,"openid.realm":site,"openid.identity":"http://specs.openid.net/auth/2.0/identifier_select","openid.claimed_id":"http://specs.openid.net/auth/2.0/identifier_select"};
   try{localStorage.setItem("steam.tip","1")}catch(e){}
@@ -2445,63 +2384,19 @@ function showSteam(){if(!onSteam)STEAM.fresh=null;enterView("steam","Twoje gry z
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;var id=t.id;
   if(id==="steambtn"){e.stopPropagation();$("umenu").className="umenu";if(!me()){try{localStorage.setItem("steam.tip","1")}catch(e2){}goView(STHASH);return}if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
   if(id==="usteam"){$("umenu").className="umenu";if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
-  if(id==="steamtipgo"){try{localStorage.setItem("steam.tip","1")}catch(e2){}steamUI();if(!me()){curKey=null;openModal(loginHtml())}else steamConnect();return}
+  if(id==="steamtipgo"){try{localStorage.setItem("steam.tip","1")}catch(e2){}steamUI();if(!me()){openModal(loginHtml())}else steamConnect();return}
   if(id==="steamtipno"){try{localStorage.setItem("steam.tip","1")}catch(e2){}steamUI();return}
   if(id==="stconnect"){steamConnect();return}
-  if(id==="stlogin"){curKey=null;openModal(loginHtml());return}
+  if(id==="stlogin"){openModal(loginHtml());return}
   if(id==="strefresh"){STEAM.msg=null;steamLoad(true);return}
   if(id==="stunlink"){steamUnlink();return}
   if(id==="stmore"){STEAM.more=true;renderSteam();return}
   var tb=t.getAttribute("data-sttab");if(tb){STEAM.tab=tb;STEAM.more=false;if(tb==="new"){var mm=steamMatches(),fr=stUnread(mm).map(stNewKey);STEAM.fresh=(STEAM.fresh||[]).concat(fr);stMarkSeen(mm);steamUI()}renderSteam()}});
 if(!CM){var _sb=$("steambtn");if(_sb)_sb.style.display="none"}
-// ====== OSTATNIE KOMENTARZE (#/ostatnie-komentarze, dawniej #/dyskusje – stary adres przekierowuje): wszystkie komentarze z całej strony – najnowsze, najgorętsze w tym tygodniu, pod wpisami ======
-var DYS={tab:"new",rows:[],done:false,loading:false,err:false,n:30,q:"",newsT:{},built:false};
-var DCOLS="id,game_key,author,body,created_at,avatar_url,is_mod,parent_id,user_id";
-async function dysLoad(){if(!CM||DYS.loading||DYS.done)return;DYS.loading=true;
-  try{var from=DYS.rows.length,q=function(c){return sb.from("comments").select(c).order("created_at",{ascending:false}).range(from,from+299)};
-    var r=await q(DCOLS);if(r.error)r=await q("id,game_key,author,body,created_at");
-    if(r.error||!r.data)DYS.err=true;else{DYS.rows=DYS.rows.concat(r.data);DYS.done=r.data.length<300}
-    var ns=[];DYS.rows.forEach(function(c){var m=/^news:(.+)$/.exec(c.game_key||"");if(m&&!(m[1] in DYS.newsT)&&ns.indexOf(m[1])<0)ns.push(m[1])});
-    if(ns.length){var n=await sb.from("news").select("slug,title").eq("published",true).in("slug",ns);ns.forEach(function(x){DYS.newsT[x]=""});if(!n.error&&n.data)n.data.forEach(function(x){DYS.newsT[x.slug]=x.title})}}catch(e){DYS.err=true}
-  DYS.loading=false;renderDysList();lvNeed(DYS.rows.map(function(c){return c.user_id}),renderDysList);rolNeed(DYS.rows,renderDysList)}
-function dysWeekStart(){return new Date(Date.now()+weekLeft()*1000-7*864e5).toISOString()}
-function dysPl(n){return n===1?"komentarz":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"komentarze":"komentarzy"}
+// wspólne z widokiem Ocen: opis pod nazwą gry i nagłówki dni
 function dysMeta(g){return g.pl==="of"?"Oficjalna PL"+(hasLk(g)?" · Polski lektor":""):(g.type||"Napisy")+(g.status&&hasSp(g)?" · "+stText(g):"")}
-function dysTarget(c){var m=/^news:(.+)$/.exec(c.game_key||"");
-  if(m){var t=DYS.newsT[m[1]];return t?{news:1,href:"/aktualnosci/"+m[1]+"/",title:t,meta:"Wpis w Aktualnościach",th:'<span class="thumb ph dnth">📰</span>'}:null}
-  var g=gameByKey(c.game_key);return g?{g:g,href:"/gra/"+keyOf(g)+"/",title:g.game,meta:dysMeta(g),th:thumb(g),n:counts[c.game_key]||0}:null}
 function dysDay(t){var d=new Date(t),p=function(x){return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()},n=new Date(),y=new Date(Date.now()-864e5);
   return p(d)===p(n)?"Dziś":p(d)===p(y)?"Wczoraj":d.getDate()+" "+MONTHS[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?" "+d.getFullYear():"")}
-function dysItem(c,x){return '<article class="dkm"><a class="dg" href="'+esc(x.href)+'">'+x.th+'<span><b>'+esc(x.title)+'</b><small>'+esc(x.meta)+'</small></span></a><div class="db"><div class="dw">'+avHtml(c.avatar_url,c.author)+'<b>'+(c.user_id?'<a class="cnick" href="#/profil/'+esc(c.user_id)+'" title="Zobacz profil">'+esc(c.author||"Gracz")+'</a>':esc(c.author||"Gracz"))+'</b>'+lvB(c.user_id)+(c.is_mod?'<span class="dmod">'+(ROLC[c.user_id]==="admin"?"ADMIN":"MOD")+'</span>':'')+(c.parent_id?'<span class="drep">↪ odpowiedź</span>':'')+'<span class="ago">· '+esc(komAgo(c.created_at))+'</span></div><p>'+esc(c.body)+'</p><div class="da"><a href="'+esc(x.href)+'#komentarze-c'+(+c.id||0)+'">Odpowiedz</a><a href="'+esc(x.href)+'#komentarze-lista">Cała dyskusja'+(x.n?' ('+x.n+')':'')+' →</a></div></div></article>'}
-function renderDysList(){var box=$("dyslist");if(!box)return;if(!items.length){box.innerHTML='<p class="msg"><span class="spn"></span>Wczytywanie…</p>';return}
-  if(!CM){box.innerHTML='<p class="msg">Komentarze są chwilowo niedostępne.</p>';return}
-  if(!DYS.rows.length&&(DYS.loading||!DYS.done)&&!DYS.err){box.innerHTML='<p class="msg"><span class="spn"></span>Wczytuję komentarze…</p>';return}
-  if(DYS.err&&!DYS.rows.length){box.innerHTML='<p class="msg err">Nie udało się wczytać komentarzy. Spróbuj odświeżyć stronę.</p>';return}
-  var w=srchWords(DYS.q),L=[];
-  DYS.rows.forEach(function(c){var x=dysTarget(c);if(!x)return;if((DYS.tab==="news")!==!!x.news)return;
-    if(w.length){var h=srchNorm(x.title+" "+(c.author||"")+" "+(c.body||""));if(!w.every(function(q){return h.indexOf(q)>-1||(x.g&&srchIniHit(x.g,q))}))return}L.push([c,x])}); // te same zasady co wyszukiwarka katalogu (też skróty: wow, gta)
-  ["new","hot","news"].forEach(function(t){var b=document.querySelector('[data-dtab="'+t+'"]');if(b)b.classList.toggle("on",DYS.tab===t)});
-  if(DYS.tab==="hot"){var ws=dysWeekStart(),agg={},ord=[];
-    L.forEach(function(p){var c=p[0];if(c.created_at<ws)return;var a=agg[c.game_key];if(!a){a=agg[c.game_key]={c:c,x:p[1],n:0};ord.push(a)}a.n++});
-    ord.sort(function(a,b){return b.n-a.n||(b.c.created_at>a.c.created_at?1:-1)});
-    box.innerHTML=ord.length?ord.slice(0,15).map(function(a,i){return '<a class="hc" href="'+esc(a.x.href)+'#komentarze-lista"><span class="hn">'+(i+1)+'</span>'+a.x.th+'<span class="ht"><b>'+esc(a.x.title)+'</b><small>'+esc(a.x.meta)+'</small><i><b>'+nickIn(a.c.user_id,a.c.author)+lvB(a.c.user_id)+':</b> '+esc(a.c.body)+'</i></span><span class="hcnt"><b>'+a.n+'</b><small>'+dysPl(a.n)+'<br>w tym tygodniu</small></span></a>'}).join("")
-      :'<p class="msg">W tym tygodniu nikt jeszcze nie komentował'+(w.length?' takiej gry':'')+'. Napisz pierwszy komentarz!</p>';
-    if(!DYS.done&&DYS.rows.length&&DYS.rows[DYS.rows.length-1].created_at>=ws)dysLoad();return}
-  var vis=L.slice(0,DYS.n),h="",last="";
-  vis.forEach(function(p){var d=dysDay(p[0].created_at);if(d!==last){h+='<div class="dday">'+esc(d)+'</div>';last=d}h+=dysItem(p[0],p[1])});
-  if(!vis.length)h='<p class="msg">'+(w.length?'Nic nie znaleziono.':DYS.tab==="news"?'Nie ma jeszcze komentarzy pod wpisami.':'Nie ma jeszcze komentarzy.')+'</p>';
-  if(L.length>DYS.n||!DYS.done)h+='<button class="btn dmore" id="dmore" type="button"'+(DYS.loading?' disabled':'')+'>'+(DYS.loading?'Wczytuję…':'Pokaż starsze komentarze')+'</button>';
-  box.innerHTML=h}
-function renderDys(){var v=$("dysview");
-  if(!DYS.built){DYS.built=true;
-    v.innerHTML=VBACK+'<h2>💬 Ostatnie komentarze</h2><p class="msg dsub">Wszystkie komentarze z całej strony w jednym miejscu – zobacz, o czym rozmawiają gracze, i dołącz do rozmowy.</p>'+
-     '<input id="dq" class="stq" type="search" placeholder="Szukaj gry, osoby lub treści…" autocomplete="off" aria-label="Szukaj w komentarzach"><div class="dtabs"><button type="button" data-dtab="new">🕒 Najnowsze</button><button type="button" data-dtab="hot">🔥 Najgorętsze w tym tygodniu</button><button type="button" data-dtab="news">📰 Pod wpisami</button></div><div id="dyslist"></div>';
-    $("dq").addEventListener("input",function(){DYS.q=this.value;DYS.n=30;renderDysList()})}
-  renderDysList();if(!DYS.rows.length&&!DYS.done)dysLoad()}
-function showDys(){var was=curViewName();enterView("dys","Ostatnie komentarze – GryPoPolsku.pl");if(was!=="dys"){DYS.rows=[];DYS.done=false;DYS.err=false;DYS.n=30}renderDys()}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dtab],#dmore");if(!t||!onDys)return;
-  if(t.id==="dmore"){if(DYS.n<DYS.rows.length)DYS.n+=30;else{DYS.n+=30;dysLoad()}renderDysList();return}
-  DYS.tab=t.getAttribute("data-dtab");DYS.n=30;renderDysList()});
 // ====== OCENY SPOLSZCZEŃ (#/oceny): ostatnio ocenione (funkcja „oceny_ostatnie”) i najlepiej ocenione (średnie „oceny_wszystkie”) ======
 var OCV={tab:"new",rows:[],done:false,loading:false,err:false,built:false};
 async function ocvLoad(){if(!CM||OCV.loading||OCV.done)return;OCV.loading=true;renderOcList();
@@ -2569,7 +2464,7 @@ function favUI(){var u=me(),n=0,un=0;if(u&&FAV.ok){n=favGames().length;un=favUnr
 function favToast(h,err){var t=$("favtoast");if(!t){t=document.createElement("div");t.id="favtoast";t.setAttribute("role","status");document.body.appendChild(t)}
   t.className="favtoast show"+(err?" err":"");t.innerHTML=h;clearTimeout(favTT);favTT=setTimeout(function(){t.className="favtoast"},5000)}
 async function favToggle(k){
-  if(!me()){curKey=null;openModal(loginHtml());return}
+  if(!me()){openModal(loginHtml());return}
   if(!CM)return;
   if(!FAV.ok){favToast("Chwila, wczytuję Twoje ulubione…");return}
   if(FAV.busy[k])return;FAV.busy[k]=1;
@@ -2646,7 +2541,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(t.hasAttribute("data-fk")){e.preventDefault();e.stopPropagation();favToggle(t.getAttribute("data-fk"));return}
   if(t.hasAttribute("data-fundo")){var k=t.getAttribute("data-fundo");if(!isFav(k))favToggle(k);return}
   if(t.id==="ufav"){$("umenu").className="umenu";goView(FHASH);return}
-  if(t.id==="favlogin"){curKey=null;openModal(loginHtml());return}
+  if(t.id==="favlogin"){openModal(loginHtml());return}
   if(t.hasAttribute("data-fvsort")){FAVV.sort=t.getAttribute("data-fvsort");renderFavList();return}
   FAVV.tab=t.getAttribute("data-fvtab");if(FAVV.tab==="new"){favMarkSeen();favUI()}else renderFavList();
   var f=$("favview");if(f&&t.classList.contains("lnk"))f.scrollIntoView({block:"start"})},true);
@@ -2928,7 +2823,7 @@ async function wmAkcja(b){var a=b.getAttribute("data-wm");
   if(a==="blok"){var zb=!(WM.st&&WM.st.zablokowany);b.disabled=true;var r2=await sb.rpc("zablokuj",{p_kogo:WM.z,p_tak:zb});if(!r2.error){var s2=await sb.rpc("wiadomosc_status",{p_do:WM.z});if(!s2.error)WM.st=s2.data;await wmLoad(false)}renderProf();return}
   if(a==="usun"){if(!WM.usun){WM.usun=1;renderProf();setTimeout(function(){if(WM.usun){WM.usun=0;if(onProf&&PRF.sub==="wiadomosci")renderProf()}},4000);return}
     WM.usun=0;var r3=await sb.rpc("usun_rozmowe",{p_z:WM.z});if(!r3.error&&PRF.data){loadMsgN();goView(pfUrl(PRF.data,"wiadomosci"))}return}
-  if(a==="napisz"){if(!me()){curKey=null;return openModal(loginHtml())}if(PRF.data)goView(PHASH+"/"+me().id+"/wiadomosci/"+PRF.data.id);return}
+  if(a==="napisz"){if(!me()){return openModal(loginHtml())}if(PRF.data)goView(PHASH+"/"+me().id+"/wiadomosci/"+PRF.data.id);return}
   if(a==="pblok"&&PRF.data){b.disabled=true;var zz=!(PRF.ws&&PRF.ws.zablokowany);var r4=await sb.rpc("zablokuj",{p_kogo:PRF.data.id,p_tak:zz});if(!r4.error){var s4=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(!s4.error)PRF.ws=s4.data}renderProf();return}}
 // Przyciski na cudzym profilu
 // Zdjęcie na profilu: własne – z myAvatar(); cudze – z tabeli „awatary” (doczytywane w tle), a bez wpisu – zdjęcie z konta
@@ -3035,7 +2930,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
     busy(t,"Zapisuję…");var r=await sb.auth.updateUser({password:p1,current_password:p0});busy(t,0); // obecne hasło sprawdza Supabase (ustawienie „Require current password when updating”)
     if(r.error){var em=String(r.error.message||"");return m(/current password|invalid.*password|password.*(incorrect|invalid)/i.test(em)&&!/different from the old/i.test(em)?"Obecne hasło jest nieprawidłowe.":/different from the old/i.test(em)?"Nowe hasło musi być inne niż obecne.":/reauthenticat|recent/i.test(em)?"Ze względów bezpieczeństwa wyloguj się, zaloguj ponownie i od razu zmień hasło.":/weak|pwned|characters/i.test(em)?"To hasło jest za słabe – wybierz dłuższe lub trudniejsze.":"Nie udało się zmienić hasła: "+plMsg(em),1)}
     $("kp0").value="";$("kp1").value="";$("kp2").value="";m("Hasło zostało zmienione.");return}});
-function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onDys?"dys":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":""}
+function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":""}
 var PEND=null;
 function route(){var h=location.hash,hq=h.indexOf("?");
   // stary adres „#/dyskusje” (linki z Discorda itp.) → nowy „#/ostatnie-komentarze”, bez nowego wpisu w historii
@@ -3047,13 +2942,13 @@ function openAddView(){goView(AHASH)}
 function openSubsView(){goView(SHASH)}
 function openModsView(){goView(MHASH)}
 function openNewsView(){goView(NHASH)}
-function setViewUI(){document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onDys||onNw||onFav||onKonto||onOc||onProf||onRank));$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("dysview").style.display=onDys?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd)}
+function setViewUI(){document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onNw||onFav||onKonto||onOc||onProf||onRank));$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd)}
 function enterView(name,title){
   var was=curViewName();
   if(!was){if(!homeScroll)homeScroll=window.scrollY||0;$("homeview").style.display="none"}
-  onVote=name==="vote";onAdd=name==="add";onSubs=name==="subs";onMods=name==="mods";onNews=name==="news";onSteam=name==="steam";onDys=name==="dys";onNw=name==="nw";onFav=name==="fav";onKonto=name==="konto";onOc=name==="oc";onProf=name==="prof";onRank=name==="rank";setViewUI();
+  onVote=name==="vote";onAdd=name==="add";onSubs=name==="subs";onMods=name==="mods";onNews=name==="news";onSteam=name==="steam";onNw=name==="nw";onFav=name==="fav";onKonto=name==="konto";onOc=name==="oc";onProf=name==="prof";onRank=name==="rank";setViewUI();
   document.title=title;if(was!==name)window.scrollTo(0,0)}
-function leaveViews(){onVote=false;onAdd=false;onSubs=false;onMods=false;onNews=false;onSteam=false;onDys=false;onNw=false;onFav=false;onKonto=false;onOc=false;onProf=false;onRank=false;setViewUI()}
+function leaveViews(){onVote=false;onAdd=false;onSubs=false;onMods=false;onNews=false;onSteam=false;onNw=false;onFav=false;onKonto=false;onOc=false;onProf=false;onRank=false;setViewUI()}
 var modAddOn=false;
 // first=true tylko przy wejściu w „Dodaj spolszczenie”. Ponowne rysowanie (np. po powrocie na kartę, gdy Supabase odświeża logowanie)
 // nie może ustawiać kursora w polu „Gra”, bo przeglądarka przewijała wtedy stronę na samą górę.
@@ -3128,7 +3023,7 @@ function showSubs(){
   enterView("subs","Zgłoszenia – GryPoPolsku.pl");
   renderSubs()}
 async function loadVote(){
-  curKey=null;if(!vLoaded)$("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
+  if(!vLoaded)$("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   try{
     var got=await Promise.all([sb.rpc("vote_counts",{w:0}),me()?sb.rpc("my_vote"):Promise.resolve(null)]);
     var rr=got[0],m=got[1];if(rr.error)throw rr.error;
@@ -3254,7 +3149,7 @@ function mergeApproved(rows){
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
 function katUse(d){
   d.forEach(function(g){if(g.status==="W toku")g.status="Beta"});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
-  try{if(onFav)renderFav();if(onProf)renderProf();if(onDys)renderDysList();if(onOc)renderOcList()}catch(e){}
+  try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList()}catch(e){}
   if(CM)Promise.all([sb.rpc("approved_changes"),fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]).then(function(a){var r=a[0],kt=a[1];JSON_T=(kt&&Date.parse(kt.t))||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}}).catch(function(e){console.warn("approved_changes:",e)})}
 function loadCatalog(){
   var pre=window.__SPJ,shown=null;window.__SPJ=null;

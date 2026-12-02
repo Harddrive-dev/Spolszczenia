@@ -494,8 +494,8 @@ function drawList(){var l=$("twlist");if(!l)return;
 function gaChip(w){if(!w.gra)return '';var m=/^news:(.+)$/.exec(w.gra);if(m){var tn=graNazwa(w.gra);return '<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'" title="'+esc(tn)+'">📰 '+esc(tn.length>42?tn.slice(0,40)+"…":tn)+'</a>'}   // (2.12) do subforum artykułu
   return '<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc(!GRY&&w._gn?w._gn:graNazwa(w.gra))+'</a>'}
 function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.yt?ytBox(w.yt):"";
-  return '<article class="twp kl'+(w.przypiety?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
-    '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
+  return '<article class="twp kl'+(przyp(w)?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
+    '<div class="twmeta">'+(przyp(w)?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span></div>'+
     (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(lkTekst(w)?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(lkTekst(w))+'</p>':'')+galHtml(w.zdjecia)+y+lkBox(w)+
     (s?'<div class="twsol"><div class="h"><b>Rozwiązanie</b><span class="d">od</span><b>'+esc(s.author)+'</b>'+badge(s)+'</div><p class="twcut">'+tx(String(s.tresc).slice(0,400))+'</p></div>':'')+
@@ -649,13 +649,15 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
       '</div><div id="rf-'+o.id+'"></div></div></div>'+(kids[o.id]||[]).map(function(k){return one(k,true)}).join("")}
   var g=w.gra?gra(w.gra):null;
   t.innerHTML=(w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
-    '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
+    '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
     (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+tx(lkTekst(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
     '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+serBtn("w",w,S.mojeS["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
     (canEdit(w)?'<button type="button" class="twab" data-act="edw">'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
-    (isMod()?'<button type="button" data-act="pin">'+IC.pin+(w.przypiety?"Odepnij":"Przypnij na górze")+'</button>':'')+
+    (isMod()?(w.przypiety?'<button type="button" data-act="pin" data-p="0">'+IC.pin+'Odepnij</button>'+(w.gra?(w.przypiety_wszedzie?'<button type="button" data-act="pin" data-p="1">'+IC.pin+'Tylko przy '+(/^news:/.test(w.gra)?"artykule":"grze")+'</button>':'<button type="button" data-act="pin" data-p="2">'+IC.pin+'Przypnij też na głównej</button>'):''):
+      w.gra?'<button type="button" data-act="pin" data-p="1">'+IC.pin+'Przypnij przy '+(/^news:/.test(w.gra)?"artykule":"grze")+'</button><button type="button" data-act="pin" data-p="2">'+IC.pin+'Przypnij przy '+(/^news:/.test(w.gra)?"artykule":"grze")+' i na głównej</button>':
+      '<button type="button" data-act="pin" data-p="2">'+IC.pin+'Przypnij na górze</button>'):'')+   // (2.12) przypinanie przy grze albo wszędzie
     (u&&!mineW?'<button type="button" data-act="zglos" data-o="w" data-id="'+w.id+'">'+IC.flag+'Zgłoś</button>':''))+'</div></div></article>'+
     '<div id="twrf0" class="twrf twbox twrfx"></div>'+   // (2.12) pole odpowiedzi jak na X: od razu pod wpisem, nad odpowiedziami
     (solO?'<div class="twbox twsolbox" id="rozwiazanie"><div class="twsolh">'+IC.ok+'Rozwiązanie · ta odpowiedź pomogła</div>'+one(solO,false)+'</div>':'')+
@@ -756,7 +758,10 @@ function delOne(kind,id){dialog(kind==="w"?"Usunąć ten wpis?":"Usunąć tę od
   }).catch(function(e){toast("Nie udało się usunąć: "+plErr(e),true)})})}
 function setSol(id){var w=S.wpis,nv=w.rozwiazanie_id===id?null:id;
   sb.rpc("tawerna_rozwiazanie",{p_wpis:w.id,p_odp:nv}).then(function(r){if(r.error)throw r.error;w.rozwiazanie_id=nv;drawThread();toast(nv?"Oznaczono jako rozwiązanie ✓":"Cofnięto rozwiązanie.");if(nv){var el=$("odp-"+nv);if(el)el.scrollIntoView({block:"center",behavior:"smooth"})}}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
-function pin(){var w=S.wpis;sb.rpc("tawerna_przypnij",{p_wpis:w.id,p_tak:!w.przypiety}).then(function(r){if(r.error)throw r.error;w.przypiety=!w.przypiety;drawThread();toast(w.przypiety?"Wpis przypięty na górze Tawerny.":"Wpis odpięty.")}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
+// (2.12) tryb: 0 = odepnij, 1 = tylko przy grze/artykule, 2 = przy grze i na głównej (wpis bez gry: zawsze na głównej)
+function pin(tryb){var w=S.wpis,tak=tryb>0,wsz=tryb===2;sb.rpc("tawerna_przypnij",{p_wpis:w.id,p_tak:tak,p_wszedzie:wsz}).then(function(r){if(r.error)throw r.error;w.przypiety=tak;w.przypiety_wszedzie=tak&&wsz;drawThread();
+  toast(!tak?"Wpis odpięty.":!w.gra||wsz?"Wpis przypięty na górze Tawerny"+(w.gra?" i przy "+(/^news:/.test(w.gra)?"artykule.":"grze."):"."):"Wpis przypięty na górze przy "+(/^news:/.test(w.gra)?"artykule.":"grze."))}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
+function przyp(w){return !!w.przypiety&&(!!S.gra||!w.gra||w.przypiety_wszedzie!==false)}   // lista z bazy liczy to sama; wpisy z innych widoków (profil, obserwowane) – tu
 function zglos(o,id){dialog("Zgłoś moderatorom","Napisz krótko, co jest nie tak (np. piractwo, spam, obrażanie). Zgłoszenie widzą tylko ADMIN i moderatorzy.",{ok:"Wyślij zgłoszenie",input:"Powód (opcjonalnie)"}).then(function(v){if(v===null)return;
   sb.rpc("tawerna_zglos",{p_obiekt:o,p_id:id,p_powod:String(v||"")}).then(function(r){if(r.error)throw r.error;toast("Dzięki! Moderatorzy rzucą okiem.")}).catch(function(e){toast("Nie udało się wysłać: "+plErr(e),true)})})}
 function shClose(){var p=document.querySelector(".twshp");if(p)p.remove()}
@@ -820,7 +825,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
       case "wyslij":sendReply(a);return;
       case "odpodp":var bx=$("rf-"+id);if(bx){if(bx.firstChild){bx.innerHTML="";bx.className=""}else{bx.className="twrf";replyForm(bx,id)}}return;
       case "rfx":var bb=a.closest(".twrf");bb.classList.add("zw");setTimeout(function(){bb.innerHTML="";bb.className=""},220);return;
-      case "rozw":setSol(id);return;case "pin":pin();return;
+      case "rozw":setSol(id);return;case "pin":pin(+(a.getAttribute("data-p")||0));return;
       case "edw":editInline("w",S.wpis.id);return;case "edo":editInline("o",id);return;case "edx":drawThread();return;case "edsave":editSave(a);return;
       case "delw":delOne("w",S.wpis.id);return;case "delo":delOne("o",id);return;
       case "zglos":zglos(a.getAttribute("data-o"),id);return}}

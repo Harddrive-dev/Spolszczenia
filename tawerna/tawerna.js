@@ -629,16 +629,33 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
     (isMod()?'<button type="button" data-act="pin">'+IC.pin+(w.przypiety?"Odepnij":"Przypnij na górze")+'</button>':'')+
     (u&&!mineW?'<button type="button" data-act="zglos" data-o="w" data-id="'+w.id+'">'+IC.flag+'Zgłoś</button>':''))+'</div></div></article>'+
+    '<div id="twrf0" class="twrf twbox twrfx"></div>'+   // (2.12) pole odpowiedzi jak na X: od razu pod wpisem, nad odpowiedziami
     (solO?'<div class="twbox twsolbox" id="rozwiazanie"><div class="twsolh">'+IC.ok+'Rozwiązanie · ta odpowiedź pomogła</div>'+one(solO,false)+'</div>':'')+
     '<div class="twbox twans" id="odpowiedzi"><h3>Odpowiedzi ('+S.odp.length+')</h3>'+(mineW&&!w.rozwiazanie_id&&S.odp.length&&w.rodzaj==="pomoc"?'<p style="margin:6px 0 0">Któraś odpowiedź pomogła? Kliknij przy niej <b style="color:var(--ok)">✓ To rozwiązanie</b> – inni od razu ją zobaczą.</p>':'')+
-    top.map(function(o){return one(o,false)}).join("")+'<div id="twrf0" class="twrf" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"></div></div>';
+    top.map(function(o){return one(o,false)}).join("")+'</div>';
   replyForm($("twrf0"),null);
   var h=location.hash.match(/^#odp-(\d+)$/);if(h){var el=$("odp-"+h[1]);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}}else if(location.hash==="#odpowiedzi"){var o=$("odpowiedzi");if(o)o.scrollIntoView()}}
 function replyForm(box,parent){if(!box)return;var u=me();
+  if(!parent&&box.id==="twrf0")return replyFormX(box);
   if(!u){box.innerHTML='<div class="twlog"><p>Zaloguj się, żeby odpowiedzieć.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"";
   box.innerHTML='<textarea class="twin" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><p class="twerr" hidden></p><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+(parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+'<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'">Odpowiedz</button></div>';
   var ta=box.querySelector("textarea");ta.oninput=function(){store(k,ta.value.trim()?ta.value:null)};if(parent)ta.focus()}
+// (2.12) jak na X: jedna linijka „Napisz odpowiedź…” ze zdjęciem i przyciskiem; po kliknięciu rozwija się (do kogo, emoji, większe pole)
+function replyFormX(box){var u=me(),w=S.wpis||{};
+  if(!u){box.innerHTML='<div class="twrfx-r"><span class="twrfx-zal">Zaloguj się, żeby odpowiedzieć.</span><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
+  var k="tw.r."+u.id+"."+S.wid+".0",d=store(k)||"",nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null;
+  box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k">Odpowiadasz <b>'+esc(w.author||"autorowi")+'</b></div>'+
+    '<textarea class="twin" rows="1" maxlength="10000" placeholder="Napisz odpowiedź…" aria-label="Odpowiedź">'+esc(d)+'</textarea></div>'+
+    '<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+(d.trim()?'':' disabled')+'>Odpowiedz</button></div><p class="twerr" hidden></p>'+
+    '<div class="twrow twrfx-t"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+
+    '<button type="button" class="twpub" data-act="wyslij" data-p=""'+(d.trim()?'':' disabled')+'>Odpowiedz</button></div>';
+  var ta=box.querySelector("textarea"),bt=box.querySelectorAll('[data-act="wyslij"]');
+  function rosnij(){ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,400)+"px"}
+  function stan(){var ok=!!ta.value.trim();bt.forEach(function(b){b.disabled=!ok})}
+  ta.oninput=function(){store(k,ta.value.trim()?ta.value:null);stan();rosnij()};
+  ta.onfocus=function(){box.classList.add("on");rosnij()};
+  if(d)box.classList.add("on")}
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim();
   if(!v){e.textContent="Wpisz treść odpowiedzi.";e.hidden=false;return}var u=me();if(!u){login();return}
   btn.disabled=true;btn.textContent="Wysyłam…";

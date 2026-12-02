@@ -131,6 +131,22 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twrf{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .twrf textarea.twin{min-height:80px}
 .twrf .twrow{justify-content:flex-end}
+/* (2.12) pole odpowiedzi jak na X – od razu pod wpisem; zwinięte: jedna linijka, po kliknięciu: „Odpowiadasz …”, emoji, większe pole */
+.twrfx{padding:12px 16px;margin-top:0}
+.twrfx-r{display:flex;gap:12px;align-items:center}
+.twrfx.on .twrfx-r{align-items:flex-start}
+.twrfx-r .cav{width:40px;height:40px;flex:none}
+.twrfx-p{flex:1;min-width:0}
+.twrfx-k{display:none;font-size:13px;color:var(--muted);margin:2px 0 4px}
+.twrfx-k b{color:var(--accent);font-weight:600}
+.twrfx.on .twrfx-k{display:block}
+.twrfx textarea.twin{min-height:0;border:0;background:transparent;padding:8px 0;font-size:17px;resize:none;overflow:hidden;outline:none}
+.twrfx.on textarea.twin{min-height:72px}
+.twrfx .twrfx-t{display:none;border-top:1px solid var(--line);padding-top:10px;margin-left:52px}
+.twrfx.on .twrfx-t{display:flex}
+.twrfx.on .twrfx-b{display:none}
+.twrfx .twpub:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.twrfx-zal{flex:1;color:var(--muted)}
 .twsmall{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,color .15s}
 .twsmall:hover{border-color:var(--accent);color:var(--accent)}
 .twed{font-size:12px;color:var(--muted)}

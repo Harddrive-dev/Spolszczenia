@@ -3085,10 +3085,12 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     ["#7cc4ff","👤",pulN(B.konta),"Kont","↑ +"+pulMies(B.konta_dni,ym)+" w tym miesiącu",pulOst(B.konta_dni,14),null]];
   var h=hd+(PUL.err?'<p class="msg err">Nie wszystko się wczytało: '+esc(PUL.err)+'</p>':'')+'<div class="pukpi">'+K.map(function(k){return '<'+(k[6]?'a href="'+esc(k[6])+'"':'div')+' class="puk" style="--c:'+k[0]+'">'+(k[5]?pulSpark(k[5],k[0]):'')+'<span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></'+(k[6]?'a':'div')+'>'}).join("")+'</div>';
   // dziś + mapa godzin
-  var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0,spok=M2.teraz<=M2.mx*.4;
-  var T=PUL.teraz,tn=T?+T.razem||0:null,TG={glowna:"Strona główna",gra:"Strony gier",tawerna:"Tawerna",aktualnosci:"Aktualności"};
+  var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
+  var T=PUL.teraz,tn=T?+T.razem||0:null,
+    // (2.12) najpierw to, ile osób jest teraz; zwykły ruch o tej porze tylko gdy „teraz” jeszcze nie wczytane albo 1–2 osoby
+    spok=tn===null?M2.teraz<=M2.mx*.4:(tn===0||(tn<=2&&M2.teraz<=M2.mx*.6)),TG={glowna:"Strona główna",gra:"Strony gier",tawerna:"Tawerna",aktualnosci:"Aktualności"};
   h+='<div class="purow2"><div class="punow"><h4>TERAZ NA STRONIE</h4><b>'+(tn===null?'…':pulN(tn))+'<small>'+(tn===1?'osoba':'osób')+'</small></b>'+
-    '<span class="pucalm'+(spok?'':' tlok')+'">'+(spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
+    '<span class="pucalm'+(spok?'':' tlok')+'">'+(tn===0?'Nikogo teraz nie ma – dobry moment na zmiany':spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
     '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę · w tej godzinie już '+pulN(tejGodz)+' · dziś '+pulN(o[dzis]||0)+' (średnio '+pulN(Math.round(tyg7))+')</p>'+
     (T&&T.gdzie?'<div class="puchips">'+Object.keys(T.gdzie).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}).map(function(g){return '<span class="pucp">'+esc(TG[g]||g)+' · '+T.gdzie[g]+'</span>'}).join("")+'</div>':'')+
     '<p>Bez Ciebie – ta przeglądarka się nie liczy. „Teraz” odświeża się co 30 s, reszta pulpitu co 5 min.</p></div>'+

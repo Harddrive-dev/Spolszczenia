@@ -160,7 +160,7 @@ var LI={szukaj:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   dla:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   obs:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   czas:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4 3 7 7 7z"/>',
-  pow:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  pow:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',czat:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
   zap:'<path d="M6 3h12v18l-6-4-6 4z"/>',
   moje:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
@@ -173,6 +173,9 @@ function renderLeft(){var l=$("twl");if(!l)return;var u=me(),f=S.view==="feed";i
   l.innerHTML='<nav class="twnav" aria-label="Tawerna">'+
     it("",f&&!S.tryb&&!S.gra,"dla","Dla Ciebie")+it("obs",f&&S.tryb==="obs","obs","Obserwowane")+it("czas",f&&S.tryb==="czas","czas","Na czasie")+
     it("pow",f&&S.tryb==="pow","pow","Powiadomienia",powN()?'<span class="twbd">'+(powN()>99?"99+":powN())+'</span>':'')+
+    // (2.12) „Czat” jak na X – otwiera okienko czatu (na telefonie na cały ekran)
+    (u?'<a class="twmi" id="twmcz" href="/#/profil/'+esc(u.id)+'/wiadomosci" data-cz="otworz">'+li("czat")+'<span>Czat</span>'+(CZ.n?'<span class="twbd">'+(CZ.n>99?"99+":CZ.n)+'</span>':'')+'</a>':
+      '<a class="twmi" href="/#/profil" data-act="zaloguj">'+li("czat")+'<span>Czat</span></a>')+
     it("zap",f&&S.tryb==="zap","zap","Zapisane")+
     (isMod()?it("zgl",f&&S.tryb==="zgl","zgl","Zgłoszenia",ZGLN?'<span class="twbd">'+ZGLN+'</span>':''):'')+
     it("profil",f&&(S.tryb==="profil"||(S.tryb==="osoba"&&u&&S.prof===u.id)),"prof","Mój profil")+
@@ -725,6 +728,7 @@ function czBtn(){var u=me(),b=$("twcz");
   if(!u){if(b)b.remove();var pn=$("twczp");if(pn)pn.remove();CZ.open=false;return}
   if(!b){b=document.createElement("button");b.type="button";b.id="twcz";b.className="twcz";b.setAttribute("aria-label","Czat");
     b.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="twczn" hidden></span>';b.onclick=function(){czOtworz(true)};document.body.appendChild(b)}
+  var mz=$("twmcz");if(mz){var bd=mz.querySelector(".twbd");if(CZ.n){if(!bd){bd=document.createElement("span");bd.className="twbd";mz.appendChild(bd)}bd.textContent=CZ.n>99?"99+":CZ.n}else if(bd)bd.remove()}
   var n=b.querySelector(".twczn");n.hidden=!CZ.n;n.textContent=CZ.n>99?"99+":CZ.n;b.title=CZ.n?"Czat – nowe wiadomości: "+CZ.n:"Czat";b.hidden=CZ.open}
 function czNowe(){if(!sb||!me())return;sb.rpc("wiadomosci_nowe").then(function(r){if(r.error)return;CZ.n=+r.data||0;czBtn()},function(){})}
 function czOtworz(on,z){if(!me()){login();return}CZ.open=on!==false;var pn=$("twczp");
@@ -796,6 +800,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
     else if(CZ.open&&e.target.closest&&e.target.closest("#twczp [data-nav]")&&matchMedia("(max-width:760px)").matches)czOtworz(false);return}
   e.preventDefault();var a=t.getAttribute("data-cz");
   if(a==="zwin")czOtworz(false);
+  else if(a==="otworz"){if(CZ.open){var pz=$("twczp");if(pz){pz.classList.remove("mig");void pz.offsetWidth;pz.classList.add("mig")}}else czOtworz(true)}
   else if(a==="lista"){CZ.z=null;CZ.nowa=false;CZ.msgs=null;czStan();czRys();czLaduj(false)}
   else if(a==="nowa"){CZ.nowa=true;CZ.z=null;CZ.nq="";CZ.nl=null;czRys(true)}
   else if(a==="wyslij")czWyslij();

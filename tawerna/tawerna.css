@@ -420,6 +420,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twczp{position:fixed;right:24px;bottom:0;z-index:56;width:400px;height:min(600px,calc(100vh - 80px));display:flex;flex-direction:column;
   background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 -6px 40px rgba(0,0,0,.45);overflow:hidden;animation:twczup .18s ease-out}
 @keyframes twczup{from{transform:translateY(24px);opacity:0}}
+.twczp.mig{animation:twczmig .5s ease-out}@keyframes twczmig{30%{box-shadow:0 0 0 3px var(--accent),0 -6px 40px rgba(0,0,0,.45)}}
 .twczhd{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px;flex:none;text-align:left;min-height:56px;box-sizing:border-box}
 .twczhm{flex:1;min-width:0;display:flex;align-items:center}
 .twczt1{font-size:20px;font-weight:800}

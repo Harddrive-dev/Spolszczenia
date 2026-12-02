@@ -637,25 +637,30 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   var h=location.hash.match(/^#odp-(\d+)$/);if(h){var el=$("odp-"+h[1]);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}}else if(location.hash==="#odpowiedzi"){var o=$("odpowiedzi");if(o)o.scrollIntoView()}}
 function replyForm(box,parent){if(!box)return;var u=me();
   if(!parent&&box.id==="twrf0")return replyFormX(box);
+  if(parent&&u)return replyFormX(box,parent);   // (2.12) odpowiedź na odpowiedź – ten sam wygląd, wysuwa się
   if(!u){box.innerHTML='<div class="twlog"><p>Zaloguj się, żeby odpowiedzieć.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"";
   box.innerHTML='<textarea class="twin" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><p class="twerr" hidden></p><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+(parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+'<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'">Odpowiedz</button></div>';
   var ta=box.querySelector("textarea");ta.oninput=function(){store(k,ta.value.trim()?ta.value:null)};if(parent)ta.focus()}
 // (2.12) jak na X: jedna linijka „Napisz odpowiedź…” ze zdjęciem i przyciskiem; po kliknięciu rozwija się (do kogo, emoji, większe pole)
-function replyFormX(box){var u=me(),w=S.wpis||{};
+function replyFormX(box,parent){var u=me(),w=S.wpis||{};
   if(!u){box.innerHTML='<div class="twrfx-r"><span class="twrfx-zal">Zaloguj się, żeby odpowiedzieć.</span><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
-  var k="tw.r."+u.id+"."+S.wid+".0",d=store(k)||"",nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null;
-  box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k">Odpowiadasz <b>'+esc(w.author||"autorowi")+'</b></div>'+
-    '<textarea class="twin" rows="1" maxlength="10000" placeholder="Napisz odpowiedź…" aria-label="Odpowiedź">'+esc(d)+'</textarea></div>'+
-    '<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+(d.trim()?'':' disabled')+'>Odpowiedz</button></div><p class="twerr" hidden></p>'+
-    '<div class="twrow twrfx-t"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+
-    '<button type="button" class="twpub" data-act="wyslij" data-p=""'+(d.trim()?'':' disabled')+'>Odpowiedz</button></div>';
+  var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"",nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null,
+    komu=parent?((S.odp||[]).find(function(o){return o.id===parent})||{}).author:w.author,dis=d.trim()?'':' disabled';
+  if(parent)box.className="twrf twbox twrfx twrfx-z";
+  box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k"><span>Odpowiadasz <b>'+esc(komu||"autorowi")+'</b></span></div>'+
+    '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea></div>'+
+    (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
+    '<div class="twrfx-t"><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+
+    (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
+    '<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'"'+dis+'>Odpowiedz</button></div></div>';
   var ta=box.querySelector("textarea"),bt=box.querySelectorAll('[data-act="wyslij"]');
-  function rosnij(){ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,400)+"px"}
+  function rosnij(){var h0=ta.offsetHeight;ta.style.height="auto";var h=Math.min(Math.max(ta.scrollHeight+2,box.classList.contains("on")?72:0),400);ta.style.height=h0+"px";void ta.offsetHeight;ta.style.height=h+"px"}   // płynnie z obecnej wysokości
   function stan(){var ok=!!ta.value.trim();bt.forEach(function(b){b.disabled=!ok})}
   ta.oninput=function(){store(k,ta.value.trim()?ta.value:null);stan();rosnij()};
-  ta.onfocus=function(){box.classList.add("on");rosnij()};
-  if(d)box.classList.add("on")}
+  ta.onfocus=function(){if(!box.classList.contains("on")){box.classList.add("on");rosnij()}};
+  if(parent){requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add("on");rosnij();ta.focus()})})}   // wysuwa się jak pole nowego wpisu
+  else if(d){box.classList.add("on");rosnij()}}
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim();
   if(!v){e.textContent="Wpisz treść odpowiedzi.";e.hidden=false;return}var u=me();if(!u){login();return}
   btn.disabled=true;btn.textContent="Wysyłam…";
@@ -760,7 +765,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
       case "wstecz":e.preventDefault();if(history.state&&history.state.tw&&history.length>1&&S.cameFromFeed){history.back()}else go(feedUrl(),true);return;
       case "wyslij":sendReply(a);return;
       case "odpodp":var bx=$("rf-"+id);if(bx){if(bx.firstChild){bx.innerHTML="";bx.className=""}else{bx.className="twrf";replyForm(bx,id)}}return;
-      case "rfx":var bb=a.closest(".twrf");bb.innerHTML="";bb.className="";return;
+      case "rfx":var bb=a.closest(".twrf");bb.classList.add("zw");setTimeout(function(){bb.innerHTML="";bb.className=""},220);return;
       case "rozw":setSol(id);return;case "pin":pin();return;
       case "edw":editInline("w",S.wpis.id);return;case "edo":editInline("o",id);return;case "edx":drawThread();return;case "edsave":editSave(a);return;
       case "delw":delOne("w",S.wpis.id);return;case "delo":delOne("o",id);return;

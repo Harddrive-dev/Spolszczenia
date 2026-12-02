@@ -66,8 +66,11 @@ async function steamCount(){var u=me();if(!u)return;try{var r=await sb.from("ste
   try{localStorage.setItem("steam.c",JSON.stringify({n:String(seen.size),u:un,uid:u.id,t:Date.now()}))}catch(e){}renderUser()}catch(e){}}
 // Poziomy kont (funkcja „poziomy”): plakietka „Lv” przy nicku u góry i przy komentarzach
 var LVM={};
+// (2.12) poziomy zapamiętane w przeglądarce („lv.m”, wspólne z Tawerną, 400 ostatnich osób) – „Lv” widać od razu, baza sprawdza w tle
+var LVZ={};try{LVZ=JSON.parse(localStorage.getItem("lv.m")||"{}")||{}}catch(e){}
+function lvZap(id,v){if(LVZ[id]===v)return false;delete LVZ[id];LVZ[id]=v;try{var k=Object.keys(LVZ);k.slice(0,Math.max(0,k.length-400)).forEach(function(x){delete LVZ[x]});localStorage.setItem("lv.m",JSON.stringify(LVZ))}catch(e){}return true}
 async function lvFetch(ids){ids=(ids||[]).filter(function(i){return i&&!(i in LVM)});if(!sb||!ids.length)return false;
-  ids.forEach(function(i){LVM[i]=0});try{var r=await sb.rpc("poziomy",{p_ids:ids.slice(0,200)});if(r.error||!r.data)return false;r.data.forEach(function(x){LVM[x.user_id]=+x.poziom||1});return true}catch(e){return false}}
+  ids.forEach(function(i){LVM[i]=0});try{var r=await sb.rpc("poziomy",{p_ids:ids.slice(0,200)});if(r.error||!r.data)return false;var zm=false;r.data.forEach(function(x){var v=+x.poziom||1;LVM[x.user_id]=v;if(lvZap(x.user_id,v))zm=true});return zm}catch(e){return false}}   // true tylko gdy coś się zmieniło
 // Nowe powiadomienia (❤️ i odpowiedzi pod Twoimi komentarzami) – funkcja „powiad_nowe”; zerują się po wejściu na profil
 var POWN={u:null,n:0,m:0};
 // liczniki przy nicku zapamiętane w przeglądarce (wspólne ze stroną główną: „hdr.c”) – czerwona liczba od razu, w tle sprawdzamy zmiany
@@ -83,7 +86,7 @@ async function subFetch(id){try{var r=await sb.from("submissions").select("id",{
 var ROLM={};
 async function rolFetch(list){var ids=[];(list||[]).forEach(function(c){if(c.is_mod&&c.user_id&&!(c.user_id in ROLM)&&ids.indexOf(c.user_id)<0)ids.push(c.user_id)});if(!sb||!ids.length)return false;
   ids.forEach(function(i){ROLM[i]=null});try{await Promise.all(ids.slice(0,20).map(function(i){return sb.rpc("profil",{p_klucz:i}).then(function(r){if(!r.error&&r.data)ROLM[i]=r.data.rola||null})}));return true}catch(e){return false}}
-function lvBadge(id){return LVM[id]?' <span class="ulv">Lv '+LVM[id]+'</span>':''}
+function lvBadge(id){var v=LVM[id]||LVZ[id];return v?' <span class="ulv">Lv '+v+'</span>':''}
 // Telefon: przyciski przy nicku nie mogą wchodzić pod przyciski motywu (po prawej) – gdy brakuje miejsca, „Moje gry Steam” spada do drugiego rzędu
 function fitChip(){var c=document.getElementById("uchip"),t=document.querySelector(".themes");if(!c||!t)return;c.style.maxWidth=Math.max(150,window.innerWidth-t.getBoundingClientRect().width-48)+"px"}
 window.addEventListener("resize",fitChip);

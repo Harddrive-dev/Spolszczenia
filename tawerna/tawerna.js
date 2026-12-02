@@ -71,9 +71,12 @@ function wUrl(w){var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.sli
 function badge(x){if(x.rola==="admin")return '<span class="modb">Admin</span>';if(x.rola==="mod")return '<span class="modb">Moderator</span>';
   if(x.ranga==="DEV"||x.rola==="dev")return '<span class="devb">DEV</span>';if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ""}
 var LV={};
+// (2.12) poziomy zapamiętane w przeglądarce („lv.m”, wspólne z Tawerną, 400 ostatnich osób) – „Lv” widać od razu, baza sprawdza w tle
+var LVZ={};try{LVZ=JSON.parse(localStorage.getItem("lv.m")||"{}")||{}}catch(e){}
+function lvZap(id,v){if(LVZ[id]===v)return false;delete LVZ[id];LVZ[id]=v;try{var k=Object.keys(LVZ);k.slice(0,Math.max(0,k.length-400)).forEach(function(x){delete LVZ[x]});localStorage.setItem("lv.m",JSON.stringify(LVZ))}catch(e){}return true}
 function lvLoad(ids){ids=ids.filter(function(i){return i&&!(i in LV)});if(!sb||!ids.length)return Promise.resolve(false);ids.forEach(function(i){LV[i]=0});
-  return sb.rpc("poziomy",{p_ids:ids.slice(0,200)}).then(function(r){if(r.error||!r.data)return false;r.data.forEach(function(x){LV[x.user_id]=+x.poziom||1});return true},function(){return false})}
-function lv(id){return LV[id]?'<span class="ulv">Lv '+LV[id]+'</span>':""}
+  return sb.rpc("poziomy",{p_ids:ids.slice(0,200)}).then(function(r){if(r.error||!r.data)return false;var zm=false;r.data.forEach(function(x){var v=+x.poziom||1;LV[x.user_id]=v;if(lvZap(x.user_id,v))zm=true});return zm},function(){return false})}
+function lv(id){var v=LV[id]||LVZ[id];return v?'<span class="ulv">Lv '+v+'</span>':""}
 function autor(x){return av(x.avatar_url,x.author)+(x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'" title="Profil w Tawernie">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)}
 function pill(kind,x,mine){var v=+mine||0;return '<div class="twv twvp" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
 function ytId(u){var m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/);return m?m[1]:""}
@@ -301,7 +304,7 @@ function zglAkcja(b){var o=b.getAttribute("data-o"),id=+b.getAttribute("data-id"
 // pasek postępu poziomu dookoła zdjęcia (29.11) – progi jak na stronie: 2=30, 3=80, 4=150, 5=250, dalej co 50
 function lvProg(n){return n<=1?0:n===2?30:n===3?80:n===4?150:250+(n-5)*50}
 function lvRing(id,pkt,html){pkt=+pkt;if(!isFinite(pkt)||pkt<0)return html;
-  var n=LV[id]||1;if(!LV[id])while(pkt>=lvProg(n+1))n++;
+  var n=LV[id]||LVZ[id]||1;if(!LV[id]&&!LVZ[id])while(pkt>=lvProg(n+1))n++;
   var a=lvProg(n),b=lvProg(n+1),p=Math.max(0,Math.min(1,(pkt-a)/(b-a))),zost=Math.max(0,b-pkt);
   return '<div class="twring" style="--p:'+(p*100).toFixed(1)+'" title="Poziom '+n+' – '+pkt+' / '+b+' pkt ('+zost+' do poziomu '+(n+1)+')" aria-label="Postęp poziomu: '+Math.round(p*100)+'%">'+html+'</div>'}
 

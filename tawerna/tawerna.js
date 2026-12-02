@@ -180,7 +180,7 @@ function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return P
     return twPowLoad().then(function(l){if(!me()||me().id!==uid)return;ME.tw=l;var sn=powSeen();ME.twn=sn?l.filter(function(x){return new Date(x.created_at).getTime()>sn}).length:Math.min(l.length,9);renderLeft();renderBottom()})},function(){})}
 // przyciski „Zapisz” i „Obserwuj grę” po wczytaniu moich danych / po kliknięciu
 function paintMine(){document.querySelectorAll("[data-act=zap]").forEach(function(b){var on=!!ME.zap[b.getAttribute("data-id")];b.classList.toggle("on",on);b.innerHTML=(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span>';b.title=on?"Zapisane":"Zapisz na później"});
-  document.querySelectorAll("[data-act=obs]").forEach(function(b){var on=ME.obs.indexOf(b.getAttribute("data-g"))>=0;b.classList.toggle("on",on);b.textContent=on?"✓ Obserwujesz":"Obserwuj grę"})}
+  document.querySelectorAll("[data-act=obs]").forEach(function(b){var on=ME.obs.indexOf(b.getAttribute("data-g"))>=0;b.classList.toggle("on",on);b.textContent=on?"✓ Obserwujesz":/^news:/.test(b.getAttribute("data-g")||"")?"Obserwuj":"Obserwuj grę"})}
 function zapBtn(id){var on=!!ME.zap[id];return '<button type="button" class="twab twzap'+(on?" on":"")+'" data-act="zap" data-id="'+id+'" title="'+(on?"Zapisane":"Zapisz na później")+'">'+(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span></button>'}
 function serBtn(kind,x,on){return '<button type="button" class="twab twser'+(on?" on":"")+'" data-act="serce" data-o="'+kind+'" data-id="'+x.id+'" aria-pressed="'+!!on+'" title="Lubię to">'+(on?IC.serceOn:IC.serce)+'<b>'+(+x.serca||0)+'</b></button>'}
 function doSerce(b){var u=me();if(!u){login();return}var o=b.getAttribute("data-o"),id=+b.getAttribute("data-id"),k=o+id;
@@ -440,7 +440,8 @@ function profList(){var id=S.prof,l=$("twlist");if(!l)return;
   // wpisy (albo zapisane) – zwykła lista kart
   S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}
 // ---------- lista wpisów ----------
-function renderFeed(){var c=$("twc");if(!c)return;if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.tryb==="profil"||S.tryb==="osoba")return renderProfil();if((S.gra||S.tryb==="szukaj")&&!GRY){c.innerHTML='<div class="twsk"></div><div class="twsk"></div>';gryLoad().then(function(){if(S.view==="feed"){renderRight();renderFeed()}});return}
+function renderFeed(){var c=$("twc");if(!c)return;if(S.gra&&!S.tryb&&gra(S.gra))document.title=graNazwa(S.gra)+" – Tawerna – GryPoPolsku.pl";   // (2.12) tytuł karty po wczytaniu nazwy gry / artykułu
+if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.tryb==="profil"||S.tryb==="osoba")return renderProfil();if((S.gra||S.tryb==="szukaj")&&!GRY){c.innerHTML='<div class="twsk"></div><div class="twsk"></div>';gryLoad().then(function(){if(S.view==="feed"){renderRight();renderFeed()}});return}
   var zwykly=!S.tryb;
   c.innerHTML=(S.gra?'<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(S.gra,true):'')+
     szBox("twszm")+

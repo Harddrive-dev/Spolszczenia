@@ -430,7 +430,10 @@ window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole
 // (2.12) po wylogowaniu: z pamięci znikają moje ❤️ (rozmowy „kr”), wpisy Tawerny z moimi głosami/sercami, własny profil i pulpit admina
 function prywCzysc(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me");localStorage.removeItem("ocm");localStorage.removeItem("hdr.h")}catch(e){}}
-function gpAuth(){window.__gp.ready=1;if(!me())prywCzysc();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
+// (2.12) konto założone po kliknięciu zachęty w „Bezpieczeństwie pliku” (rej.z = czas kliknięcia) → +1 „tz_rej” na Pulpicie (baza sprawdza świeżość konta i liczy raz)
+function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;if(Date.now()-t>864e5){localStorage.removeItem("rej.z");return}if(!u||!sb)return;
+  localStorage.removeItem("rej.z");if(Date.parse(u.created_at||0)<t-60000)return;sb.rpc("zdarzenie",{p_nazwa:"tz_rej"}).then(function(){},function(){})}catch(e){}}
+function gpAuth(){window.__gp.ready=1;if(!me())prywCzysc();rejZ();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
 function boot(){
   var pg=document.body.getAttribute("data-page");
   if(pg==="list")initList();
@@ -439,7 +442,7 @@ function boot(){
     // sesja zamknięta na serwerze (np. „Wyloguj” na innym urządzeniu) → wylogowanie tylko tutaj, żeby strona nie udawała zalogowania
     if(session)setTimeout(function(){sb.auth.getUser().then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))sb.auth.signOut({scope:"local"})}).catch(function(){})},1500);
     return loadRole()}).then(function(){if(pg==="post"){initPost()}else renderUser();gpAuth()},function(){renderUser();if(pg==="post")initPost();gpAuth()});
-  sb.auth.onAuthStateChange(function(ev,s){var was=me(),wasId=was&&was.id,rolaPrzed=myRole;session=s;if(s&&s.user){try{sessionStorage.removeItem("wroc")}catch(e){}}setTimeout(function(){renderUser();if(!!was!==!!me()){favCheck();ocMine()}
+  sb.auth.onAuthStateChange(function(ev,s){var was=me(),wasId=was&&was.id,rolaPrzed=myRole;session=s;if(s&&s.user)setTimeout(rejZ,0);if(s&&s.user){try{sessionStorage.removeItem("wroc")}catch(e){}}setTimeout(function(){renderUser();if(!!was!==!!me()){favCheck();ocMine()}
   // ta sama osoba (np. odświeżenie sesji po powrocie do karty) – nie rysujemy od nowa pola komentarza i listy (wpisany tekst zostaje)
   if(wasId&&me()&&me().id===wasId)return;loadRole().then(function(){if(pg==="post"&&KEY){renderForm();renderList()}gpAuth()})},0)});
 }

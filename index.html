@@ -3014,31 +3014,33 @@ function pulPam(zap){try{var u=me();if(zap){if(u&&PUL.baza&&!PUL.err)localStorag
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
 function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
 // (2.12) Pulpit odświeża się sam co minutę (wcześniej co 5 min) i od razu po powrocie do karty; liczba gier – gdy automat zmieni katalog (mały plik katalog-czas.json)
-function pulOdswiez(){if(!onPul||PUL.wTrakcie)return;PUL.ost=Date.now();pulLaduj(true);pulTeraz();
+function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();
+  if(!PUL.wTrakcie&&Date.now()-(PUL.gcOst||0)>=300000&&Date.now()>=(PUL.gcStop||0))pulLaduj(true);   // GoatCounter (odwiedziny) co 5 min – ma ostry limit zapytań
   fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).then(function(k){var t=k&&k.t;if(!t)return;if(PUL.katT&&PUL.katT!==t)loadCatalog();PUL.katT=t}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&onPul&&Date.now()-(PUL.ost||0)>20000)pulOdswiez()});
 // „Teraz na stronie” na żywo: karty otwarte w ostatnich 90 s (plik /licznik.js), bez przeglądarki admina
 async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.rpc("pulpit_teraz");if(!r.error){var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
-async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
-  try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();   // przeglądarka admina nie liczy się w „Teraz na stronie”
+// (2.12) dane z bazy (Pobierz, wpisy, zgłoszenia, konta, ostatnie rozmowy) – osobno, szybko, nie czekają na GoatCountera
+async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTrakcie=1;var z=PUL.zakres;
+  try{var a=await Promise.all([sb.rpc("pulpit_pobrania",{p_od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}),sb.rpc("pulpit_baza"),
+      sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6)]);
+    if(!a[0].error&&z===PUL.zakres)PUL.pob=a[0].data;if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
+    if(a[2]&&a[2].data)PUL.rozm=a[2].data;else if(!PUL.rozm)PUL.rozm=[]}catch(er){if(!PUL.baza)PUL.err=String(er&&er.message||er)}
+  PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
+async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;pulBaza();if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
+  try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();
   if(PUL.zPam&&!PUL.sw0){sw=true;PUL.sw0=1}   // (2.12) dane z pamięci – pierwsze wczytanie odświeża wszystko
-  PUL.wTrakcie=PUL.zakres;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
+  PUL.wTrakcie=PUL.zakres;PUL.gcOst=Date.now();var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
   try{
     var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
-    var chcAll=!PUL.gc.all||sw,chcB=!PUL.baza||sw,chcR=!PUL.rozm||sw;   // sw = odświeżenie co 5 min: wszystko od nowa, stare zostaje do czasu odpowiedzi
-    if(chcAll)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});
-    var calls=[pulGC(zap)];
-    calls.push(sb.rpc("pulpit_pobrania",{p_od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}));
-    if(chcB)calls.push(sb.rpc("pulpit_baza"));
-    if(chcR)calls.push(sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6));
-    var a=await Promise.all(calls);if(t!==PUL.t){if(PUL.wTrakcie===z)PUL.wTrakcie=null;return}var w=a[0];
-    if(!(sw&&w[0]&&w[0].error))PUL.gc.hits=w[0];if(!(sw&&w[1]&&w[1].error))PUL.gc.refs=w[1];if(!(sw&&w[2]&&w[2].error))PUL.gc.loc=w[2];if(w[3]&&!(sw&&w[3].error&&PUL.gc.all))PUL.gc.all=w[3];
-    var i=1;PUL.pob=(a[i]&&!a[i].error)?a[i].data:PUL.pob;i++;
-    if(chcB){if(a[i].error){if(!PUL.baza)throw a[i].error}else PUL.baza=a[i].data;i++}
-    if(chcR){if(a[i]&&a[i].data)PUL.rozm=a[i].data;else if(!PUL.rozm)PUL.rozm=[]}
-    if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else PUL.err="";
-  }catch(er){if(t===PUL.t)PUL.err=String(er&&er.message||er)}
-  if(PUL.wTrakcie===z)PUL.wTrakcie=null;if(t!==PUL.t)return;
+    if(!PUL.gc.all||sw)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});   // sw = odświeżenie: wszystko od nowa, stare zostaje do czasu odpowiedzi
+    var w=await pulGC(zap);if(t!==PUL.t){if(PUL.wTrakcie===z)PUL.wTrakcie=null;return}
+    var lim=w.filter(function(x){return x&&x.error&&/429|limit|nie odpowiada/i.test(x.error)})[0];   // GoatCounter odmówił (limit) – kolejna próba dopiero po przerwie
+    if(lim)PUL.gcStop=Date.now()+Math.min(Math.max(+lim.reset||60,30),600)*1000;
+    if(!(sw&&w[0]&&w[0].error))PUL.gc.hits=w[0];if(!(sw&&w[1]&&w[1].error))PUL.gc.refs=w[1];if(!(sw&&w[2]&&w[2].error))PUL.gc.loc=w[2];if(w[3]&&!(w[3].error&&PUL.gc.all))PUL.gc.all=w[3];
+    if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow&&!lim){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else if(/GoatCounter/.test(PUL.err||""))PUL.err="";
+  }catch(er){if(t===PUL.t&&!PUL.gc.all)PUL.err="GoatCounter: "+String(er&&er.message||er)}
+  if(PUL.wTrakcie===z)PUL.wTrakcie=null;if(t!==PUL.t||!onPul)return;
   pulPam(1);renderPul()}
 // dzienne odwiedziny z GoatCountera: {"2026-11-25":103,...} i godzinowe [[dzien, [24]]]
 function pulDni(){var o={},h=[];((PUL.gc.all||{}).stats||[]).forEach(function(s){o[s.day]=+s.daily||0;h.push([s.day,s.hourly||[]])});return {d:o,h:h}}

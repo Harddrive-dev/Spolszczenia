@@ -652,7 +652,7 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 .pfp{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.pfp:last-child{border:0}
 .pfp .pt{flex:none;min-width:52px;text-align:center;font-weight:800;border-radius:8px;padding:3px 6px;background:rgba(245,179,1,.14);color:#f5b301}.pfp .pt.up{background:var(--accent);color:#1f1513}
 .pfp small{margin-left:auto;color:var(--muted);white-space:nowrap}.pfp a{color:inherit;font-weight:700}
-.pfk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pfk div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.pfk b{display:block;font-size:20px;color:#f5b301}.pfk span{font-size:13.5px}.pfk small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pfk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pfk div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.pfk b{display:block;font-size:20px;color:#f5b301}.pfk span{font-size:13.5px}.pfk small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .pfa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pfdz{display:block;margin-top:3px;font-style:normal;font-size:12.5px;color:var(--muted)}.pfdz .pfz{color:#f5b301;font-weight:800}
 .pfdz.ok{color:var(--text)}a.pfdz{text-decoration:none;transition:color .15s}a.pfdz:hover{color:var(--accent)}
@@ -2705,7 +2705,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   NWV.tab=t.getAttribute("data-nwtab");NWV.n=60;renderNwList()});
 // ====== PROFIL (#/profil – mój, #/profil/<nick lub id> – czyjś): punkty, poziomy, statystyki (11.2026) ======
 // Dane: funkcje „profil” i „poziomy” oraz tabela „punkty” (własna historia). Punkty przyznają automaty w bazie:
-// głos na grę tygodnia +5 (raz w tygodniu), ocena spolszczenia +2 (raz na spolszczenie, do 3 dziennie), ❤️ pod Twoim komentarzem +3.
+// głos na grę tygodnia +5 (raz w tygodniu), ocena spolszczenia +2 (raz na spolszczenie, do 3 dziennie), ▲ podbicie Twojego wpisu +3, ❤️ pod Twoim wpisem +1 (2.12; wcześniej ❤️ = +3).
 var PHASH="#/profil",onProf=false,PRF={key:null,data:null,hist:null,err:false,t:0},MYLV=null;
 function lvInfo(p){p=+p||0;var b=[0,30,80,150,250],l=1;while(l<5&&p>=b[l])l++;if(l<5)return{lv:l,od:b[l-1],"do":b[l]};var od=250,gap=150,lv=5;while(p>=od+gap){od+=gap;gap+=50;lv++}return{lv:lv,od:od,"do":od+gap}}
 // Poziom zapamiętany w przeglądarce (jak licznik „Moje gry Steam”) – plakietka „Lv” pokazuje się od razu, a w tle sprawdzamy, czy się nie zmienił
@@ -2723,16 +2723,15 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
   function item(ic,cl,tyt,q,meta,t,nw,hr){return '<div class="pfn2'+(nw?' nw':'')+(hr?' lk" tabindex="0" role="link" data-href="'+esc(hr)+'"':'"')+'><span class="pfi '+cl+'">'+ic+'</span><div class="pfx"><div class="pft2">'+tyt+'</div>'+(q?'<div class="pfq">'+esc(q)+'</div>':'')+(meta?'<div class="pfm">'+meta+'</div>':'')+'</div><small>'+esc(pfDzien(t))+'</small></div>'}
   // punkty i awanse
   (h||[]).forEach(function(x){var przed=lvInfo(sum).lv;sum+=+x.pkt||0;var t=new Date(x.created_at).getTime(),g=gra(x.gra);
-    if(x.typ!=="like")pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="glos"?"Głos na grę tygodnia":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
-    else pk.push({t:t,h:item('+3','pp','❤️ pod Twoim wpisem'+gl(g,"· "),"","",t,false,g.h)});
+    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod Twoim wpisem":x.typ==="podbicie"?"▲ Ktoś podbił Twój wpis":x.typ==="glos"?"Głos na grę tygodnia":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
     var po=lvInfo(sum).lv;if(po>przed)pk.push({t:t+1,h:item('Lv '+po,'pu','<b>Awans na '+po+' poziom!</b>',"","",t+1)})});
   // ❤️ (zgrupowane po komentarzu) i odpowiedzi
   // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12); bez gry → strona wpisu w Tawernie
   (pw||[]).forEach(function(x){var t=new Date(x.created_at).getTime(),nw=!!(sn&&t>sn),g=gra(x.gra),km2=/^([wo])(\d+)(?:-(\d+))?$/.exec(String(x.kom_id||"")),
     l=!km2?(g.h?g.h+"#rozmowy":""):g.h?g.h+(km2[1]==="w"?"#wpis-":"#odp-")+km2[2]:"/tawerna/"+(km2[1]==="w"?km2[2]:km2[3])+"/"+(km2[1]==="o"?"#odp-"+km2[2]:"");
     var meta=gl(g)+(l?'<a class="pfbtn" href="'+esc(l)+'">'+(x.typ==="odp"?"↩ Odpowiedz":"Zobacz")+'</a>':'');
-    if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;o.pkt+=x.pkt?3:0;o.nw=o.nw||nw;return}
-      o=grp[x.kom_id]={like:1,n:1,pkt:x.pkt?3:0,t:t,nw:nw,q:x.moj,meta:meta,l:l};km.push(o)}
+    if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;o.pkt+=x.pkt?1:0;o.nw=o.nw||nw;return}
+      o=grp[x.kom_id]={like:1,n:1,pkt:x.pkt?1:0,t:t,nw:nw,q:x.moj,meta:meta,l:l};km.push(o)}
     else km.push({t:t,nw:nw,h:item('💬','po','<b>'+esc(x.kto||"Gracz")+'</b> odpowiada na Twój wpis',cyt(x.tresc,110),'<span class="pfgr">do '+esc(cyt(x.moj,40))+'</span>'+meta,t,nw,l)})});
   km.forEach(function(o){if(o.like)o.h=item('❤️','pl','Twój wpis '+(o.n>1?'dostał <b>'+o.n+' × ❤️</b>':'dostał ❤️')+(o.pkt?' <span class="pfpk">+'+o.pkt+' pkt</span>':''),cyt(o.q),o.meta,o.t,o.nw,o.l)});
   km.sort(function(a,b){return b.t-a.t});pk.sort(function(a,b){return b.t-a.t});
@@ -2782,7 +2781,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3>🔔 Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
   var st='<div class="pfc"><h3>📊 Statystyki</h3><div class="pfl"><span>Głosy na grę tygodnia</span><b>'+d.glosy+'</b></div><div class="pfl"><span>Ocenione spolszczenia</span><b>'+d.oceny+'</b></div><a class="pfl pfll" href="'+esc(pfUrl(d,"komentarze"))+'"><span>Napisane komentarze</span><b>'+d.komentarze+' ›</b></a><div class="pfl"><span>Otrzymane ❤️ pod komentarzami</span><b>'+d.lajki+'</b></div>'+(d.wlasny&&d.ulubione!=null?'<div class="pfl"><span>Gry w ulubionych</span><b>'+d.ulubione+'</b></div>':'')+'</div>';
   h+='<div class="pfg jeden">'+st+'</div>';
-  if(d.wlasny)h+='<div class="pfc"><h3>⭐ Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>❤️ pod Twoim komentarzem</span><small>od innej osoby, bez limitu</small></div></div><p class="msg" style="margin:12px 0 0">Poziomy: 2&nbsp;–&nbsp;30&nbsp;pkt · 3&nbsp;–&nbsp;80&nbsp;pkt · 4&nbsp;–&nbsp;150&nbsp;pkt · 5&nbsp;–&nbsp;250&nbsp;pkt · dalej co poziom o&nbsp;50&nbsp;pkt więcej.</p></div>';
+  if(d.wlasny)h+='<div class="pfc"><h3>⭐ Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span>❤️ pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div></div><p class="msg" style="margin:12px 0 0">Poziomy: 2&nbsp;–&nbsp;30&nbsp;pkt · 3&nbsp;–&nbsp;80&nbsp;pkt · 4&nbsp;–&nbsp;150&nbsp;pkt · 5&nbsp;–&nbsp;250&nbsp;pkt · dalej co poziom o&nbsp;50&nbsp;pkt więcej.</p></div>';
   pfSet(v,h)}
 function pfUrl(d,sub){var k=d.profilnick?String(d.profilnick).toLowerCase():d.id;return PHASH+"/"+encodeURIComponent(k)+(sub?"/"+sub:"")}
 // Zakładka „Komentarze”: komentarze napisane przez tę osobę (publiczne – i tak widać je pod grami)
@@ -2982,7 +2981,7 @@ function pfAkcje(d){if(!CM)return "";var ws=PRF.ws,obs=d.rola&&d.rola!=="dev"&&P
 // ====== RANKING GRACZY (#/ranking) – funkcja „ranking”: najlepsi + Twoje miejsce; zakładki: ogółem / ten miesiąc / ten tydzień ======
 var RK={okres:"all",rows:null,err:false,t:0};
 function renderRank(){var v=$("rankview");if(!v)return;var tabs=[["all","Ogółem"],["miesiac","Ten miesiąc"],["tydzien","Ten tydzień"]];
-  var h=VBACK+'<h2>🏆 Ranking graczy</h2><p class="msg dsub">Punkty za głosy na grę tygodnia (+5), oceny spolszczeń (+2) i ❤️ pod Twoimi komentarzami (+3).</p><div class="rktabs">'+
+  var h=VBACK+'<h2>🏆 Ranking graczy</h2><p class="msg dsub">Punkty za głosy na grę tygodnia (+5), oceny spolszczeń (+2), ▲ podbicia Twoich wpisów (+3) i ❤️ (+1).</p><div class="rktabs">'+
     tabs.map(function(t){return '<button type="button" data-rk="'+t[0]+'" class="'+(RK.okres===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")+'</div>';
   if(!CM)h+='<p class="msg">Ranking jest chwilowo niedostępny.</p>';
   else if(RK.err)h+='<p class="msg err">Nie udało się wczytać rankingu. Spróbuj odświeżyć stronę.</p>';

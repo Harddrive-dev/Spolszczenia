@@ -502,7 +502,10 @@ function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.y
     '<div class="twact">'+pill("w",w,w.moj_glos)+'<a class="twab" href="'+u+'#odpowiedzi" aria-label="'+odpN(w.odpowiedzi)+'" title="Odpowiedzi">'+IC.odp+(+w.odpowiedzi||0)+'</a>'+serBtn("w",w,S.mojeS["w"+w.id]||w.moje_serce)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&(GRY?gra(w.gra)&&!/^news:/.test(w.gra):w._gx)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
 
 // ---------- pisanie wpisu ----------
-function dKey(){var u=me();return "tw.d."+(u?u.id:"")}
+// (2.12) pole wpisu od razu z pamięci („tw.cp”: nick + zdjęcie), zanim wczyta się logowanie – bez skoku „Zaloguj się” → pole i bez mrugania zdjęcia
+function maTok(){try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}catch(e){}return false}
+function cpPam(){if(G.ready||!maTok())return null;var c=store("tw.cp");return c&&c.u?c:null}
+function dKey(){var u=me(),cp=u?null:cpPam();return "tw.d."+(u?u.id:cp?cp.u:"")}
 // Pole wpisu jak na X: jedno pole „Co słychać…” – po kliknięciu płynnie rozwija się reszta (rodzaj, gra, szczegóły, zdjęcia);
 // przycisk „Opublikuj” jest wyszarzony, dopóki nie ma tytułu. Puste pole po wyjściu z niego zwija się z powrotem.
 var CI={
@@ -511,13 +514,14 @@ var CI={
   yt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>',
   gra:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.6 1.4a2.5 2.5 0 0 1-4.2.6L15 15H9l-1.8 2a2.5 2.5 0 0 1-4.2-.6L2.4 15A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>',
   rz:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'};
-function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
-  if(!u){c.innerHTML='<div class="twcomp twlog"><p>🍺 Zaloguj się, żeby napisać wpis, odpowiadać i głosować. Czytać może każdy.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
-  var nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null;
+function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam();
+  if(!u&&!cp){c._cp=0;c.innerHTML='<div class="twcomp twlog"><p>🍺 Zaloguj się, żeby napisać wpis, odpowiadać i głosować. Czytać może każdy.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
+  var nick=u?(G.nick?G.nick():""):cp.n||"",a=u?(G.avatar?G.avatar():null):cp.a||null;
+  if(u){var c0=store("tw.cp");if(!c0||c0.u!==u.id||c0.n!==nick||c0.a!==a)store("tw.cp",{u:u.id,n:nick,a:a})}
   var d=store(dKey())||{};if(!S.graSel&&S.gra)S.graSel=S.gra;if(d.rz&&RZ[d.rz]&&!S.rzSet)S.rz=d.rz;
   if(d.t||d.b||d.y||S.imgs.length)S.comp=true;   // rozpoczęty szkic – od razu rozwinięte
   var gs=S.graSel?gra(S.graSel):null,yt=S.ytOn||d.y;
-  c.innerHTML='<div class="twcomp twx2'+(S.comp?' on':' zw')+'" id="twbox">'+av(a,nick)+'<div class="twcf">'+
+  var H='<div class="twcomp twx2'+(S.comp?' on':' zw')+'" id="twbox">'+av(a,nick)+'<div class="twcf">'+
     '<input class="twtt" id="twt" maxlength="150" autocomplete="off" placeholder="'+(S.comp?"Tytuł – krótko, o co chodzi?":"Co słychać w spolszczeniach?")+'" aria-label="Tytuł wpisu" value="'+esc(d.t||"")+'">'+
     '<div class="twexp" aria-hidden="'+(!S.comp)+'"><div class="twexpi">'+
       '<span class="twhint">'+CI.rz+'Rodzaj wpisu:</span>'+
@@ -541,6 +545,8 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me();
       '<button type="button" class="twpub" id="twpub" data-act="publikuj"'+((d.t||"").trim().length<3?' disabled':'')+'>Opublikuj</button>'+
     '</div>'+
   '</div></div>';
+  if(c._cp&&u&&c._h===H&&$("twbox")){c._cp=0;return}   // to samo co z pamięci – zostaje (zdjęcie nie mruga, wpisany tekst zostaje)
+  c.innerHTML=H;c._h=H;c._cp=!u;
   var box=$("twbox"),t=$("twt"),b=$("twb"),g=$("twg"),y=$("twy");
   function save(){var o={t:t.value,b:b.value,y:y?y.value:"",rz:S.rz};if(!o.t&&!o.b&&!o.y)store(dKey(),null);else store(dKey(),o);$("twn").textContent=b.value.length>9000?b.value.length+" / 10000":"";$("twpub").disabled=t.value.trim().length<3}
   function grow(){b.style.height="auto";b.style.height=Math.min(b.scrollHeight+2,420)+"px"}
@@ -699,6 +705,11 @@ function replyFormX(box,parent){var u=me(),w=S.wpis||{};
     a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(x){box._imgs.push(x)},function(e2){er.textContent=e2.message;er.hidden=false})})},Promise.resolve()).then(box._paint)};
   ta.oninput=function(){store(k,ta.value.trim()?ta.value:null);stan();rosnij()};
   ta.onfocus=function(){if(!box.classList.contains("on")){box.classList.add("on");rosnij()}};
+  // (2.12) klik obok pustego pola – zwija się jak pole nowego wpisu (odpowiedź pod odpowiedzią – chowa się jak „Anuluj”)
+  box.addEventListener("focusout",function(){setTimeout(function(){if(!box.isConnected||box.contains(document.activeElement)||document.querySelector(".twemop,.twov"))return;
+    if(ta.value.trim()||box._imgs.length)return;
+    if(parent){box.classList.add("zw");setTimeout(function(){if(box.isConnected&&!ta.value.trim()){box.innerHTML="";box.className=""}},220);return}
+    if(box.classList.contains("on")){box.classList.remove("on");rosnij();er.hidden=true}},160)});
   if(parent){requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add("on");rosnij();ta.focus()})})}   // wysuwa się jak pole nowego wpisu
   else if(d){box.classList.add("on");rosnij()}}
 // (2.12) Ctrl+V ze zdjęciem (Lightshot, Print Screen, „Kopiuj obraz”) – jak na X: w polu odpowiedzi i w polu nowego wpisu
@@ -838,7 +849,7 @@ window.addEventListener("popstate",function(){readUrl();route(false);["twsz","tw
 // (pole wpisu, przyciski Edytuj/Usuń, „Moje wpisy”). Późniejsze zalogowanie/wylogowanie – wczytujemy na nowo (moje głosy). Wpisany tekst zostaje w szkicu.
 var lastAuth=null;
 function onAuth(){var u=me(),k=(u?u.id:"")+"|"+(role()||""),uid=u?u.id:"";if(k===lastAuth)return;
-  var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;if(!uid){pmCzysc();MEC=null;try{localStorage.removeItem("tw.me")}catch(e){}}
+  var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;if(!uid){pmCzysc();MEC=null;try{localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp")}catch(e){}}
   renderLeft();renderBottom();meLoad().then(function(){renderBottom();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap")){S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
   if(S.view==="feed"&&(S.tryb==="profil"||S.tryb==="pow"||S.tryb==="osoba"||S.tryb==="zgl")){renderFeed();return}
   if(S.view==="feed"){if(!S.comp||!uid)renderComp();if(first||prevUid===uid){if(S.rows.length)drawList()}else{S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}}

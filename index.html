@@ -1619,7 +1619,7 @@ function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");if(u)rejZ();c.style.d
   if(typeof FAV!=="undefined"&&FAV)favLoad();
   if(!u){$("ulv").style.display="none";MYLV=null;avFor=null;try{if(!authTok()){localStorage.removeItem("prof.d");snapClear()}}catch(e){}if(typeof POWN!=="undefined"){POWN=0;MSGN=0;powUI()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key){PRF.data=null;PRF.hist=null;renderProf()}PROF={ok:null,row:null,u:null};NICKASKED=false;$("fz").style.display="none";$("fz").value="";$("unm").textContent="Zaloguj się";box.innerHTML=USER_ICON;$("umenu").className="umenu";if(typeof steamUI==="function")steamUI();return}
   if(PROF.u!==u.id)loadProfile();
-  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.baza||!PUL.gc.all)pulLaduj()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()?"":"none";
+  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()?"":"none";
   var n=nick()||"Użytkownik",av=myAvatar()||"";
   $("unm").textContent=n;box.innerHTML="";
   if(/^https:\/\//i.test(av)){var im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";im.onerror=function(){box.textContent=n.charAt(0).toUpperCase()};im.src=av;box.appendChild(im)}
@@ -3033,7 +3033,7 @@ async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTra
 async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;pulBaza();if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
   try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();
   if(PUL.zPam&&!PUL.sw0){sw=true;PUL.sw0=1}   // (2.12) dane z pamięci – pierwsze wczytanie odświeża wszystko
-  PUL.wTrakcie=PUL.zakres;PUL.gcOst=Date.now();var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
+  PUL.wTrakcie=PUL.zakres;PUL.gcOst=Date.now();PUL.zal=1;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
   try{
     var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
     if(!PUL.gc.all||sw)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});   // sw = odświeżenie: wszystko od nowa, stare zostaje do czasu odpowiedzi

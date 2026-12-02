@@ -2993,10 +2993,11 @@ function pulDzien(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMo
 function pulN(n){return (+n||0).toLocaleString("pl-PL")}
 function pulZakres(z){var t=Date.now();return {"24h":t-864e5,"7d":t-7*864e5,"30d":t-30*864e5,"12m":t-365*864e5,"all":Date.parse(PUL_START)}[z]}
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
-function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");if(isAdmin())try{localStorage.setItem("gp.ja","1")}catch(e){}renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000)}
+function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000)}
 // „Teraz na stronie” na żywo: karty otwarte w ostatnich 90 s (plik /licznik.js), bez przeglądarki admina
 async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.rpc("pulpit_teraz");if(!r.error){var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
 async function pulLaduj(){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
+  try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();   // przeglądarka admina nie liczy się w „Teraz na stronie”
   PUL.wTrakcie=PUL.zakres;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
   try{
     var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
@@ -3357,7 +3358,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=1" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/licznik.js?v=2" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

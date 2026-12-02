@@ -663,7 +663,8 @@ function replyFormX(box,parent){var u=me(),w=S.wpis||{};
   // (2.12) zdjęcia w odpowiedzi jak na X – do 4, zmniejszane w przeglądarce (imgPrep), wgrywane przy wysyłaniu
   box._paint=function(){gal.innerHTML=box._imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="rimgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button></span>'}).join("");
     var l=box.querySelector(".twrfz");l.classList.toggle("off",box._imgs.length>=MAXZ);fi.disabled=box._imgs.length>=MAXZ;stan()};
-  fi.onchange=function(){var a=[].slice.call(fi.files||[]),miejsce=MAXZ-box._imgs.length;fi.value="";if(!a.length)return;box.classList.add("on");
+  fi.onchange=function(){var a=[].slice.call(fi.files||[]);fi.value="";box._add(a)};
+  box._add=function(a){var miejsce=MAXZ-box._imgs.length;if(!a.length)return;box.classList.add("on");
     if(a.length>miejsce){er.textContent="Najwyżej "+MAXZ+" zdjęcia w jednej odpowiedzi.";er.hidden=false;a=a.slice(0,miejsce)}else er.hidden=true;
     gal.insertAdjacentHTML("beforeend",'<span class="twcnt">Przygotowuję zdjęcia…</span>');
     a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(x){box._imgs.push(x)},function(e2){er.textContent=e2.message;er.hidden=false})})},Promise.resolve()).then(box._paint)};
@@ -671,6 +672,14 @@ function replyFormX(box,parent){var u=me(),w=S.wpis||{};
   ta.onfocus=function(){if(!box.classList.contains("on")){box.classList.add("on");rosnij()}};
   if(parent){requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add("on");rosnij();ta.focus()})})}   // wysuwa się jak pole nowego wpisu
   else if(d){box.classList.add("on");rosnij()}}
+// (2.12) Ctrl+V ze zdjęciem (Lightshot, Print Screen, „Kopiuj obraz”) – jak na X: w polu odpowiedzi i w polu nowego wpisu
+document.addEventListener("paste",function(e){var t=e.target;if(!t||!t.closest)return;var cd=e.clipboardData;if(!cd)return;
+  var pl=[].slice.call(cd.files||[]).filter(function(f){return /^image\//.test(f.type)});
+  if(!pl.length)pl=[].slice.call(cd.items||[]).filter(function(i){return i.kind==="file"&&/^image\//.test(i.type)}).map(function(i){return i.getAsFile()}).filter(Boolean);
+  if(!pl.length)return;
+  pl=pl.map(function(f,i){return f.name&&f.name!=="image.png"?f:new File([f],"zrzut-"+(i+1)+"."+((f.type.split("/")[1])||"png"),{type:f.type})});
+  var rb=t.closest(".twrfx");if(rb&&rb._add){e.preventDefault();rb._add(pl);return}
+  if(t.closest("#twbox")){e.preventDefault();compOpen();imgsAdd(pl)}});
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim(),im=box._imgs||[];
   if(!v&&!im.length){e.textContent="Wpisz treść odpowiedzi albo dodaj zdjęcie.";e.hidden=false;return}var u=me();if(!u){login();return}
   btn.disabled=true;btn.textContent="Wysyłam…";

@@ -12,7 +12,7 @@ const slug=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replac
 const wSlug=w=>{let s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return w.id+(s?"-"+s:"")};   // tak samo jak wUrl() w tawerna.js
 const RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja"};
 const ver=f=>{try{return crypto.createHash("md5").update(fs.readFileSync(f)).digest("hex").slice(0,8)}catch(e){return "0"}};
-const V={css:ver(NEWS+"/news.css"),js:ver(NEWS+"/news.js"),theme:ver(NEWS+"/theme.js"),decor:ver(NEWS+"/decor.js"),tcss:ver(OUT+"/tawerna.css"),tjs:ver(OUT+"/tawerna.js")};
+const V={css:ver(NEWS+"/news.css"),js:ver(NEWS+"/news.js"),theme:ver(NEWS+"/theme.js"),decor:ver(NEWS+"/decor.js"),tcss:ver(OUT+"/tawerna.css"),tjs:ver(OUT+"/tawerna.js"),licz:ver("licznik.js")};
 const newsSrc=fs.readFileSync(path.join("scripts","news.mjs"),"utf8");
 const THEMES_HTML=JSON.parse(newsSrc.match(/const THEMES_HTML=("(?:[^"\\]|\\.)*");/)[1]);
 const DC=newsSrc.match(/<a class="btn dc"[\s\S]*?Discord<\/a>/)[0];
@@ -49,7 +49,7 @@ function page({title,desc,url,main,image,ld,w,robots}){
   '<header class="hbar"><div class="hlogo"><div class="lh"><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></div><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>\n'+btns()+'<div class="hright"><div class="uchip" id="uchip"></div>'+THEMES_HTML+'</div></header>\n'+
   '<main class="main tw" id="tw">'+main+'</main>\n'+
   '<footer>Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/gra/">Wszystkie gry A–Z</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>\n</div>\n'+
-  '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n</body></html>\n'}
+  '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script src="/licznik.js?v='+V.licz+'" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n</body></html>\n'}
 
 const kolumny=srodek=>'<aside class="twl" id="twl"></aside><section class="twc" id="twc">'+srodek+'</section><aside class="twr" id="twra"><div class="twrc" id="twr"></div></aside>';
 fs.mkdirSync(OUT,{recursive:true});

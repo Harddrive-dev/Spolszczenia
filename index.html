@@ -585,7 +585,7 @@ a.puk:hover,a.puk:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px
 .punow b{display:block;font-size:46px;line-height:1.05;margin-top:4px}.punow b small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
 .pucalm{display:block;margin:10px 0;background:color-mix(in srgb,var(--ok) 18%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13.5px}
 .pucalm.tlok{background:color-mix(in srgb,var(--warn) 16%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn)}
-.punow p{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+.punow p{margin:6px 0 0;color:var(--muted);font-size:12.5px}.puchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pucp{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px}.pusm{font-weight:400;color:var(--muted);font-size:12px}
 .puhm{padding-left:18px;min-width:0}.puhm h3{margin:0 0 8px;font-size:15.5px}.puhm h3 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
 .puhg{display:grid;grid-template-columns:28px repeat(24,minmax(0,1fr));gap:3px;font-size:11px;color:var(--muted);align-items:center}
 .puhg i{height:18px;border-radius:4px;background:var(--accent);cursor:default}.puhg i:hover,.puhg i:focus-visible{outline:2px solid var(--text);outline-offset:-1px}.puhg i.teraz{outline:2px solid var(--ok);outline-offset:-1px}
@@ -2986,25 +2986,29 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
 // ====== PULPIT ADMINA (#/pulpit, 2.12): kafelki, „Kiedy ludzie są na stronie”, ostatnie rozmowy, statystyki odwiedzin, statystyki miesięczne ======
 // Odwiedziny: GoatCounter przez funkcję Supabase „pulpit” (klucz tylko w Supabase, odpowiada tylko adminowi); liczby strony: SQL „pulpit_baza”.
 // GoatCounter liczy odwiedzających (jedno wejście na stronę na osobę dziennie), od 23.10.2026. Dane trzymamy tylko w pamięci karty.
-var PUHASH="#/pulpit",onPul=false,PUL={zakres:"30d",gc:{},baza:null,rozm:null,mies:null,t:0,err:""};
+var PUHASH="#/pulpit",onPul=false,PUL={zakres:"30d",gc:{},baza:null,rozm:null,mies:null,t:0,err:"",teraz:null,pob:null,tT:null};
 var PUL_START="2026-10-01T00:00:00Z";
 function pulIso(d){return new Date(d).toISOString().slice(0,19)+"Z"}
 function pulDzien(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
 function pulN(n){return (+n||0).toLocaleString("pl-PL")}
 function pulZakres(z){var t=Date.now();return {"24h":t-864e5,"7d":t-7*864e5,"30d":t-30*864e5,"12m":t-365*864e5,"all":Date.parse(PUL_START)}[z]}
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
-function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj()}
+function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");if(isAdmin())try{localStorage.setItem("gp.ja","1")}catch(e){}renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000)}
+// „Teraz na stronie” na żywo: karty otwarte w ostatnich 90 s (plik /licznik.js), bez przeglądarki admina
+async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.rpc("pulpit_teraz");if(!r.error){var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
 async function pulLaduj(){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
   PUL.wTrakcie=PUL.zakres;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
   try{
     var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
     if(!PUL.gc.all)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});
     var calls=[pulGC(zap)];
+    calls.push(sb.rpc("pulpit_pobrania",{p_od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}));
     if(!PUL.baza)calls.push(sb.rpc("pulpit_baza"));
     if(!PUL.rozm)calls.push(sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6));
     var a=await Promise.all(calls);if(t!==PUL.t){if(PUL.wTrakcie===z)PUL.wTrakcie=null;return}var w=a[0];
     PUL.gc.hits=w[0];PUL.gc.refs=w[1];PUL.gc.loc=w[2];if(w[3])PUL.gc.all=w[3];
-    var i=1;if(!PUL.baza){if(a[i].error)throw a[i].error;PUL.baza=a[i].data;i++}
+    var i=1;PUL.pob=(a[i]&&!a[i].error)?a[i].data:PUL.pob;i++;
+    if(!PUL.baza){if(a[i].error)throw a[i].error;PUL.baza=a[i].data;i++}
     if(!PUL.rozm){PUL.rozm=(a[i]&&a[i].data)||[]}
     if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else PUL.err="";
   }catch(er){if(t===PUL.t)PUL.err=String(er&&er.message||er)}
@@ -3060,19 +3064,22 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   if(!me()||!isAdmin()){v.innerHTML=hd+'<p class="msg">Pulpit jest tylko dla administratora.</p>';return}
   if(!PUL.baza&&!PUL.err){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Wczytuję statystyki…</p>';return}
   var B=PUL.baza||{konta:0,konta_dni:{},wpisy:0,wpisy_dni:{},zgloszenia:0,zgloszenia_tawerna:0},D=pulDni(),o=D.d,ym=pulDzien(Date.now()).slice(0,7),GD=pulGryDni(),dzis=pulDzien(Date.now());
-  var razem=0;Object.keys(o).forEach(function(k){razem+=o[k]});var tyg7=pulSuma(o,pulDzien(Date.now()-7*864e5),pulDzien(Date.now()-864e5))/7;
+  var razem=0;Object.keys(o).forEach(function(k){razem+=o[k]});var PD=(PUL.pob&&PUL.pob.dni)||{},pobRazem=0;Object.keys(PD).forEach(function(k){pobRazem+=+PD[k]||0});var tyg7=pulSuma(o,pulDzien(Date.now()-7*864e5),pulDzien(Date.now()-864e5))/7;
   var K=[["#c99bff","🎮",pulN(items.length),"Gier w katalogu","↑ +"+pulMies(GD,ym)+" w tym miesiącu",pulOst(GD,14),"/#katalog"],
     ["#7cc4ff","👁",pulN(razem),"Odwiedzin (od 23 paź)","↑ +"+pulN(pulMies(o,ym))+" w tym miesiącu",pulOst(o,14),null],
-    ["#7ccf98","📅",pulN(o[dzis]||0),"Odwiedzin dziś","średnio "+pulN(Math.round(tyg7))+" dziennie (7 dni)",pulOst(o,14),null],
+    ["#7ccf98","⬇",pulN(pobRazem),"Kliknięć „Pobierz”","↑ +"+pulN(pulMies(PD,ym))+" w tym miesiącu",pulOst(PD,14),null],
     ["#f2c14e","💬",pulN(B.wpisy),"Wpisów i odpowiedzi","↑ +"+pulMies(B.wpisy_dni,ym)+" w tym miesiącu",pulOst(B.wpisy_dni,14),"/tawerna/"],
     ["#ff8a8a","📥",pulN((+B.zgloszenia||0)+(+B.zgloszenia_tawerna||0)),"Do załatwienia",(+B.zgloszenia||0)+" zgłoszeń · "+(+B.zgloszenia_tawerna||0)+" z Tawerny",null,(+B.zgloszenia?SHASH:"/tawerna/?widok=zgloszenia")],
     ["#7cc4ff","👤",pulN(B.konta),"Kont","↑ +"+pulMies(B.konta_dni,ym)+" w tym miesiącu",pulOst(B.konta_dni,14),null]];
   var h=hd+(PUL.err?'<p class="msg err">Nie wszystko się wczytało: '+esc(PUL.err)+'</p>':'')+'<div class="pukpi">'+K.map(function(k){return '<'+(k[6]?'a href="'+esc(k[6])+'"':'div')+' class="puk" style="--c:'+k[0]+'">'+(k[5]?pulSpark(k[5],k[0]):'')+'<span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></'+(k[6]?'a':'div')+'>'}).join("")+'</div>';
   // dziś + mapa godzin
   var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0,spok=M2.teraz<=M2.mx*.4;
-  h+='<div class="purow2"><div class="punow"><h4>TERAZ</h4><b>'+pulN(tejGodz)+'<small>'+(tejGodz===1?'osoba':'osób')+' w tej godzinie</small></b>'+
+  var T=PUL.teraz,tn=T?+T.razem||0:null,TG={glowna:"Strona główna",gra:"Strony gier",tawerna:"Tawerna",aktualnosci:"Aktualności"};
+  h+='<div class="purow2"><div class="punow"><h4>TERAZ NA STRONIE</h4><b>'+(tn===null?'…':pulN(tn))+'<small>'+(tn===1?'osoba':'osób')+'</small></b>'+
     '<span class="pucalm'+(spok?'':' tlok')+'">'+(spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
-    '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę</p><p>Odwiedzający z GoatCountera, z kilkuminutowym opóźnieniem. Na żywo – w następnym etapie.</p></div>'+
+    '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę · w tej godzinie już '+pulN(tejGodz)+' · dziś '+pulN(o[dzis]||0)+' (średnio '+pulN(Math.round(tyg7))+')</p>'+
+    (T&&T.gdzie?'<div class="puchips">'+Object.keys(T.gdzie).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}).map(function(g){return '<span class="pucp">'+esc(TG[g]||g)+' · '+T.gdzie[g]+'</span>'}).join("")+'</div>':'')+
+    '<p>Bez Ciebie – ta przeglądarka się nie liczy. Odświeża się co 30 s.</p></div>'+
     '<div class="puhm"><h3>Kiedy ludzie są na stronie <small>średnio osób na godzinę · ostatnie 4 tygodnie · zielona ramka = teraz</small></h3>'+(M2.mx?M2.html:'<p class="msg">Za mało danych.</p>')+'</div></div>';
   // ostatnie rozmowy | statystyki odwiedzin | miesięczne
   var R=(PUL.rozm||[]).map(function(w){var g=w.gra&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
@@ -3082,10 +3089,11 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   var refs=((PUL.gc.refs||{}).stats||[]).map(function(x){var n=x.name||"";return {t:!n?"Bezpośrednio / brak źródła":/chatgpt/i.test(n)?"ChatGPT":/bing/i.test(n)?"Bing":/discord/i.test(n)?"Discord":/youtube|youtu\.be/i.test(n)?"YouTube":/facebook|fb\./i.test(n)?"Facebook":n.replace(/^www\./,""),n:+x.count||0}}).reduce(function(a,x){var j=a.filter(function(y){return y.t===x.t})[0];if(j)j.n+=x.n;else a.push(x);return a},[]).sort(function(a,b){return b.n-a.n});
   var locs=((PUL.gc.loc||{}).stats||[]).map(function(x){return {t:pulKraj(x.id,x.name),n:+x.count||0,id:x.id}}),sumL=locs.reduce(function(a,x){return a+x.n},0);
   var boty=locs.filter(function(x){return ["AR","BD","PK","IN","ID","VN","BR","NG","EG","PH"].indexOf(x.id)>-1&&x.n>sumL*.01});
+  var pobTop=((PUL.pob&&PUL.pob.top)||[]).map(function(x){var g=gameByKey(x.gra);return g?{t:g.game,n:+x.n||0,href:"/gra/"+x.gra+"/"}:null}).filter(Boolean);
   var tabs=[["24h","24 godziny"],["7d","7 dni"],["30d","30 dni"],["12m","12 miesięcy"],["all","Cały czas"]];
   var stat='<div class="pucard"><h3>📈 Statystyki odwiedzin</h3><div class="putabs">'+tabs.map(function(t){return '<button type="button" data-pz="'+t[0]+'" class="'+(PUL.zakres===t[0]?'on':'')+'">'+t[1]+'</button>'}).join("")+'</div>'+
     '<div class="put4"><div><small>Odwiedzający (okres)</small><b>'+pulN(okres)+'</b></div><div><small>Odwiedzający (cały czas)</small><b>'+pulN(razem)+'</b></div></div>'+pulBars(pulWykres(o,D.h))+
-    '<h3>Najczęściej odwiedzane</h3>'+(pulBlad(PUL.gc.hits)||pulLista(hits))+'<h3>Skąd przychodzą</h3>'+(pulBlad(PUL.gc.refs)||pulLista(refs))+'<h3>Kraje</h3>'+(pulBlad(PUL.gc.loc)||pulLista(locs))+
+    '<h3>Najczęściej pobierane <small class="pusm">(kliknięcia „Pobierz”, od 2 grudnia)</small></h3>'+(pobTop.length?pulLista(pobTop):'<p class="msg">Jeszcze nikt nie kliknął „Pobierz” w tym okresie.</p>')+'<h3>Najczęściej odwiedzane</h3>'+(pulBlad(PUL.gc.hits)||pulLista(hits))+'<h3>Skąd przychodzą</h3>'+(pulBlad(PUL.gc.refs)||pulLista(refs))+'<h3>Kraje</h3>'+(pulBlad(PUL.gc.loc)||pulLista(locs))+
     (boty.length?'<p class="puwarn">⚠️ Wejścia z: '+boty.map(function(x){return esc(x.t)}).join(", ")+' – mogą to być w dużej części boty.</p>':'')+
     '<p class="msg" style="font-size:12.5px;margin:10px 0 0">GoatCounter liczy odwiedzających (jedno wejście na stronę na osobę dziennie) i odrzuca boty, które rozpozna. Dane od 23 października 2026.</p></div>';
   // miesięczne
@@ -3096,7 +3104,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     return '<div class="pumr" style="--c:'+kol+'"><span class="puic" aria-hidden="true">'+ic+'</span><span>'+nazwa+'</span><b>'+pulN(a)+'</b>'+z+'</div>'}
   var rekord=!biez&&MS.filter(function(x){return x!==wyb}).every(function(x){return pulMies(o,x)<pulMies(o,wyb)})&&MS.length>1;
   var mies='<div class="pucard pums"><h3>Statystyki miesięczne</h3><select id="pumies" aria-label="Miesiąc">'+MS.slice().reverse().map(function(x){return '<option value="'+x+'"'+(x===wyb?' selected':'')+'>'+PUL_MD[+x.slice(5)-1]+' '+x.slice(0,4)+'</option>'}).join("")+'</select>'+
-    wiersz("#7cc4ff","👁","Odwiedzający",pulMies(o,wyb),pop?pulMies(o,pop,dd):null)+wiersz("#7ccf98","👤","Nowi użytkownicy",pulMies(B.konta_dni,wyb),pop?pulMies(B.konta_dni,pop,dd):null)+
+    wiersz("#7cc4ff","👁","Odwiedzający",pulMies(o,wyb),pop?pulMies(o,pop,dd):null)+wiersz("#7ccf98","⬇","Pobrania",pulMies(PD,wyb),pop&&pop>="2026-12"?pulMies(PD,pop,dd):null)+wiersz("#7cc4ff","👤","Nowi użytkownicy",pulMies(B.konta_dni,wyb),pop?pulMies(B.konta_dni,pop,dd):null)+
     wiersz("#ff8a8a","💬","Wpisy i odpowiedzi",pulMies(B.wpisy_dni,wyb),pop?pulMies(B.wpisy_dni,pop,dd):null)+wiersz("#c99bff","🎮","Nowe gry",pulMies(GD,wyb),pop?pulMies(GD,pop,dd):null)+
     (biez&&pop?'<p class="msg" style="font-size:12.5px;margin:0">Zmiana: porównanie z 1–'+dd+' '+PUL_MC[+pop.slice(5)-1]+'.</p>':'')+(wyb==="2026-10"?'<p class="msg" style="font-size:12.5px">Październik niepełny – GoatCounter liczy od 23.10.</p>':'')+(rekord?'<div class="purek">🏆 REKORDOWY MIESIĄC</div>':'')+'</div>';
   h+='<div class="purow3"><div class="pucard"><h3>Ostatnie rozmowy</h3>'+R+'</div>'+stat+mies+'</div>';
@@ -3349,7 +3357,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/licznik.js?v=1" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

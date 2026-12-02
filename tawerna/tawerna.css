@@ -475,15 +475,20 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){.twczp{animation:none}}
 
-/* (2.12) Podgląd linku do Aktualności / strony gry (jak na X): artykuł – duży obrazek i tytuł pod spodem, gra – okładka z boku */
-.twlk{display:block;margin:10px 0 2px;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);text-decoration:none;background:var(--bg);transition:border-color .15s,transform .15s,box-shadow .15s}
+/* (2.12) Podgląd linku jak na X: duża karta (obrazek + tytuł na pasku, „Ze strony …” pod spodem) i mała karta (miniatura z boku) */
+.twlkw{margin:10px 0 2px}
+.twlk{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);text-decoration:none;background:var(--bg);transition:border-color .15s,transform .15s,box-shadow .15s}
 .twlk:hover,.twlk:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22);outline:0}
-.twlk:empty{display:none}
-.twlksk{display:block;height:84px;background:linear-gradient(90deg,var(--surface),color-mix(in srgb,var(--surface) 70%,var(--line)),var(--surface));background-size:200% 100%;animation:twsk 1.2s infinite}
-.twlki{display:block;aspect-ratio:1.91/1;background:var(--surface);overflow:hidden}.twlki img{width:100%;height:100%;object-fit:cover;display:block}
-.twlkt{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;min-width:0}
+.twlksk{height:84px;background:linear-gradient(90deg,var(--surface),color-mix(in srgb,var(--surface) 70%,var(--line)),var(--surface));background-size:200% 100%;animation:twsk 1.2s infinite}
+.twlki{display:block;position:relative;aspect-ratio:1.91/1;background:var(--surface);overflow:hidden}.twlki img{width:100%;height:100%;object-fit:cover;display:block}
+.twlki.bez{aspect-ratio:auto;min-height:64px}
+.twlkp{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:rgba(0,0,0,.72);color:#fff;font-size:13.5px;line-height:1.3;padding:3px 8px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.twlkz{display:block;color:var(--muted);font-size:13px;margin:5px 2px 0}
+.twlkm{display:flex;align-items:stretch}
+.twlkm>img{width:110px;flex:none;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--surface);border-right:1px solid var(--line)}
+.twlkm.g>img{width:84px;aspect-ratio:2/3}
+.twlkt{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 14px 12px;min-width:0}
 .twlkt small{color:var(--muted);font-size:12.5px}
-.twlkt b{font-size:15px;line-height:1.3}
+.twlkt b{font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .twlkt span{color:var(--muted);font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.twlkg{display:flex;align-items:stretch}.twlkg img{width:84px;flex:none;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--surface)}
-.twlkg .twlkt{justify-content:center}
+.twlkr{margin:6px 0 0}

@@ -64,7 +64,7 @@ function odpN(n){n=+n||0;return n+" "+(n===1?"odpowiedź":"odpowiedzi")}
 var TAGRE=/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])|(^|[\s(])#([\p{L}\p{N}_]{2,40})|(^|[\s(])@([\p{L}\p{N}_.\-]{2,31})/gu;
 function tagA(tag){return '<a class="twhash" href="/tawerna/?szukaj='+encodeURIComponent("#"+tag)+'" data-tag="'+tag+'">#'+tag+'</a>'}
 // @wzmianki (1.12): „@nick” = link do profilu tej osoby (powiadomienie wysyła baza – tawerna_wzmianki)
-function tx(s){return esc(s).replace(TAGRE,function(m,u,pre,tag,pre2,nk){if(u)return '<a href="'+u+'" target="_blank" rel="noopener nofollow ugc">'+u+'</a>';
+function tx(s){return esc(s).replace(TAGRE,function(m,u,pre,tag,pre2,nk){if(u){var raw=u.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");return '<a href="'+u+'" target="_blank" rel="noopener nofollow ugc" title="'+u+'">'+esc(lkKrotki(raw))+'</a>'}
   if(nk!==undefined){var ogon=(nk.match(/[.\-]+$/)||[""])[0];nk=nk.slice(0,nk.length-ogon.length);if(nk.length<2)return m;return pre2+'<a class="twat" href="/#/profil/'+encodeURIComponent(nk)+'">@'+nk+'</a>'+ogon}
   if(/^\d+$/.test(tag))return m;return pre+tagA(tag)})}
 function wUrl(w){var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}  // tak samo jak wSlug() w scripts/tawerna.mjs
@@ -77,27 +77,40 @@ function lv(id){return LV[id]?'<span class="ulv">Lv '+LV[id]+'</span>':""}
 function autor(x){return av(x.avatar_url,x.author)+(x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'" title="Profil w Tawernie">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)}
 function pill(kind,x,mine){var v=+mine||0;return '<div class="twv twvp" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
 function ytId(u){var m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/);return m?m[1]:""}
-// (2.12) Podgląd linku jak na X: pierwszy link do artykułu w Aktualnościach albo do strony gry na GryPoPolsku.pl → karta z obrazkiem i tytułem
-// (tylko gdy wpis nie ma własnych zdjęć ani filmu). Dane: tabela „news” (obrazek jak w podglądzie linku na Facebooku) albo katalog gier.
-var LKRE=/https?:\/\/(?:www\.)?grypopolsku\.pl\/(aktualnosci|gra)\/([a-z0-9-]+)\/?(?:[?#][^\s<]*)?(?=[\s<.,;:!?)\]'"]|$)/i,LK={};
-function lkBox(w){if(!w||!w.tresc||(w.zdjecia&&w.zdjecia.length)||w.yt)return "";var m=LKRE.exec(w.tresc);if(!m)return "";
-  var key=(m[1].toLowerCase()==="gra"?"g:":"n:")+m[2].toLowerCase(),url="/"+(key.charAt(0)==="g"?"gra":"aktualnosci")+"/"+m[2].toLowerCase()+"/";
-  return '<a class="twlk" href="'+esc(url)+'" data-lk="'+esc(key)+'">'+(LK[key]?lkIn(LK[key]):'<span class="twlksk"></span>')+'</a>'}
+// (2.12) Podgląd linku jak na X: pierwszy link we wpisie → karta (tylko gdy wpis nie ma własnych zdjęć ani filmu).
+// Artykuł w Aktualnościach: duży obrazek z tytułem na pasku i „Ze strony grypopolsku.pl” pod spodem (dane z tabeli „news”);
+// strona gry: mała karta z okładką (katalog); inne strony: tabela „link_podglad”, a gdy adresu tam nie ma – funkcja Supabase „link-podglad”
+// (pobiera tytuł/opis/obrazek raz i zapisuje). Link stojący na końcu wpisu chowamy z tekstu – gdy podglądu nie da się zrobić, wraca jako zwykły link.
+var LKRE=/^https?:\/\/(?:www\.)?grypopolsku\.pl\/(aktualnosci|gra)\/([a-z0-9-]+)\/?(?:[?#]\S*)?$/i,URLRE=/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/,LK={};
+function lkCel(w){if(!w||!w.tresc||(w.zdjecia&&w.zdjecia.length)||w.yt)return null;var m=URLRE.exec(w.tresc);if(!m)return null;
+  var u=m[0],k=LKRE.exec(u),koniec=!w.tresc.slice(m.index+u.length).trim();
+  if(k){var typ=k[1].toLowerCase()==="gra"?"g":"n",sl=k[2].toLowerCase();return {key:typ+":"+sl,href:"/"+(typ==="g"?"gra":"aktualnosci")+"/"+sl+"/",u:u,i:m.index,koniec:koniec}}
+  return {key:"x:"+u,href:u,u:u,i:m.index,koniec:koniec,obca:1}}
+function lkBox(w){var c=lkCel(w);if(!c)return "";
+  return '<div class="twlkw" data-lk="'+esc(c.key)+'" data-u="'+esc(c.u)+'"'+(c.koniec?' data-uk="1"':'')+'>'+(LK[c.key]?lkIn(LK[c.key],c):'<span class="twlk twlksk"></span>')+'</div>'}
 // gdy link z kartą stoi na końcu wpisu, jak na X chowamy go z tekstu (karta i tak prowadzi pod ten adres)
-function lkTekst(w){var t=String(w.tresc||"");if(!lkBox(w))return t;var m=LKRE.exec(t);if(m&&t.slice(m.index+m[0].length).trim()==='')return t.slice(0,m.index).replace(/\s+$/,'');return t}
+function lkTekst(w){var t=String(w.tresc||""),c=lkCel(w);if(!c||!c.koniec||(LK[c.key]&&LK[c.key].brak))return t;return t.slice(0,c.i).replace(/\s+$/,"")}
 function lkImg(u){u=String(u||"");return /^https:\/\//.test(u)?u:/^img\//.test(u)?"/"+u:""}
-function lkIn(d){if(!d||d.brak)return "";
-  return (d.g?'<span class="twlkg">'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy">':'')+'<span class="twlkt"><small>grypopolsku.pl · spolszczenie</small><b>'+esc(d.t)+'</b>'+(d.o?'<span>'+esc(d.o)+'</span>':'')+'</span></span>':
-    (d.img?'<span class="twlki"><img src="'+esc(d.img)+'" alt="" loading="lazy"></span>':'')+'<span class="twlkt"><small>grypopolsku.pl · Aktualności</small><b>'+esc(d.t)+'</b>'+(d.o?'<span>'+esc(d.o)+'</span>':'')+'</span>')}
-function lkFill(){document.querySelectorAll(".twlk[data-lk]:not(.ok)").forEach(function(a){var key=a.getAttribute("data-lk");a.classList.add("ok");
-  var gotowe=function(d){LK[key]=d;document.querySelectorAll('.twlk[data-lk="'+key+'"]').forEach(function(x){if(d.brak){x.remove();return}x.innerHTML=lkIn(d);x.classList.toggle("g",!!d.g)})};
+function lkKrotki(u){u=String(u).replace(/^https?:\/\/(www\.)?/i,"");return u.length>30?u.slice(0,30)+"…":u}
+function lkIn(d,c){if(!d||d.brak)return "";var href=c.obca?c.u:c.href,cel=c.obca?' target="_blank" rel="noopener nofollow ugc"':'',dom=d.g||c.key.charAt(0)==="n"?"grypopolsku.pl":(d.d||"");
+  if(d.img&&(d.duza||c.key.charAt(0)==="n"))   // duża karta: obrazek, tytuł na pasku, domena pod kartą
+    return '<a class="twlk twlkd" href="'+esc(href)+'"'+cel+'><span class="twlki"><img src="'+esc(d.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'bez\')"><span class="twlkp">'+esc(d.t)+'</span></span></a><small class="twlkz">Ze strony '+esc(dom)+'</small>';
+  return '<a class="twlk twlkm'+(d.g?' g':'')+'" href="'+esc(href)+'"'+cel+'>'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
+    '<span class="twlkt"><small>'+esc(dom)+(d.g?' · spolszczenie':'')+'</small><b>'+esc(d.t)+'</b>'+(d.o?'<span>'+esc(d.o)+'</span>':'')+'</span></a>'}
+function lkFill(){document.querySelectorAll(".twlkw[data-lk]:not(.ok)").forEach(function(box){var key=box.getAttribute("data-lk");box.classList.add("ok");
+  var gotowe=function(d){LK[key]=d;document.querySelectorAll('.twlkw[data-lk="'+key.replace(/["\\]/g,"\\$&")+'"]').forEach(function(x){var u=x.getAttribute("data-u"),c={key:key,u:u,href:key.charAt(0)==="g"?"/gra/"+key.slice(2)+"/":key.charAt(0)==="n"?"/aktualnosci/"+key.slice(2)+"/":u,obca:key.charAt(0)==="x"};
+      if(d.brak){x.outerHTML=x.getAttribute("data-uk")?'<p class="twtx twlkr"><a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc" title="'+esc(u)+'">'+esc(lkKrotki(u))+'</a></p>':'';return}
+      x.innerHTML=lkIn(d,c)})};
   if(LK[key]){gotowe(LK[key]);return}
-  if(LK[key+"?"])return;LK[key+"?"]=1;var sl=key.slice(2);
-  if(key.charAt(0)==="g")gryLoad().then(function(){var g=gra(sl);gotowe(g?{g:1,t:g.n,img:lkImg(g.img),o:[g.pl,g.ty,g.st].filter(Boolean).join(" · ")}:{brak:1})});
-  else if(sb)sb.from("news").select("title,excerpt,cover,image").eq("slug",sl).eq("published",true).maybeSingle().then(function(r){var n=r.data;
+  if(LK[key+"?"])return;LK[key+"?"]=1;var sl=key.slice(2),typ=key.charAt(0);
+  if(typ==="g")gryLoad().then(function(){var g=gra(sl);gotowe(g?{g:1,t:g.n,img:lkImg(g.img),o:[g.pl,g.ty,g.st].filter(Boolean).join(" · ")}:{brak:1})});
+  else if(!sb)gotowe({brak:1});
+  else if(typ==="n")sb.from("news").select("title,excerpt,cover,image").eq("slug",sl).eq("published",true).maybeSingle().then(function(r){var n=r.data;
     gotowe(n?{t:n.title,img:lkImg(n.image)||lkImg(n.cover),o:String(n.excerpt||"").slice(0,140)}:{brak:1})},function(){gotowe({brak:1})});
-  else gotowe({brak:1})})}
-var lkT=null;new MutationObserver(function(){if(!document.querySelector(".twlk[data-lk]:not(.ok)"))return;clearTimeout(lkT);lkT=setTimeout(lkFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
+  else sb.from("link_podglad").select("dane").eq("url",sl).maybeSingle().then(function(r){
+      if(r.data&&r.data.dane){gotowe(r.data.dane.t?r.data.dane:{brak:1});return}
+      sb.functions.invoke("link-podglad",{body:{url:sl}}).then(function(f){var d=f&&f.data;gotowe(d&&d.t?d:{brak:1})},function(){gotowe({brak:1})})},function(){gotowe({brak:1})})})}
+var lkT=null;new MutationObserver(function(){if(!document.querySelector(".twlkw[data-lk]:not(.ok)"))return;clearTimeout(lkT);lkT=setTimeout(lkFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 function ytBox(id){return '<button type="button" class="twyt" data-yt="'+esc(id)+'" aria-label="Odtwórz film"><img src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button>'}
 function vote(kind,x,mine){var v=+mine||0;
   return '<div class="twv" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę" title="Dobre, przydatne">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół" title="Nie na temat, słabe">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}

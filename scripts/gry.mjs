@@ -154,7 +154,7 @@ function tarcza(sp){
   if(!aktualny){
     return {html:'<button type="button" class="tz nn" aria-expanded="false" aria-controls="'+id+'">'+tzIk("nn")+'Nie sprawdzone automatycznie · jak sprawdzić? ›</button><div class="tzc" id="'+id+'"><h3><span class="tzh nn">'+tzIk("nn")+'</span>Bezpieczeństwo pliku</h3><p style="margin:0">Tego pliku nie sprawdzamy automatycznie (np. leży na stronie wymagającej logowania albo w folderze).</p>'+VT_PODP+'</div>',stop:false};
   }
-  const st={"🟢":["ok","Bezpieczeństwo pliku · czysto","czysto"],"🟡":["uw","Bezpieczeństwo pliku · do sprawdzenia","do sprawdzenia"],"🔴":["zl","Bezpieczeństwo pliku · zagrożenie","zagrożenie"]}[r.werdykt]||["nn","Bezpieczeństwo pliku","sprawdzone"];
+  const st={"🟢":["ok","Plik czysty · zobacz szczegóły","czysto"],"🟡":["uw","Plik do sprawdzenia · zobacz szczegóły","do sprawdzenia"],"🔴":["zl","Wykryto zagrożenie · zobacz szczegóły","zagrożenie"]}[r.werdykt]||["nn","Bezpieczeństwo pliku · zobacz szczegóły","sprawdzone"];   // (2.12) wariant C – wynik + „zobacz szczegóły”
   const czy=r.czujnik||{},zn=czy.znalezione||[],red=zn.filter(z=>z.poziom==="red"),yel=zn.filter(z=>z.poziom!=="red");
   const li=[];
   const c=r.clam||{};

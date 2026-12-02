@@ -126,7 +126,8 @@ try{const A="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";const r=await fetch
  if(r.ok)for(const x of await r.json())if(x&&x.gra)TWN[x.gra]=(TWN[x.gra]||0)+1}catch(e){}
 const twBtn=s=>{const n=TWN[s]||0,w=n===1?"wpis":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"wpisy":"wpisów";
   // (2.12) rozmowy są teraz na stronie gry (sekcja „Rozmowy o grze” = wpisy z Tawerny) – przycisk przewija do niej
-  return '<a class="twz" href="#rozmowy">💬 Rozmowy o grze<small>'+(n?n+" "+w+" o tej grze":"Zacznij pierwszą rozmowę")+'</small></a>'};
+  // (2.12 wieczorem, decyzja właściciela) przycisk prowadzi do działu gry w Tawernie; sekcja „Rozmowy o grze” niżej na stronie zostaje
+  return '<a class="twz" href="/tawerna/?gra='+encodeURIComponent(s)+'">💬 Rozmowy o grze<small>'+(n?n+" "+w+" o tej grze":"Zacznij pierwszą rozmowę")+'</small></a>'};
 const verNorm=v=>String(v||"").replace(",",".").replace(/^v/i,"").trim();
 // małe ikonki w okienku (zamiast emoji, które na Windows wyglądają inaczej niż reszta strony)
 const TZL={ok:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m7.8 12.3 2.7 2.7 5.6-5.8" fill="none" stroke="#1f1513" stroke-width="2.4"/>',

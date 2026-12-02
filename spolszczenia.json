@@ -26020,6 +26020,22 @@
     "upd": "2026-12-01"
   },
   {
+    "game": "ENDER MAGNOLIA: Bloom in the Mist",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/ender_magnolia_bloom_in_the_mist",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/ender-magnolia-bloom-in-the-mist-dce61ed4.webp",
+    "opis": "ENDER MAGNOLIA: Bloom in the Mist to dwuwymiarowa gra akcji RPG z elementami metroidvanii, stworzona przez studia Live Wire i Adglobe oraz wydana przez Binary Haze Interactive w styczniu 2025 roku. Produkcja stanowi bezpośrednią kontynuację ENDER LILIES: Quietus of the Knights i rozwija jej formułę o nowe mechaniki walki oraz rozbudowaną narrację.",
+    "steam": 2725260,
+    "upd": "2026-12-02"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -26040,19 +26056,35 @@
     }
   },
   {
-    "game": "ENDER MAGNOLIA: Bloom in the Mist",
+    "game": "Hela: of Mice & Magic",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/hela_of_mice_magic",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/hela-of-mice-magic-7f0813c2.webp",
+    "opis": "Hela: of Mice & Magic to ciepła, trzecioosobowa gra przygodowa 3D z otwartym światem, stworzona przez studio Windup Games i wydana przez Knights Peak (we współpracy z Microids) 1 grudnia 2026 roku. Produkcja skupia się na spokojnej eksploracji, pomaganiu innym oraz magicznej przygodzie w krainie inspirowanej przyrodą północnej Szwecji.",
+    "steam": 3161310,
+    "upd": "2026-12-02"
+  },
+  {
+    "game": "Fallen Aces",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "—",
     "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/ender_magnolia_bloom_in_the_mist",
-    "genre": "RPG",
+    "link": "https://bazarowespolszczenia.pl/gra/fallen_aces",
+    "genre": "Akcja",
     "dodano": "2026-12-02",
-    "img": "https://cdn.grypopolsku.pl/okladki/ender-magnolia-bloom-in-the-mist-dce61ed4.webp",
-    "opis": "ENDER MAGNOLIA: Bloom in the Mist to dwuwymiarowa gra akcji RPG z elementami metroidvanii, stworzona przez studia Live Wire i Adglobe oraz wydana przez Binary Haze Interactive w styczniu 2025 roku. Produkcja stanowi bezpośrednią kontynuację ENDER LILIES: Quietus of the Knights i rozwija jej formułę o nowe mechaniki walki oraz rozbudowaną narrację.",
-    "steam": 2725260,
+    "img": "https://cdn.grypopolsku.pl/okladki/fallen-aces-7784b6ca.webp",
+    "opis": "Fallen Aces to pierwszoosobowa gra akcji typu immersive sim w stylistyce kryminalnego komiksu noir, stworzona przez duet niezależnych deweloperów (Trey Powell i Jason Bond) i wydana przez firmę New Blood Interactive. Gra zadebiutowała we wczesnym dostępie na PC w czerwcu 2024 roku.",
+    "steam": 1411910,
     "upd": "2026-12-02"
   }
 ]

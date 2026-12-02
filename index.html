@@ -598,6 +598,8 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 .dmore{display:block;margin:14px auto 0}
 .hc{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;text-decoration:none;color:var(--text);transition:border-color .18s,transform .18s}
 .hc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ocgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ocgr .hc{margin:0;min-width:0}.ocgr .ht{min-width:0}.ocgr .ht b,.ocgr .ht small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.ocgr{grid-template-columns:minmax(0,1fr)}}
 .hn{width:26px;text-align:center;font-size:20px;font-weight:800;color:var(--accent);flex:none}
 .ht{flex:1;min-width:0}.ht>b{display:block}.ht small{color:var(--muted);font-size:12px}.ht i{display:block;font-style:normal;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.ht i b{color:var(--text)}
 .hcnt{text-align:center;flex:none}.hcnt b{display:block;font-size:22px;color:var(--accent);line-height:1}.hcnt small{font-size:11px;color:var(--muted);line-height:1.2}
@@ -2416,8 +2418,9 @@ function renderOcList(){var box=$("oclist");if(!box)return;
     box.innerHTML=L.length?L.slice(0,50).map(function(o,i){var au=ocAutSp(o.g,o.sp);return '<a class="hc" href="/gra/'+esc(keyOf(o.g))+'/"><span class="hn">'+(i+1)+'</span>'+thumb(o.g)+'<span class="ht"><b>'+esc(o.g.game)+'</b><small>'+esc(dysMeta(o.g))+(au?' · '+esc(au):'')+'</small><i>'+ocGwiazdki(Math.round(o.a))+'</i></span><span class="hcnt"><b>'+o.a.toFixed(1).replace(".",",")+'</b><small>'+o.n+' '+ocPl(o.n)+'</small></span></a>'}).join(""):'<p class="msg">Nikt jeszcze nie ocenił spolszczenia. Oceń pierwszy na stronie dowolnej gry!</p>';return}
   if(!OCV.rows.length&&!OCV.err&&(OCV.loading||!OCV.done)){box.innerHTML='<p class="msg"><span class="spn"></span>Wczytuję oceny…</p>';return}
   if(OCV.err&&!OCV.rows.length){box.innerHTML='<p class="msg err">Nie udało się wczytać ocen. Spróbuj odświeżyć stronę.</p>';return}
-  var h="",last="";OCV.rows.forEach(function(x){var g=gameByKey(x.gra);if(!g)return;var d=dysDay(x.kiedy),au=ocAutSp(g,x.sp);if(d!==last){h+='<div class="dday">'+esc(d)+'</div>';last=d}
+  var h="",last="";OCV.rows.forEach(function(x){var g=gameByKey(x.gra);if(!g)return;var d=dysDay(x.kiedy),au=ocAutSp(g,x.sp);if(d!==last){h+=(last?'</div>':'')+'<div class="dday">'+esc(d)+'</div><div class="ocgr">';last=d}
     h+='<a class="hc" href="/gra/'+esc(keyOf(g))+'/">'+thumb(g)+'<span class="ht"><b>'+esc(g.game)+'</b><small>'+esc(dysMeta(g))+(au?' · spolszczenie: '+esc(au):'')+'</small><i>Ocena: '+ocGwiazdki(x.ocena)+' · '+esc(komAgo(x.kiedy))+'</i></span><span class="hcnt"><b>'+(+x.ocena)+'/5</b></span></a>'});
+  if(h)h+='</div>';   // (2.12) kafelki ocen z jednego dnia po dwa obok siebie (.ocgr)
   if(!h)h='<p class="msg">Nie ma jeszcze ocen. Oceń spolszczenie na stronie dowolnej gry!</p>';
   if(!OCV.done)h+='<button class="btn dmore" id="ocmore" type="button"'+(OCV.loading?' disabled':'')+'>'+(OCV.loading?'Wczytuję…':'Pokaż starsze oceny')+'</button>';
   box.innerHTML=h}

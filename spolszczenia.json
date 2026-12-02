@@ -26000,6 +26000,22 @@
     "upd": "2026-12-01"
   },
   {
+    "game": "UFO 50",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/ufo_50",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/ufo-50-5dce958a.webp",
+    "opis": "UFO 50 to niezależna antologia 50 pełnoprawnych gier retro, stworzona i wydana przez studio Mossmouth (zespół założony m.in. przez Dereka Yu, twórcę Spelunky). Produkcja zadebiutowała we wrześniu 2024 roku na PC, a w sierpniu 2025 roku ukazała się również na Nintendo Switch.",
+    "steam": 1147860,
+    "upd": "2026-12-01"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -26018,21 +26034,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "UFO 50",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/ufo_50",
-    "genre": "RPG",
-    "dodano": "2026-12-02",
-    "img": "https://cdn.grypopolsku.pl/okladki/ufo-50-5dce958a.webp",
-    "opis": "UFO 50 to niezależna antologia 50 pełnoprawnych gier retro, stworzona i wydana przez studio Mossmouth (zespół założony m.in. przez Dereka Yu, twórcę Spelunky). Produkcja zadebiutowała we wrześniu 2024 roku na PC, a w sierpniu 2025 roku ukazała się również na Nintendo Switch.",
-    "steam": 1147860,
-    "upd": "2026-12-01"
   }
 ]

@@ -69,7 +69,7 @@ function tx(s){return esc(s).replace(TAGRE,function(m,u,pre,tag,pre2,nk){if(u){v
   if(/^\d+$/.test(tag))return m;return pre+tagA(tag)})}
 function wUrl(w){var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}  // tak samo jak wSlug() w scripts/tawerna.mjs
 function badge(x){if(x.rola==="admin")return '<span class="modb">Admin</span>';if(x.rola==="mod")return '<span class="modb">Moderator</span>';
-  if(x.ranga==="DEV"||x.rola==="dev")return '<span class="devb">DEV'+(x.rola==="dev"&&x.ranga&&x.ranga!=="DEV"?' · '+esc(x.ranga):'')+'</span>';/* (2.12) na profilu z nazwą grupy */if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ""}
+  if(x.ranga==="DEV"||x.rola==="dev")return '<span class="devb">DEV'+(x.rola==="dev"&&x.ranga&&x.ranga!=="DEV"?' · <span style="text-transform:none">'+esc(x.ranga)+'</span>':'')+'</span>';/* (2.12) na profilu z nazwą grupy (pisownia grupy jak jest) */if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ""}
 var LV={};
 // (2.12) poziomy zapamiętane w przeglądarce („lv.m”, wspólne z Tawerną, 400 ostatnich osób) – „Lv” widać od razu, baza sprawdza w tle
 var LVZ={};try{LVZ=JSON.parse(localStorage.getItem("lv.m")||"{}")||{}}catch(e){}

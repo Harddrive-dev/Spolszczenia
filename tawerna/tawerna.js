@@ -330,12 +330,16 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.qu
 window.addEventListener("resize",emoClose);
 // ---------- profil w Tawernie ----------
 var PROF={id:null,d:null};
+// (2.12) zdjęcie na profilu od razu z pamięci przeglądarki (własne: „av.c” ze strony; cudze: „tw.pav”, 50 ostatnich),
+// żeby po odświeżeniu nie mignęła litera, zanim baza odpowie
+function pavGet(id){var u=me();if(u&&u.id===id&&G.avatar)return G.avatar()||"";try{var m=JSON.parse(localStorage.getItem("tw.pav")||"{}");return typeof m[id]==="string"?m[id]:""}catch(e){return ""}}
+function pavSet(id,a){try{var m=JSON.parse(localStorage.getItem("tw.pav")||"{}");delete m[id];m[id]=a||"";var k=Object.keys(m);while(k.length>50)delete m[k.shift()];localStorage.setItem("tw.pav",JSON.stringify(m))}catch(e){}}
 function renderProfil(){var c=$("twc"),u=me();if(!c)return;
   if(S.tryb==="profil"){if(!u){c.innerHTML='<div class="twempty"><b>Zaloguj się</b>żeby zobaczyć swój profil.</div>';return}S.prof=u.id}
   var id=S.prof,wl=!!(u&&u.id===id);
-  if(PROF.id!==id){PROF={id:id,d:null,av:undefined,n:null}}
+  if(PROF.id!==id){PROF={id:id,d:null,av:undefined,avc:pavGet(id),n:null}}
   function head(){var d=PROF.d||{},nick=d.nick||PROF.nick||"Gracz",n=PROF.n||{};
-    return '<div class="twbox twph">'+lvRing(id,d.punkty,av(PROF.av||null,nick))+'<div class="twgt"><h2>'+esc(nick)+lv(id)+badge(d)+'</h2><span class="d">'+(d.dolaczyl?"Na stronie od "+esc(new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})):"&nbsp;")+'</span>'+
+    return '<div class="twbox twph">'+lvRing(id,d.punkty,av((PROF.av!==undefined?PROF.av:PROF.avc)||null,nick))+'<div class="twgt"><h2>'+esc(nick)+lv(id)+badge(d)+'</h2><span class="d">'+(d.dolaczyl?"Na stronie od "+esc(new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})):"&nbsp;")+'</span>'+
       '<div class="twst"><span><b>'+(n.w==null?"…":n.w)+'</b> '+pl(n.w,"wpis","wpisy","wpisów")+'</span><span><b>'+(n.o==null?"…":n.o)+'</b> '+pl(n.o,"odpowiedź","odpowiedzi","odpowiedzi")+'</span><span><b>'+(n.r==null?"…":n.r)+'</b> '+pl(n.r,"rozwiązanie","rozwiązania","rozwiązań")+'</span>'+(d.punkty!=null?'<span><b>'+esc(d.punkty)+'</b> pkt</span>':'')+'</div></div>'+
       '<div class="twgb"><a class="twsmall" href="/#/profil/'+esc(id)+'">Pełny profil</a>'+(wl?'':'<a class="twsmall" href="/#/profil/'+esc(id)+'/wiadomosci">✉️ Napisz</a>')+'</div></div>'}
   var tabs=[["w","Wpisy"],["o","Odpowiedzi"]];if(wl)tabs.push(["z","Zapisane"]);
@@ -346,7 +350,7 @@ function renderProfil(){var c=$("twc"),u=me();if(!c)return;
       sb.from("tawerna_wpisy").select("id",{count:"exact",head:true}).eq("user_id",id),sb.from("tawerna_odp").select("id").eq("user_id",id).limit(1000),lvLoad([id])]).then(function(a){if(PROF.id!==id)return;
     PROF.d=a[0]||{};var oid=(a[3].data||[]).map(function(x){return x.id});PROF.n={w:a[2].count||0,o:oid.length,r:null};
     if(a[1]&&typeof a[1].url==="string")PROF.av=a[1].url||"";
-    var done=function(){var h=$("twph");if(h&&PROF.id===id)h.innerHTML=head();document.title=(PROF.d.nick||"Profil")+" – Tawerna – GryPoPolsku.pl"};
+    var done=function(){var h=$("twph");if(PROF.av!==undefined)pavSet(id,PROF.av);if(h&&PROF.id===id)h.innerHTML=head();document.title=(PROF.d.nick||"Profil")+" – Tawerna – GryPoPolsku.pl"};
     if(PROF.av===undefined){sb.from("tawerna_wpisy").select("avatar_url,author").eq("user_id",id).order("created_at",{ascending:false}).limit(1).then(function(r){var x=r.data&&r.data[0];if(x){PROF.av=x.avatar_url;PROF.nick=x.author}done()},function(){})}
     if(oid.length)sb.from("tawerna_wpisy").select("id",{count:"exact",head:true}).in("rozwiazanie_id",oid).then(function(r){PROF.n.r=r.count||0;done()},function(){});else PROF.n.r=0;
     done()})}

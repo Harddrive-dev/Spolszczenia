@@ -277,7 +277,7 @@ function renderList(){
   var c=$("ccount");if(c)c.textContent=W.length+O.length;
   $("clist").innerHTML=(lst.length>1?'<div class="rztabs"><button type="button" data-a="sort" data-s="nowe" class="'+(RZS==="nowe"?"on":"")+'">Najnowsze</button><button type="button" data-a="sort" data-s="pop" class="'+(RZS==="pop"?"on":"")+'">Najpopularniejsze</button></div>':'')+
     (lst.length?lst.map(function(w){return wpisHtml(w,rep[w.id]||[])}).join(""):'<p class="msg">Nikt jeszcze nic nie napisał. Bądź pierwszy!</p>')+
-    '<a class="rzmore" href="/tawerna/'+(/^news:/.test(KEY)?"":"?gra="+encodeURIComponent(KEY))+'">'+(/^news:/.test(KEY)?"Wszystkie rozmowy w Tawernie →":"Wszystkie rozmowy o tej grze w Tawernie →")+'</a>';
+    '<a class="rzmore" href="/tawerna/?gra='+encodeURIComponent(KEY)+'">'+(/^news:/.test(KEY)?"Wszystkie rozmowy o tym wpisie w Tawernie →":"Wszystkie rozmowy o tej grze w Tawernie →")+'</a>';   // (2.12) artykuł ma swoje subforum
   Object.keys(drafts).forEach(function(k){var t=$(k);if(t&&drafts[k])t.value=drafts[k]});
   rzSkok()}
 // skok do wpisu / odpowiedzi z adresu: #wpis-12, #odp-5, stare #komentarz-40 i #komentarze-c40 (mapa tawerna_z_komentarzy), #komentarze-lista
@@ -423,7 +423,7 @@ window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole
   liczniki:function(){var u=me();if(u)powFetch(u.id)}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
 // (2.12) po wylogowaniu: z pamięci znikają moje ❤️ (rozmowy „kr”), wpisy Tawerny z moimi głosami/sercami, własny profil i pulpit admina
 function prywCzysc(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
-  ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c")}catch(e){}}
+  ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me")}catch(e){}}
 function gpAuth(){window.__gp.ready=1;if(!me())prywCzysc();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
 function boot(){
   var pg=document.body.getAttribute("data-page");

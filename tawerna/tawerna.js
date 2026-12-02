@@ -85,11 +85,15 @@ function ytId(u){var m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.
 // strona gry: mała karta z okładką (katalog); inne strony: tabela „link_podglad”, a gdy adresu tam nie ma – funkcja Supabase „link-podglad”
 // (pobiera tytuł/opis/obrazek raz i zapisuje). Link stojący na końcu wpisu chowamy z tekstu – gdy podglądu nie da się zrobić, wraca jako zwykły link.
 var LKRE=/^https?:\/\/(?:www\.)?grypopolsku\.pl\/(aktualnosci|gra)\/([a-z0-9-]+)\/?(?:[?#]\S*)?$/i,URLRE=/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/,LK={};
+// (2.12) karty linków zapamiętane w przeglądarce („tw.lk”, 200 ostatnich; 30 dni, „brak karty” 1 dzień) – obrazek i tytuł od razu, bez „wskakiwania”
+var LKP={};try{LKP=JSON.parse(localStorage.getItem("tw.lk")||"{}")||{}}catch(e){}
+(function(){var t=Date.now();Object.keys(LKP).forEach(function(k){var x=LKP[k];if(!x||!x.d||t-x.t>(x.d.brak?864e5:30*864e5))delete LKP[k];else LK[k]=x.d})})();
+function lkZap(k,d){if(LKP[k]&&JSON.stringify(LKP[k].d)===JSON.stringify(d))return;delete LKP[k];LKP[k]={t:Date.now(),d:d};try{var ks=Object.keys(LKP);ks.slice(0,Math.max(0,ks.length-200)).forEach(function(x){delete LKP[x]});localStorage.setItem("tw.lk",JSON.stringify(LKP))}catch(e){}}
 function lkCel(w){if(!w||!w.tresc||(w.zdjecia&&w.zdjecia.length)||w.yt)return null;var m=URLRE.exec(w.tresc);if(!m)return null;
   var u=m[0],k=LKRE.exec(u),koniec=!w.tresc.slice(m.index+u.length).trim();
   if(k){var typ=k[1].toLowerCase()==="gra"?"g":"n",sl=k[2].toLowerCase();return {key:typ+":"+sl,href:"/"+(typ==="g"?"gra":"aktualnosci")+"/"+sl+"/",u:u,i:m.index,koniec:koniec}}
   return {key:"x:"+u,href:u,u:u,i:m.index,koniec:koniec,obca:1}}
-function lkBox(w){var c=lkCel(w);if(!c)return "";
+function lkBox(w){var c=lkCel(w);if(!c||(LK[c.key]&&LK[c.key].brak))return "";   // bez karty – link zostaje w tekście
   return '<div class="twlkw" data-lk="'+esc(c.key)+'" data-u="'+esc(c.u)+'"'+(c.koniec?' data-uk="1"':'')+'>'+(LK[c.key]?lkIn(LK[c.key],c):'<span class="twlk twlksk"></span>')+'</div>'}
 // gdy link z kartą stoi na końcu wpisu, jak na X chowamy go z tekstu (karta i tak prowadzi pod ten adres)
 function lkTekst(w){var t=String(w.tresc||""),c=lkCel(w);if(!c||!c.koniec||(LK[c.key]&&LK[c.key].brak))return t;return t.slice(0,c.i).replace(/\s+$/,"")}
@@ -101,7 +105,7 @@ function lkIn(d,c){if(!d||d.brak)return "";var href=c.obca?c.u:c.href,cel=c.obca
   return '<a class="twlk twlkm'+(d.g?' g':'')+'" href="'+esc(href)+'"'+cel+'>'+(d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
     '<span class="twlkt"><small>'+esc(dom)+(d.g?' · spolszczenie':'')+'</small><b>'+esc(d.t)+'</b>'+(d.o?'<span>'+esc(d.o)+'</span>':'')+'</span></a>'}
 function lkFill(){document.querySelectorAll(".twlkw[data-lk]:not(.ok)").forEach(function(box){var key=box.getAttribute("data-lk");box.classList.add("ok");
-  var gotowe=function(d){LK[key]=d;document.querySelectorAll('.twlkw[data-lk="'+key.replace(/["\\]/g,"\\$&")+'"]').forEach(function(x){var u=x.getAttribute("data-u"),c={key:key,u:u,href:key.charAt(0)==="g"?"/gra/"+key.slice(2)+"/":key.charAt(0)==="n"?"/aktualnosci/"+key.slice(2)+"/":u,obca:key.charAt(0)==="x"};
+  var gotowe=function(d){LK[key]=d;lkZap(key,d);document.querySelectorAll('.twlkw[data-lk="'+key.replace(/["\\]/g,"\\$&")+'"]').forEach(function(x){var u=x.getAttribute("data-u"),c={key:key,u:u,href:key.charAt(0)==="g"?"/gra/"+key.slice(2)+"/":key.charAt(0)==="n"?"/aktualnosci/"+key.slice(2)+"/":u,obca:key.charAt(0)==="x"};
       if(d.brak){x.outerHTML=x.getAttribute("data-uk")?'<p class="twtx twlkr"><a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc" title="'+esc(u)+'">'+esc(lkKrotki(u))+'</a></p>':'';return}
       x.innerHTML=lkIn(d,c)})};
   if(LK[key]){gotowe(LK[key]);return}
@@ -117,6 +121,15 @@ var lkT=null;new MutationObserver(function(){if(!document.querySelector(".twlkw[
 function ytBox(id){return '<button type="button" class="twyt" data-yt="'+esc(id)+'" aria-label="Odtwórz film"><img src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button>'}
 function vote(kind,x,mine){var v=+mine||0;
   return '<div class="twv" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę" title="Dobre, przydatne">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół" title="Nie na temat, słabe">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
+// (2.12) pamięć przeglądarki Tawerny: lista wpisów „tw.f”, wątki „tw.t”, profile „tw.pf” – pokazujemy od razu, baza sprawdza w tle,
+// przerysowanie tylko przy zmianie. Wpisy z danymi konta (moje głosy/serca, własny profil) mają „u” i znikają po wylogowaniu (pmCzysc).
+function pm(k,id,v,max){try{var m=JSON.parse(localStorage.getItem(k)||"{}")||{};if(v===undefined)return m[id]||null;delete m[id];if(v!==null)m[id]=v;
+  var ks=Object.keys(m);ks.slice(0,Math.max(0,ks.length-(max||20))).forEach(function(x){delete m[x]});localStorage.setItem(k,JSON.stringify(m))}catch(e){if(v!==undefined)try{localStorage.removeItem(k)}catch(e2){}}return null}
+function pmCzysc(){["tw.f","tw.t","tw.pf"].forEach(function(k){try{var m=JSON.parse(localStorage.getItem(k)||"{}")||{},z=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];z=true}});if(z)localStorage.setItem(k,JSON.stringify(m))}catch(e){}})}
+try{if(!Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))pmCzysc()}catch(e){}   // nikt nie jest zalogowany – bez głosów z poprzedniego konta
+function pmMoje(x){var u=me();return !x.u||!u||x.u===u.id}   // pamięć bez konta albo tego samego konta
+// rysuje tylko, gdy treść się zmieniła (ta sama treść z pamięci zostaje bez mrugania, karty linków i obrazki się nie przeładowują)
+function put(el,h){if(!el)return false;if(el._h===h&&el._n&&el._n===el.firstElementChild)return false;el.innerHTML=h;el._h=h;el._n=el.firstElementChild;return true}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 
 // ---------- stan ----------
@@ -377,20 +390,21 @@ function pavSet(id,a){try{var m=JSON.parse(localStorage.getItem("tw.pav")||"{}")
 function renderProfil(){var c=$("twc"),u=me();if(!c)return;
   if(S.tryb==="profil"){if(!u){c.innerHTML='<div class="twempty"><b>Zaloguj się</b>żeby zobaczyć swój profil.</div>';return}S.prof=u.id}
   var id=S.prof,wl=!!(u&&u.id===id);
-  if(PROF.id!==id){PROF={id:id,d:null,av:undefined,avc:pavGet(id),n:null}}
+  if(PROF.id!==id){PROF={id:id,d:null,av:undefined,avc:pavGet(id),n:null};var pc=pm("tw.pf",id);if(pc&&pc.d){PROF.d=pc.d;PROF.n=pc.n||null;PROF.nick=pc.nick}}   // (2.12) profil od razu z pamięci
   function head(){var d=PROF.d||{},nick=d.nick||PROF.nick||"Gracz",n=PROF.n||{};
     return '<div class="twbox twph">'+lvRing(id,d.punkty,av((PROF.av!==undefined?PROF.av:PROF.avc)||null,nick))+'<div class="twgt"><h2>'+esc(nick)+lv(id)+badge(d)+'</h2><span class="d">'+(d.dolaczyl?"Na stronie od "+esc(new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})):"&nbsp;")+'</span>'+
       '<div class="twst"><span><b>'+(n.w==null?"…":n.w)+'</b> '+pl(n.w,"wpis","wpisy","wpisów")+'</span><span><b>'+(n.o==null?"…":n.o)+'</b> '+pl(n.o,"odpowiedź","odpowiedzi","odpowiedzi")+'</span><span><b>'+(n.r==null?"…":n.r)+'</b> '+pl(n.r,"rozwiązanie","rozwiązania","rozwiązań")+'</span>'+(d.punkty!=null?'<span><b>'+esc(d.punkty)+'</b> pkt</span>':'')+'</div></div>'+
       '<div class="twgb"><a class="twsmall" href="/#/profil/'+esc(id)+'">Pełny profil</a>'+(wl?'':'<a class="twsmall" href="/#/profil/'+esc(id)+'/wiadomosci" data-act="czat" data-z="'+esc(id)+'">✉️ Napisz</a>')+'</div></div>'}
   var tabs=[["w","Wpisy"],["o","Odpowiedzi"]];if(wl)tabs.push(["z","Zapisane"]);
-  c.innerHTML='<div id="twph">'+head()+'</div><div class="twtabs" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" class="twtab'+(S.ptab===t[0]?" on":"")+'" data-ptab="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
+  var ph0=head();c.innerHTML='<div id="twph">'+ph0+'</div><div class="twtabs" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" class="twtab'+(S.ptab===t[0]?" on":"")+'" data-ptab="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
   document.title=(PROF.d&&PROF.d.nick||"Profil")+" – Tawerna – GryPoPolsku.pl";
+  var phEl=$("twph");if(phEl){phEl._h=ph0;phEl._n=phEl.firstElementChild}
   if(!sb)return;
-  if(!PROF.d){Promise.all([sb.rpc("profil",{p_klucz:id}).then(function(r){return r.data||null},function(){return null}),sb.from("awatary").select("url").eq("user_id",id).maybeSingle().then(function(r){return r.data},function(){return null}),
+  if(!PROF.sw){PROF.sw=1;Promise.all([sb.rpc("profil",{p_klucz:id}).then(function(r){return r.data||null},function(){return null}),sb.from("awatary").select("url").eq("user_id",id).maybeSingle().then(function(r){return r.data},function(){return null}),
       sb.from("tawerna_wpisy").select("id",{count:"exact",head:true}).eq("user_id",id),sb.from("tawerna_odp").select("id").eq("user_id",id).limit(1000),lvLoad([id])]).then(function(a){if(PROF.id!==id)return;
-    PROF.d=a[0]||{};var oid=(a[3].data||[]).map(function(x){return x.id});PROF.n={w:a[2].count||0,o:oid.length,r:null};
+    PROF.d=a[0]||{};var oid=(a[3].data||[]).map(function(x){return x.id});PROF.n={w:a[2].count||0,o:oid.length,r:PROF.n&&PROF.n.r!=null&&oid.length?PROF.n.r:null};
     if(a[1]&&typeof a[1].url==="string")PROF.av=a[1].url||"";
-    var done=function(){var h=$("twph");if(PROF.av!==undefined)pavSet(id,PROF.av);if(h&&PROF.id===id)h.innerHTML=head();document.title=(PROF.d.nick||"Profil")+" – Tawerna – GryPoPolsku.pl"};
+    var done=function(){var h=$("twph");if(PROF.av!==undefined)pavSet(id,PROF.av);if(PROF.id!==id)return;put(h,head());pm("tw.pf",id,{u:me()&&me().id===id?1:0,d:PROF.d,n:PROF.n,nick:PROF.nick},30);document.title=(PROF.d.nick||"Profil")+" – Tawerna – GryPoPolsku.pl"};
     if(PROF.av===undefined){sb.from("tawerna_wpisy").select("avatar_url,author").eq("user_id",id).order("created_at",{ascending:false}).limit(1).then(function(r){var x=r.data&&r.data[0];if(x){PROF.av=x.avatar_url;PROF.nick=x.author}done()},function(){})}
     if(oid.length)sb.from("tawerna_wpisy").select("id",{count:"exact",head:true}).in("rozwiazanie_id",oid).then(function(r){PROF.n.r=r.count||0;done()},function(){});else PROF.n.r=0;
     done()})}
@@ -425,6 +439,7 @@ function gameHead(k,feed){var g=gra(k);
 function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTML='<div class="twempty"><b>Tawerna jest chwilowo niedostępna</b>Spróbuj odświeżyć stronę za chwilę.</div>';return}S.busy=true;
   var T=sb.from("tawerna_wpisy").select("*"),zid=Object.keys(ME.zap).map(Number),q;
   if(S.tryb&&S.tryb!=="osoba"&&!me()){S.busy=false;S.koniec=true;S.rows=[];drawList();return}
+  if(first&&!S.rows.length&&S.tryb!=="szukaj"){var fc=pm("tw.f",feedUrl());if(fc&&fc.rows&&fc.rows.length&&pmMoje(fc)){S.rows=fc.rows;S.koniec=!!fc.k;Object.assign(S.sol,fc.sol||{});(fc.s||[]).forEach(function(x){S.mojeS[x]=true});drawList()}}   // (2.12) od razu z pamięci
   if((S.tryb==="osoba"||S.tryb==="profil")&&S.ptab==="z")q=zid.length?T.in("id",zid).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1):Promise.resolve({data:[]});
   else if(S.tryb==="osoba"||S.tryb==="profil")q=T.eq("user_id",S.prof).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1);
   else if(S.tryb==="szukaj")q=szZapytanie(T);
@@ -434,7 +449,7 @@ function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTM
   else q=sb.rpc("tawerna_lista",{p_sort:S.sort,p_gra:S.gra||null,p_rodzaj:S.rodzaj||null,p_od:S.od,p_ile:ILE});
   var key=feedUrl(),tok=S.tok;
   Promise.all([q,gryLoad()]).then(function(a){var r=a[0];S.busy=false;if(key!==feedUrl()||S.view!=="feed"||tok!==S.tok)return;if(r.error)throw r.error;var rows=r.data||[];
-    S.od+=rows.length;if(rows.length<ILE)S.koniec=true;S.rows=S.rows.concat(rows);
+    S.od+=rows.length;S.koniec=rows.length<ILE;S.rows=(first?[]:S.rows).concat(rows);
     var sid=rows.map(function(w){return w.rozwiazanie_id}).filter(Boolean),ids=rows.map(function(w){return w.user_id});
     var bezG=rows.filter(function(w){return w.moj_glos===undefined}).map(function(w){return w.id});
     rows.forEach(function(w){if(w.moje_serce)S.mojeS["w"+w.id]=true});var bezS=rows.filter(function(w){return w.moje_serce===undefined}).map(function(w){return w.id});
@@ -442,8 +457,10 @@ function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTM
     var p2=sid.length?sb.from("tawerna_odp").select("id,user_id,author,rola,ranga,tresc").in("id",sid).then(function(x){(x.data||[]).forEach(function(o){S.sol[o.id]=o})},function(){}):null;
     return Promise.all([p2,p3,p4,lvLoad(ids)]).then(function(){if(tok===S.tok)drawList(first)})}).catch(function(e){S.busy=false;var l=$("twlist");if(l&&first)l.innerHTML='<div class="twempty"><b>Nie udało się wczytać wpisów</b>'+esc(plErr(e))+'</div>';else toast("Nie udało się wczytać: "+plErr(e),true)})}
 function drawList(){var l=$("twlist");if(!l)return;
-  if(!S.rows.length){l.innerHTML='<div class="twempty"><b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Brak zapisanych wpisów":"Brak wpisów w Tawernie"):S.tryb==="szukaj"?(S.q.length<2?"Wpisz, czego szukasz":"Nic nie znaleziono dla „"+esc(S.q)+"”"):S.tryb==="moje"?"Nie masz jeszcze wpisów":S.tryb==="obs"?(ME.obs.length?"Na razie brak wpisów o obserwowanych grach":"Nie obserwujesz jeszcze żadnej gry"):S.tryb==="zap"?"Nie masz zapisanych wpisów":S.gra?"O tej grze nikt jeszcze nie pisał":S.sort==="bez"?"Wszystkie wpisy mają odpowiedzi 🎉":"Tu jeszcze pusto")+'</b>'+(S.tryb==="osoba"||S.tryb==="profil"?(me()&&me().id===S.prof?"Kliknij „Napisz wpis”, żeby zacząć.":"Ten gracz jeszcze nic tu nie napisał."):S.tryb==="obs"?"Wejdź w grę i kliknij „Obserwuj grę” albo użyj „+ Obserwuj grę” w menu.":S.tryb==="zap"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":S.tryb==="szukaj"?(S.q.length<2?"Wpisz co najmniej 2 litery.":"Spróbuj innego słowa albo nazwy gry."):S.sort==="bez"?"Zajrzyj później.":"Bądź pierwszy – kliknij „Napisz wpis”.")+'</div>';return}
-  l.innerHTML=S.rows.map(card).join("")+(S.koniec?'':'<button type="button" class="twmore" data-act="wiecej">Pokaż więcej wpisów</button>')}
+  if(S.view==="feed"&&S.tryb!=="szukaj"&&S.tryb!=="czas"&&S.rows.length){var r=S.rows.slice(0,ILE),sol={},sr=[];r.forEach(function(w){if(w.rozwiazanie_id&&S.sol[w.rozwiazanie_id])sol[w.rozwiazanie_id]=S.sol[w.rozwiazanie_id];if(S.mojeS["w"+w.id])sr.push("w"+w.id)});
+    pm("tw.f",feedUrl(),{u:me()?me().id:"",rows:r,k:S.koniec&&S.rows.length<=ILE,sol:sol,s:sr},12)}   // (2.12) pierwsza strona listy do pamięci
+  if(!S.rows.length){put(l,'<div class="twempty"><b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Brak zapisanych wpisów":"Brak wpisów w Tawernie"):S.tryb==="szukaj"?(S.q.length<2?"Wpisz, czego szukasz":"Nic nie znaleziono dla „"+esc(S.q)+"”"):S.tryb==="moje"?"Nie masz jeszcze wpisów":S.tryb==="obs"?(ME.obs.length?"Na razie brak wpisów o obserwowanych grach":"Nie obserwujesz jeszcze żadnej gry"):S.tryb==="zap"?"Nie masz zapisanych wpisów":S.gra?"O tej grze nikt jeszcze nie pisał":S.sort==="bez"?"Wszystkie wpisy mają odpowiedzi 🎉":"Tu jeszcze pusto")+'</b>'+(S.tryb==="osoba"||S.tryb==="profil"?(me()&&me().id===S.prof?"Kliknij „Napisz wpis”, żeby zacząć.":"Ten gracz jeszcze nic tu nie napisał."):S.tryb==="obs"?"Wejdź w grę i kliknij „Obserwuj grę” albo użyj „+ Obserwuj grę” w menu.":S.tryb==="zap"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":S.tryb==="szukaj"?(S.q.length<2?"Wpisz co najmniej 2 litery.":"Spróbuj innego słowa albo nazwy gry."):S.sort==="bez"?"Zajrzyj później.":"Bądź pierwszy – kliknij „Napisz wpis”.")+'</div>');return}
+  put(l,S.rows.map(card).join("")+(S.koniec?'':'<button type="button" class="twmore" data-act="wiecej">Pokaż więcej wpisów</button>'))}
 // (2.12) znaczek przy wpisie: gra (filtr Tawerny) albo 📰 wpis w Aktualnościach (rozmowy spod wpisu – gra = „news:<adres>”)
 function gaChip(w){if(!w.gra)return '';var m=/^news:(.+)$/.exec(w.gra);if(m)return '<a class="twga" href="/aktualnosci/'+encodeURIComponent(m[1])+'/#rozmowy">📰 Aktualności</a>';
   return '<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc(graNazwa(w.gra))+'</a>'}
@@ -572,19 +589,23 @@ function odswiez(){try{if(sb&&sb.functions)sb.functions.invoke("odswiez",{body:{
 // ---------- wątek ----------
 function renderThread(){var c=$("twc");if(!c)return;var pre=$("twth"),keep=pre&&pre.getAttribute("data-pre")==="1"&&+document.body.getAttribute("data-w")===S.wid?pre.innerHTML:null;
   c.innerHTML='<a class="twback" href="'+feedUrl()+'" data-act="wstecz">← Tawerna</a><div id="twth">'+(keep?keep:'<div class="twsk" style="height:200px"></div><div class="twsk"></div>')+'</div>';
-  if(!sb)return;var id=S.wid;
+  var id=S.wid,tc=pm("tw.t","w"+id),tj=null;   // (2.12) wątek od razu z pamięci, baza w tle – przerysowanie tylko przy zmianie
+  if(tc&&tc.wpis&&tc.wpis.id===id&&pmMoje(tc)){S.wpis=tc.wpis;S.odp=tc.odp||[];S.mojeG=tc.g||{};(tc.s||[]).forEach(function(x){S.mojeS[x]=true});document.title=S.wpis.tytul+" – Tawerna – GryPoPolsku.pl";drawThread();tj=thJson()}
+  if(!sb)return;
   Promise.all([sb.from("tawerna_wpisy").select("*").eq("id",id).maybeSingle(),sb.from("tawerna_odp").select("*").eq("wpis_id",id).order("created_at",{ascending:true}).limit(1000),
     sb.rpc("tawerna_moje_glosy",{p_wpis:id}).then(function(r){return r},function(){return{data:[]}}),gryLoad()]).then(function(a){if(S.view!=="watek"||S.wid!==id)return;
     if(a[0].error)throw a[0].error;if(!a[0].data){$("twth").innerHTML='<div class="twempty"><b>Nie ma takiego wpisu</b>Mógł zostać usunięty przez autora albo moderatora.</div>';document.title="Tawerna – GryPoPolsku.pl";return}
     S.wpis=a[0].data;S.odp=a[1].data||[];S.mojeG={};(a[2].data||[]).forEach(function(g){S.mojeG[g.obiekt+g.obiekt_id]=g.glos});
     var want=wUrl(S.wpis);if(location.pathname!==want&&!/[?&]w=/.test(location.search))history.replaceState({tw:1},"",want+location.hash);
     document.title=S.wpis.tytul+" – Tawerna – GryPoPolsku.pl";
-    return Promise.all([lvLoad([S.wpis.user_id].concat(S.odp.map(function(o){return o.user_id}))),mojeSerca("w",[id]),mojeSerca("o",S.odp.map(function(o){return o.id}))]).then(drawThread)}).catch(function(e){$("twth").innerHTML='<div class="twempty"><b>Nie udało się wczytać wpisu</b>'+esc(plErr(e))+'</div>'})}
+    return Promise.all([lvLoad([S.wpis.user_id].concat(S.odp.map(function(o){return o.user_id}))),mojeSerca("w",[id]),mojeSerca("o",S.odp.map(function(o){return o.id}))]).then(function(){if(!tj||tj!==thJson())drawThread()})}).catch(function(e){$("twth").innerHTML='<div class="twempty"><b>Nie udało się wczytać wpisu</b>'+esc(plErr(e))+'</div>'})}
 // menu „⋯” z rzadziej używanymi przyciskami (Usuń, Zgłoś, Przypnij) – mniej przycisków pod każdą odpowiedzią, zwłaszcza na telefonie
 function dd(items){return items?'<span class="twdd"><button type="button" class="twab" data-act="dd" aria-label="Więcej opcji" aria-expanded="false" title="Więcej">⋯</button><span class="twddm" hidden>'+items+'</span></span>':''}
 function ddClose(except){document.querySelectorAll(".twddm").forEach(function(m){if(m!==except&&!m.hidden){m.hidden=true;var b=m.previousSibling;if(b)b.setAttribute("aria-expanded","false")}})}
 function canEdit(x){var u=me();return !!u&&(x.user_id===u.id||isMod())}
-function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;var u=me(),mineW=u&&w.user_id===u.id,canSol=u&&(mineW||isMod());
+function thJson(){var w=S.wpis||{},s=[];if(S.mojeS["w"+w.id])s.push("w"+w.id);(S.odp||[]).forEach(function(o){if(S.mojeS["o"+o.id])s.push("o"+o.id)});
+  return JSON.stringify({u:me()?me().id:"",wpis:S.wpis,odp:S.odp,g:S.mojeG,s:s})}
+function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w"+w.id,JSON.parse(thJson()),25)}catch(e){}/* (2.12) do pamięci */var u=me(),mineW=u&&w.user_id===u.id,canSol=u&&(mineW||isMod());
   var top=[],kids={},byId={};S.odp.forEach(function(o){byId[o.id]=o});
   S.odp.forEach(function(o){var p=o.parent_id,guard=0;while(p&&byId[p]&&byId[p].parent_id&&guard++<20)p=byId[p].parent_id;if(p&&byId[p])(kids[p]=kids[p]||[]).push(o);else top.push(o)});
   var solO=w.rozwiazanie_id&&byId[w.rozwiazanie_id];if(solO)top=top.filter(function(o){return o!==solO});
@@ -735,7 +756,7 @@ window.addEventListener("popstate",function(){readUrl();route(false);["twsz","tw
 // (pole wpisu, przyciski Edytuj/Usuń, „Moje wpisy”). Późniejsze zalogowanie/wylogowanie – wczytujemy na nowo (moje głosy). Wpisany tekst zostaje w szkicu.
 var lastAuth=null;
 function onAuth(){var u=me(),k=(u?u.id:"")+"|"+(role()||""),uid=u?u.id:"";if(k===lastAuth)return;
-  var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;
+  var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;if(!uid)pmCzysc();
   renderLeft();renderBottom();meLoad().then(function(){renderBottom();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap")){S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
   if(S.view==="feed"&&(S.tryb==="profil"||S.tryb==="pow"||S.tryb==="osoba"||S.tryb==="zgl")){renderFeed();return}
   if(S.view==="feed"){if(!S.comp||!uid)renderComp();if(first||prevUid===uid){if(S.rows.length)drawList()}else{S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}}

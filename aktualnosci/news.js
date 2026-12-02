@@ -289,12 +289,14 @@ async function rzSkok(){if(RZJ||!W.length)return;var h=location.hash,m,el=null;
   else return;
   RZJ=1;if(!el)el=$("komentarze");if(el){el.scrollIntoView({block:"center"});el.classList.add("chl");setTimeout(function(){el.classList.remove("chl")},2600)}}
 // Rozmowy tej strony zapamiętane w przeglądarce (localStorage „kr”, 20 ostatnio oglądanych stron) – pokazujemy je od razu, a w tle pobieramy świeże
+// (2.12) moje ❤️ też w pamięci (z numerem konta) – tylko gdy to samo konto jest zalogowane; po wylogowaniu nie używane
+function rzMoje(uid){var u=me();if(u)return u.id===uid;try{return Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})}catch(e){return false}}
 function kcGet(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}");return c[KEY]||null}catch(e){return null}}
-function kcSet(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}");c[KEY]={t:Date.now(),w:W.slice(0,60),o:O.slice(-200)};var k=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});k.slice(20).forEach(function(x){delete c[x]});localStorage.setItem("kr",JSON.stringify(c))}catch(e){}}
+function kcSet(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}");var u=me();c[KEY]={t:Date.now(),w:W.slice(0,60),o:O.slice(-200),u:u?u.id:"",m:u?MS:{}};var k=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});k.slice(20).forEach(function(x){delete c[x]});localStorage.setItem("kr",JSON.stringify(c))}catch(e){}}
 try{localStorage.removeItem("kc")}catch(e){}   // stara pamięć komentarzy
 var RZW="id,user_id,author,avatar_url,rola,ranga,rodzaj,tytul,tresc,bez_tytulu,zdjecia,yt,przypiety,rozwiazanie_id,odpowiedzi,serca,created_at,edited_at";
 async function loadComments(){
-  var kc=!W.length?kcGet():null;if(kc&&kc.w&&kc.w.length){W=kc.w;O=kc.o||[];renderList()}
+  var kc=!W.length?kcGet():null;if(kc&&kc.w&&kc.w.length){W=kc.w;O=kc.o||[];if(kc.u&&kc.m&&rzMoje(kc.u))MS=kc.m;renderList()}
   try{
     var r=await sb.from("tawerna_wpisy").select(RZW).eq("gra",KEY).order("created_at",{ascending:false}).limit(200);
     if(r.error)throw r.error;
@@ -369,7 +371,10 @@ window.__ocRate=ocRate;
 // Tawerna (i inne podstrony ze swoim skryptem) używają tego samego połączenia, logowania i roli; „gp-auth” = zmiana zalogowania/roli
 window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole},login:function(){openLogin()},av:av,toast:function(t,e){favToast(t,e)},
   liczniki:function(){var u=me();if(u)powFetch(u.id)}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
-function gpAuth(){window.__gp.ready=1;try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
+// (2.12) po wylogowaniu: z pamięci znikają moje ❤️ (rozmowy „kr”), wpisy Tawerny z moimi głosami/sercami, własny profil i pulpit admina
+function prywCzysc(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
+  ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c")}catch(e){}}
+function gpAuth(){window.__gp.ready=1;if(!me())prywCzysc();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
 function boot(){
   var pg=document.body.getAttribute("data-page");
   if(pg==="list")initList();

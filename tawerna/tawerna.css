@@ -412,11 +412,11 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twsr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
 
 /* (2.12) Czat jak na X: przycisk w prawym dolnym rogu; po kliknięciu okienko przy dolnej krawędzi (przycisk się chowa), ˅ zwija; na telefonie cały ekran */
-.twcz{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:55;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);
+.twcz{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:55;width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);
   display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,border-color .15s,box-shadow .15s}
 .twcz:hover,.twcz:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 28px rgba(0,0,0,.45);outline:0}
 .twcz[hidden]{display:none}
-.twczn{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff3b30;color:#fff;font-size:11.5px;font-weight:800;line-height:20px;text-align:center;border:2px solid var(--bg)}
+.twczn{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#ff3b30;color:#fff;font-size:12px;font-weight:800;line-height:18px;text-align:center;border:2px solid var(--bg)}
 .twczp{position:fixed;right:24px;bottom:0;z-index:56;width:400px;height:min(600px,calc(100vh - 80px));display:flex;flex-direction:column;
   background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 -6px 40px rgba(0,0,0,.45);overflow:hidden;animation:twczup .18s ease-out}
 @keyframes twczup{from{transform:translateY(24px);opacity:0}}
@@ -468,7 +468,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twczerr{margin:6px 4px 0;color:var(--accent);font-size:13px}
 .twczf .twczinf{margin:0;padding:6px 4px}
 @media (max-width:760px){
-  .twcz{right:16px;width:52px;height:52px;bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+  .twcz{right:16px;width:58px;height:58px;bottom:calc(152px + env(safe-area-inset-bottom,0px))}
   .twczp{inset:0;width:auto;height:auto;border-radius:0;border:0;z-index:70;animation:none}
   .twczhd{padding-top:calc(8px + env(safe-area-inset-top,0px))}
 }

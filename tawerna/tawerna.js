@@ -724,7 +724,7 @@ function czIk(k,w){return '<svg viewBox="0 0 24 24" width="'+(w||20)+'" height="
 function czBtn(){var u=me(),b=$("twcz");
   if(!u){if(b)b.remove();var pn=$("twczp");if(pn)pn.remove();CZ.open=false;return}
   if(!b){b=document.createElement("button");b.type="button";b.id="twcz";b.className="twcz";b.setAttribute("aria-label","Czat");
-    b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="twczn" hidden></span>';b.onclick=function(){czOtworz(true)};document.body.appendChild(b)}
+    b.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="twczn" hidden></span>';b.onclick=function(){czOtworz(true)};document.body.appendChild(b)}
   var n=b.querySelector(".twczn");n.hidden=!CZ.n;n.textContent=CZ.n>99?"99+":CZ.n;b.title=CZ.n?"Czat – nowe wiadomości: "+CZ.n:"Czat";b.hidden=CZ.open}
 function czNowe(){if(!sb||!me())return;sb.rpc("wiadomosci_nowe").then(function(r){if(r.error)return;CZ.n=+r.data||0;czBtn()},function(){})}
 function czOtworz(on,z){if(!me()){login();return}CZ.open=on!==false;var pn=$("twczp");

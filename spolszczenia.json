@@ -18337,16 +18337,16 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.5",
+    "ver": "1.7",
     "author": "DykuGierkuje",
     "link": "https://dykugierkuje.pl/spolszczenie/incursion-red-river",
     "dodano": "2026-09-06",
-    "upd": "2026-11-12",
+    "upd": "2026-12-02",
     "img": "https://cdn.grypopolsku.pl/okladki/incursion-red-river-27953a15.webp",
     "steam": 2116120,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-12"
+      "dzien": "2026-12-02"
     },
     "opis": "Incursion Red River to taktyczna strzelanka typu extraction w trybie współpracy przeciwko komputerowi. Akcja toczy się we współczesnym, zdestabilizowanym Wietnamie. Gracz jest członkiem prywatnej firmy wojskowej działającej dla tajemniczej organizacji. Musi radzić sobie z trzema frakcjami, które chcą skorzystać na chaosie, planować wyprawy i wynosić łupy."
   },
@@ -18949,18 +18949,18 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "0.0.20a",
+    "ver": "0.0.21a",
     "author": "Arima",
     "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3619908590",
     "genre": "RPG",
     "dodano": "2026-11-04",
     "img": "https://cdn.grypopolsku.pl/okladki/where-winds-meet-20cee151.webp",
-    "upd": "2026-11-29",
+    "upd": "2026-12-02",
     "opis": "RPG akcji w otwartym świecie, osadzone w Chinach z czasów X wieku. Jako młody wojownik poznajesz sztuki walki wuxia i odkrywasz tajemnice swojej przeszłości.",
     "steam": 3564740,
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-11-29"
+      "dzien": "2026-12-02"
     }
   },
   {
@@ -23500,7 +23500,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=kingdom-two-crowns",
     "genre": "Strategia",
@@ -23508,8 +23508,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/kingdom-two-crowns-8c988649.webp",
     "opis": "Kingdom Two Crowns to klimatyczna gra strategiczna 2D z piękną oprawą pixel-art, w której wcielasz się w monarchę budującego własne królestwo od zera.\n\nPrzemierzając krainę na wierzchowcu, rekrutujesz poddanych, wznosisz mury, rozwijasz gospodarkę i odkrywasz nowe wyspy, by w nocy odpierać fale potworów czyhających na Twoją koronę. Całość opiera się na intuicyjnym sterowaniu i systemie zarządzania monetami, a unikalny tryb kooperacji pozwala przeżyć tę przygodę solo lub wspólnie z drugim graczem.",
     "steam": 701160,
-    "upd": "2026-11-13",
-    "instrPaczka": 1
+    "upd": "2026-12-02",
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-02"
+    }
   },
   {
     "game": "Kingdom: Classic",
@@ -25244,7 +25248,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.4",
+    "ver": "1.5",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-cross",
     "yt": "https://www.youtube.com/watch?v=qfVx_I1NhSk",
@@ -25253,7 +25257,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-cross-the-radical-dreamers-edition-switch-33194b6d.webp",
     "opis": "Chrono Cross: The Radical Dreamers Edition to wydana w kwietniu 2022 roku odświeżona wersja kultowej gry jRPG Chrono Cross (z 1999 roku na PlayStation) stworzonej przez studio Square (obecnie Square Enix). Produkcja jest luźną kontynuacją klasycznego Chrono Trigger i zawiera dodatkowo nigdy wcześniej niewydaną poza Japonią powieść wizualną Radical Dreamers.",
     "steam": 1133760,
-    "upd": "2026-11-29",
+    "upd": "2026-12-02",
     "linki": [
       {
         "t": "▶️ Kanał YouTube",
@@ -25267,7 +25271,7 @@
     "instrPaczka": 1,
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-11-29"
+      "dzien": "2026-12-02"
     },
     "tworcy": [
       "TalesOfManiac"
@@ -26034,5 +26038,21 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "ENDER MAGNOLIA: Bloom in the Mist",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/ender_magnolia_bloom_in_the_mist",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/ender-magnolia-bloom-in-the-mist-dce61ed4.webp",
+    "opis": "ENDER MAGNOLIA: Bloom in the Mist to dwuwymiarowa gra akcji RPG z elementami metroidvanii, stworzona przez studia Live Wire i Adglobe oraz wydana przez Binary Haze Interactive w styczniu 2025 roku. Produkcja stanowi bezpośrednią kontynuację ENDER LILIES: Quietus of the Knights i rozwija jej formułę o nowe mechaniki walki oraz rozbudowaną narrację.",
+    "steam": 2725260,
+    "upd": "2026-12-02"
   }
 ]

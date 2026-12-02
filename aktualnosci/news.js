@@ -364,7 +364,8 @@ async function ocRate(){var p=window.__ocPending;if(!p)return;var u=me();
   catch(e){if(prev)my[p.sp]=prev;else delete my[p.sp];if(window.__ocDraw)window.__ocDraw();var em=String(e&&e.message||"");favToast(/limit/i.test(em)?"Możesz ocenić najwyżej 3 spolszczenia dziennie. Wróć jutro! (Zmiana swojej oceny nie liczy się do limitu.)":"Nie udało się zapisać oceny: "+esc(plErr(em)),true)}}
 window.__ocRate=ocRate;
 // Tawerna (i inne podstrony ze swoim skryptem) używają tego samego połączenia, logowania i roli; „gp-auth” = zmiana zalogowania/roli
-window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole},login:function(){openLogin()},av:av,toast:function(t,e){favToast(t,e)}};
+window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole},login:function(){openLogin()},av:av,toast:function(t,e){favToast(t,e)},
+  liczniki:function(){var u=me();if(u)powFetch(u.id)}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
 function gpAuth(){window.__gp.ready=1;try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
 function boot(){
   var pg=document.body.getAttribute("data-page");

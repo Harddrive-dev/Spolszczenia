@@ -782,7 +782,7 @@ function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;
     if(!a[0].error)CZ.list=a[0].data||[];
     if(z){if(!a[1].error)CZ.msgs=(a[1].data||[]).slice().reverse();if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;if(a[4]&&!a[4].error)CZ.avz=a[4].data?String(a[4].data.url||""):undefined;
       var nr=(CZ.list||[]).filter(function(r){return r.z_kim===z&&r.nowe}).length;
-      if(nr){sb.rpc("przeczytaj_rozmowe",{p_z:z}).then(function(){czNowe()},function(){});(CZ.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0})}
+      if(nr){sb.rpc("przeczytaj_rozmowe",{p_z:z}).then(function(){czNowe();if(G.liczniki)G.liczniki()},function(){});(CZ.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0})}
       czC({z:z,msgs:CZ.msgs,p:CZ.p,st:CZ.st})}
     czC({list:CZ.list});if(JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz])!==zm)czRys()},function(){})}   // przerysowanie tylko przy zmianie
 function czWyslij(){var t=$("twczt");if(!t||CZ.busy)return;var tx=t.value.trim(),z=CZ.z;if(!tx)return;

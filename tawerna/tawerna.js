@@ -707,7 +707,7 @@ document.addEventListener("gp-auth",onAuth);
 // ↗ otwiera pełną stronę wiadomości, okienko pamięta, czy było otwarte (w tej karcie). Na telefonie – cały ekran.
 // Te same funkcje co zakładka WIADOMOŚCI: moje_rozmowy, rozmowa, wyslij_wiadomosc, wiadomosc_status, przeczytaj_rozmowe, wiadomosci_nowe.
 // Pamięć „wm.c” wspólna ze stroną główną (kasowana po wylogowaniu). Blokowanie i usuwanie rozmów – na pełnej stronie wiadomości.
-function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null}}
+function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,avz:undefined,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null}}
 var CZ=czPusty();
 function czC(v){var u=me();if(!u)return null;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(!c||c.uid!==u.id)c={uid:u.id,list:null,conv:{}};if(v===undefined)return c;
   if(v.list)c.list=v.list;if(v.z){c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
@@ -719,7 +719,7 @@ function czIle(t){var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return "
 function czSep(t){var d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5),g=d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
   if(d.toDateString()===n.toDateString())return "Dziś o "+g;if(d.toDateString()===y.toDateString())return "Wczoraj o "+g;
   return d.toLocaleDateString("pl-PL",{weekday:"short",day:"numeric",month:"short"})+(d.getFullYear()!==n.getFullYear()?" "+d.getFullYear():"")+" o "+g}
-var IKC={czat:'<path d="M4.5 18.5 3 21l3.6-1.1A9 9 0 1 0 3 12c0 1.9.6 3.6 1.5 5"/>',dol:'<path d="m6 9 6 6 6-6"/>',full:'<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',nowa:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',wstecz:'<path d="M19 12H5M12 19l-7-7 7-7"/>',szukaj:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'};
+var IKC={czat:'<path d="M4.5 18.5 3 21l3.6-1.1A9 9 0 1 0 3 12c0 1.9.6 3.6 1.5 5"/>',dol:'<path d="m6 9 6 6 6-6"/>',full:'<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',nowa:'<path d="M12 5v14M5 12h14"/>',wstecz:'<path d="M19 12H5M12 19l-7-7 7-7"/>',szukaj:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'};
 function czIk(k,w){return '<svg viewBox="0 0 24 24" width="'+(w||20)+'" height="'+(w||20)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IKC[k]+'</svg>'}
 function czBtn(){var u=me(),b=$("twcz");
   if(!u){if(b)b.remove();var pn=$("twczp");if(pn)pn.remove();CZ.open=false;return}
@@ -740,7 +740,7 @@ function czHd(lewa,srodek,prawa){return '<header class="twczhd">'+lewa+'<div cla
 function czLista(){var L=CZ.list;if(!L)return '<div class="twczpad"><div class="twsk" style="height:56px"></div><div class="twsk" style="height:56px;margin-top:8px"></div></div>';
   var q=CZ.q.trim().toLowerCase(),F=q?L.filter(function(r){return String(r.nick||"").toLowerCase().indexOf(q)>-1}):L;
   if(!L.length)return '<div class="twczpusto"><b>Witaj w czacie!</b><p>Pisz prywatnie z innymi graczami i twórcami spolszczeń.</p><button type="button" class="twczbig" data-cz="nowa">Napisz wiadomość</button></div>';
-  if(!F.length)return '<p class="twczinf">Nikt taki nie pisał z Tobą. Kliknij ✎, żeby zacząć nową rozmowę.</p>';
+  if(!F.length)return '<p class="twczinf">Nikt taki nie pisał z Tobą. Kliknij „+ Nowa”, żeby napisać do kogoś nowego.</p>';
   return F.map(function(r){return '<button type="button" class="twczit'+(r.nowe?' nw':'')+'" data-cz="z:'+esc(r.z_kim)+'">'+av(r.avatar,r.nick)+'<span class="twczx"><span class="twczh"><b>'+esc(r.nick||"Gracz")+'</b>'+(r.zablokowany?' 🚫':'')+'<small>'+esc(czIle(r.kiedy))+'</small></span><span class="twczs">'+(r.ostatnia_ode_mnie?"Ty: ":"")+esc(r.ostatnia||"")+'</span></span>'+(r.nowe?'<i class="twczdot" title="Nowe: '+r.nowe+'"></i>':'')+'</button>'}).join("")}
 function czNowaHtml(){var L=CZ.nl;
   return '<div class="twczsz">'+czIk("szukaj",18)+'<input id="twczq2" type="search" placeholder="Wpisz nick gracza…" autocomplete="off" aria-label="Szukaj osoby" value="'+esc(CZ.nq)+'"></div><div class="twczl">'+
@@ -758,29 +758,29 @@ function czForm(){var st=CZ.st,p=CZ.p||{};if(!st)return '<div class="twczf"></di
   var d=CZ.draft[CZ.z]||"";
   return '<div class="twczf"><div class="twczin"><textarea id="twczt" class="twczt" rows="1" maxlength="2000" placeholder="Napisz wiadomość" aria-label="Wiadomość do '+esc(p.nick||"tej osoby")+'">'+esc(d)+'</textarea>'+
     '<button type="button" class="twczw" data-cz="wyslij" aria-label="Wyślij"'+(d.trim()?'':' hidden')+(CZ.busy?' disabled':'')+'><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div>'+(CZ.err?'<p class="twczerr">'+esc(CZ.err)+'</p>':'')+'</div>'}
-function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(CZ.list||[]).filter(function(r){return r.z_kim===z})[0]||{};
+function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(CZ.list||[]).filter(function(r){return r.z_kim===z})[0]||null;
   var fq=document.activeElement&&(document.activeElement.id==="twczq"||document.activeElement.id==="twczq2")?document.activeElement.id:null;
   if(CZ.nowa){pn.innerHTML=czHd('<button type="button" class="twczi" data-cz="lista" aria-label="Wróć">'+czIk("wstecz",20)+'</button>','<b>Nowa rozmowa</b>','')+czNowaHtml();
     var q2=$("twczq2");if(q2&&(start||fq==="twczq2")){q2.focus();q2.setSelectionRange(q2.value.length,q2.value.length)}return}
-  if(!z){pn.innerHTML=czHd('','<b class="twczt1">Czat</b>','<button type="button" class="twczi" data-cz="nowa" title="Nowa rozmowa" aria-label="Nowa rozmowa">'+czIk("nowa",18)+'</button>')+
+  if(!z){pn.innerHTML=czHd('','<b class="twczt1">Czat</b>','<button type="button" class="twczi twczi2" data-cz="nowa" title="Napisz do kogoś nowego">'+czIk("nowa",18)+'<span>Nowa</span></button>')+
       '<div class="twczsz">'+czIk("szukaj",18)+'<input id="twczq" type="search" placeholder="Szukaj" autocomplete="off" aria-label="Szukaj w rozmowach" value="'+esc(CZ.q)+'"></div><div class="twczl">'+czLista()+'</div>';
     var q=$("twczq");if(q&&fq==="twczq"){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
-  var nick=p.nick||la.nick||"…",m=$("twczmsg"),dol=start||!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,t=$("twczt"),fok=t&&document.activeElement===t;
+  var zd=la?la.avatar:CZ.avz!==undefined?CZ.avz:p.avatar,nick=p.nick||(la&&la.nick)||"…",m=$("twczmsg"),dol=start||!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,t=$("twczt"),fok=t&&document.activeElement===t;
   pn.innerHTML=czHd('<button type="button" class="twczi" data-cz="lista" title="Wszystkie rozmowy" aria-label="Wszystkie rozmowy">'+czIk("wstecz",20)+'</button>',
-      '<a class="twczn2" href="/tawerna/?profil='+esc(z)+'" data-nav="p:'+esc(z)+'">'+av(la.avatar||p.avatar,nick)+'<span><b>'+esc(nick)+'</b>'+(p.poziom?'<small>Poziom '+esc(p.poziom)+(p.ranga?' · '+esc(p.ranga):p.rola==="admin"?' · ADMIN':'')+'</small>':'')+'</span></a>','')+
+      '<a class="twczn2" href="/tawerna/?profil='+esc(z)+'" data-nav="p:'+esc(z)+'">'+av(zd||null,nick)+'<span><b>'+esc(nick)+'</b>'+(p.poziom?'<small>Poziom '+esc(p.poziom)+(p.ranga?' · '+esc(p.ranga):p.rola==="admin"?' · ADMIN':'')+'</small>':'')+'</span></a>','')+
     '<div class="twczmsg" id="twczmsg">'+czWiad()+'</div>'+czForm();
   m=$("twczmsg");if(m&&dol)m.scrollTop=m.scrollHeight;t=$("twczt");if(t){czWys(t);if(fok||start&&matchMedia("(pointer:fine)").matches){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
 function czWys(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,120)+"px"}
 function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;
-  var calls=[sb.rpc("moje_rozmowy")];if(z){calls.push(sb.rpc("rozmowa",{p_z:z,p_ile:50}));if(pelne||!CZ.st)calls.push(sb.rpc("profil",{p_klucz:z}),sb.rpc("wiadomosc_status",{p_do:z}))}
+  var calls=[sb.rpc("moje_rozmowy")];if(z){calls.push(sb.rpc("rozmowa",{p_z:z,p_ile:50}));if(pelne||!CZ.st)calls.push(sb.rpc("profil",{p_klucz:z}),sb.rpc("wiadomosc_status",{p_do:z}),sb.from("awatary").select("url").eq("user_id",z).maybeSingle())}
   Promise.all(calls).then(function(a){if(tok!==CZ.tok||z!==CZ.z||!CZ.open||CZ.nowa)return;
-    var zm=JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st]);
+    var zm=JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz]);
     if(!a[0].error)CZ.list=a[0].data||[];
-    if(z){if(!a[1].error)CZ.msgs=(a[1].data||[]).slice().reverse();if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;
+    if(z){if(!a[1].error)CZ.msgs=(a[1].data||[]).slice().reverse();if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;if(a[4]&&!a[4].error)CZ.avz=a[4].data?String(a[4].data.url||""):undefined;
       var nr=(CZ.list||[]).filter(function(r){return r.z_kim===z&&r.nowe}).length;
       if(nr){sb.rpc("przeczytaj_rozmowe",{p_z:z}).then(function(){czNowe()},function(){});(CZ.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0})}
       czC({z:z,msgs:CZ.msgs,p:CZ.p,st:CZ.st})}
-    czC({list:CZ.list});if(JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st])!==zm)czRys()},function(){})}   // przerysowanie tylko przy zmianie
+    czC({list:CZ.list});if(JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz])!==zm)czRys()},function(){})}   // przerysowanie tylko przy zmianie
 function czWyslij(){var t=$("twczt");if(!t||CZ.busy)return;var tx=t.value.trim(),z=CZ.z;if(!tx)return;
   CZ.busy=true;CZ.err="";CZ.draft[z]=t.value;
   sb.rpc("wyslij_wiadomosc",{p_do:z,p_tresc:tx}).then(function(r){CZ.busy=false;if(r.error){CZ.err=plErr(r.error);czRys();return}
@@ -790,9 +790,9 @@ var czNT=null;
 function czSzukajNick(q){CZ.nq=q;CZ.nl=null;clearTimeout(czNT);if(!q.trim()){czRys();return}czRys();
   czNT=setTimeout(function(){sb.rpc("tawerna_nicki",{p_q:q.trim()}).then(function(r){if(CZ.nq!==q)return;var u=me();CZ.nl=(r.data||[]).filter(function(x){return !u||x.nick!==(G.nick?G.nick():"")});czRys()},function(){CZ.nl=[];czRys()})},200)}
 function czDoNicku(n){sb.rpc("profil",{p_klucz:n}).then(function(r){var d=r.data;if(!d||!d.id){toast("Nie udało się otworzyć rozmowy z tą osobą.",1);return}
-  CZ.nowa=false;CZ.nq="";CZ.nl=null;CZ.msgs=null;CZ.p=d;CZ.st=null;czOtworz(true,d.id)},function(){toast("Nie udało się otworzyć rozmowy.",1)})}
+  CZ.nowa=false;CZ.nq="";CZ.nl=null;CZ.msgs=null;CZ.p=d;CZ.st=null;CZ.avz=undefined;czOtworz(true,d.id)},function(){toast("Nie udało się otworzyć rozmowy.",1)})}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cz]");
-  if(!t){var nap=e.target.closest&&e.target.closest("[data-act=czat]");if(nap){e.preventDefault();CZ.msgs=null;CZ.p=null;CZ.st=null;czOtworz(true,nap.getAttribute("data-z"))}
+  if(!t){var nap=e.target.closest&&e.target.closest("[data-act=czat]");if(nap){e.preventDefault();CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=undefined;czOtworz(true,nap.getAttribute("data-z"))}
     else if(CZ.open&&e.target.closest&&e.target.closest("#twczp [data-nav]")&&matchMedia("(max-width:760px)").matches)czOtworz(false);return}
   e.preventDefault();var a=t.getAttribute("data-cz");
   if(a==="zwin")czOtworz(false);
@@ -800,7 +800,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   else if(a==="nowa"){CZ.nowa=true;CZ.z=null;CZ.nq="";CZ.nl=null;czRys(true)}
   else if(a==="wyslij")czWyslij();
   else if(a.indexOf("nick:")===0)czDoNicku(a.slice(5));
-  else if(a.indexOf("z:")===0){CZ.msgs=null;CZ.p=null;CZ.st=null;czOtworz(true,a.slice(2))}});
+  else if(a.indexOf("z:")===0){CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=undefined;czOtworz(true,a.slice(2))}});
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;
   if(t.id==="twczt"){CZ.draft[CZ.z]=t.value;czWys(t);var w=document.querySelector("#twczp .twczw");if(w)w.hidden=!t.value.trim()}
   else if(t.id==="twczq"){CZ.q=t.value;var l=document.querySelector("#twczp .twczl");if(l)l.innerHTML=czLista()}

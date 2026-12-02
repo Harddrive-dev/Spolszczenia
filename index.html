@@ -3012,7 +3012,11 @@ function pulPam(zap){try{var u=me();if(zap){if(u&&PUL.baza&&!PUL.err)localStorag
   if(PUL.baza||!u)return;var c=JSON.parse(localStorage.getItem("pul.c")||"null");if(!c||c.u!==u.id||!c.baza)return;
   PUL.zakres=c.z||PUL.zakres;PUL.gc=c.gc||{};PUL.baza=c.baza;PUL.rozm=c.rozm;PUL.pob=c.pob;PUL.teraz=PUL.teraz||c.teraz;PUL.zPam=u.id}catch(e){}}
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
-function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden&&!PUL.wTrakcie)pulLaduj(true)},300000)}
+function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
+// (2.12) Pulpit odświeża się sam co minutę (wcześniej co 5 min) i od razu po powrocie do karty; liczba gier – gdy automat zmieni katalog (mały plik katalog-czas.json)
+function pulOdswiez(){if(!onPul||PUL.wTrakcie)return;PUL.ost=Date.now();pulLaduj(true);pulTeraz();
+  fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).then(function(k){var t=k&&k.t;if(!t)return;if(PUL.katT&&PUL.katT!==t)loadCatalog();PUL.katT=t}).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&onPul&&Date.now()-(PUL.ost||0)>20000)pulOdswiez()});
 // „Teraz na stronie” na żywo: karty otwarte w ostatnich 90 s (plik /licznik.js), bez przeglądarki admina
 async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.rpc("pulpit_teraz");if(!r.error){var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
 async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
@@ -3363,7 +3367,7 @@ function mergeApproved(rows){
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
 function katUse(d){
   d.forEach(function(g){if(g.status==="W toku")g.status="Beta"});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
-  try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList()}catch(e){}
+  try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList();if(onPul&&PUL.baza)renderPul()}catch(e){}
   if(CM)Promise.all([sb.rpc("approved_changes"),fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]).then(function(a){var r=a[0],kt=a[1];JSON_T=(kt&&Date.parse(kt.t))||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}}).catch(function(e){console.warn("approved_changes:",e)})}
 function loadCatalog(){
   var pre=window.__SPJ,shown=null;window.__SPJ=null;

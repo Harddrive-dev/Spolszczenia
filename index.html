@@ -579,7 +579,7 @@ html{-webkit-tap-highlight-color:transparent}
 .rkrow.top{border-color:rgba(245,179,1,.45)}.rkrow.ja{background:rgba(245,179,1,.10);border-color:#f5b301}
 .rkm{width:38px;flex:none;text-align:center;font-weight:800;font-size:15px;color:var(--muted)}.rkrow.top .rkm{font-size:24px}
 .rkn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn b{font-size:15px}
-.rkja{font-size:11px;font-weight:800;background:var(--accent);color:#1f1513;border-radius:999px;padding:1px 7px}
+
 .rkp{flex:none;color:var(--muted);font-size:13px}.rkp b{color:var(--accent);font-size:17px}
 .rkgap{text-align:center;color:var(--muted);line-height:1}
 a.pfrk{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
@@ -627,6 +627,9 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 .pfr{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--accent);color:#1f1513}.pfr.dev{background:#2fb36a;color:#06210f}.devb{background:#2fb36a;color:#06210f;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
 .pfj{color:var(--muted);font-size:13px;margin:4px 0 12px}
 .pfbar{height:12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}.pfbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#f5b301)}
+.pfbar.an i{animation:pfbar 1.1s cubic-bezier(.2,.8,.2,1) var(--pd,0ms) both}
+@keyframes pfbar{from{width:0}} /* pasek poziomu „ładuje się” jak w Tawernie (2.12) */
+@media (prefers-reduced-motion:reduce){.pfbar.an i{animation:none}}
 .pfbl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}.pfbl b{color:var(--text)}
 .pft{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .pft div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}.pft b{display:block;font-size:24px;color:var(--accent)}.pft small{color:var(--muted);font-size:12px}
@@ -2601,7 +2604,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 // ====== PROFIL (#/profil – mój, #/profil/<nick lub id> – czyjś): punkty, poziomy, statystyki (11.2026) ======
 // Dane: funkcje „profil” i „poziomy” oraz tabela „punkty” (własna historia). Punkty przyznają automaty w bazie:
 // głos na grę tygodnia +5 (raz w tygodniu), ocena spolszczenia +2 (raz na spolszczenie, do 3 dziennie), ▲ podbicie Twojego wpisu +3, ❤️ pod Twoim wpisem +1 (2.12; wcześniej ❤️ = +3).
-var PHASH="#/profil",onProf=false,PRF={key:null,data:null,hist:null,err:false,t:0},MYLV=null;
+var PHASH="#/profil",onProf=false,PFBAR={},PRF={key:null,data:null,hist:null,err:false,t:0},MYLV=null;
 function lvInfo(p){p=+p||0;var b=[0,30,80,150,250],l=1;while(l<5&&p>=b[l])l++;if(l<5)return{lv:l,od:b[l-1],"do":b[l]};var od=250,gap=150,lv=5;while(p>=od+gap){od+=gap;gap+=50;lv++}return{lv:lv,od:od,"do":od+gap}}
 // Poziom zapamiętany w przeglądarce (jak licznik „Moje gry Steam”) – plakietka „Lv” pokazuje się od razu, a w tle sprawdzamy, czy się nie zmienił
 function lvCache(id,v){try{if(v===undefined){var x=+localStorage.getItem("lv."+id);return x>0?x:0}localStorage.setItem("lv."+id,String(v))}catch(e){}return 0}
@@ -2661,10 +2664,13 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   if(PRF.data===null){v.innerHTML=hd+'<div class="pfc"><p class="msg"><span class="spn"></span>Wczytywanie profilu…</p></div>';return}
   if(!PRF.data){v.innerHTML=hd+'<div class="pfc"><p class="msg">Nie znaleziono takiego profilu.</p></div>';return}
   var d=PRF.data,li=lvInfo(d.punkty),pr=Math.max(0,Math.min(100,Math.round((d.punkty-li.od)*100/Math.max(1,li["do"]-li.od)))),n=d.nick||"Gracz",av=pfAv(d);
+  // (2.12) pasek poziomu „ładuje się” jak w Tawernie: przy wejściu na profil i gdy zmienią się punkty (nie przy zmianie zakładki);
+  // gdy profil przerysuje się w trakcie animacji, animacja leci dalej (ujemne opóźnienie)
+  var pk=d.id+"|"+pr,pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
   var dl=d.dolaczyl?new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
   var h=hd+'<div class="pfc"><div class="pfh"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div><div>'+
     '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+
-    '<div class="pfbar"><i style="width:'+pr+'%"></i></div><div class="pfbl"><span>Poziom <b>'+li.lv+'</b></span><span><b>'+d.punkty+'</b> / '+li["do"]+' pkt – jeszcze <b>'+(li["do"]-d.punkty)+' pkt</b> do poziomu '+(li.lv+1)+'</span></div>'+
+    '<div class="pfbar'+pan+'"><i style="width:'+pr+'%"></i></div><div class="pfbl"><span>Poziom <b>'+li.lv+'</b></span><span><b>'+d.punkty+'</b> / '+li["do"]+' pkt – jeszcze <b>'+(li["do"]-d.punkty)+' pkt</b> do poziomu '+(li.lv+1)+'</span></div>'+
     '<div class="pft"><div><b>'+d.punkty+'</b><small>punktów razem</small></div><div><b>'+d.tydzien+'</b><small>w tym tygodniu</small></div><div><b>'+d.miesiac+'</b><small>w tym miesiącu</small></div><a class="pfrk" href="#/ranking" title="Zobacz ranking graczy"><b>'+(d.ranking?"#"+d.ranking:"—")+'</b><small>w rankingu ›</small></a></div>'+
     (d.wlasny?'<div class="pfa"><button class="btn" type="button" id="pfkonto">⚙️ Ustawienia konta</button></div>':pfAkcje(d))+'</div></div>'+
     '<nav class="pftb"><a href="'+esc(pfUrl(d,""))+'" class="'+(PRF.sub?"":"on")+'"><i>👤</i><em>Profil</em></a><a href="'+esc(pfUrl(d,"wpisy"))+'" class="'+(PRF.sub==="wpisy"?"on":"")+'"><i>💬</i><em>Wpisy</em> <span>'+d.komentarze+'</span></a>'+
@@ -2722,7 +2728,7 @@ function pfCacheRaw(){try{var c=JSON.parse(localStorage.getItem("prof.d")||"null
 function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.innerHTML=h;v.__h=h;v.__e=v.firstElementChild}
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
-async function showProf(key,sub){enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
+async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
   else if(key){var po=pfoGet(key);if(po)PRF.data=po}
   // zakładki z pamięci od razu (nie czekamy na odpowiedź bazy o profilu)
@@ -2884,7 +2890,7 @@ function renderRank(){var v=$("rankview");if(!v)return;var tabs=[["all","Ogółe
   else if(!RK.rows.length)h+='<p class="msg">'+(RK.okres==="all"?"Nikt jeszcze nie zdobył punktów.":RK.okres==="miesiac"?"W tym miesiącu nikt jeszcze nie zdobył punktów.":"W tym tygodniu nikt jeszcze nie zdobył punktów.")+' Zagłosuj na grę tygodnia albo oceń spolszczenie i bądź pierwszy!</p>';
   else{var out="";RK.rows.forEach(function(r,i){if(r.ja&&i>=50)out+='<div class="rkgap">⋯</div>';
       var md=r.miejsce===1?"🥇":r.miejsce===2?"🥈":r.miejsce===3?"🥉":"#"+r.miejsce;
-      out+='<a class="rkrow'+(r.ja?' ja':'')+(r.miejsce<=3?' top':'')+'" href="#/profil/'+esc(r.user_id)+'"><span class="rkm">'+md+'</span>'+wmAv(r.avatar,r.nick)+'<span class="rkn"><b>'+esc(r.nick||"Gracz")+'</b> <span class="ulv">Lv '+(+r.poziom||1)+'</span>'+(r.ja?' <span class="rkja">Ty</span>':'')+'</span><span class="rkp"><b>'+(+r.punkty||0)+'</b> pkt</span></a>'});
+      out+='<a class="rkrow'+(r.ja?' ja':'')+(r.miejsce<=3?' top':'')+'" href="#/profil/'+esc(r.user_id)+'"><span class="rkm">'+md+'</span>'+wmAv(r.avatar,r.nick)+'<span class="rkn"><b>'+esc(r.nick||"Gracz")+'</b> <span class="ulv">Lv '+(+r.poziom||1)+'</span>'+'</span><span class="rkp"><b>'+(+r.punkty||0)+'</b> pkt</span></a>'});
     h+='<div class="rklist">'+out+'</div>';if(!me())h+='<p class="msg" style="margin-top:12px">Zaloguj się, żeby zbierać punkty i zobaczyć swoje miejsce.</p>'}
   v.innerHTML=h}
 async function rankLoad(){var t=++RK.t;RK.rows=null;RK.err=false;renderRank();if(!CM)return;

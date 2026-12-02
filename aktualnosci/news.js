@@ -407,12 +407,15 @@ document.addEventListener("keydown",function(e){
 function ocGra(){return document.body.getAttribute("data-key")||""}
 async function ocMine(){if(!document.querySelector(".ocn[data-sp]"))return;var u=me(),m={};
   if(sb&&u){try{var r=await sb.from("oceny").select("sp,ocena").eq("gra",ocGra());if(!r.error)(r.data||[]).forEach(function(x){m[x.sp]=x.ocena})}catch(e){}}
-  window.__ocMoje=m;if(window.__ocDraw)window.__ocDraw();if(u&&window.__ocPending)ocRate()}
+  window.__ocMoje=m;if(window.__ocDraw)window.__ocDraw();if(u&&window.__ocPending)ocRate();ocmZapisz()}
+// (2.12) moje oceny zapamiętane (localStorage „ocm”, z numerem konta, 200 gier) – na stronie gry „Twoja ocena” od razu; po wylogowaniu znika
+function ocmZapisz(){var u=me();try{if(!u){localStorage.removeItem("ocm");return}var c=JSON.parse(localStorage.getItem("ocm")||"null");if(!c||c.u!==u.id)c={u:u.id,g:{}};var k=ocGra(),m=window.__ocMoje||{};
+  delete c.g[k];if(Object.keys(m).length)c.g[k]=m;var ks=Object.keys(c.g);ks.slice(0,Math.max(0,ks.length-200)).forEach(function(x){delete c.g[x]});localStorage.setItem("ocm",JSON.stringify(c))}catch(e){}}
 async function ocRate(){var p=window.__ocPending;if(!p)return;var u=me();
   if(!sb){window.__ocPending=null;favToast("Ocenianie jest chwilowo niedostępne.",true);return}
   if(!u){openLogin();return}   // ocena czeka na zalogowanie (onAuthStateChange → ocMine → ocRate)
   window.__ocPending=null;var my=window.__ocMoje||(window.__ocMoje={}),prev=my[p.sp];if(prev===p.v)return;
-  my[p.sp]=p.v;if(window.__ocDraw)window.__ocDraw();
+  my[p.sp]=p.v;if(window.__ocDraw)window.__ocDraw();ocmZapisz();
   try{var r=await sb.from("oceny").upsert({user_id:u.id,gra:ocGra(),sp:p.sp,ocena:p.v,updated_at:new Date().toISOString()},{onConflict:"user_id,gra,sp"});
     if(r.error)throw r.error;
     favToast(prev?"Zmieniono ocenę na "+p.v+"/5.":"Dzięki za ocenę ("+p.v+"/5)!");if(window.__ocRefresh)window.__ocRefresh()}
@@ -423,7 +426,7 @@ window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole
   liczniki:function(){var u=me();if(u)powFetch(u.id)}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
 // (2.12) po wylogowaniu: z pamięci znikają moje ❤️ (rozmowy „kr”), wpisy Tawerny z moimi głosami/sercami, własny profil i pulpit admina
 function prywCzysc(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
-  ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me")}catch(e){}}
+  ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me");localStorage.removeItem("ocm")}catch(e){}}
 function gpAuth(){window.__gp.ready=1;if(!me())prywCzysc();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
 function boot(){
   var pg=document.body.getAttribute("data-page");

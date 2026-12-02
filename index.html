@@ -907,6 +907,12 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
   <button type="button" class="tb" data-t="xmas" aria-label="Motyw świąteczny" title="Święta"><svg width="24" height="20" viewBox="0 0 60 44" aria-hidden="true"><defs><linearGradient id="swr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04650"/><stop offset=".55" stop-color="#d1222c"/><stop offset="1" stop-color="#9c121b"/></linearGradient><radialGradient id="sww" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe3e8"/></radialGradient></defs><path d="M7 33C8 20 17 8 31 6c8-1 15 3 19 10 2 4 3 8 2 12l-5 0c0-4-2-8-5-10-3-2-6-2-8 0-4 4-6 10-6 15z" fill="url(#swr)"/><path d="M38 9c6 1 11 5 13 12l-4 1c-1-5-4-9-9-10z" fill="#ffffff" opacity=".14"/><path d="M28 33c0-5 2-11 6-15-6 2-10 8-11 15z" fill="#000" opacity=".16"/><g stroke="rgba(0,0,0,.25)" stroke-width="1" fill="url(#sww)"><path d="M3 34c0-3 3-5 6-4 1-3 5-3 7-1 2-2 6-2 8 0 2-2 6-2 8 0 3-1 6 1 6 4 0 3-2 5-5 5-1 3-5 3-7 1-2 2-6 2-8 0-2 2-6 2-8 0-3 1-6-1-6-4-1 0-1-1-1-1z"/><circle cx="50" cy="31" r="6.2"/></g></svg></button>
 </div></div>
 </header>
+<script>/* (2.12) pasek u góry od razu w ostatnim stanie („hdr.snap”) – zanim strona połączy się z bazą; bez skakania przy odświeżaniu */
+(function(){try{var tok=false;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))tok=true;
+  var s=JSON.parse(localStorage.getItem("hdr.snap")||"null");if(!s||!!s.u!==tok)return;var g=function(x){return document.getElementById(x)};
+  g("uchip").style.display="";g("unm").textContent=s.nm||"";g("uav").innerHTML=s.av||"";
+  [["ulv","lv"],["ubn","bn"],["steamn","sn"],["steamu","su"]].forEach(function(x){var e=g(x[0]);if(e){e.textContent=s[x[1]]||"";e.style.display=s[x[1]]?"":"none"}});
+  var b=g("steambtn");if(b){b.style.display=s.sb?"":"none";g("steamlbl").textContent=s.sl||""}}catch(e){}})();</script>
 
 <div id="voteview" style="display:none" aria-live="polite"></div>
 <div id="subview" style="display:none"></div>
@@ -1602,6 +1608,10 @@ var USER_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColo
 // Telefon: przyciski przy nicku nie mogą wchodzić pod przyciski motywu (po prawej) – gdy brakuje miejsca, „Moje gry Steam” spada do drugiego rzędu
 function fitChip(){var c=document.getElementById("uchip"),t=document.querySelector(".themes");if(!c||!t)return;c.style.maxWidth=Math.max(150,window.innerWidth-t.getBoundingClientRect().width-48)+"px"}
 window.addEventListener("resize",fitChip);
+// (2.12) zapamiętany wygląd paska (nick, zdjęcie, poziom, Steam) – wczesny skrypt pod <header> pokazuje go od razu po odświeżeniu
+var HSNAPT=null;function hdrSnap(){clearTimeout(HSNAPT);HSNAPT=setTimeout(function(){if(!authReady)return;var u=me();try{var vis=function(x){var e=$(x);return e&&e.style.display!=="none"?e.textContent:""};
+  localStorage.setItem("hdr.snap",JSON.stringify({u:u?u.id:"",nm:$("unm").textContent,av:$("uav").innerHTML,lv:vis("ulv"),bn:vis("ubn"),sb:$("steambtn").style.display!=="none",sl:$("steamlbl").textContent,sn:vis("steamn"),su:vis("steamu")}))}catch(e){}},600)}
+try{new MutationObserver(hdrSnap).observe(document.getElementById("uchip"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","src"]})}catch(e){}
 function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");c.style.display="";setTimeout(fitChip,0);
   if(typeof FAV!=="undefined"&&FAV)favLoad();
   if(!u){$("ulv").style.display="none";MYLV=null;avFor=null;try{if(!authTok()){localStorage.removeItem("prof.d");snapClear()}}catch(e){}if(typeof POWN!=="undefined"){POWN=0;MSGN=0;powUI()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key){PRF.data=null;PRF.hist=null;renderProf()}PROF={ok:null,row:null,u:null};NICKASKED=false;$("fz").style.display="none";$("fz").value="";$("unm").textContent="Zaloguj się";box.innerHTML=USER_ICON;$("umenu").className="umenu";if(typeof steamUI==="function")steamUI();return}
@@ -2375,6 +2385,7 @@ async function steamUnlink(){
   steamUI()}
 function steamUI(){
   var b=$("steambtn");if(!b)return;
+  if(!authReady&&authTok())return;   // (2.12) do sprawdzenia logowania zostaje przycisk z pamięci (hdr.snap) – bez mignięcia „Twoje gry ze Steam” i licznika
   // Zapamiętany stan z poprzedniej wizyty (localStorage „steam.c”, z numerem konta „uid”) – przycisk widać od razu po odświeżeniu, zanim odpowie baza.
   var sc=null;try{sc=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}if(!(sc&&me()&&sc.uid===me().id))sc=null;
   // „early” także wtedy, gdy lista gier ze Steama jest już znana, ale katalog jeszcze się wczytuje – inaczej licznik na chwilę pokazywał 0
@@ -2491,7 +2502,7 @@ function favUnr(g){var f=FAV.m[keyOf(g)];if(!f)return false;var b=f.s&&f.s>f.c?f
 // zanim wczyta się katalog gier (spolszczenia.json, ok. 1 MB). Osobno dla konta, czyszczony po wylogowaniu.
 function snapGet(n){var u=me();if(!u)return "";try{var c=JSON.parse(localStorage.getItem("snap."+n)||"null");return c&&c.uid===u.id?c.h:""}catch(e){return ""}}
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:h}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}

@@ -3067,7 +3067,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   var B=PUL.baza||{konta:0,konta_dni:{},wpisy:0,wpisy_dni:{},zgloszenia:0,zgloszenia_tawerna:0},D=pulDni(),o=D.d,ym=pulDzien(Date.now()).slice(0,7),GD=pulGryDni(),dzis=pulDzien(Date.now());
   var razem=0;Object.keys(o).forEach(function(k){razem+=o[k]});var PD=(PUL.pob&&PUL.pob.dni)||{},pobRazem=0;Object.keys(PD).forEach(function(k){pobRazem+=+PD[k]||0});var tyg7=pulSuma(o,pulDzien(Date.now()-7*864e5),pulDzien(Date.now()-864e5))/7;
   var K=[["#c99bff","🎮",pulN(items.length),"Gier w katalogu","↑ +"+pulMies(GD,ym)+" w tym miesiącu",pulOst(GD,14),"/#katalog"],
-    ["#7cc4ff","👁",pulN(razem),"Odwiedzin (od 23 paź)","↑ +"+pulN(pulMies(o,ym))+" w tym miesiącu",pulOst(o,14),null],
+    ["#7cc4ff","👁",pulN(razem),"Odwiedzin (od 23 paź)","dziś "+pulN(o[dzis]||0)+" · ↑ +"+pulN(pulMies(o,ym))+" w tym miesiącu",pulOst(o,14),null],
     ["#7ccf98","⬇",pulN(pobRazem),"Kliknięć „Pobierz”","↑ +"+pulN(pulMies(PD,ym))+" w tym miesiącu",pulOst(PD,14),null],
     ["#f2c14e","💬",pulN(B.wpisy),"Wpisów i odpowiedzi","↑ +"+pulMies(B.wpisy_dni,ym)+" w tym miesiącu",pulOst(B.wpisy_dni,14),"/tawerna/"],
     ["#ff8a8a","📥",pulN((+B.zgloszenia||0)+(+B.zgloszenia_tawerna||0)),"Do załatwienia",(+B.zgloszenia||0)+" zgłoszeń · "+(+B.zgloszenia_tawerna||0)+" z Tawerny",null,(+B.zgloszenia?SHASH:"/tawerna/?widok=zgloszenia")],

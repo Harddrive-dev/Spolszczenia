@@ -2993,24 +2993,25 @@ function pulDzien(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMo
 function pulN(n){return (+n||0).toLocaleString("pl-PL")}
 function pulZakres(z){var t=Date.now();return {"24h":t-864e5,"7d":t-7*864e5,"30d":t-30*864e5,"12m":t-365*864e5,"all":Date.parse(PUL_START)}[z]}
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
-function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000)}
+function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden&&!PUL.wTrakcie)pulLaduj(true)},300000)}
 // „Teraz na stronie” na żywo: karty otwarte w ostatnich 90 s (plik /licznik.js), bez przeglądarki admina
 async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.rpc("pulpit_teraz");if(!r.error){var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
-async function pulLaduj(){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
+async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
   try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();   // przeglądarka admina nie liczy się w „Teraz na stronie”
   PUL.wTrakcie=PUL.zakres;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
   try{
     var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
-    if(!PUL.gc.all)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});
+    var chcAll=!PUL.gc.all||sw,chcB=!PUL.baza||sw,chcR=!PUL.rozm||sw;   // sw = odświeżenie co 5 min: wszystko od nowa, stare zostaje do czasu odpowiedzi
+    if(chcAll)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});
     var calls=[pulGC(zap)];
     calls.push(sb.rpc("pulpit_pobrania",{p_od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}));
-    if(!PUL.baza)calls.push(sb.rpc("pulpit_baza"));
-    if(!PUL.rozm)calls.push(sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6));
+    if(chcB)calls.push(sb.rpc("pulpit_baza"));
+    if(chcR)calls.push(sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6));
     var a=await Promise.all(calls);if(t!==PUL.t){if(PUL.wTrakcie===z)PUL.wTrakcie=null;return}var w=a[0];
-    PUL.gc.hits=w[0];PUL.gc.refs=w[1];PUL.gc.loc=w[2];if(w[3])PUL.gc.all=w[3];
+    if(!(sw&&w[0]&&w[0].error))PUL.gc.hits=w[0];if(!(sw&&w[1]&&w[1].error))PUL.gc.refs=w[1];if(!(sw&&w[2]&&w[2].error))PUL.gc.loc=w[2];if(w[3]&&!(sw&&w[3].error&&PUL.gc.all))PUL.gc.all=w[3];
     var i=1;PUL.pob=(a[i]&&!a[i].error)?a[i].data:PUL.pob;i++;
-    if(!PUL.baza){if(a[i].error)throw a[i].error;PUL.baza=a[i].data;i++}
-    if(!PUL.rozm){PUL.rozm=(a[i]&&a[i].data)||[]}
+    if(chcB){if(a[i].error){if(!PUL.baza)throw a[i].error}else PUL.baza=a[i].data;i++}
+    if(chcR){if(a[i]&&a[i].data)PUL.rozm=a[i].data;else if(!PUL.rozm)PUL.rozm=[]}
     if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else PUL.err="";
   }catch(er){if(t===PUL.t)PUL.err=String(er&&er.message||er)}
   if(PUL.wTrakcie===z)PUL.wTrakcie=null;if(t!==PUL.t)return;
@@ -3080,7 +3081,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     '<span class="pucalm'+(spok?'':' tlok')+'">'+(spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
     '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę · w tej godzinie już '+pulN(tejGodz)+' · dziś '+pulN(o[dzis]||0)+' (średnio '+pulN(Math.round(tyg7))+')</p>'+
     (T&&T.gdzie?'<div class="puchips">'+Object.keys(T.gdzie).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}).map(function(g){return '<span class="pucp">'+esc(TG[g]||g)+' · '+T.gdzie[g]+'</span>'}).join("")+'</div>':'')+
-    '<p>Bez Ciebie – ta przeglądarka się nie liczy. Odświeża się co 30 s.</p></div>'+
+    '<p>Bez Ciebie – ta przeglądarka się nie liczy. „Teraz” odświeża się co 30 s, reszta pulpitu co 5 min.</p></div>'+
     '<div class="puhm"><h3>Kiedy ludzie są na stronie <small>średnio osób na godzinę · ostatnie 4 tygodnie · zielona ramka = teraz</small></h3>'+(M2.mx?M2.html:'<p class="msg">Za mało danych.</p>')+'</div></div>';
   // ostatnie rozmowy | statystyki odwiedzin | miesięczne
   var R=(PUL.rozm||[]).map(function(w){var g=w.gra&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";

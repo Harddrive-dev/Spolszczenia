@@ -14996,7 +14996,20 @@
     "upd": "2026-08-11",
     "img": "https://cdn.grypopolsku.pl/okladki/chop-chop-inc-a9ec0c6d.webp",
     "steam": 4369130,
-    "opis": "Chop Chop Inc. to gra o budowaniu imperium meblowego. Bohater zostaje zwolniony z Furnox Corp i zaczyna od zera, mając tylko siekierę i kilka drzew. Ścina drzewa, obrabia drewno, automatyzuje produkcję i sprzedaje zestawy mebli. Świat gry jest pełen dziwaków i sekretów, a całość ma humorystyczny charakter."
+    "opis": "Chop Chop Inc. to gra o budowaniu imperium meblowego. Bohater zostaje zwolniony z Furnox Corp i zaczyna od zera, mając tylko siekierę i kilka drzew. Ścina drzewa, obrabia drewno, automatyzuje produkcję i sprzedaje zestawy mebli. Świat gry jest pełen dziwaków i sekretów, a całość ma humorystyczny charakter.",
+    "spolszczenia": [
+      {
+        "id": "chop-chop-inc--najc12",
+        "author": "Najc12",
+        "link": "https://www.nexusmods.com/chopchopinc/mods/7",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1",
+        "upd": "2026-09-17",
+        "dodano": "2026-09-17"
+      }
+    ]
   },
   {
     "game": "Kynseed",

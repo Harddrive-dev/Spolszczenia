@@ -10257,6 +10257,17 @@
         "ver": "—",
         "upd": "2026-10-29",
         "dodano": ""
+      },
+      {
+        "id": "phantom-blade-zero--muggas",
+        "author": "Muggas",
+        "link": "https://www.nexusmods.com/phantombladezero/mods/110",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.1",
+        "upd": "2026-11-04",
+        "dodano": "2026-11-04"
       }
     ]
   },
@@ -13138,7 +13149,20 @@
     "upd": "2026-10-09",
     "img": "https://cdn.grypopolsku.pl/okladki/yakuza-0-94aae3ed.webp",
     "opis": "Tokio i Osaka lat 80., czasy bańki gospodarczej. Kazuma Kiryu i Goro Majima wplątują się w walkę o niewielką działkę, a między bijatykami czeka mnóstwo zabawnych zajęć pobocznych.",
-    "steam": 2988580
+    "steam": 2988580,
+    "spolszczenia": [
+      {
+        "id": "yakuza-0--felixvlk",
+        "author": "felixvlk",
+        "link": "https://www.nexusmods.com/yakuza0/mods/597",
+        "type": "Napisy",
+        "status": "Beta",
+        "prog": 0,
+        "ver": "1.3.1",
+        "upd": "2025-03-09",
+        "dodano": "2025-03-09"
+      }
+    ]
   },
   {
     "game": "Terminator Dark Fate - Defiance",
@@ -15922,7 +15946,20 @@
     "upd": "2026-04-24",
     "img": "https://cdn.grypopolsku.pl/okladki/dave-the-diver-c66b370d.webp",
     "opis": "Nurek Dave za dnia łowi ryby w tajemniczej Niebieskiej Dziurze, a wieczorem prowadzi restaurację sushi. Pikselowa gra łączy eksplorację, zarządzanie i mnóstwo humoru.",
-    "steam": 1868140
+    "steam": 1868140,
+    "spolszczenia": [
+      {
+        "id": "dave-the-diver--crashorange",
+        "author": "CrashOrange",
+        "link": "https://www.nexusmods.com/davethediver/mods/11",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "0.3.0",
+        "upd": "2026-06-18",
+        "dodano": "2026-06-18"
+      }
+    ]
   },
   {
     "game": "Nocturnal",
@@ -26207,26 +26244,6 @@
     "osobna": true
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Dark Souls Remastered",
     "platform": "Nintendo Switch",
     "type": "Napisy",
@@ -26275,5 +26292,25 @@
         "u": "https://x.com/Boczekek"
       }
     ]
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
   }
 ]

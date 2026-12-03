@@ -2985,22 +2985,9 @@
     "dodano": "2026-10-28",
     "opis": "Vaan, młody mieszkaniec Rabanastre, trafia w sam środek konfliktu o tron. RPG z systemem Gambit do programowania zachowań postaci.",
     "steam": 595520,
-    "spolszczenia": [
-      {
-        "id": "final-fantasy-xii-pc-steam--vetspolszczenia",
-        "author": "VetSpolszczenia",
-        "link": "https://vetspolszczenia.pl/projekt.html?id=final-fantasy-ii",
-        "type": "Napisy",
-        "status": "Testy",
-        "prog": 10,
-        "ver": "—",
-        "upd": "2026-11-12",
-        "dodano": "2026-11-12"
-      }
-    ],
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-12"
+      "dzien": "2026-12-03"
     }
   },
   {
@@ -27827,5 +27814,37 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Demons Roots",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/demons_roots",
+    "genre": "RPG",
+    "dodano": "2026-12-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/demons-roots-c674d606.webp",
+    "opis": "Demons Roots to niezależna, turowa gra jRPG stworzona na silniku RPG Maker przez japońskie studio (doujin circle) Quick Nail Aristocrat i wydana na Zachodzie przez Kagura Games w styczniu 2023 roku.",
+    "steam": 1933660,
+    "upd": "2026-12-03"
+  },
+  {
+    "game": "FINAL FANTASY I-VI Bundle",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=final-fantasy-ii",
+    "genre": "RPG",
+    "dodano": "2026-12-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-i-vi-bundle-e0120c15.webp",
+    "opis": "FINAL FANTASY I-VI Bundle to kolekcja sześciu klasycznych japońskich gier RPG, które ukształtowały historię gatunku i zapoczątkowały jedną z najważniejszych serii w branży. Zestaw obejmuje odświeżone wersje pierwszych sześciu odsłon FINAL FANTASY w wydaniu Pixel Remaster. Każda część przedstawia odrębną historię, świat i bohaterów, ale wszystkie łączy charakterystyczne połączenie fantastycznej przygody, eksploracji, rozwoju postaci oraz turowych starć.",
+    "instrPaczka": 1,
+    "upd": "2026-12-03"
   }
 ]

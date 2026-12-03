@@ -885,6 +885,13 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 .wmemog{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:4px}
 .wmemog button{border:0;background:none;border-radius:10px;font-size:22px;line-height:1;padding:6px 0;cursor:pointer;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .wmemog button:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+/* (3.12) ikonki kreskowe jak w Tawernie zamiast emoji: nagłówki paneli na głównej, „Wylosuj”, panel głosowania */
+.hik{flex:none;color:var(--accent);vertical-align:-3px;margin-right:4px}.rndb .hik{color:inherit;margin-right:6px}
+.vh3{display:flex;align-items:center;gap:8px}.vh3 svg{flex:none;color:var(--accent)}
+#lcd svg{flex:none;color:var(--accent)}.vfi{display:grid;place-items:center;color:var(--accent)}
+.vmed{display:inline-block;box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;font-size:12px;font-weight:800;line-height:18px;text-align:center;vertical-align:middle}
+.vmed.m1{color:#e8b33c}.vmed.m2{color:#aab2bd}.vmed.m3{color:#c8804a}
+.vbox .vrow.vfree .md{filter:none!important;opacity:1!important}
 </style>
 <script>
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
@@ -1004,7 +1011,7 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 <div class="bar" id="fbar">
   <div class="barr">
     <input type="search" id="q" placeholder="Szukaj gry lub autora…" aria-label="Szukaj">
-    <button class="btn rndb" id="rnd" type="button">🎲 Wylosuj</button>
+    <button class="btn rndb" id="rnd" type="button"><svg class="hik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.600"/></svg> Wylosuj</button>
   </div>
   <div class="barr">
     <select id="fp" aria-label="Platforma"></select>
@@ -1468,11 +1475,11 @@ function renderSide(){
   var k=komRows(),w=$("wiesci"),kb=$("kombox"),ob=$("ocbox");
   if(komBase===null)komBase=komSeen();
   var nowe=komBase?kom.filter(function(c){return c.created_at>komBase&&gameByKey(c.game_key)}).length:0;
-  w.innerHTML='<h3>📰 Ostatnie wieści<a class="mall" href="/aktualnosci/">Wszystkie →</a></h3>'+(wiesci.length?wiesci.map(function(r){var d=new Date(r.created_at);return '<a class="mitem" href="/aktualnosci/'+esc(r.slug)+'/"><span class="dt">'+d.getDate()+'<small>'+KM[d.getMonth()]+'</small></span><span class="tx"><i>'+esc(r.category)+'</i><b>'+esc(r.title)+'</b></span></a>'}).join(""):'<p class="mnote">Nie ma jeszcze wieści.</p>')+'';
-  kb.innerHTML='<h3>💬 Ostatnie rozmowy'+(nowe?'<span class="dot">'+(nowe>9?"9+":nowe)+'</span>':'')+'<a class="mall" href="/tawerna/" data-kseen="1">Tawerna →</a></h3>'+(k.length?k.map(function(c){var m=/^([wo])(\d+)$/.exec(String(c.id||""));return '<a class="mitem" href="/gra/'+esc(keyOf(c.g))+'/'+(m?(m[1]==="w"?'#wpis-':'#odp-')+m[2]:'#rozmowy')+'" data-kseen="1">'+thumb(c.g)+'<span class="tx"><b>'+esc(c.g.game)+'</b><span><b class="who">'+esc(c.author||"Gracz")+':</b> '+esc(c.body)+'</span></span><span class="ago">'+esc(komAgo(c.created_at))+'</span></a>'}).join(""):'<p class="mnote">Nie ma jeszcze rozmów. Napisz pierwszy na stronie dowolnej gry!</p>');
+  w.innerHTML='<h3><svg class="hik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5M8 16h3"/></svg> Ostatnie wieści<a class="mall" href="/aktualnosci/">Wszystkie →</a></h3>'+(wiesci.length?wiesci.map(function(r){var d=new Date(r.created_at);return '<a class="mitem" href="/aktualnosci/'+esc(r.slug)+'/"><span class="dt">'+d.getDate()+'<small>'+KM[d.getMonth()]+'</small></span><span class="tx"><i>'+esc(r.category)+'</i><b>'+esc(r.title)+'</b></span></a>'}).join(""):'<p class="mnote">Nie ma jeszcze wieści.</p>')+'';
+  kb.innerHTML='<h3><svg class="hik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 18.500 3 21l3.600-1.100A9 9 0 1 0 3 12c0 1.900.6 3.600 1.500 5"/></svg> Ostatnie rozmowy'+(nowe?'<span class="dot">'+(nowe>9?"9+":nowe)+'</span>':'')+'<a class="mall" href="/tawerna/" data-kseen="1">Tawerna →</a></h3>'+(k.length?k.map(function(c){var m=/^([wo])(\d+)$/.exec(String(c.id||""));return '<a class="mitem" href="/gra/'+esc(keyOf(c.g))+'/'+(m?(m[1]==="w"?'#wpis-':'#odp-')+m[2]:'#rozmowy')+'" data-kseen="1">'+thumb(c.g)+'<span class="tx"><b>'+esc(c.g.game)+'</b><span><b class="who">'+esc(c.author||"Gracz")+':</b> '+esc(c.body)+'</span></span><span class="ago">'+esc(komAgo(c.created_at))+'</span></a>'}).join(""):'<p class="mnote">Nie ma jeszcze rozmów. Napisz pierwszy na stronie dowolnej gry!</p>');
   // Ostatnio ocenione (funkcja „oceny_ostatnie”): 3 najnowsze oceny; „Wszystkie →” otwiera widok #/oceny
   var oc=OST.map(function(x){return {x:x,g:gameByKey(x.gra)}}).filter(function(o){return o.g}).slice(0,3);
-  ob.innerHTML='<h3>⭐ Ostatnio ocenione<a class="mall" href="#/oceny">Wszystkie →</a></h3>'+(oc.length?oc.map(function(o){var a=ocAutSp(o.g,o.x.sp);return '<a class="mitem" href="/gra/'+esc(keyOf(o.g))+'/">'+thumb(o.g)+'<span class="tx"><b>'+esc(o.g.game)+'</b><span>'+ocGwiazdki(o.x.ocena)+(a?' · '+esc(a):'')+'</span></span><span class="ago">'+esc(komAgo(o.x.kiedy))+'</span></a>'}).join(""):'<p class="mnote">Oceniaj spolszczenia w skali 1–5 gwiazdek na stronach gier. Tutaj pokażą się najnowsze oceny graczy.</p>');
+  ob.innerHTML='<h3><svg class="hik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg> Ostatnio ocenione<a class="mall" href="#/oceny">Wszystkie →</a></h3>'+(oc.length?oc.map(function(o){var a=ocAutSp(o.g,o.x.sp);return '<a class="mitem" href="/gra/'+esc(keyOf(o.g))+'/">'+thumb(o.g)+'<span class="tx"><b>'+esc(o.g.game)+'</b><span>'+ocGwiazdki(o.x.ocena)+(a?' · '+esc(a):'')+'</span></span><span class="ago">'+esc(komAgo(o.x.kiedy))+'</span></a>'}).join(""):'<p class="mnote">Oceniaj spolszczenia w skali 1–5 gwiazdek na stronach gier. Tutaj pokażą się najnowsze oceny graczy.</p>');
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-kseen]");if(a){komBase=new Date().toISOString();komSeen(komBase);if(CM&&me())sb.rpc("kom_przeczytane").then(function(){},function(){})}});
 // Zalogowani: „widziane do” zapisane też na koncie (kom_seen_at / kom_przeczytane) – przeczytane na telefonie gaśnie na komputerze i odwrotnie
@@ -2317,20 +2324,25 @@ function podium(rows,mine){
 var leadRows=[];
 (function(){var c=CM&&weekC();if(!c)return;if(c.win){winnerKey=c.win;weekReady=true}if(Array.isArray(c.lead)){leadRows=c.lead;leadReady=true}})();
 function plVotes(v){return v+' głos'+(v===1?'':(v%10>=2&&v%10<=4&&(v%100<12||v%100>14)?'y':'ów'))}
+// (3.12) ikonki panelu głosowania w stylu Tawerny (kreskowe, w kolorze motywu) zamiast emoji
+var VIK={glos:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 13V4h8v9"/><path d="m10.200 8.300 1.400 1.400 2.400-2.800"/></svg>',
+  czas:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2h6"/></svg>',
+  puchar:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg>'};
+function vMed(i){return '<span class="vmed m'+(i+1)+'" aria-label="Miejsce '+(i+1)+'">'+(i+1)+'</span>'}
 function renderLeader(){var el=$("leader");if(!el)return;
   var top=leadRows.map(function(r){return{g:gameByKey(r.k),v:r.v}}).filter(function(x){return x.g}).slice(0,3),med=["🥇","🥈","🥉"],mx=Math.max.apply(null,top.map(function(x){return x.v}).concat([1]));
   // Zanim przyjdą głosy, panel stoi już na swoim miejscu (z „Wczytywanie…”) – inaczej „Gra tygodnia” najpierw rysowała się szeroko
   // z dużą okładką, a po chwili kurczyła (okładka zmieniała wielkość przy odświeżaniu).
   if(!CM){el.style.display="none";el.innerHTML="";var fr0=$("featrow");if(fr0)fr0.className="featrow";return}
-  if(!leadReady){el.style.display="";el.innerHTML='<div class="vhead"><div class="vht"><h3>🗳️ Głosuj na grę tygodnia</h3></div></div><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
+  if(!leadReady){el.style.display="";el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3></div></div><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
     var fr1=$("featrow"),w1=$("week");if(fr1)fr1.className="featrow"+(w1&&w1.style.display!=="none"?" two":"");return}
   el.style.display="";
-  el.innerHTML='<div class="vhead"><div class="vht"><h3>🗳️ Głosuj na grę tygodnia</h3><span class="cd" id="lcd">⏳ koniec za <b id="cdv"></b></span></div><button class="votebtn" id="leadgo" type="button">Oddaj głos</button></div>'+
-    (top.length?top.map(function(x,i){return '<a class="vrow" href="/gra/'+esc(keyOf(x.g))+'/"><span class="md">'+med[i]+'</span><span class="vt"><b>'+esc(x.g.game)+'</b><span class="bar" style="width:'+Math.round(x.v/mx*100)+'%"></span></span><span class="vv">'+plVotes(x.v)+'</span></a>'}).join(""):'<p class="mnote vnone">Nikt jeszcze nie zagłosował w tym tygodniu. Bądź pierwszy!</p>')+
+  el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3><span class="cd" id="lcd">'+VIK.czas+' koniec za <b id="cdv"></b></span></div><button class="votebtn" id="leadgo" type="button">Oddaj głos</button></div>'+
+    (top.length?top.map(function(x,i){return '<a class="vrow" href="/gra/'+esc(keyOf(x.g))+'/"><span class="md">'+vMed(i)+'</span><span class="vt"><b>'+esc(x.g.game)+'</b><span class="bar" style="width:'+Math.round(x.v/mx*100)+'%"></span></span><span class="vv">'+plVotes(x.v)+'</span></a>'}).join(""):'<p class="mnote vnone">Nikt jeszcze nie zagłosował w tym tygodniu. Bądź pierwszy!</p>')+
     // puste miejsca na podium – lista zaczyna się zawsze od góry, a wolne miejsca zachęcają do głosowania
-    [0,1,2].slice(top.length).map(function(i){return '<a class="vrow vfree" href="#/glosowanie"><span class="md">'+med[i]+'</span><span class="vt"><b>Wolne miejsce – zagłosuj na swoją grę</b></span><span class="vv">0 głosów</span></a>'}).join("")+
+    [0,1,2].slice(top.length).map(function(i){return '<a class="vrow vfree" href="#/glosowanie"><span class="md">'+vMed(i)+'</span><span class="vt"><b>Wolne miejsce – zagłosuj na swoją grę</b></span><span class="vv">0 głosów</span></a>'}).join("")+
     // stopka panelu (tylko na komputerze, gdy panel stoi obok „Gry tygodnia” i ma wolne miejsce na dole)
-    '<div class="vfoot"><span class="vfi">🏆</span><span class="vft">Zwycięzca zostanie <b>Grą tygodnia '+esc(nextWeekRange())+'</b> i trafi na stronę główną.</span><a class="vfl" href="#/glosowanie">Pełny ranking →</a></div>';
+    '<div class="vfoot"><span class="vfi">'+VIK.puchar+'</span><span class="vft">Zwycięzca zostanie <b>Grą tygodnia '+esc(nextWeekRange())+'</b> i trafi na stronę główną.</span><a class="vfl" href="#/glosowanie">Pełny ranking →</a></div>';
   var fr=$("featrow"),w=$("week");if(fr)fr.className="featrow"+(w&&w.style.display!=="none"?" two":"");cdTick()}
 function weekLeft(){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit",weekday:"short"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
   var wd={Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[o.weekday],sec=wd*86400+(+o.hour%24)*3600+(+o.minute)*60+(+o.second);return 7*86400-sec}

@@ -27772,5 +27772,22 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Sacred 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DIOX",
+    "link": "https://www.nexusmods.com/sacred2/mods/39",
+    "genre": "RPG",
+    "premiera": "2022-07-10",
+    "dodano": "2026-12-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/sacred-2-bbf09cec.webp",
+    "opis": "Sacred 2: Fallen Angel to rozbudowana gra action RPG w stylu hack'n'slash. Stworzyło ją niemieckie studio Ascaron Entertainment, a wydał Deep Silver w 2008 roku na PC. Później gra ukazała się też na Xboksa 360 i PlayStation 3. To prequel pierwszego Sacred, którego akcja toczy się około 2000 lat wcześniej.",
+    "steam": 3906660,
+    "upd": "2026-12-03"
   }
 ]

@@ -16985,17 +16985,17 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.12",
+    "ver": "1.13",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=black-desert",
     "dodano": "2026-10-09",
-    "upd": "2026-11-27",
+    "upd": "2026-12-03",
     "img": "https://cdn.grypopolsku.pl/okladki/black-desert-0a987861.webp",
     "opis": "Koreańskie MMORPG z dynamiczną walką akcji i rozbudowanym życiem w otwartym świecie. Oprócz potworów możesz handlować, hodować konie i łowić ryby.",
     "steam": 582660,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-28"
+      "dzien": "2026-12-03"
     },
     "tworcy": [
       "Vetix",
@@ -17188,8 +17188,8 @@
     "platform": "PC",
     "genre": "Akcja",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 60,
+    "status": "W trakcie",
+    "prog": 80,
     "ver": "—",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=devil-may-cry-hd-collection",
@@ -17199,8 +17199,8 @@
     "opis": "Zbiór trzech pierwszych części przygód łowcy demonów Dantego. Odświeżone klasyki slasherów, w których liczy się styl i płynne kombinacje.",
     "steam": 631510,
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-30"
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-03"
     },
     "tworcy": [
       "Vetix",
@@ -17329,17 +17329,17 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.4",
+    "ver": "1.5",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=eve-online",
     "dodano": "2026-10-26",
-    "upd": "2026-11-17",
+    "upd": "2026-12-03",
     "img": "https://cdn.grypopolsku.pl/okladki/eve-online-451c9b22.webp",
     "opis": "Kosmiczne MMO z jednym wspólnym wszechświatem, w którym gospodarkę i wojny tworzą sami gracze. Pilotujesz statki, handlujesz i dołączasz do wielkich korporacji.",
     "steam": 8500,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-17"
+      "dzien": "2026-12-03"
     },
     "instrPaczka": 1
   },
@@ -17535,18 +17535,18 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=grime-ii",
     "dodano": "2026-07-19",
-    "upd": "2026-11-27",
+    "upd": "2026-12-03",
     "img": "https://cdn.grypopolsku.pl/okladki/grime-ii-d22e3e01.webp",
     "steam": 2529790,
     "opis": "GRIME II to surrealistyczna gra akcji w stylu metroidvanii studia Clover Bite, kontynuacja gry GRIME z 2021 roku. Gracz wciela się w Bezkształtnego – mimika, który pochłania stworzenia. Za pomocą macek zrobionych z dłoni łapie wrogów i przywołuje później formy w ich kształcie. Akcja toczy się w nowej, dziwnej krainie uniwersum GRIME, zdominowanej przez sztukę.",
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-28"
+      "dzien": "2026-12-03"
     }
   },
   {
@@ -24381,7 +24381,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=across-the-obelisk",
     "genre": "RPG",
@@ -24389,8 +24389,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/across-the-obelisk-96dcf9cd.webp",
     "opis": "Across the Obelisk to wydana w 2022 roku turowa gra RPG typu roguelite deckbuilder, stworzona przez studio Dreamsite Games. Tytuł łączy budowanie talii kart znaną z gier takich jak Slay the Spire z klasyczną eksploracją drużynową oraz rozbudowanym trybem kooperacji.",
     "steam": 1385380,
-    "upd": "2026-11-17",
-    "instrPaczka": 1
+    "upd": "2026-12-03",
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "Pascal's Wager: Definitive Edition",
@@ -25657,7 +25661,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-eternia-remastered",
     "yt": "https://www.youtube.com/watch?v=Te74vh1qpYs",
@@ -25666,10 +25670,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-eternia-remastered-switch-2ddb16ff.webp",
     "opis": "Tales of Eternia Remastered to odświeżona wersja klasycznego japońskiego RPG akcji z 2000 roku (znanego w Ameryce Północnej również jako Tales of Destiny II), wydana przez Bandai Namco 16 października 2026 roku. Gra jest dostępna na PC (Steam), PS4, PS5, Xbox Series X/S oraz Nintendo Switch i Switch 2, choć nie figuruje w bieżących ofertach tej wyszukiwarki zakupowej.",
     "steam": 3470960,
-    "upd": "2026-11-23",
+    "upd": "2026-12-03",
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-29"
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-03"
     }
   },
   {
@@ -25821,7 +25825,7 @@
     "platform": "PC",
     "type": "Napisy",
     "status": "Testy",
-    "prog": 20,
+    "prog": 30,
     "ver": "—",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=dwarf-fortress",
@@ -25830,11 +25834,11 @@
     "img": "https://cdn.grypopolsku.pl/okladki/dwarf-fortress-f140d9dc.webp",
     "opis": "Dwarf Fortress to legendarna, niezwykle rozbudowana gra strategiczno-ekonomiczna i symulator zarządzania kolonią z elementami roguelike, rozwijana nieprzerwanie od 2002 roku (pierwsza wersja alfa ukazała się w 2006 roku) przez braci Tarna i Zacha Adamsów (studio Bay 12 Games).",
     "steam": 975370,
-    "upd": "2026-11-25",
+    "upd": "2026-12-03",
     "instrPaczka": 1,
     "zmiana": {
-      "kto": "🤖 Bot",
-      "dzien": "2026-11-30"
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
     }
   },
   {
@@ -26031,7 +26035,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=call-of-duty-2-big-red-one",
     "genre": "Strzelanka",
@@ -26039,7 +26043,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/call-of-duty-2-big-red-one-12c2ae14.webp",
     "opis": "Call of Duty 2: Big Red One to konsolowa strzelanka pierwszoosobowa (FPS) osadzona w realiach II wojny światowej, wyprodukowana przez studio Treyarch i wydana w listopadzie 2005 roku przez Activision. Gra ukazała się wyłącznie na konsole PlayStation 2, Xbox oraz GameCube (równolegle z wydaniem głównego Call of Duty 2 na PC i Xbox 360), stanowiąc jego samodzielną opowieść poboczną.",
     "instrPaczka": 1,
-    "upd": "2026-11-29",
+    "upd": "2026-12-03",
     "zrzuty": [
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/call-of-duty-2-big-red-one/1.webp?v=b4f055e5",
@@ -26052,7 +26056,11 @@
     ],
     "zrzutyOd": [
       "Harddrive"
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "ENDER LILIES: Quietus of the Knights",
@@ -26265,7 +26273,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=melvor-idle-2-a-runescape-adventure",
     "genre": "RPG",
@@ -26274,7 +26282,11 @@
     "opis": "Melvor Idle 2: A RuneScape Adventure to rozbudowana gra RPG typu idle (inkrementalna) stworzona przez niezależne studio Games by Malcs i wydana przez firmę Jagex. Produkcja zadebiutowała we wczesnym dostępie (Early Access) na platformie Steam 17 listopada 2026 roku i stanowi bezpośrednią kontynuację popularnego Melvor Idle z 2021 roku oraz oficjalny spin-off kultowego uniwersum RuneScape.",
     "steam": 3218350,
     "instrPaczka": 1,
-    "upd": "2026-12-01"
+    "upd": "2026-12-03",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "UFO 50",

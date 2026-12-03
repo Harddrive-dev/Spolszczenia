@@ -6567,6 +6567,19 @@
       "Whisky Bravo",
       "Bartek Musajew",
       "mziab"
+    ],
+    "spolszczenia": [
+      {
+        "id": "soma--oliwieraso",
+        "author": "Oliwieraso",
+        "link": "https://www.nexusmods.com/soma/mods/9",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.1",
+        "upd": "2025-10-16",
+        "dodano": "2025-10-16"
+      }
     ]
   },
   {
@@ -19539,6 +19552,19 @@
         "t": "▶️ Kanał YouTube autora",
         "u": "https://www.youtube.com/@Na100procent"
       }
+    ],
+    "spolszczenia": [
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--mrd",
+        "author": "MrD",
+        "link": "https://www.nexusmods.com/systemshock225thanniversaryremaster/mods/7",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0.1",
+        "upd": "2025-07-06",
+        "dodano": "2025-07-06"
+      }
     ]
   },
   {
@@ -26181,5 +26207,23 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Final Fantasy Resonance",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Neaniver",
+    "link": "https://www.nexusmods.com/finalfantasyresonance/mods/230",
+    "genre": "RPG",
+    "dodano": "2026-10-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-resonance-pc-fc7399a2.webp",
+    "opis": "Final Fantasy Resonance to klasyczna japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studia Square Enix i Lancarse. Produkcja zadebiutowała w październiku 2026 roku jako pierwsza odsłona serii Final Fantasy zrealizowana w charakterystycznej oprawie HD-2D (znanej m.in. z serii Octopath Traveler).",
+    "steam": 3259780,
+    "upd": "2026-10-29",
+    "id": "final-fantasy-resonance-pc",
+    "osobna": true
   }
 ]

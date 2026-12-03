@@ -27221,26 +27221,6 @@
     "upd": "2025-07-03"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Trepang2",
     "platform": "PC",
     "type": "Napisy",
@@ -27373,5 +27353,142 @@
     "opis": "Spirit of the North 2 to przygodowa gra z otwartym światem, oglądana z perspektywy trzeciej osoby. Stworzyło ją niezależne studio Infuse Studio, a wydało Silver Lining Interactive. To kontynuacja nastrojowego Spirit of the North z 2019 roku. Gra ukazała się 8 maja na PlayStation 5, Xboksa Series i PC (Steam) w 2025 roku.",
     "steam": 1778840,
     "upd": "2025-08-09"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "My Summer Car",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "Malkovitz",
+    "link": "https://www.nexusmods.com/mysummercar/mods/229",
+    "genre": "Symulacja",
+    "dodano": "2026-01-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/my-summer-car-3b33a645.webp",
+    "opis": "My Summer Car to bardzo szczegółowy i celowo trudny symulator składania samochodu i codziennego życia, stworzony przez fińskie studio Amistech Games, w praktyce głównie przez jednego twórcę, Johannesa Rojolę. Gra trafiła do wczesnego dostępu na Steamie w październiku 2016 roku, a wersja 1.0 ukazała się dopiero po ponad ośmiu latach. Jest dostępna tylko na PC.",
+    "steam": 516750,
+    "upd": "2026-01-07"
+  },
+  {
+    "game": "Pathfinder: Wrath of The Righteous",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "v.2.7.0x...t.v.2.04-BETA",
+    "author": "PWR_PL",
+    "link": "https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/342",
+    "genre": "RPG",
+    "dodano": "2025-11-05",
+    "img": "https://cdn.grypopolsku.pl/okladki/pathfinder-wrath-of-the-righteous-116a8e97.webp",
+    "opis": "Pathfinder: Wrath of the Righteous to rozbudowane, klasyczne cRPG rosyjsko-cypryjskiego studia Owlcat Games, twórców Pathfinder: Kingmaker. Gra wyszła w 2021 roku na PC, a później także na konsole. Jej produkcję sfinansowano na Kickstarterze.",
+    "steam": 1184370,
+    "upd": "2025-11-05",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/z76mu6hBv3"
+      }
+    ]
+  },
+  {
+    "game": "Warhammer 40,000: Rogue Trader",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "v.0.5.5-v.1.6.x",
+    "author": "Rogue Translators i inni",
+    "link": "https://www.nexusmods.com/warhammer40kroguetrader/mods/404",
+    "genre": "RPG",
+    "dodano": "2026-10-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/warhammer-40-000-rogue-trader-ad30a35c.webp",
+    "opis": "Warhammer 40,000: Rogue Trader to cRPG studia Owlcat Games, twórców serii Pathfinder. To pierwsza pełnoprawna gra cRPG w uniwersum Warhammera 40,000. Ukazała się w 2023 roku na PC, PlayStation 5 i Xboksa Series X|S.",
+    "steam": 2186680,
+    "upd": "2026-10-28",
+    "tworcy": [
+      "Rogue Translators",
+      "Silvek",
+      "Siljeane Faelivrin"
+    ],
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.com/invite/ZgFt8P39CV"
+      },
+      {
+        "t": "Buycoffee",
+        "u": "https://buycoffee.to/rogue-translator"
+      }
+    ]
+  },
+  {
+    "game": "Into The Radius 2",
+    "platform": "PC",
+    "type": "Dubbing + napisy",
+    "status": "W trakcie",
+    "prog": 99,
+    "ver": "1.0",
+    "author": "Maksolmix",
+    "link": "https://www.nexusmods.com/intotheradius2/mods/237",
+    "genre": "Symulacja",
+    "dodano": "2026-07-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/into-the-radius-2-7f3d8733.webp",
+    "opis": "Into the Radius 2 to survivalowa strzelanka wyłącznie na VR, stworzona przez estońskie studio CM Games (obecnie CM Immersive). To kontynuacja cenionego Into the Radius z 2020 roku. Gra trafiła do wczesnego dostępu na Steamie w lipcu 2024 roku, a w maju 2025 roku dostała wersję na Meta Quest 3. Z wczesnego dostępu na PC VR wyszła 23 kwietnia, wraz z pełną kampanią fabularną.",
+    "steam": 2307350,
+    "upd": "2026-07-31"
+  },
+  {
+    "game": "The Life and Suffering of Sir Brante",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "bartoszmucek",
+    "link": "https://www.nexusmods.com/thelifeandsufferingofsirbrante/mods/2",
+    "genre": "RPG",
+    "dodano": "2026-10-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-life-and-suffering-of-sir-brante-3b076629.webp",
+    "opis": "The Life and Suffering of Sir Brante to narracyjna gra fabularna w formie interaktywnej książki. Stworzyło ją rosyjskie studio Sever, a wydał 101XP w 2021 roku na PC. Później gra trafiła też na konsole.",
+    "steam": 1272160,
+    "upd": "2026-10-22"
+  },
+  {
+    "game": "ROUTINE",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "marko22",
+    "link": "https://www.nexusmods.com/routine/mods/17",
+    "genre": "Przygodowa",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/routine-a40b70b3.webp",
+    "opis": "ROUTINE to horror science fiction z perspektywy pierwszej osoby, stworzony przez brytyjskie studio Lunar Software i wydany przez Raw Fury. Gra ukazała się 4 grudnia 2025 roku na PC, Xboksa One i Xboksa Series X|S. To produkcja z bardzo długą historią: zapowiedziano ją już w 2012 roku, dwa lata przed premierą Alien: Isolation, z którym łączy ją wiele wspólnego. Grę zrobił mały, trzyosobowy zespół.",
+    "steam": 606160,
+    "upd": "2026-11-07"
   }
 ]

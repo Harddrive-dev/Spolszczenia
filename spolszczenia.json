@@ -26542,26 +26542,6 @@
     "upd": "2026-11-23"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Soulmask",
     "platform": "PC",
     "type": "Napisy",
@@ -26624,5 +26604,57 @@
     "opis": "Grounded 2 to kooperacyjna gra akcji i przetrwania (survival action-adventure), stworzona przez studia Obsidian Entertainment oraz Eidos-Montréal. Kontynuacja popularnego przeboju z 2022 roku zadebiutowała we wczesnym dostępie (Game Preview / Early Access) 29 lipca 2025 roku na PC i Xbox Series X|S, a 11 sierpnia 2026 roku trafiła w tej samej formule na PlayStation 5 (pełna wersja 1.0 jest zaplanowana na 2027 rok).",
     "steam": 2661300,
     "upd": "2026-08-23"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Blasphemous 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "RaizenOriginals",
+    "link": "https://www.nexusmods.com/blasphemous2/mods/26",
+    "genre": "Przygodowa",
+    "dodano": "2026-09-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/blasphemous-2-c1b87fa6.webp",
+    "opis": "Blasphemous 2 to mroczna dwuwymiarowa gra akcji z podgatunku metroidvania z elementami soulslike, stworzona przez hiszpańskie studio The Game Kitchen i wydana przez Team17. Kontynuacja przeboju z 2019 roku zadebiutowała w sierpniu 2023 roku na PC i konsolach obecnej generacji (oraz jesienią 2023 roku na PS4 i Xbox One).",
+    "steam": 2114740,
+    "upd": "2026-09-27"
+  },
+  {
+    "game": "MechWarrior 5: Clans",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "website83",
+    "link": "https://www.nexusmods.com/mechwarrior5clans/mods/68",
+    "genre": "Symulacja",
+    "dodano": "2026-06-18",
+    "img": "https://cdn.grypopolsku.pl/okladki/mechwarrior-5-clans-3bcc53df.webp",
+    "opis": "MechWarrior 5: Clans to taktyczna gra akcji z mechami w roli głównej (z elementami symulacji oraz zarządzania oddziałem), osadzona w uniwersum BattleTech, stworzona przez studio Piranha Games na silniku Unreal Engine 5. Gra zadebiutowała 16 października 2024 roku i stawia na znacznie bardziej fabularne, liniowe podejście niż otwarta, najemnicza formuła MechWarrior 5: Mercenaries.",
+    "steam": 2000890,
+    "upd": "2026-06-18"
   }
 ]

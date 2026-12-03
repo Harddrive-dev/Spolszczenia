@@ -26843,26 +26843,6 @@
     "upd": "2026-11-02"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Final Fantasy VI Pixel Remaster",
     "platform": "PC",
     "type": "Napisy",
@@ -26904,5 +26884,107 @@
         "u": "https://github.com/Piotr-Zylinski/final-fantasy-i-pixel-remaster-spolszczenie-installer"
       }
     ]
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Final Fantasy V Pixel Remaster",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasy5pixelremaster/mods/102",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-v-pixel-remaster-144c2080.webp",
+    "opis": "Final Fantasy V Pixel Remaster to odświeżona wersja piątej części serii, wydanej przez Square w 1992 roku na Super Famicom. Oryginał ukazał się wtedy tylko w Japonii. Remaster wyszedł w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach.",
+    "steam": 1173810,
+    "upd": "2026-12-02",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-v-pixel-remaster-spolszczenie-installer"
+      }
+    ]
+  },
+  {
+    "game": "Abyssus",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Wolfnacht",
+    "link": "https://www.nexusmods.com/abyssus/mods/8",
+    "genre": "Przygodowa",
+    "dodano": "2026-07-25",
+    "img": "https://cdn.grypopolsku.pl/okladki/abyssus-2e66d9b8.webp",
+    "opis": "Abyssus to kooperacyjna strzelanka FPS z elementami roguelite w podwodnym klimacie „brinepunk”. Stworzyło ją szwedzkie studio DoubleMoose, założone przez byłych pracowników Coffee Stain i Ubisoftu, a wydało The Arcade Crew. Gra ukazała się 12 sierpnia 2025 roku na PC, a wersje na PS5 i Xbox dołączyły 25 czerwca 2026 roku.",
+    "steam": 1721110,
+    "upd": "2026-07-25",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/K6nbCvuPbm"
+      }
+    ]
+  },
+  {
+    "game": "Wildfire",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.1",
+    "author": "MrD",
+    "link": "https://www.nexusmods.com/wildfire/mods/1",
+    "genre": "Platformówka",
+    "dodano": "2025-07-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/wildfire-5513904e.webp",
+    "opis": "Wildfire to platformówka 2D z elementami skradanki. Stworzyło ją studio Sneaky Bastards, a wydało Humble Games. Wersja na PC trafiła do sprzedaży 26 maja 2020 roku, a później gra pojawiła się także na Switchu, PlayStation i Xboxie. Produkcję przygotował mały, czteroosobowy zespół pod kierunkiem Dana Hindesa, a pieniądze na jej powstanie zebrano w zbiórce społecznościowej.",
+    "steam": 431940,
+    "upd": "2025-07-17",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/9g8gxjZnCj"
+      }
+    ]
+  },
+  {
+    "game": "Who's Lila",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "WOmoNadia",
+    "link": "https://www.nexusmods.com/whoslila/mods/5",
+    "genre": "Przygodowa",
+    "dodano": "2026-10-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/who-s-lila-e3d2eca7.webp",
+    "opis": "Who's Lila? to psychologiczny horror typu point-and-click, który twórca nazywa „odwróconą przygodówką detektywistyczną”. Grę zrobił rosyjski niezależny twórca Garage Heathen, a premiera odbyła się 23 lutego 2022 roku na PC (Windows).",
+    "steam": 1697700,
+    "upd": "2026-10-17"
   }
 ]

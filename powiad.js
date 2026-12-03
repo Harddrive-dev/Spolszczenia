@@ -1,0 +1,108 @@
+/* GryPoPolsku.pl – (3.12.2026) 🔔 Powiadomienia i ✉️ Wiadomości w pasku u góry: klik rozwija mały podgląd (jak na X / Facebooku).
+   Wspólny plik dla strony głównej (index.html) i stron z news.js (Aktualności, Tawerna, strony gier).
+   Przyciski rysuje sama strona (funkcja pdIk – ta sama w index.html i news.js), ten plik dokłada tylko rozwijane okienka.
+   Bez tego pliku przyciski i tak działają jak zwykłe linki (Tawerna → Powiadomienia / czat).
+   Dane: moje_powiadomienia (odpowiedzi), tawerna_moje_serca (❤️ z nickiem), tawerna_moje_wzmianki (@), punkty (▲ podbicia i awanse), moje_rozmowy (wiadomości).
+   Otwarcie dzwonka = przeczytane (powiad_przeczytane + tawerna_przeczytane), nowe zostają podświetlone, dopóki okienko jest otwarte.
+   Pamięć przeglądarki: „pd.p” i „pd.m” (prywatne – kasowane po wylogowaniu, jak „hdr.h”). */
+(function(){
+  if(window.GPPD)return;
+  var CSS=".hdd{position:absolute;width:380px;max-height:min(560px,calc(100vh - 80px));display:flex;flex-direction:column;background:var(--surface,#1e1b17);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:60;text-align:left;font-size:13.5px;line-height:1.35;overflow:hidden}"+
+    ".hdd h4{margin:0;padding:14px 16px 10px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}"+
+    ".hdd h4 a{font-weight:600;font-size:12px;color:#f08a24;text-decoration:none}.hdd h4 a:hover{text-decoration:underline}"+
+    ".hdl{overflow:auto;overscroll-behavior:contain}"+
+    ".hdi{display:flex;gap:10px;padding:10px 16px;align-items:flex-start;color:inherit;text-decoration:none;border-top:1px solid var(--line,#333);transition:background .12s;width:100%;box-sizing:border-box}"+
+    ".hdi:hover,.hdi:focus-visible{background:rgba(240,138,36,.08);outline:0}"+
+    ".hdi.nw{background:rgba(240,138,36,.10)}.hdi.nw .hdt::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#f08a24;margin-left:6px;vertical-align:middle}"+
+    ".hda{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;overflow:hidden;background:#7a4a2a}.hda img{width:100%;height:100%;object-fit:cover}"+
+    ".hdx{flex:1;min-width:0}.hdq{display:block;opacity:.75;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+    ".hdt{display:block;font-size:12px;opacity:.65;margin-top:3px}.hdi.msg.nw .hdq{opacity:1;font-weight:600}"+
+    ".hdf{display:block;padding:12px;text-align:center;font-weight:700;color:#f08a24;border-top:1px solid var(--line,#333);text-decoration:none}.hdf:hover{background:rgba(240,138,36,.08)}"+
+    ".hde{padding:18px 16px;opacity:.75;border-top:1px solid var(--line,#333)}.hdsk{height:52px;margin:8px 16px;border-radius:10px;background:rgba(127,127,127,.12)}"+
+    ".hic.on{border-color:#f08a24;box-shadow:0 0 0 3px rgba(240,138,36,.18)}"+
+    "@media(max-width:600px){.hdd{width:auto;max-height:72vh}}";
+  var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+
+  var OPEN=null,TOK=0;
+  // strona główna: globalne me()/sb; Aktualności, Tawerna, strony gier: window.__gp z news.js
+  function uid(){try{var G=window.__gp,u=G&&G.me?G.me():(typeof window.me==="function"?window.me():null);return u&&u.id||null}catch(e){return null}}
+  function db(){var G=window.__gp;return G&&G.sb||window.sb||null}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function cut(s,n){s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n).trim()+"…":s}
+  function ile(t){var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return "teraz";if(s<3600)return Math.floor(s/60)+" min temu";if(s<86400)return Math.floor(s/3600)+" godz. temu";
+    if(s<172800)return "wczoraj";if(s<7*86400)return Math.floor(s/86400)+" dni temu";return new Date(t).toLocaleDateString("pl-PL",{day:"numeric",month:"short"})}
+  function av(url,nm,txt,bg){var l=txt||String(nm||"?").trim().charAt(0).toUpperCase()||"?";
+    return '<span class="hda"'+(bg?' style="background:'+bg+'"':'')+'>'+(url&&/^https:\/\//.test(url)?'<img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">':'')+(url?'':esc(l))+'</span>'}
+  function pam(k,v){var u=uid();if(!u)return null;try{if(v===undefined){var o=JSON.parse(localStorage.getItem(k)||"null");return o&&o.u===u?o:null}localStorage.setItem(k,JSON.stringify({u:u,h:v}))}catch(e){}return null}
+  function lv(p){p=+p||0;var b=[0,30,80,150,250],l=1;while(l<5&&p>=b[l])l++;if(l<5)return l;var od=250,gap=150,x=5;while(p>=od+gap){od+=gap;gap+=50;x++}return x}
+
+  function zamknij(){var p=document.getElementById("hdd");if(p)p.remove();var b=document.querySelector('.hic.on');if(b)b.classList.remove("on");OPEN=null}
+  // okienko wisi w <body> (pasek u góry bywa rysowany od nowa – wtedy okienko zostaje), ustawione pod przyciskami
+  function poloz(){var p=document.getElementById("hdd");if(!p)return;var ik=document.querySelectorAll(".hic[data-pd]"),b=ik[ik.length-1];if(!b){zamknij();return}
+    var r=b.getBoundingClientRect(),top=r.bottom+window.scrollY+8;p.style.top=top+"px";
+    if(window.innerWidth<=600){p.style.left="8px";p.style.right="8px"}else{p.style.left="auto";p.style.right=Math.max(8,document.documentElement.clientWidth-r.right)+"px"}}
+  window.addEventListener("resize",poloz);
+  function panel(btn,kind,h){var p=document.getElementById("hdd");if(!p){p=document.createElement("div");p.id="hdd";p.className="hdd";p.setAttribute("role","dialog");document.body.appendChild(p)}
+    p.setAttribute("aria-label",kind==="pow"?"Powiadomienia":"Wiadomości");p.innerHTML=h;poloz();return p}
+  function szkielet(n){var s="";for(var i=0;i<n;i++)s+='<div class="hdsk"></div>';return s}
+
+  // ---------- 🔔 powiadomienia ----------
+  function powHtml(items,seen){return '<h4>Powiadomienia</h4><div class="hdl">'+(items===null?szkielet(4):items.length?items.slice(0,8).map(function(o){return o.h.replace('class="hdi','class="hdi'+(seen&&o.t>seen?' nw':''))}).join(""):'<div class="hde">Na razie cisza. Tu zobaczysz odpowiedzi, ❤️ i @wzmianki.</div>')+'</div><a class="hdf" href="/tawerna/?widok=powiadomienia">Zobacz wszystkie w Tawernie →</a>'}
+  function wpisUrl(w,o){return "/tawerna/"+(+w||0)+"/"+(o?"#odp-"+(+o):"")}
+  function zbierz(a){var items=[],odp={};
+    // odpowiedzi na moje wpisy i odpowiedzi
+    (a.pw||[]).forEach(function(x){if(x.typ!=="odp")return;var m=/^o(\d+)-(\d+)$/.exec(String(x.kom_id||""));if(!m)return;odp[m[1]]=1;var t=new Date(x.created_at).getTime();
+      items.push({t:t,h:'<a class="hdi" href="'+wpisUrl(m[2],m[1])+'">'+av(null,x.kto)+'<span class="hdx"><b>'+esc(x.kto||"Gracz")+'</b> odpowiada na „'+esc(cut(x.moj,60))+'”<span class="hdq">„'+esc(cut(x.tresc,120))+'”</span><span class="hdt">💬 Tawerna · '+ile(x.created_at)+'</span></span></a>'})});
+    // ❤️ – kilka serduszek pod tym samym wpisem = jedno powiadomienie
+    var g={};(a.serca||[]).forEach(function(x){var k=x.obiekt+x.obiekt_id,t=new Date(x.created_at).getTime(),o=g[k];if(o){o.n++;if(t>o.t){o.t=t;o.x=x}return}g[k]={t:t,n:1,x:x}});
+    Object.keys(g).forEach(function(k){var o=g[k],x=o.x,ile2=o.n-1,inni=ile2===1?"inna osoba":(ile2%10>=2&&ile2%10<=4&&(ile2%100<10||ile2%100>=20)?"inne osoby":"innych osób");
+      items.push({t:o.t,h:'<a class="hdi" href="'+wpisUrl(x.wpis_id,x.obiekt==="o"?x.obiekt_id:0)+'">'+av(x.avatar_url,x.author)+'<span class="hdx"><b>'+esc(x.author||"Gracz")+'</b>'+(ile2?' i <b>'+ile2+' '+inni+'</b> dają':' daje')+' ❤️ '+(x.obiekt==="o"?"Twojej odpowiedzi w":"Twojemu wpisowi")+' <b>„'+esc(cut(x.tytul||"wpis",60))+'”</b><span class="hdt">❤️ Tawerna · '+ile(new Date(o.t).toISOString())+'</span></span></a>'})});
+    // @wzmianki (bez tych, które są już odpowiedzią do mnie)
+    (a.wzm||[]).forEach(function(x){if(x.odp_id&&odp[x.odp_id])return;var t=new Date(x.created_at).getTime();
+      items.push({t:t,h:'<a class="hdi" href="'+wpisUrl(x.wpis_id,x.odp_id)+'">'+av(x.avatar_url,x.author)+'<span class="hdx"><b>'+esc(x.author||"Gracz")+'</b> wspomina o Tobie '+(x.odp_id?"w odpowiedzi we wpisie":"we wpisie")+' <b>„'+esc(cut(x.tytul||"wpis",60))+'”</b>'+(x.tresc?'<span class="hdq">„'+esc(cut(x.tresc,120))+'”</span>':'')+'<span class="hdt">@ Tawerna · '+ile(x.created_at)+'</span></span></a>'})});
+    // ▲ podbicia i awanse (tabela „punkty”)
+    var sum=0;(a.pkt||[]).forEach(function(x){var przed=lv(sum);sum+=+x.pkt||0;var t=new Date(x.created_at).getTime();
+      if(x.typ==="podbicie")items.push({t:t,h:'<a class="hdi" href="/tawerna/?widok=moje">'+av(null,"",'+'+(+x.pkt||0),"#3a8a3a")+'<span class="hdx">▲ Ktoś podbił Twój wpis<span class="hdt">'+ile(x.created_at)+'</span></span></a>'});
+      var po=lv(sum);if(po>przed)items.push({t:t+1,h:'<a class="hdi" href="/#/profil">'+av(null,"","Lv","#c9a000")+'<span class="hdx"><b>Awans na '+po+' poziom!</b><span class="hdt">'+ile(x.created_at)+'</span></span></a>'})});
+    items.sort(function(a,b){return b.t-a.t});return items.slice(0,8)}
+  function otworzPow(btn){var u=uid(),c=db();if(!u||!c)return;var tok=++TOK,mem=pam("pd.p");
+    var p=panel(btn,"pow",powHtml(mem?mem.h.items:null,mem?mem.h.seen:0));
+    var q=function(pr){return pr.then(function(r){return r.error?[]:(r.data||[])},function(){return []})};
+    Promise.all([c.rpc("powiad_przeczytane").then(function(r){return r.error?null:r.data},function(){return null}),
+      q(c.rpc("moje_powiadomienia",{p_ile:30})),q(c.rpc("tawerna_moje_serca",{p_ile:30})),q(c.rpc("tawerna_moje_wzmianki",{p_ile:15})),
+      q(c.from("punkty").select("pkt,typ,created_at").order("created_at",{ascending:true}).limit(3000))]).then(function(a){
+      if(tok!==TOK||OPEN!=="pow"||uid()!==u)return;
+      var seen=a[0]?new Date(a[0]).getTime():0,items=zbierz({pw:a[1],serca:a[2],wzm:a[3],pkt:a[4]});
+      pam("pd.p",{items:items,seen:seen});p.innerHTML=powHtml(items,seen);
+      c.rpc("tawerna_przeczytane").then(function(){},function(){});try{localStorage.setItem("tw.pw."+u,String(Date.now()))}catch(e){}
+      if(window.GPPD.przeczytane)window.GPPD.przeczytane("pow");
+      if(typeof window.__twPrzeczytane==="function")window.__twPrzeczytane();})}
+
+  // ---------- ✉️ wiadomości ----------
+  // na stronie Tawerny czat otwiera się od razu w okienku (tawerna.js: window.__twCzat), gdzie indziej – link /tawerna/?czat=…
+  function czat(z,nowa){if(typeof window.__twCzat!=="function")return false;zamknij();window.__twCzat(z||null,!!nowa);return true}
+  function msgHtml(L){return '<h4>Wiadomości <a href="/tawerna/?czat=nowa" data-pdc="nowa">Nowa wiadomość</a></h4><div class="hdl">'+(L===null?szkielet(3):L.length?L.slice(0,5).map(function(r){
+      return '<a class="hdi msg'+(r.nowe?' nw':'')+'" href="/tawerna/?czat='+esc(r.z_kim)+'" data-pdc="'+esc(r.z_kim)+'">'+av(r.avatar,r.nick)+'<span class="hdx"><b>'+esc(r.nick||"Gracz")+'</b>'+(r.nowe>1?' <small style="opacity:.7">('+r.nowe+' nowe)</small>':'')+'<span class="hdq">'+(r.ostatnia_ode_mnie?"Ty: ":"")+esc(cut(r.ostatnia,90))+'</span><span class="hdt">'+ile(r.kiedy)+'</span></span></a>'}).join(""):'<div class="hde">Nie masz jeszcze rozmów. Napisz do kogoś z Tawerny!</div>')+'</div><a class="hdf" href="/tawerna/?czat=1" data-pdc="1">Otwórz czat →</a>'}
+  function otworzMsg(btn){var u=uid(),c=db();if(!u||!c)return;var tok=++TOK,mem=pam("pd.m");
+    var p=panel(btn,"msg",msgHtml(mem?mem.h:null));
+    c.rpc("moje_rozmowy").then(function(r){if(tok!==TOK||OPEN!=="msg"||uid()!==u||r.error)return;
+      var L=(r.data||[]).filter(function(x){return !x.zablokowany}).slice(0,5);pam("pd.m",L);p.innerHTML=msgHtml(L)},function(){})}
+
+  // ---------- kliknięcia ----------
+  document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
+    var b=t.closest(".hic[data-pd]");
+    if(b){if(!uid()||!db())return;   // strona jeszcze bez bazy – zwykły link
+      e.preventDefault();e.stopPropagation();var k=b.getAttribute("data-pd");if(OPEN===k){zamknij();return}zamknij();OPEN=k;b.classList.add("on");
+      var m=document.getElementById("umenu");if(m)m.classList.remove("open");
+      if(k==="pow")otworzPow(b);else otworzMsg(b);return}
+    var c=t.closest("[data-pdc]");
+    if(c&&t.closest("#hdd")){var v=c.getAttribute("data-pdc");if(czat(v==="1"||v==="nowa"?null:v,v==="nowa")){e.preventDefault();return}zamknij();return}
+    if(OPEN&&!t.closest("#hdd"))zamknij();
+    else if(OPEN&&t.closest("#hdd a"))setTimeout(zamknij,0)},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&OPEN){zamknij();var b=document.querySelector('.hic[data-pd]');if(b)b.focus()}});
+
+  window.GPPD={zamknij:zamknij,przeczytane:null};
+  try{document.dispatchEvent(new Event("gppd"))}catch(e){}
+  // strona gry: klik w 🔔 / ✉️ był, zanim ten plik się wczytał
+  if(window.__gpWantPd){var w=window.__gpWantPd;window.__gpWantPd=0;setTimeout(function(){var b=document.querySelector('.hic[data-pd="'+w+'"]');if(b)b.click()},50)}
+})();

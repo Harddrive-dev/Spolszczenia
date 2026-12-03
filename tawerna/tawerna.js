@@ -964,12 +964,20 @@ document.addEventListener("input",function(e){var t=e.target;if(!t)return;
 document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="twczt"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();czWyslij()}
   else if(e.key==="Escape"&&CZ.open&&e.target&&e.target.closest&&e.target.closest("#twczp")){czOtworz(false);var b=$("twcz");if(b)b.focus()}});
 document.addEventListener("gp-auth",function(){var u=me();if(!u){CZ=czPusty();try{sessionStorage.removeItem("cz.s")}catch(e){}}czBtn();czNowe();
+  // (3.12) ✉️ z paska u góry na innych stronach: /tawerna/?czat=1 (lista), ?czat=nowa (nowa rozmowa), ?czat=<id osoby> (rozmowa z nią)
+  if(czParam())return;
   if(u&&!CZ.open){var s0=null;try{s0=JSON.parse(sessionStorage.getItem("cz.s")||"null")}catch(e){}if(s0&&s0.u===u.id&&!matchMedia("(max-width:760px)").matches)czOtworz(true,s0.z||null)}});
 setInterval(function(){if(!document.hidden)czNowe()},30000);
+function czParam(){var u=me(),qc=null;try{qc=new URLSearchParams(location.search).get("czat")}catch(e){}if(!u||!qc)return false;
+  try{var U=new URL(location.href);U.searchParams.delete("czat");history.replaceState(history.state,"",U.pathname+U.search+U.hash)}catch(e){}
+  window.__twCzat(/^[0-9a-f-]{36}$/i.test(qc)?qc:null,qc==="nowa");return true}
+// (3.12) dla /powiad.js (🔔 ✉️ w pasku u góry): czat w okienku i wyzerowanie liczników po otwarciu powiadomień
+window.__twCzat=function(z,nowa){if(z){CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=undefined}czOtworz(true,z||null);if(nowa){CZ.nowa=true;CZ.z=null;CZ.nq="";CZ.nl=null;czRys(true)}};
+window.__twPrzeczytane=function(){ME.pn=0;ME.twn=0;ME.twSeen=Date.now();try{renderLeft();renderBottom()}catch(e){}};
 document.addEventListener("visibilitychange",function(){if(!document.hidden)czNowe()});
 
 readUrl();route(false);
-if(G.ready)onAuth();   // sesja mogła się wczytać, zanim ten skrypt zaczął nasłuchiwać
+if(G.ready){onAuth();czParam()}   // sesja mogła się wczytać, zanim ten skrypt zaczął nasłuchiwać
 // powrót do karty po dłuższej chwili: odśwież liczniki powiadomień (przeczytane na innym urządzeniu znikają)
 // ---------- podpowiedzi jak na X: „#” → gry (#tagi), „@” → nicki (@wzmianki, funkcja tawerna_nicki) ----------
 (function(){var box=null,pole=null,lista=[],wyb=0,od=0,NK={},nkT=null;

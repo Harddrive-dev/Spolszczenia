@@ -26638,26 +26638,6 @@
     "upd": "2026-06-18"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Shadow Man Remastered",
     "platform": "PC",
     "type": "Napisy",
@@ -26709,5 +26689,46 @@
     "opis": "ELEX to gra fabularna akcji (action RPG) w otwartym świecie, łącząca klimaty science fiction, fantasy oraz postapokalipsy. Tytuł stworzyło niemieckie studio Piranha Bytes (twórcy serii Gothic oraz Risen), a wydała firma THQ Nordic. Premiera gry odbyła się 17 października 2017 roku na PC oraz konsolach.",
     "steam": 411300,
     "upd": "2022-06-21"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Final Fantasy IV Pixel Remaster",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.3",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasy4pixelremaster/mods/114",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iv-pixel-remaster-60ad5dbb.webp",
+    "opis": "Final Fantasy IV Pixel Remaster to odświeżone wydanie klasycznej japońskiej gry fabularnej (jRPG) Final Fantasy IV (wydanej pierwotnie w 1991 roku na SNES-a), przygotowane przez Square Enix i studio TOSE na silniku Unity. Tytuł zadebiutował 8 września 2021 roku na PC oraz urządzeniach mobilnych, a w kolejnych latach trafił także na konsole.",
+    "upd": "2026-12-02",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-iv-pixel-remaster-spolszczenie-installer"
+      }
+    ]
   }
 ]

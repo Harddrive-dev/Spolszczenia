@@ -613,6 +613,8 @@ function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=
 // galeria we wpisie: 1 zdjęcie – duże, 2–4 – siatka; kliknięcie – powiększenie (strzałki, Esc)
 function galHtml(z){z=(z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);if(!z.length)return "";
   return '<div class="twgal n'+z.length+'">'+z.map(function(u,i){return '<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>'}).join("")+'</div>'}
+// (4.12) zdjęcie w rozmowie doczytuje się po narysowaniu czatu i wydłuża listę – wtedy czat zostawał „w połowie”; po wczytaniu zdjęcia dosuwamy na koniec (chyba że ktoś sam przewinął wyżej)
+document.addEventListener("load",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!i.closest)return;var m=i.closest("#twczmsg");if(!m)return;if(m.scrollHeight-m.scrollTop-m.clientHeight<=i.offsetHeight+120)m.scrollTop=m.scrollHeight},true);
 function galOpen(btn){var g=btn.closest(".twgal");lbOpen([].slice.call(g.querySelectorAll("img")).map(function(i){return i.src}),+btn.getAttribute("data-gal"))}
 function lbOpen(a,i){var o=document.createElement("div");o.className="twlb";o.setAttribute("role","dialog");o.setAttribute("aria-label","Zdjęcie");
   function show(){o.innerHTML='<img src="'+esc(a[i])+'" alt="">'+(a.length>1?'<button type="button" class="p" aria-label="Poprzednie">‹</button><button type="button" class="n" aria-label="Następne">›</button><span>'+(i+1)+' / '+a.length+'</span>':'')+'<button type="button" class="x" aria-label="Zamknij">✕</button>'}

@@ -42,7 +42,10 @@
   // okienko wisi w <body> (pasek u góry bywa rysowany od nowa – wtedy okienko zostaje), ustawione pod przyciskami
   function poloz(){var p=document.getElementById("hdd");if(!p)return;var ik=document.querySelectorAll(".hic[data-pd]"),b=ik[ik.length-1];if(!b){zamknij();return}
     var r=b.getBoundingClientRect(),top=r.bottom+window.scrollY+8;p.style.top=top+"px";
-    if(window.innerWidth<=600){p.style.left="8px";p.style.right="8px"}else{p.style.left="auto";p.style.right=Math.max(8,document.documentElement.clientWidth-r.right)+"px"}}
+    // (4.12) szerokość i miejsce liczone z tego, co naprawdę widać – na telefonie okienko wystawało poza lewą krawędź
+    var vw=document.documentElement.clientWidth||window.innerWidth;if(window.visualViewport&&window.visualViewport.width)vw=Math.min(vw,Math.round(window.visualViewport.width));
+    var w=Math.min(380,vw-16),l=vw<=600?8:Math.max(8,Math.min(r.right-w,vw-w-8));
+    p.style.right="auto";p.style.width=w+"px";p.style.left=(l+window.scrollX)+"px"}
   window.addEventListener("resize",poloz);
   function panel(btn,kind,h){var p=document.getElementById("hdd");if(!p){p=document.createElement("div");p.id="hdd";p.className="hdd";p.setAttribute("role","dialog");document.body.appendChild(p)}
     p.setAttribute("aria-label",kind==="pow"?"Powiadomienia":"Wiadomości");p.innerHTML=h;poloz();return p}

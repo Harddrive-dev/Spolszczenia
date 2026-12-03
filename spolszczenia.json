@@ -26886,26 +26886,6 @@
     ]
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Final Fantasy V Pixel Remaster",
     "platform": "PC",
     "type": "Napisy",
@@ -26986,5 +26966,84 @@
     "opis": "Who's Lila? to psychologiczny horror typu point-and-click, który twórca nazywa „odwróconą przygodówką detektywistyczną”. Grę zrobił rosyjski niezależny twórca Garage Heathen, a premiera odbyła się 23 lutego 2022 roku na PC (Windows).",
     "steam": 1697700,
     "upd": "2026-10-17"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Final Fantasy III Pixel Remaster",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasy3pixelremaster/mods/103",
+    "genre": "RPG",
+    "dodano": "2026-11-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iii-pixel-remaster-34825ebb.webp",
+    "opis": "Final Fantasy III Pixel Remaster to odświeżona wersja trzeciej części serii, wydanej przez Square w 1990 roku na Famicom. Oryginał ukazał się wtedy tylko w Japonii. Remaster wyszedł w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach. W odróżnieniu od trójwymiarowego remake'u z Nintendo DS opiera się na dwuwymiarowym oryginale.",
+    "steam": 1173790,
+    "upd": "2026-11-22",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-iii-pixel-remaster-spolszczenie-installer"
+      }
+    ]
+  },
+  {
+    "game": "The Last Plague: Blight",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "nda605",
+    "link": "https://www.nexusmods.com/thelastplagueblight/mods/8",
+    "genre": "Symulacja",
+    "dodano": "2026-08-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-last-plague-blight-d3abcb08.webp",
+    "opis": "The Last Plague: Blight to realistyczna gra survivalowa z otwartym światem, oglądana z góry. Stworzyło ją niezależne studio Original Studios. Gra trafiła na PC we wczesnym dostępie 3 października 2024 roku.",
+    "steam": 1564600,
+    "upd": "2026-08-10"
+  },
+  {
+    "game": "Blade&Sword",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.1",
+    "author": "MrD",
+    "link": "https://www.nexusmods.com/bladeandsword/mods/1",
+    "genre": "RPG",
+    "dodano": "2025-10-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/blade-sword-add57873.webp",
+    "opis": "Blade & Sword (chiń. 刀剑封魔录) to izometryczna gra akcji RPG z gatunku hack'n'slash. Stworzyło ją chińskie studio Pixel Studio, a wydało Whiptail Interactive w 2003 roku na PC. Zespół tworzyli byli twórcy Prince of Qin. Na Steamie gra jest dostępna jako port oryginału, nie remake. Często wymienia się ją jako pierwsze chińskie action RPG.",
+    "upd": "2025-10-14",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/9g8gxjZnCj"
+      }
+    ]
   }
 ]

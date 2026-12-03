@@ -27577,26 +27577,6 @@
     "upd": "2025-10-20"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Starbound",
     "platform": "PC",
     "type": "Napisy",
@@ -27707,5 +27687,85 @@
     "opis": "Mon Bazou to symulator życia, budowy auta i nielegalnych wyścigów, a jego nazwa w quebeckim francuskim oznacza mniej więcej „mój grat”. Grę stworzył samodzielnie twórca o pseudonimie SantaGoat. Na PC wyszła w 2021 roku. Gra wyraźnie inspiruje się My Summer Car.",
     "steam": 1520370,
     "upd": "2022-05-22"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "The Long Drive",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Nojkusia",
+    "link": "https://www.nexusmods.com/thelongdrive/mods/148",
+    "genre": "Symulacja",
+    "dodano": "2025-02-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-long-drive-c351a4e6.webp",
+    "opis": "The Long Drive to symulator podróży samochodem z elementami survivalu. Gra jest dostępna na PC we wczesnym dostępie od 2019 roku i tworzy ją niewielki niezależny zespół.",
+    "steam": 1017180,
+    "upd": "2025-02-17",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/x72zfXakGa"
+      }
+    ]
+  },
+  {
+    "game": "The Coffin of Andy and Leyley",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "3.0.13",
+    "author": "Jurabulski",
+    "link": "https://www.nexusmods.com/thecoffinofandyandleyley/mods/53",
+    "genre": "RPG",
+    "dodano": "2026-06-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-coffin-of-andy-and-leyley-8818092e.webp",
+    "opis": "The Coffin of Andy and Leyley to psychologiczny horror przygodowy w formie epizodów. Stworzył go niezależny twórca Nemlei w programie RPG Maker, a pierwszy rozdział ukazał się na itch.io i Steamie 25 marca 2023 roku. Wydawcą jest Kit9 Studio. Kolejne epizody dochodzą jako darmowe aktualizacje, a gra nadal formalnie jest we wczesnym dostępie.",
+    "steam": 2378900,
+    "upd": "2026-06-29",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/hpURHTWV4y"
+      }
+    ]
+  },
+  {
+    "game": "Poppy Playtime",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "SmartBear Studio",
+    "link": "https://www.nexusmods.com/poppyplaytime/mods/294",
+    "genre": "Przygodowa",
+    "dodano": "2026-08-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/poppy-playtime-b5428912.webp",
+    "opis": "Poppy Playtime to epizodyczny horror z perspektywy pierwszej osoby, stworzony przez amerykańskie studio Mob Entertainment. Rozdziały ukazywały się kolejno: rozdział 1 (A Tight Squeeze) 12 października 2021 roku, rozdział 2 (Fly in a Web) 5 maja 2022 roku, rozdział 3 (Deep Sleep) 30 stycznia 2024 roku i rozdział 4 (Safe Haven) 30 stycznia 2025 roku. Rozdział 5 trafił na PC 18 lutego 2026 roku, a na PlayStation, Xboksa i Switcha 27 maja. Pierwszy rozdział jest darmowy, a kolejne kupuje się osobno.",
+    "steam": 1721470,
+    "upd": "2026-08-02"
   }
 ]

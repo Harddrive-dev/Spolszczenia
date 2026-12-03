@@ -2845,7 +2845,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil â€
   renderProf();
   if(!CM)return;var k=key;if(!k){if(!me())return;k=me().id}
   try{var r=await sb.rpc("profil",{p_klucz:k});if(r.error)throw r.error;if(t!==PRF.t)return;PRF.data=r.data||false;
-    if(PRF.data&&PRF.data.wlasny){var hr=await sb.rpc("moje_punkty",{p_ile:2000});if(hr.error)hr=await sb.from("punkty").select("pkt,typ,gra,created_at").order("created_at",{ascending:true}).limit(2000);   // (3.12) moje_punkty = z numerem wpisu w TawerniePRF.hist=(!hr.error&&hr.data)?hr.data:[];
+    if(PRF.data&&PRF.data.wlasny){var hr=await sb.rpc("moje_punkty",{p_ile:2000});if(hr.error)hr=await sb.from("punkty").select("pkt,typ,gra,created_at").order("created_at",{ascending:true}).limit(2000);/* (3.12) moje_punkty = z numerem wpisu w Tawernie */PRF.hist=(!hr.error&&hr.data)?hr.data:[];
       var pr=await sb.rpc("moje_powiadomienia",{p_ile:100});PRF.pow=(!pr.error&&pr.data)?pr.data:[];
       if(PRF.sub==="powiadomienia"){var sr=await sb.rpc("powiad_przeczytane");PRF.seen=(!sr.error&&sr.data)?sr.data:null;if(!sr.error){POWN=0;hdrC("pow",0);powUI()}}
       pfCache({data:PRF.data,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen})}

@@ -27027,26 +27027,6 @@
     ]
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Night in the Woods",
     "platform": "PC",
     "type": "Napisy",
@@ -27131,5 +27111,133 @@
     "opis": "Detention (chiń. 返校) to psychologiczny horror przygodowy z bocznym widokiem 2D, stworzony przez tajwańskie studio Red Candle Games. Premiera odbyła się w 2017 roku na PC, a później gra trafiła też na konsole i urządzenia mobilne.",
     "steam": 555220,
     "upd": "2026-08-30"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Brothers in Arms: Hell's Highway",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.0",
+    "author": "From Poland",
+    "link": "https://www.nexusmods.com/brothersinarmshellshighway/mods/3",
+    "genre": "Akcja",
+    "dodano": "2024-07-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/brothers-in-arms-hell-s-highway-8e854701.webp",
+    "opis": "Brothers in Arms: Hell's Highway to taktyczna strzelanka z czasów II wojny światowej, stworzona przez studio Gearbox Software i wydana przez Ubisoft w 2008 roku na PC, PlayStation 3 i Xboksa 360. To trzecia część serii, po Road to Hill 30 i Earned in Blood.",
+    "steam": 15390,
+    "upd": "2024-07-10"
+  },
+  {
+    "game": "Final Fantasy XII: The Zodiac Age",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.3.1",
+    "author": "ffgriever",
+    "link": "https://www.nexusmods.com/finalfantasy12/mods/175",
+    "genre": "RPG",
+    "dodano": "2026-02-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-xii-the-zodiac-age-357b1a24.webp",
+    "opis": "Final Fantasy XII: The Zodiac Age to zremasterowana wersja dwunastej części serii, wydanej przez Square Enix w 2006 roku na PlayStation 2. Remaster ukazał się w 2017 roku na PS4, a później także na PC, Switchu i Xboksie. Opiera się na wydanej tylko w Japonii wersji International Zodiac Job System.",
+    "steam": 595520,
+    "upd": "2026-02-16"
+  },
+  {
+    "game": "SurrounDead",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.3.2",
+    "author": "OTAMAH",
+    "link": "https://www.nexusmods.com/surroundead/mods/68",
+    "genre": "RPG",
+    "dodano": "2025-12-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/surroundead-1ef64b72.webp",
+    "opis": "SurrounDead to survival z zombie w otwartym świecie. Gra pojawiła się na PC w 2022 roku we wczesnym dostępie, a tworzy ją jedna osoba, która rozwija projekt na podstawie opinii społeczności.",
+    "steam": 1645820,
+    "upd": "2025-12-17"
+  },
+  {
+    "game": "Moonlight Peaks",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Ask for Mods",
+    "link": "https://www.nexusmods.com/moonlightpeaks/mods/86",
+    "genre": "RPG",
+    "dodano": "2026-07-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/moonlight-peaks-ca0ebeae.webp",
+    "opis": "Moonlight Peaks to przytulny symulator farmy i życia z wampirzym klimatem. Stworzyło go holenderskie studio Little Chicken Game Company, a wydały XSEED Games i Marvelous. Premiera odbyła się 7 lipca 2026 roku na Nintendo Switch, Switch 2, Steamie i Google Play.",
+    "steam": 2209900,
+    "upd": "2026-07-21",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/VWeEWQFUFE"
+      }
+    ]
+  },
+  {
+    "game": "Tropico 6",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "marko22",
+    "link": "https://www.nexusmods.com/tropico6/mods/13",
+    "genre": "Strategia",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/tropico-6-6a169e74.webp",
+    "opis": "Tropico 6 to symulator budowy miasta i zarządzania państwem. Stworzyło go niemieckie studio Limbic Entertainment, które przejęło serię od Haemimont Games, a wydał Kalypso Media w 2019 roku na PC. Później gra trafiła też na konsole.",
+    "steam": 492720,
+    "upd": "2026-11-07",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/mariuszm22/Tropico6-Spolszczenie-PL"
+      }
+    ]
+  },
+  {
+    "game": "HighFleet",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.2",
+    "author": "PanCherbadka",
+    "link": "https://www.nexusmods.com/highfleet/mods/55",
+    "genre": "Strategia",
+    "dodano": "2025-07-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/highfleet-1bb69b9a.webp",
+    "opis": "HighFleet to połączenie strategii, symulacji i zręcznościowej walki, stworzone przez rosyjskiego twórcę Konstantina Koshutina i wydane przez MicroProse w 2021 roku na PC.",
+    "steam": 1434950,
+    "upd": "2025-07-03"
   }
 ]

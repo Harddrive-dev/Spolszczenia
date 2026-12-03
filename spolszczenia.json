@@ -27796,26 +27796,6 @@
     "upd": "2026-12-03"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Demons Roots",
     "platform": "PC",
     "type": "Napisy",
@@ -27845,6 +27825,42 @@
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-i-vi-bundle-e0120c15.webp",
     "opis": "FINAL FANTASY I-VI Bundle to kolekcja sześciu klasycznych japońskich gier RPG, które ukształtowały historię gatunku i zapoczątkowały jedną z najważniejszych serii w branży. Zestaw obejmuje odświeżone wersje pierwszych sześciu odsłon FINAL FANTASY w wydaniu Pixel Remaster. Każda część przedstawia odrębną historię, świat i bohaterów, ale wszystkie łączy charakterystyczne połączenie fantastycznej przygody, eksploracji, rozwoju postaci oraz turowych starć.",
     "instrPaczka": 1,
+    "upd": "2026-12-03"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Enigma of Fear",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/enigma_of_fear",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/enigma-of-fear-4d6f93a3.webp",
+    "opis": "Enigma of Fear (oryg. Enigma do Medo) to detektywistyczna gra przygodowa typu survival horror, stworzona przez brazylijskie studio Dumativa we współpracy z twórcą internetowym Rafaelem „Cellbitem” Lange i wydana w listopadzie 2024 roku.",
+    "steam": 1507580,
     "upd": "2026-12-03"
   }
 ]

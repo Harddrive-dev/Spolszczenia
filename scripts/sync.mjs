@@ -21,7 +21,7 @@ for(const g of list)if(g.status==="W toku")g.status="Beta";
 // (1.12) Bez duplikatów: ta sama gra na tę samą platformę tylko raz (zostaje pierwszy wpis). Duplikaty powstawały, gdy dwa przebiegi automatu
 // dodały tę samą grę, a git połączył obie zmiany. Klucz jak przy sprawdzaniu liczby gier: id || nazwa + platforma.
 {const wid=new Set();for(let i=0;i<list.length;i++){const k=keyOf(list[i])+"|"+(list[i].platform||"");if(wid.has(k)){console.log("Usunięto duplikat:",list[i].game,"(",list[i].platform,")");list.splice(i--,1)}else wid.add(k)}}
-const TYPES=["Napisy","Dubbing + napisy","Dubbing"],DUBST=["Gotowe","Beta","Testy"],EDIT=["status","ver","author","genre","link","prog"];
+const STATUSY_SP=["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],TYPES=["Napisy","Dubbing + napisy","Dubbing"],DUBST=["Gotowe","Beta","Testy"],EDIT=["status","ver","author","genre","link","prog"];
 const YT=u=>/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/.test(String(u||"").trim());
 const find=k=>list.find(g=>keyOf(g)===k);
 // Opiekun sekcji (rola „opiekun”, np. tylko PSP): przy jego poprawkach baza wpisuje data.zakres = lista platform.
@@ -57,10 +57,17 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
   {const tw=[];for(let x of (Array.isArray(d.tworcy)?d.tworcy:String(d.tworcy||"").split(","))){x=String(x).trim().slice(0,40);if(x&&!tw.includes(x)&&tw.length<30)tw.push(x)}if(tw.length)e.tworcy=tw}/* (3.12) twórcy i linki ze zgłoszenia (np. z Nexusa) */
   {let a=[];try{a=Array.isArray(d.linki)?d.linki:JSON.parse(d.linki||"[]")}catch{a=[]}const lk=[];for(const x of Array.isArray(a)?a:[]){const t=String(x&&x.t||"").trim().slice(0,60),u=String(x&&x.u||"").trim().slice(0,500);if(t&&/^https:\/\/\S+$/i.test(u)&&lk.length<10)lk.push({t,u})}if(lk.length)e.linki=lk}
   if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
- else if(r.kind==="edit"){const g=find(d.key);if(!g)continue;const przed={ver:g.ver,status:g.status};
-  for(const c of d.changes||[]){if(!EDIT.includes(c.field))continue;const v=String(c.to==null?"":c.to).trim();
+ else if(r.kind==="edit"){const g=find(d.key);if(!g)continue;
+  // (3.12) zmiana dodatkowego spolszczenia (pole „sp” = jego link): wersja / data / status / postęp / autor tylko tego wpisu, nie gry
+  if(d.sp){const sp=(g.spolszczenia||[]).find(x=>x.link===d.sp);if(!sp){console.log("Zmiana dodatkowego spolszczenia pominięta (nie ma już takiego linku):",r.game);continue}
+   for(const c of d.changes||[]){const v=String(c.to==null?"":c.to).trim();
+    if(c.field==="ver"&&v&&v.length<=30)sp.ver=v;else if(c.field==="status"&&STATUSY_SP.includes(v))sp.status=v;else if(c.field==="author"&&v)sp.author=v.slice(0,100);
+    else if(c.field==="prog"&&/^\d{1,3}$/.test(v))sp.prog=Math.min(100,+v);else if(c.field==="upd"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)sp.upd=v}
+   continue}
+  const przed={ver:g.ver,status:g.status};let updR="";
+  for(const c of d.changes||[]){if(c.field==="upd"){const v=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)updR=v;continue}if(!EDIT.includes(c.field))continue;const v=String(c.to==null?"":c.to).trim();
    if(c.field==="link"&&!/^https?:\/\//i.test(v))continue;if(c.field==="prog"){if(/^\d{1,3}$/.test(v))g.prog=Math.min(100,+v);continue}/* postęp jako liczba (zmiany od bota, 26.11) */if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre}
-  if(day&&spUpd(przed,g))g.upd=day}
+  if(day&&spUpd(przed,g))g.upd=day;if(updR)g.upd=updR}
  else if(r.kind==="modedit"){const g=find(d.key);if(!g)continue;if(!wZakresie(g,d)){console.log("Pominięto poprawkę spoza sekcji opiekuna:",r.game,"(",(d.zakres||[]).join(", "),")");continue}const przed={ver:g.ver,status:g.status};
   for(const c of d.changes||[]){const f=c.field,v=String(c.to==null?"":c.to).trim();
    if(f==="usun"){if(v==="1")g._usun=1;continue}

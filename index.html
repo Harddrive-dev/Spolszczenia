@@ -1784,11 +1784,11 @@ function editRows(x){var d=x.data||{};if(!d.game)d=Object.assign({},d,{game:x.ga
     if(f[2]==="a")return '<div class="sf" data-f="'+f[0]+'" data-t="a" data-v="'+esc(v)+'" data-o="'+esc(v)+'"><span class="sk">'+f[1]+'</span><span class="sv"><textarea maxlength="1500" rows="3" style="width:100%" placeholder="Wklej opis gry (do 1500 znaków) – albo zostaw puste">'+esc(v)+'</textarea></span></div>'; // opis od razu do wklejenia
     return '<div class="sf" data-f="'+f[0]+'" data-t="'+f[2]+'" data-v="'+esc(v)+'" data-o="'+esc(v)+'"><span class="sk">'+f[1]+'</span><span class="sv">'+(v?esc(v):"—")+'</span><button class="mini" type="button" data-fedit="1">Zmień</button></div>'}).join("")+
   '<div class="sf" data-r="1"><span class="sk">Link *</span><input type="url" id="sl_'+x.id+'" maxlength="500" value="'+esc(d.link||"")+'"></div></div>'}
-var EDPOLA={status:"Status",prog:"Postęp (%)",ver:"Wersja",author:"Autor / grupa",genre:"Gatunek",link:"Link"};
+var EDPOLA={status:"Status",prog:"Postęp (%)",ver:"Wersja",author:"Autor / grupa",genre:"Gatunek",link:"Link",upd:"Data aktualizacji"};
 function subDetails(x){var d=x.data||{},h="";
   if(x.kind==="new"&&x.status==="new")return editRows(x)+(d.upd?'<div class="sf"><span class="sk">Data</span><span class="sv">'+esc(d.upd)+'</span></div>':"");
   if(x.kind==="new")h=["platform","genre","type","status","prog","ver","author","upd","link"].filter(function(k){return d[k]!==""&&d[k]!=null}).map(function(k){return '<div><span class="cvmuted">'+k+':</span> '+(k==="link"?'<a class="vlink" target="_blank" rel="noopener" href="'+esc(safe(d[k]))+'">'+esc(d[k])+'</a>':esc(d[k]))+'</div>'}).join("");
-  else if(x.kind==="edit")h=(d.changes||[]).map(function(c){return '<div><span class="cvmuted">'+esc(EDPOLA[c.field]||c.field)+':</span> '+esc(c.from||"—")+' → <b>'+esc(c.to||"—")+'</b></div>'}).join("")+
+  else if(x.kind==="edit")h=(d.sp?'<div style="margin-bottom:4px">➕ <b>Dodatkowe spolszczenie'+(d.spAutor?' – '+esc(d.spAutor):'')+'</b> <span class="cvmuted">(zmiana tylko w nim, nie w głównym)</span></div>':"")+(d.changes||[]).map(function(c){return '<div><span class="cvmuted">'+esc(EDPOLA[c.field]||c.field)+':</span> '+esc(c.from||"—")+' → <b>'+esc(c.to||"—")+'</b></div>'}).join("")+
    (d.bot&&(d.zrodloUrl||d.zrodlo)?'<div style="margin-top:6px">'+(d.zrodloUrl?'<a class="btn" style="display:inline-flex;padding:6px 12px;font-size:13px" target="_blank" rel="noopener" href="'+esc(safe(d.zrodloUrl))+'">🔗 Sprawdź u źródła: '+esc(d.zrodlo||"strona")+' ('+esc(String(d.zrodloUrl).replace(/^https?:\/\/(www\.)?/,"").split("/")[0])+') ↗</a>':'<span class="cvmuted">źródło:</span> '+esc(d.zrodlo))+'</div>':"");
   else if(x.kind==="link")h=d.newLink?'<div><span class="cvmuted">nowy link:</span> <a class="vlink" target="_blank" rel="noopener" href="'+esc(safe(d.newLink))+'">'+esc(d.newLink)+'</a></div>':"";
   if(d.currentLink&&x.kind!=="new")h+='<div><span class="cvmuted">obecny link:</span> '+esc(d.currentLink)+'</div>';
@@ -3365,10 +3365,15 @@ function mergeApproved(rows){
       if(d.opis)e.opis=opisCut(d.opis);var est=steamParse(Array.isArray(d.steam)?d.steam.join(","):d.steam);if(est&&est.length)steamSet(e,est);if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);e.upd=d.upd||day;if(zd){e.dodano=zd;e.upd=zd}
       var tw=[];(Array.isArray(d.tworcy)?d.tworcy:String(d.tworcy||"").split(",")).forEach(function(x){x=String(x).trim().slice(0,40);if(x&&tw.indexOf(x)<0&&tw.length<30)tw.push(x)});if(tw.length)e.tworcy=tw;var lk=linkiNorm(d.linki);if(lk.length)e.linki=lk;
       if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
-    else if(r.kind==="edit"){var g=find(d.key);if(!g)return;var przedE={ver:g.ver,status:g.status};
-      (d.changes||[]).forEach(function(c){if(EDIT.indexOf(c.field)<0)return;var v=String(c.to==null?"":c.to).trim();
+    else if(r.kind==="edit"){var g=find(d.key);if(!g)return;
+      if(d.sp){var spx=(g.spolszczenia||[]).filter(function(q){return q.link===d.sp})[0];if(!spx)return;   // (3.12) zmiana dodatkowego spolszczenia – jak w sync.mjs
+        (d.changes||[]).forEach(function(c){var v=String(c.to==null?"":c.to).trim();
+          if(c.field==="ver"&&v&&v.length<=30)spx.ver=v;else if(c.field==="status"&&v)spx.status=v;else if(c.field==="author"&&v)spx.author=v.slice(0,100);
+          else if(c.field==="prog"&&/^\d{1,3}$/.test(v))spx.prog=Math.min(100,+v);else if(c.field==="upd"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)spx.upd=v});return}
+      var przedE={ver:g.ver,status:g.status},updR="";
+      (d.changes||[]).forEach(function(c){if(c.field==="upd"){var u=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(u)&&u<=day)updR=u;return}if(EDIT.indexOf(c.field)<0)return;var v=String(c.to==null?"":c.to).trim();
         if(c.field==="link"&&!/^https?:\/\//i.test(v))return;if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre});
-      if(day&&spUpdKey(przedE,g))g.upd=day}
+      if(day&&spUpdKey(przedE,g))g.upd=day;if(updR)g.upd=updR}
     else if(r.kind==="modedit"){var gm=find(d.key);if(!gm)return;if(Array.isArray(d.zakres)&&!d.zakres.some(function(p){return p&&String(gm.platform||"").toLowerCase().indexOf(String(p).toLowerCase())>=0}))return;var przedM={ver:gm.ver,status:gm.status};
       (d.changes||[]).forEach(function(c){var f=c.field,v=String(c.to==null?"":c.to).trim();
         if(f==="usun"){if(v==="1")gm._usun=1;return}

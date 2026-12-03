@@ -13230,7 +13230,20 @@
     "upd": "2026-10-06",
     "img": "https://cdn.grypopolsku.pl/okladki/well-dweller-42afa24b.webp",
     "steam": 3699590,
-    "opis": "Well Dweller to mroczna, baśniowa metroidvania Kyle'a Thompsona, twórcy Crypt Custodian. Na dnie studni w głębi lasu żyje jedyna istota na tyle odważna, by zabić królową. Gracz kieruje Glimmerem – małym ptaszkiem uzbrojonym w zapałkę. Musi spalić złą królową, aby uratować swoją rodzinę."
+    "opis": "Well Dweller to mroczna, baśniowa metroidvania Kyle'a Thompsona, twórcy Crypt Custodian. Na dnie studni w głębi lasu żyje jedyna istota na tyle odważna, by zabić królową. Gracz kieruje Glimmerem – małym ptaszkiem uzbrojonym w zapałkę. Musi spalić złą królową, aby uratować swoją rodzinę.",
+    "spolszczenia": [
+      {
+        "id": "well-dweller--zbychu9923",
+        "author": "zbychu9923",
+        "link": "https://www.nexusmods.com/welldweller/mods/9",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-11-09",
+        "dodano": "2026-11-09"
+      }
+    ]
   },
   {
     "game": "Scorched Sun",
@@ -15005,11 +15018,15 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1",
-        "upd": "2026-09-17",
+        "ver": "1.0",
+        "upd": "2026-12-03",
         "dodano": "2026-09-17"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "Kynseed",
@@ -18361,7 +18378,20 @@
       "kto": "Harddrive",
       "dzien": "2026-12-02"
     },
-    "opis": "Incursion Red River to taktyczna strzelanka typu extraction w trybie współpracy przeciwko komputerowi. Akcja toczy się we współczesnym, zdestabilizowanym Wietnamie. Gracz jest członkiem prywatnej firmy wojskowej działającej dla tajemniczej organizacji. Musi radzić sobie z trzema frakcjami, które chcą skorzystać na chaosie, planować wyprawy i wynosić łupy."
+    "opis": "Incursion Red River to taktyczna strzelanka typu extraction w trybie współpracy przeciwko komputerowi. Akcja toczy się we współczesnym, zdestabilizowanym Wietnamie. Gracz jest członkiem prywatnej firmy wojskowej działającej dla tajemniczej organizacji. Musi radzić sobie z trzema frakcjami, które chcą skorzystać na chaosie, planować wyprawy i wynosić łupy.",
+    "spolszczenia": [
+      {
+        "id": "incursion-red-river--sliwka313",
+        "author": "sliwka313",
+        "link": "https://www.nexusmods.com/incursionredriver/mods/325",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0.1",
+        "upd": "2026-12-02",
+        "dodano": "2026-12-02"
+      }
+    ]
   },
   {
     "game": "TEKKEN 7",

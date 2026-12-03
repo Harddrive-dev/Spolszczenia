@@ -8531,17 +8531,17 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "0.9.5",
+    "ver": "1",
     "author": "LivRT",
     "link": "https://www.nexusmods.com/castlevaniabelmontscurse/mods/9",
     "dodano": "2026-10-28",
     "img": "https://cdn.grypopolsku.pl/okladki/castlevania-belmont-s-curse-ec4cd9f0.webp",
-    "upd": "2026-10-28",
+    "upd": "2026-11-22",
     "genre": "Metroidvania",
     "steam": 4231820,
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-28"
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-03"
     },
     "opis": "Castlevania: Belmont's Curse to dwuwymiarowa przygodowa gra akcji KONAMI, przygotowana razem z Evil Empire i Motion Twin, twórcami Dead Cells. Akcja toczy się w 1499 roku w Paryżu, trawionym przez pożary i potwory. Bohaterką jest Rose Belmont, a wydarzenia rozgrywają się 23 lata po Castlevania III: Dracula's Curse. Gra łączy klasyczny klimat serii z nowoczesną walką."
   },
@@ -26339,7 +26339,12 @@
     ],
     "zrzutyOd": [
       "Harddrive"
-    ]
+    ],
+    "yt": "https://youtu.be/rkAI-8c28m4",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "Fallen Aces",
@@ -27102,7 +27107,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "Piopal1",
     "link": "https://www.nexusmods.com/finalfantasy2pixelremaster/mods/87",
     "genre": "RPG",
@@ -27110,13 +27115,17 @@
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-ii-pixel-remaster-d302fe16.webp",
     "opis": "Final Fantasy II Pixel Remaster to odświeżona wersja drugiej części serii, wydanej przez Square w 1988 roku na Famicom. Oryginał ukazał się wtedy tylko w Japonii. Remaster wyszedł w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach.",
     "steam": 1173780,
-    "upd": "2026-11-25",
+    "upd": "2026-12-03",
     "linki": [
       {
         "t": "GitHub",
         "u": "https://github.com/Piotr-Zylinski/final-fantasy-ii-pixel-remaster-spolszczenie-installer"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "Detention",

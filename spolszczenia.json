@@ -26764,26 +26764,6 @@
     "upd": "2026-11-08"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Baby Steps",
     "platform": "PC",
     "type": "Napisy",
@@ -26840,5 +26820,41 @@
     "opis": "Wildermyth to taktyczna gra RPG studia Worldwalker Games, wydana w 2021 roku na PC i później przeniesiona na konsole. Wyróżnia się ręcznie rysowaną grafiką, która przypomina papierowe wycinanki i ilustrowany komiks.",
     "steam": 763890,
     "upd": "2026-11-21"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Vendetta - Curse of Raven's Cry",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "wogsel",
+    "link": "https://www.nexusmods.com/vendettacurseofravenscry/mods/6",
+    "genre": "RPG",
+    "dodano": "2026-11-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/vendetta-curse-of-raven-s-cry-913db737.webp",
+    "opis": "Vendetta: Curse of Raven's Cry to pirackie RPG akcji z perspektywy trzeciej osoby, stworzone przez polskie studio Reality Pump, twórców serii Two Worlds. Wydał je TopWare w 2015 roku na PC. To poprawiona wersja gry Raven's Cry, która tego samego roku wyszła z mnóstwem błędów. Vendetta naprawiła wiele z nich i trafiła za darmo do posiadaczy oryginału.",
+    "steam": 386280,
+    "upd": "2026-11-02"
   }
 ]

@@ -3256,7 +3256,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   // (2.12) zachęta do konta w „Bezpieczeństwie pliku” – ile otwarć (niezalogowani), kliknięć i nowych kont
   if(PUL.zd){var ZS=function(n,d){var o=PUL.zd[n]||{},r=0;Object.keys(o).forEach(function(k){if(!d||k===d)r+=+o[k]||0});return r};
     h+='<div class="pubar"><i class=ik-shield></i> <b>Zachęta w „Bezpieczeństwie pliku”</b> <span>(od 2 grudnia)</span>: otwarć <b>'+pulN(ZS("tz_otw"))+'</b> → kliknięć „Załóż konto” <b>'+pulN(ZS("tz_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("tz_rej"))+'</b> <span>· dziś: '+ZS("tz_otw",dzis)+' → '+ZS("tz_klik",dzis)+' → '+ZS("tz_rej",dzis)+'</span></div>';
-    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” po kliknięciu Pobierz</b> <span>(od 3 grudnia)</span>: pokazań <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>'}
+    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” pod listą spolszczeń</b> <span>(od 3 grudnia; pierwsze 25 pokazań to stara ramka po „Pobierz”)</span>: pokazań <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>'}
   // dziś + mapa godzin
   var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
   var T=PUL.teraz,tn=T?+T.razem||0:null,

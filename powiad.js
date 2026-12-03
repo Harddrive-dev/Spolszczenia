@@ -20,6 +20,8 @@
     ".hdf{display:block;padding:12px;text-align:center;font-weight:700;color:var(--accent,#f08a24);border-top:1px solid var(--line,#333);text-decoration:none}.hdf:hover{background:color-mix(in srgb,var(--accent,#f08a24) 9%,transparent)}"+
     ".hde{padding:18px 16px;opacity:.75;border-top:1px solid var(--line,#333)}.hdsk{height:52px;margin:8px 16px;border-radius:10px;background:rgba(127,127,127,.12)}"+
     ".hic.on{border-color:var(--accent,#f08a24);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#f08a24) 22%,transparent)}"+
+    ".hdd{animation:hddin .22s ease-out;transform-origin:top right}@keyframes hddin{from{transform:translateY(-14px);opacity:0}}"+
+    "@media (prefers-reduced-motion:reduce){.hdd{animation:none}}"+
     "@media(max-width:600px){.hdd{width:auto;max-height:72vh}}";
   var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
 

@@ -26505,6 +26505,27 @@
     ]
   },
   {
+    "game": "Idol of Fear",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Cinderveil93425",
+    "link": "https://www.nexusmods.com/idoloffear/mods/6",
+    "genre": "RPG",
+    "dodano": "2026-10-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/idol-of-fear-0afa55f3.webp",
+    "opis": "Idol of Fear to niezależna, mroczna gra survival horror RPG w realiach średniowiecznego dark fantasy, stworzona na silniku RPG Maker przez tajlandzkiego dewelopera o pseudonimie Suspain. Produkcja zadebiutowała w czerwcu 2025 roku na PC (platforma itch.io) w modelu name your own price (darmowa z możliwością dobrowolnego wsparcia twórcy).",
+    "upd": "2026-10-10",
+    "linki": [
+      {
+        "t": "Ko-fi",
+        "u": "https://ko-fi.com/abysscosplay"
+      }
+    ]
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -26525,24 +26546,19 @@
     }
   },
   {
-    "game": "Idol of Fear",
+    "game": "Utawarerumono: Past and Present Rediscovered",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1",
-    "author": "Cinderveil93425",
-    "link": "https://www.nexusmods.com/idoloffear/mods/6",
+    "ver": "1.0",
+    "author": "vveasel",
+    "link": "https://www.nexusmods.com/utawarerumonopastandpresentrediscovered/mods/1",
     "genre": "RPG",
-    "dodano": "2026-10-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/idol-of-fear-0afa55f3.webp",
-    "opis": "Idol of Fear to niezależna, mroczna gra survival horror RPG w realiach średniowiecznego dark fantasy, stworzona na silniku RPG Maker przez tajlandzkiego dewelopera o pseudonimie Suspain. Produkcja zadebiutowała w czerwcu 2025 roku na PC (platforma itch.io) w modelu name your own price (darmowa z możliwością dobrowolnego wsparcia twórcy).",
-    "upd": "2026-10-10",
-    "linki": [
-      {
-        "t": "Ko-fi",
-        "u": "https://ko-fi.com/abysscosplay"
-      }
-    ]
+    "dodano": "2026-11-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/utawarerumono-past-and-present-rediscovered-d9357220.webp",
+    "opis": "Utawarerumono: Past and Present Rediscovered (jap. Utawarerumono: Shiro e no Michishirube) to japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studio Aquaplus i wydana w maju 2026 roku. Produkcja stanowi bezpośrednią kontynuację gry Monochrome Mobius: Rights and Wrongs Forgotten oraz zwieńczenie wieloletniej sagi Utawarerumono.",
+    "steam": 4264260,
+    "upd": "2026-11-23"
   }
 ]

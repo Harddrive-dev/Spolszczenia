@@ -26189,6 +26189,24 @@
     "upd": "2026-12-02"
   },
   {
+    "game": "Final Fantasy Resonance",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Neaniver",
+    "link": "https://www.nexusmods.com/finalfantasyresonance/mods/230",
+    "genre": "RPG",
+    "dodano": "2026-10-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-resonance-pc-fc7399a2.webp",
+    "opis": "Final Fantasy Resonance to klasyczna japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studia Square Enix i Lancarse. Produkcja zadebiutowała w październiku 2026 roku jako pierwsza odsłona serii Final Fantasy zrealizowana w charakterystycznej oprawie HD-2D (znanej m.in. z serii Octopath Traveler).",
+    "steam": 3259780,
+    "upd": "2026-10-29",
+    "id": "final-fantasy-resonance-pc",
+    "osobna": true
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -26209,21 +26227,53 @@
     }
   },
   {
-    "game": "Final Fantasy Resonance",
-    "platform": "PC",
+    "game": "Dark Souls Remastered",
+    "platform": "Nintendo Switch",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1",
-    "author": "Neaniver",
-    "link": "https://www.nexusmods.com/finalfantasyresonance/mods/230",
+    "ver": "1.0",
+    "author": "MasaGratoR",
+    "link": "https://www.nexusmods.com/darksoulsremastered/mods/109",
     "genre": "RPG",
-    "dodano": "2026-10-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-resonance-pc-fc7399a2.webp",
-    "opis": "Final Fantasy Resonance to klasyczna japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studia Square Enix i Lancarse. Produkcja zadebiutowała w październiku 2026 roku jako pierwsza odsłona serii Final Fantasy zrealizowana w charakterystycznej oprawie HD-2D (znanej m.in. z serii Octopath Traveler).",
-    "steam": 3259780,
-    "upd": "2026-10-29",
-    "id": "final-fantasy-resonance-pc",
-    "osobna": true
+    "dodano": "2018-12-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/dark-souls-remastered-5e804296.webp",
+    "opis": "Dark Souls: Remastered to odświeżona edycja kultowej gry akcji RPG z elementami dark fantasy, pierwotnie stworzonej przez japońskie studio FromSoftware w 2011 roku. Remaster zadebiutował w maju 2018 roku (za odświeżenie odpowiadało polskie studio QLOC, a na Nintendo Switch – Virtuos) i zdefiniował cały podgatunek gier znany dziś jako soulslike.",
+    "upd": "2018-12-17",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/horkrux/DeS-BNDBuild"
+      },
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/3nWfp6"
+      }
+    ]
+  },
+  {
+    "game": "Demon's Souls",
+    "platform": "Sony PS3",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.2",
+    "author": "Boczekek",
+    "link": "https://www.nexusmods.com/demonssouls/mods/103",
+    "genre": "RPG",
+    "dodano": "2026-02-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/demon-s-souls-455c99e5.webp",
+    "opis": "Demon's Souls to mroczna gra akcji RPG w klimacie dark fantasy, stworzona przez japońskie studio FromSoftware w 2009 roku wyłącznie na konsolę PlayStation 3. Tytuł jest bezpośrednim protoplastą serii Dark Souls i zapoczątkował cały podgatunek gier typu soulslike. W listopadzie 2020 roku ukazał się pełnoprawny remake gry przygotowany przez studio Bluepoint Games na PlayStation 5.",
+    "upd": "2026-02-27",
+    "linki": [
+      {
+        "t": "Ko-fi",
+        "u": "https://ko-fi.com/boczekek"
+      },
+      {
+        "t": "X",
+        "u": "https://x.com/Boczekek"
+      }
+    ]
   }
 ]

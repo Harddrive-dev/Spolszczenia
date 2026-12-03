@@ -868,6 +868,23 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 @media(max-width:600px){.hic{width:36px;height:36px}.hic svg{width:18px;height:18px}.hicons{gap:4px}}
 @media(max-width:380px){.hic{width:32px;height:32px}.hic svg{width:16px;height:16px}.hbar h1,.hbar .lh{font-size:19px!important}}
 @media(max-width:480px){.hbar .uchip:has(.hic) .sbtn{display:none}} /* telefon: „Moje gry ze Steam” zostaje w menu pod nickiem */
+/* (3.12) Wiadomości na profilu: „+” (Zdjęcie / Emoji), podgląd zdjęcia, zdjęcie w rozmowie – jak czat w Tawernie */
+.wmplw{display:inline-flex;gap:2px;flex:none}
+.wmik{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--accent);cursor:pointer;transition:background-color .15s}
+.wmik:hover,.wmik:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);outline:0}
+.wmprev{position:relative;display:inline-block;margin:0 0 8px}
+.wmprev img{display:block;max-width:150px;max-height:110px;border-radius:12px;border:1px solid var(--line)}
+.wmprev button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:12px;line-height:1}
+.wmprev button:hover{border-color:var(--accent)}
+.wmbi{display:table;margin-bottom:3px;border-radius:14px;overflow:hidden;border:1px solid var(--line);transition:border-color .15s}
+.wmb.ja .wmbi{margin-left:auto}.wmbi:hover{border-color:var(--accent)}
+.wmbi img{display:block;max-width:280px;max-height:300px;width:auto;height:auto}
+@media(max-width:600px){.wmbi img{max-width:220px}}
+.wmemop{position:absolute;z-index:200;max-width:calc(100vw - 16px);max-height:300px;overflow:auto;box-sizing:border-box;padding:8px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);overscroll-behavior:contain}
+.wmemoh{margin:0 -10px;padding:6px 12px 4px;font-size:12px;font-weight:700;color:var(--muted)}
+.wmemog{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-bottom:4px}
+.wmemog button{border:0;background:none;border-radius:10px;font-size:22px;line-height:1;padding:6px 0;cursor:pointer;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.wmemog button:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 </style>
 <script>
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
@@ -2870,13 +2887,42 @@ function wmMsgsHtml(){var M=WM.msgs;if(!M)return '<p class="msg"><span class="sp
   var out=WM.more?'<button type="button" class="pfmore" data-wm="starsze">Pokaż starsze wiadomości</button>':'',dz="";
   M.forEach(function(m,i){var dd=new Date(m.created_at).toDateString();if(dd!==dz){dz=dd;out+='<div class="wmdz"><span>'+esc(pfDzien(m.created_at))+'</span></div>'}
     var last=m.ode_mnie&&!M.slice(i+1).some(function(x){return x.ode_mnie});
-    out+='<div class="wmb'+(m.ode_mnie?' ja':'')+'"><div class="wmbt">'+esc(m.tresc)+'</div><small>'+esc(new Date(m.created_at).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}))+(last?(m.przeczytana?' · ✓✓ przeczytana':' · ✓ wysłana'):'')+'</small></div>'});
+    out+='<div class="wmb'+(m.ode_mnie?' ja':'')+'">'+(m.zdjecie?'<a class="wmbi" href="'+esc(m.zdjecie)+'" target="_blank" rel="noopener"><img src="'+esc(m.zdjecie)+'" alt="Zdjęcie" loading="lazy" referrerpolicy="no-referrer"></a>':'')+(m.zdjecie&&m.tresc==="📷 Zdjęcie"?'':'<div class="wmbt">'+esc(m.tresc)+'</div>')+'<small>'+esc(new Date(m.created_at).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}))+(last?(m.przeczytana?' · ✓✓ przeczytana':' · ✓ wysłana'):'')+'</small></div>'});
   return out}
+// (3.12) zdjęcia i emoji w Wiadomościach na profilu – te same ikonki, emoji i przygotowanie zdjęcia co w Tawernie (tawerna.js)
+var WM_IK={img:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',emo:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg>'};
+var EMO=[["Buźki","😀 😁 😂 🤣 😅 😊 🙂 😉 😍 🥰 😎 🤩 🥳 😜 🤪 🤔 🤨 😏 😒 🙄 😬 😮 😱 😳 🥺 😢 😭 😤 😡 🤬 🤯 😴 🤢 🥶 🥵 🤡 💀 👻 🤖 👽"],
+  ["Gesty","👍 👎 👏 🙌 🙏 👋 🤝 ✌️ 🤞 👌 🤙 💪 👀 🫡 🤷 🤦 ✍️ 👉"],
+  ["Gry","🎮 🕹️ 👾 🏆 🥇 🎯 🎲 🧩 ⚔️ 🛡️ 🏹 🗡️ 💣 🧙 🧟 🐉 🏰 🗺️ 🚀 🏎️ ⚽ 💰 💎 🍄"],
+  ["Inne","❤️ 🧡 💔 🔥 💯 ✨ ⭐ 🎉 ✅ ❌ ⚠️ ❓ ❗ 💡 🐛 🔧 ⚙️ 💾 📦 📸 🎬 💬 📝 ⏳ 🇵🇱 🍺 🍕 ☕"]];
+function imgPrep(f){return new Promise(function(ok,no){if(!/^image\/(jpeg|png|webp)$/i.test(f.type||""))return no(new Error("„"+f.name+"” – wybierz JPG, PNG albo WebP."));if(f.size>25*1024*1024)return no(new Error("„"+f.name+"” jest za duże (najwyżej 25 MB)."));
+  (window.createImageBitmap?createImageBitmap(f):Promise.reject()).then(function(bm){var w=bm.width,h=bm.height,M=1600,k=Math.min(1,M/Math.max(w,h)),src=bm;
+    // zmniejszanie po połowie = ostrzejsze zdjęcie
+    while(Math.max(w,h)*k<Math.max(w,h)/2&&Math.max(w,h)>M*2){var c0=document.createElement("canvas");w=Math.round(w/2);h=Math.round(h/2);c0.width=w;c0.height=h;var x0=c0.getContext("2d");x0.imageSmoothingQuality="high";x0.drawImage(src,0,0,w,h);src=c0;k=Math.min(1,M/Math.max(w,h))}
+    var W=Math.round(w*k),H=Math.round(h*k),cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,W,H);if(bm.close)bm.close();
+    var typ="image/webp",u=cv.toDataURL(typ,.82);
+    if(u.indexOf("data:image/webp")!==0){var j=document.createElement("canvas");j.width=W;j.height=H;var y=j.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,W,H);y.drawImage(cv,0,0);typ="image/jpeg";u=j.toDataURL(typ,.85)}   // starsze Safari bez WebP
+    var dane=u.split(",")[1];ok({typ:typ,dane:dane,src:u,kb:Math.max(1,Math.round(dane.length*3/4/1024)),w:W,h:H})},function(){no(new Error("Nie udało się odczytać „"+f.name+"”."))})})}
+function wmFoto(f){if(!f)return;WM.err="";imgPrep(f).then(function(x){WM.img=x;renderProf();var t=$("wmtxt");if(t)t.focus()},function(er){WM.err=er.message;renderProf()})}
+function wmEmoClose(){var p=document.querySelector(".wmemop");if(p)p.remove()}
+function wmEmoOpen(btn){wmEmoClose();var p=document.createElement("div");p.className="wmemop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Emoji");
+  p.innerHTML=EMO.map(function(x){return '<div class="wmemoh">'+x[0]+'</div><div class="wmemog">'+x[1].split(" ").map(function(e){return '<button type="button" data-emo="'+e+'" aria-label="'+e+'">'+e+'</button>'}).join("")+'</div>'}).join("");
+  p.style.width=Math.min(332,document.documentElement.clientWidth-16)+"px";document.body.appendChild(p);
+  var r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(8,Math.min(r.left-8,document.documentElement.clientWidth-w-8)),y=r.top-h-6;if(y<8)y=r.bottom+6;
+  p.style.left=(x+window.pageXOffset)+"px";p.style.top=(y+window.pageYOffset)+"px";
+  p.addEventListener("mousedown",function(e){e.preventDefault()});
+  p.addEventListener("click",function(e){var b=e.target.closest("[data-emo]"),t=$("wmtxt");if(!b||!t)return;var em=b.getAttribute("data-emo"),a=t.selectionStart,c=t.selectionEnd,v=t.value;if(a==null)a=c=v.length;if(v.length-(c-a)+em.length>2000)return;
+    t.value=v.slice(0,a)+em+v.slice(c);t.focus();t.setSelectionRange(a+em.length,a+em.length);if(t.oninput)t.oninput()})}
+document.addEventListener("mousedown",function(e){if(!(e.target.closest&&e.target.closest(".wmemop,.wmplus")))wmEmoClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")wmEmoClose()});
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="wmfile"){var f=t.files&&t.files[0];t.value="";wmFoto(f)}});
+document.addEventListener("paste",function(e){var t=e.target;if(!t||t.id!=="wmtxt"||!e.clipboardData)return;var f=[].slice.call(e.clipboardData.files||[]).filter(function(x){return /^image\//.test(x.type)})[0];if(!f)return;e.preventDefault();wmFoto(f.name&&f.name!=="image.png"?f:new File([f],"zrzut."+((f.type.split("/")[1])||"png"),{type:f.type}))});
 function wmFormHtml(){var st=WM.st,p=WM.p||{};if(!st)return '';
   var info={zablokowany:"Zablokowałeś tę osobę – nie możesz do niej pisać, a jej wiadomości do Ciebie nie przychodzą.",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",poziom:"Wiadomości możesz wysyłać od 2 poziomu konta. Zdobywaj punkty: głosuj na grę tygodnia, oceniaj spolszczenia i komentuj!",limit:"Wysłałeś dziś już 50 wiadomości. Wróć jutro!"}[st.powod];
   if(!st.moge)return '<div class="wmform"><p class="msg wminfo">'+esc(info||"Nie możesz teraz pisać do tej osoby.")+'</p></div>';
-  return '<div class="wmform"><textarea class="t" id="wmtxt" maxlength="2000" placeholder="Napisz wiadomość do '+esc(p.nick||"tej osoby")+'…'+(matchMedia("(pointer:fine)").matches?' (Ctrl+Enter wysyła)':'')+'">'+esc(WM.draft||"")+'</textarea>'+
-    '<div class="wmfb"><small id="wmcnt">'+(WM.draft||"").length+' / 2000'+(st.zostalo!=null?' · zostało dziś: '+st.zostalo:'')+'</small><span class="msg err" id="wmerr">'+esc(WM.err||"")+'</span><button class="btn on" type="button" data-wm="wyslij"'+(WM.busy?' disabled':'')+'>'+(WM.busy?"Wysyłanie…":"Wyślij ➤")+'</button></div></div>'}
+  // (3.12) ikonki Zdjęcie / Emoji pod polem (jak przy pisaniu wpisu w Tawernie); wybrane zdjęcie czeka nad polem i idzie razem z wiadomością
+  return '<div class="wmform">'+(WM.img?'<div class="wmprev"><img src="'+WM.img.src+'" alt="Zdjęcie do wysłania"><button type="button" data-wm="imgx" aria-label="Usuń zdjęcie">✕</button></div>':'')+'<input type="file" id="wmfile" accept="image/jpeg,image/png,image/webp" hidden><textarea class="t" id="wmtxt" maxlength="2000" placeholder="Napisz wiadomość do '+esc(p.nick||"tej osoby")+'…'+(matchMedia("(pointer:fine)").matches?' (Ctrl+Enter wysyła)':'')+'">'+esc(WM.draft||"")+'</textarea>'+
+    '<div class="wmfb"><span class="wmplw"><button type="button" class="wmik" data-wm="foto" title="Zdjęcie" aria-label="Dodaj zdjęcie">'+WM_IK.img+'</button><button type="button" class="wmik wmplus" data-wm="emoji" title="Emoji" aria-label="Emoji">'+WM_IK.emo+'</button></span><small id="wmcnt">'+(WM.draft||"").length+' / 2000'+(st.zostalo!=null?' · zostało dziś: '+st.zostalo:'')+'</small><span class="msg err" id="wmerr">'+esc(WM.err||"")+'</span><button class="btn on" type="button" data-wm="wyslij"'+(WM.busy?' disabled':'')+'>'+(WM.busy?"Wysyłanie…":"Wyślij ➤")+'</button></div></div>'}
 // zdjęcie rozmówcy: z listy rozmów (funkcja avatar_konta – uwzględnia własne zdjęcie z „awatary”), a nie z funkcji „profil” (ta zwraca zdjęcie z konta)
 function wmAvZ(p){var k=AWK[WM.z];if(typeof k==="string")return k;var la=(WM.list||[]).filter(function(r){return r.z_kim===WM.z})[0];return la?(la.avatar||""):(p.avatar||"")}
 function wmChatHtml(d){if(!WM.z)return '<div class="wmempty"><b>✉️</b><p>Wybierz rozmowę z listy.</p><p class="msg">Aby napisać do kogoś nowego, wejdź na jego profil i kliknij „✉️ Napisz wiadomość”.</p></div>';
@@ -2908,13 +2954,20 @@ async function wmLoad(pelne){if(!CM||!me())return;var z=WM.z,t=PRF.t;if(pelne){W
     wmC({list:WM.list})
   }catch(e){}
   if(pelne)renderProf();else wmRys()}
-async function wmWyslij(){var t=$("wmtxt");if(!t||WM.busy)return;var tx=t.value.trim();if(!tx){WM.err="Wiadomość jest pusta.";wmRys();renderProf();return}
+async function wmWyslij(){var t=$("wmtxt");if(!t||WM.busy)return;var tx=t.value.trim(),img=WM.img;if(!tx&&!img){WM.err="Wiadomość jest pusta.";wmRys();renderProf();return}
   WM.busy=true;WM.err="";WM.draft=t.value;renderProf();
-  try{var r=await sb.rpc("wyslij_wiadomosc",{p_do:WM.z,p_tresc:tx});if(r.error)throw r.error;WM.draft="";if(WM.st&&WM.st.zostalo!=null)WM.st.zostalo=Math.max(0,WM.st.zostalo-1)}
+  try{var url=null;
+    if(img){var w=await sb.functions.invoke("tawerna-zdjecie",{body:{action:"wgraj",cel:"czat",typ:img.typ,dane:img.dane}});
+      if(w.error){var j={};try{j=await w.error.context.json()}catch(e0){}throw new Error(j&&j.error||"Nie udało się wysłać zdjęcia.")}
+      if(!w.data||!w.data.url)throw new Error(w.data&&w.data.error||"Nie udało się wysłać zdjęcia.");url=w.data.url}
+    var r=await sb.rpc("wyslij_wiadomosc",url?{p_do:WM.z,p_tresc:tx,p_zdjecie:url}:{p_do:WM.z,p_tresc:tx});if(r.error)throw r.error;WM.draft="";WM.img=null;if(WM.st&&WM.st.zostalo!=null)WM.st.zostalo=Math.max(0,WM.st.zostalo-1)}
   catch(e){WM.err=plErr(e.message||"Nie udało się wysłać.")}
   WM.busy=false;await wmLoad(false);renderProf();var n=$("wmtxt");if(n)n.focus()}
 async function wmAkcja(b){var a=b.getAttribute("data-wm");
   if(a==="wyslij")return wmWyslij();
+  if(a==="foto"){var fi=$("wmfile");if(fi)fi.click();return}
+  if(a==="emoji"){if(document.querySelector(".wmemop"))wmEmoClose();else wmEmoOpen(b);return}
+  if(a==="imgx"){if(!WM.busy){WM.img=null;renderProf()}return}
   if(a==="starsze"&&WM.msgs&&WM.msgs.length){b.disabled=true;var r=await sb.rpc("rozmowa",{p_z:WM.z,p_przed:WM.msgs[0].id,p_ile:50});if(!r.error){var st=(r.data||[]).slice().reverse();WM.more=(r.data||[]).length>=50;var m=$("wmmsgs"),h0=m?m.scrollHeight:0;WM.msgs=st.concat(WM.msgs);WM.trzymaj=true;wmRys();m=$("wmmsgs");if(m)m.scrollTop=m.scrollHeight-h0}return}
   if(a==="blok"){var zb=!(WM.st&&WM.st.zablokowany);b.disabled=true;var r2=await sb.rpc("zablokuj",{p_kogo:WM.z,p_tak:zb});if(!r2.error){var s2=await sb.rpc("wiadomosc_status",{p_do:WM.z});if(!s2.error)WM.st=s2.data;await wmLoad(false)}renderProf();return}
   if(a==="usun"){if(!WM.usun){WM.usun=1;renderProf();setTimeout(function(){if(WM.usun){WM.usun=0;if(onProf&&PRF.sub==="wiadomosci")renderProf()}},4000);return}

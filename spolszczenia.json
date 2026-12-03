@@ -26750,7 +26750,12 @@
     "dodano": "2022-09-06",
     "img": "https://cdn.grypopolsku.pl/okladki/elegos-3dfd555d.webp",
     "opis": "Elegos to niezależna gra fabularna z widokiem z pierwszej osoby (first-person RPG / otwarty świat) tworzona przez brytyjskie studio Perpetual Games we współpracy z serwisem Nexus Mods. Projekt zapowiedziano w 2021 roku i testowano w zamkniętej fazie alfa w 2022 roku, jednak w kwietniu 2023 roku twórcy poinformowali o zakończeniu prac nad grą.",
-    "upd": "2022-09-06"
+    "upd": "2022-09-06",
+    "genre": "RPG",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "Retro Rewind - Video Store Simulator",
@@ -27689,26 +27694,6 @@
     "upd": "2022-05-22"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "The Long Drive",
     "platform": "PC",
     "type": "Napisy",
@@ -27767,5 +27752,25 @@
     "opis": "Poppy Playtime to epizodyczny horror z perspektywy pierwszej osoby, stworzony przez amerykańskie studio Mob Entertainment. Rozdziały ukazywały się kolejno: rozdział 1 (A Tight Squeeze) 12 października 2021 roku, rozdział 2 (Fly in a Web) 5 maja 2022 roku, rozdział 3 (Deep Sleep) 30 stycznia 2024 roku i rozdział 4 (Safe Haven) 30 stycznia 2025 roku. Rozdział 5 trafił na PC 18 lutego 2026 roku, a na PlayStation, Xboksa i Switcha 27 maja. Pierwszy rozdział jest darmowy, a kolejne kupuje się osobno.",
     "steam": 1721470,
     "upd": "2026-08-02"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
   }
 ]

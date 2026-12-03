@@ -523,3 +523,23 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twlkt b{font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .twlkt span{color:var(--muted);font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .twlkr{margin:6px 0 0}
+
+/* (3.12) czat: „+” z menu (Zdjęcie / Emoji), podgląd zdjęcia przed wysłaniem, zdjęcie w rozmowie */
+.twczf{position:relative}
+.twczrow{display:flex;align-items:flex-end;gap:8px}.twczrow .twczin{flex:1;min-width:0}
+.twczplus{flex:none;width:40px;height:40px;margin-bottom:2px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:border-color .15s}
+.twczplus:hover,.twczplus.on{border-color:var(--accent)}
+.twczmenu{position:absolute;left:12px;bottom:calc(100% - 4px);min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.45);padding:6px;z-index:5;animation:twczmn .16s ease-out}
+@keyframes twczmn{from{transform:translateY(10px);opacity:0}}
+.twczmenu button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;color:var(--text);font:inherit;font-weight:600;border-radius:10px;cursor:pointer;text-align:left}
+.twczmenu button svg{flex:none;color:var(--accent)}
+.twczmenu button:hover,.twczmenu button:focus-visible{background:color-mix(in srgb,var(--accent) 12%,transparent);outline:0}
+.twczprev{position:relative;display:inline-block;margin:0 0 8px 48px}
+.twczprev img{display:block;max-width:140px;max-height:110px;border-radius:12px;border:1px solid var(--line)}
+.twczprev button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:12px;line-height:1}
+.twczprev button:hover{border-color:var(--accent)}
+.twczprev span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font-size:12px;border-radius:12px}
+.twczmi{display:block;margin-bottom:2px;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:border-color .15s}
+.twczmi:hover{border-color:var(--accent)}
+.twczmi img{display:block;max-width:230px;max-height:260px;width:auto;height:auto}
+@media (prefers-reduced-motion:reduce){.twczmenu{animation:none}}

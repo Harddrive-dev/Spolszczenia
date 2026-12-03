@@ -384,7 +384,7 @@ document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&
 function emoRecent(){try{return JSON.parse(localStorage.getItem("tw.emo")||"[]").slice(0,16)}catch(e){return []}}
 function emoClose(){var p=document.querySelector(".twemop");if(p)p.remove();document.querySelectorAll(".twemo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-expanded","false")})}
 function emoOpen(btn){if(document.querySelector(".twemop")){var was=document.querySelector(".twemo.on")===btn;emoClose();if(was)return}
-  var box=btn.closest("#twbox,.twrf,[id^=rf-],[data-tx]");if(box&&box.id==="twbox")compOpen();
+  var box=btn.closest("#twbox,.twrf,[id^=rf-],[data-tx],.twczf");if(box&&box.id==="twbox")compOpen();
   var t=EMOT&&box&&box.contains(EMOT)?EMOT:box&&(box.querySelector("textarea")||box.querySelector("input"));if(!t)return;EMOT=t;
   var rec=emoRecent(),sec=(rec.length?[["Ostatnio używane",rec.join(" ")]]:[]).concat(EMO);
   var p=document.createElement("div");p.className="twemop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Emoji");
@@ -718,6 +718,7 @@ document.addEventListener("paste",function(e){var t=e.target;if(!t||!t.closest)r
   if(!pl.length)pl=[].slice.call(cd.items||[]).filter(function(i){return i.kind==="file"&&/^image\//.test(i.type)}).map(function(i){return i.getAsFile()}).filter(Boolean);
   if(!pl.length)return;
   pl=pl.map(function(f,i){return f.name&&f.name!=="image.png"?f:new File([f],"zrzut-"+(i+1)+"."+((f.type.split("/")[1])||"png"),{type:f.type})});
+  if(t.id==="twczt"){e.preventDefault();czFoto(pl[0]);return}   // (3.12) zdjęcie wklejone w czacie
   var rb=t.closest(".twrfx");if(rb&&rb._add){e.preventDefault();rb._add(pl);return}
   if(t.closest("#twbox")){e.preventDefault();compOpen();imgsAdd(pl)}});
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim(),im=box._imgs||[];
@@ -861,7 +862,7 @@ document.addEventListener("gp-auth",onAuth);
 // ↗ otwiera pełną stronę wiadomości, okienko pamięta, czy było otwarte (w tej karcie). Na telefonie – cały ekran.
 // Te same funkcje co zakładka WIADOMOŚCI: moje_rozmowy, rozmowa, wyslij_wiadomosc, wiadomosc_status, przeczytaj_rozmowe, wiadomosci_nowe.
 // Pamięć „wm.c” wspólna ze stroną główną (kasowana po wylogowaniu). Blokowanie i usuwanie rozmów – na pełnej stronie wiadomości.
-function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,avz:undefined,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null}}
+function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,avz:undefined,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null,img:null,menu:false}}
 var CZ=czPusty();
 function czC(v){var u=me();if(!u)return null;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(!c||c.uid!==u.id)c={uid:u.id,list:null,conv:{}};if(v===undefined)return c;
   if(v.list)c.list=v.list;if(v.z){c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
@@ -905,14 +906,21 @@ function czWiad(){var M=CZ.msgs;if(!M)return '<p class="twczinf">Wczytywanie roz
   var out="",pt=0,pk=null,ostJa=-1;M.forEach(function(m,i){if(m.ode_mnie)ostJa=i});
   M.forEach(function(m,i){var t=new Date(m.created_at).getTime(),nowyBlok=!pt||t-pt>30*60000;if(nowyBlok)out+='<div class="twczdz">'+esc(czSep(m.created_at))+'</div>';
     var ciag=!nowyBlok&&pk===m.ode_mnie,dalej=M[i+1]&&M[i+1].ode_mnie===m.ode_mnie&&new Date(M[i+1].created_at).getTime()-t<=30*60000;
-    out+='<div class="twczm'+(m.ode_mnie?' ja':'')+(ciag?' ciag':'')+(dalej?' dalej':'')+'" title="'+esc(new Date(m.created_at).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}))+'"><div class="twczmt">'+esc(m.tresc)+'</div>'+
+    out+='<div class="twczm'+(m.ode_mnie?' ja':'')+(ciag?' ciag':'')+(dalej?' dalej':'')+'" title="'+esc(new Date(m.created_at).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}))+'">'+(m.zdjecie?'<a class="twczmi" href="'+esc(m.zdjecie)+'" target="_blank" rel="noopener"><img src="'+esc(m.zdjecie)+'" alt="Zdjęcie" loading="lazy" referrerpolicy="no-referrer"></a>':'')+(m.zdjecie&&m.tresc==="📷 Zdjęcie"?'':'<div class="twczmt">'+esc(m.tresc)+'</div>')+
       (i===ostJa?'<small>'+(m.przeczytana?'Przeczytane':'Wysłane')+'</small>':'')+'</div>';pt=t;pk=m.ode_mnie});return out}
 function czForm(){var st=CZ.st,p=CZ.p||{};if(!st)return '<div class="twczf"></div>';
   var info={zablokowany:"Zablokowałeś tę osobę. Odblokujesz ją na pełnej stronie wiadomości (↗).",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",poziom:"Wiadomości możesz wysyłać od 2 poziomu konta. Zdobywaj punkty: głosuj na grę tygodnia, oceniaj spolszczenia, pisz w Tawernie!",limit:"Wysłałeś dziś już 50 wiadomości. Wróć jutro!",ja:"To Ty 🙂"}[st.powod];
   if(!st.moge)return '<div class="twczf"><p class="twczinf">'+esc(info||"Nie możesz teraz pisać do tej osoby.")+'</p></div>';
   var d=CZ.draft[CZ.z]||"";
-  return '<div class="twczf"><div class="twczin"><textarea id="twczt" class="twczt" rows="1" maxlength="2000" placeholder="Napisz wiadomość" aria-label="Wiadomość do '+esc(p.nick||"tej osoby")+'">'+esc(d)+'</textarea>'+
-    '<button type="button" class="twczw" data-cz="wyslij" aria-label="Wyślij"'+(d.trim()?'':' hidden')+(CZ.busy?' disabled':'')+'><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div>'+(CZ.err?'<p class="twczerr">'+esc(CZ.err)+'</p>':'')+'</div>'}
+  // (3.12) „+” obok pola: menu „Zdjęcie” / „Emoji”; wybrane zdjęcie czeka nad polem, idzie razem z wiadomością (tekst nie jest wtedy wymagany)
+  var img=CZ.img;
+  return '<div class="twczf">'+(img?'<div class="twczprev"><img src="'+img.src+'" alt="Zdjęcie do wysłania"><button type="button" data-cz="imgx" aria-label="Usuń zdjęcie">✕</button>'+(CZ.busy?'<span>Wysyłam…</span>':'')+'</div>':'')+
+    (CZ.menu?'<div class="twczmenu" role="menu"><button type="button" role="menuitem" data-cz="foto">'+CI.img+' Zdjęcie</button><button type="button" role="menuitem" data-cz="emoji">'+CI.emo+' Emoji</button></div>':'')+
+    '<div class="twczrow"><button type="button" class="twczplus'+(CZ.menu?' on':'')+'" data-cz="plus" aria-label="Dodaj zdjęcie albo emoji" aria-haspopup="true" aria-expanded="'+(CZ.menu?"true":"false")+'">+</button>'+
+    '<div class="twczin"><textarea id="twczt" class="twczt" rows="1" maxlength="2000" placeholder="Napisz wiadomość" aria-label="Wiadomość do '+esc(p.nick||"tej osoby")+'">'+esc(d)+'</textarea>'+
+    '<button type="button" class="twczw" data-cz="wyslij" aria-label="Wyślij"'+(d.trim()||img?'':' hidden')+(CZ.busy?' disabled':'')+'><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></div>'+
+    '<input type="file" id="twczfile" accept="image/jpeg,image/png,image/webp" hidden>'+(CZ.err?'<p class="twczerr">'+esc(CZ.err)+'</p>':'')+'</div>'}
+function czFoto(f){if(!f)return;CZ.err="";imgPrep(f).then(function(x){CZ.img=x;czRys();var t=$("twczt");if(t)t.focus()},function(er){CZ.err=er.message;czRys()})}
 function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(CZ.list||[]).filter(function(r){return r.z_kim===z})[0]||null;
   var fq=document.activeElement&&(document.activeElement.id==="twczq"||document.activeElement.id==="twczq2")?document.activeElement.id:null;
   if(CZ.nowa){pn.innerHTML=czHd('<button type="button" class="twczi" data-cz="lista" aria-label="Wróć">'+czIk("wstecz",20)+'</button>','<b>Nowa rozmowa</b>','')+czNowaHtml();
@@ -936,17 +944,22 @@ function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;
       if(nr){sb.rpc("przeczytaj_rozmowe",{p_z:z}).then(function(){czNowe();if(G.liczniki)G.liczniki()},function(){});(CZ.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0})}
       czC({z:z,msgs:CZ.msgs,p:CZ.p,st:CZ.st})}
     czC({list:CZ.list});if(JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz])!==zm)czRys()},function(){})}   // przerysowanie tylko przy zmianie
-function czWyslij(){var t=$("twczt");if(!t||CZ.busy)return;var tx=t.value.trim(),z=CZ.z;if(!tx)return;
-  CZ.busy=true;CZ.err="";CZ.draft[z]=t.value;
-  sb.rpc("wyslij_wiadomosc",{p_do:z,p_tresc:tx}).then(function(r){CZ.busy=false;if(r.error){CZ.err=plErr(r.error);czRys();return}
-    CZ.draft[z]="";if(CZ.st&&CZ.st.zostalo!=null)CZ.st.zostalo=Math.max(0,CZ.st.zostalo-1);
-    CZ.msgs=(CZ.msgs||[]).concat([{id:r.data,ode_mnie:true,tresc:tx,created_at:new Date().toISOString(),przeczytana:false}]);czRys(true);czLaduj(false)},function(e){CZ.busy=false;CZ.err=plErr(e);czRys()})}
+function czWyslij(){var t=$("twczt");if(!t||CZ.busy)return;var tx=t.value.trim(),z=CZ.z,img=CZ.img;if(!tx&&!img)return;
+  CZ.busy=true;CZ.err="";CZ.menu=false;CZ.draft[z]=t.value;if(img)czRys();
+  (img?sb.functions.invoke("tawerna-zdjecie",{body:{action:"wgraj",cel:"czat",typ:img.typ,dane:img.dane}}).then(function(r){
+      if(r.error)return(r.error.context&&r.error.context.json?r.error.context.json().catch(function(){return{}}):Promise.resolve({})).then(function(j){throw new Error(j&&j.error||r.error.message||"Nie udało się wysłać zdjęcia.")});
+      if(!r.data||!r.data.url)throw new Error(r.data&&r.data.error||"Nie udało się wysłać zdjęcia.");return r.data.url}):Promise.resolve(null))
+  .then(function(url){return sb.rpc("wyslij_wiadomosc",url?{p_do:z,p_tresc:tx,p_zdjecie:url}:{p_do:z,p_tresc:tx}).then(function(r){if(r.error)throw r.error;
+    CZ.busy=false;CZ.draft[z]="";CZ.img=null;if(CZ.st&&CZ.st.zostalo!=null)CZ.st.zostalo=Math.max(0,CZ.st.zostalo-1);
+    CZ.msgs=(CZ.msgs||[]).concat([{id:r.data,ode_mnie:true,tresc:tx||"📷 Zdjęcie",zdjecie:url,created_at:new Date().toISOString(),przeczytana:false}]);czRys(true);czLaduj(false)})})
+  .then(null,function(e){CZ.busy=false;CZ.err=e&&e.code?plErr(e):(e&&e.message)||plErr(e);czRys()})}
 var czNT=null;
 function czSzukajNick(q){CZ.nq=q;CZ.nl=null;clearTimeout(czNT);if(!q.trim()){czRys();return}czRys();
   czNT=setTimeout(function(){sb.rpc("tawerna_nicki",{p_q:q.trim()}).then(function(r){if(CZ.nq!==q)return;var u=me();CZ.nl=(r.data||[]).filter(function(x){return !u||x.nick!==(G.nick?G.nick():"")});czRys()},function(){CZ.nl=[];czRys()})},200)}
 function czDoNicku(n){sb.rpc("profil",{p_klucz:n}).then(function(r){var d=r.data;if(!d||!d.id){toast("Nie udało się otworzyć rozmowy z tą osobą.",1);return}
   CZ.nowa=false;CZ.nq="";CZ.nl=null;CZ.msgs=null;CZ.p=d;CZ.st=null;CZ.avz=undefined;czOtworz(true,d.id)},function(){toast("Nie udało się otworzyć rozmowy.",1)})}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cz]");
+  if(CZ.menu&&!(e.target.closest&&e.target.closest(".twczmenu,.twczplus"))){CZ.menu=false;var mn=document.querySelector("#twczp .twczmenu");if(mn)mn.remove();var pl0=document.querySelector("#twczp .twczplus");if(pl0){pl0.classList.remove("on");pl0.setAttribute("aria-expanded","false")}}
   if(!t){var nap=e.target.closest&&e.target.closest("[data-act=czat]");if(nap){e.preventDefault();CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=undefined;czOtworz(true,nap.getAttribute("data-z"))}
     else if(CZ.open&&e.target.closest&&e.target.closest("#twczp [data-nav]")&&matchMedia("(max-width:760px)").matches)czOtworz(false);return}
   e.preventDefault();var a=t.getAttribute("data-cz");
@@ -955,10 +968,15 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   else if(a==="lista"){CZ.z=null;CZ.nowa=false;CZ.msgs=null;czStan();czRys();czLaduj(false)}
   else if(a==="nowa"){CZ.nowa=true;CZ.z=null;CZ.nq="";CZ.nl=null;czRys(true)}
   else if(a==="wyslij")czWyslij();
+  else if(a==="plus"){CZ.menu=!CZ.menu;emoClose();czRys()}
+  else if(a==="foto"){CZ.menu=false;czRys();var fi=$("twczfile");if(fi)fi.click()}
+  else if(a==="emoji"){CZ.menu=false;czRys();var pb=document.querySelector("#twczp .twczplus");if(pb){emoOpen(pb);pb.classList.remove("on")}}
+  else if(a==="imgx"){if(!CZ.busy){CZ.img=null;czRys()}}
   else if(a.indexOf("nick:")===0)czDoNicku(a.slice(5));
   else if(a.indexOf("z:")===0){CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=undefined;czOtworz(true,a.slice(2))}});
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="twczfile"){var f=t.files&&t.files[0];t.value="";czFoto(f)}});
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;
-  if(t.id==="twczt"){CZ.draft[CZ.z]=t.value;czWys(t);var w=document.querySelector("#twczp .twczw");if(w)w.hidden=!t.value.trim()}
+  if(t.id==="twczt"){CZ.draft[CZ.z]=t.value;czWys(t);var w=document.querySelector("#twczp .twczw");if(w)w.hidden=!t.value.trim()&&!CZ.img}
   else if(t.id==="twczq"){CZ.q=t.value;var l=document.querySelector("#twczp .twczl");if(l)l.innerHTML=czLista()}
   else if(t.id==="twczq2")czSzukajNick(t.value)});
 document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="twczt"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();czWyslij()}

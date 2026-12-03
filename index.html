@@ -2918,7 +2918,7 @@ async function wmAkcja(b){var a=b.getAttribute("data-wm");
   if(a==="starsze"&&WM.msgs&&WM.msgs.length){b.disabled=true;var r=await sb.rpc("rozmowa",{p_z:WM.z,p_przed:WM.msgs[0].id,p_ile:50});if(!r.error){var st=(r.data||[]).slice().reverse();WM.more=(r.data||[]).length>=50;var m=$("wmmsgs"),h0=m?m.scrollHeight:0;WM.msgs=st.concat(WM.msgs);WM.trzymaj=true;wmRys();m=$("wmmsgs");if(m)m.scrollTop=m.scrollHeight-h0}return}
   if(a==="blok"){var zb=!(WM.st&&WM.st.zablokowany);b.disabled=true;var r2=await sb.rpc("zablokuj",{p_kogo:WM.z,p_tak:zb});if(!r2.error){var s2=await sb.rpc("wiadomosc_status",{p_do:WM.z});if(!s2.error)WM.st=s2.data;await wmLoad(false)}renderProf();return}
   if(a==="usun"){if(!WM.usun){WM.usun=1;renderProf();setTimeout(function(){if(WM.usun){WM.usun=0;if(onProf&&PRF.sub==="wiadomosci")renderProf()}},4000);return}
-    WM.usun=0;var r3=await sb.rpc("usun_rozmowe",{p_z:WM.z});if(!r3.error&&PRF.data){loadMsgN();goView(pfUrl(PRF.data,"wiadomosci"))}return}
+    WM.usun=0;var r3=await sb.rpc("usun_rozmowe",{p_z:WM.z});if(!r3.error)sb.functions.invoke("tawerna-zdjecie",{body:{action:"sprzataj"}}).then(function(){},function(){});/* (3.12) zdjęcia z czatu znikają z dysku, gdy rozmowę usunęły obie strony */if(!r3.error&&PRF.data){loadMsgN();goView(pfUrl(PRF.data,"wiadomosci"))}return}
   if(a==="napisz"){if(!me()){return openModal(loginHtml())}if(PRF.data)goView(PHASH+"/"+me().id+"/wiadomosci/"+PRF.data.id);return}
   if(a==="pblok"&&PRF.data){b.disabled=true;var zz=!(PRF.ws&&PRF.ws.zablokowany);var r4=await sb.rpc("zablokuj",{p_kogo:PRF.data.id,p_tak:zz});if(!r4.error){var s4=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(!s4.error)PRF.ws=s4.data}renderProf();return}}
 // Przyciski na cudzym profilu

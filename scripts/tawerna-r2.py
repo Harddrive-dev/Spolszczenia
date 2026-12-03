@@ -1,5 +1,5 @@
 # Sprzątanie zdjęć Tawerny na R2 (folder tawerna/<numer konta>/…).
-# Automat (krok w sync.yml): usuwa zdjęcia, których nie używa już żaden wpis w Tawernie
+# Automat (krok w sync.yml): usuwa zdjęcia, których nie używa już żaden wpis ani odpowiedź w Tawernie
 # (wpis usunięty albo zdjęcie wgrane, ale wpis nigdy nie opublikowany) – tylko pliki starsze niż 24 godziny,
 # żeby nie skasować zdjęcia komuś, kto właśnie pisze wpis.
 # Bezpieczniki: gdy nie da się odczytać wpisów z bazy – nic nie usuwa; najwyżej 200 plików na jeden przebieg.
@@ -23,6 +23,16 @@ def uzywane():
         dane = json.loads(r.read().decode("utf-8"))
     if not isinstance(dane, list):
         raise RuntimeError("Dziwna odpowiedź bazy")
+    # (3.12) także zdjęcia w odpowiedziach – inaczej znikałyby po dobie
+    req2 = urllib.request.Request(SB + "/rest/v1/tawerna_odp?select=zdjecia&limit=100000",
+                                  headers={"apikey": KEY, "Authorization": "Bearer " + KEY})
+    with urllib.request.urlopen(req2, timeout=30) as r2:
+        if r2.status != 200:
+            raise RuntimeError("Supabase %s" % r2.status)
+        odp = json.loads(r2.read().decode("utf-8"))
+    if not isinstance(odp, list):
+        raise RuntimeError("Dziwna odpowiedź bazy")
+    dane = dane + odp
     out = set()
     for w in dane:
         for u in (w.get("zdjecia") or []):

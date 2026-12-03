@@ -26709,7 +26709,12 @@
         "t": "GitHub",
         "u": "https://github.com/Piotr-Zylinski/final-fantasy-iv-pixel-remaster-spolszczenie-installer"
       }
-    ]
+    ],
+    "steam": 1173800,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-03"
+    }
   },
   {
     "game": "Webbed",
@@ -26822,6 +26827,22 @@
     "upd": "2026-11-21"
   },
   {
+    "game": "Vendetta - Curse of Raven's Cry",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "wogsel",
+    "link": "https://www.nexusmods.com/vendettacurseofravenscry/mods/6",
+    "genre": "RPG",
+    "dodano": "2026-11-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/vendetta-curse-of-raven-s-cry-913db737.webp",
+    "opis": "Vendetta: Curse of Raven's Cry to pirackie RPG akcji z perspektywy trzeciej osoby, stworzone przez polskie studio Reality Pump, twórców serii Two Worlds. Wydał je TopWare w 2015 roku na PC. To poprawiona wersja gry Raven's Cry, która tego samego roku wyszła z mnóstwem błędów. Vendetta naprawiła wiele z nich i trafiła za darmo do posiadaczy oryginału.",
+    "steam": 386280,
+    "upd": "2026-11-02"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -26842,19 +26863,46 @@
     }
   },
   {
-    "game": "Vendetta - Curse of Raven's Cry",
+    "game": "Final Fantasy VI Pixel Remaster",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1",
-    "author": "wogsel",
-    "link": "https://www.nexusmods.com/vendettacurseofravenscry/mods/6",
+    "ver": "1.1",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasy6pixelremaster/mods/168",
     "genre": "RPG",
-    "dodano": "2026-11-02",
-    "img": "https://cdn.grypopolsku.pl/okladki/vendetta-curse-of-raven-s-cry-913db737.webp",
-    "opis": "Vendetta: Curse of Raven's Cry to pirackie RPG akcji z perspektywy trzeciej osoby, stworzone przez polskie studio Reality Pump, twórców serii Two Worlds. Wydał je TopWare w 2015 roku na PC. To poprawiona wersja gry Raven's Cry, która tego samego roku wyszła z mnóstwem błędów. Vendetta naprawiła wiele z nich i trafiła za darmo do posiadaczy oryginału.",
-    "steam": 386280,
-    "upd": "2026-11-02"
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-vi-pixel-remaster-8ab0f125.webp",
+    "opis": "Final Fantasy VI Pixel Remaster to odświeżona wersja klasycznego JRPG Square z 1994 roku, pierwotnie wydanego na SNES. Remaster ukazał się w 2022 roku na PC i urządzeniach mobilnych, a potem także na konsolach.",
+    "steam": 1173820,
+    "upd": "2026-12-02",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-vi-pixel-remaster-spolszczenie-installer"
+      }
+    ]
+  },
+  {
+    "game": "Final Fantasy Pixel Remaster",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasypixelremaster/mods/163",
+    "genre": "RPG",
+    "dodano": "2026-11-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-pixel-remaster-f6f028e8.webp",
+    "opis": "Final Fantasy Pixel Remaster to odświeżona wersja pierwszej części serii, wydanej przez Square w 1987 roku na NES. Remaster ukazał się w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach. To od niego zaczęła się kolekcja Pixel Remaster obejmująca części I–VI.",
+    "upd": "2026-11-21",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-i-pixel-remaster-spolszczenie-installer"
+      }
+    ]
   }
 ]

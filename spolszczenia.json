@@ -26691,6 +26691,27 @@
     "upd": "2022-06-21"
   },
   {
+    "game": "Final Fantasy IV Pixel Remaster",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.3",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasy4pixelremaster/mods/114",
+    "genre": "RPG",
+    "dodano": "2026-12-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iv-pixel-remaster-60ad5dbb.webp",
+    "opis": "Final Fantasy IV Pixel Remaster to odświeżone wydanie klasycznej japońskiej gry fabularnej (jRPG) Final Fantasy IV (wydanej pierwotnie w 1991 roku na SNES-a), przygotowane przez Square Enix i studio TOSE na silniku Unity. Tytuł zadebiutował 8 września 2021 roku na PC oraz urządzeniach mobilnych, a w kolejnych latach trafił także na konsole.",
+    "upd": "2026-12-02",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-iv-pixel-remaster-spolszczenie-installer"
+      }
+    ]
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -26711,24 +26732,55 @@
     }
   },
   {
-    "game": "Final Fantasy IV Pixel Remaster",
+    "game": "Webbed",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.3",
-    "author": "Piopal1",
-    "link": "https://www.nexusmods.com/finalfantasy4pixelremaster/mods/114",
-    "genre": "RPG",
-    "dodano": "2026-12-02",
-    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iv-pixel-remaster-60ad5dbb.webp",
-    "opis": "Final Fantasy IV Pixel Remaster to odświeżone wydanie klasycznej japońskiej gry fabularnej (jRPG) Final Fantasy IV (wydanej pierwotnie w 1991 roku na SNES-a), przygotowane przez Square Enix i studio TOSE na silniku Unity. Tytuł zadebiutował 8 września 2021 roku na PC oraz urządzeniach mobilnych, a w kolejnych latach trafił także na konsole.",
-    "upd": "2026-12-02",
+    "ver": "1.0.1",
+    "author": "MrD",
+    "link": "https://www.nexusmods.com/webbed/mods/1",
+    "genre": "Przygodowa",
+    "dodano": "2025-08-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/webbed-ce8c41f5.webp",
+    "opis": "Webbed to niezależna gra przygodowo-platformowa z fizyką sieci (physics platformer), stworzona przez australijskie studio Sbug Games. Produkcja zadebiutowała we wrześniu 2021 roku na PC oraz konsolach.",
+    "steam": 1390350,
+    "upd": "2025-08-30",
     "linki": [
       {
-        "t": "GitHub",
-        "u": "https://github.com/Piotr-Zylinski/final-fantasy-iv-pixel-remaster-spolszczenie-installer"
+        "t": "Discord",
+        "u": "https://discord.gg/9g8gxjZnCj"
       }
     ]
+  },
+  {
+    "game": "Elegos",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.8.0.2",
+    "author": "Mellin",
+    "link": "https://www.nexusmods.com/elegos/mods/3",
+    "dodano": "2022-09-06",
+    "img": "https://cdn.grypopolsku.pl/okladki/elegos-3dfd555d.webp",
+    "opis": "Elegos to niezależna gra fabularna z widokiem z pierwszej osoby (first-person RPG / otwarty świat) tworzona przez brytyjskie studio Perpetual Games we współpracy z serwisem Nexus Mods. Projekt zapowiedziano w 2021 roku i testowano w zamkniętej fazie alfa w 2022 roku, jednak w kwietniu 2023 roku twórcy poinformowali o zakończeniu prac nad grą.",
+    "upd": "2022-09-06"
+  },
+  {
+    "game": "Retro Rewind - Video Store Simulator",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "NBCoo",
+    "link": "https://www.nexusmods.com/retrorewindvideostoresimulator/mods/384",
+    "genre": "Symulacja",
+    "dodano": "2026-11-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/retro-rewind-video-store-simulator-21ddbaf8.webp",
+    "opis": "Retro Rewind - Video Store Simulator to niezależna gra symulacyjna i ekonomiczna (shopkeeper / job simulator) stworzona przez studio Blood Pact Studios. Tytuł zadebiutował 17 marca 2026 roku na PC i szybko zdobył sporą popularność (przekraczając 100 000 sprzedanych egzemplarzy oraz zbierając bardzo pozytywne recenzje użytkowników na Steamie).",
+    "steam": 3552140,
+    "upd": "2026-11-08"
   }
 ]

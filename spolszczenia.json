@@ -26427,5 +26427,63 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "KRUM - Edge Of Darkness",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.1",
+    "author": "MrD",
+    "link": "https://www.nexusmods.com/krumedgeofdarkness/mods/1",
+    "genre": "RPG",
+    "dodano": "2025-09-12",
+    "img": "https://cdn.grypopolsku.pl/okladki/krum-edge-of-darkness-3999b4e3.webp",
+    "opis": "KRUM - Edge Of Darkness to niezależna, trzecioosobowa gra akcji RPG typu hack and slash osadzona w mrocznym świecie fantasy. Produkcja została stworzona i wydana przez studio HA Studio Ltd. w listopadzie 2015 roku na komputery PC.",
+    "steam": 420210,
+    "upd": "2025-09-12",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/9g8gxjZnCj"
+      }
+    ]
+  },
+  {
+    "game": "Citadel: Forged with Fire",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "MASIMOSA",
+    "link": "https://www.nexusmods.com/citadelforgedwithfire/mods/1",
+    "genre": "RPG",
+    "dodano": "2026-11-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/citadel-forged-with-fire-4835a8a1.webp",
+    "opis": "Citadel: Forged with Fire to sieciowa gra RPG typu sandbox survival osadzona w otwartym świecie fantasy, stworzona przez studia Blue Isle Studios i Virtual Basement. Produkcja zadebiutowała we wczesnym dostępie w 2017 roku, a w pełnej wersji ukazała się pod koniec 2019 roku na PC oraz konsolach.",
+    "steam": 487120,
+    "upd": "2026-11-10"
+  },
+  {
+    "game": "Metal Wolf Chaos XD",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "keyunlong i inni",
+    "link": "https://www.nexusmods.com/metalwolfchaosxd/mods/5",
+    "genre": "Akcja",
+    "dodano": "2026-04-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/metal-wolf-chaos-xd-3ea6c2e2.webp",
+    "opis": "Metal Wolf Chaos XD to dynamiczna, trzecioosobowa strzelanka akcji z mechami w roli głównej, będąca odświeżoną edycją kultowej gry japońskiego studia FromSoftware z 2004 roku (oryginalnie wydanej wyłącznie w Japonii na pierwszą konsolę Xbox). Za remaster odpowiada studio General Arcade, a wydawcą jest firma Devolver Digital (premiera w sierpniu 2019 roku).",
+    "steam": 820630,
+    "upd": "2026-04-21",
+    "tworcy": [
+      "keyunlong",
+      "vertikal"
+    ]
   }
 ]

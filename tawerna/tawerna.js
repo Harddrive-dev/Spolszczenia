@@ -613,7 +613,8 @@ function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=
 // galeria we wpisie: 1 zdjęcie – duże, 2–4 – siatka; kliknięcie – powiększenie (strzałki, Esc)
 function galHtml(z){z=(z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);if(!z.length)return "";
   return '<div class="twgal n'+z.length+'">'+z.map(function(u,i){return '<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>'}).join("")+'</div>'}
-function galOpen(btn){var g=btn.closest(".twgal"),a=[].slice.call(g.querySelectorAll("img")).map(function(i){return i.src}),i=+btn.getAttribute("data-gal"),o=document.createElement("div");o.className="twlb";o.setAttribute("role","dialog");o.setAttribute("aria-label","Zdjęcie");
+function galOpen(btn){var g=btn.closest(".twgal");lbOpen([].slice.call(g.querySelectorAll("img")).map(function(i){return i.src}),+btn.getAttribute("data-gal"))}
+function lbOpen(a,i){var o=document.createElement("div");o.className="twlb";o.setAttribute("role","dialog");o.setAttribute("aria-label","Zdjęcie");
   function show(){o.innerHTML='<img src="'+esc(a[i])+'" alt="">'+(a.length>1?'<button type="button" class="p" aria-label="Poprzednie">‹</button><button type="button" class="n" aria-label="Następne">›</button><span>'+(i+1)+' / '+a.length+'</span>':'')+'<button type="button" class="x" aria-label="Zamknij">✕</button>'}
   function end(){o.remove();document.removeEventListener("keydown",kd)}function kd(e){if(e.key==="Escape")end();else if(e.key==="ArrowLeft"&&a.length>1){i=(i+a.length-1)%a.length;show()}else if(e.key==="ArrowRight"&&a.length>1){i=(i+1)%a.length;show()}}
   o.onclick=function(e){var t=e.target;if(t.classList.contains("p")){i=(i+a.length-1)%a.length;show()}else if(t.classList.contains("n")){i=(i+1)%a.length;show()}else if(t.tagName!=="IMG")end()};
@@ -803,6 +804,8 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){return}
   var yt=t.closest(".twyt");if(yt&&!yt.querySelector("iframe")){e.preventDefault();e.stopPropagation();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.getAttribute("data-yt")+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.title="Film YouTube";yt.innerHTML="";yt.appendChild(f);return}
   var gi=t.closest(".twgi");if(gi){e.preventDefault();e.stopPropagation();galOpen(gi);return}
+  // zdjęcie w czacie – to samo okienko co zdjęcia we wpisach (strzałki = pozostałe zdjęcia z tej rozmowy)
+  var ci=t.closest(".twczmi");if(ci){e.preventDefault();e.stopPropagation();var cw=[].slice.call((ci.closest(".twczp")||document).querySelectorAll(".twczmi"));lbOpen(cw.map(function(x){return x.href}),Math.max(0,cw.indexOf(ci)));return}
   var vb=t.closest(".twvb");if(vb){e.preventDefault();e.stopPropagation();doVote(vb);return}
   var hs=t.closest("[data-tag]");if(hs&&hs.closest("#tw")){e.preventDefault();e.stopPropagation();szIdz("#"+hs.getAttribute("data-tag"),true);window.scrollTo(0,0);return}
   var nav=t.closest("[data-nav]");if(nav&&nav.closest("#tw,.twfab,#twbn,#twczp")){e.preventDefault();e.stopPropagation();navTo(nav.getAttribute("data-nav"));return}

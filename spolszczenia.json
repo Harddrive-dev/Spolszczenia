@@ -26606,26 +26606,6 @@
     "upd": "2026-08-23"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Blasphemous 2",
     "platform": "PC",
     "type": "Napisy",
@@ -26656,5 +26636,78 @@
     "opis": "MechWarrior 5: Clans to taktyczna gra akcji z mechami w roli głównej (z elementami symulacji oraz zarządzania oddziałem), osadzona w uniwersum BattleTech, stworzona przez studio Piranha Games na silniku Unreal Engine 5. Gra zadebiutowała 16 października 2024 roku i stawia na znacznie bardziej fabularne, liniowe podejście niż otwarta, najemnicza formuła MechWarrior 5: Mercenaries.",
     "steam": 2000890,
     "upd": "2026-06-18"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Shadow Man Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "magiarasta",
+    "link": "https://www.nexusmods.com/shadowmanremastered/mods/22",
+    "genre": "Przygodowa",
+    "dodano": "2026-10-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/shadow-man-remastered-469762eb.webp",
+    "opis": "Shadow Man Remastered to odświeżona wersja mrocznej gry akcji i przygody z perspektywy trzeciej osoby (3D action-adventure / dark fantasy), opartej na komiksach wydawnictwa Valiant. Oryginał stworzyło studio Acclaim Studios Teesside (wydany w 1999 roku), natomiast za remaster odpowiada Nightdive Studios (premiera na PC odbyła się 15 kwietnia 2021 roku, a później tytuł trafił również na konsole).",
+    "steam": 1413870,
+    "upd": "2026-10-30"
+  },
+  {
+    "game": "Warcraft I: Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Beta",
+    "prog": 0,
+    "ver": "1",
+    "author": "Piopal",
+    "link": "https://www.nexusmods.com/warcraft1remastered/mods/3",
+    "genre": "Strategia",
+    "dodano": "2026-11-18",
+    "img": "https://cdn.grypopolsku.pl/okladki/warcraft-i-remastered-441e9bed.webp",
+    "opis": "Warcraft I: Remastered to odświeżona edycja klasycznej strategii czasu rzeczywistego (RTS) Warcraft: Orcs & Humans studia Blizzard Entertainment (oryginalnie wydanej w listopadzie 1994 roku). Remaster zadebiutował 13 listopada 2024 roku z okazji 30-lecia marki Warcraft, przywracając początki całego uniwersum w unowocześnionej oprawie i z poprawkami wygody rozgrywki.",
+    "upd": "2026-11-18",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/warcraft1-remastered-spolszczenie-installer"
+      }
+    ]
+  },
+  {
+    "game": "ELEX",
+    "platform": "PC",
+    "type": "Dubbing",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "2.0a",
+    "author": "Barbor92",
+    "link": "https://www.nexusmods.com/elex/mods/54",
+    "genre": "RPG",
+    "dodano": "2022-06-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/elex-914375da.webp",
+    "opis": "ELEX to gra fabularna akcji (action RPG) w otwartym świecie, łącząca klimaty science fiction, fantasy oraz postapokalipsy. Tytuł stworzyło niemieckie studio Piranha Bytes (twórcy serii Gothic oraz Risen), a wydała firma THQ Nordic. Premiera gry odbyła się 17 października 2017 roku na PC oraz konsolach.",
+    "steam": 411300,
+    "upd": "2022-06-21"
   }
 ]

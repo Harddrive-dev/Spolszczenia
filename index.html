@@ -2691,9 +2691,9 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
     pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod Twoim wpisem":x.typ==="podbicie"?"▲ Ktoś podbił Twój wpis":x.typ==="glos"?"Głos na grę tygodnia":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
     var po=lvInfo(sum).lv;if(po>przed)pk.push({t:t+1,h:item('Lv '+po,'pu','<b>Awans na '+po+' poziom!</b>',"","",t+1)})});
   // ❤️ (zgrupowane po komentarzu) i odpowiedzi
-  // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12); bez gry → strona wpisu w Tawernie
+  // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12) → strona wpisu w Tawernie (od 3.12 też przy grach)
   (pw||[]).forEach(function(x){var t=new Date(x.created_at).getTime(),nw=!!(sn&&t>sn),g=gra(x.gra),km2=/^([wo])(\d+)(?:-(\d+))?$/.exec(String(x.kom_id||"")),
-    l=!km2?(g.h?g.h+"#rozmowy":""):g.h?g.h+(km2[1]==="w"?"#wpis-":"#odp-")+km2[2]:"/tawerna/"+(km2[1]==="w"?km2[2]:km2[3])+"/"+(km2[1]==="o"?"#odp-"+km2[2]:"");
+    l=!km2?(g.h?g.h+"#rozmowy":""):"/tawerna/"+(km2[1]==="w"?km2[2]:km2[3])+"/"+(km2[1]==="o"?"#odp-"+km2[2]:"");   // (3.12) zawsze do wpisu w Tawernie (nie na stronę gry)
     var meta=gl(g)+(l?'<a class="pfbtn" href="'+esc(l)+'">'+(x.typ==="odp"?"↩ Odpowiedz":"Zobacz")+'</a>':'');
     if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;o.pkt+=x.pkt?1:0;o.nw=o.nw||nw;return}
       o=grp[x.kom_id]={like:1,n:1,pkt:x.pkt?1:0,t:t,nw:nw,q:x.moj,meta:meta,l:l};km.push(o)}

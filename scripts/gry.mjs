@@ -369,7 +369,9 @@ if(!ONLY.length||process.env.GRY_AZ){
 // zaokrąglona w dół do pełnej setki – „Ponad 1000 gier”, a po przekroczeniu 1100 samo zmieni się na „Ponad 1100 gier”.
 if(!ONLY.length&&fs.existsSync("index.html")){const n=Math.floor(games.length/100)*100,ih=fs.readFileSync("index.html","utf8");
   const nh=ih.replace(/(<meta (?:property="og:description"|name="twitter:description"|name="description") content="Ponad )\d+( gier)/g,"$1"+n+"$2");
-  if(n>=100&&nh!==ih){fs.writeFileSync("index.html",nh);console.log("Opis linku: Ponad "+n+" gier")}}
+  if(n>=100&&nh!==ih){fs.writeFileSync("index.html",nh);console.log("Opis linku: Ponad "+n+" gier")}
+  // (3.12) rządek „Spolszczenia na:” w stopce strony głównej – między znacznikami <!--fpl--> … <!--/fpl-->
+  {const i2=fs.readFileSync("index.html","utf8"),n2=i2.replace(/<!--fpl-->[\s\S]*?<!--\/fpl-->/,"<!--fpl-->"+FPL+"<!--/fpl-->");if(n2!==i2){fs.writeFileSync("index.html",n2);console.log("Stopka: platformy")}}}
 // przekierowania z dawnych adresów (po zmianie nazwy gry) na obecną stronę gry; nie trafiają do sitemap.xml
 const redir=[];{const real=new Set(built.map(b=>b.s));
  for(const g of games)for(const a of g.aliasy||[]){const s=pslug(g),to=SITE+"/gra/"+s+"/";if(!a||real.has(a)||!/^[a-z0-9-]+$/.test(a))continue;

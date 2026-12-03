@@ -1686,7 +1686,10 @@ var HSNAPT=null;function hdrSnap(){clearTimeout(HSNAPT);HSNAPT=setTimeout(functi
 try{new MutationObserver(hdrSnap).observe(document.getElementById("uchip"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","src"]})}catch(e){}
 // (2.12) konto założone po kliknięciu zachęty w „Bezpieczeństwie pliku” (rej.z = czas kliknięcia) → +1 „tz_rej” na Pulpicie (baza sprawdza świeżość konta i liczy raz)
 function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;if(Date.now()-t>864e5){localStorage.removeItem("rej.z");return}if(!u||!sb)return;
-  localStorage.removeItem("rej.z");if(Date.parse(u.created_at||0)<t-60000)return;sb.rpc("zdarzenie",{p_nazwa:"tz_rej"}).then(function(){},function(){})}catch(e){}}
+  localStorage.removeItem("rej.z");var zr=localStorage.getItem("rej.s")==="pb"?"pb_rej":"tz_rej",fk=localStorage.getItem("rej.fav")||"";localStorage.removeItem("rej.s");localStorage.removeItem("rej.fav");
+  // (3.12) „Powiadom mnie” po kliknięciu Pobierz: gra od razu do ulubionych (powiadomienie o nowej wersji) – także gdy ktoś miał już konto
+  if(fk&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fk))sb.from("favorites").insert({game_key:fk,seen:new Date().toISOString().slice(0,10)}).then(function(){if(typeof favCheck==="function")favCheck()},function(){});
+  if(Date.parse(u.created_at||0)<t-60000)return;sb.rpc("zdarzenie",{p_nazwa:zr}).then(function(){},function(){})}catch(e){}}
 function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");if(u)rejZ();c.style.display="";setTimeout(fitChip,0);
   if(typeof FAV!=="undefined"&&FAV)favLoad();
   if(!u){$("ulv").style.display="none";MYLV=null;avFor=null;try{if(!authTok()){localStorage.removeItem("prof.d");snapClear()}}catch(e){}if(typeof POWN!=="undefined"){POWN=0;MSGN=0;powUI()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key){PRF.data=null;PRF.hist=null;renderProf()}PROF={ok:null,row:null,u:null};NICKASKED=false;$("fz").style.display="none";$("fz").value="";$("unm").textContent="Zaloguj się";box.innerHTML=USER_ICON;$("umenu").className="umenu";if(typeof steamUI==="function")steamUI();return}
@@ -3239,7 +3242,8 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   var h=hd+(PUL.err?'<p class="msg err">Nie wszystko się wczytało: '+esc(PUL.err)+'</p>':'')+'<div class="pukpi">'+K.map(function(k){return '<'+(k[6]?'a href="'+esc(k[6])+'"':'div')+' class="puk" style="--c:'+k[0]+'">'+(k[5]?pulSpark(k[5],k[0]):'')+'<span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></'+(k[6]?'a':'div')+'>'}).join("")+'</div>';
   // (2.12) zachęta do konta w „Bezpieczeństwie pliku” – ile otwarć (niezalogowani), kliknięć i nowych kont
   if(PUL.zd){var ZS=function(n,d){var o=PUL.zd[n]||{},r=0;Object.keys(o).forEach(function(k){if(!d||k===d)r+=+o[k]||0});return r};
-    h+='<div class="pubar"><i class=ik-shield></i> <b>Zachęta w „Bezpieczeństwie pliku”</b> <span>(od 2 grudnia)</span>: otwarć <b>'+pulN(ZS("tz_otw"))+'</b> → kliknięć „Załóż konto” <b>'+pulN(ZS("tz_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("tz_rej"))+'</b> <span>· dziś: '+ZS("tz_otw",dzis)+' → '+ZS("tz_klik",dzis)+' → '+ZS("tz_rej",dzis)+'</span></div>'}
+    h+='<div class="pubar"><i class=ik-shield></i> <b>Zachęta w „Bezpieczeństwie pliku”</b> <span>(od 2 grudnia)</span>: otwarć <b>'+pulN(ZS("tz_otw"))+'</b> → kliknięć „Załóż konto” <b>'+pulN(ZS("tz_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("tz_rej"))+'</b> <span>· dziś: '+ZS("tz_otw",dzis)+' → '+ZS("tz_klik",dzis)+' → '+ZS("tz_rej",dzis)+'</span></div>';
+    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” po kliknięciu Pobierz</b> <span>(od 3 grudnia)</span>: pokazań <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>'}
   // dziś + mapa godzin
   var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
   var T=PUL.teraz,tn=T?+T.razem||0:null,

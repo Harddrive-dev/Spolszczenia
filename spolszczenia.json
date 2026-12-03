@@ -12972,7 +12972,20 @@
     "upd": "2026-10-14",
     "img": "https://cdn.grypopolsku.pl/okladki/fields-of-mistria-98d6b154.webp",
     "steam": 2142790,
-    "opis": "Fields of Mistria to symulator życia na farmie z elementami RPG studia NPC Studio. Bohater przyjeżdża do wioski Mistria, położonej między lasem a morzem, i dostaje zarośnięte gospodarstwo w zamian za pomoc. Po trzęsieniu ziemi trzeba odbudować miasteczko, a w okolicy zaczyna pojawiać się dziwna magia. Gracz uprawia pola, poznaje mieszkańców, może nawiązać romans i uczyć się czarów."
+    "opis": "Fields of Mistria to symulator życia na farmie z elementami RPG studia NPC Studio. Bohater przyjeżdża do wioski Mistria, położonej między lasem a morzem, i dostaje zarośnięte gospodarstwo w zamian za pomoc. Po trzęsieniu ziemi trzeba odbudować miasteczko, a w okolicy zaczyna pojawiać się dziwna magia. Gracz uprawia pola, poznaje mieszkańców, może nawiązać romans i uczyć się czarów.",
+    "spolszczenia": [
+      {
+        "id": "fields-of-mistria--nisterioo",
+        "author": "Nisterioo",
+        "link": "https://www.nexusmods.com/fieldsofmistria/mods/868",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "0.965",
+        "upd": "2026-10-14",
+        "dodano": "2026-10-14"
+      }
+    ]
   },
   {
     "game": "Anvil Saga",
@@ -14215,7 +14228,20 @@
     "upd": "2026-09-18",
     "img": "https://cdn.grypopolsku.pl/okladki/yakuza-like-a-dragon-2cce1124.webp",
     "opis": "Ichiban Kasuga po 18 latach w więzieniu odkrywa, że został zdradzony przez swój klan. Seria przechodzi tu na turowe walki RPG, zachowując humor i dramat.",
-    "steam": 1235140
+    "steam": 1235140,
+    "spolszczenia": [
+      {
+        "id": "yakuza-like-a-dragon--spellarray",
+        "author": "SpellArray",
+        "link": "https://www.nexusmods.com/yakuzalikeadragon/mods/172",
+        "type": "Napisy",
+        "status": "Beta",
+        "prog": 0,
+        "ver": "0.3.2",
+        "upd": "2025-05-02",
+        "dodano": "2025-05-02"
+      }
+    ]
   },
   {
     "game": "Flesh Made Fear",
@@ -15850,7 +15876,20 @@
     "upd": "2026-05-14",
     "img": "https://cdn.grypopolsku.pl/okladki/subnautica-2-57f08238.webp",
     "opis": "Kontynuacja podwodnej gry o przetrwaniu, tym razem także w kooperacji. Eksplorujesz nowy obcy ocean, zbierasz surowce i budujesz bazy.",
-    "steam": 1962700
+    "steam": 1962700,
+    "spolszczenia": [
+      {
+        "id": "subnautica-2--modingway9",
+        "author": "modingway9",
+        "link": "https://www.nexusmods.com/subnautica2/mods/464",
+        "type": "Dubbing + napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "2.0",
+        "upd": "2026-08-23",
+        "dodano": "2026-08-23"
+      }
+    ]
   },
   {
     "game": "A Fisherman's Tale 2",
@@ -16246,7 +16285,20 @@
     "upd": "2026-03-07",
     "img": "https://cdn.grypopolsku.pl/okladki/icarus-7ed11abf.webp",
     "steam": 1149460,
-    "opis": "ICARUS to gra survivalowa studia RocketWerkz, w którą można grać samemu lub z maksymalnie ośmioma osobami. Akcja toczy się na planecie Icarus, której terraformowanie zakończyło się katastrofą. Gracze jako poszukiwacze zrzucani są z orbity na powierzchnię, gdzie zbierają surowce, budują schronienia, polują i tworzą przedmioty. Celem jest wydobycie egzotycznej materii i przetrwanie w dzikiej przyrodzie."
+    "opis": "ICARUS to gra survivalowa studia RocketWerkz, w którą można grać samemu lub z maksymalnie ośmioma osobami. Akcja toczy się na planecie Icarus, której terraformowanie zakończyło się katastrofą. Gracze jako poszukiwacze zrzucani są z orbity na powierzchnię, gdzie zbierają surowce, budują schronienia, polują i tworzą przedmioty. Celem jest wydobycie egzotycznej materii i przetrwanie w dzikiej przyrodzie.",
+    "spolszczenia": [
+      {
+        "id": "icarus--dariush",
+        "author": "Dariush",
+        "link": "https://www.nexusmods.com/icarus/mods/158",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.4",
+        "upd": "2026-05-09",
+        "dodano": "2026-05-09"
+      }
+    ]
   },
   {
     "game": "Romeo is a DeadMan",
@@ -21175,6 +21227,17 @@
         "ver": "—",
         "upd": "2012-01-23",
         "dodano": "2012-01-23"
+      },
+      {
+        "id": "star-wars-jedi-knight-jedi-academy--lynxbox",
+        "author": "LynxBox",
+        "link": "https://www.nexusmods.com/starwarsjediknightjediacademy/mods/107",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.2",
+        "upd": "2025-11-22",
+        "dodano": "2025-11-22"
       }
     ],
     "steam": 6020,

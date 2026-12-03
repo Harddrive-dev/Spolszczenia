@@ -26467,26 +26467,6 @@
     ]
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Monochrome Mobius: Rights and Wrongs Forgotten",
     "platform": "PC",
     "type": "Napisy",
@@ -26521,6 +26501,47 @@
       {
         "t": "GitHub",
         "u": "https://github.com/mariuszm22/Power-to-the-People-Spolszczenie-PL"
+      }
+    ]
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Idol of Fear",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Cinderveil93425",
+    "link": "https://www.nexusmods.com/idoloffear/mods/6",
+    "genre": "RPG",
+    "dodano": "2026-10-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/idol-of-fear-0afa55f3.webp",
+    "opis": "Idol of Fear to niezależna, mroczna gra survival horror RPG w realiach średniowiecznego dark fantasy, stworzona na silniku RPG Maker przez tajlandzkiego dewelopera o pseudonimie Suspain. Produkcja zadebiutowała w czerwcu 2025 roku na PC (platforma itch.io) w modelu name your own price (darmowa z możliwością dobrowolnego wsparcia twórcy).",
+    "upd": "2026-10-10",
+    "linki": [
+      {
+        "t": "Ko-fi",
+        "u": "https://ko-fi.com/abysscosplay"
       }
     ]
   }

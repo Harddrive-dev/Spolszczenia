@@ -441,7 +441,7 @@ function prywCzysc(){try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp");localStorage.removeItem("ocm");localStorage.removeItem("hdr.h")}catch(e){}}
 // (2.12) konto założone po kliknięciu zachęty w „Bezpieczeństwie pliku” (rej.z = czas kliknięcia) → +1 „tz_rej” na Pulpicie (baza sprawdza świeżość konta i liczy raz)
 function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;if(Date.now()-t>864e5){localStorage.removeItem("rej.z");return}if(!u||!sb)return;
-  localStorage.removeItem("rej.z");var zr=localStorage.getItem("rej.s")==="pb"?"pb_rej":"tz_rej",fk=localStorage.getItem("rej.fav")||"";localStorage.removeItem("rej.s");localStorage.removeItem("rej.fav");
+  localStorage.removeItem("rej.z");var rs=localStorage.getItem("rej.s"),zr=rs==="pb"?"pb_rej":rs==="st"?"st_rej":"tz_rej",fk=localStorage.getItem("rej.fav")||"";localStorage.removeItem("rej.s");localStorage.removeItem("rej.fav");
   // (3.12) „Powiadom mnie” po kliknięciu Pobierz: gra od razu do ulubionych (powiadomienie o nowej wersji) – także gdy ktoś miał już konto
   if(fk&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fk))sb.from("favorites").insert({game_key:fk,seen:new Date().toISOString().slice(0,10)}).then(function(){if(typeof favCheck==="function")favCheck()},function(){});
   if(Date.parse(u.created_at||0)<t-60000)return;sb.rpc("zdarzenie",{p_nazwa:zr}).then(function(){},function(){})}catch(e){}}

@@ -20,3 +20,5 @@
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")jestem();else wyszedl()});
   addEventListener("pagehide",wyszedl);
 })();
+// 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął
+(function(){try{if(localStorage.getItem("steam.tip")||location.pathname==="/"||location.pathname==="/index.html")return;var s=document.createElement("script");s.src="/steamtip.js?v=1";s.defer=true;document.head.appendChild(s)}catch(e){}})();

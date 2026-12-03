@@ -1692,7 +1692,7 @@ var HSNAPT=null;function hdrSnap(){clearTimeout(HSNAPT);HSNAPT=setTimeout(functi
 try{new MutationObserver(hdrSnap).observe(document.getElementById("uchip"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","src"]})}catch(e){}
 // (2.12) konto założone po kliknięciu zachęty w „Bezpieczeństwie pliku” (rej.z = czas kliknięcia) → +1 „tz_rej” na Pulpicie (baza sprawdza świeżość konta i liczy raz)
 function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;if(Date.now()-t>864e5){localStorage.removeItem("rej.z");return}if(!u||!sb)return;
-  localStorage.removeItem("rej.z");var zr=localStorage.getItem("rej.s")==="pb"?"pb_rej":"tz_rej",fk=localStorage.getItem("rej.fav")||"";localStorage.removeItem("rej.s");localStorage.removeItem("rej.fav");
+  localStorage.removeItem("rej.z");var rs=localStorage.getItem("rej.s"),zr=rs==="pb"?"pb_rej":rs==="st"?"st_rej":"tz_rej",fk=localStorage.getItem("rej.fav")||"";localStorage.removeItem("rej.s");localStorage.removeItem("rej.fav");
   // (3.12) „Powiadom mnie” po kliknięciu Pobierz: gra od razu do ulubionych (powiadomienie o nowej wersji) – także gdy ktoś miał już konto
   if(fk&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fk))sb.from("favorites").insert({game_key:fk,seen:new Date().toISOString().slice(0,10)}).then(function(){if(typeof favCheck==="function")favCheck()},function(){});
   if(Date.parse(u.created_at||0)<t-60000)return;sb.rpc("zdarzenie",{p_nazwa:zr}).then(function(){},function(){})}catch(e){}}
@@ -3256,7 +3256,8 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   // (2.12) zachęta do konta w „Bezpieczeństwie pliku” – ile otwarć (niezalogowani), kliknięć i nowych kont
   if(PUL.zd){var ZS=function(n,d){var o=PUL.zd[n]||{},r=0;Object.keys(o).forEach(function(k){if(!d||k===d)r+=+o[k]||0});return r};
     h+='<div class="pubar"><i class=ik-shield></i> <b>Zachęta w „Bezpieczeństwie pliku”</b> <span>(od 2 grudnia)</span>: otwarć <b>'+pulN(ZS("tz_otw"))+'</b> → kliknięć „Załóż konto” <b>'+pulN(ZS("tz_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("tz_rej"))+'</b> <span>· dziś: '+ZS("tz_otw",dzis)+' → '+ZS("tz_klik",dzis)+' → '+ZS("tz_rej",dzis)+'</span></div>';
-    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” pod listą spolszczeń</b> <span>(od 3 grudnia; pierwsze 25 pokazań to stara ramka po „Pobierz”)</span>: pokazań <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>'}
+    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” pod listą spolszczeń</b> <span>(od 3 grudnia; pierwsze 25 pokazań to stara ramka po „Pobierz”)</span>: pokazań <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>';
+    h+='<div class="pubar"><i class=ik-pad></i> <b>Podpowiedź „Twoje gry ze Steam”</b> <span>(od 3 grudnia, wszystkie strony)</span>: zobaczyło <b>'+pulN(ZS("st_pok"))+'</b> → kliknięć <b>'+pulN(ZS("st_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("st_rej"))+'</b> <span>· dziś: '+ZS("st_pok",dzis)+' → '+ZS("st_klik",dzis)+' → '+ZS("st_rej",dzis)+'</span></div>'}
   // dziś + mapa godzin
   var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
   var T=PUL.teraz,tn=T?+T.razem||0:null,
@@ -3551,7 +3552,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=2" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/licznik.js?v=3" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

@@ -4619,6 +4619,19 @@
       "Qludek",
       "LTKpl",
       "13 Apostoł"
+    ],
+    "spolszczenia": [
+      {
+        "id": "lobotomy-corporation--renard-15",
+        "author": "Renard 15",
+        "link": "https://www.nexusmods.com/lobotomycorporation/mods/358",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2024-02-22",
+        "dodano": "2024-02-22"
+      }
     ]
   },
   {
@@ -12782,7 +12795,20 @@
     "upd": "2026-10-19",
     "img": "https://cdn.grypopolsku.pl/okladki/esoteric-ebb-8801f832.webp",
     "steam": 2057760,
-    "opis": "Esoteric Ebb to izometryczne RPG dla jednego gracza, inspirowane grami fabularnymi przy stole i Disco Elysium. Gracz jest Kapłanem – specjalistą od dziwnych zjawisk i jednocześnie urzędnikiem na państwowej posadzie. Razem z goblinim pomocnikiem rozwikłuje polityczny spisek w dziwacznym świecie fantasy. Rozmowy mają mnóstwo wyborów, a wynik ważnych prób zależy od rzutu kośćmi."
+    "opis": "Esoteric Ebb to izometryczne RPG dla jednego gracza, inspirowane grami fabularnymi przy stole i Disco Elysium. Gracz jest Kapłanem – specjalistą od dziwnych zjawisk i jednocześnie urzędnikiem na państwowej posadzie. Razem z goblinim pomocnikiem rozwikłuje polityczny spisek w dziwacznym świecie fantasy. Rozmowy mają mnóstwo wyborów, a wynik ważnych prób zależy od rzutu kośćmi.",
+    "spolszczenia": [
+      {
+        "id": "esoteric-ebb--astralieta",
+        "author": "Astralieta",
+        "link": "https://www.nexusmods.com/esotericebb/mods/33",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1",
+        "upd": "2026-10-13",
+        "dodano": "2026-10-13"
+      }
+    ]
   },
   {
     "game": "Slender Threads",
@@ -15235,7 +15261,20 @@
     "upd": "2026-08-09",
     "img": "https://cdn.grypopolsku.pl/okladki/schedule-i-0ac07571.webp",
     "steam": 3164500,
-    "opis": "Schedule I to symulator przestępczego biznesu, w którym gracz zaczyna jako drobny diler w mieście Hyland Point. Produkuje i rozprowadza różne narkotyki, unikając policji i konkurencji. Z czasem kupuje nieruchomości, firmy i zatrudnia pracowników. Celem jest zbudowanie przestępczego imperium, a w grę można grać też ze znajomymi."
+    "opis": "Schedule I to symulator przestępczego biznesu, w którym gracz zaczyna jako drobny diler w mieście Hyland Point. Produkuje i rozprowadza różne narkotyki, unikając policji i konkurencji. Z czasem kupuje nieruchomości, firmy i zatrudnia pracowników. Celem jest zbudowanie przestępczego imperium, a w grę można grać też ze znajomymi.",
+    "spolszczenia": [
+      {
+        "id": "schedule-i--leonfilip",
+        "author": "LeonFilip",
+        "link": "https://www.nexusmods.com/schedule1/mods/3019",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "2.0",
+        "upd": "2026-11-18",
+        "dodano": "2026-11-18"
+      }
+    ]
   },
   {
     "game": "Post Trauma",
@@ -18499,7 +18538,20 @@
     "upd": "2026-09-11",
     "img": "https://cdn.grypopolsku.pl/okladki/scavland-7515e9f6.webp",
     "steam": 3373500,
-    "opis": "Scavland to hardkorowa survivalowa gra RPG z widokiem z góry, osadzona w postapokaliptycznym, postsowieckim świecie. Gracz jest Sępem – zbieraczem, który przeżywa dzięki temu, co znajdzie w krainie Zalesye. Przeszukuje pustkowia i zapomniane bunkry, wykonuje niebezpieczne zlecenia i buduje reputację. Musi walczyć z mutantami, wrogimi ocalałymi, promieniowaniem i zabójczą Mgłą."
+    "opis": "Scavland to hardkorowa survivalowa gra RPG z widokiem z góry, osadzona w postapokaliptycznym, postsowieckim świecie. Gracz jest Sępem – zbieraczem, który przeżywa dzięki temu, co znajdzie w krainie Zalesye. Przeszukuje pustkowia i zapomniane bunkry, wykonuje niebezpieczne zlecenia i buduje reputację. Musi walczyć z mutantami, wrogimi ocalałymi, promieniowaniem i zabójczą Mgłą.",
+    "spolszczenia": [
+      {
+        "id": "scavland--met0ri94",
+        "author": "met0ri94",
+        "link": "https://www.nexusmods.com/scavland/mods/4",
+        "type": "Napisy",
+        "status": "Beta",
+        "prog": 0,
+        "ver": "1",
+        "upd": "2026-09-11",
+        "dodano": "2026-09-11"
+      }
+    ]
   },
   {
     "game": "Incursion Red River",

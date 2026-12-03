@@ -26409,26 +26409,6 @@
     ]
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "KRUM - Edge Of Darkness",
     "platform": "PC",
     "type": "Napisy",
@@ -26484,6 +26464,64 @@
     "tworcy": [
       "keyunlong",
       "vertikal"
+    ]
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Monochrome Mobius: Rights and Wrongs Forgotten",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "vveasel",
+    "link": "https://www.nexusmods.com/monochromemobiusrightsandwrongsforgotten/mods/9",
+    "genre": "RPG",
+    "dodano": "2026-11-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/monochrome-mobius-rights-and-wrongs-forgotten-542f00e8.webp",
+    "opis": "Monochrome Mobius: Rights and Wrongs Forgotten to klasyczna japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studia Aquaplus oraz Design Act z okazji 20-lecia kultowej serii Utawarerumono. Produkcja zadebiutowała w listopadzie 2022 roku na PC (a w 2023 roku trafiła na zachodnie rynki w wersji na konsole PlayStation).",
+    "steam": 1962430,
+    "upd": "2026-11-20"
+  },
+  {
+    "game": "Power to the People",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "marko22",
+    "link": "https://www.nexusmods.com/powertothepeople/mods/1",
+    "genre": "Strategia",
+    "dodano": "2026-11-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/power-to-the-people-e1c3f83e.webp",
+    "opis": "Power to the People to gra strategiczno-ekonomiczna typu zarządzanie zasobami (resource management), w której gracz wciela się w inżyniera i zarządcę sieci energetycznej. Produkcja została stworzona przez niezależne studio Rhombico Games i wydana przez firmę Crytivo w lutym 2022 roku na komputery PC.",
+    "steam": 1413370,
+    "upd": "2026-11-10",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/mariuszm22/Power-to-the-People-Spolszczenie-PL"
+      }
     ]
   }
 ]

@@ -27828,6 +27828,22 @@
     "upd": "2026-12-03"
   },
   {
+    "game": "Enigma of Fear",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/enigma_of_fear",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/enigma-of-fear-4d6f93a3.webp",
+    "opis": "Enigma of Fear (oryg. Enigma do Medo) to detektywistyczna gra przygodowa typu survival horror, stworzona przez brazylijskie studio Dumativa we współpracy z twórcą internetowym Rafaelem „Cellbitem” Lange i wydana w listopadzie 2024 roku.",
+    "steam": 1507580,
+    "upd": "2026-12-03"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27846,21 +27862,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Enigma of Fear",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/enigma_of_fear",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-03",
-    "img": "https://cdn.grypopolsku.pl/okladki/enigma-of-fear-4d6f93a3.webp",
-    "opis": "Enigma of Fear (oryg. Enigma do Medo) to detektywistyczna gra przygodowa typu survival horror, stworzona przez brazylijskie studio Dumativa we współpracy z twórcą internetowym Rafaelem „Cellbitem” Lange i wydana w listopadzie 2024 roku.",
-    "steam": 1507580,
-    "upd": "2026-12-03"
   }
 ]

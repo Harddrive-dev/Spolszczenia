@@ -7477,7 +7477,20 @@
     "genre": "Logiczna",
     "dodano": "2026-10-28",
     "opis": "Gra logiczna, w której rozwiązujesz zagadki w tajemniczych, ozdobnych skrzyniach.",
-    "steam": 288160
+    "steam": 288160,
+    "spolszczenia": [
+      {
+        "id": "the-room--tomasz-werhun",
+        "author": "Tomasz Werhun",
+        "link": "https://www.nexusmods.com/theroom/mods/1",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "2.0",
+        "upd": "2026-06-07",
+        "dodano": "2026-06-07"
+      }
+    ]
   },
   {
     "game": "The Room 2",
@@ -15019,7 +15032,7 @@
         "status": "Gotowe",
         "prog": 100,
         "ver": "1.0",
-        "upd": "2026-12-03",
+        "upd": "2026-09-17",
         "dodano": "2026-09-17"
       }
     ],
@@ -24022,7 +24035,20 @@
       "Vetix",
       "Lisa_"
     ],
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "spolszczenia": [
+      {
+        "id": "cat-quest-ii--szybki912",
+        "author": "szybki912",
+        "link": "https://www.nexusmods.com/catquestii/mods/17",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.01",
+        "upd": "2026-10-28",
+        "dodano": "2026-10-28"
+      }
+    ]
   },
   {
     "game": "Golf With Your Friends",

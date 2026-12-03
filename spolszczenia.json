@@ -27355,26 +27355,6 @@
     "upd": "2025-08-09"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "My Summer Car",
     "platform": "PC",
     "type": "Napisy",
@@ -27490,5 +27470,130 @@
     "opis": "ROUTINE to horror science fiction z perspektywy pierwszej osoby, stworzony przez brytyjskie studio Lunar Software i wydany przez Raw Fury. Gra ukazała się 4 grudnia 2025 roku na PC, Xboksa One i Xboksa Series X|S. To produkcja z bardzo długą historią: zapowiedziano ją już w 2012 roku, dwa lata przed premierą Alien: Isolation, z którym łączy ją wiele wspólnego. Grę zrobił mały, trzyosobowy zespół.",
     "steam": 606160,
     "upd": "2026-11-07"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Battle Brothers",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Daedalus",
+    "link": "https://www.nexusmods.com/battlebrothers/mods/335",
+    "genre": "RPG",
+    "dodano": "2026-10-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/battle-brothers-98f6e90c.webp",
+    "opis": "Battle Brothers to turowa gra taktyczna i strategiczna o zarządzaniu oddziałem najemników. Stworzyło ją niemieckie studio Overhype Studios, a premiera odbyła się w 2017 roku na PC. Później gra trafiła też na konsole.",
+    "steam": 365360,
+    "upd": "2026-10-11"
+  },
+  {
+    "game": "Blasphemous",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "fallout3forum",
+    "link": "https://www.nexusmods.com/blasphemous/mods/23",
+    "genre": "Przygodowa",
+    "dodano": "2023-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/blasphemous-147447fd.webp",
+    "opis": "Blasphemous to dwuwymiarowa gra akcji łącząca metroidvanię z elementami soulslike. Stworzyło ją hiszpańskie studio The Game Kitchen, a wydało Team17 w 2019 roku na PC i konsole. Produkcję sfinansowano na Kickstarterze.",
+    "steam": 774361,
+    "upd": "2023-12-23"
+  },
+  {
+    "game": "Loop Hero",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "6v6",
+    "author": "A100N",
+    "link": "https://www.nexusmods.com/loophero/mods/3",
+    "genre": "RPG",
+    "dodano": "2022-05-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/loop-hero-b656fbbf.webp",
+    "opis": "Loop Hero to nietypowe połączenie roguelike'a, karcianki i gry RPG. Stworzyło je rosyjskie studio Four Quarters, a wydał Devolver Digital w 2021 roku na PC. Później gra trafiła też na Nintendo Switch i urządzenia mobilne.",
+    "steam": 1282730,
+    "upd": "2022-05-02",
+    "linki": [
+      {
+        "t": "Discord",
+        "u": "https://discord.gg/VpDxwwgjuJ"
+      },
+      {
+        "t": "Ko-fi",
+        "u": "https://ko-fi.com/a100n"
+      }
+    ]
+  },
+  {
+    "game": "The Lord of the Rings: Return to Moria",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.1",
+    "author": "Frovix",
+    "link": "https://www.nexusmods.com/thelordoftheringsreturntomoria/mods/28",
+    "genre": "RPG",
+    "dodano": "2023-12-05",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-lord-of-the-rings-return-to-moria-4b31506a.webp",
+    "opis": "The Lord of the Rings: Return to Moria to survival z craftingiem osadzony w Śródziemiu. Stworzyło go studio Free Range Games, a wydało North Beach Games. Gra ukazała się pod koniec 2023 roku na PC (najpierw w Epic Games Store, rok później także na Steamie) oraz na PlayStation 5 i Xboksa Series X|S.",
+    "steam": 2933130,
+    "upd": "2023-12-05"
+  },
+  {
+    "game": "Banished",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "2.0",
+    "author": "Devixon",
+    "link": "https://www.nexusmods.com/banished/mods/92",
+    "genre": "Strategia",
+    "dodano": "2019-06-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/banished-9f5a8f71.webp",
+    "opis": "Banished to klasyczny symulator budowy miasta nastawiony na przetrwanie. Stworzył go w pojedynkę Luke Hodorowicz ze studia Shining Rock Software, a premiera odbyła się w 2014 roku na PC.",
+    "steam": 242920,
+    "upd": "2019-06-29"
+  },
+  {
+    "game": "Zoo Tycoon 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Gregory23",
+    "link": "https://www.nexusmods.com/zootycoon2/mods/902",
+    "genre": "Symulacja",
+    "dodano": "2025-10-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/zoo-tycoon-2-656c0a99.webp",
+    "opis": "Zoo Tycoon 2 to symulator budowy i zarządzania ogrodem zoologicznym. Stworzyło go studio Blue Fang Games, a wydał Microsoft Game Studios w 2004 roku na PC. To kontynuacja popularnego Zoo Tycoon z 2001 roku i pierwsza część serii w pełnym 3D.",
+    "upd": "2025-10-20"
   }
 ]

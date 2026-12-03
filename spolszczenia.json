@@ -26712,26 +26712,6 @@
     ]
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Webbed",
     "platform": "PC",
     "type": "Napisy",
@@ -26782,5 +26762,83 @@
     "opis": "Retro Rewind - Video Store Simulator to niezależna gra symulacyjna i ekonomiczna (shopkeeper / job simulator) stworzona przez studio Blood Pact Studios. Tytuł zadebiutował 17 marca 2026 roku na PC i szybko zdobył sporą popularność (przekraczając 100 000 sprzedanych egzemplarzy oraz zbierając bardzo pozytywne recenzje użytkowników na Steamie).",
     "steam": 3552140,
     "upd": "2026-11-08"
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Baby Steps",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1",
+    "author": "Marcel Mazur i inni",
+    "link": "https://www.nexusmods.com/babysteps/mods/13",
+    "genre": "Przygodowa",
+    "dodano": "2026-07-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/baby-steps-d279f03d.webp",
+    "opis": "Baby Steps to niezależna gra przygodowa z fizyką chodzenia (physics-based walking simulator / komedia), stworzona przez zespół Gabe'a Cuzzillo, Maxiego Bocha oraz Bennetta Foddy'ego (twórcę m.in. Getting Over It with Bennett Foddy i współtwórcę QWOP) i wydana przez Devolver Digital. Produkcja zadebiutowała 23 września 2025 roku na PC oraz PlayStation 5.",
+    "steam": 1281040,
+    "upd": "2026-07-16",
+    "tworcy": [
+      "Marcel Mazur",
+      "Caleb Orchard"
+    ]
+  },
+  {
+    "game": "Distant Worlds 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1j-beta",
+    "author": "Szczepan9205",
+    "link": "https://www.nexusmods.com/distantworlds2/mods/10",
+    "genre": "Strategia",
+    "dodano": "2026-11-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/distant-worlds-2-b444a59a.webp",
+    "opis": "Distant Worlds 2 to kosmiczna strategia 4X studia CodeForce, wydana przez Slitherine / Matrix Games w 2022 roku na PC. To kontynuacja Distant Worlds: Universe.\n\nGrasz w czasie rzeczywistym z możliwością pauzy. Kierujesz jedną z kosmicznych ras w ogromnej galaktyce, w której mogą być tysiące gwiazd. Zajmujesz się tym, co zwykle w grach 4X: eksploracją, kolonizacją, badaniami, dyplomacją, szpiegostwem i wojną. Możesz też sam projektować statki.",
+    "steam": 1531540,
+    "upd": "2026-11-17",
+    "linki": [
+      {
+        "t": "Buycoffee",
+        "u": "https://buycoffee.to/szczepan9205"
+      }
+    ]
+  },
+  {
+    "game": "Wildermyth",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "pablolite",
+    "link": "https://www.nexusmods.com/wildermyth/mods/74",
+    "genre": "RPG",
+    "dodano": "2026-11-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/wildermyth-0dd759bd.webp",
+    "opis": "Wildermyth to taktyczna gra RPG studia Worldwalker Games, wydana w 2021 roku na PC i później przeniesiona na konsole. Wyróżnia się ręcznie rysowaną grafiką, która przypomina papierowe wycinanki i ilustrowany komiks.",
+    "steam": 763890,
+    "upd": "2026-11-21"
   }
 ]

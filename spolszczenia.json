@@ -2028,6 +2028,19 @@
       "Mrurk",
       "Merry Ś.",
       "Haxite (HCH)"
+    ],
+    "spolszczenia": [
+      {
+        "id": "diablo--wiaparker",
+        "author": "WIAParker",
+        "link": "https://www.nexusmods.com/diablo/mods/18",
+        "type": "Dubbing + napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-07-23",
+        "dodano": "2026-07-23"
+      }
     ]
   },
   {
@@ -5388,7 +5401,20 @@
     "genre": "Logiczna",
     "dodano": "2026-10-28",
     "opis": "Gra logiczna, w której kierujesz komórką i pochłaniasz mniejsze, unikając większych.",
-    "steam": 29180
+    "steam": 29180,
+    "spolszczenia": [
+      {
+        "id": "osmos--mrd",
+        "author": "MrD",
+        "link": "https://www.nexusmods.com/Osmos/mods/1",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-06-17",
+        "dodano": "2026-06-17"
+      }
+    ]
   },
   {
     "game": "Pac-Man",

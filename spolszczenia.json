@@ -26968,26 +26968,6 @@
     "upd": "2026-10-17"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Final Fantasy III Pixel Remaster",
     "platform": "PC",
     "type": "Napisy",
@@ -27045,5 +27025,111 @@
         "u": "https://discord.gg/9g8gxjZnCj"
       }
     ]
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Night in the Woods",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.2.6",
+    "author": "Lis",
+    "link": "https://www.nexusmods.com/nightinthewoods/mods/2",
+    "genre": "Przygodowa",
+    "dodano": "2025-10-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/night-in-the-woods-937f894f.webp",
+    "opis": "Night in the Woods to narracyjna gra przygodowa z elementami platformówki. Stworzyło ją studio Infinite Fall, a wydało Finji w 2017 roku na PC i PlayStation 4. Później gra trafiła też na inne konsole jako Weird Autumn Edition. Jej produkcję sfinansowano w zbiórce na Kickstarterze.",
+    "steam": 481510,
+    "upd": "2025-10-14"
+  },
+  {
+    "game": "Cultist Simulator",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.0",
+    "author": "balluk003",
+    "link": "https://www.nexusmods.com/cultistsimulator/mods/21",
+    "genre": "RPG",
+    "dodano": "2022-10-03",
+    "img": "https://cdn.grypopolsku.pl/okladki/cultist-simulator-26bd536e.webp",
+    "opis": "Cultist Simulator to narracyjna gra karciana, stworzona przez studio Weather Factory, założone przez Alexisa Kennedy'ego, twórcę Fallen London, i Lottie Bevan. Premiera odbyła się w 2018 roku na PC, a później gra trafiła też na urządzenia mobilne i Switcha. Produkcję sfinansowano na Kickstarterze.",
+    "steam": 718670,
+    "upd": "2022-10-03"
+  },
+  {
+    "game": "Ultimate Admiral: Dreadnoughts",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "v1.4",
+    "author": "Blackshmith",
+    "link": "https://www.nexusmods.com/ultimateadmiraldreadnoughts/mods/5",
+    "genre": "RPG",
+    "dodano": "2023-10-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/ultimate-admiral-dreadnoughts-b689d38c.webp",
+    "opis": "Ultimate Admiral: Dreadnoughts to strategia morska studia Game Labs, twórców Ultimate General i Ultimate Admiral: Age of Sail. Gra wyszła na PC: najpierw we wczesnym dostępie w 2020 roku, a później w pełnej wersji.",
+    "steam": 1069660,
+    "upd": "2023-10-27"
+  },
+  {
+    "game": "Final Fantasy II Pixel Remaster",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/finalfantasy2pixelremaster/mods/87",
+    "genre": "RPG",
+    "dodano": "2026-11-25",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-ii-pixel-remaster-d302fe16.webp",
+    "opis": "Final Fantasy II Pixel Remaster to odświeżona wersja drugiej części serii, wydanej przez Square w 1988 roku na Famicom. Oryginał ukazał się wtedy tylko w Japonii. Remaster wyszedł w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach.",
+    "steam": 1173780,
+    "upd": "2026-11-25",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Piotr-Zylinski/final-fantasy-ii-pixel-remaster-spolszczenie-installer"
+      }
+    ]
+  },
+  {
+    "game": "Detention",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1.4",
+    "author": "Kasuune_Studio",
+    "link": "https://www.nexusmods.com/detention/mods/3",
+    "genre": "Przygodowa",
+    "dodano": "2026-08-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/detention-919eaa0e.webp",
+    "opis": "Detention (chiń. 返校) to psychologiczny horror przygodowy z bocznym widokiem 2D, stworzony przez tajwańskie studio Red Candle Games. Premiera odbyła się w 2017 roku na PC, a później gra trafiła też na konsole i urządzenia mobilne.",
+    "steam": 555220,
+    "upd": "2026-08-30"
   }
 ]

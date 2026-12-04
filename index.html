@@ -780,6 +780,8 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 #steamview .ncard{background:var(--bg);height:100%;box-sizing:border-box;padding-right:34px}
 #steamview .ncard .ntxt b,#steamview .ncard small,#steamview .ncard .nev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #steamview .ncard small{display:block}#steamview .ncard.unr{border-color:#e0566b}#steamview .unrd{right:auto;left:8px}
+/* (4.12) wszystkie kafelki w „Moich ulubionych” i „Moich grach ze Steam” tej samej wysokości (jak najwyższy na liście) */
+#favview .ngrid,#steamview .ngrid{grid-auto-rows:1fr}#favview .fvc,#steamview .fvc{display:flex}#favview .fvc>.ncard,#steamview .fvc>.ncard{flex:1;min-width:0}
 .fvx.off{color:var(--muted)}.fvx.off svg{fill:none}.fvx.off:hover,.fvx.off:focus-visible{color:#e0566b}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}

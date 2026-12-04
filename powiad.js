@@ -38,7 +38,10 @@
   function pam(k,v){var u=uid();if(!u)return null;try{if(v===undefined){var o=JSON.parse(localStorage.getItem(k)||"null");return o&&o.u===u?o:null}localStorage.setItem(k,JSON.stringify({u:u,h:v}))}catch(e){}return null}
   function lv(p){p=+p||0;var b=[0,30,80,150,250],l=1;while(l<5&&p>=b[l])l++;if(l<5)return l;var od=250,gap=150,x=5;while(p>=od+gap){od+=gap;gap+=50;x++}return x}
 
-  function zamknij(){var p=document.getElementById("hdd");if(p)p.remove();var b=document.querySelector('.hic.on');if(b)b.classList.remove("on");OPEN=null}
+  function zamknij(){var p=document.getElementById("hdd");if(p)p.remove();var bb=document.querySelectorAll('.hic.on');for(var i=0;i<bb.length;i++)bb[i].classList.remove("on");OPEN=null}
+  // (4.12) pasek u góry bywa rysowany od nowa (np. po otwarciu dzwonka znika licznik) – nowa ikonka nie miała podświetlenia, choć okienko było otwarte
+  function zaznacz(){if(!OPEN||!document.getElementById("hdd"))return;var b=document.querySelector('.hic[data-pd="'+OPEN+'"]');if(b&&!b.classList.contains("on"))b.classList.add("on")}
+  try{new MutationObserver(zaznacz).observe(document.documentElement,{subtree:true,childList:true})}catch(e){}
   // okienko wisi w <body> (pasek u góry bywa rysowany od nowa – wtedy okienko zostaje), ustawione pod przyciskami
   function poloz(){var p=document.getElementById("hdd");if(!p)return;var ik=document.querySelectorAll(".hic[data-pd]"),b=ik[ik.length-1];if(!b){zamknij();return}
     var r=b.getBoundingClientRect(),top=r.bottom+window.scrollY+8;p.style.top=top+"px";

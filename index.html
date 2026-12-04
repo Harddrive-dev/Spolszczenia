@@ -749,6 +749,11 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfug a:hover,.pfug a:focus-visible{transform:translateY(-3px);color:var(--accent);outline:none}
 .pfug .thumb{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;box-sizing:border-box}
 .pfug a:hover .thumb{border-color:var(--accent)}.pfug .pasw{display:block;width:100%}
+/* okładka z dokładanym paskiem platformy (PSP / PS2): ramka obejmuje pasek razem z okładką, całość ma ten sam rozmiar co pozostałe okładki */
+.pfug .pasw{display:flex;flex-direction:column;width:100%;aspect-ratio:2/3;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-sizing:border-box;align-self:auto}
+.pfug .pasw .pasek{display:block;width:100%;height:auto;flex:none}
+.pfug .pasw .thumb{flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;border:0;border-radius:0}
+.pfug a:hover .pasw{border-color:var(--accent)}
 .pfug span.t2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .pfuo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 @media(max-width:700px){.pfug{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2581,11 +2586,11 @@ function stNewKey(g){return keyOf(g)+"|"+nwEvent(g).date}
 function stSeen(){var u=me();if(!u)return[];var k=[];try{var o=JSON.parse(localStorage.getItem("steam.seen")||"null");if(o&&o.u===u.id&&Array.isArray(o.k))k=o.k}catch(e){}
   // + to, co zapisano na koncie (tabela steam_seen) – żeby przeczytane nowości znikały też na innych urządzeniach
   if(STEAM.srvSeen&&STEAM.srvSeen.u===u.id)k=k.concat(STEAM.srvSeen.k);return k}
-function stUnread(m){var k=stSeen();return m.filter(function(g){return steamCat(g).indexOf("new")>-1&&k.indexOf(stNewKey(g))<0})}
+function stUnread(m){if(!STEAM.seenOk)return[]; /* (4.12) dopóki nie wiemy z konta, co już przeczytano, nie pokazujemy „nowych” – nie migają przeczytane */var k=stSeen();return m.filter(function(g){return steamCat(g).indexOf("new")>-1&&k.indexOf(stNewKey(g))<0})}
 function stMarkSeen(m){var u=me();if(!u)return;var k=m.filter(function(g){return steamCat(g).indexOf("new")>-1}).map(stNewKey);try{localStorage.setItem("steam.seen",JSON.stringify({u:u.id,k:k}))}catch(e){}
   STEAM.srvSeen={u:u.id,k:k};try{sb.from("steam_seen").upsert({user_id:u.id,keys:k.slice(0,2000),updated_at:new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
-async function stSeenLoad(){var u=me();if(!u||!sb){STEAM.seenOk=true;return}try{var r=await sb.from("steam_seen").select("keys").maybeSingle();if(!r.error&&r.data&&Array.isArray(r.data.keys)){STEAM.srvSeen={u:u.id,k:r.data.keys};steamUI()}}catch(e){}STEAM.seenOk=true}
-function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(steamCat(g).indexOf("new")>-1&&stSeen().indexOf(k)<0)}
+async function stSeenLoad(){var u=me();if(!u||!sb){STEAM.seenOk=true;return}try{var r=await sb.from("steam_seen").select("keys").maybeSingle();if(!r.error&&r.data&&Array.isArray(r.data.keys)){STEAM.srvSeen={u:u.id,k:r.data.keys}}}catch(e){}STEAM.seenOk=true;steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}
+function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(!!STEAM.seenOk&&steamCat(g).indexOf("new")>-1&&stSeen().indexOf(k)<0)}
 // Lista gier ze Steama zapamiętana w przeglądarce (localStorage „steam.row”, osobno dla konta) – „Moje gry Steam” pokazują się od razu,
 // a w tle sprawdzamy w bazie, czy coś się zmieniło. Po wylogowaniu pamięć jest czyszczona.
 function stCache(row){var u=me();try{if(row===undefined){var c=JSON.parse(localStorage.getItem("steam.row")||"null");return c&&u&&c.uid===u.id?c.row:null}
@@ -2811,7 +2816,7 @@ async function favLoad(){var u=me();
   var u2=me();if(!u2||u2.id!==u.id)return;
   FAV={ok:true,u:u.id,m:m,busy:Object.create(null),err:err};favUI()}
 function favUI(){var u=me(),n=0,un=0;if(u&&FAV.ok){n=favGames().length;un=favUnread().length}
-  if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.list){var sg0=$("stgrid");if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
+  if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.st==="linked"&&STEAM.row&&STEAM.list&&STEAM.list.length&&items.length){var sg0=$("stgrid");htmlGuard(sg0); /* nie czyścimy zapamiętanej listy, zanim przyjdą dane */if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
   [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk],.fwh[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
   var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="bd">'+un+' nowe</span>':'')}
   try{if(u&&FAV.ok&&!FAV.err){localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}

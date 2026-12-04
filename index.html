@@ -769,7 +769,7 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfside{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px;scrollbar-width:thin}
 .pfsb{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,color .15s,background .15s}
 .pfsb:hover,.pfsb:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
-.pfsb.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.pfsb.on{border-color:var(--accent);color:var(--accent);font-weight:700}a.pfsb{text-decoration:none;box-sizing:border-box}
 .pfsb .bd{background:#d9534f;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:1.6;font-weight:700}
 .pfside.wide{position:absolute;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
 .pfside.wide .pfsb{border-color:transparent;background:none;width:100%}.pfside.wide .pfsb:hover,.pfside.wide .pfsb:focus-visible{transform:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pfside.wide .pfsb.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
@@ -3025,7 +3025,9 @@ function sideUI(){var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):o
   if(n.nextElementSibling!==v)v.parentNode.insertBefore(n,v);
   var on=onProf?(PRF.sub==="wiadomosci"?"umsg":"uprof"):onFav?"ufav":onSteam?"usteam":onKonto?"ukonto":"umodt";
   var h=["uprof","umsg","ufav","usteam","umodt","ukonto","ulogout"].map(function(id){var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return "";
-    return '<button type="button" class="pfsb'+(on===id?" on":"")+'" data-um="'+id+'">'+e.innerHTML.replace(/\sid="[^"]*"/g,"")+'</button>'}).join("");
+    // (4.12) pozycje z adresem są prawdziwymi odnośnikami – działa prawy przycisk → „Otwórz w nowej karcie”, środkowy przycisk i Ctrl+klik
+    var hr={uprof:PHASH,umsg:PHASH+"/"+me().id+"/wiadomosci",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id],tx=e.innerHTML.replace(/\sid="[^"]*"/g,"");
+    return hr?'<a class="pfsb'+(on===id?" on":"")+'" href="'+esc(hr)+'" data-um="'+id+'">'+tx+'</a>':'<button type="button" class="pfsb'+(on===id?" on":"")+'" data-um="'+id+'">'+tx+'</button>'}).join("");
   if(n.__h!==h){n.innerHTML=h;n.__h=h}
   // Profil, ulubione, gry ze Steam i ustawienia konta mają tę samą szerokość (1180 px, jak „Moje ulubione”), więc panel stoi tuż przy nich i nie skacze.
   n.style.cssText="";n.className="pfside wide";var r=v.getBoundingClientRect();
@@ -3034,7 +3036,8 @@ function sideUI(){var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):o
     n.style.left=Math.round(r.left-226-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
   else{n.className="pfside";n.style.maxWidth=getComputedStyle(v).maxWidth;n.style.marginLeft="auto";n.style.marginRight="auto"}}
 window.addEventListener("resize",function(){sideUI()});
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-um]");if(!t)return;var b=$(t.getAttribute("data-um"));if(b){e.stopPropagation();b.click()}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-um]");if(!t)return;if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return; // nowa karta / nowe okno – zostawiamy przeglądarce
+  var b=$(t.getAttribute("data-um"));if(b){e.preventDefault();e.stopPropagation();b.click()}});
 // (4.12) Twórcy: u DEV-a spolszczenia jego grupy (nazwa grupy = „ranga” z funkcji profil), u opiekuna – jego platformy
 function pfTworca(d){if(!items.length||!d.ranga)return "";
   if(d.rola==="dev"){var gr=String(d.ranga).split(/\s*\/\s*/).filter(Boolean),gl=gr.map(function(x){return x.toLowerCase()});

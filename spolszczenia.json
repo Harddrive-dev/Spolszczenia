@@ -17187,25 +17187,26 @@
     "platform": "PC",
     "genre": "Akcja",
     "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 80,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=devil-may-cry-hd-collection",
     "dodano": "2026-09-09",
-    "upd": "2026-11-29",
+    "upd": "2026-12-04",
     "img": "https://cdn.grypopolsku.pl/okladki/devil-may-cry-hd-collection-e81dc403.webp",
     "opis": "Zbiór trzech pierwszych części przygód łowcy demonów Dantego. Odświeżone klasyki slasherów, w których liczy się styl i płynne kombinacje.",
     "steam": 631510,
     "zmiana": {
-      "kto": "🤖 Bot",
-      "dzien": "2026-12-03"
+      "kto": "Harddrive",
+      "dzien": "2026-12-04"
     },
     "tworcy": [
       "Vetix",
       "Misstgun"
     ],
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "ukonczono": "2026-12-04"
   },
   {
     "game": "Digimon Story: Time Stranger",

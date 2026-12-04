@@ -1275,7 +1275,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
   try{if(location.hash&&location.hash!=="#/")return;var sn=JSON.parse(localStorage.getItem("home.snap")||"null"),tok=false;
     for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
     if(!sn||sn.v!==1||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5)return;
-    HSNAP.forEach(function(id){var e=document.getElementById(id),x=sn.s[id];if(e&&x&&typeof x.h==="string"){e.innerHTML=x.h;e.style.display=x.d||""}});
+    HSNAP.forEach(function(id){var e=document.getElementById(id),x=sn.s[id];if(e&&x&&typeof x.h==="string"){e.innerHTML=x.h;e.style.display=x.d||"";if(typeof x.r==="string")e.__h=x.r}});
     var fr=document.getElementById("featrow"),hn=document.getElementById("heron");if(fr&&sn.fr)fr.className=sn.fr;if(hn&&sn.hn)hn.textContent=sn.hn}catch(x){}})();
 // widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
 (function(){try{if(location.hash!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
@@ -2776,7 +2776,7 @@ function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse
 // zapis migawki strony głównej (3,5 s po wejściu i przy wychodzeniu ze strony); tabela katalogu tylko w widoku domyślnym (bez szukania i filtrów)
 function homeSnapSave(){try{if(!items.length||curViewName()||(location.hash&&location.hash!=="#/"))return;var u=me();if(!u&&authWait())return;
   var def=["q","fp","ft","fg","fs","fz"].every(function(i){var e=$(i);return !e||!e.value}),o={};
-  HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display}});
+  HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display,r:typeof e.__h==="string"?e.__h:null}}); // r = treść, z której powstała tabela (setHtml) – identyczna nie jest rysowana ponownie
   localStorage.setItem("home.snap",JSON.stringify({v:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:""}))}catch(e){}}
 setTimeout(homeSnapSave,3500);window.addEventListener("pagehide",homeSnapSave);
 function nwSnapSave(){try{if(!items.length||typeof onNw==="undefined"||!onNw||NWV.q||NWV.tab!=="all"||NWV.m||NWV.d)return;var u=me();if(!u&&authWait())return;var l=$("nwlist");if(!l||!l.children.length)return;

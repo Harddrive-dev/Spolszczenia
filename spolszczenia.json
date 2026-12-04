@@ -8604,8 +8604,11 @@
     "prog": 0,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+      "dzien": "2026-12-04"
+    },
+    "author": "CENEGA",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=2853729677",
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Blair Witch",
@@ -27903,6 +27906,27 @@
     "osobna": true
   },
   {
+    "game": "Grand Theft Auto III",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "CENEGA",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=1154794593",
+    "gamereader": "https://www.gamereader.pl/biblioteka",
+    "genre": "Akcja",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-iii-4965f855.webp",
+    "opis": "Grand Theft Auto III (GTA III) to przełomowa przygodowa gra akcji z otwartym światem, stworzona przez studio DMA Design (obecnie Rockstar North) i wydana przez Rockstar Games w październiku 2001 roku (początkowo na PlayStation 2, a w maju 2002 roku na PC). Była to pierwsza trójwymiarowa odsłona serii, która zdefiniowała współczesny gatunek sandboksów i wyznaczyła standardy swobody w grach wideo.",
+    "upd": "2026-12-04",
+    "pl": "of",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-04"
+    }
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27921,21 +27945,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Grand Theft Auto III",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "OptimusGTA",
-    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=1154794593",
-    "gamereader": "https://www.gamereader.pl/biblioteka",
-    "genre": "Akcja",
-    "dodano": "2026-12-04",
-    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-iii-4965f855.webp",
-    "opis": "Grand Theft Auto III (GTA III) to przełomowa przygodowa gra akcji z otwartym światem, stworzona przez studio DMA Design (obecnie Rockstar North) i wydana przez Rockstar Games w październiku 2001 roku (początkowo na PlayStation 2, a w maju 2002 roku na PC). Była to pierwsza trójwymiarowa odsłona serii, która zdefiniowała współczesny gatunek sandboksów i wyznaczyła standardy swobody w grach wideo.",
-    "upd": "2026-12-04"
   }
 ]

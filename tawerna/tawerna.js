@@ -920,7 +920,7 @@ function czForm(){var st=CZ.st,p=CZ.p||{};if(!st)return '<div class="twczf"></di
   // (3.12) „+” obok pola: menu „Zdjęcie” / „Emoji”; wybrane zdjęcie czeka nad polem, idzie razem z wiadomością (tekst nie jest wtedy wymagany)
   var img=CZ.img;
   return '<div class="twczf">'+(img?'<div class="twczprev"><img src="'+img.src+'" alt="Zdjęcie do wysłania"><button type="button" data-cz="imgx" aria-label="Usuń zdjęcie">✕</button>'+(CZ.busy?'<span>Wysyłam…</span>':'')+'</div>':'')+
-    (CZ.menu?'<div class="twczmenu" role="menu"><button type="button" role="menuitem" data-cz="foto">'+CI.img+' Zdjęcie</button><button type="button" role="menuitem" data-cz="emoji">'+CI.emo+' Emoji</button></div>':'')+
+    (CZ.menu?'<div class="twczmenu" role="menu"><button type="button" role="menuitem" data-cz="foto">'+CI.img+' Zdjęcie</button>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" role="menuitem" data-cz="aparat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Aparat</button>':'')+'<button type="button" role="menuitem" data-cz="emoji">'+CI.emo+' Emoji</button></div>':'')+
     '<div class="twczrow"><button type="button" class="twczplus'+(CZ.menu?' on':'')+'" data-cz="plus" aria-label="Dodaj zdjęcie albo emoji" aria-haspopup="true" aria-expanded="'+(CZ.menu?"true":"false")+'">+</button>'+
     '<div class="twczin"><textarea id="twczt" class="twczt" rows="1" maxlength="2000" placeholder="Napisz wiadomość" aria-label="Wiadomość do '+esc(p.nick||"tej osoby")+'">'+esc(d)+'</textarea>'+
     '<button type="button" class="twczw" data-cz="wyslij" aria-label="Wyślij"'+(d.trim()||img?'':' hidden')+(CZ.busy?' disabled':'')+'><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></div>'+
@@ -987,7 +987,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   else if(a==="nowa"){CZ.nowa=true;CZ.z=null;CZ.nq="";CZ.nl=null;czRys(true)}
   else if(a==="wyslij")czWyslij();
   else if(a==="plus"){CZ.menu=!CZ.menu;emoClose();czRys()}
-  else if(a==="foto"){CZ.menu=false;czRys();var fi=$("twczfile");if(fi)fi.click()}
+  else if(a==="foto"||a==="aparat"){CZ.menu=false;czRys();var fi=$("twczfile");if(fi){if(a==="aparat")fi.setAttribute("capture","environment");else fi.removeAttribute("capture");fi.click()}}   // (5.12) „Aparat” – na telefonie otwiera od razu aparat
   else if(a==="emoji"){CZ.menu=false;czRys();var pb=document.querySelector("#twczp .twczplus");if(pb){emoOpen(pb);pb.classList.remove("on")}}
   else if(a==="imgx"){if(!CZ.busy){CZ.img=null;czRys()}}
   else if(a.indexOf("nick:")===0)czDoNicku(a.slice(5));

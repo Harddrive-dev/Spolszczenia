@@ -25485,7 +25485,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.5",
+    "ver": "1.6",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-zestiria",
     "yt": "https://www.youtube.com/watch?v=YynzZwFaCAI",
@@ -25494,7 +25494,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-zestiria-0aa5381e.webp",
     "opis": "Tales of Zestiria to wydana w 2015 roku gra jRPG akcji stworzona i wydana przez Bandai Namco Entertainment jako jubileuszowa odsłona z okazji 20-lecia serii Tales of.",
     "steam": 351970,
-    "upd": "2026-11-22",
+    "upd": "2026-12-04",
     "linki": [
       {
         "t": "▶️ Kanał YouTube",
@@ -25507,8 +25507,8 @@
     ],
     "instrPaczka": 1,
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-22"
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-04"
     },
     "tworcy": [
       "TalesOfManiac"
@@ -27887,5 +27887,20 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Hotel Dusk: Room 215",
+    "platform": "Nintendo NDS",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/hotel_dusk_room_215",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/hotel-dusk-room-215-664a907c.webp",
+    "opis": "Hotel Dusk: Room 215 należy do gatunku narracyjnej gry przygodowej (z elementami visual novel, point-and-click oraz gry logicznej / detektywistycznej w klimacie noir",
+    "upd": "2026-12-04"
   }
 ]

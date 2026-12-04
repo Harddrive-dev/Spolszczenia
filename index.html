@@ -735,13 +735,23 @@ button.pfpl{cursor:pointer}button.pfpl.on{background:var(--accent);border-color:
 .pfgra img{width:26px;height:36px;border-radius:5px;object-fit:cover}.pfgra b{color:var(--accent)}
 .pflk{display:inline-block;padding:3px 10px;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--muted);text-decoration:none;transition:border-color .15s,color .15s,transform .15s}
 a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
-.pfomb{background:none;border:1px dashed var(--line);border-radius:10px;padding:6px 12px;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,color .15s}
-.pfomb:hover,.pfomb:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}.pfom0{margin:0 0 12px}
+.pfomb{background:color-mix(in srgb,var(--accent) 7%,transparent);border:1.5px dashed var(--accent);border-radius:10px;padding:7px 14px;color:var(--accent);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.pfomb:hover,.pfomb:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.25);outline:none}.pfom0{margin:0 0 12px}
 .oml{display:block;margin:12px 0 0;font-weight:700;font-size:14px}.oml small{font-weight:400;color:var(--muted);margin-left:6px}
 .oml .t,.oml input.t{display:block;width:100%;box-sizing:border-box;margin-top:6px;font-weight:400}
 .ompl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .omsg{display:grid;gap:4px;margin-top:6px}.omsg button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s}
 .omsg button:hover,.omsg button:focus-visible{border-color:var(--accent);outline:none}.omsg small{color:var(--muted)}
+/* (4.12) Profil – ulubione gry i ostatnie wpisy na pierwszym ekranie */
+.pfall{float:right;margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none}button.lnk.pfall{font-size:13px;font-weight:400;color:var(--muted);text-decoration:underline}a.pfall:hover,button.lnk.pfall:hover{color:var(--accent)}
+.pfug{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pfug a{display:flex;flex-direction:column;gap:6px;color:var(--text);text-decoration:none;font-size:12px;font-weight:600;line-height:1.25;min-width:0;transition:transform .15s}
+.pfug a:hover,.pfug a:focus-visible{transform:translateY(-3px);color:var(--accent);outline:none}
+.pfug .thumb{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;box-sizing:border-box}
+.pfug a:hover .thumb{border-color:var(--accent)}.pfug .pasw{display:block;width:100%}
+.pfug span.t2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pfuo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+@media(max-width:700px){.pfug{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
 .wmlist{border-right:1px solid var(--line);padding:14px 10px;max-height:620px;overflow-y:auto;scrollbar-width:thin}.wmlist h3{margin:2px 6px 10px}
@@ -2931,9 +2941,26 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   // Powiadomienia – osobna zakładka (tylko na własnym profilu); lista może rosnąć, nie rozpycha już kolumny ze statystykami
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3><i class=ik-bell></i> Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
   var st='<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3><div class="pfl"><span>Głosy na grę tygodnia</span><b>'+d.glosy+'</b></div><div class="pfl"><span>Ocenione spolszczenia</span><b>'+d.oceny+'</b></div><a class="pfl pfll" href="'+esc(pfUrl(d,"wpisy"))+'"><span>Wpisy i odpowiedzi</span><b>'+d.komentarze+' ›</b></a><div class="pfl"><span>Otrzymane <i class=ik-heart></i></span><b>'+d.lajki+'</b></div>'+(d.wlasny&&d.ulubione!=null?'<div class="pfl"><span>Gry w ulubionych</span><b>'+d.ulubione+'</b></div>':'')+'</div>';
-  h+='<div class="pfg jeden">'+st+'</div>';
+  h+=pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
   if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div></div></div>';
   pfSet(v,h)}
+function pfKomRow(c,K){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
+      href=m?"/aktualnosci/"+m[1]+"/":g?"/gra/"+keyOf(g)+"/":c.game_key?(c._h||""):"/tawerna/"+(+c._w||0)+"/",t=m?"Wpis w Aktualnościach":g?g.game:c.game_key?(c._t||""):"🍺 Tawerna",lk=K.lk[c.id]||0,od=K.od[c.id]||0,
+      kot=wo?(wo[1]==="w"&&(m||g)?"#wpis-"+wo[2]:wo[1]==="o"?"#odp-"+wo[2]:""):"",cel=href?href+kot:"";
+    return '<div class="pfkm'+(cel?' lk" tabindex="0" role="link" data-href="'+esc(cel)+'"':'"')+'>'+(g?thumb(g):c._th||'<span class="thumb ph">'+(m?"<i class=ik-news></i>":"🍺")+'</span>')+
+      '<div class="pfkb"><div class="pfkh">'+(href?'<a class="pfgl" href="'+esc(href)+'">'+esc(t)+'</a>':esc(t||"Usunięta gra"))+(c.parent_id?'<span class="pfrep">↪ odpowiedź</span>':'')+'<small>'+esc(komAgo(c.created_at))+'</small></div>'+
+      '<p>'+esc(c.body)+'</p><div class="pfkf"><span><i class=ik-heart></i> '+lk+'</span>'+(c.parent_id?'':'<span><i class=ik-chat></i> '+od+' '+(od===1?"odpowiedź":"odpowiedzi")+'</span>')+(cel?'<a class="pfbtn" href="'+esc(cel)+'">Zobacz</a>':'')+'</div></div></div>'}
+// (4.12) pierwszy ekran profilu: 3 ostatnie wpisy i ulubione gry (te drugie tylko, gdy właściciel profilu je pokaże)
+function pfOstatnie(d){var K=PRF.kom;if(!K||K.err||!K.rows||!K.rows.length||!items.length)return "";
+  return '<div class="pfc"><h3><i class=ik-chat></i> Ostatnie wpisy<a class="pfall" href="'+esc(pfUrl(d,"wpisy"))+'">Wszystkie ('+d.komentarze+') →</a></h3><div class="pfkl">'+K.rows.slice(0,3).map(function(c){return pfKomRow(c,K)}).join("")+'</div></div>'}
+function pfUlub(d){var x=pfDod(d);
+  if(d.wlasny&&!x.pokaz_ulubione)return d.ulubione?'<div class="pfc pfuo"><span><i class=ik-star></i> Twoje ulubione gry ('+d.ulubione+') widzisz tylko Ty.</span><button class="btn" type="button" id="pfulon">Pokaż na profilu</button></div>':'';
+  var a=(x.ulubione||[]).map(function(k){return gameByKey(k)}).filter(Boolean);if(!a.length)return "";
+  return '<div class="pfc"><h3><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<button type="button" class="lnk pfall" id="pfuloff">Ukryj na profilu</button>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="pfug">'+
+    a.map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
+async function pfUlubUstaw(t,on){t.disabled=true;try{var r=await sb.rpc("profil_pokaz_ulubione",{p_pokaz:on});if(r.error)throw r.error;var d=PRF.data,dr=await sb.rpc("profil_dodatki",{p_id:d.id});if(!dr.error&&dr.data)d.dod=dr.data;pfDodZapisz();renderProf()}
+  catch(e){t.disabled=false;alert("Nie udało się: "+((e&&e.message)||e))}}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pfulon,#pfuloff");if(t)pfUlubUstaw(t,t.id==="pfulon")});
 function pfUrl(d,sub){var k=d.profilnick?String(d.profilnick).toLowerCase():d.id;return PHASH+"/"+encodeURIComponent(k)+(sub?"/"+sub:"")}
 // Zakładka „Komentarze”: komentarze napisane przez tę osobę (publiczne – i tak widać je pod grami)
 function pfKomHtml(d){var K=PRF.kom;if(K&&!K.err&&!items.length&&K.rows.some(function(c){return !c._t}))K=null; // bez katalogu – tylko gdy w pamięci są nazwy gier
@@ -2942,12 +2969,7 @@ function pfKomHtml(d){var K=PRF.kom;if(K&&!K.err&&!items.length&&K.rows.some(fun
   if(!K)return head+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>';
   if(K.err)return head+'<p class="msg err">Nie udało się wczytać wpisów.</p></div>';
   if(!K.rows.length)return head+'<p class="msg">'+(d.wlasny?"Nie napisałeś jeszcze nic. Napisz pierwszy wpis pod swoją ulubioną grą albo w Tawernie!":"Ta osoba jeszcze nic nie napisała.")+'</p></div>';
-  return head+'<div class="pfkl">'+K.rows.map(function(c){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
-      href=m?"/aktualnosci/"+m[1]+"/":g?"/gra/"+keyOf(g)+"/":c.game_key?(c._h||""):"/tawerna/"+(+c._w||0)+"/",t=m?"Wpis w Aktualnościach":g?g.game:c.game_key?(c._t||""):"🍺 Tawerna",lk=K.lk[c.id]||0,od=K.od[c.id]||0,
-      kot=wo?(wo[1]==="w"&&(m||g)?"#wpis-"+wo[2]:wo[1]==="o"?"#odp-"+wo[2]:""):"",cel=href?href+kot:"";
-    return '<div class="pfkm'+(cel?' lk" tabindex="0" role="link" data-href="'+esc(cel)+'"':'"')+'>'+(g?thumb(g):c._th||'<span class="thumb ph">'+(m?"<i class=ik-news></i>":"🍺")+'</span>')+
-      '<div class="pfkb"><div class="pfkh">'+(href?'<a class="pfgl" href="'+esc(href)+'">'+esc(t)+'</a>':esc(t||"Usunięta gra"))+(c.parent_id?'<span class="pfrep">↪ odpowiedź</span>':'')+'<small>'+esc(komAgo(c.created_at))+'</small></div>'+
-      '<p>'+esc(c.body)+'</p><div class="pfkf"><span>❤️ '+lk+'</span>'+(c.parent_id?'':'<span><i class=ik-chat></i> '+od+' '+(od===1?"odpowiedź":"odpowiedzi")+'</span>')+(cel?'<a class="pfbtn" href="'+esc(cel)+'">Zobacz</a>':'')+'</div></div></div>'}).join("")+
+  return head+'<div class="pfkl">'+K.rows.map(function(c){return pfKomRow(c,K)}).join("")+
     (K.more?'<button type="button" class="pfmore" data-pfkmore="1">Pokaż starsze</button>':'')+'</div></div>'}
 // Zakładka „Wpisy” (dawniej „Komentarze”, adres /komentarze przekierowuje) zapamiętana w przeglądarce („pkc”, 10 ostatnich profili; komentarze i tak są publiczne) – od razu, w tle odświeżana
 function pkcGet(uid){try{var c=JSON.parse(localStorage.getItem("pkc")||"{}");return c[uid]?c[uid].k:null}catch(e){return null}}
@@ -2997,7 +3019,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
     // ładny adres: #/profil/<nick> zamiast długiego kodu (bez nowego wpisu w historii)
     if(PRF.data&&(PRF.key||PRF.sub)){var want=pfUrl(PRF.data,PRF.sub)+(PRF.sub==="wiadomosci"&&WM.z?"/"+WM.z:"");if(location.hash!==want)try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}}
     if(PRF.data)document.title=(PRF.data.nick||"Profil")+(PRF.sub==="wpisy"?" – wpisy":" – profil")+" – GryPoPolsku.pl";
-    if(PRF.data&&PRF.sub==="wpisy")pfKomLoad(PRF.data.id);
+    if(PRF.data&&(PRF.sub==="wpisy"||!PRF.sub))pfKomLoad(PRF.data.id);
     if(PRF.data&&PRF.sub==="wiadomosci"&&PRF.data.wlasny)wmLoad(true);
     if(PRF.data&&!PRF.data.wlasny&&me()){var ws=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(t===PRF.t&&!ws.error)PRF.ws=ws.data}}
   catch(e){if(t!==PRF.t)return;PRF.err=true}

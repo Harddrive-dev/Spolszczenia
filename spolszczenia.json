@@ -25987,7 +25987,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.13",
+    "ver": "1.23",
     "author": "Na100procent",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5014",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
@@ -25995,10 +25995,10 @@
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
     "opis": "GTA 2: Definitive Retro Edition to nieoficjalne, darmowe, fanowskie odświeżenie kultowej gry akcji Grand Theft Auto 2 z 1999 roku, przygotowane na PC przez polskiego moddera i opublikowane w listopadzie 2026 roku (m.in. za pośrednictwem społeczności Graj Po Polsku). Projekt powstał jako kontynuacja analogicznej inicjatywy odświeżającej pierwszą część serii (GTA 1: Definitive Retro Edition).",
-    "upd": "2026-11-28",
+    "upd": "2026-12-04",
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-01"
+      "dzien": "2026-12-04"
     },
     "linki": [
       {
@@ -27869,6 +27869,21 @@
     "upd": "2026-12-04"
   },
   {
+    "game": "Hotel Dusk: Room 215",
+    "platform": "Nintendo NDS",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/hotel_dusk_room_215",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/hotel-dusk-room-215-664a907c.webp",
+    "opis": "Hotel Dusk: Room 215 należy do gatunku narracyjnej gry przygodowej (z elementami visual novel, point-and-click oraz gry logicznej / detektywistycznej w klimacie noir",
+    "upd": "2026-12-04"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27889,18 +27904,22 @@
     }
   },
   {
-    "game": "Hotel Dusk: Room 215",
-    "platform": "Nintendo NDS",
+    "game": "Chrono Trigger",
+    "platform": "PC",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
-    "ver": "—",
-    "author": "kofii12345",
-    "link": "https://bazarowespolszczenia.pl/gra/hotel_dusk_room_215",
-    "genre": "Przygodowa",
+    "ver": "0.9",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-chrono-trigger",
+    "yt": "https://www.youtube.com/watch?v=XiH0IN4ZaQE",
+    "genre": "RPG",
     "dodano": "2026-12-04",
-    "img": "https://cdn.grypopolsku.pl/okladki/hotel-dusk-room-215-664a907c.webp",
-    "opis": "Hotel Dusk: Room 215 należy do gatunku narracyjnej gry przygodowej (z elementami visual novel, point-and-click oraz gry logicznej / detektywistycznej w klimacie noir",
-    "upd": "2026-12-04"
+    "img": "https://cdn.grypopolsku.pl/okladki/chrono-trigger-4d0cdabe.webp",
+    "opis": "Chrono Trigger w wersji na PC (wydanej na platformie Steam w lutym 2018 roku przez Square Enix) to oficjalny port jednej z najbardziej kultowych gier jRPG w historii, która pierwotnie zadebiutowała w 1995 roku na konsoli Super Nintendo (SNES). Za powstaniem oryginału stał tzw. „Dream Team” japońskich twórców: Hironobu Sakaguchi (twórca Final Fantasy), Yuji Horii (twórca Dragon Quest) oraz Akira Toriyama (autor Dragon Balla, odpowiadający za projekty postaci).",
+    "steam": 613830,
+    "upd": "2026-12-04",
+    "id": "chrono-trigger-pc",
+    "osobna": true
   }
 ]

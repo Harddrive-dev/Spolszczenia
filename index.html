@@ -1284,6 +1284,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     var fr=document.getElementById("featrow"),hn=document.getElementById("heron"),ho=document.getElementById("home");if(fr&&sn.fr)fr.className=sn.fr;if(hn&&sn.hn)hn.textContent=sn.hn;
     if(ho&&sn.s.news)ho.style.display=typeof sn.ho==="string"?sn.ho:""; /* ramka z Nowościami i trzema ramkami jest w kodzie strony ukryta do pierwszego rysowania – bez tego znikały na 3 klatki */
     var cn=document.getElementById("count");if(cn&&sn.cn)cn.textContent=sn.cn;
+    if(sn.sel)["fp","fs","fg","ft"].forEach(function(id){var e=document.getElementById(id);if(e&&typeof sn.sel[id]==="string"&&!e.options.length)e.innerHTML=sn.sel[id]}); // listy filtrów od razu z nazwami (skrypt i tak wypełnia je potem od nowa)
     // odświeżenie strony przewiniętej w dół: przeglądarka wraca do miejsca dopiero po chwili (2 klatki widać było górę strony) – ustawiamy je od razu
     var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],sy=+sessionStorage.getItem("home.sy");if(nv&&nv.type==="reload"&&sy>0)window.scrollTo(0,sy)}catch(x){}})();
 // widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
@@ -1442,7 +1443,7 @@ window.addEventListener("pagehide",function(){if(onCat())saveF(scrollPos())});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#tb a.g,#cards a.g");if(a)saveF(scrollPos())},true);
 // Wstawia HTML tylko gdy coś się zmieniło – przy ładowaniu tabela jest liczona kilka razy (dane, zatwierdzone zmiany),
 // a podmiana wierszy pod kursorem „gubiła” kliknięcia przez ułamek sekundy.
-function setHtml(el,h){if(!el||el.__h===h)return;el.innerHTML=h;el.__h=h;if(el.id==="tb")fitAu()}
+function setHtml(el,h){if(!el||el.__h===h)return;if(el.__h&&typeof authWait==="function"&&authWait())return; /* (4.12) zaraz po odświeżeniu, zanim wróci logowanie, zostaje zapamiętana tabela – inaczej na chwilę znikały z wierszy rzeczy widoczne tylko po zalogowaniu */el.innerHTML=h;el.__h=h;if(el.id==="tb")fitAu()}
 // Długa nazwa autora: skracamy ją sami („…” tuż za ostatnią literą), żeby ocena ★ stała zaraz obok – bez dziury, jaką zostawia skracanie w CSS
 function fitAu(){document.querySelectorAll("#tb .aun").forEach(function(s){var p=s.parentNode,b=p.querySelector(".ocb"),f=s.getAttribute("data-f");
   if(f===null){f=s.textContent;s.setAttribute("data-f",f)}s.textContent=f;s.style.flex="";s.removeAttribute("title");
@@ -2789,7 +2790,7 @@ function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse
 function homeSnapSave(){try{var naGl=!curViewName()&&(!location.hash||location.hash==="#/");try{sessionStorage.setItem("home.sy",naGl?String(Math.round(window.scrollY||0)):"0")}catch(e0){}if(!items.length||!naGl)return;var u=me();if(!u&&authWait())return;
   var def=["q","fp","ft","fg","fs","fz"].every(function(i){var e=$(i);return !e||!e.value}),o={};
   HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display,r:typeof e.__h==="string"?e.__h:null}}); // r = treść, z której powstała tabela (setHtml) – identyczna nie jest rysowana ponownie
-  localStorage.setItem("home.snap",JSON.stringify({v:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:""}))}catch(e){}}
+  localStorage.setItem("home.snap",JSON.stringify({v:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:"",sel:def?{fp:$("fp").innerHTML,fs:$("fs").innerHTML,fg:$("fg").innerHTML,ft:$("ft").innerHTML}:null}))}catch(e){}}
 setTimeout(homeSnapSave,3500);window.addEventListener("pagehide",homeSnapSave);
 function nwSnapSave(){try{if(!items.length||typeof onNw==="undefined"||!onNw||NWV.q||NWV.tab!=="all"||NWV.m||NWV.d)return;var u=me();if(!u&&authWait())return;var l=$("nwlist");if(!l||!l.children.length)return;
   localStorage.setItem("snap.nwv",JSON.stringify({v:1,u:u?1:0,t:Date.now(),h:snapCzysc(l.innerHTML)}))}catch(e){}}

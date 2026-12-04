@@ -787,6 +787,9 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 #news .fvc>.ncard,#nwview .fvc>.ncard{flex:1;min-width:0;box-sizing:border-box;padding-right:34px}
 #nwview .fvc>.ncard{min-height:108px}
 @media (max-width:560px){#news .ngrid>.fvc:nth-child(n+5){display:none}} /* telefon: na stronie głównej 4 nowości, jak dotąd */
+.fwh{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line);background:none;color:#e0566b;cursor:pointer;padding:0;transition:border-color .15s,color .15s,background .15s,transform .15s}
+.fwh svg{width:20px;height:20px;fill:currentColor}.fwh.off{color:var(--muted)}.fwh.off svg{fill:none}
+.fwh:hover,.fwh:focus-visible{border-color:#e0566b;color:#e0566b;background:color-mix(in srgb,#e0566b 14%,transparent);transform:translateY(-1px);outline:none}
 .fvx.off{color:var(--muted)}.fvx.off svg{fill:none}.fvx.off:hover,.fvx.off:focus-visible{color:#e0566b}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
@@ -1477,7 +1480,7 @@ function renderHome(){
     if(!f){el.style.display="none";el.innerHTML="";return}
     var n=counts[keyOf(f)]||0,lt=esc((f.game||"?").charAt(0).toUpperCase());
     var cover=imgOk(f.img)?zPaskiem(f,'<img class="fcover fimg" alt="" data-l="'+lt+'" src="'+esc(f.img)+'">',"fpas"):'<div class="fcover">'+lt+'</div>';
-    el.innerHTML=cover+'<div class="fbody"><div class="fhead"><span class="fbadge">'+badge+'</span><span class="fwhen">'+esc(when)+'</span></div><h2 class="ftitle"><a class="ftlink" href="/gra/'+esc(keyOf(f))+'/">'+esc(f.game)+'</a></h2><div class="fpills">'+featPills(f)+'</div>'+premLine(f)+featMeta(f)+'<div class="fbtns">'+(f.link?'<a class="fbtn" target="_blank" rel="noopener" href="'+esc(safe(f.link))+'">Zobacz spolszczenie</a>':'<a class="fbtn" href="/gra/'+esc(keyOf(f))+'/">Zobacz grę</a>')+(CM?'<button class="mini cbtn" data-k="'+esc(keyOf(f))+'">Komentarze'+(n?' ('+n+')':'')+'</button>':"")+'</div></div>';
+    el.innerHTML=cover+'<div class="fbody"><div class="fhead"><span class="fbadge">'+badge+'</span><span class="fwhen">'+esc(when)+'</span></div><h2 class="ftitle"><a class="ftlink" href="/gra/'+esc(keyOf(f))+'/">'+esc(f.game)+'</a></h2><div class="fpills">'+featPills(f)+'</div>'+premLine(f)+featMeta(f)+'<div class="fbtns">'+(f.link?'<a class="fbtn" target="_blank" rel="noopener" href="'+esc(safe(f.link))+'">Zobacz spolszczenie</a>':'<a class="fbtn" href="/gra/'+esc(keyOf(f))+'/">Zobacz grę</a>')+(CM?'<button class="mini cbtn" data-k="'+esc(keyOf(f))+'">Komentarze'+(n?' ('+n+')':'')+'</button>':"")+(CM?fwSerce(f):"")+'</div></div>';
     el.style.display=""}
   var fw=(winnerKey&&gameByKey(winnerKey))||items.filter(function(g){return g.tygodnia})[0],fm=items.filter(function(g){return g.miesiaca})[0];
   if(!weekReady){fw=null;fm=null}
@@ -2649,6 +2652,9 @@ function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ=
 function stSort(){var v="az";try{v=localStorage.getItem("st.sort")||"az"}catch(e){}return v==="upd"||v==="add"?v:"az"}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stsort]");if(!t)return;try{localStorage.setItem("st.sort",t.getAttribute("data-stsort"))}catch(e2){}renderSteam()});
 // (4.12) kafelek nowości z serduszkiem (strona główna i #/nowosci): puste = dodaj do ulubionych, pełne = jest w ulubionych
+// (4.12) serduszko przy Grze tygodnia (i Grze miesiąca) na stronie głównej
+function fwSerce(g){var k=keyOf(g),on=false;try{on=isFav(k)}catch(e){}
+  return '<button class="fwh'+(on?'':' off')+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'Usuń z ulubionych':'Dodaj do ulubionych')+'" aria-label="'+(on?'Usuń ':'Dodaj ')+esc(g.game)+(on?' z ulubionych':' do ulubionych')+'">'+HRT+'</button>'}
 function nwCardFav(g){var k=keyOf(g),on=false;try{on=isFav(k)}catch(e){}
   return '<div class="fvc">'+nwCard(g)+'<button class="fvx'+(on?'':' off')+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'Usuń z ulubionych':'Dodaj do ulubionych')+'" aria-label="'+(on?'Usuń ':'Dodaj ')+esc(g.game)+(on?' z ulubionych':' do ulubionych')+'">'+HRT+'</button></div>'}
 function steamGrid(list){var q=stNorm(STEAM.q),l=q?list.filter(function(g){return stNorm(g.game).indexOf(q)>-1||stNorm(authorsTxt(g)).indexOf(q)>-1}):list;
@@ -2766,7 +2772,7 @@ async function favLoad(){var u=me();
   FAV={ok:true,u:u.id,m:m,busy:Object.create(null),err:err};favUI()}
 function favUI(){var u=me(),n=0,un=0;if(u&&FAV.ok){n=favGames().length;un=favUnread().length}
   if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.list){var sg0=$("stgrid");if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
-  [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
+  [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk],.fwh[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
   var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="bd">'+un+' nowe</span>':'')}
   try{if(u&&FAV.ok&&!FAV.err){localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}
   document.querySelectorAll(".hrt[data-fk]").forEach(function(h){var on=isFav(h.getAttribute("data-fk")),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.title=t;h.setAttribute("aria-label",t)});

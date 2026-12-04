@@ -494,7 +494,7 @@ header{padding-top:56px}
 .home .news h2{margin:0 0 10px}
 .home .ngrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1100px){.home .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.home .ngrid{grid-template-columns:minmax(0,1fr)}.home .ngrid>.ncard:nth-child(n+5){display:none}}
+@media (max-width:560px){.home .ngrid{grid-template-columns:minmax(0,1fr)}.home .ngrid>*:nth-child(n+5){display:none}}
 .m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){.m3{grid-template-columns:1fr}}
 .mitem{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--bg);min-height:42px}
@@ -782,6 +782,11 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 #steamview .ncard small{display:block}#steamview .ncard.unr{border-color:#e0566b}#steamview .unrd{right:auto;left:8px}
 /* (4.12) wszystkie kafelki w „Moich ulubionych” i „Moich grach ze Steam” tej samej wysokości (jak najwyższy na liście) */
 #favview .ngrid,#steamview .ngrid{grid-auto-rows:1fr}#favview .fvc,#steamview .fvc{display:flex}#favview .fvc>.ncard,#steamview .fvc>.ncard{flex:1;min-width:0}
+/* (4.12) serduszko „dodaj do ulubionych” także w „Nowościach i aktualizacjach” na stronie głównej i w widoku #/nowosci; kafelki równej wysokości */
+#news .ngrid,#nwview .ngrid{grid-auto-rows:1fr}#news .fvc,#nwview .fvc{display:flex}
+#news .fvc>.ncard,#nwview .fvc>.ncard{flex:1;min-width:0;box-sizing:border-box;padding-right:34px}
+#nwview .fvc>.ncard{min-height:108px}
+@media (max-width:560px){#news .ngrid>.fvc:nth-child(n+5){display:none}} /* telefon: na stronie głównej 4 nowości, jak dotąd */
 .fvx.off{color:var(--muted)}.fvx.off svg{fill:none}.fvx.off:hover,.fvx.off:focus-visible{color:#e0566b}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
@@ -1481,7 +1486,7 @@ function renderHome(){
   renderLeader();
   $("featrow").className="featrow"+(fw&&$("leader").style.display!=="none"?" two":"");
   var nw=nwAll().slice(0,8);
-  $("news").innerHTML=nw.length?'<h2 class="nwh">Nowości i aktualizacje<a class="mall" href="#/nowosci">Wszystkie →</a></h2><div class="ngrid">'+nw.map(nwCard).join("")+'</div>':"";
+  $("news").innerHTML=nw.length?'<h2 class="nwh">Nowości i aktualizacje<a class="mall" href="#/nowosci">Wszystkie →</a></h2><div class="ngrid">'+nw.map(nwCardFav).join("")+'</div>':"";
   if(typeof onNw!=="undefined"&&onNw)renderNwList();
   if(typeof FAV!=="undefined"&&FAV&&FAV.ok&&me())favUI();
   $("news").style.display=nw.length?"":"none";
@@ -2643,6 +2648,9 @@ function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ=
 // (4.12) sortowanie w „Moich grach ze Steam” (jak w ulubionych); wybór pamiętany w przeglądarce („st.sort”)
 function stSort(){var v="az";try{v=localStorage.getItem("st.sort")||"az"}catch(e){}return v==="upd"||v==="add"?v:"az"}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stsort]");if(!t)return;try{localStorage.setItem("st.sort",t.getAttribute("data-stsort"))}catch(e2){}renderSteam()});
+// (4.12) kafelek nowości z serduszkiem (strona główna i #/nowosci): puste = dodaj do ulubionych, pełne = jest w ulubionych
+function nwCardFav(g){var k=keyOf(g),on=false;try{on=isFav(k)}catch(e){}
+  return '<div class="fvc">'+nwCard(g)+'<button class="fvx'+(on?'':' off')+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'Usuń z ulubionych':'Dodaj do ulubionych')+'" aria-label="'+(on?'Usuń ':'Dodaj ')+esc(g.game)+(on?' z ulubionych':' do ulubionych')+'">'+HRT+'</button></div>'}
 function steamGrid(list){var q=stNorm(STEAM.q),l=q?list.filter(function(g){return stNorm(g.game).indexOf(q)>-1||stNorm(authorsTxt(g)).indexOf(q)>-1}):list;
   if(!l.length)return q?'<p class="msg">Nie ma tu gry pasującej do „'+esc(STEAM.q)+'”.'+(STEAM.tab!=="all"?' Spróbuj w zakładce „Wszystkie”.':'')+'</p>':'';
   return (q?'<p class="msg" style="margin:0 0 10px">Znaleziono: '+l.length+'</p>':'')+'<div class="ngrid">'+l.map(stFavCard).join("")+'</div>'}
@@ -2758,6 +2766,7 @@ async function favLoad(){var u=me();
   FAV={ok:true,u:u.id,m:m,busy:Object.create(null),err:err};favUI()}
 function favUI(){var u=me(),n=0,un=0;if(u&&FAV.ok){n=favGames().length;un=favUnread().length}
   if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.list){var sg0=$("stgrid");if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
+  [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
   var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="bd">'+un+' nowe</span>':'')}
   try{if(u&&FAV.ok&&!FAV.err){localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}
   document.querySelectorAll(".hrt[data-fk]").forEach(function(h){var on=isFav(h.getAttribute("data-fk")),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.title=t;h.setAttribute("aria-label",t)});
@@ -2879,7 +2888,7 @@ function renderNwList(){var box=$("nwlist");if(!box)return;
   else{var MS=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"],td=nwYmd(new Date()),fd=function(x){return (+x.slice(8,10))+" "+MS[+x.slice(5,7)-1]};
     h+='<div class="nwsel"><i class=ik-cal></i> <b>Ostatnie 30 dni</b><span class="nwr">'+fd(since)+(since.slice(0,4)!==td.slice(0,4)?" "+since.slice(0,4):"")+' – '+fd(td)+' '+td.slice(0,4)+'</span></div>'}
   var vis=L.slice(0,NWV.n),last="";
-  vis.forEach(function(g){var d=nk(g),l=dysDay(d+"T12:00:00");if(l!==last){if(last)h+='</div>';h+='<div class="dday">'+esc(l)+'</div><div class="ngrid">';last=l}h+=nwCard(g)});
+  vis.forEach(function(g){var d=nk(g),l=dysDay(d+"T12:00:00");if(l!==last){if(last)h+='</div>';h+='<div class="dday">'+esc(l)+'</div><div class="ngrid">';last=l}h+=nwCardFav(g)});
   if(last)h+='</div>';
   if(!vis.length)h+='<p class="msg">'+(w.length?'Nic nie znaleziono.':lab?'W tym czasie nie było nowości.':'W ostatnich 30 dniach nie było nowości.')+'</p>';
   if(L.length>NWV.n)h+='<button class="btn dmore" id="nwmore" type="button">Pokaż starsze ('+(L.length-NWV.n)+')</button>';

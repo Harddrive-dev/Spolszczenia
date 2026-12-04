@@ -534,7 +534,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
       '<p class="twerr" id="twe" hidden></p>'+
     '</div></div>'+
     '<div class="twtool">'+
-      '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+
+      '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')+
       '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
       '<button type="button" class="twic'+(yt?' on':'')+'" data-act="yt" title="Film YouTube" aria-label="Dodaj film YouTube">'+CI.yt+'</button>'+
       '<button type="button" class="twic'+(S.graSel?' on':'')+'" data-act="cgra" title="Gra" aria-label="Wybierz grę">'+CI.gra+'</button>'+
@@ -690,8 +690,8 @@ function replyFormX(box,parent){var u=me(),w=S.wpis||{};
   box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k"><span>Odpowiadasz <b>'+esc(komu||"autorowi")+'</b></span></div>'+
     '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><div class="twimgin twrfi"></div></div>'+
     (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
-    '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+
-    '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button></span>'+
+    '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')+
+      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button></span>'+
     (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
     '<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'"'+dis+'>Odpowiedz</button></div></div>';
   var ta=box.querySelector("textarea"),bt=box.querySelectorAll('[data-act="wyslij"]');
@@ -992,6 +992,10 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   else if(a==="imgx"){if(!CZ.busy){CZ.img=null;czRys()}}
   else if(a.indexOf("nick:")===0)czDoNicku(a.slice(5));
   else if(a.indexOf("z:")===0){CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=undefined;czOtworz(true,a.slice(2))}});
+// (5.12) „Aparat” przy wpisie i odpowiedzi (tylko telefon): to samo pole plików co „Zdjęcia”, ale z capture – telefon otwiera od razu aparat
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
+  var c=t.closest("[data-cam]");if(c){e.preventDefault();var w=c.parentNode,fi=w&&w.querySelector(".twfile input");if(fi&&!fi.disabled){fi._cam=true;fi.setAttribute("capture","environment");fi.click();fi._cam=false}return}
+  if(t.matches&&t.matches(".twfile input")&&!t._cam)t.removeAttribute("capture")},true);
 document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="twczfile"){var f=t.files&&t.files[0];t.value="";czFoto(f)}});
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;
   if(t.id==="twczt"){CZ.draft[CZ.z]=t.value;czWys(t);var w=document.querySelector("#twczp .twczw");if(w)w.hidden=!t.value.trim()&&!CZ.img}

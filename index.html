@@ -2673,12 +2673,12 @@ function renderSteam(){
   var box=$("steamview");if(!box)return;var back='<a class="vback" href="#/">← Wróć do katalogu</a>',h="",msg=STEAM.msg?'<div class="stbox'+(STEAM.msg.err?" err":STEAM.msg.ok?" ok":"")+'">'+esc(STEAM.msg.t)+'</div>':"";
   var SI=$("steambtn").querySelector("svg").outerHTML;
   if(!CM){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2><p class="msg">Funkcja jest chwilowo niedostępna.</p></div>';return}
-  if(authWait()){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>';return}
+  if(authWait()){snapPut(box,snapGet("steam")||back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>');return}
   if(!me()){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p>Zaloguj się, połącz konto Steam, a pokażemy, które gry z Twojej biblioteki mają polską wersję w naszym katalogu.</p><p><button class="btn on" type="button" id="stlogin">Zaloguj się</button></p></div>';return}
-  if(STEAM.st===null||(STEAM.loading&&!STEAM.row)){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>';return}
+  if(STEAM.st===null||(STEAM.loading&&!STEAM.row)){snapPut(box,(!STEAM.msg&&snapGet("steam"))||back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>');return}
   if(STEAM.st==="off"){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2><p class="msg">Funkcja jest w przygotowaniu.</p></div>';return}
   if(STEAM.st!=="linked"||!STEAM.row){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p>Połącz konto Steam, a pokażemy, które gry z Twojej biblioteki mają polską wersję w naszym katalogu.</p><p><button class="stbtn" type="button" id="stconnect">'+SI+'Połącz konto Steam</button></p><p class="msg">Logowanie odbywa się na stronie Steama – nie widzimy Twojego hasła. Zapisujemy tylko numer konta Steam, nazwę profilu i listę gier.</p></div>';return}
-  if(!items.length){box.innerHTML=snapGet("steam")||back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>';return}
+  if(!items.length){snapPut(box,snapGet("steam")||back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>');return}
   var row=STEAM.row,m=steamMatches(),all=Array.isArray(row.games)?row.games.length:0;
   var tabs=[["all","Wszystkie"],["new","Nowości"],["ready","Gotowe"],["wip","W trakcie / testy"],["fan","Fanowskie"],["lk","Z lektorem"],["dub","Dubbing"]].map(function(t){var n=t[0]==="all"?m.length:m.filter(function(g){return steamCat(g).indexOf(t[0])>-1}).length;var un=t[0]==="new"?stUnread(m).length:0;return (n||t[0]==="all"||t[0]==="new")?'<button type="button" data-sttab="'+t[0]+'" class="'+(STEAM.tab===t[0]?"on":"")+'">'+t[1]+' '+n+(un?'<span class="tnew">'+un+' '+(un===1?"nowa":(un%10>=2&&un%10<=4&&(un%100<10||un%100>=20)?"nowe":"nowych"))+'</span>':'')+'</button>':""}).join("");
   var list=STEAM.tab==="all"?m:m.filter(function(g){return steamCat(g).indexOf(STEAM.tab)>-1});
@@ -2754,9 +2754,10 @@ function isFav(k){if(FAV.ok)return !!FAV.m[k];return !!(FAVC&&FAVC[k])}
 function favUnr(g){var f=FAV.m[keyOf(g)];if(!f)return false;var b=f.s&&f.s>f.c?f.s:f.c;return nwEvent(g).date>b}
 // Zrzut gotowego widoku („Moje gry Steam”, „Moje ulubione”) zapamiętany w przeglądarce – po odświeżeniu strony pokazujemy go od razu,
 // zanim wczyta się katalog gier (spolszczenia.json, ok. 1 MB). Osobno dla konta, czyszczony po wylogowaniu.
-function snapGet(n){var u=me();if(!u)return "";try{var c=JSON.parse(localStorage.getItem("snap."+n)||"null");return c&&c.uid===u.id?c.h:""}catch(e){return ""}}
+function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse(localStorage.getItem("snap."+n)||"null");return c&&(u?c.uid===u.id:true)?c.h:""}catch(e){return ""}} // (4.12) zaraz po odświeżeniu strony (sesja wraca po chwili) też pokazujemy zapamiętany widok – jest kasowany przy wylogowaniu
+function snapPut(v,h){if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:h}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -2845,8 +2846,9 @@ function renderFavList(){var box=$("favlist");if(!box)return;
     (L.length?'<div class="ngrid">'+L.map(favCard).join("")+'</div>':'<p class="msg">'+(w.length?'Nie ma tu gry pasującej do „'+esc(FAVV.q)+'”.'+(FAVV.tab!=="all"?' Spróbuj w zakładce „Wszystkie”.':''):FAVV.tab==="new"?'W ostatnich '+STEAM_NEW_DAYS+' dniach nic nowego nie wyszło do Twoich ulubionych gier. Gdy któraś dostanie nowe spolszczenie albo aktualizację, pokaże się tutaj.':'Nic tu nie ma.')+'</p>')}
 function renderFav(){var v=$("favview");if(!v)return;var hd=VBACK+'<h2>♥ Moje ulubione</h2>',mode;
   if(!CM){mode="off";if(v.getAttribute("data-mode")!==mode)v.innerHTML=hd+'<p class="msg">Funkcja jest chwilowo niedostępna.</p>'}
+  else if(authWait()){mode="load";snapPut(v,snapGet("fav")||hd+'<p class="msg"><span class="spn"></span>Wczytywanie…</p>')}
   else if(!me()){mode="out";v.innerHTML=hd+'<p class="msg dsub">Zapisuj gry, w które chcesz zagrać, i miej je pod ręką na komputerze i telefonie. Dostaniesz też znak, gdy pojawi się nowe spolszczenie albo aktualizacja.</p><p><button class="btn on" type="button" id="favlogin">Zaloguj się</button></p>'}
-  else if(!FAV.ok||!items.length){mode="load";v.innerHTML=snapGet("fav")||hd+'<p class="msg"><span class="spn"></span>Wczytywanie…</p>'}
+  else if(!FAV.ok||!items.length){mode="load";snapPut(v,snapGet("fav")||hd+'<p class="msg"><span class="spn"></span>Wczytywanie…</p>')}
   else if(FAV.err){mode="err";v.innerHTML=hd+'<p class="msg">Nie udało się wczytać ulubionych. Odśwież stronę za chwilę.</p>'}
   else if(!favGames().length){mode="empty";v.innerHTML=hd+'<p class="msg dsub">Nie masz jeszcze ulubionych gier. Kliknij serduszko <span class="hrti">'+HRT+'</span> przy grze w katalogu albo obok nazwy gry na jej stronie – gra zapisze się tutaj.</p><p><a class="btn" href="#/">Przejdź do katalogu</a></p>'}
   else{mode="list";if(v.getAttribute("data-mode")!==mode){
@@ -3010,7 +3012,7 @@ function pfKomRow(c,K){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key
       '<div class="pfkb"><div class="pfkh">'+(href?'<a class="pfgl" href="'+esc(href)+'">'+esc(t)+'</a>':esc(t||"Usunięta gra"))+(c.parent_id?'<span class="pfrep">↪ odpowiedź</span>':'')+'<small>'+esc(komAgo(c.created_at))+'</small></div>'+
       '<p>'+esc(c.body)+'</p><div class="pfkf"><span><i class=ik-heart></i> '+lk+'</span>'+(c.parent_id?'':'<span><i class=ik-chat></i> '+od+' '+(od===1?"odpowiedź":"odpowiedzi")+'</span>')+(cel?'<a class="pfbtn" href="'+esc(cel)+'">Zobacz</a>':'')+'</div></div></div>'}
 // (4.12) pierwszy ekran profilu: 3 ostatnie wpisy i ulubione gry (te drugie tylko, gdy właściciel profilu je pokaże)
-function pfOstatnie(d){var K=PRF.kom;if(!K||K.err||!K.rows||!K.rows.length||!items.length)return "";
+function pfOstatnie(d){var K=PRF.kom;if(!K||K.err||!K.rows||!K.rows.length)return "";if(!items.length&&K.rows.slice(0,3).some(function(c){return c.game_key&&!c._t}))return ""; // bez katalogu – tylko gdy w pamięci są nazwy gier
   return '<div class="pfc"><h3><i class=ik-chat></i> Ostatnie wpisy<a class="pfall" href="'+esc(pfUrl(d,"wpisy"))+'">Wszystkie ('+d.komentarze+') →</a></h3><div class="pfkl">'+K.rows.slice(0,3).map(function(c){return pfKomRow(c,K)}).join("")+'</div></div>'}
 function pfUlub(d){var x=pfDod(d);
   if(d.wlasny&&!x.pokaz_ulubione)return d.ulubione?'<div class="pfc pfuo"><span><i class=ik-star></i> Twoje ulubione gry ('+d.ulubione+') widzisz tylko Ty.</span><button class="btn" type="button" id="pfulon">Pokaż na profilu</button></div>':'';
@@ -3022,15 +3024,19 @@ function pfUlub(d){var x=pfDod(d);
 // (4.12 wieczorem) panel jest wspólny dla profilu, ulubionych, gier ze Steam, ustawień konta i Pulpitu / moderacji – treść otwiera się OBOK panelu,
 // a panel zostaje na miejscu z podświetloną pozycją. Szeroki ekran: z lewej strony widoku; węższy / telefon: przewijany rządek nad widokiem.
 function sideUI(){var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
-  var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,show=!!(v&&CM&&me()&&own&&(!(onSubs||onMods||onNews)||isMod()));
+  var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,u=me(),show=!!(v&&CM&&(u||authWait())&&own&&(!u||!(onSubs||onMods||onNews)||isMod()));
   if(!show){if(n)n.style.display="none";return}
   if(!n){n=document.createElement("nav");n.id="pfsideg";n.setAttribute("aria-label","Menu konta")}
   if(n.nextElementSibling!==v)v.parentNode.insertBefore(n,v);
   var on=onProf?(PRF.sub==="wiadomosci"?"umsg":"uprof"):onFav?"ufav":onSteam?"usteam":onKonto?"ukonto":"umodt";
-  var h=["uprof","umsg","ufav","usteam","umodt","ukonto","ulogout"].map(function(id){var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return "";
-    // (4.12) pozycje z adresem są prawdziwymi odnośnikami – działa prawy przycisk → „Otwórz w nowej karcie”, środkowy przycisk i Ctrl+klik
-    var hr={uprof:PHASH,umsg:PHASH+"/"+me().id+"/wiadomosci",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id],tx=e.innerHTML.replace(/\sid="[^"]*"/g,"");
-    return hr?'<a class="pfsb'+(on===id?" on":"")+'" href="'+esc(hr)+'" data-um="'+id+'">'+tx+'</a>':'<button type="button" class="pfsb'+(on===id?" on":"")+'" data-um="'+id+'">'+tx+'</button>'}).join("");
+  // pozycje (tekst + adres) zapamiętane w przeglądarce („side.h”): zaraz po odświeżeniu strony panel jest od razu, zanim wróci sesja
+  var L=[];
+  if(u){["uprof","umsg","ufav","usteam","umodt","ukonto","ulogout"].forEach(function(id){var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return;
+      L.push([id,e.innerHTML.replace(/\sid="[^"]*"/g,""),{uprof:PHASH,umsg:PHASH+"/"+u.id+"/wiadomosci",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id]||""])});
+    try{localStorage.setItem("side.h",JSON.stringify({u:u.id,l:L}))}catch(e1){}}
+  else{try{var sc=JSON.parse(localStorage.getItem("side.h")||"null");if(sc&&sc.l)L=sc.l}catch(e2){}if(!L.length){n.style.display="none";return}}
+  // pozycje z adresem są prawdziwymi odnośnikami – działa prawy przycisk → „Otwórz w nowej karcie”, środkowy przycisk i Ctrl+klik
+  var h=L.map(function(x){return x[2]?'<a class="pfsb'+(on===x[0]?" on":"")+'" href="'+esc(x[2])+'" data-um="'+x[0]+'">'+x[1]+'</a>':'<button type="button" class="pfsb'+(on===x[0]?" on":"")+'" data-um="'+x[0]+'">'+x[1]+'</button>'}).join("");
   if(n.__h!==h){n.innerHTML=h;n.__h=h}
   // Profil, ulubione, gry ze Steam i ustawienia konta mają tę samą szerokość (1180 px, jak „Moje ulubione”), więc panel stoi tuż przy nich i nie skacze.
   n.style.cssText="";n.className="pfside wide";var r=v.getBoundingClientRect();
@@ -3119,7 +3125,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
   else if(key){var po=pfoGet(key);if(po)PRF.data=po}
   // zakładki z pamięci od razu (nie czekamy na odpowiedź bazy o profilu)
-  if(PRF.data){if(PRF.sub==="wpisy"){var kc0=pkcGet(PRF.data.id);if(kc0)PRF.kom=kc0}
+  if(PRF.data){if(PRF.sub==="wpisy"||!PRF.sub){var kc0=pkcGet(PRF.data.id);if(kc0)PRF.kom=kc0}
     if(PRF.sub==="wiadomosci"&&PRF.data.wlasny){var wc0=wmC();if(!wc0&&!me()&&authTok())try{wc0=JSON.parse(localStorage.getItem("wm.c")||"null")}catch(e){}if(wc0){if(wc0.list)WM.list=wc0.list;var cv0=WM.z&&wc0.conv[WM.z];if(cv0){WM.msgs=cv0.msgs;WM.p=cv0.p;WM.st=cv0.st}}}}
   renderProf();
   if(!CM)return;var k=key;if(!k){/* (4.12) po odświeżeniu strony sesja wraca po chwili – czekamy do 3 s, inaczej profil zostawał na danych z pamięci */if(!me()&&authTok()){for(var cz=0;cz<30&&!me()&&t===PRF.t;cz++)await new Promise(function(r){setTimeout(r,100)});if(t!==PRF.t)return}if(!me())return;k=me().id}

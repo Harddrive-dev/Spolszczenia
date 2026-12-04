@@ -3587,7 +3587,7 @@ function pulSzWynik(){var w=PUL.sz.w;if(!w)return "";var kaf=function(t,n){retur
 function pulSzHtml(){return '<div class="pusz"><h3><i class=ik-glass></i> Statystyki gry lub autora</h3><input type="search" id="pusq" class="t" autocomplete="off" placeholder="Szukaj gry lub autora…" value="'+esc(PUL.sz.q||"")+'"><div class="omsg" id="pusl">'+(PUL.sz.w?"":pulSzPodp())+'</div><div id="pusw">'+pulSzWynik()+'</div></div>'}
 function pulSzRys(){var a=$("pusw"),b=$("pusl");if(a)a.innerHTML=pulSzWynik();if(b)b.innerHTML=PUL.sz.w?"":pulSzPodp()}
 async function pulSzPobrania(klucze){var od=new Date(pulZakres(PUL.zakres)),odS=od.getFullYear()+"-"+String(od.getMonth()+1).padStart(2,"0")+"-"+String(od.getDate()).padStart(2,"0"),o=0,r=0,per={};
-  for(var i=0;i<klucze.length;i+=150){var q=await sb.from("pobrania").select("gra,dzien,n").in("gra",klucze.slice(i,i+150));if(q.error)throw q.error;
+  if(klucze.length){var q=await sb.rpc("pulpit_pobrania_gier",{p_gry:klucze});if(q.error)throw q.error;
     (q.data||[]).forEach(function(x){var n=+x.n||0;r+=n;per[x.gra]=(per[x.gra]||0)+n;if(String(x.dzien)>=odS)o+=n})}
   return {o:o,r:r,per:per}}
 async function pulSzGra(k){var w=PUL.sz.w={gra:k,z:PUL.zakres};pulSzRys();

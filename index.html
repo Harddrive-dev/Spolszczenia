@@ -1340,7 +1340,7 @@ function render(){
 function stats(){
   var sp=items.filter(hasSp).length+items.reduce(function(n,g){return n+spExtra(g).length},0),lk=items.filter(hasLk).length,du=items.filter(hasDub).length;
   $("stats").innerHTML=[[items.length,"wszystkich gier","all"],[sp,"fanowskich spolszczeń","sp"],[lk,"z lektorem","lk"],[du,"z dubbingiem","du"]].map(function(x){return '<button type="button" class="stat'+(VIEW===x[2]?' on':'')+'" data-v="'+x[2]+'" title="Pokaż w katalogu: '+x[1]+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></button>'}).join("")+(ARCHN?'<a class="stat arch" href="/archiwum/" title="Archiwum spolszczeń – kopia bezpieczeństwa plików na dysku offline"><b>'+ARCHN+' <i class=ik-lock></i></b><small>w archiwum offline →</small></a>':"")}
-var ARCHN=1047;/*archn*/
+var ARCHN=1054;/*archn*/
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#stats button.stat");if(!b)return;var v=b.getAttribute("data-v");setView(VIEW===v&&v!=="all"?"all":v);var q=$("q");if(q&&q.scrollIntoView)q.scrollIntoView({behavior:"smooth",block:"center"})});
 var MONTHS=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 function nextWeekRange(){var d=new Date(),k=(d.getDay()+6)%7,a=new Date(d.getFullYear(),d.getMonth(),d.getDate()-k+7),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6);

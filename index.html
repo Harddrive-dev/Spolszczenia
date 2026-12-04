@@ -779,6 +779,10 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfside.wide{position:absolute;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
 .pfside.wide .pfsb{border-color:transparent;background:none;width:100%}.pfside.wide .pfsb:hover,.pfside.wide .pfsb:focus-visible{transform:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pfside.wide .pfsb.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
 .pftw{display:flex;flex-wrap:wrap;gap:8px}
+/* (4.12) Pulpit – wyszukiwarka statystyk gry / autora */
+.pusz{margin:18px 0 6px}.pusz input.t{display:block;width:100%;box-sizing:border-box}
+.puszw{margin-top:10px;padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.puszw h4{margin:0 0 10px;font-size:17px}.puszw h4 a{color:var(--text);text-decoration:none}.puszw h4 a:hover{color:var(--accent)}.puszw h4 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
 /* (4.12) widoki konta bez „← Wróć do katalogu” (jest „Katalog gier” w pasku u góry); dotyczy też zapamiętanych kopii widoków */
 #favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback{display:none}
 /* (4.12) „Moje gry ze Steam”: karty jak w „Moich ulubionych” + serduszko (puste = dodaj do ulubionych, pełne = jest w ulubionych) */
@@ -3538,6 +3542,43 @@ function pulKraj(id,nm){var f=/^[A-Z]{2}$/.test(id||"")?String.fromCodePoint.app
   var n=nm||"nieznany";try{if(id)n=new Intl.DisplayNames(["pl"],{type:"region"}).of(id)||n}catch(e){}return f+" "+n}
 function pulLista(L,pokaz){if(!L||!L.length)return '<p class="msg">Brak danych w tym okresie.</p>';var mx=Math.max.apply(0,L.map(function(x){return x.n}).concat([1]));
   return '<div class="putop">'+L.map(function(x){return '<'+(x.href?'a href="'+esc(x.href)+'"':'div')+' class="putp" style="--w:'+(x.n/mx*100).toFixed(1)+'%"><span>'+esc(x.t)+'</span><b>'+pulN(x.n)+'</b></'+(x.href?'a':'div')+'>'}).join("")+'</div>'}
+// (4.12) Pulpit: wyszukiwarka statystyk – wpisz grę albo autora. Gra: pobrania (tabela „pobrania”) i odwiedziny jej strony (GoatCounter, po adresie strony).
+// Autor: pobrania wszystkich jego spolszczeń. Wynik zostaje na ekranie przy odświeżaniu Pulpitu (stan w PUL.sz).
+PUL.sz={q:"",w:null};
+function pulSzAutorzy(q){var m={};(items||[]).forEach(function(g){[String(g.author||"")].concat(g.tworcy||[]).forEach(function(a){a=String(a||"").trim();if(a&&a!=="—"&&srchNorm(a).indexOf(q)>-1)m[a]=(m[a]||0)+1})});
+  return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,3).map(function(a){return [a,m[a]]})}
+function pulSzPodp(){var q=srchWords(PUL.sz.q),qa=srchNorm(PUL.sz.q||"").trim();if(!q.length)return "";
+  var g=(items||[]).filter(function(x){return srchHit(x,q)}).slice(0,6).map(function(x){return '<button type="button" data-psg="'+esc(keyOf(x))+'"><span>'+esc(x.game)+'</span><small>'+esc(platSkrot(x.platform))+'</small></button>'}).join("");
+  var a=qa.length>1?pulSzAutorzy(qa).map(function(x){return '<button type="button" data-psa="'+esc(x[0])+'"><span>Autor: <b>'+esc(x[0])+'</b></span><small>'+x[1]+' gier</small></button>'}).join(""):"";
+  return a+g||'<small>Nic nie znaleziono.</small>'}
+function pulSzWynik(){var w=PUL.sz.w;if(!w)return "";var kaf=function(t,n){return '<div><small>'+t+'</small><b>'+(n==null?'…':n===false?'–':pulN(n))+'</b></div>'};
+  var x='<button type="button" class="lnk" id="pusx" style="float:right">Zamknij</button>';
+  if(w.gra){var g=gameByKey(w.gra);return '<div class="puszw">'+x+'<h4><a href="/gra/'+encodeURIComponent(w.gra)+'/">'+esc(g?g.game:w.gra)+'</a> <small>'+esc(g?platSkrot(g.platform):"")+'</small></h4><div class="put4">'+
+    kaf('Pobrania (wybrany okres)',w.pobO)+kaf('Pobrania (od 2 grudnia)',w.pobR)+kaf('Odwiedziny strony (wybrany okres)',w.odwO)+kaf('Odwiedziny strony (cały czas)',w.odwR)+'</div>'+
+    (w.blad?'<p class="msg" style="font-size:12.5px;margin:8px 0 0">'+esc(w.blad)+'</p>':'')+'</div>'}
+  return '<div class="puszw">'+x+'<h4>Autor: '+esc(w.autor)+' <small>'+w.ile+' gier w katalogu</small></h4><div class="put4">'+kaf('Pobrania (wybrany okres)',w.pobO)+kaf('Pobrania (od 2 grudnia)',w.pobR)+'</div>'+
+    (w.lista&&w.lista.length?'<p class="msg" style="font-size:12.5px;margin:10px 0 6px">Najczęściej pobierane spolszczenia tego autora (od 2 grudnia) – kliknij grę, żeby zobaczyć też odwiedziny:</p><div class="omsg">'+w.lista.map(function(y){var g=gameByKey(y[0]);return '<button type="button" data-psg="'+esc(y[0])+'"><span>'+esc(g?g.game:y[0])+'</span><small>'+pulN(y[1])+'</small></button>'}).join("")+'</div>':(w.pobR===0?'<p class="msg" style="font-size:12.5px;margin:8px 0 0">Nikt jeszcze nie kliknął „Pobierz” przy spolszczeniach tego autora.</p>':''))+
+    (w.blad?'<p class="msg" style="font-size:12.5px;margin:8px 0 0">'+esc(w.blad)+'</p>':'')+'</div>'}
+function pulSzHtml(){return '<div class="pusz"><h3><i class=ik-glass></i> Statystyki gry lub autora</h3><input type="search" id="pusq" class="t" autocomplete="off" placeholder="Szukaj gry lub autora…" value="'+esc(PUL.sz.q||"")+'"><div class="omsg" id="pusl">'+(PUL.sz.w?"":pulSzPodp())+'</div><div id="pusw">'+pulSzWynik()+'</div></div>'}
+function pulSzRys(){var a=$("pusw"),b=$("pusl");if(a)a.innerHTML=pulSzWynik();if(b)b.innerHTML=PUL.sz.w?"":pulSzPodp()}
+async function pulSzPobrania(klucze){var od=new Date(pulZakres(PUL.zakres)),odS=od.getFullYear()+"-"+String(od.getMonth()+1).padStart(2,"0")+"-"+String(od.getDate()).padStart(2,"0"),o=0,r=0,per={};
+  for(var i=0;i<klucze.length;i+=150){var q=await sb.from("pobrania").select("gra,dzien,n").in("gra",klucze.slice(i,i+150));if(q.error)throw q.error;
+    (q.data||[]).forEach(function(x){var n=+x.n||0;r+=n;per[x.gra]=(per[x.gra]||0)+n;if(String(x.dzien)>=odS)o+=n})}
+  return {o:o,r:r,per:per}}
+async function pulSzGra(k){var w=PUL.sz.w={gra:k,z:PUL.zakres};pulSzRys();
+  try{var pb=await pulSzPobrania([k]);if(PUL.sz.w!==w)return;w.pobO=pb.o;w.pobR=pb.r}catch(e){w.pobO=w.pobR=false;w.blad="Nie udało się wczytać pobrań."}pulSzRys();
+  try{var sc="/gra/"+k+"/",e2=pulIso(Date.now()),wy=await pulGC([{p:"stats/hits",q:{start:pulIso(pulZakres(PUL.zakres)),end:e2,limit:5,path_by_name:true,include_paths:sc}},{p:"stats/hits",q:{start:PUL_START,end:e2,limit:5,path_by_name:true,include_paths:sc}}]);if(PUL.sz.w!==w)return;
+    var licz=function(x){if(!x||x.error)throw new Error(x&&x.error||"brak");var h=(x.hits||[]).filter(function(y){return y.path===sc});return h.length?+h[0].count||0:((x.hits||[]).length?false:0)};
+    w.odwO=licz(wy[0]);w.odwR=licz(wy[1])}
+  catch(e){if(PUL.sz.w!==w)return;w.odwO=w.odwR=false;w.blad="Odwiedzin nie udało się wczytać (GoatCounter chwilowo nie odpowiedział albo ma limit zapytań) – spróbuj za minutę."}
+  pulSzRys()}
+async function pulSzAutor(a){var al=a.toLowerCase(),gs=(items||[]).filter(function(g){return [String(g.author||"")].concat(g.tworcy||[]).some(function(x){return String(x||"").trim().toLowerCase()===al})}),w=PUL.sz.w={autor:a,ile:gs.length,z:PUL.zakres};pulSzRys();
+  try{var pb=await pulSzPobrania(gs.map(keyOf));if(PUL.sz.w!==w)return;w.pobO=pb.o;w.pobR=pb.r;w.lista=Object.keys(pb.per).map(function(k){return [k,pb.per[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,10)}
+  catch(e){w.pobO=w.pobR=false;w.blad="Nie udało się wczytać pobrań."}pulSzRys()}
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.id==="pusq"){PUL.sz.q=t.value;PUL.sz.w=null;pulSzRys()}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-psg],[data-psa],#pusx");if(!t||typeof onPul==="undefined"||!onPul)return;
+  if(t.id==="pusx"){PUL.sz.w=null;PUL.sz.q="";var i=$("pusq");if(i)i.value="";pulSzRys();return}
+  if(t.hasAttribute("data-psa"))pulSzAutor(t.getAttribute("data-psa"));else pulSzGra(t.getAttribute("data-psg"))});
 function pulBlad(x){return x&&x.error?'<p class="msg">GoatCounter chwilowo nie odpowiedział – kliknij zakres jeszcze raz.</p>':''}
 function pulBars(dane){ // dane: [[etykieta, liczba, podpis-dymka]]
   var mx=Math.max.apply(0,dane.map(function(x){return x[1]}).concat([1])),n=dane.length;
@@ -3609,7 +3650,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   var pobTop=((PUL.pob&&PUL.pob.top)||[]).map(function(x){var g=gameByKey(x.gra);return g?{t:g.game,n:+x.n||0,href:"/gra/"+x.gra+"/"}:null}).filter(Boolean);
   var tabs=[["24h","24 godziny"],["7d","7 dni"],["30d","30 dni"],["12m","12 miesięcy"],["all","Cały czas"]];
   var stat='<div class="pucard"><h3><i class=ik-trend></i> Statystyki odwiedzin</h3><div class="putabs">'+tabs.map(function(t){return '<button type="button" data-pz="'+t[0]+'" class="'+(PUL.zakres===t[0]?'on':'')+'">'+t[1]+'</button>'}).join("")+'</div>'+
-    '<div class="put4"><div><small>Odwiedzający (okres)</small><b>'+pulN(okres)+'</b></div><div><small>Odwiedzający (cały czas)</small><b>'+pulN(razem)+'</b></div></div>'+pulBars(pulWykres(o,D.h))+
+    '<div class="put4"><div><small>Odwiedzający (okres)</small><b>'+pulN(okres)+'</b></div><div><small>Odwiedzający (cały czas)</small><b>'+pulN(razem)+'</b></div></div>'+pulBars(pulWykres(o,D.h))+pulSzHtml()+
     '<h3>Najczęściej pobierane <small class="pusm">(kliknięcia „Pobierz”, od 2 grudnia)</small></h3>'+(pobTop.length?pulLista(pobTop):'<p class="msg">Jeszcze nikt nie kliknął „Pobierz” w tym okresie.</p>')+'<h3>Najczęściej odwiedzane</h3>'+(pulBlad(PUL.gc.hits)||pulLista(hits))+'<h3>Skąd przychodzą</h3>'+(pulBlad(PUL.gc.refs)||pulLista(refs))+'<h3>Kraje</h3>'+(pulBlad(PUL.gc.loc)||pulLista(locs))+
     (boty.length?'<p class="puwarn"><i class=ik-alert></i> Wejścia z: '+boty.map(function(x){return esc(x.t)}).join(", ")+' – mogą to być w dużej części boty.</p>':'')+
     '<p class="msg" style="font-size:12.5px;margin:10px 0 0">GoatCounter liczy odwiedzających (jedno wejście na stronę na osobę dziennie) i odrzuca boty, które rozpozna. Dane od 23 października 2026.</p></div>';

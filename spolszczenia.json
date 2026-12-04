@@ -21173,8 +21173,12 @@
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4178",
     "dodano": "2024-08-23",
     "steam": 825630,
-    "img": "https://cdn.grypopolsku.pl/okladki/steins-gate-0-f9b0a1d0.webp",
-    "opis": "STEINS;GATE 0 to powieść wizualna science fiction, kontynuacja kultowego STEINS;GATE. Gra pokazuje alternatywną linię czasu, w której Rintaro Okabe poniósł porażkę i porzucił próby zmiany przeszłości. Zmagając się z traumą, bohater trafia na projekt sztucznej inteligencji, która zachowuje wspomnienia zmarłej osoby. Wracają znane postacie, a do obsady dołączają nowe."
+    "img": "https://cdn.grypopolsku.pl/okladki/steins-gate-0-9e773b03.webp",
+    "opis": "STEINS;GATE 0 to powieść wizualna science fiction, kontynuacja kultowego STEINS;GATE. Gra pokazuje alternatywną linię czasu, w której Rintaro Okabe poniósł porażkę i porzucił próby zmiany przeszłości. Zmagając się z traumą, bohater trafia na projekt sztucznej inteligencji, która zachowuje wspomnienia zmarłej osoby. Wracają znane postacie, a do obsady dołączają nowe.",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-04"
+    }
   },
   {
     "game": "Transformers: Fall of Cybertron",

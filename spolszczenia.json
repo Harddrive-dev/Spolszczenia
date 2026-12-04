@@ -27973,6 +27973,22 @@
     }
   },
   {
+    "game": "The Legend of Heroes: Trails through Daybreak",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheorestrailsthroughdaybreak/mods/17?tab=description",
+    "genre": "RPG",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-through-daybreak-eb17eb93.webp",
+    "opis": "The Legend of Heroes: Trails through Daybreak (w Japonii znana jako Kuro no Kiseki) to gra jRPG stworzona przez japońskie studio Nihon Falcom i wydana na Zachodzie przez NIS America w lipcu 2024 roku. Produkcja otwiera zupełnie nowy rozdział (tzw. sagę Calvardu) w długowiecznej serii Trails, wprowadzając nowego protagonistę, odświeżoną oprawę graficzną na nowym silniku oraz hybrydowy system walki.",
+    "steam": 2138610,
+    "upd": "2026-12-04"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27993,19 +28009,19 @@
     }
   },
   {
-    "game": "The Legend of Heroes: Trails through Daybreak",
+    "game": "The Legend of Heroes: Trails of Cold Steel",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
+    "ver": "1.0",
     "author": "VVeasel",
-    "link": "https://www.nexusmods.com/thelegendofheorestrailsthroughdaybreak/mods/17?tab=description",
+    "link": "https://www.nexusmods.com/thelegendofheroestrailsofcoldsteel/mods/8?tab=description",
     "genre": "RPG",
     "dodano": "2026-12-04",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-through-daybreak-eb17eb93.webp",
-    "opis": "The Legend of Heroes: Trails through Daybreak (w Japonii znana jako Kuro no Kiseki) to gra jRPG stworzona przez japońskie studio Nihon Falcom i wydana na Zachodzie przez NIS America w lipcu 2024 roku. Produkcja otwiera zupełnie nowy rozdział (tzw. sagę Calvardu) w długowiecznej serii Trails, wprowadzając nowego protagonistę, odświeżoną oprawę graficzną na nowym silniku oraz hybrydowy system walki.",
-    "steam": 2138610,
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-of-cold-steel-d9ad5326.webp",
+    "opis": "The Legend of Heroes: Trails of Cold Steel (w Japonii znana jako Sen no Kiseki) to turowa gra jRPG stworzona przez japońskie studio Nihon Falcom i wydana na Zachodzie przez XSEED Games (pierwotnie w grudniu 2015 roku na PS3 i PS Vita, a w sierpniu 2017 roku na PC). Produkcja otwiera czteroczęściową sagę osadzoną w Imperium Erebonii i była pierwszą odsłoną całej serii Trails, która porzuciła dwuwymiarowe sprite'y na rzecz pełnego trójwymiaru.",
+    "steam": 538680,
     "upd": "2026-12-04"
   }
 ]

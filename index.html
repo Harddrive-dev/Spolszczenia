@@ -537,7 +537,7 @@ header{padding-top:56px}
 .stip .r button{border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer;border:2px solid var(--accent)}
 .stip .r .y{background:var(--accent);color:#1f1513}
 .stip .r .n{background:transparent;color:var(--muted);border-color:var(--line)}
-#steamview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}@media(max-width:600px){#steamview{padding:14px 12px;border-radius:12px}}#steamview .stw h2{margin-top:6px}
+#steamview{max-width:1180px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}@media(max-width:600px){#steamview{padding:14px 12px;border-radius:12px}}#steamview .stw h2{margin-top:6px}
 .sthead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .sthead img{width:56px;height:56px;border-radius:10px;flex:none}
 .sthead .sti{min-width:0;flex:1 1 260px}
@@ -684,7 +684,7 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 @media(max-width:600px){#favview{padding:14px 12px;border-radius:12px}}
 #favview h2{margin:6px 0 2px}#favview .dsub{margin:0 0 12px}
 /* Profil (#/profil): punkty, poziomy, statystyki (11.2026) */
-#profview{max-width:980px;margin:6px auto 40px}
+#profview{max-width:1180px;margin:6px auto 40px}
 .pfc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}
 .pfh{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
 .pfav{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#c76a3a);display:grid;place-items:center;font-size:44px;font-weight:800;color:#1f1513;position:relative}
@@ -839,7 +839,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
  .wmgrid{min-height:0}.wmmsgs{max-height:60vh;min-height:160px}.wmhb .btn{white-space:nowrap;font-size:12.5px;padding:6px 10px}
  .rkrow{gap:8px;padding:8px 10px}.rkm{width:28px}
  .wmhead{padding:10px;gap:6px}.wmhb .wtx{display:none}.wmhb .btn{padding:6px 8px;font-size:15px}.wmhn{font-size:15px;gap:3px 5px}.wmhn .pfr{font-size:10.5px;padding:2px 6px}.wmhn .ulv{font-size:10px;padding:1px 6px}.wmhead .wmav.du{width:36px;height:36px}}
-#kontoview{max-width:720px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+#kontoview{max-width:1180px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 @media(max-width:600px){#kontoview{padding:14px 12px;border-radius:12px}}
 #kontoview h2{margin:6px 0 4px}#kontoview .dsub{margin:0 0 14px}
 .ksec{border-top:1px solid var(--line);padding:16px 0 4px}.ksec h3{margin:0 0 8px;font-size:1.05rem}
@@ -2950,7 +2950,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   // gdy profil przerysuje się w trakcie animacji, animacja leci dalej (ujemne opóźnienie)
   var pk=d.id+"|"+pr,pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
   var dl=d.dolaczyl?new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
-  sideUI();var h=hd+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
+  sideUI();setTimeout(sideUI,0);var h=(d.wlasny?"":hd)+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
     '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+pfOmnie(d)+
     '<div class="pfbar'+pan+'"><i style="width:'+pr+'%"></i></div><div class="pfbl"><span>Poziom <b>'+li.lv+'</b></span><span><b>'+d.punkty+'</b> / '+li["do"]+' pkt – jeszcze <b>'+(li["do"]-d.punkty)+' pkt</b> do poziomu '+(li.lv+1)+'</span></div>'+
     '<div class="pft"><div><b>'+d.punkty+'</b><small>punktów razem</small></div><div><b>'+d.tydzien+'</b><small>w tym tygodniu</small></div><div><b>'+d.miesiac+'</b><small>ostatnie 30 dni</small></div><a class="pfrk" href="#/ranking" title="Zobacz ranking graczy"><b>'+(d.ranking?"#"+d.ranking:"—")+'</b><small>w rankingu ›</small></a></div>'+
@@ -2993,11 +2993,11 @@ function sideUI(){var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):o
   var h=["uprof","umsg","ufav","usteam","umodt","ukonto","ulogout"].map(function(id){var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return "";
     return '<button type="button" class="pfsb'+(on===id?" on":"")+'" data-um="'+id+'">'+e.innerHTML.replace(/\sid="[^"]*"/g,"")+'</button>'}).join("");
   if(n.__h!==h){n.innerHTML=h;n.__h=h}
+  // Profil, ulubione, gry ze Steam i ustawienia konta mają tę samą szerokość (1180 px, jak „Moje ulubione”), więc panel stoi tuż przy nich i nie skacze.
   n.style.cssText="";n.className="pfside wide";var r=v.getBoundingClientRect();
-  // stałe miejsce panelu na wszystkich widokach (liczone dla najszerszego, 1240 px), żeby nie skakał przy zmianie pozycji; gdy brak miejsca – tuż przy widoku
-  var xs=r.left+r.width/2-620-226,x=xs>=8?xs:(r.left>=236?r.left+r.width/2-Math.max(r.width,980)/2-226:-1),mb=$("modbar"),tp=r.top;
-  if(mb&&mb.offsetParent&&(onPul||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top); // Pulpit / moderacja: równo z paskiem zakładek
-  if(x>=0){var op=n.offsetParent||document.body,pr=op.getBoundingClientRect();n.style.left=Math.round(x-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
+  if(r.left>=236){var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
+    if(mb&&mb.offsetParent&&(onPul||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top);
+    n.style.left=Math.round(r.left-226-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
   else{n.className="pfside";n.style.maxWidth=getComputedStyle(v).maxWidth;n.style.marginLeft="auto";n.style.marginRight="auto"}}
 window.addEventListener("resize",function(){sideUI()});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-um]");if(!t)return;var b=$(t.getAttribute("data-um"));if(b){e.stopPropagation();b.click()}});

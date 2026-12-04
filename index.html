@@ -718,7 +718,31 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 .pftb a{padding:12px 16px 11px;font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
 .pftb a:hover{color:var(--text);border-bottom-color:var(--line)}.pftb a.on{color:var(--accent);border-bottom-color:var(--accent)}
 .pftb a span.nw{background:#ff3b30;border-color:#ff3b30;color:#fff}
-.pfa .btn[disabled]{opacity:.5;cursor:not-allowed}.pfai{margin:6px 0 0;font-size:13px}
+.pfa .btn[disabled]{opacity:.5;cursor:not-allowed}
+/* (4.12) Profil – „O mnie” i serduszko dla profilu */
+.pfavw{display:grid;justify-items:center;gap:10px}
+.pfhs{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700;line-height:1.4}
+button.pfhs{cursor:pointer;transition:transform .15s,border-color .15s,color .15s,background .15s}
+button.pfhs:hover,button.pfhs:focus-visible{border-color:#f91880;color:#f91880;background:rgba(249,24,128,.1);transform:translateY(-1px);outline:none}
+.pfhs .ik-heart{background:var(--muted)}.pfhs.on,.pfhs.own{border-color:rgba(249,24,128,.5);color:#f91880}.pfhs.on .ik-heart,.pfhs.own .ik-heart,button.pfhs:hover .ik-heart{background:#f91880}
+.pfom{margin:0 0 12px}.pfbio{margin:0 0 10px;line-height:1.5;max-width:620px;overflow-wrap:anywhere}
+.pfomr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.pfpl{display:inline-block;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:12px;font-weight:700;text-decoration:none;transition:border-color .15s,transform .15s,color .15s}
+a.pfpl:hover,a.pfpl:focus-visible,button.pfpl:hover,button.pfpl:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
+button.pfpl{cursor:pointer}button.pfpl.on{background:var(--accent);border-color:var(--accent);color:#1f1513}
+.pfgra{display:inline-flex;align-items:center;gap:8px;padding:4px 11px 4px 4px;border-radius:10px;border:1px solid var(--line);color:var(--text);font-size:13px;text-decoration:none;transition:border-color .15s,transform .15s}
+.pfgra:hover,.pfgra:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
+.pfgra img{width:26px;height:36px;border-radius:5px;object-fit:cover}.pfgra b{color:var(--accent)}
+.pflk{display:inline-block;padding:3px 10px;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--muted);text-decoration:none;transition:border-color .15s,color .15s,transform .15s}
+a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
+.pfomb{background:none;border:1px dashed var(--line);border-radius:10px;padding:6px 12px;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,color .15s}
+.pfomb:hover,.pfomb:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}.pfom0{margin:0 0 12px}
+.oml{display:block;margin:12px 0 0;font-weight:700;font-size:14px}.oml small{font-weight:400;color:var(--muted);margin-left:6px}
+.oml .t,.oml input.t{display:block;width:100%;box-sizing:border-box;margin-top:6px;font-weight:400}
+.ompl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.omsg{display:grid;gap:4px;margin-top:6px}.omsg button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s}
+.omsg button:hover,.omsg button:focus-visible{border-color:var(--accent);outline:none}.omsg small{color:var(--muted)}
+@media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
 .wmlist{border-right:1px solid var(--line);padding:14px 10px;max-height:620px;overflow-y:auto;scrollbar-width:thin}.wmlist h3{margin:2px 6px 10px}
 .wmit{display:flex;gap:10px;align-items:center;padding:9px 8px;border-radius:12px;color:inherit;text-decoration:none;border:1px solid transparent;margin-bottom:4px;transition:background-color .15s,border-color .15s,transform .15s}
@@ -2894,11 +2918,11 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   // gdy profil przerysuje się w trakcie animacji, animacja leci dalej (ujemne opóźnienie)
   var pk=d.id+"|"+pr,pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
   var dl=d.dolaczyl?new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
-  var h=hd+'<div class="pfc"><div class="pfh"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div><div>'+
-    '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+
+  var h=hd+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
+    '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+pfOmnie(d)+
     '<div class="pfbar'+pan+'"><i style="width:'+pr+'%"></i></div><div class="pfbl"><span>Poziom <b>'+li.lv+'</b></span><span><b>'+d.punkty+'</b> / '+li["do"]+' pkt – jeszcze <b>'+(li["do"]-d.punkty)+' pkt</b> do poziomu '+(li.lv+1)+'</span></div>'+
     '<div class="pft"><div><b>'+d.punkty+'</b><small>punktów razem</small></div><div><b>'+d.tydzien+'</b><small>w tym tygodniu</small></div><div><b>'+d.miesiac+'</b><small>ostatnie 30 dni</small></div><a class="pfrk" href="#/ranking" title="Zobacz ranking graczy"><b>'+(d.ranking?"#"+d.ranking:"—")+'</b><small>w rankingu ›</small></a></div>'+
-    (d.wlasny?'<div class="pfa"><button class="btn" type="button" id="pfkonto"><i class=ik-gear></i> Ustawienia konta</button></div>':pfAkcje(d))+'</div></div>'+
+    (d.wlasny?'<div class="pfa"><button class="btn" type="button" id="pfomed"><i class=ik-pencil></i> Edytuj profil</button><button class="btn" type="button" id="pfkonto"><i class=ik-gear></i> Ustawienia konta</button></div>':pfAkcje(d))+'</div></div>'+
     '<nav class="pftb"><a href="'+esc(pfUrl(d,""))+'" class="'+(PRF.sub?"":"on")+'"><i><i class=ik-user></i></i><em>Profil</em></a><a href="'+esc(pfUrl(d,"wpisy"))+'" class="'+(PRF.sub==="wpisy"?"on":"")+'"><i><i class=ik-chat></i></i><em>Wpisy</em> <span>'+d.komentarze+'</span></a>'+
     (d.wlasny?'<a href="'+esc(pfUrl(d,"wiadomosci"))+'" class="'+(PRF.sub==="wiadomosci"?"on":"")+'"><i><i class=ik-mail></i></i><em>Wiadomości</em>'+(MSGN?' <span class="nw">'+MSGN+'</span>':'')+'</a>'+
      '<a href="'+esc(pfUrl(d,"powiadomienia"))+'" class="'+(PRF.sub==="powiadomienia"?"on":"")+'"><i><i class=ik-bell></i></i><em>Powiadomienia</em>'+(POWN?' <span class="nw">'+POWN+'</span>':'')+'</a>':'')+'</nav></div>';
@@ -2961,8 +2985,9 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
   if(PRF.data){if(PRF.sub==="wpisy"){var kc0=pkcGet(PRF.data.id);if(kc0)PRF.kom=kc0}
     if(PRF.sub==="wiadomosci"&&PRF.data.wlasny){var wc0=wmC();if(!wc0&&!me()&&authTok())try{wc0=JSON.parse(localStorage.getItem("wm.c")||"null")}catch(e){}if(wc0){if(wc0.list)WM.list=wc0.list;var cv0=WM.z&&wc0.conv[WM.z];if(cv0){WM.msgs=cv0.msgs;WM.p=cv0.p;WM.st=cv0.st}}}}
   renderProf();
-  if(!CM)return;var k=key;if(!k){if(!me())return;k=me().id}
+  if(!CM)return;var k=key;if(!k){/* (4.12) po odświeżeniu strony sesja wraca po chwili – czekamy do 3 s, inaczej profil zostawał na danych z pamięci */if(!me()&&authTok()){for(var cz=0;cz<30&&!me()&&t===PRF.t;cz++)await new Promise(function(r){setTimeout(r,100)});if(t!==PRF.t)return}if(!me())return;k=me().id}
   try{var r=await sb.rpc("profil",{p_klucz:k});if(r.error)throw r.error;if(t!==PRF.t)return;PRF.data=r.data||false;
+    if(PRF.data){try{var dr=await sb.rpc("profil_dodatki",{p_id:PRF.data.id});if(!dr.error&&dr.data)PRF.data.dod=dr.data}catch(e){}if(t!==PRF.t)return}
     if(PRF.data&&PRF.data.wlasny){var hr=await sb.rpc("moje_punkty",{p_ile:2000});if(hr.error)hr=await sb.from("punkty").select("pkt,typ,gra,created_at").order("created_at",{ascending:true}).limit(2000);/* (3.12) moje_punkty = z numerem wpisu w Tawernie */PRF.hist=(!hr.error&&hr.data)?hr.data:[];
       var pr=await sb.rpc("moje_powiadomienia",{p_ile:100});PRF.pow=(!pr.error&&pr.data)?pr.data:[];
       if(PRF.sub==="powiadomienia"){var sr=await sb.rpc("powiad_przeczytane");PRF.seen=(!sr.error&&sr.data)?sr.data:null;if(!sr.error){POWN=0;hdrC("pow",0);powUI()}}
@@ -3145,8 +3170,61 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(t.id==="pfavdel"){var d=PRF.data;if(!d||!confirm("Usunąć zdjęcie profilowe osoby „"+(d.nick||"Gracz")+"”? Zostanie litera nicku."))return;t.disabled=true;
     avCall({action:"usun",kto:d.id}).then(function(){AWK[d.id]="";renderProf()}).catch(function(err){t.disabled=false;alert("Nie udało się: "+(err.message||err))})}});
 document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.id==="pfaved"){e.preventDefault();avModal()}});
+// ====== (4.12) Profil: „O mnie” (opis, platformy, „Teraz gram w”, linki) i serduszko dla profilu ======
+// Dane z funkcji „profil_dodatki” (PRF.data.dod), zapis: „profil_omnie_zapisz”, serduszko: „profil_serce” (kto dał – baza nie zwraca).
+var OMG="";
+function pfDod(d){return (d&&d.dod)||{}}
+function pfOmJest(d){var o=pfDod(d).omnie;return !!(o&&(o.opis||(o.platformy||[]).length||o.gra||o.steam||o.discord||o.youtube))}
+function pfPlA(){return [].slice.call(document.querySelectorAll("footer .fpl a"))}
+function pfPlUrl(p){var a=pfPlA(),x=String(p).toLowerCase();for(var i=0;i<a.length;i++)if(a[i].textContent.trim().toLowerCase()===x)return a[i].getAttribute("href");return ""}
+function pfPlLista(){var a=pfPlA().map(function(x){return x.textContent.trim()});return a.length?a:["PC","PSP","PS2","PSX","Switch","NDS","GBA"]}
+function pfOmnie(d){var o=pfDod(d).omnie,h="";
+  if(!pfOmJest(d))return d.wlasny?'<p class="pfom0"><button type="button" class="pfomb" id="pfomed2">+ Napisz coś o sobie</button></p>':"";
+  if(o.opis)h+='<p class="pfbio">'+esc(o.opis)+'</p>';
+  var r="";(o.platformy||[]).forEach(function(p){var u=pfPlUrl(p);r+=u?'<a class="pfpl" href="'+esc(u)+'" title="Spolszczenia na '+esc(p)+'">'+esc(p)+'</a>':'<span class="pfpl">'+esc(p)+'</span>'});
+  var g=o.gra&&gameByKey(o.gra);if(g)r+='<a class="pfgra" href="/gra/'+encodeURIComponent(keyOf(g))+'/">'+(imgOk(g.img)?'<img alt="" loading="lazy" src="'+esc(g.img)+'" onerror="this.remove()">':'')+'<span>Teraz gram w: <b>'+esc(g.game)+'</b></span></a>';
+  if(r)h+='<div class="pfomr">'+r+'</div>';
+  var l="";if(o.steam)l+='<a class="pflk" href="'+esc(safe(o.steam))+'" target="_blank" rel="noopener nofollow">Steam ↗</a>';
+  if(o.youtube)l+='<a class="pflk" href="'+esc(safe(o.youtube))+'" target="_blank" rel="noopener nofollow">YouTube ↗</a>';
+  if(o.discord)l+='<span class="pflk" title="Nick na Discordzie">Discord: '+esc(o.discord)+'</span>';
+  if(l)h+='<div class="pfomr">'+l+'</div>';
+  return '<div class="pfom">'+h+'</div>'}
+function pfSerce(d){var x=pfDod(d),n=+x.serca||0;
+  if(d.wlasny)return n?'<span class="pfhs own" title="Serduszka od innych graczy"><i class=ik-heart></i> '+n+'</span>':'';
+  return '<button type="button" class="pfhs'+(x.moje_serce?' on':'')+'" id="pfhs" aria-pressed="'+!!x.moje_serce+'" title="'+(x.moje_serce?'Zabierz serduszko':'Daj serduszko temu profilowi')+'"><i class=ik-heart></i> '+n+'</button>'}
+function pfDodZapisz(){var d=PRF.data;if(!d)return;if(d.wlasny)pfCache({data:d,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen});else pfoSet(PRF.key||d.id,d)}
+function omCnt(){var t=$("omopis"),n=$("omn");if(t&&n)n.textContent=t.value.length+" / 200"}
+function omSug(){var box=$("omsg"),inp=$("omgra");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
+  box.innerHTML=(items||[]).filter(function(g){return srchHit(g,q)}).slice(0,6).map(function(g){return '<button type="button" data-k="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
+function omModal(){var d=PRF.data;if(!me()||!d||!d.wlasny)return;var o=pfDod(d).omnie||{},pl=o.platformy||[],g=o.gra&&gameByKey(o.gra);OMG=o.gra||"";
+  openModal('<h2 class="avh"><i class=ik-pencil></i> O mnie</h2><p class="msg dsub">To widzą wszyscy na Twoim profilu. Każde pole możesz zostawić puste.</p>'+
+    '<label class="oml">Opis <small id="omn"></small><textarea class="t" id="omopis" maxlength="200" rows="3" placeholder="Np. w co grasz, na czym i co lubisz">'+esc(o.opis||"")+'</textarea></label>'+
+    '<div class="oml">Moje platformy <small>najwyżej 6</small><div class="ompl" id="ompl">'+pfPlLista().map(function(p){var on=pl.indexOf(p)>-1;return '<button type="button" class="pfpl'+(on?" on":"")+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+'</button>'}).join("")+'</div></div>'+
+    '<label class="oml">Teraz gram w <small>gra z katalogu</small><input class="t" id="omgra" autocomplete="off" placeholder="Zacznij pisać nazwę gry…" value="'+esc(g?g.game:"")+'"></label><div class="omsg" id="omsg"></div>'+
+    '<label class="oml">Steam <small>link do profilu</small><input class="t" id="omsteam" inputmode="url" placeholder="https://steamcommunity.com/id/twojanazwa" value="'+esc(o.steam||"")+'"></label>'+
+    '<label class="oml">Discord <small>sam nick</small><input class="t" id="omdc" maxlength="37" placeholder="np. harddrive" value="'+esc(o.discord||"")+'"></label>'+
+    '<label class="oml">YouTube <small>link do kanału</small><input class="t" id="omyt" inputmode="url" placeholder="https://www.youtube.com/@twojkanal" value="'+esc(o.youtube||"")+'"></label>'+
+    '<p class="msg err" id="omerr" style="display:none"></p><p class="btns"><button class="btn on" type="button" id="omsave">Zapisz</button><button class="btn" type="button" id="omno">Anuluj</button></p>');omCnt()}
+async function omSave(t){var er=$("omerr"),gv=$("omgra").value.trim();function blad(m){er.textContent=m;er.style.display=""}
+  if(gv&&!OMG){blad("Wybierz grę z listy podpowiedzi (albo wyczyść to pole).");return}
+  var pl=[].map.call(document.querySelectorAll("#ompl .pfpl.on"),function(b){return b.getAttribute("data-p")});
+  t.disabled=true;er.style.display="none";
+  try{var r=await sb.rpc("profil_omnie_zapisz",{p_opis:$("omopis").value,p_platformy:pl,p_gra:gv?OMG:"",p_steam:$("omsteam").value,p_discord:$("omdc").value,p_youtube:$("omyt").value});if(r.error)throw r.error;
+    if(PRF.data){PRF.data.dod=PRF.data.dod||{};PRF.data.dod.omnie=r.data;pfDodZapisz()}closeModal();renderProf()}
+  catch(e){t.disabled=false;blad((e&&e.message)||"Nie udało się zapisać. Spróbuj ponownie.")}}
+async function pfSerceKlik(t){var d=PRF.data;if(!d||d.wlasny)return;if(!me()){openModal(loginHtml());return}
+  t.disabled=true;try{var r=await sb.rpc("profil_serce",{p_profil:d.id});if(r.error)throw r.error;d.dod=d.dod||{};d.dod.serca=r.data.serca;d.dod.moje_serce=r.data.moje_serce;pfDodZapisz();renderProf()}
+  catch(e){t.disabled=false;alert("Nie udało się: "+((e&&e.message)||e))}}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pfomed,#pfomed2,#omno,#omsave,#pfhs,#pfomdel,#ompl .pfpl,#omsg button");if(!t)return;
+  if(t.id==="pfomed"||t.id==="pfomed2"){omModal();return}if(t.id==="omno"){closeModal();return}if(t.id==="omsave"){omSave(t);return}if(t.id==="pfhs"){pfSerceKlik(t);return}
+  if(t.id==="pfomdel"){var d=PRF.data;if(!d||!confirm("Usunąć opis „O mnie” osoby „"+(d.nick||"Gracz")+"”?"))return;t.disabled=true;
+    sb.rpc("profil_omnie_usun",{p_kto:d.id}).then(function(r){if(r.error)throw r.error;if(d.dod)d.dod.omnie=null;pfDodZapisz();renderProf()}).catch(function(err){t.disabled=false;alert("Nie udało się: "+(err.message||err))});return}
+  if(t.parentElement&&t.parentElement.id==="ompl"){var on=!t.classList.contains("on");if(on&&document.querySelectorAll("#ompl .pfpl.on").length>=6)return;t.classList.toggle("on",on);t.setAttribute("aria-pressed",on);return}
+  if(t.parentElement&&t.parentElement.id==="omsg"){var g=gameByKey(t.getAttribute("data-k"));if(g){OMG=keyOf(g);$("omgra").value=g.game;$("omsg").innerHTML=""}}});
+document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="omopis")omCnt();if(t.id==="omgra"){OMG="";omSug()}});
 function pfAkcje(d){if(!CM)return "";var ws=PRF.ws,obs=d.rola&&d.rola!=="dev"&&PF_RANGA[d.rola],h='<div class="pfa"><button class="btn on" type="button" data-wm="napisz"'+(me()&&ws&&!ws.moge&&ws.powod!=="zablokowany"?' disabled':'')+'><i class=ik-mail></i> Napisz wiadomość</button>';
   if(me()&&isAdmin()&&pfAv(d))h+='<button class="btn" type="button" id="pfavdel" title="Usuń zdjęcie tej osoby (np. obraźliwe)"><i class=ik-trash></i> Usuń zdjęcie</button>';
+  if(me()&&isAdmin()&&pfOmJest(d))h+='<button class="btn" type="button" id="pfomdel" title="Usuń opis tej osoby (np. obraźliwy)"><i class=ik-trash></i> Usuń opis</button>';
   if(me()&&!obs)h+='<button class="btn" type="button" data-wm="pblok">'+(ws&&ws.zablokowany?"Odblokuj":"<i class=ik-ban></i> Zablokuj")+'</button>';
   h+='</div>';if(me()&&ws&&!ws.moge){var inf={poziom:"Wiadomości możesz wysyłać od 2 poziomu konta.",limit:"Wysłałeś dziś już 50 wiadomości – wróć jutro.",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",zablokowany:"Zablokowałeś tę osobę."}[ws.powod];if(inf)h+='<p class="msg pfai">'+esc(inf)+'</p>'}
   return h}

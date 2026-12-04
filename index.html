@@ -3592,9 +3592,10 @@ async function pulSzPobrania(klucze){var od=new Date(pulZakres(PUL.zakres)),odS=
   return {o:o,r:r,per:per}}
 async function pulSzGra(k){var w=PUL.sz.w={gra:k,z:PUL.zakres};pulSzRys();
   try{var pb=await pulSzPobrania([k]);if(PUL.sz.w!==w)return;w.pobO=pb.o;w.pobR=pb.r}catch(e){w.pobO=w.pobR=false;w.blad="Nie udało się wczytać pobrań."}pulSzRys();
-  try{var sc="/gra/"+k+"/",e2=pulIso(Date.now()),wy=await pulGC([{p:"stats/hits",q:{start:pulIso(pulZakres(PUL.zakres)),end:e2,limit:5,path_by_name:true,include_paths:sc}},{p:"stats/hits",q:{start:PUL_START,end:e2,limit:5,path_by_name:true,include_paths:sc}}]);if(PUL.sz.w!==w)return;
-    var licz=function(x){if(!x||x.error)throw new Error(x&&x.error||"brak");var h=(x.hits||[]).filter(function(y){return y.path===sc});return h.length?+h[0].count||0:((x.hits||[]).length?false:0)};
-    w.odwO=licz(wy[0]);w.odwR=licz(wy[1])}
+  try{var sc="/gra/"+k,e2=pulIso(Date.now()),s1=pulIso(pulZakres(PUL.zakres)),zq=function(st,pa){return {p:"stats/hits",q:{start:st,end:e2,limit:5,path_by_name:true,include_paths:pa}}},
+      wy=await pulGC([zq(s1,sc),zq(s1,sc+"/"),zq(PUL_START,sc),zq(PUL_START,sc+"/")]);if(PUL.sz.w!==w)return;   // GoatCounter zapisuje adres bez końcowego „/” – pytamy o oba zapisy
+    var licz=function(x){if(!x||x.error)throw new Error(x&&x.error||"brak");var n=0;(x.hits||[]).forEach(function(y){if(String(y.path||"").replace(/\/+$/,"")===sc)n+=+y.count||0});return n};
+    w.odwO=licz(wy[0])+licz(wy[1]);w.odwR=licz(wy[2])+licz(wy[3])}
   catch(e){if(PUL.sz.w!==w)return;w.odwO=w.odwR=false;w.blad="Odwiedzin nie udało się wczytać (GoatCounter chwilowo nie odpowiedział albo ma limit zapytań) – spróbuj za minutę."}
   pulSzRys()}
 async function pulSzAutor(a){var al=a.toLowerCase(),gs=(items||[]).filter(function(g){return [String(g.author||"")].concat(g.tworcy||[]).some(function(x){return String(x||"").trim().toLowerCase()===al})}),w=PUL.sz.w={autor:a,ile:gs.length,z:PUL.zakres};pulSzRys();

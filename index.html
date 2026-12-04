@@ -774,6 +774,13 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfside.wide{position:absolute;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
 .pfside.wide .pfsb{border-color:transparent;background:none;width:100%}.pfside.wide .pfsb:hover,.pfside.wide .pfsb:focus-visible{transform:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pfside.wide .pfsb.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
 .pftw{display:flex;flex-wrap:wrap;gap:8px}
+/* (4.12) widoki konta bez „← Wróć do katalogu” (jest „Katalog gier” w pasku u góry); dotyczy też zapamiętanych kopii widoków */
+#favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback{display:none}
+/* (4.12) „Moje gry ze Steam”: karty jak w „Moich ulubionych” + serduszko (puste = dodaj do ulubionych, pełne = jest w ulubionych) */
+#steamview .ncard{background:var(--bg);height:100%;box-sizing:border-box;padding-right:34px}
+#steamview .ncard .ntxt b,#steamview .ncard small,#steamview .ncard .nev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#steamview .ncard small{display:block}#steamview .ncard.unr{border-color:#e0566b}#steamview .unrd{right:auto;left:8px}
+.fvx.off{color:var(--muted)}.fvx.off svg{fill:none}.fvx.off:hover,.fvx.off:focus-visible{color:#e0566b}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
 .wmlist{border-right:1px solid var(--line);padding:14px 10px;max-height:620px;overflow-y:auto;scrollbar-width:thin}.wmlist h3{margin:2px 6px 10px}
@@ -2633,7 +2640,12 @@ function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ=
 // Siatka gier w „Moich grach Steam” z filtrem wyszukiwania (po nazwie gry i autorze), odświeżana bez przerysowania całego widoku.
 function steamGrid(list){var q=stNorm(STEAM.q),l=q?list.filter(function(g){return stNorm(g.game).indexOf(q)>-1||stNorm(authorsTxt(g)).indexOf(q)>-1}):list;
   if(!l.length)return q?'<p class="msg">Nie ma tu gry pasującej do „'+esc(STEAM.q)+'”.'+(STEAM.tab!=="all"?' Spróbuj w zakładce „Wszystkie”.':'')+'</p>':'';
-  return (q?'<p class="msg" style="margin:0 0 10px">Znaleziono: '+l.length+'</p>':'')+'<div class="ngrid">'+l.map(function(g){return steamCardHtml(g,STEAM.tab==="new")}).join("")+'</div>'}
+  return (q?'<p class="msg" style="margin:0 0 10px">Znaleziono: '+l.length+'</p>':'')+'<div class="ngrid">'+l.map(stFavCard).join("")+'</div>'}
+// (4.12) karta gry w „Moich grach ze Steam” = ta sama co w „Moich ulubionych” (favCard), z serduszkiem do dodania / usunięcia z ulubionych
+function stFavCard(g){var t=favTag(g),k=keyOf(g),ur=stIsUnr(g),on=isFav(k);
+  var c=nwCard(g).replace('<a class="ncard"','<a class="ncard'+(ur?' unr':'')+'"');if(t[0]!=="ok")c=c.replace(/<\/span><\/span><\/a>$/,'</span><span class="fvtag '+t[0]+'">'+esc(t[1])+'</span></span></a>');
+  if(ur)c=c.replace(/^(<a [^>]*>)/,"$1"+STUNR);
+  return '<div class="fvc">'+c+'<button class="fvx'+(on?'':' off')+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'Usuń z ulubionych':'Dodaj do ulubionych')+'" aria-label="'+(on?'Usuń ':'Dodaj ')+esc(g.game)+(on?' z ulubionych':' do ulubionych')+'">'+HRT+'</button></div>'}
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="stq"){STEAM.q=e.target.value;var g=$("stgrid");if(g)g.innerHTML=steamGrid(STEAM.list)}});
 function renderSteam(){
   var box=$("steamview");if(!box)return;var back='<a class="vback" href="#/">← Wróć do katalogu</a>',h="",msg=STEAM.msg?'<div class="stbox'+(STEAM.msg.err?" err":STEAM.msg.ok?" ok":"")+'">'+esc(STEAM.msg.t)+'</div>':"";
@@ -2739,6 +2751,7 @@ async function favLoad(){var u=me();
   var u2=me();if(!u2||u2.id!==u.id)return;
   FAV={ok:true,u:u.id,m:m,busy:Object.create(null),err:err};favUI()}
 function favUI(){var u=me(),n=0,un=0;if(u&&FAV.ok){n=favGames().length;un=favUnread().length}
+  if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.list){var sg0=$("stgrid");if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
   var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="bd">'+un+' nowe</span>':'')}
   try{if(u&&FAV.ok&&!FAV.err){localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}
   document.querySelectorAll(".hrt[data-fk]").forEach(function(h){var on=isFav(h.getAttribute("data-fk")),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.title=t;h.setAttribute("aria-label",t)});

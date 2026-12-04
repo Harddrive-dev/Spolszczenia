@@ -2938,7 +2938,7 @@ async function pfAktLoad(){if(!CM||!me())return;var t=PRF.t,od=new Date();od.set
 // ranga z platformą (np. „OPIEKUN PSP”) – funkcja „profil” zwraca ją w polu „ranga”
 function pfRanga(d){if(d&&d.rola==="dev")return "DEV"+(d.ranga&&d.ranga!=="DEV"?" · "+d.ranga:"");   // (2.12) DEV z nazwą grupy (funkcja profil: ranga = grupa)
   return d&&d.ranga?String(d.ranga).toUpperCase():(d&&PF_RANGA[d.rola])||""}
-function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
+function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez „← Wróć do katalogu” na profilach – do katalogu prowadzi „Katalog gier” w pasku u góry
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
   if(!PRF.key&&!PRF.data){if(authWait()||(me()&&!PRF.err)){v.innerHTML=hd+'<div class="pfc"><p class="msg"><span class="spn"></span>Wczytywanie profilu…</p></div>';return}
     if(!me()){v.innerHTML=hd+'<div class="pfc"><h2 style="margin:4px 0 6px"><i class=ik-user></i> Mój profil</h2><p class="msg dsub">Zaloguj się, aby zobaczyć swój poziom, punkty i statystyki.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p></div>';return}}

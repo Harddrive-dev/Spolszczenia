@@ -752,6 +752,18 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfug span.t2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .pfuo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 @media(max-width:700px){.pfug{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* (4.12) Profil – Kącik gracza (do 6 zdjęć, R2) */
+.pfkz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pfkzi{position:relative}
+.pfkzb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in;aspect-ratio:4/3;transition:border-color .15s,transform .15s,box-shadow .15s}
+.pfkzb:hover,.pfkzb:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.3);outline:none}
+.pfkzb img{width:100%;height:100%;object-fit:cover;display:block}
+.pfkzx{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
+.pfkzx:hover,.pfkzx:focus-visible{background:#c8102e;transform:scale(1.1);outline:none}
+.pfkza{display:grid;place-items:center;aspect-ratio:4/3;border:1.5px dashed var(--accent);border-radius:10px;color:var(--accent);font-size:13px;font-weight:700;cursor:pointer;background:color-mix(in srgb,var(--accent) 7%,transparent);transition:background .15s,transform .15s}
+.pfkza:hover,.pfkza:focus-within{background:color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-2px)}
+.pfkza.busy{opacity:.6;cursor:progress}
+@media(max-width:700px){.pfkz{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
 .wmlist{border-right:1px solid var(--line);padding:14px 10px;max-height:620px;overflow-y:auto;scrollbar-width:thin}.wmlist h3{margin:2px 6px 10px}
@@ -2941,7 +2953,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   // Powiadomienia – osobna zakładka (tylko na własnym profilu); lista może rosnąć, nie rozpycha już kolumny ze statystykami
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3><i class=ik-bell></i> Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
   var st='<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3><div class="pfl"><span>Głosy na grę tygodnia</span><b>'+d.glosy+'</b></div><div class="pfl"><span>Ocenione spolszczenia</span><b>'+d.oceny+'</b></div><a class="pfl pfll" href="'+esc(pfUrl(d,"wpisy"))+'"><span>Wpisy i odpowiedzi</span><b>'+d.komentarze+' ›</b></a><div class="pfl"><span>Otrzymane <i class=ik-heart></i></span><b>'+d.lajki+'</b></div>'+(d.wlasny&&d.ulubione!=null?'<div class="pfl"><span>Gry w ulubionych</span><b>'+d.ulubione+'</b></div>':'')+'</div>';
-  h+=pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
+  h+=pfKacik(d)+pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
   if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div></div></div>';
   pfSet(v,h)}
 function pfKomRow(c,K){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
@@ -2958,6 +2970,27 @@ function pfUlub(d){var x=pfDod(d);
   var a=(x.ulubione||[]).map(function(k){return gameByKey(k)}).filter(Boolean);if(!a.length)return "";
   return '<div class="pfc"><h3><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<button type="button" class="lnk pfall" id="pfuloff">Ukryj na profilu</button>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="pfug">'+
     a.map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
+// (4.12) Kącik gracza: do 6 zdjęć (stanowisko, kolekcja, konsola). Funkcja Supabase „kacik-zdjecie” wgrywa na R2 i – przy usuwaniu – kasuje plik z R2.
+var KZ={busy:false,err:""};
+function pfKacik(d){var z=pfDod(d).zdjecia||[];if(!z.length&&!d.wlasny)return "";var mod=me()&&(d.wlasny||isAdmin());
+  return '<div class="pfc"><h3><i class=ik-img></i> Kącik gracza'+(d.wlasny?'<span class="pfall">'+z.length+' / 6</span>':'')+'</h3>'+
+    (!z.length?'<p class="msg dsub" style="margin:0 0 12px">Pokaż swoje stanowisko, kolekcję gier albo konsolę. Możesz dodać do 6 zdjęć.</p>':'')+
+    '<div class="pfkz">'+z.map(function(x,i){return '<div class="pfkzi"><button type="button" class="pfkzb" data-kz="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img alt="" loading="lazy" src="'+esc(x.url)+'"></button>'+(mod?'<button type="button" class="pfkzx" data-kzx="'+(+x.id)+'" title="Usuń zdjęcie" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button>':'')+'</div>'}).join("")+
+    (d.wlasny&&z.length<6?'<label class="pfkza'+(KZ.busy?' busy':'')+'"><input type="file" id="kzfile" accept="image/jpeg,image/png,image/webp" hidden'+(KZ.busy?' disabled':'')+'><span>'+(KZ.busy?'Wysyłam…':'+ Dodaj zdjęcie')+'</span></label>':'')+'</div>'+
+    (KZ.err&&d.wlasny?'<p class="msg err" style="margin:10px 0 0">'+esc(KZ.err)+'</p>':'')+'</div>'}
+async function kzCall(body){var w=await sb.functions.invoke("kacik-zdjecie",{body:body});if(w.error){var j={};try{j=await w.error.context.json()}catch(e0){}throw new Error((j&&j.error)||"Nie udało się. Spróbuj ponownie.")}if(w.data&&w.data.error)throw new Error(w.data.error);return w.data||{}}
+async function kzDodaj(f){var d=PRF.data;if(!f||!d||!d.wlasny||KZ.busy)return;KZ.busy=true;KZ.err="";renderProf();
+  try{var x=await imgPrep(f),r=await kzCall({action:"wgraj",typ:x.typ,dane:x.dane});if(!r.url)throw new Error("Nie udało się zapisać zdjęcia.");
+    d.dod=d.dod||{};d.dod.zdjecia=(d.dod.zdjecia||[]).concat([{id:r.id,url:r.url}]);pfDodZapisz()}
+  catch(e){KZ.err=(e&&e.message)||"Nie udało się dodać zdjęcia."}
+  KZ.busy=false;renderProf()}
+async function kzUsun(t){var d=PRF.data,id=+t.getAttribute("data-kzx");if(!d||!id||!confirm("Usunąć to zdjęcie z Kącika gracza?"))return;t.disabled=true;KZ.err="";
+  try{await kzCall({action:"usun",id:id});if(d.dod&&d.dod.zdjecia)d.dod.zdjecia=d.dod.zdjecia.filter(function(x){return +x.id!==id});pfDodZapisz();renderProf()}
+  catch(e){t.disabled=false;alert("Nie udało się usunąć: "+((e&&e.message)||e))}}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-kz],[data-kzx]");if(!t||!PRF.data)return;
+  if(t.hasAttribute("data-kzx")){kzUsun(t);return}
+  var z=(pfDod(PRF.data).zdjecia||[]).map(function(x){return x.url});if(z.length)wmLb(z,+t.getAttribute("data-kz")||0)});
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="kzfile"&&t.files&&t.files[0]){var f=t.files[0];t.value="";kzDodaj(f)}});
 async function pfUlubUstaw(t,on){t.disabled=true;try{var r=await sb.rpc("profil_pokaz_ulubione",{p_pokaz:on});if(r.error)throw r.error;var d=PRF.data,dr=await sb.rpc("profil_dodatki",{p_id:d.id});if(!dr.error&&dr.data)d.dod=dr.data;pfDodZapisz();renderProf()}
   catch(e){t.disabled=false;alert("Nie udało się: "+((e&&e.message)||e))}}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pfulon,#pfuloff");if(t)pfUlubUstaw(t,t.id==="pfulon")});

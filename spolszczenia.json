@@ -27991,5 +27991,21 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "The Legend of Heroes: Trails through Daybreak",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheorestrailsthroughdaybreak/mods/17?tab=description",
+    "genre": "RPG",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-through-daybreak-eb17eb93.webp",
+    "opis": "The Legend of Heroes: Trails through Daybreak (w Japonii znana jako Kuro no Kiseki) to gra jRPG stworzona przez japońskie studio Nihon Falcom i wydana na Zachodzie przez NIS America w lipcu 2024 roku. Produkcja otwiera zupełnie nowy rozdział (tzw. sagę Calvardu) w długowiecznej serii Trails, wprowadzając nowego protagonistę, odświeżoną oprawę graficzną na nowym silniku oraz hybrydowy system walki.",
+    "steam": 2138610,
+    "upd": "2026-12-04"
   }
 ]

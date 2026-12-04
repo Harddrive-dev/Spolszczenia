@@ -51,7 +51,7 @@ function page({title,desc,url,main,image,ld,w,robots}){
   '<body data-page="tawerna"'+(w?' data-w="'+w+'"':'')+'>\n<div class="wrap">\n'+
   '<header class="hbar"><div class="hlogo"><div class="lh"><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></div><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>\n'+btns()+'<div class="hright"><div class="uchip" id="uchip"></div>'+HDR_H+THEMES_HTML+'</div></header>\n'+
   '<main class="main tw" id="tw">'+main+'</main>\n'+
-  '<footer>'+FPL+'Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/gra/">Wszystkie gry A–Z</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>\n</div>\n'+
+  '<footer>'+FPL+'Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/gra/">Wszystkie gry A–Z</a> · <a href="/archiwum/">Archiwum</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></footer>\n</div>\n'+
   '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script src="/licznik.js?v='+V.licz+'" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n</body></html>\n'}
 
 const kolumny=srodek=>'<aside class="twl" id="twl"></aside><section class="twc" id="twc">'+srodek+'</section><aside class="twr" id="twra"><div class="twrc" id="twr"></div></aside>';

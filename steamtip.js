@@ -20,6 +20,8 @@
     d=document.createElement("div");d.className="stipx";d.setAttribute("role","dialog");d.setAttribute("aria-label","Nowość: Twoje gry ze Steam");
     d.innerHTML='<b>Nowość: Twoje gry ze Steam</b>Połącz konto Steam, a pokażemy, które z Twoich gier mają polską wersję.<div class="r"><button type="button" class="y">'+(zal?"Połącz Steam":"Zaloguj się")+'</button><button type="button" class="n">Nie teraz</button></div>';
     document.body.appendChild(d);ustaw();addEventListener("resize",ustaw);
+    // (4.12) pasek u góry bywa jeszcze nieułożony (style doczytują się chwilę) – okienko lądowało wtedy w lewym górnym rogu; ustawiamy je ponownie
+    addEventListener("load",ustaw);[300,900,2000,4000].forEach(function(t){setTimeout(ustaw,t)});
     try{if(!LS.getItem("steam.tipn")){LS.setItem("steam.tipn","1");zd("st_pok")}}catch(e){}
     d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
       if(b.className==="n"){zamknij();return}

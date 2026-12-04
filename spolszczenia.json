@@ -27848,6 +27848,23 @@
     "upd": "2026-12-03"
   },
   {
+    "game": "Thief The Dark Project Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=thief-the-dark-project-remastered",
+    "genre": "Inne",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/thief-the-dark-project-remastered-af4f04f3.webp",
+    "opis": "Thief: The Dark Project Remastered to odświeżona edycja przełomowej skradanki z perspektywy pierwszej osoby (immersive sim / stealth), stworzonej pierwotnie w 1998 roku przez studio Looking Glass Studios. Za remaster odpowiada Nightdive Studios, a wydawcą jest firma Atari (we współpracy z Eidos Interactive). Tytuł zadebiutował 3 grudnia 2026 roku na PC oraz konsolach.",
+    "steam": 4200960,
+    "instrPaczka": 1,
+    "upd": "2026-12-04"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27866,22 +27883,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Thief The Dark Project Remastered",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=thief-the-dark-project-remastered",
-    "genre": "Inne",
-    "dodano": "2026-12-04",
-    "img": "https://cdn.grypopolsku.pl/okladki/thief-the-dark-project-remastered-af4f04f3.webp",
-    "opis": "Thief: The Dark Project Remastered to odświeżona edycja przełomowej skradanki z perspektywy pierwszej osoby (immersive sim / stealth), stworzonej pierwotnie w 1998 roku przez studio Looking Glass Studios. Za remaster odpowiada Nightdive Studios, a wydawcą jest firma Atari (we współpracy z Eidos Interactive). Tytuł zadebiutował 3 grudnia 2026 roku na PC oraz konsolach.",
-    "steam": 4200960,
-    "instrPaczka": 1,
-    "upd": "2026-12-04"
   }
 ]

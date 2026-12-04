@@ -19768,7 +19768,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.9",
+    "ver": "1.94",
     "genre": "Akcja",
     "author": "Na100procent",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4931",
@@ -19780,10 +19780,10 @@
     ],
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-01"
+      "dzien": "2026-12-04"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-01",
+    "upd": "2026-12-04",
     "linki": [
       {
         "t": "▶️ Kanał YouTube autora",
@@ -27927,6 +27927,28 @@
     }
   },
   {
+    "game": "Bully",
+    "platform": "Sony PS2",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Grupa SMG",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5043",
+    "genre": "Akcja",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/bully-f2d9b6d8.webp",
+    "opis": "Bully (wydana w Europie na PS2 jako Canis Canem Edit, a w odświeżonej edycji jako Bully: Scholarship Edition) to przygodowa gra akcji z otwartym światem stworzona przez studio Rockstar Vancouver i wydana przez Rockstar Games w październiku 2006 roku. Często określana jako „szkolne GTA”, przenosi znaną z serii Grand Theft Auto formułę otwartego świata w realia elitarnej, ale pełnej patologii szkoły z internatem.",
+    "upd": "2026-12-04",
+    "tworcy": [
+      "BDiP"
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-04"
+    }
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27948,18 +27970,20 @@
   },
   {
     "game": "Bully",
-    "platform": "Sony PS2",
+    "platform": "Android",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "—",
     "author": "Grupa SMG",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5043",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5044",
     "genre": "Akcja",
     "dodano": "2026-12-04",
     "img": "https://cdn.grypopolsku.pl/okladki/bully-f2d9b6d8.webp",
-    "opis": "Bully (wydana w Europie na PS2 jako Canis Canem Edit, a w odświeżonej edycji jako Bully: Scholarship Edition) to przygodowa gra akcji z otwartym światem stworzona przez studio Rockstar Vancouver i wydana przez Rockstar Games w październiku 2006 roku. Często określana jako „szkolne GTA”, przenosi znaną z serii Grand Theft Auto formułę otwartego świata w realia elitarnej, ale pełnej patologii szkoły z internatem.",
+    "opis": "Bully: Anniversary Edition na system Android to oficjalny mobilny port kultowej gry akcji studia Rockstar Games, wydany w grudniu 2016 roku przez studio War Drum Studios z okazji dziesięciolecia marki. Produkcja przenosi na smartfony i tablety całą zawartość znaną z pecetowo-konsolowej wersji Bully: Scholarship Edition, wzbogacając ją o sterowanie dotykowe oraz elementy rywalizacji sieciowej.",
     "upd": "2026-12-04",
+    "id": "bully-android",
+    "osobna": true,
     "tworcy": [
       "BDiP"
     ],

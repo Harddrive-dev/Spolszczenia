@@ -1263,6 +1263,11 @@ var SUPABASE_KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";  // klucz "an
 var ADMIN_EMAIL="overek90@gmail.com";             // Twój e-mail moderatora (może usuwać każdy komentarz)
 var PROVIDERS=["discord","google"];   // włączone w Supabase (Authentication → Providers)
 // ========================
+// (4.12) Strona główna bez migania po odświeżeniu: przez pierwsze 4 s (pamięć przeglądarki → dane z sieci → logowanie) sekcje rysowane są
+// kilka razy tą samą treścią. Jeśli nowa treść jest identyczna z już wstawioną, nie wstawiamy jej drugi raz (okładki nie znikają i nie wracają).
+(function(){var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();if(!d||!d.set)return;
+  ["week","news","wiesci","kombox","ocbox","tb","cards"].forEach(function(id){var e=document.getElementById(id);if(!e)return;
+    try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000&&this.__h===h)return;this.__h=h;d.set.call(this,h)}})}catch(x){}})})();
 var $=function(i){return document.getElementById(i)};
 var items=[];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}

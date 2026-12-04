@@ -27884,6 +27884,25 @@
     "upd": "2026-12-04"
   },
   {
+    "game": "Chrono Trigger",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Beta",
+    "prog": 100,
+    "ver": "0.9",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-chrono-trigger",
+    "yt": "https://www.youtube.com/watch?v=XiH0IN4ZaQE",
+    "genre": "RPG",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/chrono-trigger-4d0cdabe.webp",
+    "opis": "Chrono Trigger w wersji na PC (wydanej na platformie Steam w lutym 2018 roku przez Square Enix) to oficjalny port jednej z najbardziej kultowych gier jRPG w historii, która pierwotnie zadebiutowała w 1995 roku na konsoli Super Nintendo (SNES). Za powstaniem oryginału stał tzw. „Dream Team” japońskich twórców: Hironobu Sakaguchi (twórca Final Fantasy), Yuji Horii (twórca Dragon Quest) oraz Akira Toriyama (autor Dragon Balla, odpowiadający za projekty postaci).",
+    "steam": 613830,
+    "upd": "2026-12-04",
+    "id": "chrono-trigger-pc",
+    "osobna": true
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -27904,22 +27923,19 @@
     }
   },
   {
-    "game": "Chrono Trigger",
+    "game": "Grand Theft Auto III",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Beta",
+    "status": "Gotowe",
     "prog": 100,
-    "ver": "0.9",
-    "author": "TalesOfManiac",
-    "link": "https://talesofmaniac.pl/#projekt-chrono-trigger",
-    "yt": "https://www.youtube.com/watch?v=XiH0IN4ZaQE",
-    "genre": "RPG",
+    "ver": "—",
+    "author": "OptimusGTA",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=1154794593",
+    "gamereader": "https://www.gamereader.pl/biblioteka",
+    "genre": "Akcja",
     "dodano": "2026-12-04",
-    "img": "https://cdn.grypopolsku.pl/okladki/chrono-trigger-4d0cdabe.webp",
-    "opis": "Chrono Trigger w wersji na PC (wydanej na platformie Steam w lutym 2018 roku przez Square Enix) to oficjalny port jednej z najbardziej kultowych gier jRPG w historii, która pierwotnie zadebiutowała w 1995 roku na konsoli Super Nintendo (SNES). Za powstaniem oryginału stał tzw. „Dream Team” japońskich twórców: Hironobu Sakaguchi (twórca Final Fantasy), Yuji Horii (twórca Dragon Quest) oraz Akira Toriyama (autor Dragon Balla, odpowiadający za projekty postaci).",
-    "steam": 613830,
-    "upd": "2026-12-04",
-    "id": "chrono-trigger-pc",
-    "osobna": true
+    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-iii-4965f855.webp",
+    "opis": "Grand Theft Auto III (GTA III) to przełomowa przygodowa gra akcji z otwartym światem, stworzona przez studio DMA Design (obecnie Rockstar North) i wydana przez Rockstar Games w październiku 2001 roku (początkowo na PlayStation 2, a w maju 2002 roku na PC). Była to pierwsza trójwymiarowa odsłona serii, która zdefiniowała współczesny gatunek sandboksów i wyznaczyła standardy swobody w grach wideo.",
+    "upd": "2026-12-04"
   }
 ]

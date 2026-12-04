@@ -1263,11 +1263,24 @@ var SUPABASE_KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";  // klucz "an
 var ADMIN_EMAIL="overek90@gmail.com";             // Twój e-mail moderatora (może usuwać każdy komentarz)
 var PROVIDERS=["discord","google"];   // włączone w Supabase (Authentication → Providers)
 // ========================
-// (4.12) Strona główna bez migania po odświeżeniu: przez pierwsze 4 s (pamięć przeglądarki → dane z sieci → logowanie) sekcje rysowane są
-// kilka razy tą samą treścią. Jeśli nowa treść jest identyczna z już wstawioną, nie wstawiamy jej drugi raz (okładki nie znikają i nie wracają).
+// (4.12) Strona główna bez migania po odświeżeniu.
+// 1) Migawka: gotowy wygląd sekcji strony głównej jest zapamiętany w przeglądarce („home.snap”) i wstawiany OD RAZU, zanim skrypt doczyta katalog
+//    z pamięci i z sieci – strona nie jest przez chwilę pusta. Migawka zalogowanej osoby jest pokazywana tylko, gdy w przeglądarce jest zapamiętane
+//    logowanie (i odwrotnie), a przy wylogowaniu jest kasowana.
+// 2) Przez pierwsze 4 s sekcja nie jest wstawiana drugi raz, jeśli nowa treść jest identyczna z już wstawioną (okładki nie znikają i nie wracają).
+var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards","pager"];
 (function(){var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();if(!d||!d.set)return;
-  ["week","news","wiesci","kombox","ocbox","tb","cards"].forEach(function(id){var e=document.getElementById(id);if(!e)return;
-    try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000&&this.__h===h)return;this.__h=h;d.set.call(this,h)}})}catch(x){}})})();
+  HSNAP.forEach(function(id){var e=document.getElementById(id);if(!e)return;
+    try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}})}catch(x){}});
+  try{if(location.hash&&location.hash!=="#/")return;var sn=JSON.parse(localStorage.getItem("home.snap")||"null"),tok=false;
+    for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
+    if(!sn||sn.v!==1||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5)return;
+    HSNAP.forEach(function(id){var e=document.getElementById(id),x=sn.s[id];if(e&&x&&typeof x.h==="string"){e.innerHTML=x.h;e.style.display=x.d||""}});
+    var fr=document.getElementById("featrow"),hn=document.getElementById("heron");if(fr&&sn.fr)fr.className=sn.fr;if(hn&&sn.hn)hn.textContent=sn.hn}catch(x){}})();
+// widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
+(function(){try{if(location.hash!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
+  for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
+  if(c&&c.v===1&&v&&(!!c.u)===tok&&Date.now()-c.t<7*864e5)v.innerHTML='<div id="nwlist">'+c.h+'</div>'}catch(x){}})();
 var $=function(i){return document.getElementById(i)};
 var items=[];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -2675,7 +2688,7 @@ function stFavCard(g){var t=favTag(g),k=keyOf(g),ur=stIsUnr(g),on=isFav(k);
   return '<div class="fvc">'+c+'<button class="fvx'+(on?'':' off')+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'Usuń z ulubionych':'Dodaj do ulubionych')+'" aria-label="'+(on?'Usuń ':'Dodaj ')+esc(g.game)+(on?' z ulubionych':' do ulubionych')+'">'+HRT+'</button></div>'}
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="stq"){STEAM.q=e.target.value;var g=$("stgrid");if(g)g.innerHTML=steamGrid(STEAM.list)}});
 function renderSteam(){
-  var box=$("steamview");if(!box)return;var back='<a class="vback" href="#/">← Wróć do katalogu</a>',h="",msg=STEAM.msg?'<div class="stbox'+(STEAM.msg.err?" err":STEAM.msg.ok?" ok":"")+'">'+esc(STEAM.msg.t)+'</div>':"";
+  var box=$("steamview");if(!box)return;htmlGuard(box);var back='<a class="vback" href="#/">← Wróć do katalogu</a>',h="",msg=STEAM.msg?'<div class="stbox'+(STEAM.msg.err?" err":STEAM.msg.ok?" ok":"")+'">'+esc(STEAM.msg.t)+'</div>':"";
   var SI=$("steambtn").querySelector("svg").outerHTML;
   if(!CM){box.innerHTML=back+'<div class="stw"><h2>Twoje gry ze Steam</h2><p class="msg">Funkcja jest chwilowo niedostępna.</p></div>';return}
   if(authWait()){snapPut(box,snapGet("steam")||back+'<div class="stw"><h2>Twoje gry ze Steam</h2>'+msg+'<p class="msg"><span class="spn"></span>Wczytywanie…</p></div>');return}
@@ -2760,9 +2773,24 @@ function favUnr(g){var f=FAV.m[keyOf(g)];if(!f)return false;var b=f.s&&f.s>f.c?f
 // Zrzut gotowego widoku („Moje gry Steam”, „Moje ulubione”) zapamiętany w przeglądarce – po odświeżeniu strony pokazujemy go od razu,
 // zanim wczyta się katalog gier (spolszczenia.json, ok. 1 MB). Osobno dla konta, czyszczony po wylogowaniu.
 function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse(localStorage.getItem("snap."+n)||"null");return c&&(u?c.uid===u.id:true)?c.h:""}catch(e){return ""}} // (4.12) zaraz po odświeżeniu strony (sesja wraca po chwili) też pokazujemy zapamiętany widok – jest kasowany przy wylogowaniu
+// zapis migawki strony głównej (3,5 s po wejściu i przy wychodzeniu ze strony); tabela katalogu tylko w widoku domyślnym (bez szukania i filtrów)
+function homeSnapSave(){try{if(!items.length||curViewName()||(location.hash&&location.hash!=="#/"))return;var u=me();if(!u&&authWait())return;
+  var def=["q","fp","ft","fg","fs","fz"].every(function(i){var e=$(i);return !e||!e.value}),o={};
+  HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display}});
+  localStorage.setItem("home.snap",JSON.stringify({v:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:""}))}catch(e){}}
+setTimeout(homeSnapSave,3500);window.addEventListener("pagehide",homeSnapSave);
+function nwSnapSave(){try{if(!items.length||typeof onNw==="undefined"||!onNw||NWV.q||NWV.tab!=="all"||NWV.m||NWV.d)return;var u=me();if(!u&&authWait())return;var l=$("nwlist");if(!l||!l.children.length)return;
+  localStorage.setItem("snap.nwv",JSON.stringify({v:1,u:u?1:0,t:Date.now(),h:snapCzysc(l.innerHTML)}))}catch(e){}}
+setTimeout(nwSnapSave,3500);window.addEventListener("pagehide",nwSnapSave);
+// (4.12) „strażnik”: element nie jest przerysowywany, jeśli nowa treść jest taka sama jak obecna (porównanie po wczytaniu przez przeglądarkę) –
+// dzięki temu zapamiętany widok (migawka) nie miga, gdy po chwili przychodzą te same dane z bazy
+function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");if(!d||!d.set)return;e.__g=1;
+  try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){var t=document.createElement("div");d.set.call(t,String(h));if(d.get.call(t)===d.get.call(this))return;d.set.call(this,String(h))}})}catch(x){}}
+// migawki zapisujemy bez znaczków „nieprzeczytana nowość” – inaczej po odświeżeniu migały nowości, które były już przeczytane
+function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
-function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:h}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h"].forEach(function(k){localStorage.removeItem(k)});
+function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
+function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -2834,7 +2862,7 @@ function favCard(g){var t=favTag(g),k=keyOf(g),ur=favIsNew(g);
   if(ur)c=c.replace(/^(<a [^>]*>)/,"$1"+STUNR);
   return '<div class="fvc">'+c+'<button class="fvx" type="button" data-fk="'+esc(k)+'" title="Usuń z ulubionych" aria-label="Usuń '+esc(g.game)+' z ulubionych">'+HRT+'</button></div>'}
 function favPl(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c}
-function renderFavList(){var box=$("favlist");if(!box)return;
+function renderFavList(){var box=$("favlist");if(!box)return;htmlGuard(box);htmlGuard($("favtabs"));htmlGuard($("favnote"));
   var fav=favGames(),w=srchWords(FAVV.q),all=fav.filter(function(g){return !w.length||srchHit(g,w)}),un=favUnread();
   var tb=$("favtabs");if(tb)tb.innerHTML=FAV_TABS.map(function(t){var n=t[0]==="all"?fav.length:fav.filter(function(g){return favCat(g).indexOf(t[0])>-1}).length;var u=t[0]==="new"?un.length:0;
     return (n||t[0]==="all"||t[0]==="new"||FAVV.tab===t[0])?'<button type="button" data-fvtab="'+t[0]+'" class="'+(FAVV.tab===t[0]?"on":"")+'">'+t[1]+' '+n+(u?'<span class="tnew">'+u+' '+favPl(u,"nowa","nowe","nowych")+'</span>':'')+'</button>':""}).join("");
@@ -2856,11 +2884,12 @@ function renderFav(){var v=$("favview");if(!v)return;var hd=VBACK+'<h2>♥ Moje 
   else if(!FAV.ok||!items.length){mode="load";snapPut(v,snapGet("fav")||hd+'<p class="msg"><span class="spn"></span>Wczytywanie…</p>')}
   else if(FAV.err){mode="err";v.innerHTML=hd+'<p class="msg">Nie udało się wczytać ulubionych. Odśwież stronę za chwilę.</p>'}
   else if(!favGames().length){mode="empty";v.innerHTML=hd+'<p class="msg dsub">Nie masz jeszcze ulubionych gier. Kliknij serduszko <span class="hrti">'+HRT+'</span> przy grze w katalogu albo obok nazwy gry na jej stronie – gra zapisze się tutaj.</p><p><a class="btn" href="#/">Przejdź do katalogu</a></p>'}
-  else{mode="list";if(v.getAttribute("data-mode")!==mode){
+  else{mode="list";if(v.getAttribute("data-mode")!==mode&&!($("favq")&&$("favlist")&&$("favtabs")&&$("favnote")&&v.querySelector(".fvsort"))){
     v.innerHTML=hd+'<p class="msg dsub">Gry, w które chcesz zagrać. Zapisane na Twoim koncie – widać je na komputerze i telefonie.</p><div id="favnote"></div>'+
      '<input id="favq" class="stq" type="search" placeholder="Szukaj gry lub autora…" autocomplete="off" aria-label="Szukaj w ulubionych"><div class="sttabs" id="favtabs"></div>'+
      '<div class="fvsort">Sortuj: <button type="button" data-fvsort="add">ostatnio dodane</button><button type="button" data-fvsort="upd">ostatnia aktualizacja</button><button type="button" data-fvsort="az">A–Z</button></div><div id="favlist"></div>';
-    $("favq").value=FAVV.q;$("favq").addEventListener("input",function(){FAVV.q=this.value;renderFavList()})}
+    }
+    if($("favq")&&!$("favq").__l){$("favq").__l=1;$("favq").value=FAVV.q;$("favq").addEventListener("input",function(){FAVV.q=this.value;renderFavList()})}
     renderFavList();if(!FAVV.q)snapSet("fav",v.innerHTML)}
   v.setAttribute("data-mode",mode)}
 function showFav(){var was=curViewName();enterView("fav","Moje ulubione – GryPoPolsku.pl");if(was!=="fav"){FAVV.fresh=null;FAVV.tab="all"}$("favview").removeAttribute("data-mode");if(me()&&!FAV.ok)favLoad();renderFav()}
@@ -2894,7 +2923,7 @@ function renderNwCal(w){var box=$("nwcal");if(!box)return;var today=nwYmd(new Da
     h+='<button type="button" class="cd'+(n?" l"+lv:" z")+(k===today?" tod":"")+(NWV.d===k?" on":"")+'"'+(n?' data-nwd="'+k+'"':" disabled")+' title="'+lab+'" aria-label="'+lab+'"><span class="dn">'+d+'</span><b>'+(fut?"":(n||"·"))+'</b></button>'}
   h+='</div><div class="cs">'+(tot?"W tym miesiącu: <b>"+tot+"</b>":"W tym miesiącu brak zmian")+'</div>';
   box.innerHTML=h}
-function renderNwList(){var box=$("nwlist");if(!box)return;
+function renderNwList(){var box=$("nwlist");if(!box)return;htmlGuard(box);if(!items.length&&box.children.length)return; // przed wczytaniem katalogu zostaje zapamiętany widok
   var since=nwSince(),w=srchWords(NWV.q),c={all:0,"new":0,upd:0},L=[];
   nwAll().forEach(function(g){var k=nk(g);if(NWV.d?k!==NWV.d:NWV.m?k.slice(0,7)!==NWV.m:k<since)return;if(w.length&&!srchHit(g,w))return;var t=nwKind(g);c.all++;c[t]++;if(NWV.tab==="all"||NWV.tab===t)L.push(g)});
   ["all","new","upd"].forEach(function(t){var b=document.querySelector('[data-nwtab="'+t+'"]');if(b){b.classList.toggle("on",NWV.tab===t);b.querySelector(".tn").textContent=c[t]}});
@@ -2916,9 +2945,10 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   else{var k=t.getAttribute("data-nwd");NWV.d=NWV.d===k?null:k;if(!NWV.d)NWV.m=NWV.cm}
   renderNwList()});
 function renderNw(){var v=$("nwview");
-  if(!NWV.built){NWV.built=true;
-    v.innerHTML='<div class="nwhead"><div class="nwl">'+VBACK+'<h2>🆕 Nowości i aktualizacje</h2><p class="msg dsub">Nowe spolszczenia i aktualizacje w katalogu – od najnowszych. W kalendarzyku cofniesz się do starszych miesięcy.</p>'+
+  if(!NWV.built){NWV.built=true;var nwOld=$("nwlist"); // (4.12) lista z migawki zostaje na ekranie, dopóki nie przyjdą dane
+    v.innerHTML='<div class="nwhead"><div class="nwl">'+VBACK+'<h2>Nowości i aktualizacje</h2><p class="msg dsub">Nowe spolszczenia i aktualizacje w katalogu – od najnowszych. W kalendarzyku cofniesz się do starszych miesięcy.</p>'+
      '<input id="nwq" class="stq" type="search" placeholder="Szukaj gry lub autora…" autocomplete="off" aria-label="Szukaj w nowościach"><div class="dtabs"><button type="button" data-nwtab="all">Wszystkie<span class="tn"></span></button><button type="button" data-nwtab="new">Nowe<span class="tn"></span></button><button type="button" data-nwtab="upd">Aktualizacje<span class="tn"></span></button></div></div><div class="nwcal" id="nwcal"></div></div><div id="nwlist"></div>';
+    if(nwOld&&nwOld.children.length&&$("nwlist"))$("nwlist").replaceWith(nwOld);
     $("nwq").addEventListener("input",function(){NWV.q=this.value;NWV.n=60;renderNwList()})}
   renderNwList()}
 function showNw(){var was=curViewName();enterView("nw","Nowości i aktualizacje – GryPoPolsku.pl");if(was!=="nw")NWV.n=60;renderNw()}

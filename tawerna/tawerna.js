@@ -911,7 +911,7 @@ function czWiad(){var M=CZ.msgs;if(!M)return '<p class="twczinf">Wczytywanie roz
   var out="",pt=0,pk=null,ostJa=-1;M.forEach(function(m,i){if(m.ode_mnie)ostJa=i});
   M.forEach(function(m,i){var t=new Date(m.created_at).getTime(),nowyBlok=!pt||t-pt>30*60000;if(nowyBlok)out+='<div class="twczdz">'+esc(czSep(m.created_at))+'</div>';
     var ciag=!nowyBlok&&pk===m.ode_mnie,dalej=M[i+1]&&M[i+1].ode_mnie===m.ode_mnie&&new Date(M[i+1].created_at).getTime()-t<=30*60000;
-    out+='<div class="twczm'+(m.ode_mnie?' ja':'')+(ciag?' ciag':'')+(dalej?' dalej':'')+'" title="'+esc(new Date(m.created_at).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}))+'">'+(m.zdjecie?'<a class="twczmi" href="'+esc(m.zdjecie)+'" target="_blank" rel="noopener"><img src="'+esc(m.zdjecie)+'" alt="Zdjęcie" loading="lazy" referrerpolicy="no-referrer"></a>':'')+(m.zdjecie&&m.tresc==="📷 Zdjęcie"?'':'<div class="twczmt">'+esc(m.tresc)+'</div>')+
+    out+='<div class="twczm'+(m.ode_mnie?' ja':'')+(ciag?' ciag':'')+(dalej?' dalej':'')+'" title="'+esc(new Date(m.created_at).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}))+'">'+(m.zdjecie?'<a class="twczmi" href="'+esc(m.zdjecie)+'" target="_blank" rel="noopener"><img src="'+esc(m.zdjecie)+'" alt="Zdjęcie" loading="lazy" referrerpolicy="no-referrer"></a>':'')+(m.zdjecie&&m.tresc==="📷 Zdjęcie"?'':'<div class="twczmt">'+esc(m.tresc)+'</div>')+rkHtml(m.id)+
       (i===ostJa?'<small>'+(m.przeczytana?'Przeczytane':'Wysłane')+'</small>':'')+'</div>';pt=t;pk=m.ode_mnie});return out}
 function czForm(){var st=CZ.st,p=CZ.p||{};if(!st)return '<div class="twczf"></div>';
   var info={zablokowany:"Zablokowałeś tę osobę. Odblokujesz ją na pełnej stronie wiadomości (↗).",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",poziom:"Wiadomości możesz wysyłać od 2 poziomu konta. Zdobywaj punkty: głosuj na grę tygodnia, oceniaj spolszczenia, pisz w Tawernie!",limit:"Wysłałeś dziś już 50 wiadomości. Wróć jutro!",ja:"To Ty 🙂"}[st.powod];
@@ -939,12 +939,25 @@ function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(
     '<div class="twczmsg" id="twczmsg">'+czWiad()+'</div>'+czForm();
   m=$("twczmsg");if(m&&dol)m.scrollTop=m.scrollHeight;t=$("twczt");if(t){czWys(t);if(fok||start&&matchMedia("(pointer:fine)").matches){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
 function czWys(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,120)+"px"}
+// (4.12) Reakcje w czacie (👍 ❤️ 😂 😮 🙏): jedna od osoby na wiadomość; klik w tę samą = zabierz. Baza: wiadomosc_reakcja / rozmowa_reakcje.
+var RK_E=["👍","❤️","😂","😮","🙏"],RK_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';
+function rkHtml(id){var x=(CZ.rk&&CZ.rk[id])||{},t=x.i&&x.m&&x.i===x.m?x.i+" 2":(x.i||"")+(x.m||"");
+  return '<span class="rkw">'+(t?'<button type="button" class="rkp'+(x.m?' moja':'')+'" data-rk="'+id+'" title="'+(x.m?'Zmień albo zabierz swoją reakcję':'Dodaj reakcję')+'">'+esc(t)+'</button>':'')+'<button type="button" class="rkb" data-rk="'+id+'" title="Dodaj reakcję" aria-label="Dodaj reakcję">'+RK_IK+'</button></span>'}
+function rkLoad(z){if(!sb||!z)return;sb.rpc("rozmowa_reakcje",{p_z:z}).then(function(r){if(r.error||z!==CZ.z)return;var o={};(r.data||[]).forEach(function(x){o[x.wiad]={m:x.moja||"",i:x.ich||""}});
+  if(JSON.stringify(o)!==JSON.stringify(CZ.rk||{})){CZ.rk=o;czRys()}},function(){})}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rk],[data-rkr]"),otw=document.querySelector(".rkpick");
+  if(!t){if(otw){otw.parentNode.classList.remove("otw");otw.remove()}return}
+  if(t.hasAttribute("data-rkr")){var a=t.getAttribute("data-rkr").split("|"),id=+a[0],r=a[1],x=(CZ.rk=CZ.rk||{})[id]||(CZ.rk[id]={m:"",i:""}),bylo=x.m;x.m=bylo===r?"":r;czRys();
+    sb.rpc("wiadomosc_reakcja",{p_id:id,p_r:r}).then(function(q){if(q.error){x.m=bylo;czRys()}},function(){x.m=bylo;czRys()});return}
+  var w=t.closest(".rkw"),mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
+  var id2=t.getAttribute("data-rk"),moja=((CZ.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
+  p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p)});
 function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;
   var calls=[sb.rpc("moje_rozmowy")];if(z){calls.push(sb.rpc("rozmowa",{p_z:z,p_ile:50}));if(pelne||!CZ.st)calls.push(sb.rpc("profil",{p_klucz:z}),sb.rpc("wiadomosc_status",{p_do:z}),sb.from("awatary").select("url").eq("user_id",z).maybeSingle())}
   Promise.all(calls).then(function(a){if(tok!==CZ.tok||z!==CZ.z||!CZ.open||CZ.nowa)return;
     var zm=JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz]);
     if(!a[0].error)CZ.list=a[0].data||[];
-    if(z){if(!a[1].error)CZ.msgs=(a[1].data||[]).slice().reverse();if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;if(a[4]&&!a[4].error)CZ.avz=a[4].data?String(a[4].data.url||""):undefined;
+    if(z){if(!a[1].error){CZ.msgs=(a[1].data||[]).slice().reverse();rkLoad(z)}if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;if(a[4]&&!a[4].error)CZ.avz=a[4].data?String(a[4].data.url||""):undefined;
       var nr=(CZ.list||[]).filter(function(r){return r.z_kim===z&&r.nowe}).length;
       if(nr){sb.rpc("przeczytaj_rozmowe",{p_z:z}).then(function(){czNowe();if(G.liczniki)G.liczniki()},function(){});(CZ.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0})}
       czC({z:z,msgs:CZ.msgs,p:CZ.p,st:CZ.st})}

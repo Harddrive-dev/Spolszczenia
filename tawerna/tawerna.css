@@ -543,3 +543,14 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twczmi:hover{border-color:var(--accent)}
 .twczmi img{display:block;max-width:230px;max-height:260px;width:auto;height:auto}
 @media (prefers-reduced-motion:reduce){.twczmenu{animation:none}}
+/* (4.12) reakcje w czacie: 👍 ❤️ 😂 😮 🙏 */
+.rkw{display:inline-flex;align-items:center;gap:4px;position:relative;min-height:20px}
+.rkp{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 7px;font:inherit;font-size:13px;line-height:1.55;cursor:pointer;margin-top:-7px;position:relative;color:var(--text);transition:border-color .15s,transform .15s}
+.rkp.moja{border-color:var(--accent)}.rkp:hover,.rkp:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
+.rkb{display:inline-grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;padding:2px;opacity:0;transition:opacity .15s,color .15s,transform .15s}
+.wmb:hover .rkb,.twczm:hover .rkb,.rkb:focus-visible,.rkw.otw .rkb{opacity:1}.rkb:hover,.rkb:focus-visible{color:var(--accent);transform:scale(1.15);outline:none}
+@media(hover:none){.rkb{opacity:.55}}
+.rkpick{position:absolute;top:calc(100% + 2px);left:0;display:flex;gap:2px;padding:4px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:6;white-space:nowrap}
+.wmb.ja .rkpick,.twczm.ja .rkpick{left:auto;right:0}
+.rkpick button{border:0;background:none;font-size:20px;line-height:1.2;cursor:pointer;padding:2px 5px;border-radius:8px;transition:transform .12s,background .12s}
+.rkpick button:hover,.rkpick button:focus-visible{transform:scale(1.25);background:rgba(255,255,255,.08);outline:none}.rkpick button.on{background:color-mix(in srgb,var(--accent) 25%,transparent)}

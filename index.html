@@ -764,6 +764,16 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfkza:hover,.pfkza:focus-within{background:color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-2px)}
 .pfkza.busy{opacity:.6;cursor:progress}
 @media(max-width:700px){.pfkz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* (4.12) Profil – menu konta: panel z lewej strony profilu (szeroki ekran) albo przewijany rządek nad profilem (węższy ekran, telefon) */
+#profview{position:relative}
+.pfside{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px;scrollbar-width:thin}
+.pfsb{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,color .15s,background .15s}
+.pfsb:hover,.pfsb:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
+.pfsb.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.pfsb .bd{background:#d9534f;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:1.6;font-weight:700}
+@media(min-width:1460px){.pfside{position:absolute;right:calc(100% + 16px);top:34px;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box}
+ .pfsb{border-color:transparent;background:none;width:100%}.pfsb:hover,.pfsb:focus-visible{transform:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pfsb.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}}
+.pftw{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:700px){.pfomr{justify-content:center}.pfbio{margin-left:auto;margin-right:auto}}.pfai{margin:6px 0 0;font-size:13px}
 .wmbox{padding:0;overflow:hidden}.wmgrid{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}
 .wmlist{border-right:1px solid var(--line);padding:14px 10px;max-height:620px;overflow-y:auto;scrollbar-width:thin}.wmlist h3{margin:2px 6px 10px}
@@ -1847,7 +1857,7 @@ function cmsg(t,err){var m=$("cmsg")||$("lmsg");if(m){m.textContent=plMsg(t);m.c
 $("mclose").onclick=closeModal;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 if(CM){
-  $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){openModal(loginHtml());return}$("umenu").classList.toggle("open")};
+  $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){openModal(loginHtml());return}$("umenu").className="umenu";goView(PHASH);window.scrollTo(0,0)}; // (4.12) klik w nick = od razu profil; menu konta jest teraz panelem na profilu (pfSide)
   $("umodt").onclick=function(){$("umenu").className="umenu";goView(isAdmin()?PUHASH:SHASH)};   // (4.12) jedna pozycja: admin → Pulpit, moderator → Zgłoszenia; reszta w pasku zakładek (modBar)
   $("ulogout").onclick=function(){$("umenu").className="umenu";sb.auth.signOut({scope:"local"})}; // tylko to urządzenie (domyślnie Supabase wylogowuje wszędzie)
   document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#uchip"))$("umenu").className="umenu"});
@@ -2940,7 +2950,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   // gdy profil przerysuje się w trakcie animacji, animacja leci dalej (ujemne opóźnienie)
   var pk=d.id+"|"+pr,pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
   var dl=d.dolaczyl?new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
-  var h=hd+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
+  var h=hd+pfSide(d)+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
     '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+pfOmnie(d)+
     '<div class="pfbar'+pan+'"><i style="width:'+pr+'%"></i></div><div class="pfbl"><span>Poziom <b>'+li.lv+'</b></span><span><b>'+d.punkty+'</b> / '+li["do"]+' pkt – jeszcze <b>'+(li["do"]-d.punkty)+' pkt</b> do poziomu '+(li.lv+1)+'</span></div>'+
     '<div class="pft"><div><b>'+d.punkty+'</b><small>punktów razem</small></div><div><b>'+d.tydzien+'</b><small>w tym tygodniu</small></div><div><b>'+d.miesiac+'</b><small>ostatnie 30 dni</small></div><a class="pfrk" href="#/ranking" title="Zobacz ranking graczy"><b>'+(d.ranking?"#"+d.ranking:"—")+'</b><small>w rankingu ›</small></a></div>'+
@@ -2953,7 +2963,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=VBACK;
   // Powiadomienia – osobna zakładka (tylko na własnym profilu); lista może rosnąć, nie rozpycha już kolumny ze statystykami
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3><i class=ik-bell></i> Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
   var st='<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3><div class="pfl"><span>Głosy na grę tygodnia</span><b>'+d.glosy+'</b></div><div class="pfl"><span>Ocenione spolszczenia</span><b>'+d.oceny+'</b></div><a class="pfl pfll" href="'+esc(pfUrl(d,"wpisy"))+'"><span>Wpisy i odpowiedzi</span><b>'+d.komentarze+' ›</b></a><div class="pfl"><span>Otrzymane <i class=ik-heart></i></span><b>'+d.lajki+'</b></div>'+(d.wlasny&&d.ulubione!=null?'<div class="pfl"><span>Gry w ulubionych</span><b>'+d.ulubione+'</b></div>':'')+'</div>';
-  h+=pfKacik(d)+pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
+  h+=pfTworca(d)+pfKacik(d)+pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
   if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div></div></div>';
   pfSet(v,h)}
 function pfKomRow(c,K){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
@@ -2970,6 +2980,23 @@ function pfUlub(d){var x=pfDod(d);
   var a=(x.ulubione||[]).map(function(k){return gameByKey(k)}).filter(Boolean);if(!a.length)return "";
   return '<div class="pfc"><h3><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<button type="button" class="lnk pfall" id="pfuloff">Ukryj na profilu</button>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="pfug">'+
     a.map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
+// (4.12) Menu konta na własnym profilu (zamiast rozwijanego pod nickiem): przyciski „klikają” ukryte pozycje starego menu (#umenu),
+// więc działają dokładnie tak samo (ulubione, Steam, Pulpit/Moderacja, ustawienia, wylogowanie) i pokazują te same liczniki.
+function pfSide(d){if(!d.wlasny||!me())return "";var on={uprof:!PRF.sub,umsg:PRF.sub==="wiadomosci"};
+  return '<nav class="pfside" aria-label="Menu konta">'+["uprof","umsg","ufav","usteam","umodt","ukonto","ulogout"].map(function(id){var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return "";
+    return '<button type="button" class="pfsb'+(on[id]?" on":"")+'" data-um="'+id+'">'+e.innerHTML.replace(/\sid="[^"]*"/g,"")+'</button>'}).join("")+'</nav>'}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-um]");if(!t)return;var b=$(t.getAttribute("data-um"));if(b){e.stopPropagation();b.click()}});
+// (4.12) Twórcy: u DEV-a spolszczenia jego grupy (nazwa grupy = „ranga” z funkcji profil), u opiekuna – jego platformy
+function pfTworca(d){if(!items.length||!d.ranga)return "";
+  if(d.rola==="dev"){var gr=String(d.ranga).split(/\s*\/\s*/).filter(Boolean),gl=gr.map(function(x){return x.toLowerCase()});
+    var a=items.filter(function(g){var au=[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase();return gl.some(function(x){return au.indexOf(x)>=0})});if(!a.length)return "";
+    a.sort(function(x,y){return String(y.dodano||"").localeCompare(String(x.dodano||""))||(x.game||"").localeCompare(y.game||"","pl")});
+    return '<div class="pfc"><h3><i class=ik-tool></i> Spolszczenia grupy '+esc(gr.join(" / "))+'<span class="pfall">'+(a.length>12?'12 najnowszych z '+a.length:a.length)+'</span></h3><div class="pfug">'+
+      a.slice(0,12).map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
+  if(d.rola==="opiekun"){var pl=String(d.ranga).replace(/^Opiekun\s+/i,"").split("/").map(function(x){return x.trim()}).filter(function(x){return x&&x!=="sekcji"});if(!pl.length)return "";
+    return '<div class="pfc"><h3><i class=ik-shield></i> Opiekun sekcji</h3><div class="pftw">'+pl.map(function(p){var u=pfPlUrl(p),n=items.filter(function(g){return String(g.platform||"").toLowerCase().indexOf(p.toLowerCase())>=0}).length,t='Spolszczenia na '+esc(p)+' ('+n+')';
+      return u?'<a class="pfpl" href="'+esc(u)+'">'+t+' →</a>':'<span class="pfpl">'+t+'</span>'}).join("")+'</div></div>'}
+  return ""}
 // (4.12) Kącik gracza: do 6 zdjęć (stanowisko, kolekcja, konsola). Funkcja Supabase „kacik-zdjecie” wgrywa na R2 i – przy usuwaniu – kasuje plik z R2.
 var KZ={busy:false,err:""};
 function pfKacik(d){var z=pfDod(d).zdjecia||[];if(!z.length&&!d.wlasny)return "";var mod=me()&&(d.wlasny||isAdmin());

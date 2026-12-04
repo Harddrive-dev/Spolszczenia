@@ -27945,5 +27945,27 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Bully",
+    "platform": "Sony PS2",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Grupa SMG",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5043",
+    "genre": "Akcja",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/bully-f2d9b6d8.webp",
+    "opis": "Bully (wydana w Europie na PS2 jako Canis Canem Edit, a w odświeżonej edycji jako Bully: Scholarship Edition) to przygodowa gra akcji z otwartym światem stworzona przez studio Rockstar Vancouver i wydana przez Rockstar Games w październiku 2006 roku. Często określana jako „szkolne GTA”, przenosi znaną z serii Grand Theft Auto formułę otwartego świata w realia elitarnej, ale pełnej patologii szkoły z internatem.",
+    "upd": "2026-12-04",
+    "tworcy": [
+      "BDiP"
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-04"
+    }
   }
 ]

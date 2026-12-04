@@ -6,7 +6,7 @@
   if(location.pathname==="/"||location.pathname==="/index.html"||document.getElementById("steamtip"))return;
   var zal=false;try{for(var i=0;i<LS.length;i++)if(/^sb-.*-auth-token$/.test(LS.key(i))){zal=true;break}}catch(e){}
   if(zal){try{if(LS.getItem("steam.c")||LS.getItem("steam.row"))return}catch(e){}}   // konto Steam już połączone
-  function zd(n){try{if(navigator.webdriver||LS.getItem("gp.ja")==="1")return;var K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
+  function zd(n){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||LS.getItem("gp.ja")==="1")return;var K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
     fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:n})}).catch(function(){})}catch(e){}}
   function widać(el){return !!(el&&el.offsetParent!==null&&el.getBoundingClientRect().width>0)}
   var d=null,kot=null;

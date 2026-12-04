@@ -2508,8 +2508,11 @@ function steamUI(){
   var us=$("usteam");if(us){us.style.display=me()&&show?"":"none";us.innerHTML=(STEAM.st==="linked"||early)?"<i class=ik-pad></i> Moje gry ze Steam"+(cnt?" ("+cnt+")":"")+(un?" · "+un+" nowe":""):"<i class=ik-pad></i> Połącz konto Steam"}
   var tip=$("steamtip"),seen="1";try{seen=localStorage.getItem("steam.tip")||""}catch(e){}
   tip.style.display=(show&&!seen&&STEAM.st!=="linked"&&!onSteam)?"":"none";
-  if(tip.style.display===""){$("steamtipgo").textContent=me()?"Połącz Steam":"Zaloguj się";var r1=b.getBoundingClientRect(),r0=$("uchip").getBoundingClientRect();tip.style.left=Math.max(0,Math.min(r1.left-r0.left,window.innerWidth-300-r0.left))+"px"}
+  if(tip.style.display===""){$("steamtipgo").textContent=me()?"Połącz Steam":"Zaloguj się";try{if(!localStorage.getItem("steam.tipn")){localStorage.setItem("steam.tipn","1");stZd("st_pok")}}catch(e3){}var r1=b.getBoundingClientRect(),r0=$("uchip").getBoundingClientRect();tip.style.left=Math.max(0,Math.min(r1.left-r0.left,window.innerWidth-300-r0.left))+"px"}
   if(onSteam)renderSteam()}
+/* licznik podpowiedzi „Twoje gry ze Steam” (okienko na stronie głównej; na pozostałych stronach liczy /steamtip.js): zobaczyło (raz na przeglądarkę) → kliknięć → kont; bez admina i robotów.
+   (4.12: ten kawałek miał wejść 3.12, ale nie został zapisany – strona główna do 4.12 nie liczyła.) */
+function stZd(n){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1"||!sb)return;sb.rpc("zdarzenie",{p_nazwa:n}).then(function(){},function(){})}catch(e){}}
 var STUNR='<span class="unrd" title="Nowość, której jeszcze nie widziałeś"></span>';
 function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ==="Aktualizacja"||(e.typ==="Nowe"&&g.ukonczono&&e.date===g.ukonczono))&&e.ver&&e.ver!=="—"?"wersja "+e.ver:"";return '<a class="ncard'+(ur?" unr":"")+'" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game)+'">'+(ur?STUNR:"")+thumb(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(e.aut?(e.type||"Napisy")+' · '+e.aut:nwMeta(g))+'</small><span class="nev"><i class="'+(e.typ==="Aktualizacja"?"u":"n")+'">'+esc(e.typ)+'</i>'+esc([v,nwDay(e.date)].filter(Boolean).join(" · "))+'</span></span></a>'}
   var t=g.pl==="of"?"Oficjalna PL":[g.type||"",g.status?stText(g):""].filter(Boolean).join(" · ");if(g.lore||g.gamereader)t+=(t?" · ":"")+"Lektor";
@@ -2550,7 +2553,7 @@ function showSteam(){if(!onSteam)STEAM.fresh=null;enterView("steam","Twoje gry z
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;var id=t.id;
   if(id==="steambtn"){e.stopPropagation();$("umenu").className="umenu";if(!me()){try{localStorage.setItem("steam.tip","1")}catch(e2){}goView(STHASH);return}if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
   if(id==="usteam"){$("umenu").className="umenu";if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
-  if(id==="steamtipgo"){try{localStorage.setItem("steam.tip","1")}catch(e2){}steamUI();if(!me()){openModal(loginHtml())}else steamConnect();return}
+  if(id==="steamtipgo"){try{localStorage.setItem("steam.tip","1")}catch(e2){}stZd("st_klik");steamUI();if(!me()){try{localStorage.setItem("rej.z",String(Date.now()));localStorage.setItem("rej.s","st")}catch(e4){}openModal(loginHtml())}else steamConnect();return}
   if(id==="steamtipno"){try{localStorage.setItem("steam.tip","1")}catch(e2){}steamUI();return}
   if(id==="stconnect"){steamConnect();return}
   if(id==="stlogin"){openModal(loginHtml());return}
@@ -3259,8 +3262,8 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   // (2.12) zachęta do konta w „Bezpieczeństwie pliku” – ile otwarć (niezalogowani), kliknięć i nowych kont
   if(PUL.zd){var ZS=function(n,d){var o=PUL.zd[n]||{},r=0;Object.keys(o).forEach(function(k){if(!d||k===d)r+=+o[k]||0});return r};
     h+='<div class="pubar"><i class=ik-shield></i> <b>Zachęta w „Bezpieczeństwie pliku”</b> <span>(od 2 grudnia)</span>: otwarć <b>'+pulN(ZS("tz_otw"))+'</b> → kliknięć „Załóż konto” <b>'+pulN(ZS("tz_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("tz_rej"))+'</b> <span>· dziś: '+ZS("tz_otw",dzis)+' → '+ZS("tz_klik",dzis)+' → '+ZS("tz_rej",dzis)+'</span></div>';
-    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” pod listą spolszczeń</b> <span>(od 3 grudnia; pierwsze 25 pokazań to stara ramka po „Pobierz”)</span>: pokazań <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>';
-    h+='<div class="pubar"><i class=ik-pad></i> <b>Podpowiedź „Twoje gry ze Steam”</b> <span>(od 3 grudnia, wszystkie strony)</span>: zobaczyło <b>'+pulN(ZS("st_pok"))+'</b> → kliknięć <b>'+pulN(ZS("st_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("st_rej"))+'</b> <span>· dziś: '+ZS("st_pok",dzis)+' → '+ZS("st_klik",dzis)+' → '+ZS("st_rej",dzis)+'</span></div>'}
+    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” pod listą spolszczeń</b> <span>(od 3 grudnia; od 4 grudnia liczone osoby, wcześniej każde pokazanie)</span>: zobaczyło <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>';
+    h+='<div class="pubar"><i class=ik-pad></i> <b>Podpowiedź „Twoje gry ze Steam”</b> <span>(od 3 grudnia; strona główna liczona od 4 grudnia)</span>: zobaczyło <b>'+pulN(ZS("st_pok"))+'</b> → kliknięć <b>'+pulN(ZS("st_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("st_rej"))+'</b> <span>· dziś: '+ZS("st_pok",dzis)+' → '+ZS("st_klik",dzis)+' → '+ZS("st_rej",dzis)+'</span></div>'}
   // dziś + mapa godzin
   var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
   var T=PUL.teraz,tn=T?+T.razem||0:null,
@@ -3555,7 +3558,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=3" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/licznik.js?v=4" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

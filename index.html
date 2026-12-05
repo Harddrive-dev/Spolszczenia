@@ -1349,10 +1349,10 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     // odświeżenie strony przewiniętej w dół: przeglądarka wraca do miejsca dopiero po chwili (2 klatki widać było górę strony) – ustawiamy je od razu
     var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],sy=+sessionStorage.getItem("home.sy");if(nv&&nv.type==="reload"&&sy>0)window.scrollTo(0,sy)}catch(x){}})();
 // (5.12) profil (#/profil…): zapamiętany wygląd od razu na ekranie – po odświeżeniu strona nie jest przez chwilę pusta; skrypt potem rysuje go z aktualnymi danymi
-(function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0||/\/wiadomosci/.test(hs))return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview"),hv=document.getElementById("homeview");
+(function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0)return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview"),hv=document.getElementById("homeview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   var x=c&&c[hs];if(!x||!v||!hv||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
-  hv.style.display="none";document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()}}catch(e){}})();
+  hv.style.display="none";document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()};var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();
 // widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
 (function(){try{if(location.hash!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
@@ -3266,7 +3266,7 @@ function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.in
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
 var PSNT=null;
-function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||PRF.sub==="wiadomosci"||!v||typeof v.__h!=="string"||hs.indexOf("#/profil")!==0)return;
+function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now()};
   var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(6).forEach(function(k){delete c[k]});localStorage.setItem("prof.snap",JSON.stringify(c))}catch(e){}}
@@ -3275,7 +3275,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
   else if(key){var po=pfoGet(key);if(po){PRF.data=po;PRF.zn=znS(po.id)}}
   // zakładki z pamięci od razu (nie czekamy na odpowiedź bazy o profilu)
   if(PRF.data){if(PRF.sub==="wpisy"||!PRF.sub){var kc0=pkcGet(PRF.data.id);if(kc0)PRF.kom=kc0}
-    if(PRF.sub==="wiadomosci"&&PRF.data.wlasny){var wc0=wmC();if(!wc0&&!me()&&authTok())try{wc0=JSON.parse(localStorage.getItem("wm.c")||"null")}catch(e){}if(wc0){if(wc0.list)WM.list=wc0.list;var cv0=WM.z&&wc0.conv[WM.z];if(cv0){WM.msgs=cv0.msgs;WM.p=cv0.p;WM.st=cv0.st}}}}
+    if(PRF.sub==="wiadomosci"&&PRF.data.wlasny){var wc0=wmC();if(!wc0&&!me()&&authTok())try{wc0=JSON.parse(localStorage.getItem("wm.c")||"null")}catch(e){}if(wc0){if(wc0.list)WM.list=wc0.list;var cv0=WM.z&&wc0.conv[WM.z];if(cv0){WM.msgs=cv0.msgs;WM.p=cv0.p;WM.st=cv0.st;WM.rk=cv0.rk||{};WM.rkz=WM.z}}}}
   renderProf();
   if(!CM)return;var k=key;if(!k){/* (4.12) po odświeżeniu strony sesja wraca po chwili – czekamy do 3 s, inaczej profil zostawał na danych z pamięci */if(!me()&&authTok()){for(var cz=0;cz<30&&!me()&&t===PRF.t;cz++)await new Promise(function(r){setTimeout(r,100)});if(t!==PRF.t)return}if(!me())return;k=me().id}
   try{var r=await sb.rpc("profil",{p_klucz:k});if(r.error)throw r.error;if(t!==PRF.t)return;var dod0=PRF.data&&PRF.data.dod;PRF.data=r.data||false;if(PRF.data&&dod0&&!PRF.data.dod&&dod0)PRF.data.dod=dod0;
@@ -3310,7 +3310,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 // ====== ZNAJOMI (5.12) – zaproszenie → przyjęcie; lista widoczna tylko dla właściciela; znajomi piszą bez wymogu 2. poziomu ======
 // Zasady pilnuje baza (funkcje znajomi_*): 10 zaproszeń na dobę, po odrzuceniu 7 dni przerwy, blokada = koniec znajomości.
 var ZN={d:null,tab:null,err:false,busy:false};
-function znC(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("zn.c")||"null");return c&&u&&c.u===u.id?c.d:null}if(u)localStorage.setItem("zn.c",JSON.stringify({u:u.id,d:v}))}catch(e){}return null}
+function znC(v){var u=me()||jaId();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("zn.c")||"null");return c&&u&&c.u===u.id?c.d:null}if(u)localStorage.setItem("zn.c",JSON.stringify({u:u.id,d:v}))}catch(e){}return null}
 async function znLoad(){if(!me())return;try{var r=await sb.rpc("znajomi_lista");if(r.error)throw r.error;ZN.d=r.data||{znajomi:[],otrzymane:[],wyslane:[]};ZN.err=false;znC(ZN.d);ZNN=(ZN.d.otrzymane||[]).length;hdrC("zn",ZNN);powUI()}
   catch(e){if(!ZN.d)ZN.err=true}if(onProf&&PRF.sub==="znajomi")renderProf()}
 function znS(id,v){var u=jaId();try{var c=JSON.parse(localStorage.getItem("zn.s")||"null");if(!c||!u||c.u!==u.id)c={u:u?u.id:null,m:{}};if(v===undefined)return c.m[id]||null;c.m[id]=v;localStorage.setItem("zn.s",JSON.stringify(c))}catch(e){}return null}
@@ -3444,7 +3444,7 @@ function rkHtml(id){var x=(WM.rk&&WM.rk[id])||{},t=x.i&&x.m&&x.i===x.m?x.i+" 2":
   return '<span class="rkw">'+(t?'<button type="button" class="rkp'+(x.m?' moja':'')+'" data-rk="'+id+'" title="'+(x.m?'Zmień albo zabierz swoją reakcję':'Dodaj reakcję')+'">'+esc(t)+'</button>':'')+'<button type="button" class="rkb" data-rk="'+id+'" title="Dodaj reakcję" aria-label="Dodaj reakcję">'+RK_IK+'</button></span>'}
 // (5.12) reakcje z pamięci od razu (razem z rozmową), w tle sprawdzane w bazie
 function rkPam(z){var c=wmC();return (c&&c.conv&&c.conv[z]&&c.conv[z].rk)||null}
-function rkZapisz(z,o){var u=me();if(!u)return;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(c&&c.uid===u.id&&c.conv&&c.conv[z]){c.conv[z].rk=o;localStorage.setItem("wm.c",JSON.stringify(c))}}catch(e){}}
+function rkZapisz(z,o){var u=me()||jaId();if(!u)return;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(c&&c.uid===u.id&&c.conv&&c.conv[z]){c.conv[z].rk=o;localStorage.setItem("wm.c",JSON.stringify(c))}}catch(e){}}
 function rkLoad(z){if(!sb||!z)return;if(!WM.rk||WM.rkz!==z){WM.rk=rkPam(z)||{};WM.rkz=z}
   sb.rpc("rozmowa_reakcje",{p_z:z}).then(function(r){if(r.error||z!==WM.z)return;var o={};(r.data||[]).forEach(function(x){o[x.wiad]={m:x.moja||"",i:x.ich||""}});rkZapisz(z,o);
   if(JSON.stringify(o)!==JSON.stringify(WM.rk||{})){WM.rk=o;wmRys()}},function(){})}
@@ -3455,7 +3455,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   var w=t.closest(".rkw"),mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
   var id2=t.getAttribute("data-rk"),moja=((WM.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
   p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p)});
-function wmRys(){if(!(onProf&&PRF.sub==="wiadomosci"&&PRF.data))return;var l=$("wmlist"),c=$("wmchat");if(!l||!c){renderProf();return}
+function wmRys(){if(!(onProf&&PRF.sub==="wiadomosci"&&PRF.data))return;clearTimeout(PSNT);PSNT=setTimeout(profSnapSave,1500);var l=$("wmlist"),c=$("wmchat");if(!l||!c){renderProf();return}
   l.innerHTML='<h3><i class=ik-mail></i> Wiadomości</h3>'+wmZnHtml(PRF.data)+wmListHtml(PRF.data);wmZnUI();var m=$("wmmsgs"),dol=!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,foc=document.activeElement&&document.activeElement.id==="wmtxt";
   if(m&&WM.z){var sc=m.scrollTop;m.innerHTML=wmMsgsHtml();m.scrollTop=dol?m.scrollHeight:sc}else c.innerHTML=wmChatHtml(PRF.data);
   if(!$("wmtxt")&&WM.z&&WM.st&&WM.st.moge){c.innerHTML=wmChatHtml(PRF.data);wmPo()}if(foc&&$("wmtxt"))$("wmtxt").focus()}
@@ -3473,7 +3473,7 @@ async function wmLoad(pelne){if(!CM||!me())return;var z=WM.z,t=PRF.t;if(pelne){W
       if(!res[0].error){var nowe=(res[0].data||[]).slice().reverse();if(pelne||!WM.msgs||!WM.more)WM.msgs=nowe;else{var ost=WM.msgs.filter(function(m){return m.id<nowe[0].id});WM.msgs=ost.concat(nowe)}if(pelne)WM.more=(res[0].data||[]).length>=50}
       if(pelne){if(!res[1].error)WM.p=res[1].data||{nick:"Usunięte konto"};if(!res[2].error)WM.st=res[2].data}
       var nr=(WM.list||[]).filter(function(r){return r.z_kim===z&&r.nowe}).length;if(nr){await sb.rpc("przeczytaj_rozmowe",{p_z:z});(WM.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0});loadMsgN()}
-      wmC({z:z,msgs:WM.msgs,p:WM.p,st:WM.st})}
+      wmC({z:z,msgs:WM.msgs,p:WM.p,st:WM.st,rk:WM.rkz===z?WM.rk:undefined})}
     wmC({list:WM.list})
   }catch(e){}
   if(pelne)renderProf();else wmRys()}

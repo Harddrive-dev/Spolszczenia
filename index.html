@@ -820,6 +820,10 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 #news .ngrid,#nwview .ngrid{grid-auto-rows:1fr}#news .fvc,#nwview .fvc{display:flex}
 #news .fvc>.ncard,#nwview .fvc>.ncard{flex:1;min-width:0;box-sizing:border-box;padding-right:34px}
 #nwview .fvc>.ncard{min-height:108px}
+/* (5.12) większe okładki w większych kafelkach: ulubione, gry ze Steam, Nowości (główna i #/nowosci) */
+.fvc>.ncard .thumb,.fvc>.ncard .thw .thumb{width:58px;height:87px;flex:0 0 58px;border-radius:7px}
+.fvc>.ncard .thw{flex:0 0 58px;height:87px}
+.fvc>.ncard{gap:12px}
 @media (max-width:560px){#news .ngrid>.fvc:nth-child(n+5){display:none}} /* telefon: na stronie głównej 4 nowości, jak dotąd */
 .fwh{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line);background:none;color:#e0566b;cursor:pointer;padding:0;transition:border-color .15s,color .15s,background .15s,transform .15s}
 .fwh svg{width:20px;height:20px;fill:currentColor}.fwh.off{color:var(--muted)}.fwh.off svg{fill:none}

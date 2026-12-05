@@ -22,3 +22,32 @@
 })();
 // 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął
 (function(){try{if(localStorage.getItem("steam.tip")||location.pathname==="/"||location.pathname==="/index.html")return;var s=document.createElement("script");s.src="/steamtip.js?v=3";s.defer=true;document.head.appendChild(s)}catch(e){}})();
+// 4) (5.12) Tawerna w pasku u góry: liczba nowych wpisów od ostatniej wizyty w Tawernie („Tawerna 3”) + jeden błysk przycisku na wizytę.
+//    Najpierw liczba z pamięci (tw.nw), baza w tle najwyżej co 3 min (samo „ile”, zapytanie HEAD – bez treści). Błąd = nic nie zmieniamy.
+//    Kto nie był jeszcze w Tawernie – liczymy wpisy z ostatnich 7 dni. Wejście do Tawerny zeruje licznik (tw.byl).
+(function(){try{
+  var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",teraz=Date.now(),ls=localStorage;
+  function get(k){try{return JSON.parse(ls.getItem(k))}catch(e){return null}}
+  function set(k,v){try{ls.setItem(k,JSON.stringify(v))}catch(e){}}
+  if(location.pathname.indexOf("/tawerna")===0){var byl=function(){var t=Date.now();set("tw.byl",t);set("tw.nw",{n:0,t:t,od:t})};byl();addEventListener("pagehide",byl);return}
+  var st=document.createElement("style");
+  st.textContent='.btn.twnav{position:relative;overflow:hidden;flex-shrink:0}.twnw{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--accent);color:var(--onacc,#fff);font-size:11px;font-weight:800;line-height:18px;text-align:center;vertical-align:1px;box-sizing:border-box}'+
+    '.btn.twbl::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:twbl 1.1s ease-out 1;pointer-events:none}'+
+    '.btn.twbl{animation:twbg 1.6s ease-out 1}@keyframes twbl{to{left:120%}}@keyframes twbg{0%,100%{box-shadow:0 0 0 0 transparent}35%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent);color:var(--accent)}}'+
+    '@media (prefers-reduced-motion:reduce){.btn.twbl,.btn.twbl::after{animation:none}}';
+  document.head.appendChild(st);
+  function linki(){return [].slice.call(document.querySelectorAll('.btns a.btn[href="/tawerna/"]'))}
+  function maluj(n){linki().forEach(function(a){a.classList.add("twnav");var b=a.querySelector(".twnw"),t=n>9?"9+":String(n);
+    if(n>0){if(!b){b=document.createElement("span");b.className="twnw";a.appendChild(b)}if(b.textContent!==t)b.textContent=t;a.title=n+" "+(n===1?"nowy wpis":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"nowe wpisy":"nowych wpisów")+" w Tawernie od Twojej ostatniej wizyty"}
+    else if(b){b.remove();a.removeAttribute("title")}})}
+  var od=+get("tw.byl")||teraz-7*864e5,c=get("tw.nw");
+  if(c&&c.od===od)maluj(+c.n||0);
+  if(!c||c.od!==od||teraz-(+c.t||0)>18e4){
+    var ja=get("ja.c"),q="?select=id&created_at=gt."+encodeURIComponent(new Date(od).toISOString())+(ja&&/^[0-9a-f-]{36}$/.test(ja.id||"")?"&user_id=neq."+ja.id:"");
+    fetch(U+q,{method:"HEAD",headers:{apikey:K,Authorization:"Bearer "+K,Prefer:"count=exact"}}).then(function(r){
+      var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}
+  // błysk – raz na wizytę (kartę przeglądarki), chwilę po wejściu
+  var bl=null;try{bl=sessionStorage.getItem("tw.blysk")}catch(e){}
+  if(!bl){try{sessionStorage.setItem("tw.blysk","1")}catch(e){}
+    setTimeout(function(){linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1800)})},1200)}
+}catch(e){}})();

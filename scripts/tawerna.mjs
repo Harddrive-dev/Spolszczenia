@@ -38,7 +38,7 @@ const badge=x=>x.rola==="admin"?'<span class="modb">Admin</span>':x.rola==="mod"
 const tx=s=>esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g,u=>'<a href="'+u+'" target="_blank" rel="noopener nofollow ugc">'+u+'</a>');
 const dataPl=iso=>new Date(iso).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long",year:"numeric"});
 const krotko=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s};
-const btns=()=>'<div class="btns"><a class="btn pri" href="/#katalog">Katalog gier</a><a class="btn on" href="/tawerna/">Tawerna</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+'</div>';
+const btns=()=>'<div class="btns"><a class="btn" href="/#katalog">Katalog gier</a><a class="btn pri on" href="/tawerna/">Tawerna</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+'</div>';
 
 function page({title,desc,url,main,image,ld,w,robots}){
   return '<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+

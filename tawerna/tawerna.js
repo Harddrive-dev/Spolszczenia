@@ -766,14 +766,20 @@ function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=
 // ---------- edycja / usuwanie / rozwiązanie / przypięcie / zgłoszenie ----------
 function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id});if(!x)return;var el=document.querySelector('[data-tx="'+(kind==="w"?"w":"o"+id)+'"]');if(!el)return;
   var h=kind==="w"?document.querySelector('[data-tx="t"]'):null;
-  el.innerHTML=(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+'<textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><p class="twerr" hidden></p><div class="twrow" style="justify-content:flex-end;margin-top:8px"><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
-  el.style.whiteSpace="normal";if(h)h.style.display="none";el.querySelector("textarea").focus()}
+  // (5.12) przy edycji wpisu (z tytułem) można też zmienić rodzaj – np. Dyskusja → Zapowiedzi
+  var rzr=h?'<div class="twrow twedrz" role="radiogroup" aria-label="Rodzaj wpisu" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(x.rodzaj===k?" on":"")+'" role="radio" aria-checked="'+(x.rodzaj===k)+'" data-edrz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'';
+  el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+'<textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><p class="twerr" hidden></p><div class="twrow" style="justify-content:flex-end;margin-top:8px"><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
+  el.style.whiteSpace="normal";if(h)h.style.display="none";
+  el.onclick=function(ev){var r=ev.target.closest&&ev.target.closest("[data-edrz]");if(!r)return;el.querySelectorAll("[data-edrz]").forEach(function(q){var on=q===r;q.classList.toggle("on",on);q.setAttribute("aria-checked",on)})};
+  el.querySelector("textarea").focus()}
 function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-id"),el=b.closest("[data-tx]"),ta=el.querySelector("textarea"),ti=el.querySelector("input"),e=el.querySelector(".twerr");
-  var upd={tresc:ta.value.trim()};if(ti){upd.tytul=ti.value.trim();if(upd.tytul.length<3){e.textContent="Tytuł musi mieć co najmniej 3 znaki.";e.hidden=false;return}}
+  var upd={tresc:ta.value.trim()},rzb=el.querySelector("[data-edrz].on"),rzOld=kind==="w"&&S.wpis?S.wpis.rodzaj:null;if(rzb&&RZ[rzb.getAttribute("data-edrz")])upd.rodzaj=rzb.getAttribute("data-edrz");
+  if(ti){upd.tytul=ti.value.trim();if(upd.tytul.length<3){e.textContent="Tytuł musi mieć co najmniej 3 znaki.";e.hidden=false;return}}
   else if(!upd.tresc){e.textContent="Odpowiedź nie może być pusta.";e.hidden=false;return}
   b.disabled=true;b.textContent="Zapisuję…";
   sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").update(upd).eq("id",id).select().single().then(function(r){if(r.error)throw r.error;
-    if(kind==="w"){S.wpis=r.data;document.title=r.data.tytul+" – Tawerna – GryPoPolsku.pl";history.replaceState({tw:1},"",wUrl(r.data))}else{var i=S.odp.findIndex(function(o){return o.id===id});if(i>=0)S.odp[i]=r.data}
+    if(kind==="w"){S.wpis=r.data;document.title=r.data.tytul+" – Tawerna – GryPoPolsku.pl";history.replaceState({tw:1},"",wUrl(r.data));
+      if(upd.rodzaj&&upd.rodzaj!==rzOld)try{sb.functions.invoke("tawerna-discord",{body:{popraw:id}}).catch(function(){})}catch(z){}}   // nowy rodzaj także na Discordzieelse{var i=S.odp.findIndex(function(o){return o.id===id});if(i>=0)S.odp[i]=r.data}
     drawThread();toast("Zapisano zmiany.")}).catch(function(x){b.disabled=false;b.textContent="Zapisz";e.textContent="Nie udało się zapisać: "+plErr(x);e.hidden=false})}
 function delOne(kind,id){dialog(kind==="w"?"Usunąć ten wpis?":"Usunąć tę odpowiedź?",kind==="w"?"Razem z wpisem znikną wszystkie odpowiedzi. Tego nie da się cofnąć.":"Tego nie da się cofnąć.",{ok:"Usuń"}).then(function(ok){if(!ok)return;
   sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id).then(function(r){if(r.error)throw r.error;

@@ -1170,6 +1170,15 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-]{background:var(--accent)}
 <div id="favview" style="display:none"></div>
 <div id="kontoview" style="display:none"></div>
 <div id="profview" style="display:none"></div>
+<script>/* (5.12) profil (#/profil…): zapamiętany wygląd od razu na ekranie – wstawiany tuż za #profview, ZANIM przeglądarka pobierze supabase.js
+   (wcześniej przez 1 klatkę było widać pustą stronę ze stopką). Dopóki katalog się nie wczyta, profil nie jest przerysowywany (window.__PSNON),
+   bo bez katalogu brakowało „Teraz gram w”, ulubionych itd. – strona skakała. Po 4 s rysujemy i tak. */
+(function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0)return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview");
+  for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
+  var x=c&&c[hs];if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
+  document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()};window.__PSNON=1;if(x.sd&&!document.getElementById("pfsideg"))v.insertAdjacentHTML("beforebegin",x.sd); /* panel konta z lewej też od razu */
+  setTimeout(function(){if(window.__PSNON){window.__PSNON=0;try{if(onProf)renderProf()}catch(e){}}},4000);
+  var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();</script>
 <datalist id="gl_mod"></datalist><datalist id="al_mod"></datalist>
 <div id="addview" style="display:none"><a class="vback" href="#/">← Wróć do katalogu</a>
 <div class="panel open" id="modadd" style="display:none"></div>
@@ -1348,11 +1357,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     if(sn.sel)["fp","fs","fg","ft"].forEach(function(id){var e=document.getElementById(id);if(e&&typeof sn.sel[id]==="string"&&!e.options.length)e.innerHTML=sn.sel[id]}); // listy filtrów od razu z nazwami (skrypt i tak wypełnia je potem od nowa)
     // odświeżenie strony przewiniętej w dół: przeglądarka wraca do miejsca dopiero po chwili (2 klatki widać było górę strony) – ustawiamy je od razu
     var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],sy=+sessionStorage.getItem("home.sy");if(nv&&nv.type==="reload"&&sy>0)window.scrollTo(0,sy)}catch(x){}})();
-// (5.12) profil (#/profil…): zapamiętany wygląd od razu na ekranie – po odświeżeniu strona nie jest przez chwilę pusta; skrypt potem rysuje go z aktualnymi danymi
-(function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0)return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview"),hv=document.getElementById("homeview");
-  for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
-  var x=c&&c[hs];if(!x||!v||!hv||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
-  hv.style.display="none";document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()};var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();
+if(window.__PSNON){var hv0=document.getElementById("homeview");if(hv0)hv0.style.display="none"}
 // widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
 (function(){try{if(location.hash!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
@@ -2730,6 +2735,7 @@ function steamUI(){
   try{if(me()&&STEAM.st==="linked"){if(STEAM.seenOk&&KAT_PEL&&items.length&&!early)localStorage.setItem("steam.c",JSON.stringify({n:cnt,u:un,uid:me().id,t:Date.now()}))}else if(STEAM.st==="none"||(!me()&&!authTok()))localStorage.removeItem("steam.c")}catch(e){}
   $("steamlbl").textContent=lbl;var sn=$("steamn");sn.textContent=cnt;sn.style.display=cnt?"":"none";
   var su=$("steamu");su.textContent=un>99?"99+":String(un);su.style.display=un?"":"none";
+  if($("pfsideg"))setTimeout(sideUI,0);
   b.title=lbl+(cnt?" ("+cnt+")":"")+(un?" – "+un+" "+(un===1?"nowość":(un%10>=2&&un%10<=4&&(un%100<10||un%100>=20)?"nowości":"nowości"))+" do Twoich gier":"");b.setAttribute("aria-label",b.title);
   var us=$("usteam");if(us){us.style.display=me()&&show?"":"none";us.innerHTML=(STEAM.st==="linked"||early)?"<i class=ik-pad></i> Moje gry ze Steam"+(cnt?" ("+cnt+")":"")+(un?" · "+un+" nowe":""):"<i class=ik-pad></i> Połącz konto Steam"}
   var tip=$("steamtip"),seen="1";try{seen=localStorage.getItem("steam.tip")||""}catch(e){}
@@ -2892,6 +2898,7 @@ function favUI(){if(WYB&&$("wybl"))wybRys();var u=me(),n=0,un=0;if(u&&FAV.ok){n=
   if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.st==="linked"&&STEAM.row&&STEAM.list&&STEAM.list.length&&items.length){var sg0=$("stgrid");htmlGuard(sg0); /* nie czyścimy zapamiętanej listy, zanim przyjdą dane */if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
   [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk],.fwh[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
   var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="bd">'+un+' nowe</span>':'')}
+  if(typeof sideUI==="function"&&$("pfsideg"))sideUI();
   try{if(u&&FAV.ok&&!FAV.err){localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}
   document.querySelectorAll(".hrt[data-fk]").forEach(function(h){var on=isFav(h.getAttribute("data-fk")),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.title=t;h.setAttribute("aria-label",t)});
   showSubCount();
@@ -3101,6 +3108,7 @@ function pfRanga(d){if(d&&d.rola==="dev")return "DEV"+(d.ranga&&d.ranga!=="DEV"?
   return d&&d.ranga?String(d.ranga).toUpperCase():(d&&PF_RANGA[d.rola])||""}
 function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez „← Wróć do katalogu” na profilach – do katalogu prowadzi „Katalog gier” w pasku u góry
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
+  if(window.__PSNON){if(!items.length||!PRF.data)return;window.__PSNON=0} // (5.12) na ekranie jest migawka – czekamy na katalog i dane, żeby nie rysować profilu „bez połowy” (skakało)
   if(!PRF.key&&!PRF.data){if(authWait()||(me()&&!PRF.err)){v.innerHTML=hd+'<div class="pfc"><p class="msg"><span class="spn"></span>Wczytywanie profilu…</p></div>';return}
     if(!me()){v.innerHTML=hd+'<div class="pfc"><h2 style="margin:4px 0 6px"><i class=ik-user></i> Mój profil</h2><p class="msg dsub">Zaloguj się, aby zobaczyć swój poziom, punkty i statystyki.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p></div>';return}}
   if(PRF.err){v.innerHTML=hd+'<div class="pfc"><p class="msg err">Nie udało się wczytać profilu. Spróbuj odświeżyć stronę.</p></div>';return}
@@ -3155,9 +3163,13 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   var on=onProf?(PRF.sub==="wiadomosci"?"umsg":PRF.sub==="znajomi"?"uznaj":"uprof"):onFav?"ufav":onSteam?"usteam":onKonto?"ukonto":"umodt";
   // pozycje (tekst + adres) zapamiętane w przeglądarce („side.h”): zaraz po odświeżeniu strony panel jest od razu, zanim wróci sesja
   var L=[];
-  if(u){["uprof","umsg","uznaj","ufav","usteam","umodt","ukonto","ulogout"].forEach(function(id){var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return;
+  if(u){var sc0=null;try{sc0=JSON.parse(localStorage.getItem("side.h")||"null")}catch(e0){}if(!(sc0&&sc0.u===u.id&&sc0.l))sc0=null;
+    // (5.12) „Moje ulubione (13)” i „Moje gry ze Steam (78)” – dopóki liczby nie są policzone (katalog, ulubione, Steam), zostaje pozycja z pamięci; wcześniej znikała liczba albo cała pozycja
+    var rdy={ufav:!!(FAV.ok&&items.length),usteam:STEAM.st!==null&&(STEAM.st!=="linked"||!!(items.length&&STEAM.seenOk&&KAT_PEL))},wszystko=rdy.ufav&&rdy.usteam;
+    ["uprof","umsg","uznaj","ufav","usteam","umodt","ukonto","ulogout"].forEach(function(id){if(rdy[id]===false&&sc0){var ce=sc0.l.filter(function(x){return x[0]===id})[0];if(ce){L.push(ce);return}}
+      var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return;
       L.push([id,e.innerHTML.replace(/\sid="[^"]*"/g,""),{uprof:PHASH,umsg:PHASH+"/"+u.id+"/wiadomosci",uznaj:PHASH+"/"+u.id+"/znajomi",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id]||""])});
-    try{localStorage.setItem("side.h",JSON.stringify({u:u.id,l:L}))}catch(e1){}}
+    if(wszystko)try{localStorage.setItem("side.h",JSON.stringify({u:u.id,l:L}))}catch(e1){}}
   else{try{var sc=JSON.parse(localStorage.getItem("side.h")||"null");if(sc&&sc.l)L=sc.l}catch(e2){}if(!L.length){n.style.display="none";return}}
   // pozycje z adresem są prawdziwymi odnośnikami – działa prawy przycisk → „Otwórz w nowej karcie”, środkowy przycisk i Ctrl+klik
   var h=L.map(function(x){return x[2]?'<a class="pfsb'+(on===x[0]?" on":"")+'" href="'+esc(x[2])+'" data-um="'+x[0]+'">'+x[1]+'</a>':'<button type="button" class="pfsb'+(on===x[0]?" on":"")+'" data-um="'+x[0]+'">'+x[1]+'</button>'}).join("");
@@ -3266,9 +3278,9 @@ function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.in
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
 var PSNT=null;
-function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
+function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0||!items.length||window.__PSNON)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
-  var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now()};
+  var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(6).forEach(function(k){delete c[k]});localStorage.setItem("prof.snap",JSON.stringify(c))}catch(e){}}
 async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
@@ -3556,11 +3568,13 @@ function pfOmJest(d){var o=pfDod(d).omnie;return !!(o&&(o.opis||(o.platformy||[]
 function pfPlA(){return [].slice.call(document.querySelectorAll("footer .fpl a"))}
 function pfPlUrl(p){var a=pfPlA(),x=String(p).toLowerCase();for(var i=0;i<a.length;i++)if(a[i].textContent.trim().toLowerCase()===x)return a[i].getAttribute("href");return ""}
 function pfPlLista(){var a=pfPlA().map(function(x){return x.textContent.trim()});return a.length?a:["PC","PSP","PS2","PSX","Switch","NDS","GBA"]}
+function pfGraC(k,v){try{var c=JSON.parse(localStorage.getItem("pfg.c")||"null")||{};if(v===undefined)return c[k]||null;if(c[k]&&c[k].g===v.g&&c[k].i===v.i)return;c[k]=v;var ks=Object.keys(c);if(ks.length>60)delete c[ks[0]];localStorage.setItem("pfg.c",JSON.stringify(c))}catch(e){}return null}
 function pfOmnie(d){var o=pfDod(d).omnie,h="";
   if(!pfOmJest(d))return d.wlasny?'<p class="pfom0"><button type="button" class="pfomb" id="pfomed2">+ Napisz coś o sobie</button></p>':"";
   if(o.opis)h+='<p class="pfbio">'+esc(o.opis)+'</p>';
   var r="";(o.platformy||[]).forEach(function(p){var u=pfPlUrl(p);r+=u?'<a class="pfpl" href="'+esc(u)+'" title="Spolszczenia na '+esc(p)+'">'+esc(p)+'</a>':'<span class="pfpl">'+esc(p)+'</span>'});
-  var g=o.gra&&gameByKey(o.gra);if(g)r+='<a class="pfgra" href="/gra/'+encodeURIComponent(keyOf(g))+'/">'+(imgOk(g.img)?'<img alt="" loading="lazy" src="'+esc(g.img)+'" onerror="this.remove()">':'')+'<span>Teraz gram w: <b>'+esc(g.game)+'</b></span></a>';
+  var g=o.gra&&gameByKey(o.gra),gc=null;if(g){gc={g:g.game,i:imgOk(g.img)?g.img:""};pfGraC(o.gra,gc)}else if(o.gra&&!items.length)gc=pfGraC(o.gra); // (5.12) bez katalogu – nazwa i okładka z pamięci, „Teraz gram w” nie znika na chwilę
+  if(gc)r+='<a class="pfgra" href="/gra/'+encodeURIComponent(o.gra)+'/">'+(gc.i?'<img alt="" loading="lazy" src="'+esc(gc.i)+'" onerror="this.remove()">':'')+'<span>Teraz gram w: <b>'+esc(gc.g)+'</b></span></a>';
   if(r)h+='<div class="pfomr">'+r+'</div>';
   var l="";if(o.steam)l+='<a class="pflk" href="'+esc(safe(o.steam))+'" target="_blank" rel="noopener nofollow">Steam ↗</a>';
   if(o.youtube)l+='<a class="pflk" href="'+esc(safe(o.youtube))+'" target="_blank" rel="noopener nofollow">YouTube ↗</a>';
@@ -4093,6 +4107,7 @@ function mergeApproved(rows){
 // Jeśli świeża różni się od zapamiętanej, rysujemy katalog jeszcze raz i zapamiętujemy nową wersję.
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
 function katUse(d){
+  KAT_PEL=false; // (5.12) nowy katalog bez zatwierdzonych zmian – „nowe” przy Steamie liczymy dopiero po approved_changes (przy drugim wczytaniu katalogu migało „2”)
   d.forEach(function(g){if(g.status==="W toku")g.status="Beta"});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
   try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList();if(onPul&&PUL.baza)renderPul()}catch(e){}
   if(CM)Promise.all([sb.rpc("approved_changes"),fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]).then(function(a){var r=a[0],kt=a[1];JSON_T=(kt&&Date.parse(kt.t))||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);katPel()})}

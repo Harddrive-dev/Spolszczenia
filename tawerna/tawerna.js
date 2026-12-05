@@ -24,8 +24,8 @@ function plErr(e){var m=String(e&&(e.message||e)||"");
   if(/row-level security|permission denied/i.test(m))return "Nie masz do tego uprawnień.";
   return m||"Coś poszło nie tak."}
 
-var RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja"};
-var RZD={pomoc:"Coś nie działa, potrzebujesz pomocy",blad:"Literówka, zły tekst, brak polskich liter",poradnik:"Jak zainstalować, ustawić, obejść problem",zrzuty:"Pokaż grę po polsku",dyskusja:"Pogadajmy o grze lub spolszczeniu"};
+var RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi"};
+var RZD={pomoc:"Coś nie działa, potrzebujesz pomocy",blad:"Literówka, zły tekst, brak polskich liter",poradnik:"Jak zainstalować, ustawić, obejść problem",zrzuty:"Pokaż grę po polsku",dyskusja:"Pogadajmy o grze lub spolszczeniu",zapowiedzi:"Zwiastuny, premiery i newsy – także o grach, których jeszcze nie ma w katalogu"};
 var SORTS=[["gorace","Gorące"],["nowe","Nowe"],["najlepsze","Najlepsze"],["bez","Bez odpowiedzi"]];
 var IC={
   serce:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',

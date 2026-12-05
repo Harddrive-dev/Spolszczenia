@@ -79,7 +79,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 .twmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
 .twrz{border-radius:999px;padding:1px 10px;font-weight:700;font-size:12.5px;background:color-mix(in srgb,currentColor 15%,transparent)}
-.r-pomoc{color:var(--blue)}.r-blad{color:var(--accent)}.r-poradnik{color:var(--warn)}.r-zrzuty{color:var(--pur)}.r-dyskusja{color:var(--muted)}
+.r-pomoc{color:var(--blue)}.r-blad{color:var(--accent)}.r-poradnik{color:var(--warn)}.r-zrzuty{color:var(--pur)}.r-dyskusja{color:var(--muted)}.r-zapowiedzi{color:#2aa198}
 .twga{font-weight:600;color:var(--accent);text-decoration:none}.twga:hover{text-decoration:underline}
 .twok{margin-left:auto;border-radius:999px;padding:1px 10px;font-weight:700;font-size:12.5px;color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
 .twpinl{color:var(--warn);font-weight:700}

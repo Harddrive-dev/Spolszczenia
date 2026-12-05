@@ -1184,6 +1184,16 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
   document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()};window.__PSNON=1;if(x.sd&&!document.getElementById("pfsideg"))v.insertAdjacentHTML("beforebegin",x.sd); /* panel konta z lewej też od razu */
   setTimeout(function(){if(window.__PSNON){window.__PSNON=0;try{if(onProf)renderProf()}catch(e){}}},4000);
   var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();</script>
+<script>/* (5.12) Ulubione, Gry ze Steam, Ranking: zapamiętany wygląd całego widoku („view.snap”) od razu na ekranie, zanim przeglądarka pobierze supabase.js
+   (jak profil i strona główna). Przez pierwsze 4 s widok nie jest wstawiany drugi raz, jeśli nowa treść jest taka sama (bez mrugnięcia okładek). */
+(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview"},hs=location.hash,id=M[hs];if(!id)return;
+  var c=JSON.parse(localStorage.getItem("view.snap")||"null"),x=c&&c[hs],v=document.getElementById(id),tok=false;
+  for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
+  if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
+  var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();
+  if(d&&d.set)Object.defineProperty(v,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}});
+  document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__vs=1;setTimeout(function(){v.__vs=0},4000);
+  if(x.sd&&!document.getElementById("pfsideg"))v.insertAdjacentHTML("beforebegin",x.sd)}catch(e){}})();</script>
 <datalist id="gl_mod"></datalist><datalist id="al_mod"></datalist>
 <div id="addview" style="display:none"><a class="vback" href="#/">← Wróć do katalogu</a>
 <div class="panel open" id="modadd" style="display:none"></div>
@@ -1362,7 +1372,7 @@ var REPO="harddrive-dev/spolszczenia";
 // Komentarze (Supabase). Dopóki zostawisz "TWOJ…", komentarze są wyłączone.
 var SUPABASE_URL="https://qbozpokxgtspwdxvbevv.supabase.co";   // np. https://abcdxyz.supabase.co
 var SUPABASE_KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";  // klucz "anon" lub "publishable" (NIGDY service_role)
-var ADMIN_EMAIL="overek90@gmail.com";             // Twój e-mail moderatora (może usuwać każdy komentarz)
+// (5.12) bez e-maila admina w kodzie strony – admina rozpoznaje baza (my_role / numer konta), a do jej odpowiedzi rola jest z pamięci („ja.c”)
 var PROVIDERS=["discord","google"];   // włączone w Supabase (Authentication → Providers)
 // ========================
 // (4.12/5.12) migawka strony głównej („home.snap”) – teraz w osobnym skrypcie tuż przed <footer>, zanim przeglądarka pobierze supabase.js
@@ -1796,8 +1806,7 @@ function authWait(){return !!(CM&&!authReady&&authTok())}
 // Gdy sesja już się odtworzy, rysujemy widok jeszcze raz (dla niezalogowanych nie robi tego loadRole).
 function refreshView(){if(!CM)return;
   if(onAdd)renderAdd();else if(onSubs)renderSubs();else if(onMods)renderMods();else if(onNews)renderNews();else if(onSteam)renderSteam();else if(onFav)renderFav();else if(onKonto)renderKonto()}
-function emailIsOwner(){var u=me();return !!(u&&u.email&&ADMIN_EMAIL&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase())}
-function isMod(){return roleLoaded?(myRole==="mod"||myRole==="admin"):emailIsOwner()}
+function isMod(){return roleLoaded&&(myRole==="mod"||myRole==="admin")}
 // DEV – twórca spolszczeń: zielona odznaka + poprawianie tylko gier swojej grupy (grupy z funkcji my_groups)
 function isDev(){return roleLoaded&&myRole==="dev"}
 var myGrp=[];
@@ -1819,7 +1828,7 @@ function gName(g){var wz=wzBadge(g),a='<a class="g" href="/gra/'+esc(keyOf(g))+'
 function dodajZnaczki(){var m={};items.forEach(function(g){m[keyOf(g)]=g});
   document.querySelectorAll(".gcell > a.g,.gcell > .gnr").forEach(function(a){var k=decodeURIComponent(((a.matches("a")?a:a.querySelector("a.g")).getAttribute("href")||"").split("/")[2]||""),g=m[k];if(!g)return;var h=gName(g);if(h.indexOf("gname")<0)return;var t=document.createElement("div");t.innerHTML=h;a.replaceWith(t.firstChild)})}
 function fzOk(g,z){if(!z||!modWidok())return true;if(!mozeEdytowac(g))return false;var nz=!(g.zrzuty||[]).length,ni=!maInfo(g),nf=!ytId(g.yt);return z==="z"?nz:z==="i"?ni:z==="f"?nf:z==="zif"?(nz||ni||nf):(nz||ni)}
-function isAdmin(){return roleLoaded?myRole==="admin":emailIsOwner()}
+function isAdmin(){return roleLoaded&&myRole==="admin"}
 async function loadRole(){
   if(!CM||!me()){myRole=null;roleLoaded=false;return}
   // (5.12) rola, platformy opiekuna i grupy DEV-a od razu z pamięci („ja.c”) – przyciski edycji/moderacji są od pierwszego rysowania, baza sprawdza w tle
@@ -1835,7 +1844,7 @@ function roleUI(){
 // PROF.ok: null = jeszcze nie wczytano, false = brak tabeli lub błąd (wtedy nic nie pokazujemy i działa stary podpis).
 var PROF={ok:null,row:null,u:null},NICKASKED=false,CONFIRM=false;
 function profCache(){var u=me();try{var c=JSON.parse(localStorage.getItem("prof.c")||"null");if(u&&c&&c.u===u.id)return c}catch(e){}return null}
-function profSave(){var u=me();if(!u)return;try{localStorage.setItem("prof.c",JSON.stringify({u:u.id,n:(PROF.row&&PROF.row.nick)||""}))}catch(e){}}
+function profSave(){var u=me();if(!u)return;try{localStorage.setItem("prof.c",JSON.stringify({u:u.id,n:(PROF.row&&PROF.row.nick)||"",r:PROF.row?{nick:PROF.row.nick||null,nick_changed_at:PROF.row.nick_changed_at||null}:null}))}catch(e){}}
 async function loadProfile(){var u=me();if(!CM||!u)return;loadAv();if(PROF.u===u.id)return;PROF={ok:null,row:null,u:u.id};
   try{var r=await sb.from("profiles").select("nick,nick_changed_at,nick_prompted").maybeSingle();if(r.error)throw r.error;if(PROF.u!==u.id)return;PROF.ok=true;PROF.row=r.data||null;profSave()}
   catch(e){if(PROF.u!==u.id)return;PROF.ok=false;PROF.row=null}
@@ -2358,7 +2367,7 @@ async function openMods(){
   if(!CM||!isAdmin()||!onMods)return;var box=$("modsview");box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   try{var r=await sb.from("moderators").select("email,role,added_at,platformy").order("added_at",{ascending:true});if(r.error)throw r.error;
     box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg">Moderator widzi panel „Zgłoszenia", zatwierdza zgłoszenia i usuwa komentarze. Opiekun sekcji tylko poprawia wpisy i wgrywa zrzuty gier z wybranej platformy. Osoba musi logować się kontem z podanym adresem e-mail.</p>'+
-     r.data.map(function(m){var owner=m.email.toLowerCase()===String(ADMIN_EMAIL).toLowerCase();return '<div class="sub" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(m.email)+'</b>'+(m.role==="opiekun"?'<span class="opb" style="margin:0">Opiekun '+esc((m.platformy||[]).join("/")||"sekcji")+'</span>':m.role==="dev"?'<span class="devb" style="margin:0">DEV · '+esc((m.platformy||[]).join(", ")||"bez grupy")+'</span>':'<span class="modb" style="margin:0">'+(m.role==="admin"?"Administrator":"Moderator")+'</span>')+''+(owner?'<span class="cvmuted">właściciel</span>':'<button class="mini" data-modrm="'+esc(m.email)+'">Usuń</button>')+'</div>'}).join("")+
+     r.data.map(function(m){var owner=m.role==="admin";return '<div class="sub" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(m.email)+'</b>'+(m.role==="opiekun"?'<span class="opb" style="margin:0">Opiekun '+esc((m.platformy||[]).join("/")||"sekcji")+'</span>':m.role==="dev"?'<span class="devb" style="margin:0">DEV · '+esc((m.platformy||[]).join(", ")||"bez grupy")+'</span>':'<span class="modb" style="margin:0">'+(m.role==="admin"?"Administrator":"Moderator")+'</span>')+''+(owner?'<span class="cvmuted">właściciel</span>':'<button class="mini" data-modrm="'+esc(m.email)+'">Usuń</button>')+'</div>'}).join("")+
      '<h3 style="margin:16px 0 6px;font-size:16px">Dodaj moderatora</h3><div class="rpf"><label style="grid-column:1/-1">Adres e-mail konta<input id="mod_email" type="email" maxlength="200" placeholder="Zacznij pisać e-mail lub nazwę…" autocomplete="off"><div id="mod_sug" class="usug"></div></label><label>Rola<select id="mod_role"><option value="mod">Moderator</option><option value="opiekun">Opiekun sekcji (tylko wybrana platforma)</option><option value="dev">DEV – twórca spolszczeń (tylko gry swojej grupy)</option><option value="admin">Administrator (może dodawać innych)</option></select></label><label id="mod_platl" style="display:none">Platforma (fragment nazwy, np. PSP – obejmie „Sony PSP”)<input id="mod_plat" maxlength="40" placeholder="np. PSP"></label><p class="msg" id="mod_plath" style="grid-column:1/-1;display:none;margin:0">Opiekun może tylko poprawiać wpisy i wgrywać zrzuty gier z tej platformy. Nie widzi zgłoszeń, nie dodaje i nie usuwa gier ani cudzych komentarzy. Kilka platform: wpisz po przecinku.</p></div><p class="btns" style="justify-content:flex-start"><button class="btn on" id="mod_add" type="button">Dodaj</button></p><p class="msg" id="modmsg"></p>'
   }catch(e){$("modsview").innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg err">Nie udało się wczytać listy (czy uruchomiłeś moderatorzy.sql w Supabase?).</p>'}}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
@@ -2834,9 +2843,13 @@ function dysDay(t){var d=new Date(t),p=function(x){return x.getFullYear()+"-"+x.
   return p(d)===p(n)?"Dziś":p(d)===p(y)?"Wczoraj":d.getDate()+" "+MONTHS[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?" "+d.getFullYear():"")}
 // ====== OCENY SPOLSZCZEŃ (#/oceny): ostatnio ocenione (funkcja „oceny_ostatnie”) i najlepiej ocenione (średnie „oceny_wszystkie”) ======
 var OCV={tab:"new",rows:[],done:false,loading:false,err:false,built:false};
-async function ocvLoad(){if(!CM||OCV.loading||OCV.done)return;OCV.loading=true;renderOcList();
-  try{var r=await sb.rpc("oceny_ostatnie",{p_od:OCV.rows.length,p_ile:50});if(r.error||!r.data)OCV.err=true;else{OCV.rows=OCV.rows.concat(r.data);OCV.done=r.data.length<50}}catch(e){OCV.err=true}
-  OCV.loading=false;renderOcList()}
+// (5.12) pierwsza strona „Wszystkich ocen” od razu z pamięci („ocv.c”) – bez „Wczytuję oceny…”; baza w tle, przerysowanie tylko przy zmianie
+async function ocvLoad(){if(!CM||OCV.loading||OCV.done)return;
+  if(!OCV.rows.length&&!OCV.zp){try{var c=JSON.parse(localStorage.getItem("ocv.c")||"null");if(Array.isArray(c)&&c.length){OCV.rows=c;OCV.zp=1}}catch(e0){}}
+  var pierwsza=OCV.zp===1,przed=JSON.stringify(OCV.rows);OCV.loading=true;renderOcList();
+  try{var r=await sb.rpc("oceny_ostatnie",{p_od:pierwsza?0:OCV.rows.length,p_ile:50});if(r.error||!r.data){if(!OCV.rows.length)OCV.err=true}
+    else{if(pierwsza){OCV.rows=r.data;OCV.zp=2}else OCV.rows=OCV.rows.concat(r.data);OCV.done=r.data.length<50;if(OCV.rows.length<=50)try{localStorage.setItem("ocv.c",JSON.stringify(OCV.rows))}catch(e1){}}}catch(e){if(!OCV.rows.length)OCV.err=true}
+  OCV.loading=false;if(!pierwsza||JSON.stringify(OCV.rows)!==przed)renderOcList()}
 function ocPl(n){return n===1?"ocena":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"oceny":"ocen"}
 function renderOcList(){var box=$("oclist");if(!box)return;
   ["new","top"].forEach(function(t){var b=document.querySelector('[data-otab="'+t+'"]');if(b)b.classList.toggle("on",OCV.tab===t)});
@@ -2891,9 +2904,9 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
   try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){var t=document.createElement("div");d.set.call(t,String(h));if(d.get.call(t)===d.get.call(this))return;d.set.call(this,String(h))}})}catch(x){}}
 // migawki zapisujemy bez znaczków „nieprzeczytana nowość” – inaczej po odświeżeniu migały nowości, które były już przeczytane
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
-function snapPut(v,h){if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
+function snapPut(v,h){if(v.__vs&&/class="spn"/.test(h))return; /* (5.12) na ekranie jest zapamiętany widok – nie podmieniamy go na kręciołek */if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -3308,6 +3321,13 @@ function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.in
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
 var PSNT=null;
+// (5.12) zapis „view.snap” – gdy widok Ulubione / Gry ze Steam / Ranking jest gotowy (sesja, pełny katalog), po chwili spokoju; max 3 widoki
+var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview"};
+function viewSnapPlan(){clearTimeout(VSN_T);VSN_T=setTimeout(viewSnapSave,600)}
+function viewSnapSave(){try{var hs=location.hash,id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
+  var c=JSON.parse(localStorage.getItem("view.snap")||"null")||{},sd=$("pfsideg");c[hs]={h:v.innerHTML,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
+  var s=JSON.stringify(c);if(s.length<1500000)localStorage.setItem("view.snap",s)}catch(e){}}
+(function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();
 function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0||!items.length||window.__PSNON)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
@@ -3669,7 +3689,7 @@ function renderRank(){var v=$("rankview");if(!v)return;var tabs=[["all","Ogółe
   else{var out="";RK.rows.forEach(function(r,i){if(r.ja&&i>=50)out+='<div class="rkgap">⋯</div>';
       var md=r.miejsce<=3?vMed(r.miejsce-1):"#"+r.miejsce;
       out+='<a class="rkrow'+(r.ja?' ja':'')+(r.miejsce<=3?' top':'')+'" href="#/profil/'+esc(r.user_id)+'"><span class="rkm">'+md+'</span>'+wmAv(r.avatar,r.nick)+'<span class="rkn"><b>'+esc(r.nick||"Gracz")+'</b> <span class="ulv">Lv '+(+r.poziom||1)+'</span>'+'</span><span class="rkp"><b>'+(+r.punkty||0)+'</b> pkt</span></a>'});
-    h+='<div class="rklist">'+out+'</div>';if(!me())h+='<p class="msg" style="margin-top:12px">Zaloguj się, żeby zbierać punkty i zobaczyć swoje miejsce.</p>'}
+    h+='<div class="rklist">'+out+'</div>';if(!me()&&!authWait())h+='<p class="msg" style="margin-top:12px">Zaloguj się, żeby zbierać punkty i zobaczyć swoje miejsce.</p>'}
   v.innerHTML=h}
 // (5.12) ranking od razu z pamięci („rk.c”, osobno dla każdego okresu) – bez „Wczytywanie rankingu…”; baza w tle, przerysowanie tylko przy zmianie
 function rkC(o,v){try{var c=JSON.parse(localStorage.getItem("rk.c")||"null")||{};if(v===undefined)return c[o]||null;c[o]=v;localStorage.setItem("rk.c",JSON.stringify(c))}catch(e){}return null}
@@ -3686,12 +3706,14 @@ function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2><i cl
   if(authWait()){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam logowanie…</p>';return}
   if(!me()){v.innerHTML=hd+(KWYL?'<p class="msg" style="color:var(--ok,#4cc38a)">✔ Wylogowano ze wszystkich urządzeń. Na innych urządzeniach strona wyloguje się najpóźniej w ciągu godziny.</p>':'')+'<p class="msg dsub">Zaloguj się, aby zmienić swój nick na stronie albo hasło.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p>';return}
   var u=me(),pv=kProv(),ns;
+  var P0=PROF,pc0=PROF.ok===null?profCache():null;if(pc0&&pc0.r)PROF={ok:true,row:pc0.r,u:P0.u}; // (5.12) nick z pamięci („prof.c”) zamiast kręciołka
   if(PROF.ok===null)ns='<p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   else if(!PROF.ok)ns='<p class="msg">Zmiana nicku będzie dostępna wkrótce.</p>';
   else{var nx=nickNext(),wait=nx&&nx>Date.now(),cur=PROF.row&&PROF.row.nick;
     ns='<p>Teraz: <span class="kcur">'+esc(nick()||"—")+'</span>'+(cur?'':' <span class="msg">(nazwa z konta '+esc(pv.indexOf("email")>-1?"przy rejestracji":pv.map(function(x){return PNM[x]||x}).join(", "))+' – możesz ustawić własny nick)</span>')+'</p>'+
       (wait?'<p class="msg">Nick można zmieniać raz na 3 miesiące. Następna zmiana będzie możliwa od <b>'+plDate(nx)+'</b>.</p>'
         :'<label>Nowy nick<input id="knick" maxlength="20" autocomplete="nickname" placeholder="3–20 znaków" value="'+esc(cur?"":nickPre())+'"></label><p class="msg nkhint">Litery, cyfry, spacja oraz znaki _ . - · Po zmianie Twoje dotychczasowe komentarze też pokażą nowy nick. Kolejna zmiana będzie możliwa za 3 miesiące.</p><p class="btns"><button class="btn on" type="button" id="knsave">Zapisz nick</button></p>')+'<p class="msg" id="knmsg"></p>'}
+  PROF=P0;
   var ps=pv.indexOf("email")>-1
     ?'<label>Obecne hasło<input type="password" id="kp0" maxlength="72" autocomplete="current-password"></label><label>Nowe hasło (min. 8 znaków)<input type="password" id="kp1" maxlength="72" autocomplete="new-password"></label><label>Powtórz nowe hasło<input type="password" id="kp2" maxlength="72" autocomplete="new-password"></label><p class="btns"><button class="btn on" type="button" id="kpsave">Zmień hasło</button></p><p class="msg" id="kpmsg"></p>'
     :'<p class="msg">Logujesz się przez '+esc(pv.map(function(x){return PNM[x]||x}).join(", ")||"zewnętrzne konto")+' – hasło zmieniasz na tamtej stronie, u nas nie ma osobnego hasła.</p>';

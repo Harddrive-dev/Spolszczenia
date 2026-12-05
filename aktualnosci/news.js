@@ -251,10 +251,13 @@ function initList(){
     $("empty").style.display=n?"none":""}
   q.addEventListener("input",apply);
   chips.forEach(function(c){c.onclick=function(){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply()}});
+  // (5.12) liczniki rozmów od razu z pamięci („akt.c”), baza w tle – tekst zmienia się tylko przy innej liczbie
+  function pokaz(c){document.querySelectorAll("[data-cnt]").forEach(function(el){var t="💬 "+(c["news:"+el.getAttribute("data-cnt")]||0);if(el.textContent!==t)el.textContent=t})}
+  try{var c0=JSON.parse(localStorage.getItem("akt.c")||"null");if(c0&&typeof c0==="object")pokaz(c0)}catch(e){}
   if(!sb)return;
   sb.from("tawerna_wpisy").select("gra,odpowiedzi").like("gra","news:%").limit(2000).then(function(r){   // (2.12) rozmowy = wpisy z Tawerny + odpowiedzi
     if(r.error)return;var c={};r.data.forEach(function(x){c[x.gra]=(c[x.gra]||0)+1+(+x.odpowiedzi||0)});
-    document.querySelectorAll("[data-cnt]").forEach(function(el){var n=c["news:"+el.getAttribute("data-cnt")]||0;el.textContent="💬 "+n})},function(){})}
+    pokaz(c);try{localStorage.setItem("akt.c",JSON.stringify(c))}catch(e){}},function(){})}
 
 // ---- ROZMOWY (2.12): pod grą i pod wpisem w Aktualnościach są wpisy z Tawerny (tawerna_wpisy z gra = klucz strony).
 // Wpis napisany tutaj trafia też do Tawerny (bez tytułu – „krótki wpis”). Odpowiedzi i ❤️ wspólne z Tawerną. Stare komentarze = archiwum.

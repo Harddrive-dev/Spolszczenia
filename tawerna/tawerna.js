@@ -895,7 +895,9 @@ function czBtn(){var u=me(),b=$("twcz");
     b.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="twczn" hidden></span>';b.onclick=function(){czOtworz(true)};document.body.appendChild(b)}
   var mz=$("twmcz");if(mz){var bd=mz.querySelector(".twbd");if(CZ.n){if(!bd){bd=document.createElement("span");bd.className="twbd";mz.appendChild(bd)}bd.textContent=CZ.n>99?"99+":CZ.n}else if(bd)bd.remove()}
   var n=b.querySelector(".twczn");n.hidden=!CZ.n;n.textContent=CZ.n>99?"99+":CZ.n;b.title=CZ.n?"Czat – nowe wiadomości: "+CZ.n:"Czat";b.hidden=CZ.open}
-function czNowe(){if(!sb||!me())return;sb.rpc("wiadomosci_nowe").then(function(r){if(r.error)return;CZ.n=+r.data||0;czBtn()},function(){})}
+// (5.12) licznik nowych wiadomości od razu z pamięci paska u góry („hdr.c”, wspólna z news.js), baza w tle
+function czNowe(){if(!sb||!me())return;var u=me().id;try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");if(c&&c.u===u&&!CZ.n&&+c.msg){CZ.n=+c.msg;czBtn()}}catch(e){}
+  sb.rpc("wiadomosci_nowe").then(function(r){if(r.error||!me()||me().id!==u)return;var n=+r.data||0;try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");if(c&&c.u===u){c.msg=n;localStorage.setItem("hdr.c",JSON.stringify(c))}}catch(e){}if(n!==CZ.n){CZ.n=n;czBtn()}},function(){})}
 function czOtworz(on,z){if(!me()){login();return}CZ.open=on!==false;var pn=$("twczp");
   if(!CZ.open){if(pn)pn.remove();clearInterval(CZ.t);CZ.t=null;czStan();czBtn();var b=$("twcz");if(b&&document.activeElement===document.body)b.focus();return}
   if(!pn){pn=document.createElement("section");pn.id="twczp";pn.className="twczp";pn.setAttribute("aria-label","Czat");document.body.appendChild(pn)}

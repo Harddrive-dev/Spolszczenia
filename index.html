@@ -858,6 +858,18 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .pftabs button.on{background:var(--accent);border-color:var(--accent);color:#1f1513}.pftabs .bd{margin-left:4px}
 .pfn2{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:start;padding:10px 10px;border:1px solid var(--line);background:var(--bg);border-radius:12px;margin-bottom:6px;transition:border-color .15s,transform .15s,box-shadow .15s}.pfn2:last-child{margin-bottom:0}
 /* (5.12) Znajomi */
+/* (5.12) Znajomi przy Wiadomościach */
+.wmznr{display:flex;gap:2px;overflow-x:auto;margin:-2px -4px 8px;padding:2px 4px 10px;border-bottom:1px solid var(--line);scrollbar-width:none}.wmznr::-webkit-scrollbar{display:none}
+.wmzi{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border-radius:12px;color:var(--text);text-decoration:none;font-size:11.5px;font-weight:600;transition:background .15s,transform .15s}
+.wmzi .wmav{width:44px;height:44px;font-size:18px;line-height:1;box-shadow:0 0 0 2px var(--accent)}.wmzi span:last-child{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wmzi:hover,.wmzi.on{background:var(--bg);transform:translateY(-2px)}
+.wmznw .wmznr{display:none}
+.wmzn{position:absolute;width:210px;padding:10px 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
+.wmzn h4{margin:2px 8px 8px;font-size:14px;display:flex;align-items:center;gap:6px}.wmzn h4 small{margin-left:auto;color:var(--muted);font-weight:600}
+.wmzl{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;border:1px solid transparent;color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+.wmzl .wmav{width:34px;height:34px;font-size:14px;line-height:1}.wmzl>span:last-child{display:flex;flex-direction:column;min-width:0}.wmzl b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wmzl small{color:var(--muted);font-size:11.5px}
+.wmzl:hover{border-color:var(--accent);transform:translateY(-1px)}.wmzl.on{background:var(--bg);border-color:var(--accent)}
+
 .znl{display:flex;flex-direction:column;gap:6px}.znh{margin:14px 0 8px;font-size:14px;color:var(--muted)}.znh:first-of-type{margin-top:6px}.znin{margin:14px 0 0;font-size:13px}
 .znw{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:12px;transition:border-color .15s,transform .15s,box-shadow .15s}
 .znw:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -3120,7 +3132,7 @@ function pfUlub(d){var x=pfDod(d);
 // więc działają dokładnie tak samo (ulubione, Steam, Pulpit/Moderacja, ustawienia, wylogowanie) i pokazują te same liczniki.
 // (4.12 wieczorem) panel jest wspólny dla profilu, ulubionych, gier ze Steam, ustawień konta i Pulpitu / moderacji – treść otwiera się OBOK panelu,
 // a panel zostaje na miejscu z podświetloną pozycją. Szeroki ekran: z lewej strony widoku; węższy / telefon: przewijany rządek nad widokiem.
-function sideUI(){var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
+function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)wz.remove()}else setTimeout(wmZnUI,0);var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
   var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,u=me(),show=!!(v&&CM&&(u||authWait())&&own&&(!u||!(onSubs||onMods||onNews)||isMod()));
   if(!show){if(n)n.style.display="none";return}
   if(!n){n=document.createElement("nav");n.id="pfsideg";n.setAttribute("aria-label","Menu konta")}
@@ -3238,7 +3250,7 @@ function pfCacheRaw(){try{var c=JSON.parse(localStorage.getItem("prof.d")||"null
 function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.innerHTML=h;v.__h=h;v.__e=v.firstElementChild}
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
-async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
+async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
   else if(key){var po=pfoGet(key);if(po)PRF.data=po}
   // zakładki z pamięci od razu (nie czekamy na odpowiedź bazy o profilu)
@@ -3258,7 +3270,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
     if(PRF.data&&(PRF.key||PRF.sub)){var want=pfUrl(PRF.data,PRF.sub)+(PRF.sub==="wiadomosci"&&WM.z?"/"+WM.z:"");if(location.hash!==want)try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}}
     if(PRF.data)document.title=(PRF.data.nick||"Profil")+(PRF.sub==="wpisy"?" – wpisy":PRF.sub==="znajomi"?" – znajomi":" – profil")+" – GryPoPolsku.pl";
     if(PRF.data&&(PRF.sub==="wpisy"||!PRF.sub))pfKomLoad(PRF.data.id);
-    if(PRF.data&&PRF.sub==="wiadomosci"&&PRF.data.wlasny)wmLoad(true);
+    if(PRF.data&&PRF.sub==="wiadomosci"&&PRF.data.wlasny){wmLoad(true);wmZnLoad()}
     if(PRF.data&&PRF.sub==="znajomi"&&PRF.data.wlasny)znLoad();
     if(PRF.data&&!PRF.data.wlasny&&me())znStanLoad(PRF.data.id,t);
     if(PRF.data&&!PRF.data.wlasny&&me()){var ws=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(t===PRF.t&&!ws.error)PRF.ws=ws.data}}
@@ -3384,10 +3396,26 @@ function wmChatHtml(d){if(!WM.z)return '<div class="wmempty"><b><i class=ik-mail
   return '<div class="wmhead"><a class="wmback" href="'+esc(pfUrl(d,"wiadomosci"))+'" title="Wszystkie rozmowy">←</a>'+wmAv(wmAvZ(p),p.nick||"?","du")+'<span class="wmhn"><a class="pfgl" href="'+esc(PHASH+"/"+WM.z)+'">'+esc(p.nick||"…")+'</a>'+(p.poziom?' <span class="ulv">Lv '+p.poziom+'</span>':'')+(obs?' <span class="pfr'+(rgD?' dev':'')+'">'+esc(obs)+'</span>':'')+'</span>'+
     '<span class="wmhb">'+(obs&&!rgD?'':'<button class="btn mini2" type="button" data-wm="blok" title="'+(zb?"Odblokuj":"Zablokuj")+'">'+(zb?"Odblokuj":"<i class=ik-ban></i><span class=\"wtx\"> Zablokuj</span>")+'</button>')+'<button class="btn mini2" type="button" data-wm="usun" title="Usuń rozmowę">'+(WM.usun?"Na pewno usunąć?":"<i class=ik-trash></i><span class=\"wtx\"> Usuń rozmowę</span>")+'</button></span></div>'+
     '<div class="wmmsgs" id="wmmsgs">'+wmMsgsHtml()+'</div>'+wmFormHtml()}
-function wmHtml(d){return '<div class="pfc wmbox'+(WM.z?' czat':'')+'"><div class="wmgrid"><aside class="wmlist" id="wmlist"><h3><i class=ik-mail></i> Wiadomości</h3>'+wmListHtml(d)+'</aside><section class="wmchat" id="wmchat">'+wmChatHtml(d)+'</section></div></div>'}
+function wmHtml(d){return '<div class="pfc wmbox'+(WM.z?' czat':'')+'"><div class="wmgrid"><aside class="wmlist" id="wmlist"><h3><i class=ik-mail></i> Wiadomości</h3>'+wmZnHtml(d)+wmListHtml(d)+'</aside><section class="wmchat" id="wmchat">'+wmChatHtml(d)+'</section></div></div>'}
 // (4.12) zdjęcie w rozmowie doczytuje się po narysowaniu czatu i wydłuża listę – wtedy czat zostawał „w połowie”; po wczytaniu zdjęcia dosuwamy na koniec (chyba że ktoś sam przewinął wyżej)
 document.addEventListener("load",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!i.closest)return;var m=i.closest("#wmmsgs");if(!m)return;if(m.scrollHeight-m.scrollTop-m.clientHeight<=i.offsetHeight+120)m.scrollTop=m.scrollHeight},true);
-function wmPo(){var m=$("wmmsgs");if(m&&!WM.trzymaj)m.scrollTop=m.scrollHeight;WM.trzymaj=false;var t=$("wmtxt");if(t){t.oninput=function(){WM.draft=t.value;var c=$("wmcnt");if(c)c.textContent=t.value.length+" / 2000"+(WM.st&&WM.st.zostalo!=null?" · zostało dziś: "+WM.st.zostalo:"")};
+// (5.12) Znajomi przy Wiadomościach: na szerokim ekranie ramka pod panelem konta (obok listy rozmów), na węższym – rządek zdjęć nad listą rozmów
+var WMZT=0;
+function wmZnL(){return ((ZN.d&&ZN.d.znajomi)||[])}
+function wmZnLoad(){if(!ZN.d)ZN.d=znC();if(!me()||Date.now()-WMZT<60000)return;WMZT=Date.now();
+  sb.rpc("znajomi_lista").then(function(r){if(r.error||!me())return;var zm=JSON.stringify(wmZnL())!==JSON.stringify((r.data&&r.data.znajomi)||[]);ZN.d=r.data;znC(r.data);if(zm&&onProf&&PRF.sub==="wiadomosci")wmRys()},function(){})}
+function wmZnHtml(d){var Z=wmZnL();if(!Z.length)return "";
+  return '<div class="wmznr" aria-label="Znajomi">'+Z.map(function(x){return '<a class="wmzi'+(x.id===WM.z?' on':'')+'" href="'+esc(pfUrl(d,"wiadomosci")+"/"+x.id)+'" title="Napisz do: '+esc(x.nick||"Gracz")+'">'+wmAv(x.av,x.nick)+'<span>'+esc(x.nick||"Gracz")+'</span></a>'}).join("")+'</div>'}
+function wmZnUI(){var a=$("wmzn"),v=$("profview"),box=v&&v.querySelector(".wmbox"),n=$("pfsideg"),Z=wmZnL(),d=PRF.data;
+  var wide=!!(box&&n&&d&&n.style.display!=="none"&&n.classList.contains("wide")&&onProf&&PRF.sub==="wiadomosci"&&Z.length);
+  if(v)v.classList.toggle("wmznw",wide);if(!wide){if(a)a.remove();return}
+  if(!a){a=document.createElement("aside");a.id="wmzn";a.className="wmzn";a.setAttribute("aria-label","Znajomi")}
+  if(a.parentNode!==n.parentNode)n.parentNode.insertBefore(a,n.nextSibling);
+  var h='<h4><i class=ik-users></i> Znajomi <small>'+Z.length+'</small></h4>'+Z.map(function(x){return '<a class="wmzl'+(x.id===WM.z?' on':'')+'" href="'+esc(pfUrl(d,"wiadomosci")+"/"+x.id)+'">'+wmAv(x.av,x.nick)+'<span><b>'+esc(x.nick||"Gracz")+'</b><small>Poziom '+(+x.lv||1)+'</small></span></a>'}).join("");
+  if(a.__h!==h){a.innerHTML=h;a.__h=h}
+  var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),br=box.getBoundingClientRect();a.style.left=n.style.left;a.style.top=Math.round(br.top-pr.top)+"px"}
+window.addEventListener("resize",function(){if(onProf&&PRF.sub==="wiadomosci")wmZnUI()});
+function wmPo(){wmZnUI();var m=$("wmmsgs");if(m&&!WM.trzymaj)m.scrollTop=m.scrollHeight;WM.trzymaj=false;var t=$("wmtxt");if(t){t.oninput=function(){WM.draft=t.value;var c=$("wmcnt");if(c)c.textContent=t.value.length+" / 2000"+(WM.st&&WM.st.zostalo!=null?" · zostało dziś: "+WM.st.zostalo:"")};
   t.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();wmWyslij()}}}}
 // (4.12) Reakcje w czacie (👍 ❤️ 😂 😮 🙏): jedna od osoby na wiadomość; klik w tę samą = zabierz. Baza: wiadomosc_reakcja / rozmowa_reakcje.
 var RK_E=["👍","❤️","😂","😮","🙏"],RK_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';
@@ -3403,7 +3431,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   var id2=t.getAttribute("data-rk"),moja=((WM.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
   p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p)});
 function wmRys(){if(!(onProf&&PRF.sub==="wiadomosci"&&PRF.data))return;var l=$("wmlist"),c=$("wmchat");if(!l||!c){renderProf();return}
-  l.innerHTML='<h3><i class=ik-mail></i> Wiadomości</h3>'+wmListHtml(PRF.data);var m=$("wmmsgs"),dol=!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,foc=document.activeElement&&document.activeElement.id==="wmtxt";
+  l.innerHTML='<h3><i class=ik-mail></i> Wiadomości</h3>'+wmZnHtml(PRF.data)+wmListHtml(PRF.data);wmZnUI();var m=$("wmmsgs"),dol=!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,foc=document.activeElement&&document.activeElement.id==="wmtxt";
   if(m&&WM.z){var sc=m.scrollTop;m.innerHTML=wmMsgsHtml();m.scrollTop=dol?m.scrollHeight:sc}else c.innerHTML=wmChatHtml(PRF.data);
   if(!$("wmtxt")&&WM.z&&WM.st&&WM.st.moge){c.innerHTML=wmChatHtml(PRF.data);wmPo()}if(foc&&$("wmtxt"))$("wmtxt").focus()}
 // Lista rozmów i ostatnie wiadomości zapamiętane w przeglądarce („wm.c”, 10 ostatnich rozmów po 50 wiadomości) – od razu, w tle odświeżane.

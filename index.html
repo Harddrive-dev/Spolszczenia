@@ -2692,7 +2692,15 @@ function stUnread(m){if(!STEAM.seenOk||!KAT_PEL)return[]; /* (4.12) dopóki nie 
 function stByl(k,g){var key=keyOf(g)+"|",d=nwEvent(g).date;for(var i=0;i<k.length;i++){var x=k[i];if(x.indexOf(key)===0&&x.slice(key.length)>=d)return true}return false}
 function stMarkSeen(m){var u=me();if(!u)return;var k=m.filter(function(g){return steamCat(g).indexOf("new")>-1}).map(stNewKey);try{localStorage.setItem("steam.seen",JSON.stringify({u:u.id,k:k}))}catch(e){}
   STEAM.srvSeen={u:u.id,k:k};try{sb.from("steam_seen").upsert({user_id:u.id,keys:k.slice(0,2000),updated_at:new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
-async function stSeenLoad(){var u=me();if(!u||!sb){STEAM.seenOk=true;return}try{var r=await sb.from("steam_seen").select("keys").maybeSingle();if(!r.error&&r.data&&Array.isArray(r.data.keys)){STEAM.srvSeen={u:u.id,k:r.data.keys}}}catch(e){}STEAM.seenOk=true;steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}
+// (5.12) Przeczytane nowości z konta. Gdy zapytanie się nie uda (np. przerwane przy odświeżaniu strony), NIE uznajemy listy za wczytaną:
+// wcześniej strona liczyła wtedy tylko z pamięci tej przeglądarki (bez nowości przeczytanych na telefonie), wychodziło „2” i zapisywało się do pamięci.
+// Klucze z konta dopisujemy też do pamięci przeglądarki („steam.seen”), żeby obie listy się zgadzały.
+async function stSeenLoad(proba){var u=me();if(!u||!sb){STEAM.seenOk=true;return}var ok=false;
+  try{var r=await sb.from("steam_seen").select("keys").maybeSingle();if(!r.error){ok=true;if(r.data&&Array.isArray(r.data.keys)){STEAM.srvSeen={u:u.id,k:r.data.keys};
+    try{var o=JSON.parse(localStorage.getItem("steam.seen")||"null"),lk=o&&o.u===u.id&&Array.isArray(o.k)?o.k:[],raz=lk.concat(r.data.keys.filter(function(x){return lk.indexOf(x)<0}));if(raz.length!==lk.length)localStorage.setItem("steam.seen",JSON.stringify({u:u.id,k:raz.slice(-2000)}))}catch(e2){}}}}catch(e){}
+  if(!me()||me().id!==u.id)return;
+  if(!ok){if(!proba)setTimeout(function(){if(me()&&me().id===u.id&&!STEAM.seenOk)stSeenLoad(1)},3000);return}
+  STEAM.seenOk=true;steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}
 function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(!!STEAM.seenOk&&KAT_PEL&&steamCat(g).indexOf("new")>-1&&!stByl(stSeen(),g))}
 // Lista gier ze Steama zapamiętana w przeglądarce (localStorage „steam.row”, osobno dla konta) – „Moje gry Steam” pokazują się od razu,
 // a w tle sprawdzamy w bazie, czy coś się zmieniło. Po wylogowaniu pamięć jest czyszczona.
@@ -2823,7 +2831,7 @@ function renderSteam(){
   // (4.12) gdy lista gier jest ta sama, a zmienia się tylko nagłówek (np. „Odświeżanie…”), stare kafelki zostają na miejscu – okładki nie migają
   var nt=document.createElement("div");nt.innerHTML=back+h;var ng=nt.querySelector("#stgrid"),og=box.querySelector("#stgrid");
   if(og&&ng&&og.innerHTML===ng.innerHTML&&box.replaceChildren){ng.replaceWith(og);box.replaceChildren.apply(box,[].slice.call(nt.childNodes))}else box.innerHTML=back+h;
-  if(STEAM.tab==="all"&&!STEAM.q&&!STEAM.msg)snapSet("steam",box.innerHTML)}
+  if(STEAM.tab==="all"&&!STEAM.q&&!STEAM.msg&&!(STEAM.fresh&&STEAM.fresh.length))snapSet("steam",box.innerHTML)} // (5.12) bez zapisu, gdy „świeżo przeczytane” są na górze tylko na tę wizytę
 function showSteam(){if(!onSteam)STEAM.fresh=null;enterView("steam","Twoje gry ze Steam – GryPoPolsku.pl");try{localStorage.setItem("steam.tip","1")}catch(e){}steamUI();renderSteam()}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;var id=t.id;
   if(id==="steambtn"){e.stopPropagation();$("umenu").className="umenu";if(!me()){try{localStorage.setItem("steam.tip","1")}catch(e2){}goView(STHASH);return}if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
@@ -3324,7 +3332,7 @@ var PSNT=null;
 // (5.12) zapis „view.snap” – gdy widok Ulubione / Gry ze Steam / Ranking jest gotowy (sesja, pełny katalog), po chwili spokoju; max 3 widoki
 var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview"};
 function viewSnapPlan(){clearTimeout(VSN_T);VSN_T=setTimeout(viewSnapSave,600)}
-function viewSnapSave(){try{var hs=location.hash,id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
+function viewSnapSave(){try{var hs=location.hash,id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(hs==="#/steam"&&(!STEAM.seenOk||(STEAM.fresh&&STEAM.fresh.length)))return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null")||{},sd=$("pfsideg");c[hs]={h:v.innerHTML,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var s=JSON.stringify(c);if(s.length<1500000)localStorage.setItem("view.snap",s)}catch(e){}}
 (function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();

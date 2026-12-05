@@ -2664,11 +2664,14 @@ function stNewKey(g){return keyOf(g)+"|"+nwEvent(g).date}
 function stSeen(){var u=me();if(!u)return[];var k=[];try{var o=JSON.parse(localStorage.getItem("steam.seen")||"null");if(o&&o.u===u.id&&Array.isArray(o.k))k=o.k}catch(e){}
   // + to, co zapisano na koncie (tabela steam_seen) – żeby przeczytane nowości znikały też na innych urządzeniach
   if(STEAM.srvSeen&&STEAM.srvSeen.u===u.id)k=k.concat(STEAM.srvSeen.k);return k}
-function stUnread(m){if(!STEAM.seenOk||!KAT_PEL)return[]; /* (4.12) dopóki nie wiemy z konta, co już przeczytano, nie pokazujemy „nowych” – nie migają przeczytane */var k=stSeen();return m.filter(function(g){return steamCat(g).indexOf("new")>-1&&k.indexOf(stNewKey(g))<0})}
+function stUnread(m){if(!STEAM.seenOk||!KAT_PEL)return[]; /* (4.12) dopóki nie wiemy z konta, co już przeczytano, nie pokazujemy „nowych” – nie migają przeczytane */var k=stSeen();return m.filter(function(g){return steamCat(g).indexOf("new")>-1&&!stByl(k,g)})}
+// (5.12) przeczytane = jest zapisana ta sama gra z tą samą albo NOWSZĄ datą. Starsza wersja katalogu (z pamięci przeglądarki albo spóźniony serwer)
+// ma przy grze starszą datę – wcześniej liczyła się wtedy jako „nowa” i co któreś odświeżenie migało „2”.
+function stByl(k,g){var key=keyOf(g)+"|",d=nwEvent(g).date;for(var i=0;i<k.length;i++){var x=k[i];if(x.indexOf(key)===0&&x.slice(key.length)>=d)return true}return false}
 function stMarkSeen(m){var u=me();if(!u)return;var k=m.filter(function(g){return steamCat(g).indexOf("new")>-1}).map(stNewKey);try{localStorage.setItem("steam.seen",JSON.stringify({u:u.id,k:k}))}catch(e){}
   STEAM.srvSeen={u:u.id,k:k};try{sb.from("steam_seen").upsert({user_id:u.id,keys:k.slice(0,2000),updated_at:new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
 async function stSeenLoad(){var u=me();if(!u||!sb){STEAM.seenOk=true;return}try{var r=await sb.from("steam_seen").select("keys").maybeSingle();if(!r.error&&r.data&&Array.isArray(r.data.keys)){STEAM.srvSeen={u:u.id,k:r.data.keys}}}catch(e){}STEAM.seenOk=true;steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}
-function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(!!STEAM.seenOk&&KAT_PEL&&steamCat(g).indexOf("new")>-1&&stSeen().indexOf(k)<0)}
+function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(!!STEAM.seenOk&&KAT_PEL&&steamCat(g).indexOf("new")>-1&&!stByl(stSeen(),g))}
 // Lista gier ze Steama zapamiętana w przeglądarce (localStorage „steam.row”, osobno dla konta) – „Moje gry Steam” pokazują się od razu,
 // a w tle sprawdzamy w bazie, czy coś się zmieniło. Po wylogowaniu pamięć jest czyszczona.
 function stCache(row){var u=me();try{if(row===undefined){var c=JSON.parse(localStorage.getItem("steam.row")||"null");return c&&u&&c.uid===u.id?c.row:null}

@@ -64,7 +64,9 @@ async function steamCount(){var u=me();if(!u)return;try{var r=await sb.from("ste
   // (5.12) przeczytane = ta sama gra z tą samą albo nowszą datą (starszy katalog z pamięci nie liczy przeczytanych jako „nowe” – jak stByl() w index.html)
   var since=stSince(),un=0;seen.forEach(function(g){var d=stEvDate(g),key=(g.id||stSlug(g.game||""))+"|",byl=false;for(var i=0;i<k.length;i++){if(k[i].indexOf(key)===0&&k[i].slice(key.length)>=d){byl=true;break}}if(d>=since&&!byl)un++});
   if(!me()||me().id!==u.id)return;
-  try{localStorage.setItem("steam.c",JSON.stringify({n:String(seen.size),u:un,uid:u.id,t:Date.now()}))}catch(e){}renderUser()}catch(e){}}
+  // (5.12) liczbę gier policzoną przez stronę główną (z zatwierdzonymi zmianami katalogu, „z”:"i") zostawiamy – tu katalog jest bez nich i liczba mogła skakać 78 ↔ 79
+  var c0=null;try{c0=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}var nn=(c0&&c0.uid===u.id&&c0.z==="i"&&c0.n)?c0.n:String(seen.size);
+  try{localStorage.setItem("steam.c",JSON.stringify({n:nn,u:un,uid:u.id,t:Date.now(),z:(c0&&c0.uid===u.id&&c0.z)||"n"}))}catch(e){}renderUser()}catch(e){}}
 // Poziomy kont (funkcja „poziomy”): plakietka „Lv” przy nicku u góry i przy komentarzach
 var LVM={};
 // (2.12) poziomy zapamiętane w przeglądarce („lv.m”, wspólne z Tawerną, 400 ostatnich osób) – „Lv” widać od razu, baza sprawdza w tle

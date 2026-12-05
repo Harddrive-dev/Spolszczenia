@@ -1341,6 +1341,11 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     if(sn.sel)["fp","fs","fg","ft"].forEach(function(id){var e=document.getElementById(id);if(e&&typeof sn.sel[id]==="string"&&!e.options.length)e.innerHTML=sn.sel[id]}); // listy filtrów od razu z nazwami (skrypt i tak wypełnia je potem od nowa)
     // odświeżenie strony przewiniętej w dół: przeglądarka wraca do miejsca dopiero po chwili (2 klatki widać było górę strony) – ustawiamy je od razu
     var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],sy=+sessionStorage.getItem("home.sy");if(nv&&nv.type==="reload"&&sy>0)window.scrollTo(0,sy)}catch(x){}})();
+// (5.12) profil (#/profil…): zapamiętany wygląd od razu na ekranie – po odświeżeniu strona nie jest przez chwilę pusta; skrypt potem rysuje go z aktualnymi danymi
+(function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0||/\/wiadomosci/.test(hs))return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview"),hv=document.getElementById("homeview");
+  for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
+  var x=c&&c[hs];if(!x||!v||!hv||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
+  hv.style.display="none";document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()}}catch(e){}})();
 // widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
 (function(){try{if(location.hash!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
@@ -1798,7 +1803,7 @@ async function loadRole(){
   if(!CM||!me()){myRole=null;roleLoaded=false;return}
   var przed=roleLoaded?JSON.stringify([myRole,myPlat,myGrp]):null;
   try{var r=await sb.rpc("my_role");if(r.error)throw r.error;myRole=r.data||null;myPlat=[];
-    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];if(myRole==="dev"){var rg=await sb.rpc("my_groups");myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[]}roleLoaded=true}catch(e){roleLoaded=false}
+    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];if(myRole==="dev"){var rg=await sb.rpc("my_groups");myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[]}roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole}))}catch(e3){}}catch(e){roleLoaded=false}
   if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
   updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
 // ===== Własny nick na stronie (tabela profiles – SQL profile-nick.sql). Nick z profilu ma pierwszeństwo przed danymi z Google/Discorda. =====
@@ -2857,7 +2862,7 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -3095,7 +3100,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez 
   var d=PRF.data,li=lvInfo(d.punkty),pr=Math.max(0,Math.min(100,Math.round((d.punkty-li.od)*100/Math.max(1,li["do"]-li.od)))),n=d.nick||"Gracz",av=pfAv(d);
   // (2.12) pasek poziomu „ładuje się” jak w Tawernie: przy wejściu na profil i gdy zmienią się punkty (nie przy zmianie zakładki);
   // gdy profil przerysuje się w trakcie animacji, animacja leci dalej (ujemne opóźnienie)
-  var pk=d.id+"|"+pr,pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
+  var pk=d.id+"|"+pr;if(PFBAR.k!==pk&&window.__PSN&&__PSN.k===pk){PFBAR={k:pk,t:__PSN.t}}window.__PSN=null;var pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
   var dl=d.dolaczyl?new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
   sideUI();setTimeout(sideUI,0);var h=(d.wlasny?"":hd)+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
     '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+pfOmnie(d)+
@@ -3105,6 +3110,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez 
     '<nav class="pftb"><a href="'+esc(pfUrl(d,""))+'" class="'+(PRF.sub?"":"on")+'"><i><i class=ik-user></i></i><em>Profil</em></a><a href="'+esc(pfUrl(d,"wpisy"))+'" class="'+(PRF.sub==="wpisy"?"on":"")+'"><i><i class=ik-chat></i></i><em>Wpisy</em> <span>'+d.komentarze+'</span></a>'+
     (d.wlasny?'<a href="'+esc(pfUrl(d,"wiadomosci"))+'" class="'+(PRF.sub==="wiadomosci"?"on":"")+'"><i><i class=ik-mail></i></i><em>Wiadomości</em>'+(MSGN?' <span class="nw">'+MSGN+'</span>':'')+'</a>'+
      '<a href="'+esc(pfUrl(d,"powiadomienia"))+'" class="'+(PRF.sub==="powiadomienia"?"on":"")+'"><i><i class=ik-bell></i></i><em>Powiadomienia</em>'+(POWN?' <span class="nw">'+POWN+'</span>':'')+'</a>':'')+'</nav></div>';
+  if(PRF.t&&PRF.data){clearTimeout(PSNT);PSNT=setTimeout(profSnapSave,1500)}
   if(PRF.sub==="wpisy"){pfSet(v,h+pfKomHtml(d));return}
   if(PRF.sub==="wiadomosci"&&d.wlasny){v.innerHTML=h+wmHtml(d);wmPo();return}
   if(PRF.sub==="znajomi"&&d.wlasny){pfSet(v,h+znHtml());return}
@@ -3250,6 +3256,11 @@ function pfCacheRaw(){try{var c=JSON.parse(localStorage.getItem("prof.d")||"null
 function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.innerHTML=h;v.__h=h;v.__e=v.firstElementChild}
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
+var PSNT=null;
+function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||PRF.sub==="wiadomosci"||!v||typeof v.__h!=="string"||hs.indexOf("#/profil")!==0)return;
+  var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
+  var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now()};
+  var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(6).forEach(function(k){delete c[k]});localStorage.setItem("prof.snap",JSON.stringify(c))}catch(e){}}
 async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
   else if(key){var po=pfoGet(key);if(po){PRF.data=po;PRF.zn=znS(po.id)}}
@@ -3293,7 +3304,7 @@ var ZN={d:null,tab:null,err:false,busy:false};
 function znC(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("zn.c")||"null");return c&&u&&c.u===u.id?c.d:null}if(u)localStorage.setItem("zn.c",JSON.stringify({u:u.id,d:v}))}catch(e){}return null}
 async function znLoad(){if(!me())return;try{var r=await sb.rpc("znajomi_lista");if(r.error)throw r.error;ZN.d=r.data||{znajomi:[],otrzymane:[],wyslane:[]};ZN.err=false;znC(ZN.d);ZNN=(ZN.d.otrzymane||[]).length;hdrC("zn",ZNN);powUI()}
   catch(e){if(!ZN.d)ZN.err=true}if(onProf&&PRF.sub==="znajomi")renderProf()}
-function znS(id,v){var u=me();try{var c=JSON.parse(localStorage.getItem("zn.s")||"null");if(!c||!u||c.u!==u.id)c={u:u?u.id:null,m:{}};if(v===undefined)return c.m[id]||null;c.m[id]=v;localStorage.setItem("zn.s",JSON.stringify(c))}catch(e){}return null}
+function znS(id,v){var u=jaId();try{var c=JSON.parse(localStorage.getItem("zn.s")||"null");if(!c||!u||c.u!==u.id)c={u:u?u.id:null,m:{}};if(v===undefined)return c.m[id]||null;c.m[id]=v;localStorage.setItem("zn.s",JSON.stringify(c))}catch(e){}return null}
 async function znStanLoad(id,t){try{var r=await sb.rpc("znajomi_stan",{p_kto:id});if(!r.error&&t===PRF.t&&PRF.data&&PRF.data.id===id){znS(id,r.data);if(JSON.stringify(PRF.zn)!==JSON.stringify(r.data)){PRF.zn=r.data;renderProf()}}}catch(e){}}
 function znAv(x){var a=/^https:\/\//i.test(x.av||"")?x.av:"",n=x.nick||"Gracz";return '<a class="znav" href="'+esc(PHASH+"/"+x.id)+'" tabindex="-1">'+(a?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(a)+'" onerror="this.remove()">':'')+'<span>'+esc(n.charAt(0).toUpperCase())+'</span></a>'}
 function znRow(x,rodzaj){var n=x.nick||"Gracz",pu=PHASH+"/"+x.id,kiedy=x.kiedy?pfDzien(x.kiedy):"",
@@ -3310,7 +3321,7 @@ function znHtml(){var D=ZN.d,h='<div class="pfc"><h3><i class=ik-users></i> Znaj
   else{h+='<h4 class="znh">Otrzymane</h4>'+(o.length?'<div class="znl">'+o.map(function(x){return znRow(x,"o")}).join("")+'</div>':'<p class="msg">Brak nowych zaproszeń.</p>');
     h+='<h4 class="znh">Wysłane</h4>'+(w.length?'<div class="znl">'+w.map(function(x){return znRow(x,"w")}).join("")+'</div>':'<p class="msg">Nie czekasz na żadną odpowiedź.</p>')}
   return h+'<p class="msg dsub znin">Znajomi mogą pisać do siebie od razu, bez wymogu 2. poziomu. Twoją listę znajomych widzisz tylko Ty. Dziennie możesz wysłać 10 zaproszeń.</p></div>'}
-function znBtn(d){if(!CM||d.wlasny)return "";if(!me())return '<button class="btn" type="button" data-zn="zapros"><i class=ik-users></i> Dodaj do znajomych</button>';
+function znBtn(d){if(!CM||d.wlasny)return "";if(!jaId())return '<button class="btn" type="button" data-zn="zapros"><i class=ik-users></i> Dodaj do znajomych</button>';
   var z=PRF.zn,ws=PRF.ws;if(ws&&ws.zablokowany)return "";if(!z)return '<button class="btn" type="button" disabled><i class=ik-users></i> Dodaj do znajomych</button>';
   if(z.stan==="znajomi")return '<button class="btn znok" type="button" data-zn="usun" data-nick="'+esc(d.nick||"Gracz")+'" title="Kliknij, aby usunąć ze znajomych">✓ Znajomi</button>';
   if(z.stan==="wyslane")return '<button class="btn znok" type="button" data-zn="anuluj" title="Kliknij, aby anulować zaproszenie">✓ Zaproszenie wysłane</button>';
@@ -3481,9 +3492,10 @@ async function wmAkcja(b){var a=b.getAttribute("data-wm");
   if(a==="pblok"&&PRF.data){b.disabled=true;var zz=!(PRF.ws&&PRF.ws.zablokowany);var r4=await sb.rpc("zablokuj",{p_kogo:PRF.data.id,p_tak:zz});if(!r4.error){var s4=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(!s4.error)PRF.ws=s4.data}renderProf();return}}
 // Przyciski na cudzym profilu
 // Zdjęcie na profilu: własne – z myAvatar(); cudze – z tabeli „awatary” (doczytywane w tle), a bez wpisu – zdjęcie z konta
-var AWK={};
+var AWK=(function(){try{return JSON.parse(localStorage.getItem("awk.c")||"{}")||{}}catch(e){return {}}})(),AWKF={};
 function pfAv(d){if(d.wlasny){if(me())return myAvatar()||"";var c=null;try{c=JSON.parse(localStorage.getItem("av.c")||"null")}catch(e){}if(c&&c.u===d.id&&typeof c.a==="string")return /^https:\/\//i.test(c.a)?c.a:"";return /^https:\/\//i.test(d.avatar||"")?d.avatar:""}
-  if(d.id&&!(d.id in AWK)&&CM){AWK[d.id]=null;sb.from("awatary").select("url").eq("user_id",d.id).maybeSingle().then(function(r){if(r.error)return;AWK[d.id]=r.data?String(r.data.url||""):false;if(r.data&&PRF.data&&PRF.data.id===d.id)renderProf()})}
+  if(d.id&&!AWKF[d.id]&&CM){AWKF[d.id]=1;if(!(d.id in AWK))AWK[d.id]=null;sb.from("awatary").select("url").eq("user_id",d.id).maybeSingle().then(function(r){if(r.error)return;var nw=r.data?String(r.data.url||""):false,zm=AWK[d.id]!==nw;AWK[d.id]=nw;
+    try{var ks=Object.keys(AWK);if(ks.length>300)ks.slice(0,ks.length-300).forEach(function(k){delete AWK[k]});localStorage.setItem("awk.c",JSON.stringify(AWK))}catch(e){}if(zm&&PRF.data&&PRF.data.id===d.id)renderProf()})}
   var k=AWK[d.id];if(typeof k==="string")return /^https:\/\//i.test(k)?k:"";return /^https:\/\//i.test(d.avatar||"")?d.avatar:""}
 // Okienko „📷 Zdjęcie profilowe”: przeglądarka przycina zdjęcie do kwadratu 256×256 i zapisuje jako WebP (ok. 20 KB),
 // funkcja Supabase „awatar” wgrywa je na R2 i zapisuje w bazie (też przy starszych komentarzach)
@@ -3574,10 +3586,12 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(t.parentElement&&t.parentElement.id==="ompl"){var on=!t.classList.contains("on");if(on&&document.querySelectorAll("#ompl .pfpl.on").length>=6)return;t.classList.toggle("on",on);t.setAttribute("aria-pressed",on);return}
   if(t.parentElement&&t.parentElement.id==="omsg"){var g=gameByKey(t.getAttribute("data-k"));if(g){OMG=keyOf(g);$("omgra").value=g.game;$("omsg").innerHTML=""}}});
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="omopis")omCnt();if(t.id==="omgra"){OMG="";omSug()}});
-function pfAkcje(d){if(!CM)return "";var ws=PRF.ws,obs=d.rola&&d.rola!=="dev"&&PF_RANGA[d.rola],h='<div class="pfa"><button class="btn on" type="button" data-wm="napisz"'+(me()&&ws&&!ws.moge&&ws.powod!=="zablokowany"?' disabled':'')+'><i class=ik-mail></i> Napisz wiadomość</button>'+znBtn(d);
-  if(me()&&isAdmin()&&pfAv(d))h+='<button class="btn" type="button" id="pfavdel" title="Usuń zdjęcie tej osoby (np. obraźliwe)"><i class=ik-trash></i> Usuń zdjęcie</button>';
-  if(me()&&isAdmin()&&pfOmJest(d))h+='<button class="btn" type="button" id="pfomdel" title="Usuń opis tej osoby (np. obraźliwy)"><i class=ik-trash></i> Usuń opis</button>';
-  if(me()&&!obs)h+='<button class="btn" type="button" data-wm="pblok">'+(ws&&ws.zablokowany?"Odblokuj":"<i class=ik-ban></i> Zablokuj")+'</button>';
+// (5.12) kto jest zalogowany – także w ułamku sekundy po odświeżeniu, zanim Supabase odtworzy sesję (z pamięci „ja.c”); bez tego przyciski mrugały
+function jaId(){var u=me();if(u)return {id:u.id,admin:isAdmin()};if(!authWait())return null;try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return c&&c.id?{id:c.id,admin:c.r==="admin"}:null}catch(e){return null}}
+function pfAkcje(d){if(!CM)return "";var ja=jaId(),ws=PRF.ws,obs=d.rola&&d.rola!=="dev"&&PF_RANGA[d.rola],h='<div class="pfa"><button class="btn on" type="button" data-wm="napisz"'+(me()&&ws&&!ws.moge&&ws.powod!=="zablokowany"?' disabled':'')+'><i class=ik-mail></i> Napisz wiadomość</button>'+znBtn(d);
+  if(ja&&ja.admin&&pfAv(d))h+='<button class="btn" type="button" id="pfavdel" title="Usuń zdjęcie tej osoby (np. obraźliwe)"><i class=ik-trash></i> Usuń zdjęcie</button>';
+  if(ja&&ja.admin&&pfOmJest(d))h+='<button class="btn" type="button" id="pfomdel" title="Usuń opis tej osoby (np. obraźliwy)"><i class=ik-trash></i> Usuń opis</button>';
+  if(ja&&!obs)h+='<button class="btn" type="button" data-wm="pblok">'+(ws&&ws.zablokowany?"Odblokuj":"<i class=ik-ban></i> Zablokuj")+'</button>';
   h+='</div>';if(me()&&ws&&!ws.moge){var inf={poziom:"Wiadomości możesz wysyłać od 2 poziomu konta albo do znajomych.",limit:"Wysłałeś dziś już 50 wiadomości – wróć jutro.",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",zablokowany:"Zablokowałeś tę osobę."}[ws.powod];if(inf)h+='<p class="msg pfai">'+esc(inf)+'</p>'}
   if(PRF.znErr)h+='<p class="msg err pfai">'+esc(PRF.znErr)+'</p>';else if(PRF.zn&&PRF.zn.stan==="odrzucone"&&PRF.zn.ponownie)h+='<p class="msg pfai">Ta osoba odrzuciła zaproszenie. Ponownie możesz ją zaprosić od '+esc(pfDzien(PRF.zn.ponownie))+'.</p>';
   return h}

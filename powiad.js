@@ -60,10 +60,10 @@
   function zbierz(a){var items=[],odp={};
     // odpowiedzi na moje wpisy i odpowiedzi
     (a.pw||[]).forEach(function(x){if(x.typ!=="odp")return;var m=/^o(\d+)-(\d+)$/.exec(String(x.kom_id||""));if(!m)return;odp[m[1]]=1;var t=new Date(x.created_at).getTime();
-      items.push({t:t,h:'<a class="hdi" href="'+wpisUrl(m[2],m[1])+'">'+av(null,x.kto)+'<span class="hdx"><b>'+esc(x.kto||"Gracz")+'</b> odpowiada na „'+esc(cut(x.moj,60))+'”<span class="hdq">„'+esc(cut(x.tresc,120))+'”</span><span class="hdt">💬 Tawerna · '+ile(x.created_at)+'</span></span></a>'})});
+      items.push({t:t,h:'<a class="hdi" href="'+wpisUrl(m[2],m[1])+'">'+av(x.avatar||null,x.kto)+'<span class="hdx"><b>'+esc(x.kto||"Gracz")+'</b> odpowiada na „'+esc(cut(x.moj,60))+'”<span class="hdq">„'+esc(cut(x.tresc,120))+'”</span><span class="hdt">💬 Tawerna · '+ile(x.created_at)+'</span></span></a>'})});
     // (5.12) zaproszenia do znajomych i przyjęte zaproszenia
     (a.pw||[]).forEach(function(x){if(x.typ!=="zapr"&&x.typ!=="znaj")return;var t=new Date(x.created_at).getTime(),kid=String(x.kom_id||"").slice(1);
-      items.push({t:t,h:'<a class="hdi" href="'+(x.typ==="zapr"?"/#/profil//znajomi":"/#/profil/"+encodeURIComponent(kid))+'">'+av(null,x.kto)+'<span class="hdx"><b>'+esc(x.kto||"Gracz")+'</b> '+(x.typ==="zapr"?"zaprasza Cię do znajomych":"przyjmuje Twoje zaproszenie do znajomych")+'<span class="hdt">👥 Znajomi · '+ile(x.created_at)+'</span></span></a>'})});
+      items.push({t:t,h:'<a class="hdi" href="'+(x.typ==="zapr"?"/#/profil//znajomi":"/#/profil/"+encodeURIComponent(kid))+'">'+av(x.avatar||null,x.kto)+'<span class="hdx"><b>'+esc(x.kto||"Gracz")+'</b> '+(x.typ==="zapr"?"zaprasza Cię do znajomych":"przyjmuje Twoje zaproszenie do znajomych")+'<span class="hdt">👥 Znajomi · '+ile(x.created_at)+'</span></span></a>'})});
     // ❤️ – kilka serduszek pod tym samym wpisem = jedno powiadomienie
     var g={};(a.serca||[]).forEach(function(x){var k=x.obiekt+x.obiekt_id,t=new Date(x.created_at).getTime(),o=g[k];if(o){o.n++;if(t>o.t){o.t=t;o.x=x}return}g[k]={t:t,n:1,x:x}});
     Object.keys(g).forEach(function(k){var o=g[k],x=o.x,ile2=o.n-1,inni=ile2===1?"inna osoba":(ile2%10>=2&&ile2%10<=4&&(ile2%100<10||ile2%100>=20)?"inne osoby":"innych osób");

@@ -61,7 +61,8 @@ async function steamCount(){var u=me();if(!u)return;try{var r=await sb.from("ste
   var seen=new Set();r.data.games.forEach(function(x){var id=Array.isArray(x)?x[0]:(x&&x.appid),n=Array.isArray(x)?x[1]:(x&&x.name);if(byId[id]){byId[id].forEach(function(g){seen.add(g)});return}var g=idx[stN(n)]||idx[stN2(n)];if(g)seen.add(g)});
   var k=[];try{var o=JSON.parse(localStorage.getItem("steam.seen")||"null");if(o&&o.u===u.id&&Array.isArray(o.k))k=o.k}catch(e){}
   try{var sv=await sb.from("steam_seen").select("keys").maybeSingle();if(!sv.error&&sv.data&&Array.isArray(sv.data.keys))k=k.concat(sv.data.keys)}catch(e){}
-  var since=stSince(),un=0;seen.forEach(function(g){var d=stEvDate(g);if(d>=since&&k.indexOf((g.id||stSlug(g.game||""))+"|"+d)<0)un++});
+  // (5.12) przeczytane = ta sama gra z tą samą albo nowszą datą (starszy katalog z pamięci nie liczy przeczytanych jako „nowe” – jak stByl() w index.html)
+  var since=stSince(),un=0;seen.forEach(function(g){var d=stEvDate(g),key=(g.id||stSlug(g.game||""))+"|",byl=false;for(var i=0;i<k.length;i++){if(k[i].indexOf(key)===0&&k[i].slice(key.length)>=d){byl=true;break}}if(d>=since&&!byl)un++});
   if(!me()||me().id!==u.id)return;
   try{localStorage.setItem("steam.c",JSON.stringify({n:String(seen.size),u:un,uid:u.id,t:Date.now()}))}catch(e){}renderUser()}catch(e){}}
 // Poziomy kont (funkcja „poziomy”): plakietka „Lv” przy nicku u góry i przy komentarzach

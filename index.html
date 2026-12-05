@@ -3170,7 +3170,9 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   var L=[];
   if(u){var sc0=null;try{sc0=JSON.parse(localStorage.getItem("side.h")||"null")}catch(e0){}if(!(sc0&&sc0.u===u.id&&sc0.l))sc0=null;
     // (5.12) „Moje ulubione (13)” i „Moje gry ze Steam (78)” – dopóki liczby nie są policzone (katalog, ulubione, Steam), zostaje pozycja z pamięci; wcześniej znikała liczba albo cała pozycja
-    var rdy={ufav:!!(FAV.ok&&items.length),usteam:STEAM.st!==null&&(STEAM.st!=="linked"||!!(items.length&&STEAM.seenOk&&KAT_PEL))},wszystko=rdy.ufav&&rdy.usteam;
+    var rdy={ufav:!!(FAV.ok&&items.length),usteam:STEAM.st!==null&&(STEAM.st!=="linked"||!!(items.length&&STEAM.seenOk&&KAT_PEL))},wszystko=rdy.ufav&&rdy.usteam&&!!roleLoaded;
+    // (5.12) dopóki nie znamy wszystkiego (ulubione, Steam, rola → „Pulpit”), cały panel z pamięci – bez pojawiania się i znikania pozycji
+    if(!wszystko&&sc0)L=sc0.l.slice();else
     ["uprof","umsg","uznaj","ufav","usteam","umodt","ukonto","ulogout"].forEach(function(id){if(rdy[id]===false&&sc0){var ce=sc0.l.filter(function(x){return x[0]===id})[0];if(ce){L.push(ce);return}}
       var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return;
       L.push([id,e.innerHTML.replace(/\sid="[^"]*"/g,""),{uprof:PHASH,umsg:PHASH+"/"+u.id+"/wiadomosci",uznaj:PHASH+"/"+u.id+"/znajomi",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id]||""])});
@@ -3178,13 +3180,16 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   else{try{var sc=JSON.parse(localStorage.getItem("side.h")||"null");if(sc&&sc.l)L=sc.l}catch(e2){}if(!L.length){n.style.display="none";return}}
   // pozycje z adresem są prawdziwymi odnośnikami – działa prawy przycisk → „Otwórz w nowej karcie”, środkowy przycisk i Ctrl+klik
   var h=L.map(function(x){return x[2]?'<a class="pfsb'+(on===x[0]?" on":"")+'" href="'+esc(x[2])+'" data-um="'+x[0]+'">'+x[1]+'</a>':'<button type="button" class="pfsb'+(on===x[0]?" on":"")+'" data-um="'+x[0]+'">'+x[1]+'</button>'}).join("");
+  if(n.__h!==h&&n.innerHTML){var t0=document.createElement("nav");t0.innerHTML=h;if(t0.innerHTML===n.innerHTML)n.__h=h} // ta sama treść (np. panel z migawki) nie jest wstawiana drugi raz – na telefonie rządek nie mrugał
   if(n.__h!==h){n.innerHTML=h;n.__h=h}
   // Profil, ulubione, gry ze Steam i ustawienia konta mają tę samą szerokość (1180 px, jak „Moje ulubione”), więc panel stoi tuż przy nich i nie skacze.
-  n.style.cssText="";n.className="pfside wide";var r=v.getBoundingClientRect();
-  if(r.left>=236){var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
+  // (5.12) klasa i styl panelu zmieniane tylko, gdy naprawdę trzeba – wcześniej przy każdym wywołaniu na chwilę „wide” i z powrotem,
+  // co na telefonie od nowa tworzyło przewijany rządek (migał pasek przewijania, rządek wracał na początek)
+  var r=v.getBoundingClientRect();
+  if(r.left>=236){if(n.className!=="pfside wide"){n.style.cssText="";n.className="pfside wide"}var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
     if(mb&&mb.offsetParent&&(onPul||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top);
     n.style.left=Math.round(r.left-226-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
-  else{n.className="pfside";n.style.maxWidth=getComputedStyle(v).maxWidth;n.style.marginLeft="auto";n.style.marginRight="auto";
+  else{if(n.className!=="pfside"){n.style.cssText="";n.className="pfside"}var mw=getComputedStyle(v).maxWidth;if(n.style.maxWidth!==mw)n.style.maxWidth=mw;if(n.style.marginLeft!=="auto"){n.style.marginLeft="auto";n.style.marginRight="auto"}
     var ak=n.querySelector(".pfsb.on");if(ak&&(ak.offsetLeft<n.scrollLeft||ak.offsetLeft+ak.offsetWidth>n.scrollLeft+n.clientWidth))n.scrollLeft=Math.max(0,ak.offsetLeft-12)}}   // (5.12) na telefonie podświetlona pozycja zawsze widoczna w rządku
 window.addEventListener("resize",function(){sideUI()});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-um]");if(!t)return;if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return; // nowa karta / nowe okno – zostawiamy przeglądarce

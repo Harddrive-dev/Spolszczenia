@@ -744,7 +744,7 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .omsg button:hover,.omsg button:focus-visible{border-color:var(--accent);outline:none}.omsg small{color:var(--muted)}
 /* (4.12) Profil – ulubione gry i ostatnie wpisy na pierwszym ekranie */
 .pfall{float:right;margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none}button.lnk.pfall{font-size:13px;font-weight:400;color:var(--muted);text-decoration:underline}a.pfall:hover,button.lnk.pfall:hover{color:var(--accent)}
-.pfulb{display:flex;gap:14px;float:right;margin-left:auto}.pfulb .lnk{font-size:13px;font-weight:400;color:var(--muted);text-decoration:underline}.pfulb .lnk:hover{color:var(--accent)}
+.pfulb{display:flex;gap:14px;float:none;margin-left:auto}.pfc h3.pfuh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.pfuh>i{margin-right:-4px}.pfulb .lnk{font-size:13px;font-weight:400;color:var(--muted);text-decoration:underline}.pfulb .lnk:hover{color:var(--accent)}
 .wybt{margin:4px 0 10px;font-size:14px;color:var(--muted)}.wybt b{color:var(--text)}.wybt b.max{color:#e0566b;animation:wybmax .4s}@keyframes wybmax{30%{transform:scale(1.25)}}
 #wybl{max-height:52vh;overflow:auto;padding:4px 2px;margin:0 -2px}.wyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .wyk{position:relative;display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:0;color:var(--text);font:inherit;font-size:11.5px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer;min-width:0;transition:transform .15s}
@@ -765,7 +765,7 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfug .pasw .thumb{flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;border:0;border-radius:0}
 .pfug a:hover .pasw{border-color:var(--accent)}
 .pfug span.t2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.pfuo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.pfuo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.pfuo>span{display:flex;flex-direction:column;gap:3px}.pfuo b{color:var(--text);font-size:15px}.pfuo small{font-size:13px}
 @media(max-width:700px){.pfug{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* (4.12) Profil – Kącik gracza (do 6 zdjęć, R2) */
 .pfkz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -3089,9 +3089,9 @@ function pfKomRow(c,K){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key
 function pfOstatnie(d){var K=PRF.kom;if(!K||K.err||!K.rows||!K.rows.length)return "";if(!items.length&&K.rows.slice(0,3).some(function(c){return c.game_key&&!c._t}))return ""; // bez katalogu – tylko gdy w pamięci są nazwy gier
   return '<div class="pfc"><h3><i class=ik-chat></i> Ostatnie wpisy<a class="pfall" href="'+esc(pfUrl(d,"wpisy"))+'">Wszystkie ('+d.komentarze+') →</a></h3><div class="pfkl">'+K.rows.slice(0,3).map(function(c){return pfKomRow(c,K)}).join("")+'</div></div>'}
 function pfUlub(d){var x=pfDod(d);
-  if(d.wlasny&&!x.pokaz_ulubione)return d.ulubione?'<div class="pfc pfuo"><span><i class=ik-star></i> Twoje ulubione gry ('+d.ulubione+') widzisz tylko Ty.</span><button class="btn" type="button" id="pfulon">Pokaż na profilu</button></div>':'';
+  if(d.wlasny&&!x.pokaz_ulubione)return d.ulubione?'<div class="pfc pfuo"><span><b><i class=ik-star></i> Ulubione gry ('+d.ulubione+') – ukryte</b><small>Inni nie widzą ich na Twoim profilu. Tę ramkę widzisz tylko Ty.</small></span><button class="btn" type="button" id="pfulon">Pokaż innym</button></div>':'';
   var a=(x.ulubione||[]).map(function(k){return gameByKey(k)}).filter(Boolean);if(!a.length)return "";
-  return '<div class="pfc"><h3><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<span class="pfall pfulb"><button type="button" class="lnk" id="pfulwyb">'+(x.wybrane?'Zmień wybór':'Wybierz gry')+'</button><button type="button" class="lnk" id="pfuloff">Ukryj na profilu</button></span>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="pfug">'+
+  return '<div class="pfc"><h3'+(d.wlasny?' class="pfuh"':'')+'><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<span class="pfall pfulb"><button type="button" class="lnk" id="pfulwyb">'+(x.wybrane?'Zmień wybór':'Wybierz gry')+'</button><button type="button" class="lnk" id="pfuloff" title="Inni nie będą widzieć tej sekcji na Twoim profilu">Ukryj przed innymi</button></span>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="pfug">'+
     a.map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
 // (4.12) Menu konta na własnym profilu (zamiast rozwijanego pod nickiem): przyciski „klikają” ukryte pozycje starego menu (#umenu),
 // więc działają dokładnie tak samo (ulubione, Steam, Pulpit/Moderacja, ustawienia, wylogowanie) i pokazują te same liczniki.

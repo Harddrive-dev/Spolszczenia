@@ -1,0 +1,27 @@
+// GryPoPolsku.pl – pasek „Ostatnio w Tawernie” (5.12.2026): przesuwające się najnowsze wpisy z Tawerny (z ostatnich 7 dni).
+// Wczytywany zwykłym <script> zaraz za <div id="twtk"> (strona główna, strony gier, platform, Aktualności…; nie w Tawernie),
+// więc pasek – ze stylem i treścią z pamięci przeglądarki (tw.tick) – jest gotowy przed pierwszym rysowaniem; baza w tle najwyżej co 2 min.
+(function(){
+  if(!document.getElementById("twtk-css")){var st=document.createElement("style");st.id="twtk-css";st.textContent='.twtk{display:flex;align-items:center;gap:10px;height:38px;margin:14px 0;padding:0 6px 0 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;font-size:14px}.twtk-l{flex:none;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}.twtk-l:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}.twtk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}.twtk-t{display:flex;width:max-content;animation:twtk 40s linear infinite}.twtk-t>div{display:flex;align-items:center;white-space:nowrap}.twtk:hover .twtk-t,.twtk:focus-within .twtk-t,.twtk.stop .twtk-t{animation-play-state:paused}.twtk-t a{color:var(--text);text-decoration:none;padding:4px 6px;border-radius:8px;transition:color .15s}.twtk-t a:hover{color:var(--accent)}.twtk-t a b{font-weight:700}.twtk-t a span{color:var(--muted)}.twtk-t i{font-style:normal;color:var(--muted);padding:0 8px}.twtk-t.st{animation:none}.twtk-t.st a{color:var(--muted)}@keyframes twtk{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.twtk-v{overflow-x:auto}.twtk-t{animation:none}.twtk-t>div[aria-hidden]{display:none}}.inview .twtk{display:none}.inview .twtk{display:none}';document.head.appendChild(st)}
+  if(!document.getElementById("twtk"))return;
+
+  var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",box=document.getElementById("twtk"),tr=document.getElementById("twtkt"),ost="";
+  function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function slug(t){return String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+  function url(w){var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}
+  function ago(ts){var m=(Date.now()-new Date(ts))/6e4;if(!(m>=0))return "";if(m<1)return "przed chwilą";if(m<60)return Math.floor(m)+" min";if(m<1440)return Math.floor(m/60)+" godz.";var d=Math.floor(m/1440);return d===1?"wczoraj":d+" dni"}
+  function maluj(L){var sw=Date.now()-7*864e5;L=(L||[]).filter(function(w){return new Date(w.created_at)>sw});
+    var k=JSON.stringify(L.map(function(w){return [w.id,w.tytul,w.author]}));if(k===ost&&tr.firstChild)return;ost=k;
+    if(!L.length){tr.className="twtk-t st";tr.innerHTML='<a href="/tawerna/">Masz pytanie o spolszczenie albo chcesz pogadać o grach? Zajrzyj do Tawerny →</a>';return}
+    var h=L.map(function(w){return '<a href="'+url(w)+'"><b>'+e(w.author||"Gracz")+'</b> '+e(String(w.tytul||"").slice(0,70))+' <span>· '+ago(w.created_at)+'</span></a>'}).join('<i>•</i>');
+    tr.className="twtk-t";tr.innerHTML='<div>'+h+'<i>•</i></div><div aria-hidden="true">'+h+'<i>•</i></div>';
+    var w=tr.firstChild.offsetWidth||800;tr.style.animationDuration=Math.max(20,Math.round(w/35))+"s"}
+  var c=null;try{c=JSON.parse(localStorage.getItem("tw.tick"))}catch(x){}
+  if(c&&c.l)maluj(c.l);else tr.innerHTML='<a href="/tawerna/">&nbsp;</a>';
+  if(!c||Date.now()-(+c.t||0)>12e4){
+    fetch(U+"?select=id,tytul,author,created_at&order=created_at.desc&limit=8&created_at=gt."+encodeURIComponent(new Date(Date.now()-7*864e5).toISOString()),{headers:{apikey:K,Authorization:"Bearer "+K}})
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){if(!Array.isArray(L))return;try{localStorage.setItem("tw.tick",JSON.stringify({t:Date.now(),l:L}))}catch(x){}maluj(L)}).catch(function(){})}
+  // telefon: dotknięcie zatrzymuje / wznawia przesuwanie (klik w wpis i tak go otwiera)
+  box.addEventListener("touchstart",function(){box.classList.toggle("stop")},{passive:true});
+
+})();

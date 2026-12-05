@@ -789,7 +789,7 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfsb:hover,.pfsb:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
 .pfsb.on{border-color:var(--accent);color:var(--accent);font-weight:700}a.pfsb{text-decoration:none;box-sizing:border-box}
 .ndot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-left:2px;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,59,48,.2)} /* (5.12) czerwona kropka zamiast „· 2 nowe” – nowości w ulubionych / grach ze Steam */
-.pfsb{position:relative}.pfsb .ndot{position:absolute;left:23px;top:6px;margin:0;width:8px;height:8px;box-shadow:0 0 0 2px #2a1416} /* w panelu kropka na ikonce – nie poszerza pozycji */
+.pfsb{position:relative}.pfside.wide .pfsb{white-space:normal;line-height:1.3} /* (5.12) długa pozycja (np. „Moje gry ze Steam (1234)”) schodzi do 2. linijki zamiast wychodzić poza panel */.pfsb .ndot{position:absolute;left:23px;top:6px;margin:0;width:8px;height:8px;box-shadow:0 0 0 2px #2a1416} /* w panelu kropka na ikonce – nie poszerza pozycji */
 .pfsb .bd{background:#d9534f;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:1.6;font-weight:700}
 .pfside.wide{position:absolute;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
 .pfside.wide .pfsb{border-color:transparent;background:none;width:100%}.pfside.wide .pfsb:hover,.pfside.wide .pfsb:focus-visible{transform:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pfside.wide .pfsb.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
@@ -2742,7 +2742,7 @@ function steamUI(){
   var su=$("steamu");su.textContent=un>99?"99+":String(un);su.style.display=un?"":"none";
   if($("pfsideg"))setTimeout(sideUI,0);
   b.title=lbl+(cnt?" ("+cnt+")":"")+(un?" – "+un+" "+(un===1?"nowość":(un%10>=2&&un%10<=4&&(un%100<10||un%100>=20)?"nowości":"nowości"))+" do Twoich gier":"");b.setAttribute("aria-label",b.title);
-  var us=$("usteam");if(us){us.style.display=me()&&show?"":"none";us.innerHTML=(STEAM.st==="linked"||early)?"<i class=ik-pad></i> Moje gry ze Steam"+(cnt?" ("+cnt+")":"")+(un?'<span class="ndot" title="'+un+' '+(un===1?'nowość':'nowości')+'"></span>':""):"<i class=ik-pad></i> Połącz konto Steam"}
+  var us=$("usteam");if(us){us.style.display=me()&&show?"":"none";us.innerHTML=(STEAM.st==="linked"||early)?"<i class=ik-pad></i> Gry ze Steam"+(cnt?" ("+cnt+")":"")+(un?'<span class="ndot" title="'+un+' '+(un===1?'nowość':'nowości')+'"></span>':""):"<i class=ik-pad></i> Połącz konto Steam"}
   var tip=$("steamtip"),seen="1";try{seen=localStorage.getItem("steam.tip")||""}catch(e){}
   tip.style.display=(show&&!seen&&STEAM.st!=="linked"&&!onSteam)?"":"none";
   if(tip.style.display===""){$("steamtipgo").textContent=me()?"Połącz Steam":"Zaloguj się";try{if(!localStorage.getItem("steam.tipn")){localStorage.setItem("steam.tipn","1");stZd("st_pok")}}catch(e3){}var r1=b.getBoundingClientRect(),r0=$("uchip").getBoundingClientRect();tip.style.left=Math.max(0,Math.min(r1.left-r0.left,window.innerWidth-300-r0.left))+"px"}

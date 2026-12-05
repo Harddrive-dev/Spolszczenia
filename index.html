@@ -743,6 +743,15 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .oml{display:block;margin:12px 0 0;font-weight:700;font-size:14px}.oml small{font-weight:400;color:var(--muted);margin-left:6px}
 .oml .t,.oml input.t{display:block;width:100%;box-sizing:border-box;margin-top:6px;font-weight:400}
 .ompl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+/* (5.12) „Teraz gram w” – zmiana od razu na profilu */
+.pfgraw{position:relative;display:inline-flex;align-items:center;gap:5px}
+.pfgred{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s,transform .15s}
+.pfgred:hover,.pfgred:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
+button.pfgra0{border-style:dashed;background:none;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;padding:7px 12px}
+button.pfgra0:hover,button.pfgra0:focus-visible{color:var(--accent)}
+.pfgrp{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:40;width:min(340px,88vw);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);text-align:left}
+.pfgrp .t{width:100%;box-sizing:border-box}
+.pfgdel{margin-top:8px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;padding:2px 0}.pfgdel:hover{color:var(--accent)}
 .omsg{display:grid;gap:4px;margin-top:6px}.omsg button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s}
 .omsg button:hover,.omsg button:focus-visible{border-color:var(--accent);outline:none}.omsg small{color:var(--muted)}
 /* (4.12) Profil – ulubione gry i ostatnie wpisy na pierwszym ekranie */
@@ -3632,12 +3641,34 @@ function pfPlA(){return [].slice.call(document.querySelectorAll("footer .fpl a")
 function pfPlUrl(p){var a=pfPlA(),x=String(p).toLowerCase();for(var i=0;i<a.length;i++)if(a[i].textContent.trim().toLowerCase()===x)return a[i].getAttribute("href");return ""}
 function pfPlLista(){var a=pfPlA().map(function(x){return x.textContent.trim()});return a.length?a:["PC","PSP","PS2","PSX","Switch","NDS","GBA"]}
 function pfGraC(k,v){try{var c=JSON.parse(localStorage.getItem("pfg.c")||"null")||{};if(v===undefined)return c[k]||null;if(c[k]&&c[k].g===v.g&&c[k].i===v.i)return;c[k]=v;var ks=Object.keys(c);if(ks.length>60)delete c[ks[0]];localStorage.setItem("pfg.c",JSON.stringify(c))}catch(e){}return null}
+function pfGraW(chip){return '<span class="pfgraw">'+(chip?chip+'<button type="button" class="pfgred" data-pfgra aria-label="Zmień grę, w którą teraz grasz" title="Zmień grę"><i class=ik-pencil></i></button>':'<button type="button" class="pfgra pfgra0" data-pfgra>+ Teraz gram w…</button>')+'</span>'}
+// okienko pod „Teraz gram w”: szukanie gry z katalogu, wybór = zapis od razu; „Usuń” czyści
+function pfGraOtworz(b){var w=b.closest(".pfgraw");if(!w)return;var st=w.querySelector(".pfgrp");if(st){st.remove();return}pfGraZamknij();
+  var o=pfDod(PRF.data).omnie||{},p=document.createElement("div");p.className="pfgrp";
+  p.innerHTML='<input class="t" id="pfgq" autocomplete="off" placeholder="W co teraz grasz? Wpisz nazwę…" aria-label="Szukaj gry"><div class="omsg" id="pfgs"></div>'+(o.gra?'<button type="button" class="pfgdel" id="pfgdel">Usuń „Teraz gram w”</button>':'')+'<p class="msg err" id="pfgerr" style="display:none"></p>';
+  w.appendChild(p);setTimeout(function(){var q=$("pfgq");if(q)q.focus()},0)}
+function pfGraZamknij(){document.querySelectorAll(".pfgrp").forEach(function(x){x.remove()})}
+function pfGraSzukaj(){var box=$("pfgs"),inp=$("pfgq");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
+  box.innerHTML=(items||[]).filter(function(g){return srchHit(g,q)}).slice(0,6).map(function(g){return '<button type="button" data-pfgk="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
+async function pfGraZapisz(k){var d=PRF.data;if(!d||!d.wlasny||!me())return;var o=pfDod(d).omnie||{},er=$("pfgerr");
+  document.querySelectorAll(".pfgrp button").forEach(function(x){x.disabled=true});
+  try{var r=await sb.rpc("profil_omnie_zapisz",{p_opis:o.opis||"",p_platformy:o.platformy||[],p_gra:k,p_steam:o.steam||"",p_discord:o.discord||"",p_youtube:o.youtube||""});if(r.error)throw r.error;
+    d.dod=d.dod||{};d.dod.omnie=r.data;pfDodZapisz();pfGraZamknij();renderProf()}
+  catch(e){document.querySelectorAll(".pfgrp button").forEach(function(x){x.disabled=false});if(er){er.textContent=(e&&e.message)||"Nie udało się zapisać. Spróbuj ponownie.";er.style.display=""}}}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest("[data-pfgra]");if(b){e.preventDefault();pfGraOtworz(b);return}
+  var k=t.closest("[data-pfgk]");if(k){pfGraZapisz(k.getAttribute("data-pfgk"));return}
+  if(t.closest("#pfgdel")){pfGraZapisz("");return}
+  if(!t.closest(".pfgrp"))pfGraZamknij()});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="pfgq")pfGraSzukaj()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.querySelector(".pfgrp"))pfGraZamknij()});
 function pfOmnie(d){var o=pfDod(d).omnie,h="";
-  if(!pfOmJest(d))return d.wlasny?'<p class="pfom0"><button type="button" class="pfomb" id="pfomed2">+ Napisz coś o sobie</button></p>':"";
+  if(!pfOmJest(d))return d.wlasny?'<p class="pfom0"><button type="button" class="pfomb" id="pfomed2">+ Napisz coś o sobie</button>'+(CM?' '+pfGraW(""):"")+'</p>':"";
   if(o.opis)h+='<p class="pfbio">'+esc(o.opis)+'</p>';
   var r="";(o.platformy||[]).forEach(function(p){var u=pfPlUrl(p);r+=u?'<a class="pfpl" href="'+esc(u)+'" title="Spolszczenia na '+esc(p)+'">'+esc(p)+'</a>':'<span class="pfpl">'+esc(p)+'</span>'});
   var g=o.gra&&gameByKey(o.gra),gc=null;if(g){gc={g:g.game,i:imgOk(g.img)?g.img:""};pfGraC(o.gra,gc)}else if(o.gra&&!items.length)gc=pfGraC(o.gra); // (5.12) bez katalogu – nazwa i okładka z pamięci, „Teraz gram w” nie znika na chwilę
-  if(gc)r+='<a class="pfgra" href="/gra/'+encodeURIComponent(o.gra)+'/">'+(gc.i?'<img alt="" loading="lazy" src="'+esc(gc.i)+'" onerror="this.remove()">':'')+'<span>Teraz gram w: <b>'+esc(gc.g)+'</b></span></a>';
+  var chip=gc?'<a class="pfgra" href="/gra/'+encodeURIComponent(o.gra)+'/">'+(gc.i?'<img alt="" loading="lazy" src="'+esc(gc.i)+'" onerror="this.remove()">':'')+'<span>Teraz gram w: <b>'+esc(gc.g)+'</b></span></a>':"";
+  // (5.12) „Teraz gram w” zmieniane od razu tutaj (ołówek / „+ Teraz gram w…”), bez okienka „Edytuj profil”
+  if(d.wlasny&&CM)r+=pfGraW(chip);else r+=chip;
   if(r)h+='<div class="pfomr">'+r+'</div>';
   var l="";if(o.steam)l+='<a class="pflk" href="'+esc(safe(o.steam))+'" target="_blank" rel="noopener nofollow">Steam ↗</a>';
   if(o.youtube)l+='<a class="pflk" href="'+esc(safe(o.youtube))+'" target="_blank" rel="noopener nofollow">YouTube ↗</a>';
@@ -3655,16 +3686,14 @@ function omModal(){var d=PRF.data;if(!me()||!d||!d.wlasny)return;var o=pfDod(d).
   openModal('<h2 class="avh"><i class=ik-pencil></i> O mnie</h2><p class="msg dsub">To widzą wszyscy na Twoim profilu. Każde pole możesz zostawić puste.</p>'+
     '<label class="oml">Opis <small id="omn"></small><textarea class="t" id="omopis" maxlength="200" rows="3" placeholder="Np. w co grasz, na czym i co lubisz">'+esc(o.opis||"")+'</textarea></label>'+
     '<div class="oml">Moje platformy <small>najwyżej 6</small><div class="ompl" id="ompl">'+pfPlLista().map(function(p){var on=pl.indexOf(p)>-1;return '<button type="button" class="pfpl'+(on?" on":"")+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+'</button>'}).join("")+'</div></div>'+
-    '<label class="oml">Teraz gram w <small>gra z katalogu</small><input class="t" id="omgra" autocomplete="off" placeholder="Zacznij pisać nazwę gry…" value="'+esc(g?g.game:"")+'"></label><div class="omsg" id="omsg"></div>'+
     '<label class="oml">Steam <small>link do profilu</small><input class="t" id="omsteam" inputmode="url" placeholder="https://steamcommunity.com/id/twojanazwa" value="'+esc(o.steam||"")+'"></label>'+
     '<label class="oml">Discord <small>sam nick</small><input class="t" id="omdc" maxlength="37" placeholder="np. harddrive" value="'+esc(o.discord||"")+'"></label>'+
     '<label class="oml">YouTube <small>link do kanału</small><input class="t" id="omyt" inputmode="url" placeholder="https://www.youtube.com/@twojkanal" value="'+esc(o.youtube||"")+'"></label>'+
     '<p class="msg err" id="omerr" style="display:none"></p><p class="btns"><button class="btn on" type="button" id="omsave">Zapisz</button><button class="btn" type="button" id="omno">Anuluj</button></p>');omCnt()}
-async function omSave(t){var er=$("omerr"),gv=$("omgra").value.trim();function blad(m){er.textContent=m;er.style.display=""}
-  if(gv&&!OMG){blad("Wybierz grę z listy podpowiedzi (albo wyczyść to pole).");return}
+async function omSave(t){var er=$("omerr"),gv=(pfDod(PRF.data).omnie||{}).gra||"";function blad(m){er.textContent=m;er.style.display=""} // (5.12) gra zmieniana na profilu (pfGraW) – tu zostaje bez zmian
   var pl=[].map.call(document.querySelectorAll("#ompl .pfpl.on"),function(b){return b.getAttribute("data-p")});
   t.disabled=true;er.style.display="none";
-  try{var r=await sb.rpc("profil_omnie_zapisz",{p_opis:$("omopis").value,p_platformy:pl,p_gra:gv?OMG:"",p_steam:$("omsteam").value,p_discord:$("omdc").value,p_youtube:$("omyt").value});if(r.error)throw r.error;
+  try{var r=await sb.rpc("profil_omnie_zapisz",{p_opis:$("omopis").value,p_platformy:pl,p_gra:gv,p_steam:$("omsteam").value,p_discord:$("omdc").value,p_youtube:$("omyt").value});if(r.error)throw r.error;
     if(PRF.data){PRF.data.dod=PRF.data.dod||{};PRF.data.dod.omnie=r.data;pfDodZapisz()}closeModal();renderProf()}
   catch(e){t.disabled=false;blad((e&&e.message)||"Nie udało się zapisać. Spróbuj ponownie.")}}
 async function pfSerceKlik(t){var d=PRF.data;if(!d||d.wlasny)return;if(!me()){openModal(loginHtml());return}

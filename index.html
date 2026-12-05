@@ -857,6 +857,8 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .pftabs{display:flex;gap:6px;margin:-2px 0 8px}.pftabs button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px;padding:7px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.pftabs button{transition:border-color .15s,color .15s,background-color .15s,transform .15s}.pftabs button:not(.on):hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
 .pftabs button.on{background:var(--accent);border-color:var(--accent);color:#1f1513}.pftabs .bd{margin-left:4px}
 .pfn2{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:start;padding:10px 10px;border:1px solid var(--line);background:var(--bg);border-radius:12px;margin-bottom:6px;transition:border-color .15s,transform .15s,box-shadow .15s}.pfn2:last-child{margin-bottom:0}
+/* (5.12) Punkty w dwóch kolumnach na szerszym ekranie (najnowsze u góry, czytane wierszami) */
+@media(min-width:720px){.pflist.pfl2{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;align-content:start}.pflist.pfl2 .pfn2{margin-bottom:0}.pflist.pfl2 .pfmore{grid-column:1/-1}}
 .pflist{max-height:440px;overflow-y:auto;padding:3px 6px 4px 2px;margin:0 -6px 0 -2px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;overscroll-behavior:contain}
 .pflist::-webkit-scrollbar{width:6px}.pflist::-webkit-scrollbar-thumb{background:var(--accent);border-radius:9px}
 .pfmore{display:block;width:100%;margin-top:8px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:9px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}.pfmore:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
@@ -3028,9 +3030,9 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
   km.forEach(function(o){if(o.like)o.h=item('<i class=ik-heart></i>','pl','Twój wpis '+(o.n>1?'dostał <b>'+o.n+' × <i class=ik-heart></i></b>':'dostał <i class=ik-heart></i>')+(o.pkt?' <span class="pfpk">+'+o.pkt+' pkt</span>':''),cyt(o.q),o.meta,o.t,o.nw,o.l)});
   km.sort(function(a,b){return b.t-a.t});pk.sort(function(a,b){return b.t-a.t});
   var nk=km.filter(function(e){return e.nw}).length,tab=PRF.tab||(km.length||!pk.length?"k":"p"),lim=PRF.lim||5;
-  function lista(a,pusty){if(!a.length)return '<p class="msg">'+pusty+'</p>';return '<div class="pflist">'+a.slice(0,lim).map(function(e){return e.h}).join("")+(a.length>lim?'<button type="button" class="pfmore" data-pfmore="1">Pokaż starsze ('+(a.length-lim)+')</button>':'')+'</div>'}
+  function lista(a,pusty,dwa){if(!a.length)return '<p class="msg">'+pusty+'</p>';var lim2=dwa?lim*2:lim;return '<div class="pflist'+(dwa?' pfl2':'')+'">'+a.slice(0,lim2).map(function(e){return e.h}).join("")+(a.length>lim2?'<button type="button" class="pfmore" data-pfmore="1">Pokaż starsze ('+(a.length-lim2)+')</button>':'')+'</div>'}
   return '<div class="pftabs"><button type="button" class="'+(tab==="k"?"on":"")+'" data-pftab="k">❤️ Reakcje'+(nk?' <span class="bd">'+nk+'</span>':'')+'</button><button type="button" class="'+(tab==="p"?"on":"")+'" data-pftab="p"><i class=ik-star></i> Punkty</button></div>'+
-    (tab==="k"?lista(km,"Tu zobaczysz ❤️ i odpowiedzi innych osób pod Twoimi wpisami."):lista(pk,"Tu zobaczysz zdobyte punkty i awanse. Zagłosuj na grę tygodnia albo oceń spolszczenie!"))}
+    (tab==="k"?lista(km,"Tu zobaczysz ❤️ i odpowiedzi innych osób pod Twoimi wpisami."):lista(pk,"Tu zobaczysz zdobyte punkty i awanse. Zagłosuj na grę tygodnia albo oceń spolszczenie!",true))}
 // Licznik nowych powiadomień (czerwona kropka przy nicku i w menu „Mój profil”)
 var POWN=0;
 async function loadPowN(){POWN=me()?hdrC("pow"):0;powUI();if(!CM||!me())return;try{var r=await sb.rpc("powiad_nowe");if(!r.error&&me()){POWN=+r.data||0;hdrC("pow",POWN)}}catch(e){}powUI()}

@@ -788,6 +788,8 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfsb{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,color .15s,background .15s}
 .pfsb:hover,.pfsb:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
 .pfsb.on{border-color:var(--accent);color:var(--accent);font-weight:700}a.pfsb{text-decoration:none;box-sizing:border-box}
+.ndot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-left:2px;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,59,48,.2)} /* (5.12) czerwona kropka zamiast „· 2 nowe” – nowości w ulubionych / grach ze Steam */
+.pfsb{position:relative}.pfsb .ndot{position:absolute;left:23px;top:6px;margin:0;width:8px;height:8px;box-shadow:0 0 0 2px #2a1416} /* w panelu kropka na ikonce – nie poszerza pozycji */
 .pfsb .bd{background:#d9534f;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:1.6;font-weight:700}
 .pfside.wide{position:absolute;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
 .pfside.wide .pfsb{border-color:transparent;background:none;width:100%}.pfside.wide .pfsb:hover,.pfside.wide .pfsb:focus-visible{transform:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pfside.wide .pfsb.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
@@ -2740,7 +2742,7 @@ function steamUI(){
   var su=$("steamu");su.textContent=un>99?"99+":String(un);su.style.display=un?"":"none";
   if($("pfsideg"))setTimeout(sideUI,0);
   b.title=lbl+(cnt?" ("+cnt+")":"")+(un?" – "+un+" "+(un===1?"nowość":(un%10>=2&&un%10<=4&&(un%100<10||un%100>=20)?"nowości":"nowości"))+" do Twoich gier":"");b.setAttribute("aria-label",b.title);
-  var us=$("usteam");if(us){us.style.display=me()&&show?"":"none";us.innerHTML=(STEAM.st==="linked"||early)?"<i class=ik-pad></i> Moje gry ze Steam"+(cnt?" ("+cnt+")":"")+(un?" · "+un+" nowe":""):"<i class=ik-pad></i> Połącz konto Steam"}
+  var us=$("usteam");if(us){us.style.display=me()&&show?"":"none";us.innerHTML=(STEAM.st==="linked"||early)?"<i class=ik-pad></i> Moje gry ze Steam"+(cnt?" ("+cnt+")":"")+(un?'<span class="ndot" title="'+un+' '+(un===1?'nowość':'nowości')+'"></span>':""):"<i class=ik-pad></i> Połącz konto Steam"}
   var tip=$("steamtip"),seen="1";try{seen=localStorage.getItem("steam.tip")||""}catch(e){}
   tip.style.display=(show&&!seen&&STEAM.st!=="linked"&&!onSteam)?"":"none";
   if(tip.style.display===""){$("steamtipgo").textContent=me()?"Połącz Steam":"Zaloguj się";try{if(!localStorage.getItem("steam.tipn")){localStorage.setItem("steam.tipn","1");stZd("st_pok")}}catch(e3){}var r1=b.getBoundingClientRect(),r0=$("uchip").getBoundingClientRect();tip.style.left=Math.max(0,Math.min(r1.left-r0.left,window.innerWidth-300-r0.left))+"px"}
@@ -2900,7 +2902,7 @@ async function favLoad(){var u=me();
 function favUI(){if(WYB&&$("wybl"))wybRys();var u=me(),n=0,un=0;if(u&&FAV.ok){n=favGames().length;un=favUnread().length}
   if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.st==="linked"&&STEAM.row&&STEAM.list&&STEAM.list.length&&items.length){var sg0=$("stgrid");htmlGuard(sg0); /* nie czyścimy zapamiętanej listy, zanim przyjdą dane */if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
   [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk],.fwh[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
-  var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="bd">'+un+' nowe</span>':'')}
+  var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="ndot" title="'+un+' '+(un===1?'nowość':'nowości')+'"></span>':'')}
   if(typeof sideUI==="function"&&$("pfsideg"))sideUI();
   try{if(u&&FAV.ok&&!FAV.err){localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}
   document.querySelectorAll(".hrt[data-fk]").forEach(function(h){var on=isFav(h.getAttribute("data-fk")),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.title=t;h.setAttribute("aria-label",t)});

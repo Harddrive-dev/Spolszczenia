@@ -1822,10 +1822,14 @@ function fzOk(g,z){if(!z||!modWidok())return true;if(!mozeEdytowac(g))return fal
 function isAdmin(){return roleLoaded?myRole==="admin":emailIsOwner()}
 async function loadRole(){
   if(!CM||!me()){myRole=null;roleLoaded=false;return}
+  // (5.12) rola, platformy opiekuna i grupy DEV-a od razu z pamięci („ja.c”) – przyciski edycji/moderacji są od pierwszego rysowania, baza sprawdza w tle
+  if(!roleLoaded){try{var jc=JSON.parse(localStorage.getItem("ja.c")||"null");if(jc&&jc.id===me().id&&("r" in jc)){myRole=jc.r||null;myPlat=Array.isArray(jc.p)?jc.p:[];myGrp=Array.isArray(jc.g)?jc.g:[];roleLoaded=true;roleUI()}}catch(e0){}}
   var przed=roleLoaded?JSON.stringify([myRole,myPlat,myGrp]):null;
   try{var r=await sb.rpc("my_role");if(r.error)throw r.error;myRole=r.data||null;myPlat=[];
-    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];if(myRole==="dev"){var rg=await sb.rpc("my_groups");myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[]}roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole}))}catch(e3){}}catch(e){roleLoaded=false}
+    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];if(myRole==="dev"){var rg=await sb.rpc("my_groups");myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[]}roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole,p:myPlat,g:myGrp}))}catch(e3){}}catch(e){if(przed===null)roleLoaded=false} // błąd bazy: zostaje rola z pamięci
   if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
+  roleUI()}
+function roleUI(){
   updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
 // ===== Własny nick na stronie (tabela profiles – SQL profile-nick.sql). Nick z profilu ma pierwszeństwo przed danymi z Google/Discorda. =====
 // PROF.ok: null = jeszcze nie wczytano, false = brak tabeli lub błąd (wtedy nic nie pokazujemy i działa stary podpis).
@@ -2889,7 +2893,7 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -3114,9 +3118,12 @@ function pfAktOc(d){var a=PRF.akt;if(!d.wlasny||!a||a.oc==null)return "";var z=M
 function pfAktGlos(d){var a=PRF.akt;if(!d.wlasny||!a||a.gl==null)return "";
   var g=a.gl&&typeof a.gl==="string"?gameByKey(a.gl):null;
   return a.gl?'<em class="pfdz">✓ W tym tygodniu już zagłosowałeś'+(g?': <a class="pfgl" href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a>':'')+'</em>':'<a class="pfdz ok" href="#/glosowanie">W tym tygodniu jeszcze nie głosowałeś – zagłosuj ›</a>'}
+// (5.12) kafelki „status dnia” (głos w tym tygodniu, ile ocen dziś) z pamięci („pfa.c”, ten sam dzień) – bez zmiany tekstu chwilę po odświeżeniu
+function pfDzis(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function pfAktC(){try{var j=jaId(),c=JSON.parse(localStorage.getItem("pfa.c")||"null");if(j&&c&&c.u===j.id&&c.dz===pfDzis())return {oc:c.oc,gl:c.gl}}catch(e){}return null}
 async function pfAktLoad(){if(!CM||!me())return;var t=PRF.t,od=new Date();od.setHours(0,0,0,0);
   try{var r=await Promise.all([sb.from("oceny").select("gra",{count:"exact",head:true}).eq("user_id",me().id).gte("created_at",od.toISOString()),sb.rpc("my_vote")]);if(t!==PRF.t)return;
-    PRF.akt={oc:r[0].error?null:(r[0].count||0),gl:r[1].error?null:(r[1].data?(typeof r[1].data==="string"?r[1].data:(r[1].data.game_key||true)):false)};if(onProf&&!PRF.sub)renderProf()}catch(e){}}
+    var ak0=JSON.stringify(PRF.akt);PRF.akt={oc:r[0].error?null:(r[0].count||0),gl:r[1].error?null:(r[1].data?(typeof r[1].data==="string"?r[1].data:(r[1].data.game_key||true)):false)};try{localStorage.setItem("pfa.c",JSON.stringify({u:me().id,dz:pfDzis(),oc:PRF.akt.oc,gl:PRF.akt.gl}))}catch(e1){}if(onProf&&!PRF.sub&&JSON.stringify(PRF.akt)!==ak0)renderProf()}catch(e){}}
 // ranga z platformą (np. „OPIEKUN PSP”) – funkcja „profil” zwraca ją w polu „ranga”
 function pfRanga(d){if(d&&d.rola==="dev")return "DEV"+(d.ranga&&d.ranga!=="DEV"?" · "+d.ranga:"");   // (2.12) DEV z nazwą grupy (funkcja profil: ranga = grupa)
   return d&&d.ranga?String(d.ranga).toUpperCase():(d&&PF_RANGA[d.rola])||""}
@@ -3305,7 +3312,7 @@ function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PR
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(6).forEach(function(k){delete c[k]});localStorage.setItem("prof.snap",JSON.stringify(c))}catch(e){}}
-async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=null;PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
+async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=pfAktC();PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
   else if(key){var po=pfoGet(key);if(po){PRF.data=po;PRF.zn=znS(po.id)}}
   // zakładki z pamięci od razu (nie czekamy na odpowiedź bazy o profilu)
@@ -3315,20 +3322,24 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
   if(!CM)return;var k=key;if(!k){/* (4.12) po odświeżeniu strony sesja wraca po chwili – czekamy do 3 s, inaczej profil zostawał na danych z pamięci */if(!me()&&authTok()){for(var cz=0;cz<30&&!me()&&t===PRF.t;cz++)await new Promise(function(r){setTimeout(r,100)});if(t!==PRF.t)return}if(!me())return;k=me().id}
   try{var r=await sb.rpc("profil",{p_klucz:k});if(r.error)throw r.error;if(t!==PRF.t)return;var dod0=PRF.data&&PRF.data.dod;PRF.data=r.data||false;if(PRF.data&&dod0&&!PRF.data.dod&&dod0)PRF.data.dod=dod0;
     if(PRF.data&&!PRF.data.wlasny&&me())znStanLoad(PRF.data.id,t);   // (5.12) stan znajomości od razu, równolegle z resztą
-    if(PRF.data){try{var dr=await sb.rpc("profil_dodatki",{p_id:PRF.data.id});if(!dr.error&&dr.data)PRF.data.dod=dr.data}catch(e){}if(t!==PRF.t)return}
-    if(PRF.data&&PRF.data.wlasny){var hr=await sb.rpc("moje_punkty",{p_ile:2000});if(hr.error)hr=await sb.from("punkty").select("pkt,typ,gra,created_at").order("created_at",{ascending:true}).limit(2000);/* (3.12) moje_punkty = z numerem wpisu w Tawernie */PRF.hist=(!hr.error&&hr.data)?hr.data:[];
-      var pr=await sb.rpc("moje_powiadomienia",{p_ile:100});PRF.pow=(!pr.error&&pr.data)?pr.data:[];
-      if(PRF.sub==="powiadomienia"){var sr=await sb.rpc("powiad_przeczytane");PRF.seen=(!sr.error&&sr.data)?sr.data:null;if(!sr.error){POWN=0;hdrC("pow",0);powUI()}}
-      pfCache({data:PRF.data,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen})}
-    if(PRF.data&&!PRF.data.wlasny&&key)pfoSet(key,PRF.data);
-    if(PRF.data&&PRF.data.wlasny&&!PRF.sub)pfAktLoad();
+    // (5.12) wszystko naraz (wcześniej dodatki → punkty → powiadomienia jedno po drugim): profil gotowy szybciej
+    var D=PRF.data,P=[];
+    if(D){P.push(sb.rpc("profil_dodatki",{p_id:D.id}).then(function(dr){if(!dr.error&&dr.data&&t===PRF.t&&PRF.data)PRF.data.dod=dr.data},function(){}))}
+    if(D&&D.wlasny){
+      P.push(sb.rpc("moje_punkty",{p_ile:2000}).then(function(hr){return hr.error?sb.from("punkty").select("pkt,typ,gra,created_at").order("created_at",{ascending:true}).limit(2000):hr}).then(function(hr){/* (3.12) moje_punkty = z numerem wpisu w Tawernie */if(t===PRF.t)PRF.hist=(!hr.error&&hr.data)?hr.data:[]},function(){if(t===PRF.t&&!PRF.hist)PRF.hist=[]}));
+      P.push(sb.rpc("moje_powiadomienia",{p_ile:100}).then(function(pr){if(t===PRF.t)PRF.pow=(!pr.error&&pr.data)?pr.data:[]},function(){if(t===PRF.t&&!PRF.pow)PRF.pow=[]}));
+      if(PRF.sub==="powiadomienia")P.push(sb.rpc("powiad_przeczytane").then(function(sr){if(t!==PRF.t)return;PRF.seen=(!sr.error&&sr.data)?sr.data:null;if(!sr.error){POWN=0;hdrC("pow",0);powUI()}},function(){}))}
+    if(D&&!D.wlasny&&me())P.push(sb.rpc("wiadomosc_status",{p_do:D.id}).then(function(ws){if(t===PRF.t&&!ws.error)PRF.ws=ws.data},function(){}));
+    if(D&&!D.wlasny&&key)pfoSet(key,D);
+    if(D&&D.wlasny&&!PRF.sub)pfAktLoad();
     // ładny adres: #/profil/<nick> zamiast długiego kodu (bez nowego wpisu w historii)
-    if(PRF.data&&(PRF.key||PRF.sub)){var want=pfUrl(PRF.data,PRF.sub)+(PRF.sub==="wiadomosci"&&WM.z?"/"+WM.z:"");if(location.hash!==want)try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}}
-    if(PRF.data)document.title=(PRF.data.nick||"Profil")+(PRF.sub==="wpisy"?" – wpisy":PRF.sub==="znajomi"?" – znajomi":" – profil")+" – GryPoPolsku.pl";
-    if(PRF.data&&(PRF.sub==="wpisy"||!PRF.sub))pfKomLoad(PRF.data.id);
-    if(PRF.data&&PRF.sub==="wiadomosci"&&PRF.data.wlasny){wmLoad(true);wmZnLoad()}
-    if(PRF.data&&PRF.sub==="znajomi"&&PRF.data.wlasny)znLoad();
-    if(PRF.data&&!PRF.data.wlasny&&me()){var ws=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(t===PRF.t&&!ws.error)PRF.ws=ws.data}}
+    if(D&&(PRF.key||PRF.sub)){var want=pfUrl(D,PRF.sub)+(PRF.sub==="wiadomosci"&&WM.z?"/"+WM.z:"");if(location.hash!==want)try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}}
+    if(D)document.title=(D.nick||"Profil")+(PRF.sub==="wpisy"?" – wpisy":PRF.sub==="znajomi"?" – znajomi":" – profil")+" – GryPoPolsku.pl";
+    if(D&&(PRF.sub==="wpisy"||!PRF.sub))pfKomLoad(D.id);
+    if(D&&PRF.sub==="wiadomosci"&&D.wlasny){wmLoad(true);wmZnLoad()}
+    if(D&&PRF.sub==="znajomi"&&D.wlasny)znLoad();
+    await Promise.all(P);if(t!==PRF.t)return;
+    if(PRF.data&&PRF.data.wlasny)pfCache({data:PRF.data,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen})}
   catch(e){if(t!==PRF.t)return;PRF.err=true}
   renderProf()}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=e.target.closest&&e.target.closest(".pfn2.lk,.pfkm.lk");if(t&&!e.target.closest("a"))location.href=t.getAttribute("data-href")});
@@ -3660,8 +3671,10 @@ function renderRank(){var v=$("rankview");if(!v)return;var tabs=[["all","Ogółe
       out+='<a class="rkrow'+(r.ja?' ja':'')+(r.miejsce<=3?' top':'')+'" href="#/profil/'+esc(r.user_id)+'"><span class="rkm">'+md+'</span>'+wmAv(r.avatar,r.nick)+'<span class="rkn"><b>'+esc(r.nick||"Gracz")+'</b> <span class="ulv">Lv '+(+r.poziom||1)+'</span>'+'</span><span class="rkp"><b>'+(+r.punkty||0)+'</b> pkt</span></a>'});
     h+='<div class="rklist">'+out+'</div>';if(!me())h+='<p class="msg" style="margin-top:12px">Zaloguj się, żeby zbierać punkty i zobaczyć swoje miejsce.</p>'}
   v.innerHTML=h}
-async function rankLoad(){var t=++RK.t;RK.rows=null;RK.err=false;renderRank();if(!CM)return;
-  try{var r=await sb.rpc("ranking",{p_okres:RK.okres,p_ile:50});if(t!==RK.t)return;if(r.error)throw r.error;RK.rows=r.data||[]}catch(e){if(t!==RK.t)return;RK.err=true}renderRank()}
+// (5.12) ranking od razu z pamięci („rk.c”, osobno dla każdego okresu) – bez „Wczytywanie rankingu…”; baza w tle, przerysowanie tylko przy zmianie
+function rkC(o,v){try{var c=JSON.parse(localStorage.getItem("rk.c")||"null")||{};if(v===undefined)return c[o]||null;c[o]=v;localStorage.setItem("rk.c",JSON.stringify(c))}catch(e){}return null}
+async function rankLoad(){var t=++RK.t;RK.rows=rkC(RK.okres);RK.err=false;renderRank();if(!CM)return;var przed=JSON.stringify(RK.rows);
+  try{var r=await sb.rpc("ranking",{p_okres:RK.okres,p_ile:50});if(t!==RK.t)return;if(r.error)throw r.error;RK.rows=r.data||[];rkC(RK.okres,RK.rows)}catch(e){if(t!==RK.t)return;if(!RK.rows)RK.err=true}if(JSON.stringify(RK.rows)!==przed||RK.err)renderRank()}
 function showRank(){enterView("rank","Ranking graczy – GryPoPolsku.pl");rankLoad()}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rk]");if(!t||!onRank)return;RK.okres=t.getAttribute("data-rk");rankLoad()});
 // ====== USTAWIENIA KONTA (#/konto): nick na stronie (raz na 3 miesiące), hasło, dane konta ======
@@ -3998,14 +4011,18 @@ function showSubs(){
   enterView("subs","Zgłoszenia – GryPoPolsku.pl");
   renderSubs()}
 async function loadVote(){
-  if(!vLoaded)$("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
+  // (5.12) lista i głosy od razu z pamięci („gl.c”, ten sam tydzień; mój głos tylko dla tego samego konta) – bez „Wczytywanie…”, baza w tle
+  var przed=null;if(!vLoaded){var gc=null;try{gc=JSON.parse(localStorage.getItem("gl.c")||"null")}catch(e0){}var ja0=jaId();
+    if(gc&&gc.w===weekRange()&&Array.isArray(gc.rows)&&items.length){vState={rows:gc.rows,mine:ja0&&gc.u===ja0.id?gc.mine:null};vLoaded=true;renderVote("");przed=JSON.stringify(vState)}
+    else $("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>'}
   try{
     var got=await Promise.all([sb.rpc("vote_counts",{w:0}),me()?sb.rpc("my_vote"):Promise.resolve(null)]);
     var rr=got[0],m=got[1];if(rr.error)throw rr.error;
     var mine=(m&&!m.error)?m.data:null;
     if(!onVote)return;
     vState={rows:(rr.data||[]).map(function(x){return{k:x.game_key,v:+x.votes}}),mine:mine};
-    var q0=$("vq")?$("vq").value:"";vLoaded=true;renderVote(q0);if(PEND){var pk=PEND;PEND=null;try{history.replaceState(null,"",VHASH)}catch(e){}autoVote(pk)}
+    try{var ja1=jaId();localStorage.setItem("gl.c",JSON.stringify({w:weekRange(),rows:vState.rows,mine:mine,u:ja1?ja1.id:""}))}catch(e1){}
+    var q0=$("vq")?$("vq").value:"";vLoaded=true;if(JSON.stringify(vState)!==przed)renderVote(q0);if(PEND){var pk=PEND;PEND=null;try{history.replaceState(null,"",VHASH)}catch(e){}autoVote(pk)}
   }catch(e){if(onVote)$("voteview").innerHTML=VBACK+'<h2>Głosowanie</h2><p class="msg err">Głosowanie nie jest jeszcze skonfigurowane albo wystąpił błąd.</p>'}
 }
 function renderVote(q0){

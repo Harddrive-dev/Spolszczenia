@@ -2655,11 +2655,11 @@ function stNewKey(g){return keyOf(g)+"|"+nwEvent(g).date}
 function stSeen(){var u=me();if(!u)return[];var k=[];try{var o=JSON.parse(localStorage.getItem("steam.seen")||"null");if(o&&o.u===u.id&&Array.isArray(o.k))k=o.k}catch(e){}
   // + to, co zapisano na koncie (tabela steam_seen) – żeby przeczytane nowości znikały też na innych urządzeniach
   if(STEAM.srvSeen&&STEAM.srvSeen.u===u.id)k=k.concat(STEAM.srvSeen.k);return k}
-function stUnread(m){if(!STEAM.seenOk)return[]; /* (4.12) dopóki nie wiemy z konta, co już przeczytano, nie pokazujemy „nowych” – nie migają przeczytane */var k=stSeen();return m.filter(function(g){return steamCat(g).indexOf("new")>-1&&k.indexOf(stNewKey(g))<0})}
+function stUnread(m){if(!STEAM.seenOk||!KAT_PEL)return[]; /* (4.12) dopóki nie wiemy z konta, co już przeczytano, nie pokazujemy „nowych” – nie migają przeczytane */var k=stSeen();return m.filter(function(g){return steamCat(g).indexOf("new")>-1&&k.indexOf(stNewKey(g))<0})}
 function stMarkSeen(m){var u=me();if(!u)return;var k=m.filter(function(g){return steamCat(g).indexOf("new")>-1}).map(stNewKey);try{localStorage.setItem("steam.seen",JSON.stringify({u:u.id,k:k}))}catch(e){}
   STEAM.srvSeen={u:u.id,k:k};try{sb.from("steam_seen").upsert({user_id:u.id,keys:k.slice(0,2000),updated_at:new Date().toISOString()}).then(function(){},function(){})}catch(e){}}
 async function stSeenLoad(){var u=me();if(!u||!sb){STEAM.seenOk=true;return}try{var r=await sb.from("steam_seen").select("keys").maybeSingle();if(!r.error&&r.data&&Array.isArray(r.data.keys)){STEAM.srvSeen={u:u.id,k:r.data.keys}}}catch(e){}STEAM.seenOk=true;steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}
-function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(!!STEAM.seenOk&&steamCat(g).indexOf("new")>-1&&stSeen().indexOf(k)<0)}
+function stIsUnr(g){var k=stNewKey(g);return (STEAM.fresh&&STEAM.fresh.indexOf(k)>-1)||(!!STEAM.seenOk&&KAT_PEL&&steamCat(g).indexOf("new")>-1&&stSeen().indexOf(k)<0)}
 // Lista gier ze Steama zapamiętana w przeglądarce (localStorage „steam.row”, osobno dla konta) – „Moje gry Steam” pokazują się od razu,
 // a w tle sprawdzamy w bazie, czy coś się zmieniło. Po wylogowaniu pamięć jest czyszczona.
 function stCache(row){var u=me();try{if(row===undefined){var c=JSON.parse(localStorage.getItem("steam.row")||"null");return c&&u&&c.uid===u.id?c.row:null}
@@ -2722,8 +2722,8 @@ function steamUI(){
   b.style.display=show?"":"none";
   var m=steamMatches(),lbl,cnt="";
   var un=0;
-  if(!me()){lbl="Twoje gry ze Steam"}else if(early){lbl="Moje gry Steam";cnt=sc.n?String(sc.n):"";un=+sc.u||0}else if(STEAM.st==="linked"){lbl="Moje gry Steam";cnt=STEAM.row&&STEAM.row.games&&items.length?String(m.length):"";if(cnt&&!STEAM.row.is_private){if(STEAM.seenOk)un=stUnread(m).length;else if(sc)un=+sc.u||0}}else{lbl="Połącz Steam"}
-  try{if(me()&&STEAM.st==="linked"){if(STEAM.seenOk&&items.length&&!early)localStorage.setItem("steam.c",JSON.stringify({n:cnt,u:un,uid:me().id,t:Date.now()}))}else if(STEAM.st==="none"||(!me()&&!authTok()))localStorage.removeItem("steam.c")}catch(e){}
+  if(!me()){lbl="Twoje gry ze Steam"}else if(early){lbl="Moje gry Steam";cnt=sc.n?String(sc.n):"";un=+sc.u||0}else if(STEAM.st==="linked"){lbl="Moje gry Steam";cnt=STEAM.row&&STEAM.row.games&&items.length?String(m.length):"";if(cnt&&!STEAM.row.is_private){if(STEAM.seenOk&&KAT_PEL)un=stUnread(m).length;else if(sc)un=+sc.u||0}}else{lbl="Połącz Steam"}
+  try{if(me()&&STEAM.st==="linked"){if(STEAM.seenOk&&KAT_PEL&&items.length&&!early)localStorage.setItem("steam.c",JSON.stringify({n:cnt,u:un,uid:me().id,t:Date.now()}))}else if(STEAM.st==="none"||(!me()&&!authTok()))localStorage.removeItem("steam.c")}catch(e){}
   $("steamlbl").textContent=lbl;var sn=$("steamn");sn.textContent=cnt;sn.style.display=cnt?"":"none";
   var su=$("steamu");su.textContent=un>99?"99+":String(un);su.style.display=un?"":"none";
   b.title=lbl+(cnt?" ("+cnt+")":"")+(un?" – "+un+" "+(un===1?"nowość":(un%10>=2&&un%10<=4&&(un%100<10||un%100>=20)?"nowości":"nowości"))+" do Twoich gier":"");b.setAttribute("aria-label",b.title);
@@ -4086,7 +4086,10 @@ var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
 function katUse(d){
   d.forEach(function(g){if(g.status==="W toku")g.status="Beta"});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
   try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList();if(onPul&&PUL.baza)renderPul()}catch(e){}
-  if(CM)Promise.all([sb.rpc("approved_changes"),fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]).then(function(a){var r=a[0],kt=a[1];JSON_T=(kt&&Date.parse(kt.t))||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}}).catch(function(e){console.warn("approved_changes:",e)})}
+  if(CM)Promise.all([sb.rpc("approved_changes"),fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]).then(function(a){var r=a[0],kt=a[1];JSON_T=(kt&&Date.parse(kt.t))||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);katPel()})}
+// (5.12) katalog razem z zatwierdzonymi zmianami (nowe wersje) – dopiero wtedy liczymy „nowe” przy grach ze Steama.
+// Wcześniej licznik liczył na starszych wersjach: mignęło np. „2”, które znikało po doczytaniu zmian.
+var KAT_PEL=false;function katPel(){KAT_PEL=true;if(typeof steamUI==="function"){steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}}
 function loadCatalog(){
   var pre=window.__SPJ,shown=null;window.__SPJ=null;
   var net=(pre||fetch("spolszczenia.json",{cache:"no-cache"})).then(function(r){if(!r.ok)throw 0;return r.text()});

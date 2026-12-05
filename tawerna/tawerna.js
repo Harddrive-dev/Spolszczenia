@@ -583,14 +583,20 @@ function sim(){var t=$("twt"),box=$("twsim");if(!t||!box||!sb)return;var w=slug(
 var MAXZ=4;
 function imgsHtml(){return S.imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button>'+(x.err?'<i>!</i>':'')+'</span>'}).join("")}
 function imgsPaint(){var b=$("twimgs");if(b)b.innerHTML=imgsHtml();var l=document.querySelector(".twfile");if(l){var n=l.querySelector("b");if(S.imgs.length){if(!n){n=document.createElement("b");l.insertBefore(n,l.querySelector("input"))}n.textContent=S.imgs.length}else if(n)n.remove();l.classList.toggle("off",S.imgs.length>=MAXZ);var f=$("twfile");if(f)f.disabled=S.imgs.length>=MAXZ}}
+// (5.12) Odczyt zdjęcia odporny na telefony: 1) zwykle, 2) od razu zmniejszone (bardzo duże zdjęcia z aparatu 50–200 Mpx, na które telefonowi brakuje pamięci), 3) przez <img>
+function imgDek(f){var C=window.createImageBitmap?function(o){return o?createImageBitmap(f,o):createImageBitmap(f)}:function(){return Promise.reject()};
+  return C().catch(function(){return C({resizeWidth:2400,resizeQuality:"high"})}).catch(function(){return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){im._u=u;ok(im)};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})})
+  .then(function(o){return {src:o,w:o.naturalWidth||o.width,h:o.naturalHeight||o.height,koniec:function(){if(o.close)o.close();if(o._u)URL.revokeObjectURL(o._u)}}})}
+function imgDekBlad(f){return new Error(f&&f.size?"Nie udało się odczytać „"+f.name+"” ("+(f.size/1048576).toFixed(1).replace(".",",")+" MB). Spróbuj inne zdjęcie.":"„"+(f&&f.name||"plik")+"” jest pusty – jeśli to zdjęcie z chmury (np. Google Zdjęcia), najpierw zapisz je w telefonie.")}
 function imgPrep(f){return new Promise(function(ok,no){if(!/^image\/(jpeg|png|webp)$/i.test(f.type||""))return no(new Error("„"+f.name+"” – wybierz JPG, PNG albo WebP."));if(f.size>25*1024*1024)return no(new Error("„"+f.name+"” jest za duże (najwyżej 25 MB)."));
-  (window.createImageBitmap?createImageBitmap(f):Promise.reject()).then(function(bm){var w=bm.width,h=bm.height,M=1600,k=Math.min(1,M/Math.max(w,h)),src=bm;
+  imgDek(f).then(function(D){var bm=D.src,w=D.w,h=D.h,M=1600,k=Math.min(1,M/Math.max(w,h)),src=bm;
     // zmniejszanie po połowie = ostrzejsze zdjęcie
     while(Math.max(w,h)*k<Math.max(w,h)/2&&Math.max(w,h)>M*2){var c0=document.createElement("canvas");w=Math.round(w/2);h=Math.round(h/2);c0.width=w;c0.height=h;var x0=c0.getContext("2d");x0.imageSmoothingQuality="high";x0.drawImage(src,0,0,w,h);src=c0;k=Math.min(1,M/Math.max(w,h))}
-    var W=Math.round(w*k),H=Math.round(h*k),cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,W,H);if(bm.close)bm.close();
+    var W=Math.round(w*k),H=Math.round(h*k),cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(src,0,0,W,H);D.koniec();
     var typ="image/webp",u=cv.toDataURL(typ,.82);
     if(u.indexOf("data:image/webp")!==0){var j=document.createElement("canvas");j.width=W;j.height=H;var y=j.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,W,H);y.drawImage(cv,0,0);typ="image/jpeg";u=j.toDataURL(typ,.85)}   // starsze Safari bez WebP
-    var dane=u.split(",")[1];ok({typ:typ,dane:dane,src:u,kb:Math.max(1,Math.round(dane.length*3/4/1024)),w:W,h:H})},function(){no(new Error("Nie udało się odczytać „"+f.name+"”."))})})}
+    var dane=u.split(",")[1];ok({typ:typ,dane:dane,src:u,kb:Math.max(1,Math.round(dane.length*3/4/1024)),w:W,h:H})},function(){no(imgDekBlad(f))})})}
 function imgsAdd(files){var a=[].slice.call(files||[]),e=$("twe"),miejsce=MAXZ-S.imgs.length;if(!a.length)return;
   if(a.length>miejsce){if(e){e.textContent="Najwyżej "+MAXZ+" zdjęcia w jednym wpisie.";e.hidden=false}a=a.slice(0,miejsce)}
   var b=$("twimgs");if(b)b.insertAdjacentHTML("beforeend",'<span class="twcnt" id="twprep">Przygotowuję zdjęcia…</span>');

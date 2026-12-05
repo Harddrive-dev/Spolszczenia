@@ -17954,15 +17954,19 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=oxygen-not-included",
     "dodano": "2026-10-18",
-    "upd": "2026-10-18",
+    "upd": "2026-12-05",
     "img": "https://cdn.grypopolsku.pl/okladki/oxygen-not-included-2782b076.webp",
     "opis": "Symulator kolonii w asteroidzie, gdzie grupa duplikantów musi przeżyć bez tlenu i jedzenia. Zarządzasz gazem, ciepłem i zasobami.",
     "steam": 457140,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
   },
   {
     "game": "Palia",
@@ -27891,9 +27895,9 @@
     "game": "Chrono Trigger",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Beta",
+    "status": "Testy",
     "prog": 100,
-    "ver": "0.9",
+    "ver": "0.9 beta",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-trigger",
     "yt": "https://www.youtube.com/watch?v=XiH0IN4ZaQE",
@@ -27902,9 +27906,13 @@
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-trigger-4d0cdabe.webp",
     "opis": "Chrono Trigger w wersji na PC (wydanej na platformie Steam w lutym 2018 roku przez Square Enix) to oficjalny port jednej z najbardziej kultowych gier jRPG w historii, która pierwotnie zadebiutowała w 1995 roku na konsoli Super Nintendo (SNES). Za powstaniem oryginału stał tzw. „Dream Team” japońskich twórców: Hironobu Sakaguchi (twórca Final Fantasy), Yuji Horii (twórca Dragon Quest) oraz Akira Toriyama (autor Dragon Balla, odpowiadający za projekty postaci).",
     "steam": 613830,
-    "upd": "2026-12-04",
+    "upd": "2026-12-05",
     "id": "chrono-trigger-pc",
-    "osobna": true
+    "osobna": true,
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-05"
+    }
   },
   {
     "game": "Grand Theft Auto III",

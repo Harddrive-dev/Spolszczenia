@@ -789,6 +789,7 @@ a.pflk:hover,a.pflk:focus-visible{border-color:var(--accent);color:var(--accent)
 .pfsb:hover,.pfsb:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);outline:none}
 .pfsb.on{border-color:var(--accent);color:var(--accent);font-weight:700}a.pfsb{text-decoration:none;box-sizing:border-box}
 .ndot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-left:2px;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,59,48,.2)} /* (5.12) czerwona kropka zamiast „· 2 nowe” – nowości w ulubionych / grach ze Steam */
+@media (max-width:760px){#pfsideg.pfside:not(.wide){display:none!important}} /* (5.12) telefon: zamiast rządka pod paskiem – menu konta rozwijane z awatara (powiad.js) */
 .pfsb{position:relative}.pfside.wide .pfsb{white-space:normal;line-height:1.3} /* (5.12) długa pozycja (np. „Moje gry ze Steam (1234)”) schodzi do 2. linijki zamiast wychodzić poza panel */.pfsb .ndot{position:absolute;left:23px;top:6px;margin:0;width:8px;height:8px;box-shadow:0 0 0 2px #2a1416} /* w panelu kropka na ikonce – nie poszerza pozycji */
 .pfsb .bd{background:#d9534f;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:1.6;font-weight:700}
 .pfside.wide{position:absolute;width:210px;flex-direction:column;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-sizing:border-box;z-index:2}
@@ -1329,7 +1330,7 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-]{background:var(--accent)}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=7" defer></script>
+<script src="/powiad.js?v=8" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -3160,14 +3161,8 @@ function pfUlub(d){var x=pfDod(d);
 // więc działają dokładnie tak samo (ulubione, Steam, Pulpit/Moderacja, ustawienia, wylogowanie) i pokazują te same liczniki.
 // (4.12 wieczorem) panel jest wspólny dla profilu, ulubionych, gier ze Steam, ustawień konta i Pulpitu / moderacji – treść otwiera się OBOK panelu,
 // a panel zostaje na miejscu z podświetloną pozycją. Szeroki ekran: z lewej strony widoku; węższy / telefon: przewijany rządek nad widokiem.
-function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)wz.remove()}else setTimeout(wmZnUI,0);var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
-  var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,u=me(),show=!!(v&&CM&&(u||authWait())&&own&&(!u||!(onSubs||onMods||onNews)||isMod()));
-  if(!show){if(n)n.style.display="none";return}
-  if(!n){n=document.createElement("nav");n.id="pfsideg";n.setAttribute("aria-label","Menu konta")}
-  if(n.nextElementSibling!==v)v.parentNode.insertBefore(n,v);
-  var on=onProf?(PRF.sub==="wiadomosci"?"umsg":PRF.sub==="znajomi"?"uznaj":"uprof"):onFav?"ufav":onSteam?"usteam":onKonto?"ukonto":"umodt";
-  // pozycje (tekst + adres) zapamiętane w przeglądarce („side.h”): zaraz po odświeżeniu strony panel jest od razu, zanim wróci sesja
-  var L=[];
+// Pozycje menu konta (tekst + adres). Zapamiętane w przeglądarce („side.h”): zaraz po odświeżeniu strony są od razu, zanim wróci sesja.
+function sideList(){var u=me(),L=[];
   if(u){var sc0=null;try{sc0=JSON.parse(localStorage.getItem("side.h")||"null")}catch(e0){}if(!(sc0&&sc0.u===u.id&&sc0.l))sc0=null;
     // (5.12) „Moje ulubione (13)” i „Moje gry ze Steam (78)” – dopóki liczby nie są policzone (katalog, ulubione, Steam), zostaje pozycja z pamięci; wcześniej znikała liczba albo cała pozycja
     var rdy={ufav:!!(FAV.ok&&items.length),usteam:STEAM.st!==null&&(STEAM.st!=="linked"||!!(items.length&&STEAM.seenOk&&KAT_PEL))},wszystko=rdy.ufav&&rdy.usteam&&!!roleLoaded;
@@ -3177,7 +3172,17 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
       var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return;
       L.push([id,e.innerHTML.replace(/\sid="[^"]*"/g,""),{uprof:PHASH,umsg:PHASH+"/"+u.id+"/wiadomosci",uznaj:PHASH+"/"+u.id+"/znajomi",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id]||""])});
     if(wszystko)try{localStorage.setItem("side.h",JSON.stringify({u:u.id,l:L}))}catch(e1){}}
-  else{try{var sc=JSON.parse(localStorage.getItem("side.h")||"null");if(sc&&sc.l)L=sc.l}catch(e2){}if(!L.length){n.style.display="none";return}}
+  else{try{var sc=JSON.parse(localStorage.getItem("side.h")||"null");if(sc&&sc.l)L=sc.l}catch(e2){}}
+  return L}
+window.sideList=sideList; // (5.12) też dla menu konta na telefonie (powiad.js)
+function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)wz.remove()}else setTimeout(wmZnUI,0);var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
+  var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,u=me(),show=!!(v&&CM&&(u||authWait())&&own&&(!u||!(onSubs||onMods||onNews)||isMod()));
+  if(!show){if(n)n.style.display="none";return}
+  if(!n){n=document.createElement("nav");n.id="pfsideg";n.setAttribute("aria-label","Menu konta")}
+  if(n.nextElementSibling!==v)v.parentNode.insertBefore(n,v);
+  var on=onProf?(PRF.sub==="wiadomosci"?"umsg":PRF.sub==="znajomi"?"uznaj":"uprof"):onFav?"ufav":onSteam?"usteam":onKonto?"ukonto":"umodt";
+  // pozycje (tekst + adres) zapamiętane w przeglądarce („side.h”): zaraz po odświeżeniu strony panel jest od razu, zanim wróci sesja
+  var L=sideList();if(!L.length){n.style.display="none";return}
   // pozycje z adresem są prawdziwymi odnośnikami – działa prawy przycisk → „Otwórz w nowej karcie”, środkowy przycisk i Ctrl+klik
   var h=L.map(function(x){return x[2]?'<a class="pfsb'+(on===x[0]?" on":"")+'" href="'+esc(x[2])+'" data-um="'+x[0]+'">'+x[1]+'</a>':'<button type="button" class="pfsb'+(on===x[0]?" on":"")+'" data-um="'+x[0]+'">'+x[1]+'</button>'}).join("");
   if(n.__h!==h&&n.innerHTML){var t0=document.createElement("nav");t0.innerHTML=h;if(t0.innerHTML===n.innerHTML)n.__h=h} // ta sama treść (np. panel z migawki) nie jest wstawiana drugi raz – na telefonie rządek nie mrugał

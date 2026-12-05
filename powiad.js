@@ -112,6 +112,41 @@
     else if(OPEN&&t.closest("#hdd a"))setTimeout(zamknij,0)},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&OPEN){zamknij();var b=document.querySelector('.hic[data-pd]');if(b)b.focus()}});
 
+  // ---------- (5.12) telefon: klik w swój awatar rozwija od góry menu konta ----------
+  // Te same pozycje co panel konta na profilu (index.html: sideList() na żywo; na innych stronach – z pamięci „side.h”, bez liczników).
+  // Na komputerze klik w awatar dalej prowadzi prosto do profilu.
+  var KMQ=window.matchMedia?window.matchMedia("(max-width: 760px)"):{matches:false};
+  (function(){var st=document.createElement("style");st.textContent=
+    "#kmenu{position:fixed;left:10px;right:10px;z-index:70;background:var(--surface,#1e1b17);color:var(--text,#eee);border:1px solid var(--line,#333);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:8px;display:flex;flex-direction:column;gap:2px;transform-origin:top center;animation:kmin .18s ease-out}"+
+    "@keyframes kmin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}"+
+    "#kmenu a,#kmenu button{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 14px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;position:relative}"+
+    "#kmenu a:hover,#kmenu a:focus-visible,#kmenu button:hover,#kmenu button:focus-visible,#kmenu a:active{background:color-mix(in srgb,var(--accent,#f08a24) 12%,transparent);outline:none}"+
+    "#kmenu .on{color:var(--accent,#f08a24);font-weight:700}#kmenu .bd{margin-left:auto}#kmenu .ndot{position:static;display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-left:auto;box-shadow:none}"+
+    "#kmenu hr{border:0;border-top:1px solid var(--line,#333);margin:4px 6px}";document.head.appendChild(st)})();
+  function kmZamknij(){var m=document.getElementById("kmenu");if(m)m.remove();var b=document.getElementById("ubtn");if(b)b.setAttribute("aria-expanded","false")}
+  function kmLista(){var L=[];try{if(typeof window.sideList==="function")L=window.sideList()}catch(e){}
+    if(!L||!L.length){try{var c=JSON.parse(localStorage.getItem("side.h")||"null");if(c&&c.l)L=c.l.map(function(x){return [x[0],String(x[1]).replace(/<span class="bd"[^>]*>[^<]*<\/span>/g,""),x[2]]})}catch(e){}}
+    if(!L||!L.length)L=[["uprof","Mój profil","#/profil"],["ufav","♥ Moje ulubione","#/ulubione"],["usteam","Gry ze Steam","#/steam"],["ukonto","Ustawienia konta","#/konto"],["ulogout","Wyloguj się",""]];
+    return L}
+  function kmOtworz(b){kmZamknij();zamknij();var dom=!!window.sideList,h=location.hash||"";
+    var m=document.createElement("nav");m.id="kmenu";m.setAttribute("aria-label","Menu konta");
+    m.innerHTML=kmLista().map(function(x){var on=dom&&x[2]&&(h===x[2]||(x[0]==="uprof"&&/^#\/profil\/?$/.test(h)))?" on":"";
+      if(x[0]==="ulogout")return '<hr><button type="button" data-km="ulogout">'+x[1]+'</button>';
+      return '<a class="'+on.trim()+'" href="'+(dom?"":"/")+x[2]+'" data-km="'+x[0]+'">'+x[1]+'</a>'}).join("");
+    document.body.appendChild(m);var r=b.getBoundingClientRect();m.style.top=Math.round(Math.max(8,r.bottom+8))+"px";b.setAttribute("aria-expanded","true")}
+  document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
+    var b=t.closest("#ubtn");
+    if(b&&KMQ.matches){e.preventDefault();e.stopPropagation();if(document.getElementById("kmenu"))kmZamknij();else kmOtworz(b);return}
+    var m=document.getElementById("kmenu");if(!m)return;
+    var a=t.closest("#kmenu [data-km]");
+    if(a){var id=a.getAttribute("data-km");
+      if(id==="ulogout"){e.preventDefault();kmZamknij();var hb=document.getElementById("ulogout");if(hb&&window.sideList)hb.click();else{try{db().auth.signOut({scope:"local"}).then(function(){location.reload()},function(){location.reload()})}catch(x){}}return}
+      if(window.sideList){var hb2=document.getElementById(id);if(hb2&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();kmZamknij();hb2.click();window.scrollTo(0,0);return}}
+      setTimeout(kmZamknij,0);return}
+    if(!t.closest("#kmenu"))kmZamknij()},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")kmZamknij()});
+  window.addEventListener("hashchange",kmZamknij);window.addEventListener("resize",function(){if(!KMQ.matches)kmZamknij()});
+
   window.GPPD={zamknij:zamknij,przeczytane:null};
   try{document.dispatchEvent(new Event("gppd"))}catch(e){}
   // strona gry: klik w 🔔 / ✉️ był, zanim ten plik się wczytał

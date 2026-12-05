@@ -3438,7 +3438,11 @@ function wmPo(){wmZnUI();var m=$("wmmsgs");if(m&&!WM.trzymaj)m.scrollTop=m.scrol
 var RK_E=["👍","❤️","😂","😮","🙏"],RK_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';
 function rkHtml(id){var x=(WM.rk&&WM.rk[id])||{},t=x.i&&x.m&&x.i===x.m?x.i+" 2":(x.i||"")+(x.m||"");
   return '<span class="rkw">'+(t?'<button type="button" class="rkp'+(x.m?' moja':'')+'" data-rk="'+id+'" title="'+(x.m?'Zmień albo zabierz swoją reakcję':'Dodaj reakcję')+'">'+esc(t)+'</button>':'')+'<button type="button" class="rkb" data-rk="'+id+'" title="Dodaj reakcję" aria-label="Dodaj reakcję">'+RK_IK+'</button></span>'}
-function rkLoad(z){if(!sb||!z)return;sb.rpc("rozmowa_reakcje",{p_z:z}).then(function(r){if(r.error||z!==WM.z)return;var o={};(r.data||[]).forEach(function(x){o[x.wiad]={m:x.moja||"",i:x.ich||""}});
+// (5.12) reakcje z pamięci od razu (razem z rozmową), w tle sprawdzane w bazie
+function rkPam(z){var c=wmC();return (c&&c.conv&&c.conv[z]&&c.conv[z].rk)||null}
+function rkZapisz(z,o){var u=me();if(!u)return;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(c&&c.uid===u.id&&c.conv&&c.conv[z]){c.conv[z].rk=o;localStorage.setItem("wm.c",JSON.stringify(c))}}catch(e){}}
+function rkLoad(z){if(!sb||!z)return;if(!WM.rk||WM.rkz!==z){WM.rk=rkPam(z)||{};WM.rkz=z}
+  sb.rpc("rozmowa_reakcje",{p_z:z}).then(function(r){if(r.error||z!==WM.z)return;var o={};(r.data||[]).forEach(function(x){o[x.wiad]={m:x.moja||"",i:x.ich||""}});rkZapisz(z,o);
   if(JSON.stringify(o)!==JSON.stringify(WM.rk||{})){WM.rk=o;wmRys()}},function(){})}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rk],[data-rkr]"),otw=document.querySelector(".rkpick");
   if(!t){if(otw){otw.parentNode.classList.remove("otw");otw.remove()}return}
@@ -3454,17 +3458,18 @@ function wmRys(){if(!(onProf&&PRF.sub==="wiadomosci"&&PRF.data))return;var l=$("
 // Lista rozmów i ostatnie wiadomości zapamiętane w przeglądarce („wm.c”, 10 ostatnich rozmów po 50 wiadomości) – od razu, w tle odświeżane.
 // To prywatne dane, więc są przypisane do konta i kasowane po wylogowaniu.
 function wmC(v){var u=me();if(!u)return null;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(!c||c.uid!==u.id)c={uid:u.id,list:null,conv:{}};if(v===undefined)return c;
-  if(v.list)c.list=v.list;if(v.z){c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
+  if(v.list)c.list=v.list;if(v.z){var rk0=c.conv[v.z]&&c.conv[v.z].rk;c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st,rk:v.rk||rk0};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
   localStorage.setItem("wm.c",JSON.stringify(c))}catch(e){}return null}
 async function wmLoad(pelne){if(!CM||!me())return;var z=WM.z,t=PRF.t;if(pelne){WM.list=null;WM.msgs=null;WM.p=null;WM.st=null;WM.more=false;WM.err="";WM.usun=0;
-    var wc=wmC();if(wc){if(wc.list)WM.list=wc.list;var cv=z&&wc.conv[z];if(cv){WM.msgs=cv.msgs;WM.p=cv.p;WM.st=cv.st;WM.more=(cv.msgs||[]).length>=50}if(wc.list||cv)renderProf()}}
+    var wc=wmC();if(wc){if(wc.list)WM.list=wc.list;var cv=z&&wc.conv[z];if(cv){WM.msgs=cv.msgs;WM.p=cv.p;WM.st=cv.st;WM.more=(cv.msgs||[]).length>=50;WM.rk=cv.rk||{};WM.rkz=z}if(wc.list||cv)renderProf()}}
+  if(z)rkLoad(z);   // (5.12) reakcje równolegle z rozmową, nie po niej
   try{var a=await sb.rpc("moje_rozmowy");if(t!==PRF.t||z!==WM.z)return;if(!a.error)WM.list=a.data||[];
     if(z){var calls=[sb.rpc("rozmowa",{p_z:z,p_ile:50})];if(pelne){calls.push(sb.rpc("profil",{p_klucz:z}),sb.rpc("wiadomosc_status",{p_do:z}))}
       var res=await Promise.all(calls);if(t!==PRF.t||z!==WM.z)return;
       if(!res[0].error){var nowe=(res[0].data||[]).slice().reverse();if(pelne||!WM.msgs||!WM.more)WM.msgs=nowe;else{var ost=WM.msgs.filter(function(m){return m.id<nowe[0].id});WM.msgs=ost.concat(nowe)}if(pelne)WM.more=(res[0].data||[]).length>=50}
       if(pelne){if(!res[1].error)WM.p=res[1].data||{nick:"Usunięte konto"};if(!res[2].error)WM.st=res[2].data}
       var nr=(WM.list||[]).filter(function(r){return r.z_kim===z&&r.nowe}).length;if(nr){await sb.rpc("przeczytaj_rozmowe",{p_z:z});(WM.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0});loadMsgN()}
-      wmC({z:z,msgs:WM.msgs,p:WM.p,st:WM.st});rkLoad(z)}
+      wmC({z:z,msgs:WM.msgs,p:WM.p,st:WM.st})}
     wmC({list:WM.list})
   }catch(e){}
   if(pelne)renderProf();else wmRys()}

@@ -878,7 +878,7 @@ document.addEventListener("gp-auth",onAuth);
 function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,avz:undefined,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null,img:null,menu:false}}
 var CZ=czPusty();
 function czC(v){var u=me();if(!u)return null;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(!c||c.uid!==u.id)c={uid:u.id,list:null,conv:{}};if(v===undefined)return c;
-  if(v.list)c.list=v.list;if(v.z){c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
+  if(v.list)c.list=v.list;if(v.z){var rk0=c.conv[v.z]&&c.conv[v.z].rk;c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st,rk:v.rk||rk0};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
   localStorage.setItem("wm.c",JSON.stringify(c))}catch(e){}return null}
 function czStan(){try{if(CZ.open)sessionStorage.setItem("cz.s",JSON.stringify({u:me()&&me().id,z:CZ.z}));else sessionStorage.removeItem("cz.s")}catch(e){}}
 // czas jak na X: „teraz”, „5 min”, „3 godz.”, „2 d.”, „4 t.”, potem data
@@ -901,7 +901,7 @@ function czOtworz(on,z){if(!me()){login();return}CZ.open=on!==false;var pn=$("tw
   if(!pn){pn=document.createElement("section");pn.id="twczp";pn.className="twczp";pn.setAttribute("aria-label","Czat");document.body.appendChild(pn)}
   if(z!==undefined){CZ.z=z;CZ.nowa=false}
   var c=czC();if(c&&!CZ.list&&c.list)CZ.list=c.list;
-  if(CZ.z&&!CZ.msgs){var cv=c&&c.conv[CZ.z];CZ.msgs=cv?cv.msgs:null;CZ.p=cv?cv.p:null;CZ.st=cv?cv.st:null}
+  if(CZ.z&&!CZ.msgs){var cv=c&&c.conv[CZ.z];CZ.msgs=cv?cv.msgs:null;CZ.rk=(cv&&cv.rk)||{};CZ.rkz=CZ.z;CZ.p=cv?cv.p:null;CZ.st=cv?cv.st:null}
   czZnLoad();czStan();czRys(true);czLaduj(true);clearInterval(CZ.t);CZ.t=setInterval(function(){if(!document.hidden&&CZ.open)czLaduj(false)},8000);czBtn()}
 function czHd(lewa,srodek,prawa){return '<header class="twczhd">'+lewa+'<div class="twczhm">'+srodek+'</div>'+prawa+
   '<a class="twczi" href="/#/profil/'+esc(me().id)+'/wiadomosci'+(CZ.z?"/"+esc(CZ.z):"")+'" title="Otwórz na pełnej stronie" aria-label="Otwórz na pełnej stronie">'+czIk("full",18)+'</a>'+
@@ -962,7 +962,11 @@ function czWys(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,1
 var RK_E=["👍","❤️","😂","😮","🙏"],RK_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';
 function rkHtml(id){var x=(CZ.rk&&CZ.rk[id])||{},t=x.i&&x.m&&x.i===x.m?x.i+" 2":(x.i||"")+(x.m||"");
   return '<span class="rkw">'+(t?'<button type="button" class="rkp'+(x.m?' moja':'')+'" data-rk="'+id+'" title="'+(x.m?'Zmień albo zabierz swoją reakcję':'Dodaj reakcję')+'">'+esc(t)+'</button>':'')+'<button type="button" class="rkb" data-rk="'+id+'" title="Dodaj reakcję" aria-label="Dodaj reakcję">'+RK_IK+'</button></span>'}
-function rkLoad(z){if(!sb||!z)return;sb.rpc("rozmowa_reakcje",{p_z:z}).then(function(r){if(r.error||z!==CZ.z)return;var o={};(r.data||[]).forEach(function(x){o[x.wiad]={m:x.moja||"",i:x.ich||""}});
+// (5.12) reakcje z pamięci od razu (razem z rozmową), w tle sprawdzane w bazie
+function rkPam(z){var c=czC();return (c&&c.conv&&c.conv[z]&&c.conv[z].rk)||null}
+function rkZapisz(z,o){var u=me();if(!u)return;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(c&&c.uid===u.id&&c.conv&&c.conv[z]){c.conv[z].rk=o;localStorage.setItem("wm.c",JSON.stringify(c))}}catch(e){}}
+function rkLoad(z){if(!sb||!z)return;if(!CZ.rk||CZ.rkz!==z){CZ.rk=rkPam(z)||{};CZ.rkz=z}
+  sb.rpc("rozmowa_reakcje",{p_z:z}).then(function(r){if(r.error||z!==CZ.z)return;var o={};(r.data||[]).forEach(function(x){o[x.wiad]={m:x.moja||"",i:x.ich||""}});rkZapisz(z,o);
   if(JSON.stringify(o)!==JSON.stringify(CZ.rk||{})){CZ.rk=o;czRys()}},function(){})}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rk],[data-rkr]"),otw=document.querySelector(".rkpick");
   if(!t){if(otw){otw.parentNode.classList.remove("otw");otw.remove()}return}
@@ -971,12 +975,12 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   var w=t.closest(".rkw"),mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
   var id2=t.getAttribute("data-rk"),moja=((CZ.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
   p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p)});
-function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;
+function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;if(z)rkLoad(z);   // (5.12) reakcje równolegle z rozmową
   var calls=[sb.rpc("moje_rozmowy")];if(z){calls.push(sb.rpc("rozmowa",{p_z:z,p_ile:50}));if(pelne||!CZ.st)calls.push(sb.rpc("profil",{p_klucz:z}),sb.rpc("wiadomosc_status",{p_do:z}),sb.from("awatary").select("url").eq("user_id",z).maybeSingle())}
   Promise.all(calls).then(function(a){if(tok!==CZ.tok||z!==CZ.z||!CZ.open||CZ.nowa)return;
     var zm=JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz]);
     if(!a[0].error)CZ.list=a[0].data||[];
-    if(z){if(!a[1].error){CZ.msgs=(a[1].data||[]).slice().reverse();rkLoad(z)}if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;if(a[4]&&!a[4].error)CZ.avz=a[4].data?String(a[4].data.url||""):undefined;
+    if(z){if(!a[1].error){CZ.msgs=(a[1].data||[]).slice().reverse()}if(a[2]&&!a[2].error)CZ.p=a[2].data||{nick:"Usunięte konto"};if(a[3]&&!a[3].error)CZ.st=a[3].data;if(a[4]&&!a[4].error)CZ.avz=a[4].data?String(a[4].data.url||""):undefined;
       var nr=(CZ.list||[]).filter(function(r){return r.z_kim===z&&r.nowe}).length;
       if(nr){sb.rpc("przeczytaj_rozmowe",{p_z:z}).then(function(){czNowe();if(G.liczniki)G.liczniki()},function(){});(CZ.list||[]).forEach(function(r){if(r.z_kim===z)r.nowe=0})}
       czC({z:z,msgs:CZ.msgs,p:CZ.p,st:CZ.st})}

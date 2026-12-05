@@ -31,10 +31,12 @@
   function set(k,v){try{ls.setItem(k,JSON.stringify(v))}catch(e){}}
   if(location.pathname.indexOf("/tawerna")===0){var byl=function(){var t=Date.now();set("tw.byl",t);set("tw.nw",{n:0,t:t,od:t})};byl();addEventListener("pagehide",byl);return}
   var st=document.createElement("style");
-  st.textContent='.btn.twnav{position:relative;overflow:hidden;flex-shrink:0}.twnw{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--accent);color:var(--onacc,#fff);font-size:11px;font-weight:800;line-height:18px;text-align:center;vertical-align:1px;box-sizing:border-box}'+
-    '.btn.twbl::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:twbl 1.1s ease-out 1;pointer-events:none}'+
-    '.btn.twbl{animation:twbg 1.6s ease-out 1}@keyframes twbl{to{left:120%}}@keyframes twbg{0%,100%{box-shadow:0 0 0 0 transparent}35%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent);color:var(--accent)}}'+
-    '@media (prefers-reduced-motion:reduce){.btn.twbl,.btn.twbl::after{animation:none}}';
+  // (5.12) liczba jako kółko w rogu przycisku (jak przy 🔔) – przycisk się nie poszerza; rządek dostaje u góry miejsce na kółko (padding + ujemny margines = układ bez zmian)
+  st.textContent='.btn.twnav{position:relative}.hbar .btns{padding-top:9px;margin-top:-7px}'+
+    '.twnw{position:absolute;top:-7px;right:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#ff3b30;color:#fff;font-size:11.5px;font-weight:800;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;border:2px solid var(--bg);pointer-events:none}'+
+    '.btn.twbl{background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:twbl 1.2s ease-out 1,twbg 1.6s ease-out 1}'+
+    '@keyframes twbl{from{background-position:130% 0}to{background-position:-30% 0}}@keyframes twbg{0%,100%{box-shadow:0 0 0 0 transparent}35%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent);color:var(--accent)}}'+
+    '@media (prefers-reduced-motion:reduce){.btn.twbl{animation:none;background-image:none}}';
   document.head.appendChild(st);
   function linki(){return [].slice.call(document.querySelectorAll('.btns a.btn[href="/tawerna/"]'))}
   function maluj(n){linki().forEach(function(a){a.classList.add("twnav");var b=a.querySelector(".twnw"),t=n>9?"9+":String(n);

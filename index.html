@@ -3265,7 +3265,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil â€
   catch(e){if(t!==PRF.t)return;PRF.err=true}
   renderProf()}
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=e.target.closest&&e.target.closest(".pfn2.lk,.pfkm.lk");if(t&&!e.target.closest("a"))location.href=t.getAttribute("data-href")});
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#uprof,#umsg,#pfkonto,.cnick,[data-pftab],[data-pfmore],[data-pfkmore],[data-wm],.pfn2.lk,.pfkm.lk");if(!t)return;
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#uprof,#umsg,#uznaj,#pfkonto,.cnick,[data-pftab],[data-pfmore],[data-pfkmore],[data-wm],.pfn2.lk,.pfkm.lk");if(!t)return;
   if(t.hasAttribute("data-pftab")){PRF.tab=t.getAttribute("data-pftab");PRF.lim=5;renderProf();return}
   if(t.hasAttribute("data-pfkmore")){t.disabled=true;t.textContent="Wczytywanieâ€¦";if(PRF.data)pfKomLoad(PRF.data.id,true);return}
   if(t.hasAttribute("data-pfmore")){var ls=document.querySelector(".pflist"),sc=ls?ls.scrollTop:0;PRF.lim=(PRF.lim||5)+10;renderProf();ls=document.querySelector(".pflist");if(ls)ls.scrollTop=sc;return}

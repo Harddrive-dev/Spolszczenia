@@ -902,18 +902,29 @@ function czOtworz(on,z){if(!me()){login();return}CZ.open=on!==false;var pn=$("tw
   if(z!==undefined){CZ.z=z;CZ.nowa=false}
   var c=czC();if(c&&!CZ.list&&c.list)CZ.list=c.list;
   if(CZ.z&&!CZ.msgs){var cv=c&&c.conv[CZ.z];CZ.msgs=cv?cv.msgs:null;CZ.p=cv?cv.p:null;CZ.st=cv?cv.st:null}
-  czStan();czRys(true);czLaduj(true);clearInterval(CZ.t);CZ.t=setInterval(function(){if(!document.hidden&&CZ.open)czLaduj(false)},8000);czBtn()}
+  czZnLoad();czStan();czRys(true);czLaduj(true);clearInterval(CZ.t);CZ.t=setInterval(function(){if(!document.hidden&&CZ.open)czLaduj(false)},8000);czBtn()}
 function czHd(lewa,srodek,prawa){return '<header class="twczhd">'+lewa+'<div class="twczhm">'+srodek+'</div>'+prawa+
   '<a class="twczi" href="/#/profil/'+esc(me().id)+'/wiadomosci'+(CZ.z?"/"+esc(CZ.z):"")+'" title="Otwórz na pełnej stronie" aria-label="Otwórz na pełnej stronie">'+czIk("full",18)+'</a>'+
   '<button type="button" class="twczi" data-cz="zwin" title="Zwiń" aria-label="Zwiń czat">'+czIk("dol",20)+'</button></header>'}
+// (5.12) Znajomi w czacie: rządek zdjęć pod wyszukiwarką, znajomi w „Nowa” i w wynikach szukania (bez rozmowy). Lista z pamięci „zn.c”, baza raz na otwarcie czatu.
+var CZZN=null,CZZNT=0;
+function czZnC(){var u=me();if(!u)return null;try{var c=JSON.parse(localStorage.getItem("zn.c")||"null");return c&&c.u===u.id&&c.d?(c.d.znajomi||[]):null}catch(e){return null}}
+function czZnLoad(){if(!sb||!me())return;if(!CZZN)CZZN=czZnC();if(Date.now()-CZZNT<60000)return;CZZNT=Date.now();
+  sb.rpc("znajomi_lista").then(function(r){if(r.error||!me())return;var nowa=(r.data&&r.data.znajomi)||[],zm=JSON.stringify(nowa)!==JSON.stringify(CZZN||[]);CZZN=nowa;
+    try{localStorage.setItem("zn.c",JSON.stringify({u:me().id,d:r.data}))}catch(e){}if(zm&&CZ.open&&!CZ.z)czRys()},function(){})}
+function czZnRzad(){var Z=CZZN||[];if(!Z.length)return "";
+  return '<div class="twczzn" role="list" aria-label="Znajomi">'+Z.map(function(x){return '<button type="button" class="twczzi" role="listitem" data-cz="z:'+esc(x.id)+'" title="Napisz do: '+esc(x.nick||"Gracz")+'">'+av(x.av,x.nick)+'<span>'+esc(x.nick||"Gracz")+'</span></button>'}).join("")+'</div>'}
+function czZnItem(x){return '<button type="button" class="twczit" data-cz="z:'+esc(x.id)+'">'+av(x.av,x.nick)+'<span class="twczx"><span class="twczh"><b>'+esc(x.nick||"Gracz")+'</b></span><span class="twczs">'+((CZ.list||[]).some(function(r){return r.z_kim===x.id})?"Znajomy":"Znajomy · napisz pierwszą wiadomość")+'</span></span></button>'}
 function czLista(){var L=CZ.list;if(!L)return '<div class="twczpad"><div class="twsk" style="height:56px"></div><div class="twsk" style="height:56px;margin-top:8px"></div></div>';
   var q=CZ.q.trim().toLowerCase(),F=q?L.filter(function(r){return String(r.nick||"").toLowerCase().indexOf(q)>-1}):L;
   if(!L.length)return '<div class="twczpusto"><b>Witaj w czacie!</b><p>Pisz prywatnie z innymi graczami i twórcami spolszczeń.</p><button type="button" class="twczbig" data-cz="nowa">Napisz wiadomość</button></div>';
-  if(!F.length)return '<p class="twczinf">Nikt taki nie pisał z Tobą. Kliknij „+ Nowa”, żeby napisać do kogoś nowego.</p>';
-  return F.map(function(r){return '<button type="button" class="twczit'+(r.nowe?' nw':'')+'" data-cz="z:'+esc(r.z_kim)+'">'+av(r.avatar,r.nick)+'<span class="twczx"><span class="twczh"><b>'+esc(r.nick||"Gracz")+'</b>'+(r.zablokowany?' 🚫':'')+'<small>'+esc(czIle(r.kiedy))+'</small></span><span class="twczs">'+(r.ostatnia_ode_mnie?"Ty: ":"")+esc(r.ostatnia||"")+'</span></span>'+(r.nowe?'<i class="twczdot" title="Nowe: '+r.nowe+'"></i>':'')+'</button>'}).join("")}
+  // znajomi, z którymi jeszcze nie ma rozmowy, też są w wynikach szukania
+  var ZQ=q?(CZZN||[]).filter(function(x){return String(x.nick||"").toLowerCase().indexOf(q)>-1&&!L.some(function(r){return r.z_kim===x.id})}):[],zq=ZQ.length?'<p class="twczlab">Znajomi</p>'+ZQ.map(czZnItem).join(""):"";
+  if(!F.length)return zq||'<p class="twczinf">Nikt taki nie pisał z Tobą. Kliknij „+ Nowa”, żeby napisać do kogoś nowego.</p>';
+  return zq+(zq?'<p class="twczlab">Rozmowy</p>':'')+F.map(function(r){return '<button type="button" class="twczit'+(r.nowe?' nw':'')+'" data-cz="z:'+esc(r.z_kim)+'">'+av(r.avatar,r.nick)+'<span class="twczx"><span class="twczh"><b>'+esc(r.nick||"Gracz")+'</b>'+(r.zablokowany?' 🚫':'')+'<small>'+esc(czIle(r.kiedy))+'</small></span><span class="twczs">'+(r.ostatnia_ode_mnie?"Ty: ":"")+esc(r.ostatnia||"")+'</span></span>'+(r.nowe?'<i class="twczdot" title="Nowe: '+r.nowe+'"></i>':'')+'</button>'}).join("")}
 function czNowaHtml(){var L=CZ.nl;
   return '<div class="twczsz">'+czIk("szukaj",18)+'<input id="twczq2" type="search" placeholder="Wpisz nick gracza…" autocomplete="off" aria-label="Szukaj osoby" value="'+esc(CZ.nq)+'"></div><div class="twczl">'+
-    (!CZ.nq?'<p class="twczinf">Wpisz początek nicku osoby, do której chcesz napisać.</p>':!L?'<p class="twczinf">Szukam…</p>':!L.length?'<p class="twczinf">Nie znaleziono nikogo o takim nicku.</p>':
+    (!CZ.nq?((CZZN||[]).length?'<p class="twczlab">Znajomi</p>'+CZZN.map(czZnItem).join("")+'<p class="twczinf">Albo wpisz nick dowolnego gracza.</p>':'<p class="twczinf">Wpisz początek nicku osoby, do której chcesz napisać.</p>'):!L?'<p class="twczinf">Szukam…</p>':!L.length?'<p class="twczinf">Nie znaleziono nikogo o takim nicku.</p>':
     L.map(function(x){return '<button type="button" class="twczit" data-cz="nick:'+esc(x.nick)+'">'+av(x.avatar_url,x.nick)+'<span class="twczx"><span class="twczh"><b>'+esc(x.nick)+'</b></span></span></button>'}).join(""))+'</div>'}
 function czWiad(){var M=CZ.msgs;if(!M)return '<p class="twczinf">Wczytywanie rozmowy…</p>';if(!M.length)return '<p class="twczinf">To początek Waszej rozmowy. Napisz coś miłego! 👋</p>';
   var out="",pt=0,pk=null,ostJa=-1;M.forEach(function(m,i){if(m.ode_mnie)ostJa=i});
@@ -939,7 +950,7 @@ function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(
   if(CZ.nowa){pn.innerHTML=czHd('<button type="button" class="twczi" data-cz="lista" aria-label="Wróć">'+czIk("wstecz",20)+'</button>','<b>Nowa rozmowa</b>','')+czNowaHtml();
     var q2=$("twczq2");if(q2&&(start||fq==="twczq2")){q2.focus();q2.setSelectionRange(q2.value.length,q2.value.length)}return}
   if(!z){pn.innerHTML=czHd('','<b class="twczt1">Czat</b>','<button type="button" class="twczi twczi2" data-cz="nowa" title="Napisz do kogoś nowego">'+czIk("nowa",18)+'<span>Nowa</span></button>')+
-      '<div class="twczsz">'+czIk("szukaj",18)+'<input id="twczq" type="search" placeholder="Szukaj" autocomplete="off" aria-label="Szukaj w rozmowach" value="'+esc(CZ.q)+'"></div><div class="twczl">'+czLista()+'</div>';
+      '<div class="twczsz">'+czIk("szukaj",18)+'<input id="twczq" type="search" placeholder="Szukaj" autocomplete="off" aria-label="Szukaj w rozmowach" value="'+esc(CZ.q)+'"></div>'+czZnRzad()+'<div class="twczl">'+czLista()+'</div>';
     var q=$("twczq");if(q&&fq==="twczq"){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
   var zd=la?la.avatar:CZ.avz!==undefined?CZ.avz:p.avatar,nick=p.nick||(la&&la.nick)||"…",m=$("twczmsg"),dol=start||!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,t=$("twczt"),fok=t&&document.activeElement===t;
   pn.innerHTML=czHd('<button type="button" class="twczi" data-cz="lista" title="Wszystkie rozmowy" aria-label="Wszystkie rozmowy">'+czIk("wstecz",20)+'</button>',

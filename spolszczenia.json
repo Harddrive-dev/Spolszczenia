@@ -26510,14 +26510,18 @@
     "status": "Gotowe",
     "prog": 100,
     "ver": "1.0",
-    "author": "vveasel",
+    "author": "VVeasel",
     "link": "https://www.nexusmods.com/monochromemobiusrightsandwrongsforgotten/mods/9",
     "genre": "RPG",
     "dodano": "2026-11-20",
     "img": "https://cdn.grypopolsku.pl/okladki/monochrome-mobius-rights-and-wrongs-forgotten-542f00e8.webp",
     "opis": "Monochrome Mobius: Rights and Wrongs Forgotten to klasyczna japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studia Aquaplus oraz Design Act z okazji 20-lecia kultowej serii Utawarerumono. Produkcja zadebiutowała w listopadzie 2022 roku na PC (a w 2023 roku trafiła na zachodnie rynki w wersji na konsole PlayStation).",
     "steam": 1962430,
-    "upd": "2026-11-20"
+    "upd": "2026-11-20",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
   },
   {
     "game": "Power to the People",
@@ -26569,14 +26573,18 @@
     "status": "Gotowe",
     "prog": 100,
     "ver": "1.0",
-    "author": "vveasel",
+    "author": "VVeasel",
     "link": "https://www.nexusmods.com/utawarerumonopastandpresentrediscovered/mods/1",
     "genre": "RPG",
     "dodano": "2026-11-23",
     "img": "https://cdn.grypopolsku.pl/okladki/utawarerumono-past-and-present-rediscovered-d9357220.webp",
     "opis": "Utawarerumono: Past and Present Rediscovered (jap. Utawarerumono: Shiro e no Michishirube) to japońska gra fabularna (jRPG) z turowym systemem walki, stworzona przez studio Aquaplus i wydana w maju 2026 roku. Produkcja stanowi bezpośrednią kontynuację gry Monochrome Mobius: Rights and Wrongs Forgotten oraz zwieńczenie wieloletniej sagi Utawarerumono.",
     "steam": 4264260,
-    "upd": "2026-11-23"
+    "upd": "2026-11-23",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
   },
   {
     "game": "Soulmask",
@@ -28032,6 +28040,126 @@
     "osobna": true
   },
   {
+    "game": "The Legend of Heroes: Trails into Reverie",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheroestrailsintoreverie/mods/14",
+    "genre": "RPG",
+    "dodano": "2026-12-04",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-into-reverie-a1a02437.webp",
+    "opis": "The Legend of Heroes: Trails into Reverie (w Japonii znane jako Hajimari no Kiseki) to dziesiąta główna odsłona epickiej serii japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 27 sierpnia 2020 roku na PS4, natomiast światowa premiera wersji na PC i konsole odbyła się 7 lipca 2023 roku. Tytuł pełni rolę fabularnego epilogu dla wątków z Crossbell i Erebonii (Trails of Cold Steel), stanowiąc jednocześnie pomost przed kolejną sagą w Republice Calvard (Trails through Daybreak).",
+    "steam": 1668540,
+    "upd": "2026-12-04",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
+  },
+  {
+    "game": "The Legend of Heroes: Trails to Azure",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/tlohtrailstoazure/mods/6",
+    "genre": "RPG",
+    "dodano": "2026-12-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-to-azure-3c614e55.webp",
+    "opis": "The Legend of Heroes: Trails to Azure (w Japonii znane jako Ao no Kiseki) to piąta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra stanowi bezpośrednią kontynuację Trails from Zero i zamyka dwuczęściową historię państwa-miasta Crossbell. Pierwotnie ukazała się w Japonii na konsolę PSP w 2011 roku, na Zachodzie zadebiutowała w odświeżonej formie 14 marca 2023 roku na PC, PS4 oraz Nintendo Switch (wersja na Switch 2 oraz PS5 ukazała się we wrześniu 2026 roku).",
+    "steam": 1668520,
+    "upd": "2026-12-01",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
+  },
+  {
+    "game": "Ys VIII: Lacrimosa of Dana",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/ysviii/mods/54",
+    "genre": "RPG",
+    "dodano": "2026-11-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/ys-viii-lacrimosa-of-dana-0cf1ec77.webp",
+    "opis": "Ys VIII: Lacrimosa of Dana to japońska gra fabularna akcji (action RPG), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Produkcja zadebiutowała w Japonii w lipcu 2016 roku na PlayStation Vita (a w maju 2017 roku na PS4), na Zachodzie ukazała się we wrześniu 2017 roku, natomiast w kolejnych latach trafiła również na PC (2018), Nintendo Switch (2018) oraz PlayStation 5 (2022). Jest to jedna z najwyżej ocenianych odsłon wieloletniej serii Ys.",
+    "steam": 579180,
+    "upd": "2026-11-28",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
+  },
+  {
+    "game": "The Legend of Heroes: Trails of Cold Steel IV",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheroestrailsofcoldsteel4/mods/5",
+    "genre": "RPG",
+    "dodano": "2026-11-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-of-cold-steel-iv-0c59df9b.webp",
+    "opis": "The Legend of Heroes: Trails of Cold Steel IV (w Japonii wydane z podtytułem ~The End of Saga~ / Sen no Kiseki IV) to dziewiąta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 27 września 2018 roku na PlayStation 4, natomiast światowa premiera na PS4 odbyła się 27 października 2020 roku. W kolejnych latach produkcja trafiła także na PC i Nintendo Switch (9 kwietnia 2021 roku) oraz PlayStation 5 (16 lutego 2024 roku). Tytuł zamyka czteroczęściową sagę Imperium Erebonii.",
+    "steam": 1198090,
+    "upd": "2026-11-27",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
+  },
+  {
+    "game": "The Legend of Heroes: Trails of Cold Steel III",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheroestrailsofcoldsteel3/mods/12",
+    "genre": "RPG",
+    "dodano": "2026-11-25",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-of-cold-steel-iii-f9ee1512.webp",
+    "opis": "The Legend of Heroes: Trails of Cold Steel III (w Japonii wydane jako Eiyū Densetsu: Sen no Kiseki III) to ósma główna odsłona epickiej serii japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 28 września 2017 roku na PlayStation 4, na Zachodzie ukazała się na PS4 22 października 2019 roku, a następnie trafiła także na PC (23 marca 2020), Nintendo Switch (30 czerwca 2020) oraz PlayStation 5 (16 lutego 2024). Jest to pierwsza odsłona serii zaprojektowana natywnie z myślą o konsoli PS4, otwierająca drugą połowę sagi Imperium Erebonii.",
+    "steam": 991270,
+    "upd": "2026-11-25",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
+  },
+  {
+    "game": "The Legend of Heroes: Trails from Zero",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.12",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/tlohtrailsfromzero/mods/5",
+    "genre": "RPG",
+    "dodano": "2026-11-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-from-zero-b8f9fd4e.webp",
+    "opis": "The Legend of Heroes: Trails from Zero (w Japonii znane jako Eiyū Densetsu: Zero no Kiseki) to czwarta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra rozpoczyna dwuczęściową historię państwa-miasta Crossbell (kontynuowaną w Trails to Azure). Pierwotnie zadebiutowała w Japonii 30 września 2010 roku na PlayStation Portable, natomiast oficjalna zachodnia premiera odświeżonej edycji odbyła się 27 września 2022 roku na PC, PS4 oraz Nintendo Switch (wersje na PlayStation 5 oraz Nintendo Switch 2 ukazały się 10 września 2026 roku).",
+    "steam": 1668510,
+    "upd": "2026-11-23",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28052,99 +28180,43 @@
     }
   },
   {
-    "game": "The Legend of Heroes: Trails into Reverie",
+    "game": "The Legend of Heroes: Trails through Daybreak II",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "1.0",
-    "author": "vveasel",
-    "link": "https://www.nexusmods.com/thelegendofheroestrailsintoreverie/mods/14",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheorestrailsthroughdaybreak2/mods/21",
     "genre": "RPG",
-    "dodano": "2026-12-04",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-into-reverie-a1a02437.webp",
-    "opis": "The Legend of Heroes: Trails into Reverie (w Japonii znane jako Hajimari no Kiseki) to dziesiąta główna odsłona epickiej serii japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 27 sierpnia 2020 roku na PS4, natomiast światowa premiera wersji na PC i konsole odbyła się 7 lipca 2023 roku. Tytuł pełni rolę fabularnego epilogu dla wątków z Crossbell i Erebonii (Trails of Cold Steel), stanowiąc jednocześnie pomost przed kolejną sagą w Republice Calvard (Trails through Daybreak).",
-    "steam": 1668540,
-    "upd": "2026-12-04"
+    "dodano": "2026-11-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-through-daybreak-ii-63300903.webp",
+    "opis": "The Legend of Heroes: Trails through Daybreak II (w Japonii znane jako Kuro no Kiseki II -CRIMSON SiN-) to dwunasta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 29 września 2022 roku na PS4 i PS5, natomiast oficjalna zachodnia premiera odbyła się 14 lutego 2025 roku na PC, PS4, PS5 oraz Nintendo Switch. Tytuł jest bezpośrednią kontynuacją pierwszego Trails through Daybreak i rozwija wątek Republiki Calvardu.",
+    "steam": 2668430,
+    "upd": "2026-11-19",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
   },
   {
-    "game": "The Legend of Heroes: Trails to Azure",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "vveasel",
-    "link": "https://www.nexusmods.com/tlohtrailstoazure/mods/6",
-    "genre": "RPG",
-    "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-to-azure-3c614e55.webp",
-    "opis": "The Legend of Heroes: Trails to Azure (w Japonii znane jako Ao no Kiseki) to piąta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra stanowi bezpośrednią kontynuację Trails from Zero i zamyka dwuczęściową historię państwa-miasta Crossbell. Pierwotnie ukazała się w Japonii na konsolę PSP w 2011 roku, na Zachodzie zadebiutowała w odświeżonej formie 14 marca 2023 roku na PC, PS4 oraz Nintendo Switch (wersja na Switch 2 oraz PS5 ukazała się we wrześniu 2026 roku).",
-    "steam": 1668520,
-    "upd": "2026-12-01"
-  },
-  {
-    "game": "Ys VIII: Lacrimosa of Dana",
+    "game": "The Legend of Heroes: Trails of Cold Steel II",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "1",
-    "author": "vveasel",
-    "link": "https://www.nexusmods.com/ysviii/mods/54",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofheroestrailsofcoldsteel2/mods/4",
     "genre": "RPG",
-    "dodano": "2026-11-28",
-    "img": "https://cdn.grypopolsku.pl/okladki/ys-viii-lacrimosa-of-dana-0cf1ec77.webp",
-    "opis": "Ys VIII: Lacrimosa of Dana to japońska gra fabularna akcji (action RPG), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Produkcja zadebiutowała w Japonii w lipcu 2016 roku na PlayStation Vita (a w maju 2017 roku na PS4), na Zachodzie ukazała się we wrześniu 2017 roku, natomiast w kolejnych latach trafiła również na PC (2018), Nintendo Switch (2018) oraz PlayStation 5 (2022). Jest to jedna z najwyżej ocenianych odsłon wieloletniej serii Ys.",
-    "steam": 579180,
-    "upd": "2026-11-28"
-  },
-  {
-    "game": "The Legend of Heroes: Trails of Cold Steel IV",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "vveasel",
-    "link": "https://www.nexusmods.com/thelegendofheroestrailsofcoldsteel4/mods/5",
-    "genre": "RPG",
-    "dodano": "2026-11-27",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-of-cold-steel-iv-0c59df9b.webp",
-    "opis": "The Legend of Heroes: Trails of Cold Steel IV (w Japonii wydane z podtytułem ~The End of Saga~ / Sen no Kiseki IV) to dziewiąta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 27 września 2018 roku na PlayStation 4, natomiast światowa premiera na PS4 odbyła się 27 października 2020 roku. W kolejnych latach produkcja trafiła także na PC i Nintendo Switch (9 kwietnia 2021 roku) oraz PlayStation 5 (16 lutego 2024 roku). Tytuł zamyka czteroczęściową sagę Imperium Erebonii.",
-    "steam": 1198090,
-    "upd": "2026-11-27"
-  },
-  {
-    "game": "The Legend of Heroes: Trails of Cold Steel III",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "vveasel",
-    "link": "https://www.nexusmods.com/thelegendofheroestrailsofcoldsteel3/mods/12",
-    "genre": "RPG",
-    "dodano": "2026-11-25",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-of-cold-steel-iii-f9ee1512.webp",
-    "opis": "The Legend of Heroes: Trails of Cold Steel III (w Japonii wydane jako Eiyū Densetsu: Sen no Kiseki III) to ósma główna odsłona epickiej serii japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra zadebiutowała w Japonii 28 września 2017 roku na PlayStation 4, na Zachodzie ukazała się na PS4 22 października 2019 roku, a następnie trafiła także na PC (23 marca 2020), Nintendo Switch (30 czerwca 2020) oraz PlayStation 5 (16 lutego 2024). Jest to pierwsza odsłona serii zaprojektowana natywnie z myślą o konsoli PS4, otwierająca drugą połowę sagi Imperium Erebonii.",
-    "steam": 991270,
-    "upd": "2026-11-25"
-  },
-  {
-    "game": "The Legend of Heroes: Trails from Zero",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.12",
-    "author": "vveasel",
-    "link": "https://www.nexusmods.com/tlohtrailsfromzero/mods/5",
-    "genre": "RPG",
-    "dodano": "2026-11-23",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-from-zero-b8f9fd4e.webp",
-    "opis": "The Legend of Heroes: Trails from Zero (w Japonii znane jako Eiyū Densetsu: Zero no Kiseki) to czwarta główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez NIS America. Gra rozpoczyna dwuczęściową historię państwa-miasta Crossbell (kontynuowaną w Trails to Azure). Pierwotnie zadebiutowała w Japonii 30 września 2010 roku na PlayStation Portable, natomiast oficjalna zachodnia premiera odświeżonej edycji odbyła się 27 września 2022 roku na PC, PS4 oraz Nintendo Switch (wersje na PlayStation 5 oraz Nintendo Switch 2 ukazały się 10 września 2026 roku).",
-    "steam": 1668510,
-    "upd": "2026-11-23"
+    "dodano": "2026-11-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-of-cold-steel-ii-ad945318.webp",
+    "opis": "The Legend of Heroes: Trails of Cold Steel II (w Japonii wydane jako Eiyū Densetsu: Sen no Kiseki II) to siódma główna odsłona sagi japońskich gier fabularnych (jRPG) Trails (Kiseki), stworzona przez studio Nihon Falcom i wydana na Zachodzie przez XSEED Games (a na konsolach PS4 i Switch również przez Marvelous / NIS America). Gra zadebiutowała w Japonii 25 września 2014 roku na PS3 i PS Vita, na Zachodzie ukazała się na tych platformach 6 września 2016 roku, a w kolejnych latach trafiła także na PC (14 lutego 2018), PlayStation 4 (2019) oraz Nintendo Switch (2021). Jest to bezpośrednia kontynuacja pierwszego Trails of Cold Steel, stanowiąca drugą część tetralogii Imperium Erebonii.",
+    "steam": 748490,
+    "upd": "2026-11-19",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-05"
+    }
   }
 ]

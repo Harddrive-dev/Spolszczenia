@@ -21,6 +21,11 @@
   if(!c||Date.now()-(+c.t||0)>12e4){
     fetch(U+"?select=id,tytul,author,created_at&order=created_at.desc&limit=8&created_at=gt."+encodeURIComponent(new Date(Date.now()-7*864e5).toISOString()),{headers:{apikey:K,Authorization:"Bearer "+K}})
       .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){if(!Array.isArray(L))return;try{localStorage.setItem("tw.tick",JSON.stringify({t:Date.now(),l:L}))}catch(x){}maluj(L)}).catch(function(){})}
+  // (5.12) liczenie na Pulpicie (funkcja „zdarzenie”): tw_pok – pasek widziany (raz na przeglądarkę na dobę), tw_klik – klik w wpis albo „🍺 Tawerna” na pasku
+  function zd(n,keep){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1")return;
+    fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:n})}).catch(function(){})}catch(x){}}
+  try{var dz=new Date().toLocaleDateString("sv",{timeZone:"Europe/Warsaw"});if(localStorage.getItem("tw.pok")!==dz){localStorage.setItem("tw.pok",dz);setTimeout(function(){zd("tw_pok")},1500)}}catch(x){}
+  box.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("a"))zd("tw_klik",true)});
   // telefon: dotknięcie zatrzymuje / wznawia przesuwanie (klik w wpis i tak go otwiera)
   box.addEventListener("touchstart",function(){box.classList.toggle("stop")},{passive:true});
 

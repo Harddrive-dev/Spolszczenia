@@ -3226,6 +3226,7 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   // Profil, ulubione, gry ze Steam i ustawienia konta mają tę samą szerokość (1180 px, jak „Moje ulubione”), więc panel stoi tuż przy nich i nie skacze.
   // (5.12) klasa i styl panelu zmieniane tylko, gdy naprawdę trzeba – wcześniej przy każdym wywołaniu na chwilę „wide” i z powrotem,
   // co na telefonie od nowa tworzyło przewijany rządek (migał pasek przewijania, rządek wracał na początek)
+  if(n.style.display==="none")n.style.display=""; // (5.12) panel ukryty na innej stronie (np. głównej) – wcześniej pokazywało go dopiero czyszczenie stylu, którego już nie robimy
   var r=v.getBoundingClientRect();
   if(r.left>=236){if(n.className!=="pfside wide"){n.style.cssText="";n.className="pfside wide"}var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
     if(mb&&mb.offsetParent&&(onPul||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top);

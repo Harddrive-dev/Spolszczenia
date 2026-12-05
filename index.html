@@ -3164,7 +3164,7 @@ function wybHtml(){var a=favGames().slice().sort(function(p,q){var x=FAV.m[keyOf
   return '<div class="wyg">'+a.map(function(g){var k=keyOf(g),n=WYB.indexOf(k)+1;return '<button type="button" class="wyk'+(n?' on':'')+'" data-wy="'+esc(k)+'" aria-pressed="'+!!n+'" title="'+esc(g.game)+'">'+thumb(g)+(n?'<b class="wyn">'+n+'</b>':'')+'<span class="t2">'+esc(g.game)+'</span></button>'}).join("")+'</div>'}
 function wybRys(){var b=$("wybl");if(b)b.innerHTML=wybHtml();var c=$("wybc");if(c)c.textContent=WYB.length+" / 12"}
 function wybModal(){var d=PRF.data;if(!me()||!d||!d.wlasny)return;var x=pfDod(d);WYB=x.wybrane?(x.ulubione||[]).slice(0,12):[];if(!FAV.ok)favLoad();
-  openModal('<h2 class="avh"><i class=ik-star></i> Ulubione gry na profilu</h2><p class="msg dsub">Kliknij gry, które mają być na Twoim profilu – najwyżej 12, w kolejności klikania. Bez wyboru pokazujemy 12 ostatnio dodanych.</p>'+
+  openModal('<h2 class="avh"><i class=ik-star></i> Ulubione gry na profilu</h2><p class="msg dsub">Kliknij gry, które mają być na Twoim profilu – najwyżej 12, w kolejności klikania. Gdy zapiszesz bez wyboru, pokażemy 12 ostatnio dodanych.</p>'+
     '<p class="wybt">Wybrane: <b id="wybc">'+WYB.length+' / 12</b></p><div id="wybl">'+wybHtml()+'</div>'+
     '<p class="msg err" id="wyberr" style="display:none"></p><p class="btns"><button class="btn on" type="button" id="wybsave">Zapisz</button><button class="btn" type="button" id="wybclr">Wyczyść wybór</button><button class="btn" type="button" id="wybno">Anuluj</button></p>')}
 async function wybZapisz(t,lista){var er=$("wyberr");t.disabled=true;er.style.display="none";
@@ -3172,7 +3172,7 @@ async function wybZapisz(t,lista){var er=$("wyberr");t.disabled=true;er.style.di
   catch(e){t.disabled=false;er.textContent=(e&&e.message)||"Nie udało się zapisać. Spróbuj ponownie.";er.style.display=""}}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pfulwyb,[data-wy],#wybsave,#wybclr,#wybno");if(!t)return;
   if(t.id==="pfulwyb"){wybModal();return}if(t.id==="wybno"){closeModal();return}if(!WYB)return;
-  if(t.id==="wybsave"){wybZapisz(t,WYB);return}if(t.id==="wybclr"){wybZapisz(t,[]);return}
+  if(t.id==="wybsave"){wybZapisz(t,WYB);return}if(t.id==="wybclr"){WYB=[];wybRys();return}   // (5.12) tylko czyści zaznaczenie w okienku; zapisuje dopiero „Zapisz” (pusty wybór = 12 ostatnio dodanych)
   var k=t.getAttribute("data-wy"),i=WYB.indexOf(k);if(i>-1)WYB.splice(i,1);else if(WYB.length<12)WYB.push(k);else{var c=$("wybc");if(c){c.classList.remove("max");void c.offsetWidth;c.classList.add("max")}return}wybRys()});
 
 function pfUrl(d,sub){var k=d.profilnick?String(d.profilnick).toLowerCase():d.id;return PHASH+"/"+encodeURIComponent(k)+(sub?"/"+sub:"")}

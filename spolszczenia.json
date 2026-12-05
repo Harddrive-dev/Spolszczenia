@@ -28014,6 +28014,24 @@
     "upd": "2026-12-04"
   },
   {
+    "game": "FINAL FANTASY I-VI Bundle",
+    "platform": "Nintendo Switch",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=final-fantasy-ii",
+    "genre": "RPG",
+    "dodano": "2026-12-05",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-i-vi-bundle-e0120c15.webp",
+    "opis": "FINAL FANTASY I-VI Bundle to kolekcja sześciu klasycznych japońskich gier RPG, które ukształtowały historię gatunku i zapoczątkowały jedną z najważniejszych serii w branży. Zestaw obejmuje odświeżone wersje pierwszych sześciu odsłon FINAL FANTASY w wydaniu Pixel Remaster. Każda część przedstawia odrębną historię, świat i bohaterów, ale wszystkie łączy charakterystyczne połączenie fantastycznej przygody, eksploracji, rozwoju postaci oraz turowych starć.",
+    "instrPaczka": 1,
+    "upd": "2026-12-05",
+    "id": "final-fantasy-i-vi-bundle-switch",
+    "osobna": true
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28032,23 +28050,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "FINAL FANTASY I-VI Bundle",
-    "platform": "Nintendo Switch",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=final-fantasy-ii",
-    "genre": "RPG",
-    "dodano": "2026-12-05",
-    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-i-vi-bundle-e0120c15.webp",
-    "opis": "FINAL FANTASY I-VI Bundle to kolekcja sześciu klasycznych japońskich gier RPG, które ukształtowały historię gatunku i zapoczątkowały jedną z najważniejszych serii w branży. Zestaw obejmuje odświeżone wersje pierwszych sześciu odsłon FINAL FANTASY w wydaniu Pixel Remaster. Każda część przedstawia odrębną historię, świat i bohaterów, ale wszystkie łączy charakterystyczne połączenie fantastycznej przygody, eksploracji, rozwoju postaci oraz turowych starć.",
-    "instrPaczka": 1,
-    "upd": "2026-12-05",
-    "id": "final-fantasy-i-vi-bundle-switch",
-    "osobna": true
   }
 ]

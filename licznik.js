@@ -48,8 +48,8 @@
   // (5.12) liczba jako kółko w rogu przycisku (jak przy 🔔) – przycisk się nie poszerza; rządek dostaje u góry miejsce na kółko (padding + ujemny margines = układ bez zmian)
   st.textContent='.btn.twnav{position:relative}.hbar .btns{padding-top:9px;margin-top:-7px}'+
     '.twnw{position:absolute;top:-7px;right:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#ff3b30;color:#fff;font-size:11.5px;font-weight:800;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;border:2px solid var(--bg);pointer-events:none}'+
-    '.btn.twbl{background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:twbl 1.2s ease-out 1,twbg 1.6s ease-out 1}'+
-    '@keyframes twbl{from{background-position:130% 0}to{background-position:-30% 0}}@keyframes twbg{0%,100%{box-shadow:0 0 0 0 transparent}35%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent);color:var(--accent)}}'+
+    '.btn.twbl{background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:twbl 1s cubic-bezier(.45,0,.55,1) 1 both,twbg 1.2s ease-in-out 1}'+
+    '@keyframes twbl{from{background-position:150% 0}to{background-position:-50% 0}}@keyframes twbg{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent);color:var(--accent)}}'+
     '@media (prefers-reduced-motion:reduce){.btn.twbl{animation:none;background-image:none}}';
   document.head.appendChild(st);
   function linki(){return [].slice.call(document.querySelectorAll('.btns a.btn[href="/tawerna/"]'))}
@@ -72,6 +72,6 @@
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");if(!a||!a.querySelector(".twnw"))return;
     try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);
   // błysk – (6.12) co 4 sekundy (tylko gdy karta jest widoczna)
-  function blysk(){if(document.hidden)return;linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1800)})}
+  function blysk(){if(document.hidden)return;linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1300)})}
   setTimeout(function(){blysk();setInterval(blysk,4000)},1200)
 }catch(e){}})();

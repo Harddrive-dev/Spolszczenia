@@ -35,9 +35,10 @@
       else if(!bylo)g.toast(typ==="p"?"Zapisano w Ulubionych → Czekam na premierę":"Zapisano w Ulubionych → Zapisane zwiastuny")},
       function(){if(bylo)m[k]=bylo;else delete m[k];zapisz();pow();g.toast("Nie udało się zapisać – spróbuj za chwilę.",true)})}
   // serduszka na stronie: [data-ul="p" data-j='{"igdb":…}'] / [data-ul="z" data-j='{"yt":…}'] – zmieniamy tylko to, co się zmieniło
+  var UL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
   function maluj(){document.querySelectorAll("[data-ul]").forEach(function(b){var j;try{j=JSON.parse(b.getAttribute("data-j"))}catch(e){return}
     var on=czy(b.getAttribute("data-ul"),b.getAttribute("data-ul")==="p"?j.igdb:j.yt);
-    if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.textContent=on?"♥":"♡";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Usuń z ulubionych":"Dodaj do ulubionych");b.title=on?"W Ulubionych – kliknij, aby usunąć":"Dodaj do Ulubionych"}})}
+    if(b.classList.contains("on")!==on){b.classList.toggle("on",on);if(!b.querySelector("svg"))b.innerHTML=UL_SVG;b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Usuń z ulubionych":"Dodaj do ulubionych");b.title=on?"W Ulubionych – kliknij, aby usunąć":"Dodaj do Ulubionych"}})}
   function klik(e){var b=e.target.closest&&e.target.closest("[data-ul]");if(!b)return;e.preventDefault();e.stopPropagation();var j;try{j=JSON.parse(b.getAttribute("data-j"))}catch(x){return}
     przelacz(b.getAttribute("data-ul"),j)}
   document.addEventListener("click",klik,true);

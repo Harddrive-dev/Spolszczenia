@@ -987,7 +987,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .fvzk p{margin:0;padding:9px 11px;font-size:13px;color:var(--muted)}.fvzk p strong{display:block;color:var(--text);font-size:14.5px}.fvzk p span{font-size:12px}
 .fvzk .ulh{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.62);border:0;color:#ff6b8a}
 .ulh{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer;transition:.15s;user-select:none}
-.ulh:hover,.ulh:focus-visible{color:#ff5a7a;border-color:#ff5a7a;transform:scale(1.08);outline:none}.ulh.on{color:#ff5a7a;border-color:#ff5a7a66;background:color-mix(in srgb,#ff5a7a 14%,var(--bg))}
+.ulh:hover,.ulh:focus-visible{color:#e0566b;border-color:#e0566b;transform:scale(1.08);outline:none}.ulh.on{color:#e0566b;border-color:#e0566b66;background:color-mix(in srgb,#e0566b 14%,var(--bg))}.ulh svg{width:55%;height:55%;fill:none;transition:fill .15s}.ulh.on svg{fill:currentColor}
 @media (max-width:600px){.fvpl-l{grid-template-columns:1fr}.fvzg{grid-template-columns:1fr 1fr}.fvpk{grid-template-columns:56px 1fr 30px}.fvcv{width:56px;height:75px}}
 .fvsort button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 11px;font:inherit;cursor:pointer}
 .fvsort button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
@@ -1402,7 +1402,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=10" defer></script><script src="/ulub.js?v=1" defer></script>
+<script src="/powiad.js?v=10" defer></script><script src="/ulub.js?v=2" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -3062,7 +3062,7 @@ function fvKiedy(d){var t=new Date(),dz=Date.UTC(t.getFullYear(),t.getMonth(),t.
   if(n===0)return '<b class="kd">Dziś premiera!</b>';if(n===1)return '<b class="kd">Jutro</b> <span>· '+dl+'</span>';if(n>1&&n<=31)return '<b class="kd">za '+n+' dni</b> <span>· '+dl+'</span>';
   if(n>31)return '<b class="kd">'+dl+'</b>';if(n===-1)return '<b class="kd">wyszła wczoraj</b>';if(n>-31)return '<b class="kd">wyszła '+(-n)+' dni temu</b>';return '<b class="kd">wyszła '+dl+'</b>'}
 function fvPlb(k){return k==="dub"?'<span class="fvpl dub">🇵🇱 Dubbing PL</span>':k==="nap"?'<span class="fvpl nap">🇵🇱 Napisy PL</span>':k==="brak"?'<span class="fvpl brak">✕ Bez polskiego</span>':'<span class="fvpl nie">? Brak informacji</span>'}
-function fvSerce(typ,j){return '<span class="ulh on" role="button" tabindex="0" aria-pressed="true" aria-label="Usuń z ulubionych" title="W Ulubionych – kliknij, aby usunąć" data-ul="'+typ+'" data-j="'+esc(JSON.stringify(j))+'">♥</span>'}
+function fvSerce(typ,j){return '<span class="ulh on" role="button" tabindex="0" aria-pressed="true" aria-label="Usuń z ulubionych" title="W Ulubionych – kliknij, aby usunąć" data-ul="'+typ+'" data-j="'+esc(JSON.stringify(j))+'">'+HRT+'</span>'}
 function fvSekHtml(sek){
   if(sek==="p"){var J=premJ(),L=ulL("p").map(function(x){var f=J[x.igdb];return f?{igdb:x.igdb,n:f.n,d:f.d,p:f.p,pl:f.pl,img:f.img||x.img}:x}),t=new Date(),dz=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
     if(!L.length)return '<p class="msg dsub">Nie czekasz jeszcze na żadną premierę. Kliknij ♡ przy grze w <a href="/aktualnosci/#premiery">kalendarzu premier</a> – zapisze się tutaj, a w dniu premiery dostaniesz powiadomienie.</p>';

@@ -92,8 +92,11 @@
   // ---------- ✉️ wiadomości ----------
   // na stronie Tawerny czat otwiera się od razu w okienku (tawerna.js: window.__twCzat), gdzie indziej – link /tawerna/?czat=…
   function czat(z,nowa){if(typeof window.__twCzat!=="function")return false;zamknij();window.__twCzat(z||null,!!nowa);return true}
-  function msgHtml(L){return '<h4>Wiadomości <a href="/tawerna/?czat=nowa" data-pdc="nowa">Nowa wiadomość</a></h4><div class="hdl">'+(L===null?szkielet(3):L.length?L.slice(0,5).map(function(r){
-      return '<a class="hdi msg'+(r.nowe?' nw':'')+'" href="/tawerna/?czat='+esc(r.z_kim)+'" data-pdc="'+esc(r.z_kim)+'">'+av(r.avatar,r.nick)+'<span class="hdx"><b>'+esc(r.nick||"Gracz")+'</b>'+(r.nowe>1?' <small style="opacity:.7">('+r.nowe+' nowe)</small>':'')+'<span class="hdq">'+(r.ostatnia_ode_mnie?"Ty: ":"")+esc(cut(r.ostatnia,90))+'</span><span class="hdt">'+ile(r.kiedy)+'</span></span></a>'}).join(""):'<div class="hde">Nie masz jeszcze rozmów. Napisz do kogoś z Tawerny!</div>')+'</div><a class="hdf" href="/tawerna/?czat=1" data-pdc="1">Otwórz czat →</a>'}
+  // (6.12) poza Tawerną rozmowa otwiera się w panelu konta (Profil → Wiadomości, od razu wybrana rozmowa); w Tawernie – czat jak dotąd
+  function wTaw(){return typeof window.__twCzat==="function"}
+  function mUrl(z){var u=uid();return !wTaw()&&u?"/#/profil/"+encodeURIComponent(u)+"/wiadomosci"+(z?"/"+encodeURIComponent(z):""):"/tawerna/?czat="+(z||1)}
+  function msgHtml(L){return '<h4>Wiadomości <a href="'+(wTaw()?"/tawerna/?czat=nowa":mUrl(""))+'" data-pdc="nowa">Nowa wiadomość</a></h4><div class="hdl">'+(L===null?szkielet(3):L.length?L.slice(0,5).map(function(r){
+      return '<a class="hdi msg'+(r.nowe?' nw':'')+'" href="'+esc(mUrl(r.z_kim))+'" data-pdc="'+esc(r.z_kim)+'">'+av(r.avatar,r.nick)+'<span class="hdx"><b>'+esc(r.nick||"Gracz")+'</b>'+(r.nowe>1?' <small style="opacity:.7">('+r.nowe+' nowe)</small>':'')+'<span class="hdq">'+(r.ostatnia_ode_mnie?"Ty: ":"")+esc(cut(r.ostatnia,90))+'</span><span class="hdt">'+ile(r.kiedy)+'</span></span></a>'}).join(""):'<div class="hde">Nie masz jeszcze rozmów. Napisz do kogoś z Tawerny!</div>')+'</div><a class="hdf" href="'+esc(mUrl(""))+'" data-pdc="1">'+(wTaw()?"Otwórz czat →":"Wszystkie wiadomości →")+'</a>'}
   function otworzMsg(btn){var u=uid(),c=db();if(!u||!c)return;var tok=++TOK,mem=pam("pd.m");
     var p=panel(btn,"msg",msgHtml(mem?mem.h:null));
     c.rpc("moje_rozmowy").then(function(r){if(tok!==TOK||OPEN!=="msg"||uid()!==u||r.error)return;

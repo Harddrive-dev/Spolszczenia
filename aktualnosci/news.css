@@ -441,6 +441,6 @@ a.prr:hover,a.prw:hover,a.mr:hover{border-color:var(--accent);transform:translat
 
 /* (6.12) ♡ ulubione premiery i zwiastuny (ulub.js) */
 .ulh{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer;flex:none;transition:.15s;user-select:none}
-.ulh:hover,.ulh:focus-visible{color:#e0566b;border-color:#e0566b;transform:scale(1.08);outline:none}.ulh.on{color:#e0566b;border-color:#e0566b66;background:color-mix(in srgb,#e0566b 14%,var(--bg))}.ulh svg{width:55%;height:55%;fill:none;transition:fill .15s}.ulh.on svg{fill:currentColor}
+.ulh:hover,.ulh:focus-visible{color:#e0566b;border-color:#e0566b;transform:scale(1.08);outline:none}.ulh.on{color:#e0566b;border-color:#e0566b66;background:color-mix(in srgb,#e0566b 14%,var(--bg))}.ulh svg{width:55%;height:55%;fill:none;transition:fill .15s;margin-top:1.5px}.ulh.on svg{fill:currentColor}
 .zwth .ulh{position:absolute;top:5px;right:5px;width:26px;height:26px;background:rgba(0,0,0,.62);border:0;color:#fff;font-size:14px}.zwth .ulh.on{color:#ff6b8a;background:rgba(0,0,0,.75)}
 .akmini .mr .ulh{width:24px;height:24px;font-size:13px}

@@ -27903,9 +27903,9 @@
     "game": "Chrono Trigger",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
+    "status": "Gotowe",
     "prog": 100,
-    "ver": "0.9 beta",
+    "ver": "1.0",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-trigger",
     "yt": "https://www.youtube.com/watch?v=XiH0IN4ZaQE",
@@ -27914,12 +27914,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-trigger-4d0cdabe.webp",
     "opis": "Chrono Trigger w wersji na PC (wydanej na platformie Steam w lutym 2018 roku przez Square Enix) to oficjalny port jednej z najbardziej kultowych gier jRPG w historii, która pierwotnie zadebiutowała w 1995 roku na konsoli Super Nintendo (SNES). Za powstaniem oryginału stał tzw. „Dream Team” japońskich twórców: Hironobu Sakaguchi (twórca Final Fantasy), Yuji Horii (twórca Dragon Quest) oraz Akira Toriyama (autor Dragon Balla, odpowiadający za projekty postaci).",
     "steam": 613830,
-    "upd": "2026-12-05",
+    "upd": "2026-12-06",
     "id": "chrono-trigger-pc",
     "osobna": true,
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-12-05"
+      "dzien": "2026-12-06"
     }
   },
   {

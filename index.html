@@ -3591,6 +3591,10 @@ function wmEmoOpen(btn){wmEmoClose();var p=document.createElement("div");p.class
   p.innerHTML=EMO.map(function(x){return '<div class="wmemoh">'+x[0]+'</div><div class="wmemog">'+x[1].split(" ").map(function(e){return '<button type="button" data-emo="'+e+'" aria-label="'+e+'">'+e+'</button>'}).join("")+'</div>'}).join("");
   p.style.width=Math.min(332,document.documentElement.clientWidth-16)+"px";document.body.appendChild(p);
   var r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(8,Math.min(r.left-8,document.documentElement.clientWidth-w-8)),y=r.top-h-6;if(y<8)y=r.bottom+6;
+  // (6.12) jak na X: emoji z boku rozmowy (nad listą rozmów z lewej), dół równo z polem wiadomości – nie zasłania wiadomości;
+  // gdy z lewej brak miejsca (telefon) – nad przyciskiem, tak jak dotąd
+  var ch=btn.closest(".wmchat");if(ch){var cr=ch.getBoundingClientRect(),fr=(btn.closest(".wmform")||btn).getBoundingClientRect();
+    if(cr.left-w-10>=8){x=cr.left-w-10;y=Math.max(8,Math.min(fr.bottom-h,window.innerHeight-h-8))}}
   p.style.left=(x+window.pageXOffset)+"px";p.style.top=(y+window.pageYOffset)+"px";
   p.addEventListener("mousedown",function(e){e.preventDefault()});
   p.addEventListener("click",function(e){var b=e.target.closest("[data-emo]"),t=$("wmtxt");if(!b||!t)return;var em=b.getAttribute("data-emo"),a=t.selectionStart,c=t.selectionEnd,v=t.value;if(a==null)a=c=v.length;if(v.length-(c-a)+em.length>2000)return;

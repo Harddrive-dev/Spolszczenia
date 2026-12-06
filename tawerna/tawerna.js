@@ -396,6 +396,10 @@ function emoOpen(btn){if(document.querySelector(".twemop")){var was=document.que
   p.style.width=Math.min(332,document.documentElement.clientWidth-16)+"px";document.body.appendChild(p);btn.classList.add("on");btn.setAttribute("aria-expanded","true");
   var r=btn.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(8,Math.min(r.left-8,document.documentElement.clientWidth-w-8)),y=r.bottom+6;
   if(y+h>window.innerHeight-8&&r.top-h-6>8)y=r.top-h-6;
+  // (6.12) czat w okienku: emoji OBOK okienka (z lewej, dół równo z polem wiadomości) – jak na X, nie zasłania rozmowy;
+  // gdy z lewej brak miejsca (telefon) – nad polem wiadomości, tak jak dotąd
+  var czp=btn.closest("#twczp");if(czp){var pr=czp.getBoundingClientRect(),fr=(btn.closest(".twczf")||btn).getBoundingClientRect();
+    if(pr.left-w-10>=8){x=pr.left-w-10;y=Math.max(8,Math.min(fr.bottom-h,window.innerHeight-h-8))}}
   p.style.left=(x+window.pageXOffset)+"px";p.style.top=(y+window.pageYOffset)+"px";
   p.addEventListener("mousedown",function(e){e.preventDefault()});
   p.addEventListener("click",function(e){var b=e.target.closest("[data-emo]");if(!b)return;emoWstaw(b.getAttribute("data-emo"))})}
@@ -962,11 +966,13 @@ function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(
   if(!z){pn.innerHTML=czHd('','<b class="twczt1">Czat</b>','<button type="button" class="twczi twczi2" data-cz="nowa" title="Napisz do kogoś nowego">'+czIk("nowa",18)+'<span>Nowa</span></button>')+
       '<div class="twczsz">'+czIk("szukaj",18)+'<input id="twczq" type="search" placeholder="Szukaj" autocomplete="off" aria-label="Szukaj w rozmowach" value="'+esc(CZ.q)+'"></div>'+czZnRzad()+'<div class="twczl">'+czLista()+'</div>';
     var q=$("twczq");if(q&&fq==="twczq"){q.focus();q.setSelectionRange(q.value.length,q.value.length)}return}
-  var zd=la?la.avatar:CZ.avz!==undefined?CZ.avz:p.avatar,nick=p.nick||(la&&la.nick)||"…",m=$("twczmsg"),dol=start||!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,t=$("twczt"),fok=t&&document.activeElement===t;
+  var zd=la?la.avatar:CZ.avz!==undefined?CZ.avz:p.avatar,nick=p.nick||(la&&la.nick)||"…",m=$("twczmsg"),dol=start||!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,t=$("twczt"),fok=t&&document.activeElement===t,sa=t?t.selectionStart:null,se=t?t.selectionEnd:null; // (6.12) miejsce kursora w polu – po przerysowaniu wraca tam, gdzie było
   pn.innerHTML=czHd('<button type="button" class="twczi" data-cz="lista" title="Wszystkie rozmowy" aria-label="Wszystkie rozmowy">'+czIk("wstecz",20)+'</button>',
       '<a class="twczn2" href="/tawerna/?profil='+esc(z)+'" data-nav="p:'+esc(z)+'">'+av(zd||null,nick)+'<span><b>'+esc(nick)+'</b>'+(p.poziom?'<small>Poziom '+esc(p.poziom)+(p.ranga?' · '+esc(p.ranga):p.rola==="admin"?' · ADMIN':'')+'</small>':'')+'</span></a>','')+
     '<div class="twczmsg" id="twczmsg">'+czWiad()+'</div>'+czForm();
-  m=$("twczmsg");if(m&&dol)m.scrollTop=m.scrollHeight;t=$("twczt");if(t){czWys(t);if(fok||start&&matchMedia("(pointer:fine)").matches){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
+  m=$("twczmsg");if(m&&dol)m.scrollTop=m.scrollHeight;t=$("twczt");if(t){czWys(t);var kon=sa!=null&&sa<=t.value.length?[sa,Math.min(se,t.value.length)]:[t.value.length,t.value.length];
+    if(fok||start&&matchMedia("(pointer:fine)").matches){t.focus();t.setSelectionRange(kon[0],kon[1])}
+    else if(sa!=null)try{t.setSelectionRange(kon[0],kon[1])}catch(e){}}} // (6.12) np. „+” → Emoji: pole przerysowane bez fokusu – emoji trafiało na początek tekstu
 function czWys(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,120)+"px"}
 // (4.12) Reakcje w czacie (👍 ❤️ 😂 😮 🙏): jedna od osoby na wiadomość; klik w tę samą = zabierz. Baza: wiadomosc_reakcja / rozmowa_reakcje.
 var RK_E=["👍","❤️","😂","😮","🙏"],RK_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';

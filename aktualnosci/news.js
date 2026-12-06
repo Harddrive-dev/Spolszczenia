@@ -280,16 +280,16 @@ function initList(){
     $("empty").style.display=n?"none":""}
   q.addEventListener("input",apply);
   chips=document.querySelectorAll(".chips .chip");
-  function wybierz(c){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply()}
+  function wybierz(c){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply();document.documentElement.removeAttribute("data-akv")} // (6.12) znacznik z pierwszej klatki niepotrzebny – dalej rządzi apply()
   chips.forEach(function(c){c.onclick=function(){wybierz(c);var h=cat==="Premiery"?"#premiery":cat==="Zwiastuny"?"#zwiastuny":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+h)}});
   // (6.12) #premiery / #zwiastuny – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”)
-  function zHash(){var h=location.hash,c=h==="#premiery"?'.chip[data-c="Premiery"]':h==="#zwiastuny"?'.chip[data-c="Zwiastuny"]':null,el=c&&document.querySelector(c);if(el){wybierz(el);var p=document.querySelector(".chips");if(p&&h!==zHash.o)p.scrollIntoView({block:"start"})}zHash.o=h}
+  function zHash(){var h=location.hash,c=h==="#premiery"?'.chip[data-c="Premiery"]':h==="#zwiastuny"?'.chip[data-c="Zwiastuny"]':null,el=c&&document.querySelector(c);if(el){wybierz(el);var p=document.querySelector(".chips");if(p&&zHash.o!==undefined&&h!==zHash.o)p.scrollIntoView({block:"start"})}else document.documentElement.removeAttribute("data-akv");zHash.o=h} // (6.12) przy wejściu z adresu #premiery / #zwiastuny bez przewijania (strona nie skacze); przewijamy tylko po kliknięciu linku na stronie
   zHash();addEventListener("hashchange",zHash);
   // (6.12) zwiastuny: po 24 na stronie, na dole numery stron (1 2 3 … jak w katalogu)
-  (function(){var g=document.querySelector(".zwgrid");if(!g)return;var el=[].slice.call(g.children),N=24,ile=Math.ceil(el.length/N);if(ile<2)return;
+  (function(){var g=document.querySelector(".zwgrid");if(!g)return;var el=[].slice.call(g.children),N=24,ile=Math.ceil(el.length/N);if(ile<2){g.classList.add("zwok");return}
     var pg=document.createElement("nav");pg.className="pager zwpg";pg.setAttribute("aria-label","Strony zwiastunów");g.parentNode.insertBefore(pg,g.nextSibling);
     function nr(n){var a=[],i;for(i=1;i<=ile;i++)if(i===1||i===ile||Math.abs(i-n)<=2)a.push(i);else if(a[a.length-1]!=="…")a.push("…");return a}
-    function idz(n,przewin){n=Math.max(1,Math.min(ile,n));el.forEach(function(e,i){e.style.display=i>=(n-1)*N&&i<n*N?"":"none"});
+    function idz(n,przewin){n=Math.max(1,Math.min(ile,n));el.forEach(function(e,i){var d=i>=(n-1)*N&&i<n*N?"":"none";if(e.style.display!==d)e.style.display=d});g.classList.add("zwok");
       pg.innerHTML=(n>1?'<button type="button" class="btn" data-zp="'+(n-1)+'" aria-label="Poprzednia strona">←</button>':'')+nr(n).map(function(i){return i==="…"?'<span class="gap">…</span>':'<button type="button" class="btn'+(i===n?' on':'')+'" data-zp="'+i+'"'+(i===n?' aria-current="page"':'')+'>'+i+'</button>'}).join("")+(n<ile?'<button type="button" class="btn" data-zp="'+(n+1)+'" aria-label="Następna strona">→</button>':'');
       if(przewin){var t=g.closest(".akv")||g;t.scrollIntoView({block:"start",behavior:"smooth"})}}
     pg.addEventListener("click",function(e){var b=e.target.closest("[data-zp]");if(b)idz(+b.getAttribute("data-zp"),true)});idz(1)})();

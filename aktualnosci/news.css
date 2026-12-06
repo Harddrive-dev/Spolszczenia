@@ -406,7 +406,7 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-],.pftabs i[class^=ik-]{bac
 .akside h2,.akmini h2{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.akside h2+*{margin-top:0}.akside .zwm:first-of-type{margin-top:0}
 .akside h2:not(:first-child){margin-top:16px}
 .akmini h2 a{font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap}
-.prr{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;padding:7px;border-radius:10px;border:1px solid transparent;color:inherit;text-decoration:none;transition:.15s}
+.prr{display:grid;grid-template-columns:40px 1fr 42px;gap:10px;align-items:center;padding:7px;border-radius:10px;border:1px solid transparent;color:inherit;text-decoration:none;transition:.15s}
 a.prr:hover,a.prw:hover,a.mr:hover{border-color:var(--accent);transform:translateY(-1px)}
 .prd{display:block;text-align:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);padding:4px 0;line-height:1.05}.prd b{display:block;font-size:17px;color:var(--accent)}.prd span{font-size:11px;font-weight:700;color:var(--muted)}
 .prt{min-width:0}.prt b{display:block;font-size:14px;line-height:1.25}.prt small{display:block;color:var(--muted);font-size:12px}.prt .pl{display:inline-block;margin-top:3px}

@@ -2974,7 +2974,9 @@ function favUI(){if(WYB&&$("wybl"))wybRys();var u=me(),n=0,un=0,pel=!!(items.len
   if(u&&!pel){var fc0=null;try{fc0=JSON.parse(localStorage.getItem("fav.c")||"null")}catch(e0){}if(fc0&&fc0.u===u.id){n=+fc0.n||0;un=+fc0.un||0}}
   if(typeof onSteam!=="undefined"&&onSteam&&typeof STEAM!=="undefined"&&STEAM.st==="linked"&&STEAM.row&&STEAM.list&&STEAM.list.length&&items.length){var sg0=$("stgrid");htmlGuard(sg0); /* nie czyścimy zapamiętanej listy, zanim przyjdą dane */if(sg0)sg0.innerHTML=steamGrid(STEAM.list)} // serduszka w „Moich grach ze Steam”
   [].forEach.call(document.querySelectorAll("#news .fvx[data-fk],#nwview .fvx[data-fk],.fwh[data-fk]"),function(b){var o=isFav(b.getAttribute("data-fk"));b.classList.toggle("off",!o);b.setAttribute("aria-pressed",o);b.title=o?"Usuń z ulubionych":"Dodaj do ulubionych"}); // serduszka w nowościach
-  var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(n?' <span class="fvn">('+n+')</span>':'')+(un?'<span class="ndot" title="'+un+' '+(un===1?'nowość':'nowości')+'"></span>':'')}
+  // (6.12) liczba przy „Moje ulubione” = gry + „Czekam na premierę” + „Zapisane zwiastuny” (te dwie z ulub.js albo z pamięci ul.c); „fav.c” zostaje z samą liczbą gier (zakładka Gry)
+  var nAll=n;if(u&&typeof fvN==="function")try{nAll+=fvN("p")+fvN("z")}catch(e2){}
+  var b=$("ufav");if(b){b.style.display=u&&CM?"":"none";b.innerHTML='♥ Moje ulubione'+(nAll?' <span class="fvn">('+nAll+')</span>':'')+(un?'<span class="ndot" title="'+un+' '+(un===1?'nowość':'nowości')+'"></span>':'')}
   if(typeof sideUI==="function"&&$("pfsideg"))sideUI();
   try{if(u&&FAV.ok&&!FAV.err){if(pel)localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var cm={};Object.keys(FAV.m).slice(0,2000).forEach(function(k){cm[k]=FAV.m[k]});localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:cm}))}else if(!u){localStorage.removeItem("fav.c");localStorage.removeItem("fav.k")}}catch(e){}
   document.querySelectorAll(".hrt[data-fk]").forEach(function(h){var on=isFav(h.getAttribute("data-fk")),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.title=t;h.setAttribute("aria-label",t)});
@@ -3098,7 +3100,7 @@ function renderFav(){var v=$("favview");if(!v)return;var zal=!!me()||(authWait()
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fvsek],[data-ulgraj]");if(!b)return;
   if(b.hasAttribute("data-ulgraj")){if(window.UL)UL.graj(b.getAttribute("data-ulgraj"));return}
   FVSEK=b.getAttribute("data-fvsek");try{localStorage.setItem("fv.sek",FVSEK)}catch(x){}renderFav()});
-(function fvUL(){if(window.UL){UL.sluchaj(function(){if(onFav)renderFav()});if(onFav)renderFav();return}setTimeout(fvUL,200)})();
+(function fvUL(){if(window.UL){UL.sluchaj(function(){favUI();if(onFav)renderFav()});if(onFav)renderFav();return}setTimeout(fvUL,200)})();
 function showFav(){var was=curViewName();enterView("fav","Moje ulubione – GryPoPolsku.pl");if(was!=="fav"){FAVV.fresh=null;FAVV.tab="all"}$("favview").removeAttribute("data-mode");if(me()&&!FAV.ok)favLoad();renderFav()}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fk],[data-fundo],[data-fvtab],[data-fvsort],#ufav,#favlogin");if(!t)return;
   if(t.hasAttribute("data-fk")){e.preventDefault();e.stopPropagation();favToggle(t.getAttribute("data-fk"));return}
@@ -3213,7 +3215,9 @@ var ZNN=0,ZNZ=0;async function znNoweLoad(){try{var r=await sb.rpc("znajomi_nowe
 // liczby na zakładkach profilu (Wiadomości, Powiadomienia) bez przerysowywania całej strony
 function pfTabBadges(){[["/wiadomosci",typeof MSGN!=="undefined"?MSGN:0],["/powiadomienia",POWN]].forEach(function(x){var a=document.querySelector('.pftb a[href$="'+x[0]+'"]');if(!a)return;var sp=a.querySelector("span.nw");
   if(x[1]){if(!sp){sp=document.createElement("span");sp.className="nw";a.appendChild(document.createTextNode(" "));a.appendChild(sp)}sp.textContent=x[1]>99?"99+":String(x[1])}else if(sp)sp.remove()})}
-function powUI(){pfTabBadges();var zb=$("uznbd");if(zb){zb.textContent=ZNN>99?"99+":String(ZNN);zb.style.display=ZNN?"":"none"}if(typeof sideUI==="function"&&onProf)sideUI();var b=$("upbd");if(b){b.textContent=POWN>99?"99+":String(POWN);b.style.display=POWN?"":"none"}var mb=$("umsgbd");if(mb){mb.textContent=MSGN>99?"99+":String(MSGN);mb.style.display=MSGN?"":"none"}if(typeof showSubCount==="function")showSubCount()}
+function powUI(){pfTabBadges();var zb=$("uznbd");if(zb){zb.textContent=ZNN>99?"99+":String(ZNN);zb.style.display=ZNN?"":"none"}var b=$("upbd");if(b){b.textContent=POWN>99?"99+":String(POWN);b.style.display=POWN?"":"none"}var mb=$("umsgbd");if(mb){mb.textContent=MSGN>99?"99+":String(MSGN);mb.style.display=MSGN?"":"none"}if(typeof showSubCount==="function")showSubCount()
+  // (6.12) panel konta przeliczany PO wpisaniu nowych liczb (wiadomości, powiadomienia, znajomi) i na każdym widoku z panelem – wcześniej tylko na profilu i o krok za późno
+  if(typeof sideUI==="function"&&$("pfsideg"))sideUI()}
 var PF_RANGA={admin:"ADMIN",mod:"MODERATOR",opiekun:"OPIEKUN",dev:"DEV"};
 // Na własnym profilu: ile ocen zostało na dziś (limit 3, liczą się nowe oceny – zmiana oceny nie) i czy jest już głos w tym tygodniu
 function pfAktOc(d){var a=PRF.akt;if(!d.wlasny||!a||a.oc==null)return "";var z=Math.max(0,3-a.oc);

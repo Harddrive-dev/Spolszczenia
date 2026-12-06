@@ -3061,7 +3061,7 @@ function fvKiedy(d){var t=new Date(),dz=Date.UTC(t.getFullYear(),t.getMonth(),t.
   M=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"],dl=(+p[2])+" "+M[+p[1]-1]+(+p[0]!==t.getFullYear()?" "+p[0]:"");
   if(n===0)return '<b class="kd">Dziś premiera!</b>';if(n===1)return '<b class="kd">Jutro</b> <span>· '+dl+'</span>';if(n>1&&n<=31)return '<b class="kd">za '+n+' dni</b> <span>· '+dl+'</span>';
   if(n>31)return '<b class="kd">'+dl+'</b>';if(n===-1)return '<b class="kd">wyszła wczoraj</b>';if(n>-31)return '<b class="kd">wyszła '+(-n)+' dni temu</b>';return '<b class="kd">wyszła '+dl+'</b>'}
-function fvPlb(k){return k==="dub"?'<span class="fvpl dub">🇵🇱 Dubbing PL</span>':k==="nap"?'<span class="fvpl nap">🇵🇱 Napisy PL</span>':k==="brak"?'<span class="fvpl brak">✕ Bez polskiego</span>':'<span class="fvpl nie">? Brak informacji</span>'}
+function fvPlb(k){return k==="dub"?'<span class="fvpl dub">🇵🇱 Dubbing PL</span>':k==="nap"?'<span class="fvpl nap">🇵🇱 Napisy PL</span>':k==="brak"?'<span class="fvpl brak">✕ Bez polskiego</span>':'<span class="fvpl nie">Brak informacji</span>'}
 function fvSerce(typ,j){return '<span class="ulh on" role="button" tabindex="0" aria-pressed="true" aria-label="Usuń z ulubionych" title="W Ulubionych – kliknij, aby usunąć" data-ul="'+typ+'" data-j="'+esc(JSON.stringify(j))+'">'+HRT+'</span>'}
 function fvSekHtml(sek){
   if(sek==="p"){var J=premJ(),L=ulL("p").map(function(x){var f=J[x.igdb];return f?{igdb:x.igdb,n:f.n,d:f.d,p:f.p,pl:f.pl,img:f.img||x.img}:x}),t=new Date(),dz=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");

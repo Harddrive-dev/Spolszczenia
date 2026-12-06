@@ -11,7 +11,7 @@ const MN=["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sier
 const TYG=["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
 const wPL=iso=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso)).split("-");return{y:+p[0],m:+p[1],d:+p[2]}};
 const czytaj=f=>{try{return JSON.parse(fs.readFileSync(f,"utf8"))}catch(e){return null}};
-const PLB={dub:["dub","🇵🇱 Dubbing PL"],nap:["nap","🇵🇱 Napisy PL"],brak:["brak","✕ Bez polskiego"],"?":["nie","? Brak informacji"]};
+const PLB={dub:["dub","🇵🇱 Dubbing PL"],nap:["nap","🇵🇱 Napisy PL"],brak:["brak","✕ Bez polskiego"],"?":["nie","Brak informacji"]};
 const plb=k=>{const b=PLB[k]||PLB["?"];return '<span class="pl '+b[0]+'">'+b[1]+'</span>'};
 
 export function premieryHtml(dir,katalogPlik){

@@ -36,7 +36,7 @@ export function premieryHtml(dir,katalogPlik){
   const naszaPl=g=>mamy(g.n);
   const dzien=g=>{const p=String(g.d).split("-");return '<span class="prd"><b>'+(+p[2])+'</b><span>'+MS[+p[1]-1]+'</span></span>'};
   const zwk=(z,cls)=>'<button type="button" class="'+cls+'" data-yt="'+esc(z.id)+'" aria-label="Odtwórz: '+esc(z.t)+'"><span class="zwth"><img src="https://i.ytimg.com/vi/'+esc(z.id)+'/mqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">▶</i></span><span class="zwtx"><b>'+esc(z.g)+'</b>'+esc(z.t.slice(z.g.length).replace(/^\s*[-–—|:]\s*/,""))+' <small>· '+esc(z.k)+', '+(()=>{const p=wPL(z.d);return p.d+" "+MS[p.m-1]})()+'</small></span></button>';
-  const IGDB='<p class="prsrc">Daty premier: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a> · języki: Steam / IGDB. Daty mogą się zmienić.</p>';
+  const IGDB='<p class="prsrc">Daty premier: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a></p>';
   const P=najb.length?'<h2>📅 '+tyt+'</h2>'+najb.map(g=>link(g,dzien(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small>'+plb(g.pl)+'</span>',"prr")).join("")+'<a class="prm-more" href="#premiery">Pełny kalendarz premier →</a>':'';
   const Z=zw.length?'<h2>🎬 Nowe zwiastuny</h2>'+zw.slice(0,3).map(z=>zwk(z,"zwk zwm")).join("")+'<a class="prm-more" href="#zwiastuny">Wszystkie zwiastuny ('+zw.length+') →</a>':'';
   const aside='<aside class="akside" aria-label="Premiery i zwiastuny">'+P+Z+(P?IGDB:'')+'</aside>';

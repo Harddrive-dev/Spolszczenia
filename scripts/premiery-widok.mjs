@@ -20,11 +20,11 @@ export function premieryHtml(dir,katalogPlik){
   // gry z katalogu – nazwa → adres strony gry (tylko pewne, dokładne dopasowanie nazwy)
   // (6.12) co u nas jest do tej gry – tak jak plakietki na „Wszystkie gry A–Z” (gry.mjs): spolszczenie / lektor (LoreSpeak, GameReader) / dubbing
   const MAMY=g=>{const t=[];if((g.link&&g.pl!=="of")||(g.spolszczenia||[]).some(x=>x&&x.link))t.push(["sp","Mamy spolszczenie"]);
-    if(g.lore||g.gamereader)t.push(["lk","🎙 Mamy lektora"]);if(/^https?:\/\//i.test(g.dub||"")||/^Dubbing/.test(g.type||""))t.push(["du","🎙 Mamy dubbing"]);return t};
+    if(g.lore)t.push(["ls",'<img src="/img/lorespeak.png" alt="Lektor: LoreSpeak">']);if(g.gamereader)t.push(["gr",'<img src="/img/gamereader.png" alt="Lektor: GameReader 2.0">']);if(/^https?:\/\//i.test(g.dub||"")||/^Dubbing/.test(g.type||""))t.push(["du","🎙 Mamy dubbing"]);return t};
   const kat=new Map();for(const g of (czytaj(katalogPlik)||[])){if(!g||!g.game)continue;const k=norm(g.game),t=MAMY(g);if(!k)continue;const o=kat.get(k);
     if(!o)kat.set(k,{a:g.osobna&&g.id?g.id:slug(g.game),t});else for(const x of t)if(!o.t.some(y=>y[0]===x[0]))o.t.push(x)}
   const nasza=n=>{const o=kat.get(norm(n));return o?o.a:undefined};
-  const mamy=(n,cls)=>{const o=kat.get(norm(n));return o?o.t.map(x=>'<span class="pl mamy m-'+x[0]+(cls?' '+cls:'')+'">'+x[1]+'</span>').join(""):""};
+  const mamy=(n,cls)=>{const o=kat.get(norm(n));return o?o.t.map(x=>'<span class="pl mamy m-'+x[0]+(cls?' '+cls:'')+'"'+(x[0]==="ls"?' title="Lektor: LoreSpeak"':x[0]==="gr"?' title="Lektor: GameReader 2.0"':'')+'>'+x[1]+'</span>').join(""):""};
   if(!zw.length&&!prem.length)return null;
   const dzis=wPL(new Date().toISOString()),dzisN=dzis.y*1e4+dzis.m*100+dzis.d;
   const dn=s=>{const p=String(s).split("-");return +p[0]*1e4+ +p[1]*100+ +p[2]};

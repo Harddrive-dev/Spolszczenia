@@ -29,7 +29,10 @@
   var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",teraz=Date.now(),ls=localStorage;
   function get(k){try{return JSON.parse(ls.getItem(k))}catch(e){return null}}
   function set(k,v){try{ls.setItem(k,JSON.stringify(v))}catch(e){}}
-  if(location.pathname.indexOf("/tawerna")===0){var byl=function(){var t=Date.now();set("tw.byl",t);set("tw.nw",{n:0,t:t,od:t})};byl();addEventListener("pagehide",byl);return}
+  // (6.12) zalogowany: „ostatnia wizyta” pamięta też serwer (tawerna_bylem / tawerna_nowe) – wspólna dla urządzeń; token sesji z pamięci przeglądarki
+  function tok(){try{var x=get("sb-qbozpokxgtspwdxvbevv-auth-token");return x&&x.access_token&&(+x.expires_at||0)*1000>Date.now()+3e4?x.access_token:null}catch(e){return null}}
+  function rpc(f,body,keep){var t=tok();if(!t)return null;return fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/"+f,{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body||{})})}
+  if(location.pathname.indexOf("/tawerna")===0){var byl=function(ev){var t=Date.now();set("tw.byl",t);set("tw.nw",{n:0,t:t,od:t});var r=rpc("tawerna_bylem",{},!!ev);if(r)r.catch(function(){})};byl();addEventListener("pagehide",byl);return}
   var st=document.createElement("style");
   // (5.12) liczba jako kółko w rogu przycisku (jak przy 🔔) – przycisk się nie poszerza; rządek dostaje u góry miejsce na kółko (padding + ujemny margines = układ bez zmian)
   st.textContent='.btn.twnav{position:relative}.hbar .btns{padding-top:9px;margin-top:-7px}'+
@@ -45,9 +48,14 @@
   var od=+get("tw.byl")||teraz-7*864e5,c=get("tw.nw");
   if(c&&c.od===od)maluj(+c.n||0);
   if(!c||c.od!==od||teraz-(+c.t||0)>18e4){
+    // zalogowany – liczy serwer (od późniejszej wizyty: na koncie albo w tej przeglądarce); błąd = nic nie zmieniamy
+    var zr=rpc("tawerna_nowe",{p_od:get("tw.byl")?new Date(od).toISOString():null});
+    if(zr){zr.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){if(!x||x.n==null)return;var o=Math.max(Date.parse(x.od)||0,+get("tw.byl")||0)||od;
+      if(get("tw.byl")||Date.parse(x.od)>teraz-7*864e5+6e4)set("tw.byl",o);set("tw.nw",{n:+x.n||0,t:Date.now(),od:+get("tw.byl")||od});maluj(+x.n||0)}).catch(function(){});}
+    else{
     var ja=get("ja.c"),q="?select=id&created_at=gt."+encodeURIComponent(new Date(od).toISOString())+(ja&&/^[0-9a-f-]{36}$/.test(ja.id||"")?"&user_id=neq."+ja.id:"");
     fetch(U+q,{method:"HEAD",headers:{apikey:K,Authorization:"Bearer "+K,Prefer:"count=exact"}}).then(function(r){
-      var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}
+      var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}}
   // (5.12) Pulpit: klik w przycisk Tawerna, gdy było przy nim kółko z liczbą nowych wpisów (tw_kol)
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");if(!a||!a.querySelector(".twnw"))return;
     try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);

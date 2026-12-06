@@ -963,6 +963,32 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .fvnote{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,#e0566b 9%,transparent);border:1px solid color-mix(in srgb,#e0566b 35%,var(--line));border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.5}
 .fvnote b{color:var(--text)}
 .fvsort{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 12px;font-size:13px;color:var(--muted)}
+/* (6.12) Ulubione: Gry · Czekam na premierę · Zapisane zwiastuny (ulub.js) */
+.fvseg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.fvseg button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+.fvseg button:hover{border-color:var(--accent);transform:translateY(-1px)}.fvseg button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#1f1513)}
+.fvseg i{font-style:normal;font-size:12px;opacity:.85;background:rgba(0,0,0,.18);padding:1px 7px;border-radius:999px}
+@media (max-width:600px){.fvseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fvseg button{flex-direction:column;gap:2px;padding:8px 4px;font-size:12px;text-align:center;line-height:1.2}.fvseg .fvsi{font-size:18px}}
+.fvinfo{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13.5px;margin:0 0 6px}
+.fvh{margin:18px 0 8px;font-size:15px;color:var(--muted);font-weight:700}
+.fvpl-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fvpk{display:grid;grid-template-columns:64px 1fr 30px;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px;transition:.15s}
+.fvpk:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fvcv{width:64px;height:85px;border-radius:8px;object-fit:cover;display:block;background:var(--bg)}.fvcv0{display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.fvpt{min-width:0}.fvpt .kd{color:var(--accent);font-size:14px}.fvpt>span{color:var(--muted);font-size:12.5px}.fvpt strong{display:block;font-size:15px;line-height:1.25;margin-top:2px}.fvpt small{display:block;color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.fvpls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.fvmamy{display:inline-flex;gap:6px;text-decoration:none}
+.fvpl{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid;display:inline-flex;align-items:center}
+.fvpl.dub,.fvpl.sp{color:#22c55e;border-color:#22c55e55;background:#22c55e14}.fvpl.nap{color:#60a5fa;border-color:#60a5fa55;background:#60a5fa14}.fvpl.brak{color:#f87171;border-color:#f8717155;background:#f8717114}.fvpl.nie{color:var(--muted);border-color:var(--line)}
+.fvpl.du{color:#f2c14e;border-color:#f2c14e66;background:#f2c14e14}.fvpl.lk{background:#14111c;border:1.5px solid #8e5cd9;padding:3px 10px;line-height:0}.fvpl.lk img{height:14px;width:auto;display:block}
+.fvzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fvzk{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);transition:.15s}.fvzk:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fvzth{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer}.fvzth img{width:100%;height:100%;object-fit:cover;display:block}
+.fvzth i{position:absolute;inset:0;margin:auto;width:44px;height:31px;border-radius:9px;background:#ff0033;color:#fff;font-style:normal;display:grid;place-items:center}
+.fvzk p{margin:0;padding:9px 11px;font-size:13px;color:var(--muted)}.fvzk p strong{display:block;color:var(--text);font-size:14.5px}.fvzk p span{font-size:12px}
+.fvzk .ulh{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.62);border:0;color:#ff6b8a}
+.ulh{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);display:grid;place-items:center;font-size:15px;line-height:1;cursor:pointer;transition:.15s;user-select:none}
+.ulh:hover,.ulh:focus-visible{color:#ff5a7a;border-color:#ff5a7a;transform:scale(1.08);outline:none}.ulh.on{color:#ff5a7a;border-color:#ff5a7a66;background:color-mix(in srgb,#ff5a7a 14%,var(--bg))}
+@media (max-width:600px){.fvpl-l{grid-template-columns:1fr}.fvzg{grid-template-columns:1fr 1fr}.fvpk{grid-template-columns:56px 1fr 30px}.fvcv{width:56px;height:75px}}
 .fvsort button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 11px;font:inherit;cursor:pointer}
 .fvsort button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .lnk{border:0;background:none;padding:0;color:#e0566b;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -1376,7 +1402,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=9" defer></script>
+<script src="/powiad.js?v=9" defer></script><script src="/ulub.js?v=1" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -2926,14 +2952,14 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__vs&&/class="spn"/.test(h))return; /* (5.12) na ekranie jest zapamiętany widok – nie podmieniamy go na kręciołek */if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
 function favGames(){return items.filter(function(g){return FAV.m[keyOf(g)]})}
 function favUnread(){return favGames().filter(favUnr)}
 function hrtBtn(g){if(!CM)return "";var k=keyOf(g),on=isFav(k),t=on?"Usuń z ulubionych":"Dodaj do ulubionych";return '<button class="mini hrt'+(on?" on":"")+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+t+'" aria-label="'+t+'">'+HRT+'</button>'}
-async function favLoad(){var u=me();
+async function favLoad(){var u=me();try{if(window.UL)UL.wczytaj()}catch(e){}
   if(!u||!CM){if(!u){FAVC=null;try{localStorage.removeItem("fav.k")}catch(e){}}FAV={ok:!u,u:null,m:Object.create(null),busy:Object.create(null)};favUI();return}
   if(FAV.u===u.id&&(FAV.ok||FAV.loading))return;
   var pre=favCacheRead(u.id);
@@ -3016,7 +3042,43 @@ function renderFavList(){var box=$("favlist");if(!box)return;htmlGuard(box);html
   box.innerHTML=(FAVV.tab==="new"&&L.length?'<p class="msg" style="margin:-4px 0 12px">Ulubione gry, które w ostatnich '+STEAM_NEW_DAYS+' dniach dostały nowe spolszczenie albo aktualizację. Najnowsze na górze.</p>':'')+
     (w.length&&L.length?'<p class="msg" style="margin:0 0 10px">Znaleziono: '+L.length+'</p>':'')+
     (L.length?'<div class="ngrid">'+L.map(favCard).join("")+'</div>':'<p class="msg">'+(w.length?'Nie ma tu gry pasującej do „'+esc(FAVV.q)+'”.'+(FAVV.tab!=="all"?' Spróbuj w zakładce „Wszystkie”.':''):FAVV.tab==="new"?'W ostatnich '+STEAM_NEW_DAYS+' dniach nic nowego nie wyszło do Twoich ulubionych gier. Gdy któraś dostanie nowe spolszczenie albo aktualizację, pokaże się tutaj.':'Nic tu nie ma.')+'</p>')}
-function renderFav(){var v=$("favview");if(!v)return;var hd=VBACK+'<h2>♥ Moje ulubione</h2>',mode;
+// (6.12) Ulubione: trzy części – 🎮 Gry (jak dotąd) · 📅 Czekam na premierę · 🎬 Zapisane zwiastuny (ulub.js, tabele ulub_premiery / ulub_zwiastuny)
+var FVSEK=(function(){try{return localStorage.getItem("fv.sek")||"g"}catch(e){return "g"}})(),PREMJ=null;
+// zanim wczyta się ulub.js – te same dane z pamięci przeglądarki (ul.c), żeby pierwszy obraz nie był pusty
+function ulL(t){if(window.UL)return UL.lista(t);try{var c=JSON.parse(localStorage.getItem("ul.c")||"null"),j=jaId();if(c&&j&&c.u===j.id){var m=c[t]||{};return Object.keys(m).map(function(k){return m[k]})}}catch(e){}return []}
+function fvN(t){return ulL(t).length}
+function fvSegHtml(){var ng=0;try{ng=FAV&&FAV.ok&&items.length&&KAT_PEL?favGames().length:(JSON.parse(localStorage.getItem("fav.c")||"null")||{}).n||0}catch(e){}
+  return '<div class="fvseg" role="tablist">'+[["g","🎮","Gry",ng],["p","📅","Czekam na premierę",fvN("p")],["z","🎬","Zapisane zwiastuny",fvN("z")]].map(function(x){return '<button type="button" role="tab" aria-selected="'+(FVSEK===x[0])+'" data-fvsek="'+x[0]+'" class="'+(FVSEK===x[0]?"on":"")+'"><span class="fvsi" aria-hidden="true">'+x[1]+'</span><span class="fvst">'+x[2]+'</span><i>'+x[3]+'</i></button>'}).join("")+'</div>'}
+function premJ(){if(PREMJ)return PREMJ;try{var c=JSON.parse(localStorage.getItem("prem.j")||"null");if(c&&c.m)PREMJ=c.m}catch(e){}
+  if(!premJ.l){premJ.l=1;fetch("/aktualnosci/premiery.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.gry)return;var m={};j.gry.forEach(function(g){m[g.id]=g});PREMJ=m;try{localStorage.setItem("prem.j",JSON.stringify({m:m}))}catch(e){}if(onFav)renderFav()},function(){})}
+  return PREMJ||{}}
+function fvNorm(t){return String(t||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"")}
+function fvMamy(n){var k=fvNorm(n),g=null;for(var i=0;i<items.length;i++)if(fvNorm(items[i].game)===k){g=items[i];break}if(!g)return "";
+  var u="/gra/"+(g.osobna&&g.id?g.id:slug(g.game))+"/",t=[];if((g.link&&g.pl!=="of")||(g.spolszczenia||[]).some(function(x){return x&&x.link}))t.push('<span class="fvpl sp">🎉 Mamy spolszczenie</span>');
+  if(g.lore)t.push('<span class="fvpl lk"><img src="/img/lorespeak.png" alt="Lektor: LoreSpeak"></span>');if(g.gamereader)t.push('<span class="fvpl lk"><img src="/img/gamereader.png" alt="Lektor: GameReader 2.0"></span>');
+  if(/^https?:\/\//i.test(g.dub||"")||/^Dubbing/.test(g.type||""))t.push('<span class="fvpl du">🎙 Mamy dubbing</span>');return t.length?'<a class="fvmamy" href="'+u+'">'+t.join("")+'</a>':""}
+function fvKiedy(d){var t=new Date(),dz=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),p=String(d).split("-"),x=Date.UTC(+p[0],+p[1]-1,+p[2]),n=Math.round((x-dz)/864e5),
+  M=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"],dl=(+p[2])+" "+M[+p[1]-1]+(+p[0]!==t.getFullYear()?" "+p[0]:"");
+  if(n===0)return '<b class="kd">Dziś premiera!</b>';if(n===1)return '<b class="kd">Jutro</b> <span>· '+dl+'</span>';if(n>1&&n<=31)return '<b class="kd">za '+n+' dni</b> <span>· '+dl+'</span>';
+  if(n>31)return '<b class="kd">'+dl+'</b>';if(n===-1)return '<b class="kd">wyszła wczoraj</b>';if(n>-31)return '<b class="kd">wyszła '+(-n)+' dni temu</b>';return '<b class="kd">wyszła '+dl+'</b>'}
+function fvPlb(k){return k==="dub"?'<span class="fvpl dub">🇵🇱 Dubbing PL</span>':k==="nap"?'<span class="fvpl nap">🇵🇱 Napisy PL</span>':k==="brak"?'<span class="fvpl brak">✕ Bez polskiego</span>':'<span class="fvpl nie">? Brak informacji</span>'}
+function fvSerce(typ,j){return '<span class="ulh on" role="button" tabindex="0" aria-pressed="true" aria-label="Usuń z ulubionych" title="W Ulubionych – kliknij, aby usunąć" data-ul="'+typ+'" data-j="'+esc(JSON.stringify(j))+'">♥</span>'}
+function fvSekHtml(sek){
+  if(sek==="p"){var J=premJ(),L=ulL("p").map(function(x){var f=J[x.igdb];return f?{igdb:x.igdb,n:f.n,d:f.d,p:f.p,pl:f.pl,img:f.img||x.img}:x}),t=new Date(),dz=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+    if(!L.length)return '<p class="msg dsub">Nie czekasz jeszcze na żadną premierę. Kliknij ♡ przy grze w <a href="/aktualnosci/#premiery">kalendarzu premier</a> – zapisze się tutaj, a w dniu premiery dostaniesz powiadomienie.</p>';
+    var nad=L.filter(function(g){return g.d>=dz}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0}),juz=L.filter(function(g){return g.d<dz}).sort(function(a,b){return a.d>b.d?-1:a.d<b.d?1:0});
+    var k=function(g){return '<div class="fvpk">'+(g.img?'<img class="fvcv" src="'+esc(g.img)+'" alt="" loading="lazy">':'<span class="fvcv fvcv0">'+esc(String(g.n).charAt(0))+'</span>')+'<div class="fvpt">'+fvKiedy(g.d)+'<strong>'+esc(g.n)+'</strong><small>'+esc(g.p||"")+'</small><div class="fvpls">'+fvPlb(g.pl)+fvMamy(g.n)+'</div></div>'+fvSerce("p",{igdb:g.igdb,n:g.n,d:g.d,p:g.p||"",pl:g.pl||"?",img:g.img||""})+'</div>'};
+    return '<div class="fvinfo">🔔 Gry, na które czekasz – z datą premiery i informacją, czy wyjdą po polsku. Daty odświeżają się same.</div>'+(nad.length?'<h3 class="fvh">Nadchodzące</h3><div class="fvpl-l">'+nad.map(k).join("")+'</div>':'')+(juz.length?'<h3 class="fvh">Już wyszły</h3><div class="fvpl-l">'+juz.map(k).join("")+'</div>':'')}
+  var Z=ulL("z").slice().sort(function(a,b){return String(b.dodano).localeCompare(String(a.dodano))});
+  if(!Z.length)return '<p class="msg dsub">Nie masz jeszcze zapisanych zwiastunów. Kliknij ♡ na miniaturce zwiastuna w <a href="/aktualnosci/#zwiastuny">Aktualnościach</a> – zostanie tu na zawsze.</p>';
+  return '<div class="fvzg">'+Z.map(function(z){var r=String(z.t||"").slice(String(z.g||"").length).replace(/^\s*[-–—|:]\s*/,"").split(/\s+[|–—-]\s+/)[0],d=z.dodano?new Date(z.dodano).toLocaleDateString("pl-PL",{day:"numeric",month:"short"}):"";
+    return '<div class="fvzk"><button type="button" class="fvzth" data-ulgraj="'+esc(z.yt)+'" aria-label="Odtwórz: '+esc(z.t)+'"><img src="https://i.ytimg.com/vi/'+esc(z.yt)+'/mqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">▶</i></button>'+fvSerce("z",{yt:z.yt,t:z.t,g:z.g,k:z.k})+'<p><strong>'+esc(z.g||z.t)+'</strong>'+esc(r)+'<br><span>'+esc(z.k||"")+(d?' · zapisany '+esc(d):'')+'</span></p></div>'}).join("")+'</div>'}
+function renderFav(){var v=$("favview");if(!v)return;var zal=!!me()||(authWait()&&!!jaId()),hd=VBACK+'<h2>♥ Moje ulubione</h2>'+(CM&&zal?'<div id="fvseg">'+fvSegHtml()+'</div>':''),mode;
+  // (6.12) „Czekam na premierę” / „Zapisane zwiastuny” – z pamięci (ul.c) od razu, baza w tle (ulub.js); zmieniamy tylko to, co się zmieniło
+  if(CM&&zal&&FVSEK!=="g"){mode="ul"+FVSEK;var sh=fvSekHtml(FVSEK);
+    if(v.getAttribute("data-mode")===mode&&$("fvul")&&$("fvseg")){if($("fvul").innerHTML!==sh)$("fvul").innerHTML=sh;var sg=fvSegHtml();if($("fvseg").innerHTML!==sg)$("fvseg").innerHTML=sg}
+    else v.innerHTML=hd+'<div id="fvul">'+sh+'</div>';
+    v.setAttribute("data-mode",mode);snapSet("fav",v.innerHTML);return}
   if(!CM){mode="off";if(v.getAttribute("data-mode")!==mode)v.innerHTML=hd+'<p class="msg">Funkcja jest chwilowo niedostępna.</p>'}
   else if(authWait()){mode="load";snapPut(v,snapGet("fav")||hd+'<p class="msg"><span class="spn"></span>Wczytywanie…</p>')}
   else if(!me()){mode="out";v.innerHTML=hd+'<p class="msg dsub">Zapisuj gry, w które chcesz zagrać, i miej je pod ręką na komputerze i telefonie. Dostaniesz też znak, gdy pojawi się nowe spolszczenie albo aktualizacja.</p><p><button class="btn on" type="button" id="favlogin">Zaloguj się</button></p>'}
@@ -3030,7 +3092,13 @@ function renderFav(){var v=$("favview");if(!v)return;var hd=VBACK+'<h2>♥ Moje 
     }
     if($("favq")&&!$("favq").__l){$("favq").__l=1;$("favq").value=FAVV.q;$("favq").addEventListener("input",function(){FAVV.q=this.value;renderFavList()})}
     renderFavList();if(!FAVV.q)snapSet("fav",v.innerHTML)}
+  var sg0=$("fvseg");if(sg0){var sg1=fvSegHtml();if(sg0.innerHTML!==sg1)sg0.innerHTML=sg1}
   v.setAttribute("data-mode",mode)}
+// (6.12) przełączanie części Ulubionych, odtwarzanie zapisanego zwiastuna; zmiana zapisanych w ulub.js → przerysowanie widoku
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fvsek],[data-ulgraj]");if(!b)return;
+  if(b.hasAttribute("data-ulgraj")){if(window.UL)UL.graj(b.getAttribute("data-ulgraj"));return}
+  FVSEK=b.getAttribute("data-fvsek");try{localStorage.setItem("fv.sek",FVSEK)}catch(x){}renderFav()});
+(function fvUL(){if(window.UL){UL.sluchaj(function(){if(onFav)renderFav()});if(onFav)renderFav();return}setTimeout(fvUL,200)})();
 function showFav(){var was=curViewName();enterView("fav","Moje ulubione – GryPoPolsku.pl");if(was!=="fav"){FAVV.fresh=null;FAVV.tab="all"}$("favview").removeAttribute("data-mode");if(me()&&!FAV.ok)favLoad();renderFav()}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fk],[data-fundo],[data-fvtab],[data-fvsort],#ufav,#favlogin");if(!t)return;
   if(t.hasAttribute("data-fk")){e.preventDefault();e.stopPropagation();favToggle(t.getAttribute("data-fk"));return}

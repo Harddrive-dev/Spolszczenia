@@ -22,6 +22,17 @@
 })();
 // 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął
 (function(){try{if(localStorage.getItem("steam.tip")||location.pathname==="/"||location.pathname==="/index.html")return;var s=document.createElement("script");s.src="/steamtip.js?v=3";s.defer=true;document.head.appendChild(s)}catch(e){}})();
+// 3b) (6.12) pulsujący napis „NOWOŚCI” nad przyciskiem Aktualności – na każdej stronie
+(function(){try{
+  var st=document.createElement("style");
+  st.textContent='.btn.aknav{position:relative;overflow:visible}.hbar .btns{padding-top:11px!important;margin-top:-7px}'+
+    '.aknw{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:999px;background:#ff3b30;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:13px;border:2px solid var(--bg);pointer-events:none;white-space:nowrap;animation:aknw 1.6s ease-in-out infinite}'+
+    '@keyframes aknw{0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{transform:translateX(-50%) scale(1.1);box-shadow:0 0 0 4px rgba(255,59,48,0)}}'+
+    '@media (prefers-reduced-motion:reduce){.aknw{animation:none}}';
+  document.head.appendChild(st);
+  function maluj(){[].forEach.call(document.querySelectorAll('.btns a.btn[href="/aktualnosci/"]'),function(a){if(a.querySelector(".aknw"))return;a.classList.add("aknav");var b=document.createElement("span");b.className="aknw";b.textContent="NOWOŚCI";b.setAttribute("aria-hidden","true");a.appendChild(b)})}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",maluj);else maluj();
+}catch(e){}})();
 // 4) (5.12) Tawerna w pasku u góry: liczba nowych wpisów od ostatniej wizyty w Tawernie („Tawerna 3”) + jeden błysk przycisku na wizytę.
 //    Najpierw liczba z pamięci (tw.nw), baza w tle najwyżej co 3 min (samo „ile”, zapytanie HEAD – bez treści). Błąd = nic nie zmieniamy.
 //    Kto nie był jeszcze w Tawernie – liczymy wpisy z ostatnich 7 dni. Wejście do Tawerny zeruje licznik (tw.byl).
@@ -46,21 +57,21 @@
     if(n>0){if(!b){b=document.createElement("span");b.className="twnw";a.appendChild(b)}if(b.textContent!==t)b.textContent=t;a.title=n+" "+(n===1?"nowy wpis":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"nowe wpisy":"nowych wpisów")+" w Tawernie od Twojej ostatniej wizyty"}
     else if(b){b.remove();a.removeAttribute("title")}})}
   var od=+get("tw.byl")||teraz-7*864e5,c=get("tw.nw");
-  if(c&&c.od===od)maluj(+c.n||0);
+  if(!tok())maluj(0);   // (6.12) kółko z liczbą tylko dla zalogowanych
+  else if(c&&c.od===od)maluj(+c.n||0);
   if(!c||c.od!==od||teraz-(+c.t||0)>18e4){
     // zalogowany – liczy serwer (od późniejszej wizyty: na koncie albo w tej przeglądarce); błąd = nic nie zmieniamy
     var zr=rpc("tawerna_nowe",{p_od:get("tw.byl")?new Date(od).toISOString():null});
     if(zr){zr.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){if(!x||x.n==null)return;var o=Math.max(Date.parse(x.od)||0,+get("tw.byl")||0)||od;
       if(get("tw.byl")||Date.parse(x.od)>teraz-7*864e5+6e4)set("tw.byl",o);set("tw.nw",{n:+x.n||0,t:Date.now(),od:+get("tw.byl")||od});maluj(+x.n||0)}).catch(function(){});}
-    else{
+    else if(false){   // (6.12) goście – bez liczby (było: zapytanie HEAD o nowe wpisy)
     var ja=get("ja.c"),q="?select=id&created_at=gt."+encodeURIComponent(new Date(od).toISOString())+(ja&&/^[0-9a-f-]{36}$/.test(ja.id||"")?"&user_id=neq."+ja.id:"");
     fetch(U+q,{method:"HEAD",headers:{apikey:K,Authorization:"Bearer "+K,Prefer:"count=exact"}}).then(function(r){
       var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}}
   // (5.12) Pulpit: klik w przycisk Tawerna, gdy było przy nim kółko z liczbą nowych wpisów (tw_kol)
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");if(!a||!a.querySelector(".twnw"))return;
     try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);
-  // błysk – raz na wizytę (kartę przeglądarki), chwilę po wejściu
-  var bl=null;try{bl=sessionStorage.getItem("tw.blysk")}catch(e){}
-  if(!bl){try{sessionStorage.setItem("tw.blysk","1")}catch(e){}
-    setTimeout(function(){linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1800)})},1200)}
+  // błysk – (6.12) co 4 sekundy (tylko gdy karta jest widoczna)
+  function blysk(){if(document.hidden)return;linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1800)})}
+  setTimeout(function(){blysk();setInterval(blysk,4000)},1200)
 }catch(e){}})();

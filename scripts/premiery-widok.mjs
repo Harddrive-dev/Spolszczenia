@@ -18,8 +18,13 @@ export function premieryHtml(dir,katalogPlik){
   const zw=czytaj(dir+"/zwiastuny.json")||[],pr=czytaj(dir+"/premiery.json");
   const prem=pr&&Array.isArray(pr.gry)?pr.gry:[];
   // gry z katalogu – nazwa → adres strony gry (tylko pewne, dokładne dopasowanie nazwy)
-  const kat=new Map();for(const g of (czytaj(katalogPlik)||[])){if(!g||!g.game)continue;const k=norm(g.game);if(k&&!kat.has(k))kat.set(k,g.osobna&&g.id?g.id:slug(g.game))}
-  const nasza=n=>kat.get(norm(n));
+  // (6.12) co u nas jest do tej gry – tak jak plakietki na „Wszystkie gry A–Z” (gry.mjs): spolszczenie / lektor (LoreSpeak, GameReader) / dubbing
+  const MAMY=g=>{const t=[];if((g.link&&g.pl!=="of")||(g.spolszczenia||[]).some(x=>x&&x.link))t.push(["sp","Mamy spolszczenie"]);
+    if(g.lore||g.gamereader)t.push(["lk","🎙 Mamy lektora"]);if(/^https?:\/\//i.test(g.dub||"")||/^Dubbing/.test(g.type||""))t.push(["du","🎙 Mamy dubbing"]);return t};
+  const kat=new Map();for(const g of (czytaj(katalogPlik)||[])){if(!g||!g.game)continue;const k=norm(g.game),t=MAMY(g);if(!k)continue;const o=kat.get(k);
+    if(!o)kat.set(k,{a:g.osobna&&g.id?g.id:slug(g.game),t});else for(const x of t)if(!o.t.some(y=>y[0]===x[0]))o.t.push(x)}
+  const nasza=n=>{const o=kat.get(norm(n));return o?o.a:undefined};
+  const mamy=(n,cls)=>{const o=kat.get(norm(n));return o?o.t.map(x=>'<span class="pl mamy m-'+x[0]+(cls?' '+cls:'')+'">'+x[1]+'</span>').join(""):""};
   if(!zw.length&&!prem.length)return null;
   const dzis=wPL(new Date().toISOString()),dzisN=dzis.y*1e4+dzis.m*100+dzis.d;
   const dn=s=>{const p=String(s).split("-");return +p[0]*1e4+ +p[1]*100+ +p[2]};
@@ -28,7 +33,7 @@ export function premieryHtml(dir,katalogPlik){
   const najb=(tydz.length>=3?tydz:przyszle).slice(0,6),tyt=tydz.length>=3?"Premiery tego tygodnia":"Najbliższe premiery";
   const cov=g=>g.img?'<img class="prc" src="'+esc(g.img)+'" alt="" loading="lazy">':'<span class="prc prc0">'+esc(String(g.n).slice(0,1))+'</span>';
   const link=(g,inner,cls)=>{const k=nasza(g.n);return k?'<a class="'+cls+'" href="/gra/'+esc(k)+'/">'+inner+'</a>':'<div class="'+cls+'">'+inner+'</div>'};
-  const naszaPl=g=>nasza(g.n)?' <span class="pl dub">Mamy spolszczenie</span>':'';
+  const naszaPl=g=>mamy(g.n);
   const dzien=g=>{const p=String(g.d).split("-");return '<span class="prd"><b>'+(+p[2])+'</b><span>'+MS[+p[1]-1]+'</span></span>'};
   const zwk=(z,cls)=>'<button type="button" class="'+cls+'" data-yt="'+esc(z.id)+'" aria-label="Odtwórz: '+esc(z.t)+'"><span class="zwth"><img src="https://i.ytimg.com/vi/'+esc(z.id)+'/mqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">▶</i></span><span class="zwtx"><b>'+esc(z.g)+'</b>'+esc(z.t.slice(z.g.length).replace(/^\s*[-–—|:]\s*/,""))+' <small>· '+esc(z.k)+', '+(()=>{const p=wPL(z.d);return p.d+" "+MS[p.m-1]})()+'</small></span></button>';
   const IGDB='<p class="prsrc">Daty premier: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a> · języki: Steam / IGDB. Daty mogą się zmienić.</p>';
@@ -39,7 +44,7 @@ export function premieryHtml(dir,katalogPlik){
   const mini='<section class="akmini" aria-label="Premiery i zwiastuny">'+(najb.length?'<h2>📅 '+tyt+' <a href="#premiery">Kalendarz →</a></h2>'+najb.slice(0,3).map(g=>link(g,'<em>'+(+String(g.d).split("-")[2])+' '+MS[+String(g.d).split("-")[1]-1]+'</em><b>'+esc(g.n)+'</b>'+plb(g.pl),"mr")).join("")+(zw.length?'<a class="prm-more" href="#zwiastuny">🎬 Nowe zwiastuny ('+zw.length+') →</a>':'')
     :'<h2>🎬 Nowe zwiastuny <a href="#zwiastuny">Wszystkie →</a></h2><div class="zwrow">'+zw.slice(0,6).map(z=>zwk(z,"zwk zwr")).join("")+'</div>')+'</section>';
   // pełne widoki (pokazywane filtrami)
-  const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt">🎬 Zwiastuny gier <small>z ostatnich 30 dni – kanały PlayStation, Xbox, Nintendo i IGN</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k?'<a class="pl dub zwpl" href="/gra/'+esc(k)+'/">🇵🇱 Mamy spolszczenie</a>':'')+'</div>'}).join("")+'</div></div>':'';
+  const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt">🎬 Zwiastuny gier <small>z ostatnich 30 dni – kanały PlayStation, Xbox, Nintendo i IGN</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k&&mamy(z.g)?'<a class="zwpl" href="/gra/'+esc(k)+'/">'+mamy(z.g)+'</a>':'')+'</div>'}).join("")+'</div></div>':'';
   let prAll='';
   if(przyszle.length){let m0="",d0="",h='';
     for(const g of przyszle.slice(0,200)){const p=String(g.d).split("-"),mk=p[0]+"-"+p[1];

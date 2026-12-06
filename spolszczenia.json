@@ -21455,8 +21455,25 @@
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4243",
     "dodano": "2024-12-06",
     "steam": 1182310,
-    "img": "https://cdn.grypopolsku.pl/okladki/the-excavation-of-hob-s-barrow-d5503d0c.webp",
-    "opis": "The Excavation of Hob's Barrow to przygodówka typu „wskaż i kliknij” z gatunku folk horroru studia Cloak and Dagger Games. Akcja toczy się na odludnych wrzosowiskach wiktoriańskiej Anglii. Antykwariuszka Thomasina Bateman pisze książkę o angielskich kurhanach i dostaje list, który wzywa ją do wioski Bewlay. Tam zaczyna badać tajemnicę kurhanu Hob's Barrow, a odpowiedzi kryją się w ziemi."
+    "img": "https://cdn.grypopolsku.pl/okladki/the-excavation-of-hob-s-barrow-2569743b.webp",
+    "opis": "The Excavation of Hob's Barrow to przygodówka typu „wskaż i kliknij” z gatunku folk horroru studia Cloak and Dagger Games. Akcja toczy się na odludnych wrzosowiskach wiktoriańskiej Anglii. Antykwariuszka Thomasina Bateman pisze książkę o angielskich kurhanach i dostaje list, który wzywa ją do wioski Bewlay. Tam zaczyna badać tajemnicę kurhanu Hob's Barrow, a odpowiedzi kryją się w ziemi.",
+    "spolszczenia": [
+      {
+        "id": "the-excavation-of-hob-s-barrow--bearded1305",
+        "author": "bearded1305",
+        "link": "https://bazarowespolszczenia.pl/gra/the_excavation_of_hob_s_barrow",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2026-12-06",
+        "dodano": "2026-12-06"
+      }
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-06"
+    }
   },
   {
     "game": "Uncharted: Drake's Fortune",

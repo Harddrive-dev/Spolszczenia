@@ -1611,7 +1611,7 @@ function stats(){
   b.addEventListener("click",function(){if(q.value.trim())doKatalogu();else q.focus()});
   l.addEventListener("click",function(e){var t=e.target.closest("[data-hq]");if(!t)return;if(t.getAttribute("data-hq")==="all")doKatalogu();else{zamknij();var o=$("openForm");if(o)o.click()}});
   document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".hsw"))zamknij()})})();
-var ARCHN=1103;/*archn*/
+var ARCHN=1111;/*archn*/
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#stats button.stat");if(!b)return;var v=b.getAttribute("data-v");setView(VIEW===v&&v!=="all"?"all":v);var q=$("q");if(q&&q.scrollIntoView)q.scrollIntoView({behavior:"smooth",block:"center"})});
 var MONTHS=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 function nextWeekRange(){var d=new Date(),k=(d.getDay()+6)%7,a=new Date(d.getFullYear(),d.getMonth(),d.getDate()-k+7),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6);

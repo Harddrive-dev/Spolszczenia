@@ -44,7 +44,7 @@ export function premieryHtml(dir,katalogPlik){
   const mini='<section class="akmini" aria-label="Premiery i zwiastuny">'+(najb.length?'<h2>📅 '+tyt+' <a href="#premiery">Kalendarz →</a></h2>'+najb.slice(0,3).map(g=>link(g,'<em>'+(+String(g.d).split("-")[2])+' '+MS[+String(g.d).split("-")[1]-1]+'</em><b>'+esc(g.n)+'</b>'+plb(g.pl),"mr")).join("")+(zw.length?'<a class="prm-more" href="#zwiastuny">🎬 Nowe zwiastuny ('+zw.length+') →</a>':'')
     :'<h2>🎬 Nowe zwiastuny <a href="#zwiastuny">Wszystkie →</a></h2><div class="zwrow">'+zw.slice(0,6).map(z=>zwk(z,"zwk zwr")).join("")+'</div>')+'</section>';
   // pełne widoki (pokazywane filtrami)
-  const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt">🎬 Zwiastuny gier <small>z ostatnich 30 dni – kanały PlayStation, Xbox, Nintendo i IGN</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k&&mamy(z.g)?'<a class="zwpl" href="/gra/'+esc(k)+'/">'+mamy(z.g)+'</a>':'')+'</div>'}).join("")+'</div></div>':'';
+  const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt">🎬 Zwiastuny gier <small>z ostatnich 30 dni – kanały PlayStation, Xbox, Nintendo, wydawców (Ubisoft, EA, Bandai Namco, CD PROJEKT RED) i IGN</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k&&mamy(z.g)?'<a class="zwpl" href="/gra/'+esc(k)+'/">'+mamy(z.g)+'</a>':'')+'</div>'}).join("")+'</div></div>':'';
   let prAll='';
   if(przyszle.length){let m0="",d0="",h='';
     for(const g of przyszle.slice(0,200)){const p=String(g.d).split("-"),mk=p[0]+"-"+p[1];

@@ -9,7 +9,7 @@ let stare=[];try{stare=JSON.parse(fs.readFileSync(OUT,"utf8"))}catch(e){}
 const ent=s=>String(s).replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n));
 // zwiastun gry: „trailer / teaser / reveal / gameplay / zwiastun”; bez filmów, seriali, transmisji, recenzji
 const TAK=/\b(trailer|teaser|reveal|gameplay|zwiastun)\b/i;
-const NIE=/\b(movie|film|season|series|episode|netflix|hbo|disney\+?|prime video|paramount|official clip|tv spot|podcast|livestream|live stream|reaction|review|recap|explained|interview|unboxing|shorts?)\b|#shorts/i;
+const NIE=/\b(movie|film|season|(?<!xbox )series|episode|netflix|hbo|disney\+?|prime video|paramount|official clip|tv spot|podcast|livestream|live stream|reaction|review|recap|explained|interview|unboxing|shorts?)\b|#shorts/i;
 // (6.12) tylko zwiastuny GIER (zapowiedź, premiera, rozgrywka) – bez aktualizacji, sezonów, dodatków, nowych postaci, wydarzeń itp. (decyzja właściciela)
 const DODATEK=/\b(update|updates|season|dlc|add-?ons?|expansions?|hero|patch|event|collab(?:oration)?|packs?|battle ?pass|saga|anniversary|years of|highlights|pro features|christmas|holiday|free weekend|sale|roadmap|new mode|new map|characters?|skins?|crossover|esports|tournament|championship|showcase)\b/i;
 const gry_tylko=t=>TAK.test(t)&&!NIE.test(t)&&!DODATEK.test(t);

@@ -2,7 +2,7 @@
 // Wczytywany zwykłym <script> zaraz za <div id="twtk"> (strona główna, strony gier, platform, Aktualności…; nie w Tawernie),
 // więc pasek – ze stylem i treścią z pamięci przeglądarki (tw.tick) – jest gotowy przed pierwszym rysowaniem; baza w tle najwyżej co 2 min.
 (function(){
-  if(!document.getElementById("twtk-css")){var st=document.createElement("style");st.id="twtk-css";st.textContent='.twtk{display:flex;align-items:center;gap:10px;height:38px;margin:14px 0;padding:0 6px 0 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;font-size:14px}.twtk-l{flex:none;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}.twtk-l:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}.twtk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}.twtk-t{display:flex;width:max-content;animation:twtk 40s linear infinite}.twtk-t>div{display:flex;align-items:center;white-space:nowrap}.twtk:hover .twtk-t,.twtk:focus-within .twtk-t,.twtk.stop .twtk-t{animation-play-state:paused}.twtk-t a{color:var(--text);text-decoration:none;padding:4px 6px;border-radius:8px;transition:color .15s}.twtk-t a:hover{color:var(--accent)}.twtk-t a b{font-weight:700}.twtk-t a span{color:var(--muted)}.twtk-t i{font-style:normal;color:var(--muted);padding:0 8px}.twtk-t.st{animation:none}.twtk-t.st a{color:var(--muted)}@keyframes twtk{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.twtk-v{overflow-x:auto}.twtk-t{animation:none}.twtk-t>div[aria-hidden]{display:none}}.inview .twtk{display:none}.inview .twtk{display:none}';document.head.appendChild(st)}
+  if(!document.getElementById("twtk-css")){var st=document.createElement("style");st.id="twtk-css";st.textContent='.twtk{display:flex;align-items:center;gap:10px;height:38px;margin:14px 0;padding:0 6px 0 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;font-size:14px}.twtk-l{flex:none;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}.twtk-l:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}.twtk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}.twtk-t{display:flex;width:max-content;will-change:transform}.twtk-t>div{display:flex;align-items:center;white-space:nowrap}.twtk-t a{color:var(--text);text-decoration:none;padding:4px 6px;border-radius:8px;transition:color .15s}.twtk-t a:hover{color:var(--accent)}.twtk-t a b{font-weight:700}.twtk-t a span{color:var(--muted)}.twtk-t i{font-style:normal;color:var(--muted);padding:0 8px}.twtk-t.st{animation:none}.twtk-t.st a{color:var(--muted)}@media (prefers-reduced-motion:reduce){.twtk-v{overflow-x:auto}.twtk-t{animation:none}.twtk-t>div[aria-hidden]{display:none}}.inview .twtk{display:none}.inview .twtk{display:none}';document.head.appendChild(st)}
   if(!document.getElementById("twtk"))return;
 
   var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",box=document.getElementById("twtk"),tr=document.getElementById("twtkt"),ost="";
@@ -15,7 +15,18 @@
     if(!L.length){tr.className="twtk-t st";tr.innerHTML='<a href="/tawerna/">Masz pytanie o spolszczenie albo chcesz pogadać o grach? Zajrzyj do Tawerny →</a>';return}
     var h=L.map(function(w){return '<a href="'+url(w)+'"><b>'+e(w.author||"Gracz")+'</b> '+e(String(w.tytul||"").slice(0,70))+' <span>· '+ago(w.created_at)+'</span></a>'}).join('<i>•</i>');
     tr.className="twtk-t";tr.innerHTML='<div>'+h+'<i>•</i></div><div aria-hidden="true">'+h+'<i>•</i></div>';
-    var w=tr.firstChild.offsetWidth||800;tr.style.animationDuration=Math.max(20,Math.round(w/35))+"s"}
+    W=0;ruch()}
+  // (6.12) przesuwanie skryptem ze stałą prędkością (35 px/s) zamiast animacji CSS: po powrocie z innej karty, zmianie czcionki
+  // albo szerokości pasek nie przyspiesza (szerokość mierzona na bieżąco, krok czasu najwyżej 0,1 s); stoi po najechaniu / dotknięciu / Tab
+  var X=0,W=0,T0=0,RAF=0,RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function krok(t){RAF=0;if(!tr.firstChild||tr.classList.contains("st")){tr.style.transform="";return}
+    var dt=T0?Math.min(.1,(t-T0)/1000):0;T0=t;
+    if(!W||W<50)W=tr.firstChild.offsetWidth;
+    if(W>=50&&!box.matches(":hover,:focus-within")&&!box.classList.contains("stop")&&!document.hidden){X+=35*dt;if(X>=W){X-=W;W=tr.firstChild.offsetWidth}tr.style.transform="translateX("+(-X).toFixed(1)+"px)"}
+    RAF=requestAnimationFrame(krok)}
+  function ruch(){if(RM)return;T0=0;if(!RAF)RAF=requestAnimationFrame(krok)}
+  document.addEventListener("visibilitychange",function(){T0=0});addEventListener("resize",function(){W=0});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){W=0});
   var c=null;try{c=JSON.parse(localStorage.getItem("tw.tick"))}catch(x){}
   if(c&&c.l)maluj(c.l);else tr.innerHTML='<a href="/tawerna/">&nbsp;</a>';
   if(!c||Date.now()-(+c.t||0)>12e4){

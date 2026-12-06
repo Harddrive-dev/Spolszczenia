@@ -260,6 +260,14 @@ function initList(){
   // (6.12) #premiery / #zwiastuny – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”)
   function zHash(){var h=location.hash,c=h==="#premiery"?'.chip[data-c="Premiery"]':h==="#zwiastuny"?'.chip[data-c="Zwiastuny"]':null,el=c&&document.querySelector(c);if(el){wybierz(el);var p=document.querySelector(".chips");if(p&&h!==zHash.o)p.scrollIntoView({block:"start"})}zHash.o=h}
   zHash();addEventListener("hashchange",zHash);
+  // (6.12) zwiastuny: po 24 na stronie, na dole numery stron (1 2 3 … jak w katalogu)
+  (function(){var g=document.querySelector(".zwgrid");if(!g)return;var el=[].slice.call(g.children),N=24,ile=Math.ceil(el.length/N);if(ile<2)return;
+    var pg=document.createElement("nav");pg.className="pager zwpg";pg.setAttribute("aria-label","Strony zwiastunów");g.parentNode.insertBefore(pg,g.nextSibling);
+    function nr(n){var a=[],i;for(i=1;i<=ile;i++)if(i===1||i===ile||Math.abs(i-n)<=2)a.push(i);else if(a[a.length-1]!=="…")a.push("…");return a}
+    function idz(n,przewin){n=Math.max(1,Math.min(ile,n));el.forEach(function(e,i){e.style.display=i>=(n-1)*N&&i<n*N?"":"none"});
+      pg.innerHTML=(n>1?'<button type="button" class="btn" data-zp="'+(n-1)+'" aria-label="Poprzednia strona">←</button>':'')+nr(n).map(function(i){return i==="…"?'<span class="gap">…</span>':'<button type="button" class="btn'+(i===n?' on':'')+'" data-zp="'+i+'"'+(i===n?' aria-current="page"':'')+'>'+i+'</button>'}).join("")+(n<ile?'<button type="button" class="btn" data-zp="'+(n+1)+'" aria-label="Następna strona">→</button>':'');
+      if(przewin){var t=g.closest(".akv")||g;t.scrollIntoView({block:"start",behavior:"smooth"})}}
+    pg.addEventListener("click",function(e){var b=e.target.closest("[data-zp]");if(b)idz(+b.getAttribute("data-zp"),true)});idz(1)})();
   // kalendarz: Wszystkie / Po polsku / Bez polskiego
   document.querySelectorAll("[data-pf]").forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-pf");document.querySelectorAll("[data-pf]").forEach(function(x){x.classList.toggle("on",x===b)});
     document.querySelectorAll(".prw").forEach(function(r){var pl=r.classList.contains("p-dub")||r.classList.contains("p-nap"),ok=!f||(f==="pl"?pl:r.classList.contains("p-brak"));r.classList.toggle("h",!ok)});

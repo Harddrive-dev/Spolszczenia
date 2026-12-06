@@ -35,10 +35,11 @@ function plErr(m){m=String(m||"");if(/Zbyt szybko/i.test(m))return "Zbyt szybko,
 var USER_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>';
 // Przycisk konta Steam obok nicku (jak na stronie głównej). Liczbę gier zapamiętuje strona główna (localStorage „steam.c”).
 var STEAM_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.98 0C5.67 0 .5 4.86.02 11.04l6.43 2.66a3.4 3.4 0 0 1 1.92-.59l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91.01.16a3.4 3.4 0 0 1-6.73.66L.33 15.6A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 1 1-1.45 3.45zm11.4-9.28a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg>',steamChecked=null;
-function steamChip(){var u=me(),c=null;try{c=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}
+function steamDane(){var u=me(),c=null;try{c=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}
   if(c&&u&&c.uid&&c.uid!==u.id)c=null;if(u&&steamChecked===false)c=null;
-  var lbl=!u?"Twoje gry ze Steam":(c||steamChecked===true)?"Moje gry Steam":"Połącz Steam",n=u&&c&&c.n?String(c.n):"",un=u&&c&&c.u>0?c.u:0;
-  return '<a class="sbtn" id="steamchip" href="/#/steam" title="'+lbl+(n?" ("+n+")":"")+(un?" – nowości do Twoich gier: "+un:"")+'">'+STEAM_ICON+'<span class="st">'+lbl+'</span>'+(n?'<span class="sn">'+esc(n)+'</span>':'')+(un?'<span class="snew">'+(un>99?"99+":un)+'</span>':'')+'</a>'}
+  return {lbl:!u?"Twoje gry ze Steam":(c||steamChecked===true)?"Moje gry Steam":"Połącz Steam",n:u&&c&&c.n?String(c.n):"",un:u&&c&&c.u>0?c.u:0}}
+function steamChip(){var sd=steamDane(),lbl=sd.lbl,n=sd.n,un=sd.un;
+  return '<a class="sbtn" id="steamchip" href="/#/steam" title="'+lbl+(n?" ("+n+")":"")+(un?" – nowości do Twoich gier: "+un:"")+'">'+STEAM_ICON+'<span class="st">'+lbl+'</span>'+liczSpan("steam",+n||0,"sn","all")+liczSpan("steamun",un,"snew")+'</a>'}
 async function steamCheck(){if(!sb||!me()||steamChecked!==null)return;try{var r=await sb.from("steam_links").select("steam_id").maybeSingle();if(r.error)return;steamChecked=!!r.data;if(!r.data){try{localStorage.removeItem("steam.c")}catch(e){}}renderUser();
   if(r.data){var c=null;try{c=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}if(!(c&&c.uid===me().id)||(c.t&&Date.now()-c.t>30*60e3))steamCount()}}catch(e){}}
 // Liczba „Moich gier Steam”, gdy strona główna jeszcze jej nie zapisała (np. ktoś zalogował się na stronie gry albo w Aktualnościach).
@@ -101,21 +102,41 @@ function rolaZ(u){if(ROLOK)return myRole;if(myRole)return myRole;try{var o=JSON.
 // (3.12) 🔔 Powiadomienia i ✉️ Wiadomości obok nicku (jak w index.html) – klik rozwija podgląd z /powiad.js; zanim się wczyta, to zwykłe linki do Tawerny
 var PD_DZW='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>',
   PD_KOP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.2 7H4v.9l8 5.3 8-5.3V7h-.2z"/></svg>';
-function pdIk(pn,mn){var B=function(n){return n?'<span class="bn">'+(n>99?"99+":n)+'</span>':''};
-  return '<a class="hic" data-pd="pow" href="/tawerna/?widok=powiadomienia" title="Powiadomienia'+(pn?" – nowe: "+pn:"")+'" aria-label="Powiadomienia'+(pn?", nowe: "+pn:"")+'">'+PD_DZW+B(pn)+'</a>'+
-    '<a class="hic" data-pd="msg" href="/tawerna/?czat=1" title="Wiadomości'+(mn?" – nowe: "+mn:"")+'" aria-label="Wiadomości'+(mn?", nowe: "+mn:"")+'">'+PD_KOP+B(mn)+'</a>'}
-var PDV="10";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
+// (6.12) LICZBY – te same co na stronie głównej (index.html): każde miejsce z liczbą ma data-licz="<klucz>" (+ data-lf = wygląd),
+// liczUstaw(k, v) poprawia naraz wszystkie miejsca (pasek, menu, menu na telefonie, kółko przy Tawernie). 0 = ukryte.
+var LICZ={};
+function liczTekst(v,f){return f==="dot"?"":f==="all"?String(v):f==="p"?"("+v+")":f==="nowe"?v+" nowe":f==="9"?(v>9?"9+":String(v)):(v>99?"99+":String(v))}
+function liczEl(el){var k=el.getAttribute("data-licz");if(!(k in LICZ))return;var v=+LICZ[k]||0,t=v?liczTekst(v,el.getAttribute("data-lf")):"",d=v?"":"none";if(el.textContent!==t)el.textContent=t;if(el.style.display!==d)el.style.display=d}
+function liczRysuj(k){document.querySelectorAll(k?'[data-licz="'+k+'"]':"[data-licz]").forEach(liczEl)}
+function liczUstaw(k,v){v=+v||0;LICZ[k]=v;liczRysuj(k)}
+function liczSpan(k,v,kl,f,st){return '<span class="'+kl+'" data-licz="'+k+'"'+(f?' data-lf="'+f+'"':'')+' style="'+(st||"")+(v?'':'display:none')+'">'+(v?liczTekst(v,f):'')+'</span>'}
+if(!window.liczUstaw){window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj}
+function pdIk(pn,mn){var B=function(n,k){return liczSpan(k,n,"bn")};
+  return '<a class="hic" data-pd="pow" href="/tawerna/?widok=powiadomienia" title="Powiadomienia'+(pn?" – nowe: "+pn:"")+'" aria-label="Powiadomienia'+(pn?", nowe: "+pn:"")+'">'+PD_DZW+B(pn,"pow")+'</a>'+
+    '<a class="hic" data-pd="msg" href="/tawerna/?czat=1" title="Wiadomości'+(mn?" – nowe: "+mn:"")+'" aria-label="Wiadomości'+(mn?", nowe: "+mn:"")+'">'+PD_KOP+B(mn,"msg")+'</a>'}
+var PDV="11";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
 function pdHook(){if(window.GPPD)GPPD.przeczytane=function(k){var u=me();if(k!=="pow"||!u)return;POWN.n=0;try{var c=hdrC(u.id);c.pow=0;localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}renderUser()}}
 document.addEventListener("gppd",pdHook);
+// budowa paska bez liczb i opisów (porównanie: czy trzeba wstawiać od nowa)
+function chKlucz(h){var d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("[data-licz]").forEach(function(e){e.textContent="";e.removeAttribute("style")});d.querySelectorAll("[title],[aria-label]").forEach(function(e){e.removeAttribute("title");e.removeAttribute("aria-label")});return d.innerHTML}
+function steamChipTytul(){var sd=steamDane();return sd.lbl+(sd.n?" ("+sd.n+")":"")+(sd.un?" – nowości do Twoich gier: "+sd.un:"")}
 function renderUser(){var c=$("uchip");if(!c)return;var u=me();setTimeout(fitChip,0);
-  if(!u){steamChecked=null;try{["hdr.h","pd.p","pd.m"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}c.innerHTML='<button class="ubtn" id="ulogin" type="button"><span class="uav">'+USER_ICON+'</span><span class="unm">Zaloguj się</span></button>'+steamChip();$("ulogin").onclick=openLogin;return}
+  if(!u){steamChecked=null;try{["hdr.h","pd.p","pd.m"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}c.__k=null;c.innerHTML='<button class="ubtn" id="ulogin" type="button"><span class="uav">'+USER_ICON+'</span><span class="unm">Zaloguj się</span></button>'+steamChip();$("ulogin").onclick=openLogin;return}
   var RL=rolaZ(u.id),n=nick()||"Użytkownik",a=myAvatar(),L=function(h,t){return '<a class="btn" href="'+h+'" style="display:block;text-align:center;margin-bottom:6px">'+t+'</a>'};
   if(!(u.id in LVM)){var lc=0;try{lc=+localStorage.getItem("lv."+u.id)||0}catch(e){}lvFetch([u.id]).then(function(ok){if(ok){try{localStorage.setItem("lv."+u.id,String(LVM[u.id]))}catch(e){}if(LVM[u.id]!==lc)renderUser()}});if(lc>0)LVM[u.id]=lc} // poziom zapamiętany w przeglądarce – „Lv” od razu, w tle sprawdzamy zmianę
   if(POWN.u!==u.id)powFetch(u.id);var pn=POWN.u===u.id?POWN.n:0,mn=POWN.u===u.id?POWN.m:0,sn=(RL==="mod"||RL==="admin")&&POWN.u===u.id?+POWN.s||0:0;
-  var fc=favC(),menu=L(pn?"/#/profil/"+u.id+"/powiadomienia":"/#/profil","<i class=ik-user></i> Mój profil"+(pn?'<span class="bd">'+(pn>99?"99+":pn)+'</span>':''))+L("/#/profil/"+u.id+"/wiadomosci","<i class=ik-mail></i> Wiadomości"+(mn?'<span class="bd">'+(mn>99?"99+":mn)+'</span>':''))+L("/#/ulubione","♥ Moje ulubione"+(fc.n+ulN()?' <span style="opacity:.7">('+(fc.n+ulN())+')</span>':'')+(fc.un?'<span class="bd">'+fc.un+' nowe</span>':''))+L("/#/steam","<i class=ik-pad></i> Moje gry ze Steam")+(RL==="mod"||RL==="admin"?L(myRole==="admin"?"/#/pulpit":"/#/zgloszenia","<i class=ik-chart></i> "+(myRole==="admin"?"Pulpit":"Moderacja")+(sn?'<span class="bd">'+(sn>99?"99+":sn)+'</span>':'')):"")+L("/#/konto","<i class=ik-gear></i> Ustawienia konta");
+  var fc=favC(),fa=fc.n+ulN(),menu=L("/#/profil","<i class=ik-user></i> Mój profil"+liczSpan("pow",pn,"bd"))+L("/#/profil/"+u.id+"/wiadomosci","<i class=ik-mail></i> Wiadomości"+liczSpan("msg",mn,"bd"))+L("/#/ulubione","♥ Moje ulubione "+liczSpan("fav",fa,"","p","opacity:.7;")+liczSpan("favun",fc.un,"bd","nowe"))+L("/#/steam","<i class=ik-pad></i> Moje gry ze Steam")+(RL==="mod"||RL==="admin"?L(RL==="admin"?"/#/pulpit":"/#/zgloszenia","<i class=ik-chart></i> "+(RL==="admin"?"Pulpit":"Moderacja")+liczSpan("sub",sn,"bd")):"")+L("/#/konto","<i class=ik-gear></i> Ustawienia konta");
   // (6.12) cały „chip” użytkownika (zdjęcie, nick, 🔔 ✉️) wstawiany tylko, gdy coś się w nim zmieniło – wcześniej po odświeżeniu 7× w kilka sekund
-  var ch='<span class="hicons">'+pdIk(pn,mn)+'</span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav">'+(a?'<img alt="" referrerpolicy="no-referrer" src="'+esc(a)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'</span><span class="unm">'+esc(n)+'</span>'+(LVM[u.id]?'<span class="ulv hv" title="Poziom '+LVM[u.id]+'">'+LVM[u.id]+'</span>':'')+(fc.un+sn?'<span class="bn" title="Nowe zgłoszenia i nowości w ulubionych grach">'+(fc.un+sn>99?"99+":fc.un+sn)+'</span>':'')+'</button><div class="umenu" id="umenu">'+menu+'<button class="btn" id="ulo" type="button">Wyloguj się</button></div>'+steamChip();if(c.__h!==ch&&c.innerHTML){var t0=document.createElement("div");t0.innerHTML=ch;if(t0.innerHTML===c.innerHTML)c.__h=ch} /* ta sama treść co w migawce paska – bez podmiany */
-  if(c.__h!==ch){c.innerHTML=ch;c.__h=ch}hdrH(u.id,c.innerHTML);steamCheck();profLoad();pdLoad();
+  var ch='<span class="hicons">'+pdIk(pn,mn)+'</span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav">'+(a?'<img alt="" referrerpolicy="no-referrer" src="'+esc(a)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'</span><span class="unm">'+esc(n)+'</span>'+(LVM[u.id]?'<span class="ulv hv" title="Poziom '+LVM[u.id]+'">'+LVM[u.id]+'</span>':'')+liczSpan("ubn",fc.un+sn,"bn")+'</button><div class="umenu" id="umenu">'+menu+'<button class="btn" id="ulo" type="button">Wyloguj się</button></div>'+steamChip();
+  // (6.12) wstawiamy tylko przy zmianie BUDOWY (zdjęcie, nick, poziom, rola, Steam połączony…); same liczby zmienia liczUstaw – bez podmiany paska.
+  // Migawka paska (hdr.h) o tej samej budowie jest przyjmowana bez podmiany.
+  var kl=chKlucz(ch);if(c.__k!==kl&&c.innerHTML&&chKlucz(c.innerHTML)===kl)c.__k=kl;
+  if(c.__k!==kl){c.innerHTML=ch;c.__k=kl}
+  liczUstaw("pow",pn);liczUstaw("msg",mn);liczUstaw("sub",sn);liczUstaw("ubn",fc.un+sn);liczUstaw("fav",fa);liczUstaw("favun",fc.un);
+  [["pow",pn,"Powiadomienia"],["msg",mn,"Wiadomości"]].forEach(function(x){var e=c.querySelector('.hic[data-pd="'+x[0]+'"]');if(!e)return;var t=x[2]+(x[1]?" – nowe: "+x[1]:""),al=x[2]+(x[1]?", nowe: "+x[1]:"");if(e.title!==t)e.title=t;if(e.getAttribute("aria-label")!==al)e.setAttribute("aria-label",al)});
+  var sd=steamDane();liczUstaw("steam",+sd.n||0);liczUstaw("steamun",sd.un);
+  var sc0=c.querySelector("#steamchip"),scT=steamChipTytul();if(sc0&&sc0.title!==scT)sc0.title=scT;
+  hdrH(u.id,c.innerHTML);steamCheck();profLoad();pdLoad();
   $("ubtn").onclick=function(e){e.stopPropagation();location.href="/#/profil"}; // (4.12) klik w nick = od razu profil (menu konta jest panelem na profilu)
   var mt=$("umodt");if(mt)mt.onclick=function(){var o=$("umgrp").classList.toggle("open");mt.classList.toggle("open",o);mt.setAttribute("aria-expanded",o?"true":"false")};
   $("ulo").onclick=function(){sb.auth.signOut({scope:"local"})}} // tylko to urządzenie
@@ -471,7 +492,9 @@ async function ocRate(){var p=window.__ocPending;if(!p)return;var u=me();
 window.__ocRate=ocRate;
 // Tawerna (i inne podstrony ze swoim skryptem) używają tego samego połączenia, logowania i roli; „gp-auth” = zmiana zalogowania/roli
 window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole},login:function(){openLogin()},av:av,toast:function(t,e){favToast(t,e)},
-  liczniki:function(){var u=me();if(u)powFetch(u.id)}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
+  liczniki:function(){var u=me();if(u)powFetch(u.id)},
+  // (6.12) nowe liczby powiadomień / wiadomości od razu w pasku (np. Tawerna po przeczytaniu rozmowy; test „bez odświeżania”)
+  ustawLiczby:function(pn,mn){var u=me();if(!u)return;if(POWN.u!==u.id)POWN={u:u.id,n:0,m:0,s:0};if(pn!=null)POWN.n=+pn||0;if(mn!=null)POWN.m=+mn||0;renderUser()}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
 // (2.12) po wylogowaniu: z pamięci znikają moje ❤️ (rozmowy „kr”), wpisy Tawerny z moimi głosami/sercami, własny profil i pulpit admina
 function prywCzysc(){try{if(!localStorage.getItem("sb-qbozpokxgtspwdxvbevv-auth-token"))localStorage.removeItem("ul.c")}catch(e){}try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp");localStorage.removeItem("ocm");localStorage.removeItem("hdr.h")}catch(e){}}

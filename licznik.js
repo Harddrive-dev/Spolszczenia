@@ -53,9 +53,12 @@
     '@media (prefers-reduced-motion:reduce){.btn.twbl{animation:none;background-image:none}}';
   document.head.appendChild(st);
   function linki(){return [].slice.call(document.querySelectorAll('.btns a.btn[href="/tawerna/"]'))}
+  // (6.12) kółko = element z data-licz="tw" (wspólne liczby strony: liczUstaw w index.html / news.js); bez nich – to samo tutaj
   function maluj(n){linki().forEach(function(a){a.classList.add("twnav");var b=a.querySelector(".twnw"),t=n>9?"9+":String(n);
-    if(n>0){if(!b){b=document.createElement("span");b.className="twnw";a.appendChild(b)}if(b.textContent!==t)b.textContent=t;a.title=n+" "+(n===1?"nowy wpis":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"nowe wpisy":"nowych wpisów")+" w Tawernie od Twojej ostatniej wizyty"}
-    else if(b){b.remove();a.removeAttribute("title")}})}
+    if(!b){b=document.createElement("span");b.className="twnw";b.setAttribute("data-licz","tw");b.setAttribute("data-lf","9");b.style.display="none";a.appendChild(b)}
+    if(!window.liczUstaw){var d=n>0?"":"none";if(b.textContent!==(n>0?t:""))b.textContent=n>0?t:"";if(b.style.display!==d)b.style.display=d}
+    var ti=n>0?n+" "+(n===1?"nowy wpis":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"nowe wpisy":"nowych wpisów")+" w Tawernie od Twojej ostatniej wizyty":"";if(ti){if(a.title!==ti)a.title=ti}else if(a.hasAttribute("title"))a.removeAttribute("title")});
+    if(window.liczUstaw)window.liczUstaw("tw",n)}
   var od=+get("tw.byl")||teraz-7*864e5,c=get("tw.nw");
   if(!tok())maluj(0);   // (6.12) kółko z liczbą tylko dla zalogowanych
   else if(c&&c.od===od)maluj(+c.n||0);
@@ -69,7 +72,7 @@
     fetch(U+q,{method:"HEAD",headers:{apikey:K,Authorization:"Bearer "+K,Prefer:"count=exact"}}).then(function(r){
       var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}}
   // (5.12) Pulpit: klik w przycisk Tawerna, gdy było przy nim kółko z liczbą nowych wpisów (tw_kol)
-  document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");if(!a||!a.querySelector(".twnw"))return;
+  document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");var kb=a&&a.querySelector(".twnw");if(!kb||kb.style.display==="none")return; // (6.12) kółko jest zawsze w przycisku – liczy się tylko widoczne
     try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);
   // błysk – (6.12) co 4 sekundy (tylko gdy karta jest widoczna)
   function blysk(){if(document.hidden)return;linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1300)})}

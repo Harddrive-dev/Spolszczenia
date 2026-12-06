@@ -1,0 +1,6 @@
+{
+  "_opis": "Zwiastuny dodane ręcznie (perełki od małych twórców itp.). Wystarczy id filmu z YouTube (to, co jest po watch?v=), reszta (tytuł, kanał) uzupełnia się sama. g = nazwa gry (gdy tytuł filmu jej nie zawiera albo jest mylący), d = data dodania RRRR-MM-DD – zwiastun wisi 30 dni od tej daty.",
+  "filmy": [
+    { "id": "4fae6ORxZ_E", "g": "Skarven", "d": "2026-12-06" }
+  ]
+}

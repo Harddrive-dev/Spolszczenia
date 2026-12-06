@@ -31,13 +31,24 @@ async function kanal(k){
   }catch(e){console.log("⚠",k.nazwa,"–",e.message);return []}finally{clearTimeout(tm)}
 }
 const nowe=(await Promise.all(KAN.map(kanal))).flat();
+// (6.12) zwiastuny dodane ręcznie (zwiastuny-reczne.json) – bez filtra, zawsze na liście przez 30 dni od daty dodania;
+// tytuł i kanał z YouTube (oEmbed), gdy nie są wpisane
+let RECZ=[];try{RECZ=JSON.parse(fs.readFileSync("zwiastuny-reczne.json","utf8")).filmy||[]}catch(e){}
+const reczne=[];
+for(const r of RECZ){if(!r||!/^[A-Za-z0-9_-]{11}$/.test(r.id||""))continue;const by=stare.find(z=>z.id===r.id);
+  let t=r.t||(by&&by.t),k=r.k||(by&&by.k);
+  if(!t||!k){try{const o=await (await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+r.id))).json();t=t||o.title;k=k||o.author_name}catch(e){console.log("⚠ ręczny",r.id,"–",e.message)}}
+  if(!t)continue;const d=/^\d{4}-\d{2}-\d{2}$/.test(r.d||"")?r.d+"T12:00:00+00:00":(by&&by.d)||new Date().toISOString();
+  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1})}
+if(RECZ.length)console.log("✓ ręczne – zwiastunów:",reczne.length);
 const granica=Date.now()-DNI*864e5,byId=new Map();
-for(const z of [...stare,...nowe])if(Date.parse(z.d)>granica&&gry_tylko(z.t)&&!byId.has(z.id))byId.set(z.id,z);
+for(const z of reczne)if(Date.parse(z.d)>granica)byId.set(z.id,z);
+for(const z of [...stare,...nowe])if(!z.r&&Date.parse(z.d)>granica&&gry_tylko(z.t)&&!byId.has(z.id))byId.set(z.id,z);
 // ten sam zwiastun na kilku kanałach (ta sama gra, ten sam rodzaj, w ciągu doby) – zostaje kanał wyżej na liście
 const rodz=t=>norm((/(launch|release|story|gameplay|reveal|announce\w*|teaser|official)?\s*(trailer|teaser|gameplay)/i.exec(t)||[""])[0]);
-const kol=n=>{const i=KAN.findIndex(k=>k.nazwa===n);return i<0?99:i};
+const kol=n=>{const i=KAN.findIndex(k=>k.nazwa===n);return i<0?99:i};   // ręczne nie mają kanału z listy, ale nie łączą się z innymi (r)
 let lista=[...byId.values()].sort((a,b)=>kol(a.k)-kol(b.k)||Date.parse(b.d)-Date.parse(a.d)),juz=[],wynik=[];
-for(const z of lista){const kk=norm(z.g)+"|"+rodz(z.t),t=Date.parse(z.d);if(juz.some(j=>j.k===kk&&Math.abs(j.t-t)<864e5))continue;juz.push({k:kk,t});wynik.push(z)}
+for(const z of lista){const kk=norm(z.g)+"|"+rodz(z.t),t=Date.parse(z.d);if(z.r){wynik.push(z);continue}if(juz.some(j=>j.k===kk&&Math.abs(j.t-t)<864e5))continue;juz.push({k:kk,t});wynik.push(z)}
 wynik=wynik.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,MAX);
 const s=JSON.stringify(wynik);
 if(s!==JSON.stringify(stare)){fs.writeFileSync(OUT,s);console.log("Zapisano",wynik.length,"zwiastunów (nowych w tym przebiegu:",nowe.filter(z=>!stare.some(o=>o.id===z.id)).length+")")}

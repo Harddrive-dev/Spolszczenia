@@ -28257,5 +28257,21 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "The Legend of Nayuta: Boundless Trails",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/thelegendofnayutaboundlesstrails/mods/4",
+    "genre": "RPG",
+    "dodano": "2026-12-06",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-nayuta-boundless-trails-e1b3903d.webp",
+    "opis": "The Legend of Nayuta: Boundless Trails (w Japonii wydane pierwotnie jako Nayuta no Kiseki) to poboczna odsłona cyklu The Legend of Heroes, będąca japońską grą fabularną akcji (action RPG z elementami platformowymi) stworzoną przez studio Nihon Falcom i wydaną na Zachodzie przez NIS America.",
+    "steam": 1668530,
+    "upd": "2026-12-06"
   }
 ]

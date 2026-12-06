@@ -1402,7 +1402,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=9" defer></script><script src="/ulub.js?v=1" defer></script>
+<script src="/powiad.js?v=10" defer></script><script src="/ulub.js?v=1" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -3187,7 +3187,9 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
     var po=lvInfo(sum).lv;if(po>przed)pk.push({t:t+1,h:item('Lv '+po,'pu','<b>Awans na '+po+' poziom!</b>',"","",t+1)})});
   // ❤️ (zgrupowane po komentarzu) i odpowiedzi
   // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12) → strona wpisu w Tawernie (od 3.12 też przy grach)
-  (pw||[]).forEach(function(x){if(x.typ==="zapr"||x.typ==="znaj"){var tz=new Date(x.created_at).getTime(),nz=!!(sn&&tz>sn),kid=String(x.kom_id||"").slice(1),lz=x.typ==="zapr"?PHASH+"/"+(me()?me().id:"")+"/znajomi":PHASH+"/"+kid;
+  (pw||[]).forEach(function(x){if(x.typ==="premiera"||x.typ==="mamy"||x.typ==="wersja"){var tu=new Date(x.created_at).getTime(),lu=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lu))lu="/";   // (6.12) ulubione (powiad_sys)
+      km.push({t:tu,nw:!!(sn&&tu>sn),h:item(x.typ==="premiera"?"📅":x.typ==="mamy"?"🎉":"♥","pp",x.typ==="premiera"?'Dziś premiera: <b>'+esc(x.moj)+'</b>':x.typ==="mamy"?'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"mamy spolszczenie")+'!':'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"nowa wersja spolszczenia"),x.typ==="premiera"?(x.tresc||""):"","♥ Ulubione",tu,!!(sn&&tu>sn),lu)});return}
+    if(x.typ==="zapr"||x.typ==="znaj"){var tz=new Date(x.created_at).getTime(),nz=!!(sn&&tz>sn),kid=String(x.kom_id||"").slice(1),lz=x.typ==="zapr"?PHASH+"/"+(me()?me().id:"")+"/znajomi":PHASH+"/"+kid;
       km.push({t:tz,nw:nz,h:item('<i class=ik-users></i>','po','<b>'+esc(x.kto||"Gracz")+'</b> '+(x.typ==="zapr"?"zaprasza Cię do znajomych":"przyjmuje Twoje zaproszenie do znajomych"),"",'<a class="pfbtn" href="'+esc(lz)+'">'+(x.typ==="zapr"?"Zobacz zaproszenie":"Profil")+'</a>',tz,nz,lz)});return}
     var t=new Date(x.created_at).getTime(),nw=!!(sn&&t>sn),g=gra(x.gra),km2=/^([wo])(\d+)(?:-(\d+))?$/.exec(String(x.kom_id||"")),
     l=!km2?(g.h?g.h+"#rozmowy":""):"/tawerna/"+(km2[1]==="w"?km2[2]:km2[3])+"/"+(km2[1]==="o"?"#odp-"+km2[2]:"");   // (3.12) zawsze do wpisu w Tawernie (nie na stronę gry)

@@ -10,6 +10,9 @@ const ent=s=>String(s).replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/
 // zwiastun gry: „trailer / teaser / reveal / gameplay / zwiastun”; bez filmów, seriali, transmisji, recenzji
 const TAK=/\b(trailer|teaser|reveal|gameplay|zwiastun)\b/i;
 const NIE=/\b(movie|film|season|series|episode|netflix|hbo|disney\+?|prime video|paramount|official clip|tv spot|podcast|livestream|live stream|reaction|review|recap|explained|interview|unboxing|shorts?)\b|#shorts/i;
+// (6.12) tylko zwiastuny GIER (zapowiedź, premiera, rozgrywka) – bez aktualizacji, sezonów, dodatków, nowych postaci, wydarzeń itp. (decyzja właściciela)
+const DODATEK=/\b(update|updates|season|dlc|add-?ons?|expansions?|hero|patch|event|collab(?:oration)?|packs?|battle ?pass|saga|anniversary|years of|highlights|pro features|christmas|holiday|free weekend|sale|roadmap|new mode|new map|characters?|skins?|crossover|esports|tournament|championship|showcase)\b/i;
+const gry_tylko=t=>TAK.test(t)&&!NIE.test(t)&&!DODATEK.test(t);
 const gra=t=>t.split(/\s+[-–—|]\s+|:\s+(?=official|launch|gameplay|reveal|announce|teaser|trailer)/i)[0].replace(/\s*\((?:official|trailer)[^)]*\)\s*$/i,"").trim();
 const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"");
 async function kanal(k){
@@ -21,7 +24,7 @@ async function kanal(k){
     for(const m of x.matchAll(/<entry>([\s\S]*?)<\/entry>/g)){
       const e=m[1],id=(/<yt:videoId>([^<]+)</.exec(e)||[])[1],t=ent((/<title>([^<]*)<\/title>/.exec(e)||[])[1]||""),d=(/<published>([^<]+)</.exec(e)||[])[1],l=(/<link rel="alternate" href="([^"]+)"/.exec(e)||[])[1]||"";
       if(!id||!/^[A-Za-z0-9_-]{11}$/.test(id)||!t||!d||/\/shorts\//.test(l))continue;
-      if(!TAK.test(t)||NIE.test(t))continue;
+      if(!gry_tylko(t))continue;
       wyn.push({id,t:t.slice(0,160),g:gra(t).slice(0,90),k:k.nazwa,d});
     }
     console.log("✓",k.nazwa,"– zwiastunów:",wyn.length);return wyn;
@@ -29,7 +32,7 @@ async function kanal(k){
 }
 const nowe=(await Promise.all(KAN.map(kanal))).flat();
 const granica=Date.now()-DNI*864e5,byId=new Map();
-for(const z of [...stare,...nowe])if(Date.parse(z.d)>granica&&!byId.has(z.id))byId.set(z.id,z);
+for(const z of [...stare,...nowe])if(Date.parse(z.d)>granica&&gry_tylko(z.t)&&!byId.has(z.id))byId.set(z.id,z);
 // ten sam zwiastun na kilku kanałach (ta sama gra, ten sam rodzaj, w ciągu doby) – zostaje kanał wyżej na liście
 const rodz=t=>norm((/(launch|release|story|gameplay|reveal|announce\w*|teaser|official)?\s*(trailer|teaser|gameplay)/i.exec(t)||[""])[0]);
 const kol=n=>{const i=KAN.findIndex(k=>k.nazwa===n);return i<0?99:i};

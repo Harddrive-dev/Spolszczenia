@@ -42,21 +42,21 @@ export function premieryHtml(dir,katalogPlik){
   const hz=z=>'<span class="ulh" role="button" tabindex="0" aria-pressed="false" aria-label="Dodaj do ulubionych" title="Dodaj do Ulubionych" data-ul="z" data-j="'+esc(JSON.stringify({yt:z.id,t:z.t,g:z.g,k:z.k}))+'">'+HS+'</span>';
   const IGDB='<p class="prsrc">Daty premier: <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a></p>';
   const NW='<span class="aknew" aria-hidden="true">NOWE</span>';   // (6.12) pulsujące „NOWE” przy nagłówkach w bocznej ramce
-  const P=najb.length?'<h2><span>📅 '+tyt+'</span>'+NW+'</h2>'+najb.map(g=>link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small>'+plb(g.pl)+'</span>'+dzien(g)+hp(g),"prr")).join("")+'<a class="prm-more" href="#premiery">Pełny kalendarz premier →</a>':'';
-  const Z=zw.length?'<h2><span>🎬 Nowe zwiastuny</span>'+NW+'</h2>'+zw.slice(0,5).map((z,i)=>zwk(z,"zwk zwm"+(i>2?" zwx5":""))).join("")+'<a class="prm-more" href="#zwiastuny">Wszystkie zwiastuny ('+zw.length+') →</a>':'';
+  const P=najb.length?'<h2><span><i class=ik-cal></i> '+tyt+'</span>'+NW+'</h2>'+najb.map(g=>link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small>'+plb(g.pl)+'</span>'+dzien(g)+hp(g),"prr")).join("")+'<a class="prm-more" href="#premiery">Pełny kalendarz premier →</a>':'';
+  const Z=zw.length?'<h2><span><i class=ik-film></i> Nowe zwiastuny</span>'+NW+'</h2>'+zw.slice(0,5).map((z,i)=>zwk(z,"zwk zwm"+(i>2?" zwx5":""))).join("")+'<a class="prm-more" href="#zwiastuny">Wszystkie zwiastuny ('+zw.length+') →</a>':'';
   const aside='<aside class="akside" aria-label="Premiery i zwiastuny">'+P+Z+(P?IGDB:'')+'</aside>';
   // telefon: 3 najbliższe premiery albo (gdy jeszcze brak kalendarza) 3 zwiastuny
-  const mini='<section class="akmini" aria-label="Premiery i zwiastuny">'+(najb.length?'<h2>📅 '+tyt+' <a href="#premiery">Kalendarz →</a></h2>'+najb.slice(0,3).map(g=>link(g,'<em>'+(+String(g.d).split("-")[2])+' '+MS[+String(g.d).split("-")[1]-1]+'</em><b>'+esc(g.n)+'</b>'+plb(g.pl),"mr")).join("")+(zw.length?'<a class="prm-more" href="#zwiastuny">🎬 Nowe zwiastuny ('+zw.length+') →</a>':'')
-    :'<h2>🎬 Nowe zwiastuny <a href="#zwiastuny">Wszystkie →</a></h2><div class="zwrow">'+zw.slice(0,6).map(z=>zwk(z,"zwk zwr")).join("")+'</div>')+'</section>';
+  const mini='<section class="akmini" aria-label="Premiery i zwiastuny">'+(najb.length?'<h2><i class=ik-cal></i> '+tyt+' <a href="#premiery">Kalendarz →</a></h2>'+najb.slice(0,3).map(g=>link(g,'<em>'+(+String(g.d).split("-")[2])+' '+MS[+String(g.d).split("-")[1]-1]+'</em><b>'+esc(g.n)+'</b>'+plb(g.pl),"mr")).join("")+(zw.length?'<a class="prm-more" href="#zwiastuny"><i class=ik-film></i> Nowe zwiastuny ('+zw.length+') →</a>':'')
+    :'<h2><i class=ik-film></i> Nowe zwiastuny <a href="#zwiastuny">Wszystkie →</a></h2><div class="zwrow">'+zw.slice(0,6).map(z=>zwk(z,"zwk zwr")).join("")+'</div>')+'</section>';
   // pełne widoki (pokazywane filtrami)
-  const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt">🎬 Zwiastuny gier <small>z ostatnich 30 dni</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k&&mamy(z.g)?'<a class="zwpl" href="/gra/'+esc(k)+'/">'+mamy(z.g)+'</a>':'')+'</div>'}).join("")+'</div></div>':'';
+  const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt"><i class=ik-film></i> Zwiastuny gier <small>z ostatnich 30 dni</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k&&mamy(z.g)?'<a class="zwpl" href="/gra/'+esc(k)+'/">'+mamy(z.g)+'</a>':'')+'</div>'}).join("")+'</div></div>':'';
   let prAll='';
   if(przyszle.length){let m0="",d0="",h='';
     for(const g of przyszle.slice(0,200)){const p=String(g.d).split("-"),mk=p[0]+"-"+p[1];
       if(mk!==m0){h+='<h3 class="prmies">'+MN[+p[1]-1]+' '+p[0]+'</h3>';m0=mk;d0=""}
       if(g.d!==d0){const wd=TYG[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];h+='<div class="prdz">'+(+p[2])+' '+MD[+p[1]-1]+' <span>· '+wd+'</span></div>';d0=g.d}
       h+=link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small></span><span class="prpl">'+plb(g.pl)+naszaPl(g)+'</span>'+hp(g),"prw p-"+(PLB[g.pl]?PLB[g.pl][0]:"nie"))}
-    prAll='<div class="akv h" data-v="1" data-c="Premiery" data-t=""><h2 class="akvt">📅 Kalendarz premier <small>z informacją, czy gra wyjdzie po polsku</small></h2><div class="prtabs" role="group" aria-label="Pokaż"><button type="button" class="chip on" data-pf="">Wszystkie</button><button type="button" class="chip" data-pf="pl">Po polsku</button><button type="button" class="chip" data-pf="brak">Bez polskiego</button></div>'+h+IGDB+'</div>'}
-  const chips=(prem.length?'<button type="button" class="chip chv" data-c="Premiery">📅 Premiery</button>':'')+(zw.length?'<button type="button" class="chip chv" data-c="Zwiastuny">🎬 Zwiastuny</button>':'');
+    prAll='<div class="akv h" data-v="1" data-c="Premiery" data-t=""><h2 class="akvt"><i class=ik-cal></i> Kalendarz premier <small>z informacją, czy gra wyjdzie po polsku</small></h2><div class="prtabs" role="group" aria-label="Pokaż"><button type="button" class="chip on" data-pf="">Wszystkie</button><button type="button" class="chip" data-pf="pl">Po polsku</button><button type="button" class="chip" data-pf="brak">Bez polskiego</button></div>'+h+IGDB+'</div>'}
+  const chips=(prem.length?'<button type="button" class="chip chv" data-c="Premiery"><i class=ik-cal></i> Premiery</button>':'')+(zw.length?'<button type="button" class="chip chv" data-c="Zwiastuny"><i class=ik-film></i> Zwiastuny</button>':'');
   return {aside,mini,widoki:prAll+zwAll,chips};
 }

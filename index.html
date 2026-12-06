@@ -967,7 +967,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .fvseg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
 .fvseg button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
 .fvseg button:hover{border-color:var(--accent);transform:translateY(-1px)}.fvseg button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#1f1513)}
-.fvseg i{font-style:normal;font-size:12px;opacity:.85;background:rgba(0,0,0,.18);padding:1px 7px;border-radius:999px}
+.fvseg i{font-style:normal;font-size:12px;opacity:.85;background:rgba(0,0,0,.18);padding:1px 7px;border-radius:999px}.fvseg .fvsi i[class^=ik-]{background:currentColor;padding:0;border-radius:0;font-size:inherit;opacity:1;display:block;width:18px;height:18px}
 @media (max-width:600px){.fvseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fvseg button{flex-direction:column;gap:2px;padding:8px 4px;font-size:12px;text-align:center;line-height:1.2}.fvseg .fvsi{font-size:18px}}
 .fvinfo{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13.5px;margin:0 0 6px}
 .fvh{margin:18px 0 8px;font-size:15px;color:var(--muted);font-weight:700}
@@ -3048,7 +3048,7 @@ var FVSEK=(function(){try{return localStorage.getItem("fv.sek")||"g"}catch(e){re
 function ulL(t){if(window.UL)return UL.lista(t);try{var c=JSON.parse(localStorage.getItem("ul.c")||"null"),j=jaId();if(c&&j&&c.u===j.id){var m=c[t]||{};return Object.keys(m).map(function(k){return m[k]})}}catch(e){}return []}
 function fvN(t){return ulL(t).length}
 function fvSegHtml(){var ng=0;try{ng=FAV&&FAV.ok&&items.length&&KAT_PEL?favGames().length:(JSON.parse(localStorage.getItem("fav.c")||"null")||{}).n||0}catch(e){}
-  return '<div class="fvseg" role="tablist">'+[["g","🎮","Gry",ng],["p","📅","Czekam na premierę",fvN("p")],["z","🎬","Zapisane zwiastuny",fvN("z")]].map(function(x){return '<button type="button" role="tab" aria-selected="'+(FVSEK===x[0])+'" data-fvsek="'+x[0]+'" class="'+(FVSEK===x[0]?"on":"")+'"><span class="fvsi" aria-hidden="true">'+x[1]+'</span><span class="fvst">'+x[2]+'</span><i>'+x[3]+'</i></button>'}).join("")+'</div>'}
+  return '<div class="fvseg" role="tablist">'+[["g","<i class=ik-pad></i>","Gry",ng],["p","<i class=ik-cal></i>","Czekam na premierę",fvN("p")],["z","<i class=ik-film></i>","Zapisane zwiastuny",fvN("z")]].map(function(x){return '<button type="button" role="tab" aria-selected="'+(FVSEK===x[0])+'" data-fvsek="'+x[0]+'" class="'+(FVSEK===x[0]?"on":"")+'"><span class="fvsi" aria-hidden="true">'+x[1]+'</span><span class="fvst">'+x[2]+'</span><i>'+x[3]+'</i></button>'}).join("")+'</div>'}
 function premJ(){if(PREMJ)return PREMJ;try{var c=JSON.parse(localStorage.getItem("prem.j")||"null");if(c&&c.m)PREMJ=c.m}catch(e){}
   if(!premJ.l){premJ.l=1;fetch("/aktualnosci/premiery.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.gry)return;var m={};j.gry.forEach(function(g){m[g.id]=g});PREMJ=m;try{localStorage.setItem("prem.j",JSON.stringify({m:m}))}catch(e){}if(onFav)renderFav()},function(){})}
   return PREMJ||{}}

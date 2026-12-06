@@ -1,5 +1,5 @@
 {
-  "_opis": "Kanały YouTube, z których automat (scripts/zwiastuny.mjs) zbiera nowe zwiastuny gier do Aktualności. id = numer kanału (UC…), sprawdzone 6.12.2026. Kolejność = ważność: ten sam zwiastun z kilku kanałów (ta sama gra i rodzaj zwiastuna w ciągu doby) pokazuje się raz – z kanału wyżej na liście.",
+  "_opis": "Kanały YouTube, z których automat (scripts/zwiastuny.mjs) zbiera nowe zwiastuny gier do Aktualności. id = numer kanału (UC…), sprawdzone 6.12.2026. Kolejność = ważność: ten sam zwiastun z kilku kanałów (ta sama gra i rodzaj zwiastuna w ciągu doby) pokazuje się raz – z kanału wyżej na liście. Zamiast id można wpisać „uchwyt” (np. \"@IndieHub01\") – automat sam znajdzie numer kanału.",
   "kanaly": [
     {
       "id": "UC-2Y8dQb0S6DtpxNgAKoJKA",
@@ -40,6 +40,10 @@
     {
       "id": "UCKy1dAqELo0zrOtPkf0eTMw",
       "nazwa": "IGN"
+    },
+    {
+      "uchwyt": "@IndieHub01",
+      "nazwa": "Indie Games Hub"
     }
   ]
 }

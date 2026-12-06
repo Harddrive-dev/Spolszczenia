@@ -18,6 +18,10 @@ const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"");
 async function kanal(k){
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
   try{
+    // (6.12) kanał podany „uchwytem” (@nazwa) – numer kanału ze strony kanału (link canonical / channelId)
+    if(!k.id&&k.uchwyt){const r0=await fetch("https://www.youtube.com/"+encodeURIComponent(k.uchwyt.replace(/^@?/,"@")).replace("%40","@"),{signal:ac.signal,headers:{"User-Agent":"Mozilla/5.0 (GryPoPolsku.pl zwiastuny)","Accept-Language":"en"}});
+      const h=await r0.text(),m=/<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/.exec(h)||/"channelId":"(UC[\w-]{22})"/.exec(h)||/"externalId":"(UC[\w-]{22})"/.exec(h);
+      if(!m)throw new Error("nie znaleziono numeru kanału dla "+k.uchwyt);k.id=m[1];console.log("  ",k.uchwyt,"→",k.id)}
     const r=await fetch("https://www.youtube.com/feeds/videos.xml?channel_id="+encodeURIComponent(k.id),{signal:ac.signal,headers:{"User-Agent":"Mozilla/5.0 (GryPoPolsku.pl zwiastuny)"}});
     if(!r.ok)throw new Error("HTTP "+r.status);
     const x=await r.text(),wyn=[];

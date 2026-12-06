@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {gryWTytule} from "./powiazania.mjs";
 import {stopkaPlatform} from "./platformy.mjs";
+import {premieryHtml} from "./premiery-widok.mjs";
 const FPL=stopkaPlatform(process.env.NEWS_DATA||"spolszczenia.json");
 const SB="https://qbozpokxgtspwdxvbevv.supabase.co",KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
 const SITE="https://grypopolsku.pl",OUT=process.env.NEWS_OUT||"aktualnosci",SITEMAP=process.env.NEWS_SITEMAP||"sitemap.xml";
@@ -72,9 +73,11 @@ function item(r,hero){
 fs.mkdirSync(OUT,{recursive:true});
 // lista
 const cats=[...new Set(rows.map(r=>r.category))];
-const listBody='<div class="panel"><h1 class="pt">Aktualności</h1>'+
-  (rows.length?'<input class="srch" id="q" type="search" placeholder="Szukaj w aktualnościach…" aria-label="Szukaj w aktualnościach"><div class="chips"><button type="button" class="chip on" data-c="">Wszystko</button>'+cats.map(c=>'<button type="button" class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")+'</div>'+item(rows[0],true)+rows.slice(1).map(r=>item(r,false)).join("")+'<p class="empty" id="empty" style="display:none">Brak wpisów pasujących do wyszukiwania.</p>'
-  :'<p class="empty">Na razie nie ma jeszcze żadnych aktualności. Zajrzyj tu wkrótce!</p><input id="q" type="hidden"><span id="empty" style="display:none"></span>')+'</div>';
+// (6.12) premiery i zwiastuny (scripts/premiery-widok.mjs) – boczna kolumna na komputerze, ramka na telefonie, pełne widoki pod filtrami
+const PW=rows.length?premieryHtml(OUT,process.env.NEWS_DATA||"spolszczenia.json"):null;
+const listBody=(PW?'<div class="aklay">':'')+'<div class="panel"><h1 class="pt">Aktualności</h1>'+
+  (rows.length?'<input class="srch" id="q" type="search" placeholder="Szukaj w aktualnościach…" aria-label="Szukaj w aktualnościach"><div class="chips"><button type="button" class="chip on" data-c="">Wszystko</button>'+cats.map(c=>'<button type="button" class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")+(PW?PW.chips:'')+'</div>'+(PW?PW.mini+PW.widoki:'')+item(rows[0],true)+rows.slice(1).map(r=>item(r,false)).join("")+'<p class="empty" id="empty" style="display:none">Brak wpisów pasujących do wyszukiwania.</p>'
+  :'<p class="empty">Na razie nie ma jeszcze żadnych aktualności. Zajrzyj tu wkrótce!</p><input id="q" type="hidden"><span id="empty" style="display:none"></span>')+'</div>'+(PW?PW.aside+'</div>':'');
 const listDesc="Aktualności ze świata polskich wersji językowych gier: premiery, nowe spolszczenia, aktualizacje i ogłoszenia GryPoPolsku.pl.";
 fs.writeFileSync(path.join(OUT,"index.html"),page({title:"Aktualności – GryPoPolsku.pl",desc:listDesc,url:SITE+"/aktualnosci/",body:listBody,og:{title:"Aktualności – GryPoPolsku.pl",image:DEF_IMG},pageType:"list",
   ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Aktualności – GryPoPolsku.pl",url:SITE+"/aktualnosci/",inLanguage:"pl"}}));

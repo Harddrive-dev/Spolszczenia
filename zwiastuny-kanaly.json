@@ -1,0 +1,9 @@
+{
+  "_opis": "Kanały YouTube, z których automat (scripts/zwiastuny.mjs) zbiera nowe zwiastuny gier do Aktualności. id = numer kanału (UC…), sprawdzony 6.12.2026. Kolejność = ważność: przy tym samym zwiastunie na kilku kanałach zostaje pierwszy z listy.",
+  "kanaly": [
+    { "id": "UC-2Y8dQb0S6DtpxNgAKoJKA", "nazwa": "PlayStation" },
+    { "id": "UCjBp_7RuDBUYbd1LegWEJ8g", "nazwa": "Xbox" },
+    { "id": "UCGIY_O-8vW4rfX98KlMkvRg", "nazwa": "Nintendo of America" },
+    { "id": "UCKy1dAqELo0zrOtPkf0eTMw", "nazwa": "IGN" }
+  ]
+}

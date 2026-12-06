@@ -249,10 +249,26 @@ document.addEventListener("click",async function(ev){
 function initList(){
   var q=$("q"),chips=document.querySelectorAll(".chip"),cat="";
   function apply(){var s=(q.value||"").toLowerCase().trim(),n=0,els=document.querySelectorAll("[data-t]");
-    els.forEach(function(el){var ok=(!cat||el.getAttribute("data-c")===cat)&&(!s||el.getAttribute("data-t").indexOf(s)>-1);el.classList.toggle("h",!ok);if(ok)n++});
+    // (6.12) widoki „Premiery” / „Zwiastuny” (data-v) – tylko pod swoim filtrem, wtedy bez listy wpisów i bez ramki na telefonie
+    els.forEach(function(el){var v=el.hasAttribute("data-v"),ok=v?cat===el.getAttribute("data-c"):(!cat||el.getAttribute("data-c")===cat)&&(!s||el.getAttribute("data-t").indexOf(s)>-1);el.classList.toggle("h",!ok);if(ok)n++});
+    var mi=document.querySelector(".akmini");if(mi)mi.classList.toggle("h",cat==="Premiery"||cat==="Zwiastuny");
     $("empty").style.display=n?"none":""}
   q.addEventListener("input",apply);
-  chips.forEach(function(c){c.onclick=function(){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply()}});
+  chips=document.querySelectorAll(".chips .chip");
+  function wybierz(c){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply()}
+  chips.forEach(function(c){c.onclick=function(){wybierz(c);var h=cat==="Premiery"?"#premiery":cat==="Zwiastuny"?"#zwiastuny":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+h)}});
+  // (6.12) #premiery / #zwiastuny – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”)
+  function zHash(){var h=location.hash,c=h==="#premiery"?'.chip[data-c="Premiery"]':h==="#zwiastuny"?'.chip[data-c="Zwiastuny"]':null,el=c&&document.querySelector(c);if(el){wybierz(el);var p=document.querySelector(".chips");if(p&&h!==zHash.o)p.scrollIntoView({block:"start"})}zHash.o=h}
+  zHash();addEventListener("hashchange",zHash);
+  // kalendarz: Wszystkie / Po polsku / Bez polskiego
+  document.querySelectorAll("[data-pf]").forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-pf");document.querySelectorAll("[data-pf]").forEach(function(x){x.classList.toggle("on",x===b)});
+    document.querySelectorAll(".prw").forEach(function(r){var pl=r.classList.contains("p-dub")||r.classList.contains("p-nap"),ok=!f||(f==="pl"?pl:r.classList.contains("p-brak"));r.classList.toggle("h",!ok)});
+    document.querySelectorAll(".prdz").forEach(function(d){var e=d.nextElementSibling,jest=false;while(e&&e.classList.contains("prw")){if(!e.classList.contains("h"))jest=true;e=e.nextElementSibling}d.classList.toggle("h",!jest)})}});
+  // zwiastun: okienko z odtwarzaczem YouTube (youtube-nocookie), Esc / klik obok = zamknij
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-yt].zwk");if(!b)return;e.preventDefault();
+    var o=document.createElement("div");o.className="zwov";o.innerHTML='<div class="zwbox"><button type="button" class="zwx" aria-label="Zamknij">✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.getAttribute("data-yt"))+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Zwiastun"></iframe></div>';
+    function zam(){o.remove();document.removeEventListener("keydown",esc)}function esc(k){if(k.key==="Escape")zam()}
+    o.onclick=function(k){if(k.target===o||k.target.closest(".zwx"))zam()};document.addEventListener("keydown",esc);document.body.appendChild(o)});
   // (5.12) liczniki rozmów od razu z pamięci („akt.c”), baza w tle – tekst zmienia się tylko przy innej liczbie
   function pokaz(c){document.querySelectorAll("[data-cnt]").forEach(function(el){var t="💬 "+(c["news:"+el.getAttribute("data-cnt")]||0);if(el.textContent!==t)el.textContent=t})}
   try{var c0=JSON.parse(localStorage.getItem("akt.c")||"null");if(c0&&typeof c0==="object")pokaz(c0)}catch(e){}

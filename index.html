@@ -3231,7 +3231,13 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
 // Licznik nowych powiadomień (czerwona kropka przy nicku i w menu „Mój profil”)
 var POWN=0;
 async function loadPowN(){POWN=me()?hdrC("pow"):0;ZNN=me()?hdrC("zn"):0;powUI();if(!CM||!me())return;var przed=POWN;try{var r=await sb.rpc("powiad_nowe");if(!r.error&&me()){POWN=+r.data||0;hdrC("pow",POWN)}}catch(e){}
-  if(POWN!==przed||!ZNZ){ZNZ=1;znNoweLoad()}powUI()}
+  if(POWN!==przed||!ZNZ){ZNZ=1;znNoweLoad()}powUI();
+  // (6.12) otwarta zakładka POWIADOMIENIA, a w tym czasie przyszło coś nowego – lista dociąga się sama (bez F5); nowe zostają podświetlone
+  // (PRF.seen bez zmian), a na koncie od razu „przeczytane”, bo właściciel konta właśnie na nie patrzy
+  if(POWN>0&&onProf&&PRF.sub==="powiadomienia"&&PRF.data&&PRF.data.wlasny&&!document.hidden)pfPowOdswiez()}
+async function pfPowOdswiez(){var t=PRF.t;try{var r=await Promise.all([sb.rpc("moje_powiadomienia",{p_ile:100}),sb.rpc("moje_punkty",{p_ile:2000})]);if(t!==PRF.t||PRF.sub!=="powiadomienia")return;
+    if(!r[0].error&&r[0].data)PRF.pow=r[0].data;if(!r[1].error&&r[1].data)PRF.hist=r[1].data;renderProf();
+    var pr=await sb.rpc("powiad_przeczytane");if(!pr.error&&t===PRF.t){POWN=0;hdrC("pow",0);powUI()}}catch(e){}}
 // (5.12) liczba zaproszeń do znajomych (pozycja „Znajomi” w panelu konta)
 var ZNN=0,ZNZ=0;async function znNoweLoad(){try{var r=await sb.rpc("znajomi_nowe");if(!r.error&&me()){ZNN=+r.data||0;hdrC("zn",ZNN);powUI()}}catch(e){}}
 // liczby na zakładkach profilu (Wiadomości, Powiadomienia) bez przerysowywania całej strony

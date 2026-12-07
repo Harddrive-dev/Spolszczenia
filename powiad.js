@@ -132,7 +132,7 @@
     "#kmenu hr{border:0;border-top:1px solid var(--line,#333);margin:4px 6px}";document.head.appendChild(st)})();
   function kmZamknij(){var m=document.getElementById("kmenu");if(m)m.remove();var b=document.getElementById("ubtn");if(b)b.setAttribute("aria-expanded","false")}
   function kmLista(){var L=[];try{if(typeof window.sideList==="function")L=window.sideList()}catch(e){}
-    if(!L||!L.length){try{var c=JSON.parse(localStorage.getItem("side.h")||"null");if(c&&c.l)L=c.l.map(function(x){return [x[0],String(x[1]).replace(/<span class="bd"[^>]*>[^<]*<\/span>/g,""),x[2]]})}catch(e){}}
+    if(!L||!L.length){try{var c=JSON.parse(localStorage.getItem("side.h")||"null");if(c&&c.l)L=c.l.map(function(x){return [x[0],String(x[1]).replace(/<span class="bd"([^>]*)>[^<]*<\/span>/g,function(_,a){var k=a.match(/data-licz="[^"]*"(?: data-lf="[^"]*")?/);return k?'<span class="bd" '+k[0]+' style="display:none"></span>':""}),x[2]]})}catch(e){}}
     if(!L||!L.length)L=[["uprof","Mój profil","#/profil"],["ufav","♥ Moje ulubione","#/ulubione"],["usteam","Gry ze Steam","#/steam"],["ukonto","Ustawienia konta","#/konto"],["ulogout","Wyloguj się",""]];
     return L}
   function kmOtworz(b){kmZamknij();zamknij();var dom=!!window.sideList,h=location.hash||"";

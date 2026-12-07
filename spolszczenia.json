@@ -4914,7 +4914,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/metal-gear-fd750453.webp",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
+    "status": "Gotowe",
     "prog": 100,
     "ver": "—",
     "author": "GrzybDev",
@@ -4923,9 +4923,10 @@
     "dodano": "2026-10-28",
     "opis": "Gra akcji ze skradaniem na NES-a. Solid Snake infiltruje bazę wroga.",
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    }
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-07"
+    },
+    "upd": "2026-12-07"
   },
   {
     "game": "Miami Vice The Game",
@@ -11765,7 +11766,7 @@
     "game": "METAL GEAR & METAL GEAR 2: Solid Snake",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
+    "status": "Gotowe",
     "prog": 100,
     "ver": "—",
     "author": "GrzybDev",
@@ -11773,9 +11774,13 @@
     "genre": "Akcja",
     "dodano": "2026-11-01",
     "img": "https://cdn.grypopolsku.pl/okladki/metal-gear-metal-gear-2-solid-snake-f0a0d2f0.webp",
-    "upd": "2026-11-01",
+    "upd": "2026-12-07",
     "opis": "Dwie pierwsze części serii Hideo Kojimy, które dały początek skradankom. Solid Snake samotnie przenika do wrogich baz i walczy z potężnymi maszynami Metal Gear.",
-    "steam": 2131680
+    "steam": 2131680,
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-07"
+    }
   },
   {
     "game": "Alisa",
@@ -19040,7 +19045,7 @@
     "platform": "PC",
     "type": "Napisy",
     "status": "W trakcie",
-    "prog": 55,
+    "prog": 56,
     "ver": "—",
     "author": "Grupa Baxa",
     "link": "https://bazaspolszczen.pl/games/humanitz/grupa-baxa",
@@ -19065,7 +19070,7 @@
     ],
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-11-29"
+      "dzien": "2026-12-07"
     }
   },
   {

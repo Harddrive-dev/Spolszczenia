@@ -26929,7 +26929,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "Piopal1",
     "link": "https://www.nexusmods.com/finalfantasy6pixelremaster/mods/168",
     "genre": "RPG",
@@ -26937,13 +26937,17 @@
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-vi-pixel-remaster-8ab0f125.webp",
     "opis": "Final Fantasy VI Pixel Remaster to odświeżona wersja klasycznego JRPG Square z 1994 roku, pierwotnie wydanego na SNES. Remaster ukazał się w 2022 roku na PC i urządzeniach mobilnych, a potem także na konsolach.",
     "steam": 1173820,
-    "upd": "2026-12-02",
+    "upd": "2026-12-04",
     "linki": [
       {
         "t": "GitHub",
         "u": "https://github.com/Piotr-Zylinski/final-fantasy-vi-pixel-remaster-spolszczenie-installer"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-07"
+    }
   },
   {
     "game": "Final Fantasy Pixel Remaster",
@@ -26951,20 +26955,24 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "Piopal1",
     "link": "https://www.nexusmods.com/finalfantasypixelremaster/mods/163",
     "genre": "RPG",
     "dodano": "2026-11-21",
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-pixel-remaster-f6f028e8.webp",
     "opis": "Final Fantasy Pixel Remaster to odświeżona wersja pierwszej części serii, wydanej przez Square w 1987 roku na NES. Remaster ukazał się w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach. To od niego zaczęła się kolekcja Pixel Remaster obejmująca części I–VI.",
-    "upd": "2026-11-21",
+    "upd": "2026-12-04",
     "linki": [
       {
         "t": "GitHub",
         "u": "https://github.com/Piotr-Zylinski/final-fantasy-i-pixel-remaster-spolszczenie-installer"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-07"
+    }
   },
   {
     "game": "Final Fantasy V Pixel Remaster",
@@ -27054,7 +27062,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "Piopal1",
     "link": "https://www.nexusmods.com/finalfantasy3pixelremaster/mods/103",
     "genre": "RPG",
@@ -27062,13 +27070,17 @@
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iii-pixel-remaster-34825ebb.webp",
     "opis": "Final Fantasy III Pixel Remaster to odświeżona wersja trzeciej części serii, wydanej przez Square w 1990 roku na Famicom. Oryginał ukazał się wtedy tylko w Japonii. Remaster wyszedł w 2021 roku na PC i urządzeniach mobilnych, a później także na konsolach. W odróżnieniu od trójwymiarowego remake'u z Nintendo DS opiera się na dwuwymiarowym oryginale.",
     "steam": 1173790,
-    "upd": "2026-11-22",
+    "upd": "2026-12-04",
     "linki": [
       {
         "t": "GitHub",
         "u": "https://github.com/Piotr-Zylinski/final-fantasy-iii-pixel-remaster-spolszczenie-installer"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-07"
+    }
   },
   {
     "game": "The Last Plague: Blight",

@@ -28494,5 +28494,20 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "First Touch Soccer 15",
+    "platform": "Android",
+    "type": "Dubbing + napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Grupa SMG",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5050",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/first-touch-soccer-15-8839812a.webp",
+    "opis": "First Touch Soccer 15 (znana również jako First Touch Soccer 2015 lub w skrócie FTS 15) to mobilna gra sportowa o tematyce piłki nożnej (sports / football simulation & management), stworzona i wydana przez brytyjskie studio First Touch Games (twórców serii Dream League Soccer oraz Score! Hero).",
+    "upd": "2026-12-08"
   }
 ]

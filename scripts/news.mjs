@@ -11,7 +11,7 @@ const SB="https://qbozpokxgtspwdxvbevv.supabase.co",KEY="sb_publishable_0StDDiTy
 const SITE="https://grypopolsku.pl",OUT=process.env.NEWS_OUT||"aktualnosci",SITEMAP=process.env.NEWS_SITEMAP||"sitemap.xml";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SLUG=/^[a-z0-9]+(-[a-z0-9]+)*$/;
-const CATS={"Premiera":"c-premiera","Nowe spolszczenie":"c-nowe","Aktualizacja":"c-akt","Podsumowanie":"c-pods","Strona":"c-strona","Ogłoszenie":"c-ogl"};
+const CATS={"Premiera":"c-premiera","Nowe spolszczenie":"c-nowe","Aktualizacja":"c-akt","Podsumowanie":"c-pods","Strona":"c-strona","Ogłoszenie":"c-ogl","Newsy":"c-newsy"};   // (8.12) Newsy = newsy z raportu (wątek Aktualności)
 
 let rows;
 if(process.env.NEWS_FILE){rows=JSON.parse(fs.readFileSync(process.env.NEWS_FILE,"utf8"))}

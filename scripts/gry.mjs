@@ -82,7 +82,7 @@ const hash=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;ret
 const BYGENRE={};for(const g of all){if(!g.game||!g.genre)continue;const sl=pslug(g);if(!sl)continue;(BYGENRE[g.genre]=BYGENRE[g.genre]||[]).push({s:sl,g})}
 // wpisy z Aktualności powiązane z grą (plik tworzy news.mjs)
 let POW={};try{POW=JSON.parse(fs.readFileSync(path.join(NEWS,"powiazania.json"),"utf8"))}catch(e){}
-const NCATS={"Premiera":"c-premiera","Nowe spolszczenie":"c-nowe","Aktualizacja":"c-akt","Podsumowanie":"c-pods","Strona":"c-strona","Ogłoszenie":"c-ogl"};
+const NCATS={"Premiera":"c-premiera","Nowe spolszczenie":"c-nowe","Aktualizacja":"c-akt","Podsumowanie":"c-pods","Strona":"c-strona","Ogłoszenie":"c-ogl","Newsy":"c-newsy"};
 const ALLG=[];for(const g of all){const sl=g.game&&pslug(g);if(sl)ALLG.push({s:sl,g})}
 // Ta sama gra na kilku platformach (osobne karty o tej samej nazwie, np. Manhunt 2 PC/PSP/PS2): przyciski platform obok ścieżki
 const nazwaGr=t=>String(t||"").replace(/[™®©]/g,"").replace(/\s+/g," ").trim().toLowerCase();

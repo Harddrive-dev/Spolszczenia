@@ -2379,7 +2379,7 @@ var ADD_TRYB=null;
 function plSlug(p){var a=String(p||"PC").split(",")[0].trim().split(/\s+/);return slug(a[a.length-1]||"pc")||"pc"}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-addtryb]");if(!b)return;ADD_TRYB=b.getAttribute("data-addtryb");var g=$("a_go");if(g)g.click()});
 // ====== AKTUALNOŚCI: wpisy (tylko administrator) ======
-var NCATS=["Ogłoszenie","Premiera","Nowe spolszczenie","Aktualizacja","Podsumowanie","Strona"],nEdit=null,nRows=[],nZPul=0;   // nZPul = id newsa otwartego do edycji z zakładki „Newsy” (8.12) – po zapisaniu / anulowaniu wracamy tam
+var NCATS=["Ogłoszenie","Newsy","Premiera","Nowe spolszczenie","Aktualizacja","Podsumowanie","Strona"],nEdit=null,nRows=[],nZPul=0;   // nZPul = id newsa otwartego do edycji z zakładki „Newsy” (8.12) – po zapisaniu / anulowaniu wracamy tam
 function nHead(){return VBACK+'<h2>Aktualności – wpisy</h2>'}
 function nFmt(t,e){return '<p class="msg'+(e?' err':'')+'">'+t+'</p>'}
 function renderNews(){

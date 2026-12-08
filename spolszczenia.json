@@ -201,8 +201,9 @@
     "steam": 379430,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+      "dzien": "2026-12-08"
+    },
+    "lore": "https://lorespeak.pl/games/kingdom-come-deliverance"
   },
   {
     "game": "Alice: Madness Returns",
@@ -28313,26 +28314,6 @@
     "upd": "2026-12-05"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Romancing SaGa 2: Revenge of the Seven",
     "platform": "PC",
     "type": "Napisy",
@@ -28361,6 +28342,53 @@
     "dodano": "2026-12-08",
     "img": "https://cdn.grypopolsku.pl/okladki/captain-tsubasa-ii-super-striker-6a7b7c96.webp",
     "opis": "Captain Tsubasa II: Super Striker (w Japonii wydane jako Captain Tsubasa Vol. II: Super Striker) to taktyczna gra sportowa z elementami RPG (Cinematic Soccer), stworzona i wydana przez firmę Tecmo na podstawie kultowej mangi i anime Kapitan Tsubasa (Kapitan Jastrząb). Produkcja zadebiutowała 20 lipca 1990 roku w Japonii na konsolę Famicom (NES). Choć oficjalnie nie ukazała się poza Japonią, zdobyła ogromną popularność na całym świecie – w tym w Polsce (m.in. za sprawą klonów konsoli NES, takich jak Pegasus) oraz dzięki licznym tłumaczeniom fanowskim.",
-    "upd": "2026-12-07"
+    "upd": "2026-12-07",
+    "genre": "Sportowa / wyścigi",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-08"
+    }
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "Captain Tsubasa II: Super Striker",
+    "platform": "Famicom",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-captain-tsubasa-2",
+    "yt": "https://www.youtube.com/watch?v=ZW1K3RWK5tw",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/captain-tsubasa-ii-super-striker-6a7b7c96.webp",
+    "opis": "Captain Tsubasa II: Super Striker (w Japonii wydane jako Captain Tsubasa Vol. II: Super Striker) to taktyczna gra sportowa z elementami RPG (Cinematic Soccer), stworzona i wydana przez firmę Tecmo na podstawie kultowej mangi i anime Kapitan Tsubasa (Kapitan Jastrząb). Produkcja zadebiutowała 20 lipca 1990 roku w Japonii na konsolę Famicom (NES). Choć oficjalnie nie ukazała się poza Japonią, zdobyła ogromną popularność na całym świecie – w tym w Polsce (m.in. za sprawą klonów konsoli NES, takich jak Pegasus) oraz dzięki licznym tłumaczeniom fanowskim.",
+    "upd": "2026-12-07",
+    "id": "captain-tsubasa-ii-super-striker-famicom",
+    "osobna": true,
+    "genre": "Sportowa / wyścigi",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-08"
+    }
   }
 ]

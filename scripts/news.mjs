@@ -32,7 +32,7 @@ const MONTHS=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","s
 function parts(iso){const d=new Date(iso);const f=new Intl.DateTimeFormat("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d);const g=t=>+f.find(x=>x.type===t).value;return{d:g("day"),m:g("month"),y:g("year")}}
 // (8.12) lektor AI do wpisu: aktualnosci-lektor.json { "<slug>": {plik, czas (s)} } – plik MP3 na R2 (do-r2/aktualnosci/audio/), odtwarzacz z prędkością
 const LEKTOR=(()=>{try{return JSON.parse(fs.readFileSync(process.env.NEWS_LEKTOR||"aktualnosci-lektor.json","utf8"))}catch(e){return {}}})();
-const LEK_V=[0.5,0.75,1,1.25,1.5];
+const LEK_V=[1,1.25,1.5];   // (8.12) wolniejsze usunięte – źle brzmiały
 const mmss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
 const lekHtml=a=>!a||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z0-9-]+\.mp3$/.test(a.plik)?"":
   '<div class="lek" id="lek"><button type="button" class="lek-p" aria-label="Posłuchaj wpisu"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>'+
@@ -41,7 +41,7 @@ const lekHtml=a=>!a||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z
   '</div><div class="lek-d"><div class="lek-s" role="group" aria-label="Prędkość czytania">'+LEK_V.map(v=>'<button type="button" data-v="'+v+'"'+(v===1?' class="on"':'')+'>'+String(v).replace(".",",")+'×</button>').join("")+'</div></div>'+
   '<audio preload="none" src="'+esc(a.plik)+'"></audio></div>'+
   '<script>(function(){var b=document.getElementById("lek");if(!b)return;var au=b.querySelector("audio"),p=b.querySelector(".lek-p"),f=b.querySelector(".lek-f"),n=b.querySelector(".lek-n"),bar=b.querySelector(".lek-bar"),sb=b.querySelectorAll(".lek-s button"),v=1;'+
-  'try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(e){}'+
+  'try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(e){}if(['+LEK_V.join(",")+'].indexOf(v)<0)v=1;'+
   'function zaz(){for(var i=0;i<sb.length;i++)sb[i].classList.toggle("on",parseFloat(sb[i].getAttribute("data-v"))===v)}zaz();'+
   'function t(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}'+
   'p.onclick=function(){if(au.paused){au.playbackRate=v;au.play()}else au.pause()};'+

@@ -9858,11 +9858,18 @@
     "lore": "https://lorespeak.pl/games/red-dead-redemption-2",
     "dodano": "2026-10-29",
     "upd": "2026-10-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/red-dead-redemption-2-076e8737.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/red-dead-redemption-2-8fcdefe0.webp",
     "genre": "Akcja",
     "opis": "Western w otwartym świecie od Rockstar Games z 2018 roku. Opowiada historię Arthura Morgana i gangu Van der Lindego, który ucieka przed prawem u schyłku Dzikiego Zachodu.",
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 1174180
+    "steam": 1174180,
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 0,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-08"
+    }
   },
   {
     "game": "Wolfenstein: The Old Blood",

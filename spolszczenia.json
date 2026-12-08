@@ -28420,5 +28420,24 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Prince of Persia: The Forgotten Sands",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "link": "https://mega.nz/file/fY9iDB7Q#X0lJbKLZUQYdS9i0TZNRZrkRQc37J5DdMkiNGidVd-g",
+    "lore": "https://lorespeak.pl/games/prince-of-persia-the-forgotten-sands",
+    "genre": "Akcja",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-the-forgotten-sands-2933cb71.webp",
+    "opis": "Prince of Persia: The Forgotten Sands (w Polsce wydana jako Prince of Persia: Zapomniane Piaski) to przygodowa gra akcji z elementami platformowymi (action-adventure / platformer), stworzona i wydana przez firmę Ubisoft (główna wersja powstała w studiu Ubisoft Montreal). Produkcja zadebiutowała 18 maja 2010 roku w Ameryce Północnej oraz 20 maja 2010 roku w Europie na konsole PlayStation 3, Xbox 360, Wii, PSP oraz Nintendo DS, a na początku czerwca 2010 roku trafiła także na PC. Gra fabularnie wypełnia siedmioletnią lukę pomiędzy Piaskami Czasu (The Sands of Time) a Duszą Wojownika (Warrior Within).",
+    "steam": 33320,
+    "upd": "2026-12-08",
+    "id": "prince-of-persia-the-forgotten-sands-pc",
+    "osobna": true
   }
 ]

@@ -601,7 +601,7 @@ html{-webkit-tap-highlight-color:transparent}
 #ocview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 #rankview{max-width:780px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 /* Pulpit admina (2.12) */
-#pulview{max-width:1240px;margin:6px auto 40px}
+#pulview,#nzview{max-width:1240px;margin:6px auto 40px}
 .puhd{text-align:center;margin:4px 0 18px}.puhd small{color:var(--muted)}.puhd h2{margin:0;font-size:28px}.puhd p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .pukpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .puk{position:relative;display:block;border:1px solid var(--c);border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--surface)),var(--surface) 60%);color:var(--text);text-decoration:none;overflow:hidden;transition:transform .15s,box-shadow .15s}
@@ -621,7 +621,28 @@ a.puk:hover,a.puk:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px
 .puhg i{height:18px;border-radius:4px;background:var(--accent);cursor:default}.puhg i:hover,.puhg i:focus-visible{outline:2px solid var(--text);outline-offset:-1px}.puhg i.teraz{outline:2px solid var(--ok);outline-offset:-1px}
 .pubar{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}.pubar span{color:var(--muted)}.pubar b.t{color:#7ccf98}.puhz{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}.puhz b{color:var(--ok)}.puhz b.t{color:#ff8a8a}
 .purow3{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:14px;margin-top:14px;align-items:start}
-.pucard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.pucard h3{margin:14px 0 10px;font-size:16px}.pucard h3:first-child{margin-top:0}
+.pucard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+/* (8.12) Pulpit → zakładka „Newsy” (#/newsy) */
+.pnwbar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:14px}.pnwbar a{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}.pnwbar a:hover{text-decoration:underline}
+.pnw{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--text) 3%,transparent)}.pnw+.pnw{margin-top:12px}.pnw.plan{border-style:dashed;border-color:color-mix(in srgb,#7cc4ff 60%,var(--line))}
+.pnw-img{width:210px;aspect-ratio:3/2;border-radius:10px;object-fit:cover;display:block}.pnw-bi{display:grid;place-items:center;font-size:40px;background:color-mix(in srgb,var(--text) 6%,transparent)}
+.pnw-tg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;font-weight:700}.pnw-tg span{padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.pnw-tg .oc{border-color:#ff8a4c;color:#ffb07a}.pnw-tg .ka{border-color:#7ccf98;color:#9fe0b4}.pnw-tg .pl{border-color:#7cc4ff;color:#a8d8ff;background:color-mix(in srgb,#7cc4ff 12%,transparent)}.pnw-tg .pt{border-color:#f2c14e;color:#f2c14e}.pnw-tg .ct{border-color:var(--accent);color:var(--accent)}
+.pnw-t{font-weight:800;font-size:17px;line-height:1.3;margin:8px 0 4px}.pnw-t a{color:var(--text);text-decoration:none}.pnw-t a:hover{color:var(--accent)}
+.pnw-l{color:var(--muted);font-size:14px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pnw-m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 10px;font-size:12.5px;color:var(--muted)}
+.pnw-m .au{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border:1px solid var(--line);border-radius:99px;color:var(--text);font-weight:600;cursor:pointer;background:none;font:inherit;font-size:12.5px;transition:border-color .15s,transform .15s}.pnw-m .au:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pnw-m .au i{width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#1b1212;font-style:normal;font-size:10px}
+.pnw-b{display:flex;gap:8px;flex-wrap:wrap}.pnw-b button{font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pnw-b button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--accent)}.pnw-b button:disabled{opacity:.5;cursor:wait}.pnw-b button.on{border-color:#7cc4ff}
+.pnw-b .ok{background:var(--accent);border-color:var(--accent);color:#1b1212}.pnw-b .ok:hover:not(:disabled){box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent)}.pnw-b .no{color:#ff9a9a}.pnw-b .no:hover:not(:disabled){border-color:#ff8a8a}
+.pnw-h{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;padding:8px;border-radius:10px;background:color-mix(in srgb,#7cc4ff 8%,transparent);border:1px solid color-mix(in srgb,#7cc4ff 35%,var(--line))}.pnw-h small{width:100%;color:var(--muted);font-size:12px}
+.pnw-h button{font:inherit;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid color-mix(in srgb,#7cc4ff 50%,var(--line));background:transparent;color:#a8d8ff;cursor:pointer;transition:background .15s,transform .15s}.pnw-h button:hover{background:color-mix(in srgb,#7cc4ff 15%,transparent);transform:translateY(-1px)}
+.pnw-in{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.pnw-in input{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.pnw-i{margin:0 0 12px;padding:8px 12px;border-radius:10px;font-size:13.5px;background:color-mix(in srgb,#7ccf98 12%,transparent);border:1px solid color-mix(in srgb,#7ccf98 45%,var(--line))}.pnw-i.err{background:color-mix(in srgb,#ff8a8a 12%,transparent);border-color:color-mix(in srgb,#ff8a8a 45%,var(--line))}
+.pnw-e{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+@media(max-width:600px){.pnw{grid-template-columns:1fr;gap:10px;padding:12px}.pnw-img{width:100%;aspect-ratio:16/9}.pnw-b{display:grid;grid-template-columns:1fr 1fr}.pnw-b button{padding:10px 8px}.pnwbar a{margin-left:0}}
+.pucard h3{margin:14px 0 10px;font-size:16px}.pucard h3:first-child{margin-top:0}
 .pukm{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:var(--text);font-size:13.5px;transition:border-color .15s,transform .15s}
 .pukm:hover,.pukm:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:0}.pukm b{display:block}.pukm small{display:block;color:var(--muted)}.pukm span{display:block;margin-top:2px;overflow-wrap:anywhere}
 .putabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.putabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
@@ -821,7 +842,7 @@ button.pfgra0:hover,button.pfgra0:focus-visible{color:var(--accent)}
 .puszw{margin-top:10px;padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .puszw h4{margin:0 0 10px;font-size:17px}.puszw h4 a{color:var(--text);text-decoration:none}.puszw h4 a:hover{color:var(--accent)}.puszw h4 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
 /* (4.12) widoki konta bez „← Wróć do katalogu” (jest „Katalog gier” w pasku u góry); dotyczy też zapamiętanych kopii widoków */
-#favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback{display:none}
+#favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback,#nzview .vback{display:none}
 /* (4.12) „Moje gry ze Steam”: karty jak w „Moich ulubionych” + serduszko (puste = dodaj do ulubionych, pełne = jest w ulubionych) */
 #steamview .ncard{background:var(--bg);height:100%;box-sizing:border-box;padding-right:34px}
 #steamview .ncard .ntxt b,#steamview .ncard small,#steamview .ncard .nev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1180,7 +1201,7 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-]{background:var(--accent)}
     <a class="btn" id="openForm" href="/#/dodaj">Dodaj spolszczenie</a>
     <a class="btn dc" href="https://discord.gg/jdvGKAy3v" target="_blank" rel="noopener" title="Dołącz do serwera GryPoPolsku.pl na Discordzie"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
   </div><script>(function(){var h=location.hash,v=/^#\/glosowanie/.test(h),d=/^#\/dodaj/.test(h);if(!v&&!d)return;document.getElementById("navKat").classList.remove("navkat");document.getElementById(v?"navVote":"openForm").classList.add("navkat","on")})()</script>
-  <div class="hright"><div class="uchip" id="uchip" style="display:none"><span class="hicons" id="hicons"></span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav" id="uav"></span><span class="unm" id="unm"></span><span class="ulv hv" id="ulv" style="display:none"></span><span class="bn" id="ubn" data-licz="ubn" style="display:none"></span></button><button class="sbtn" id="steambtn" type="button" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.98 0C5.67 0 .5 4.86.02 11.04l6.43 2.66a3.4 3.4 0 0 1 1.92-.59l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91.01.16a3.4 3.4 0 0 1-6.73.66L.33 15.6A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 1 1-1.45 3.45zm11.4-9.28a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg><span class="st" id="steamlbl"></span><span class="sn" id="steamn" data-licz="steam" data-lf="all" style="display:none"></span><span class="snew" id="steamu" data-licz="steamun" style="display:none"></span></button><div class="stip" id="steamtip" style="display:none" role="dialog" aria-label="Nowość: Twoje gry ze Steam"><b>Nowość: Twoje gry ze Steam</b>Połącz konto Steam, a pokażemy, które z Twoich gier mają polską wersję.<div class="r"><button type="button" class="y" id="steamtipgo">Połącz Steam</button><button type="button" class="n" id="steamtipno">Nie teraz</button></div></div><div class="umenu" id="umenu"><button class="btn" id="uprof" type="button" style="margin-bottom:6px"><i class=ik-user></i> Mój profil<span class="bd" id="upbd" data-licz="pow" style="display:none"></span></button><button class="btn" id="umsg" type="button" style="margin-bottom:6px"><i class=ik-mail></i> Wiadomości<span class="bd" id="umsgbd" data-licz="msg" style="display:none"></span></button><button class="btn" id="uznaj" type="button" style="margin-bottom:6px"><i class=ik-users></i> Znajomi<span class="bd" id="uznbd" data-licz="znaj" style="display:none"></span></button><button class="btn" id="ufav" type="button" style="display:none;margin-bottom:6px">♥ Moje ulubione</button><button class="btn" id="usteam" type="button" style="display:none;margin-bottom:6px"></button><button class="btn" id="umodt" type="button" style="display:none;margin-bottom:6px"><i class=ik-chart></i> <span id="umodn">Pulpit</span><span class="bd" id="ubd2" data-licz="sub" style="display:none"></span></button><div class="umgrp" id="umgrp" style="display:none!important"><button class="btn" id="uadd" type="button" style="display:none;margin-bottom:6px"><i class=ik-plus></i> Dodaj spolszczenie</button><button class="btn" id="umod" type="button" style="display:none;margin-bottom:6px"><i class=ik-inbox></i> Zgłoszenia<span class="bd" id="ubd" data-licz="sub" style="display:none"></span></button><button class="btn" id="utaw" type="button" style="display:none;margin-bottom:6px">🍺 Zgłoszenia z Tawerny</button><button class="btn" id="unews" type="button" style="display:none;margin-bottom:6px"><i class=ik-news></i> Aktualności (wpisy)</button><button class="btn" id="umods" type="button" style="display:none;margin-bottom:6px"><i class=ik-users></i> Moderatorzy</button><button class="btn" id="upul" type="button" style="display:none;margin-bottom:6px"><i class=ik-chart></i> Pulpit</button></div><button class="btn" id="ukonto" type="button" style="margin-bottom:6px"><i class=ik-gear></i> Ustawienia konta</button><button class="btn" id="ulogout" type="button">Wyloguj się</button></div></div>
+  <div class="hright"><div class="uchip" id="uchip" style="display:none"><span class="hicons" id="hicons"></span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav" id="uav"></span><span class="unm" id="unm"></span><span class="ulv hv" id="ulv" style="display:none"></span><span class="bn" id="ubn" data-licz="ubn" style="display:none"></span></button><button class="sbtn" id="steambtn" type="button" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.98 0C5.67 0 .5 4.86.02 11.04l6.43 2.66a3.4 3.4 0 0 1 1.92-.59l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91.01.16a3.4 3.4 0 0 1-6.73.66L.33 15.6A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 1 1-1.45 3.45zm11.4-9.28a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg><span class="st" id="steamlbl"></span><span class="sn" id="steamn" data-licz="steam" data-lf="all" style="display:none"></span><span class="snew" id="steamu" data-licz="steamun" style="display:none"></span></button><div class="stip" id="steamtip" style="display:none" role="dialog" aria-label="Nowość: Twoje gry ze Steam"><b>Nowość: Twoje gry ze Steam</b>Połącz konto Steam, a pokażemy, które z Twoich gier mają polską wersję.<div class="r"><button type="button" class="y" id="steamtipgo">Połącz Steam</button><button type="button" class="n" id="steamtipno">Nie teraz</button></div></div><div class="umenu" id="umenu"><button class="btn" id="uprof" type="button" style="margin-bottom:6px"><i class=ik-user></i> Mój profil<span class="bd" id="upbd" data-licz="pow" style="display:none"></span></button><button class="btn" id="umsg" type="button" style="margin-bottom:6px"><i class=ik-mail></i> Wiadomości<span class="bd" id="umsgbd" data-licz="msg" style="display:none"></span></button><button class="btn" id="uznaj" type="button" style="margin-bottom:6px"><i class=ik-users></i> Znajomi<span class="bd" id="uznbd" data-licz="znaj" style="display:none"></span></button><button class="btn" id="ufav" type="button" style="display:none;margin-bottom:6px">♥ Moje ulubione</button><button class="btn" id="usteam" type="button" style="display:none;margin-bottom:6px"></button><button class="btn" id="umodt" type="button" style="display:none;margin-bottom:6px"><i class=ik-chart></i> <span id="umodn">Pulpit</span><span class="bd" id="ubd2" data-licz="pul" style="display:none"></span></button><div class="umgrp" id="umgrp" style="display:none!important"><button class="btn" id="uadd" type="button" style="display:none;margin-bottom:6px"><i class=ik-plus></i> Dodaj spolszczenie</button><button class="btn" id="umod" type="button" style="display:none;margin-bottom:6px"><i class=ik-inbox></i> Zgłoszenia<span class="bd" id="ubd" data-licz="sub" style="display:none"></span></button><button class="btn" id="utaw" type="button" style="display:none;margin-bottom:6px">🍺 Zgłoszenia z Tawerny</button><button class="btn" id="unews" type="button" style="display:none;margin-bottom:6px"><i class=ik-news></i> Aktualności (wpisy)</button><button class="btn" id="umods" type="button" style="display:none;margin-bottom:6px"><i class=ik-users></i> Moderatorzy</button><button class="btn" id="upul" type="button" style="display:none;margin-bottom:6px"><i class=ik-chart></i> Pulpit</button></div><button class="btn" id="ukonto" type="button" style="margin-bottom:6px"><i class=ik-gear></i> Ustawienia konta</button><button class="btn" id="ulogout" type="button">Wyloguj się</button></div></div>
 <div class="themes" role="group" aria-label="Motyw strony">
   <button type="button" class="tb" data-t="light" aria-label="Motyw jasny" title="Jasny"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c97a00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#f5b83d"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
   <button type="button" class="tb" data-t="dark" aria-label="Motyw ciemny (brązowy)" title="Ciemny"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="#d9b88a"/></svg></button>
@@ -1207,7 +1228,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
 <div id="steamview" style="display:none" aria-live="polite"></div>
 <div id="ocview" style="display:none"></div>
 <div id="rankview" style="display:none"></div>
-<div id="pulview" style="display:none"></div>
+<div id="pulview" style="display:none"></div><div id="nzview" style="display:none"></div>
 <div id="nwview" style="display:none"></div>
 <div id="favview" style="display:none"></div>
 <div id="kontoview" style="display:none"></div>
@@ -1992,7 +2013,7 @@ function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");if(u)rejZ();c.style.d
   if(typeof FAV!=="undefined"&&FAV)favLoad();
   if(!u){$("ulv").style.display="none";MYLV=null;avFor=null;try{if(!authTok()){localStorage.removeItem("prof.d");snapClear()}}catch(e){}if(typeof POWN!=="undefined"){POWN=0;MSGN=0;powUI()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key){PRF.data=null;PRF.hist=null;renderProf()}PROF={ok:null,row:null,u:null};NICKASKED=false;$("fz").style.display="none";$("fz").value="";$("unm").textContent="Zaloguj się";box.innerHTML=USER_ICON;$("umenu").className="umenu";if(typeof steamUI==="function")steamUI();return}
   if(PROF.u!==u.id)loadProfile();
-  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()?"":"none";$("umodn").textContent=isAdmin()?"Pulpit":"Moderacja";modBar();
+  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}if(typeof onNz!=="undefined"&&onNz){renderNz();nzLaduj()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()?"":"none";$("umodn").textContent=isAdmin()?"Pulpit":"Moderacja";modBar();
   var n=nick()||"Użytkownik",av=myAvatar()||"";
   $("unm").textContent=n;var im0=box.querySelector("img");
   if(/^https:\/\//i.test(av)&&im0&&im0.getAttribute("src")===av&&box.childNodes.length===1){}
@@ -2105,7 +2126,7 @@ function loginFromLink(){var q=location.search;if(!/[?&]zaloguj=1(&|$)/.test(q))
   var tm=q.match(/[?&]tryb=(reg|forgot)/);
   if(tm&&tm[1]==="forgot")openModal(forgotHtml());else openModal(loginHtml(tm&&tm[1]==="reg"?"reg":undefined))}
 // ====== NARZĘDZIA MODERATORA (dawny plik moderacja.js, teraz wbudowane w index.html) ======
-var modLoaded=false,subCnt=0;
+var modLoaded=false,subCnt=0,nwdCnt=0;   // (8.12) nwdCnt = szkice newsów czekające na admina (Pulpit)
 // Liczniki przy nicku zapamiętane w przeglądarce (tak jak „Moje gry Steam” i poziom) – czerwona liczba pokazuje się od razu, w tle sprawdzamy zmiany
 function hdrC(k,v){var u=me();if(!u)return 0;try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");if(!c||c.u!==u.id)c={u:u.id};if(v===undefined)return +c[k]||0;c[k]=v;localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}return 0}
 // (6.12) LICZBY NA STRONIE – jedno źródło. Każde miejsce z liczbą ma atrybut data-licz="<klucz>":
@@ -2123,15 +2144,18 @@ function liczSpan(k,v,kl,f){return '<span class="'+kl+'" data-licz="'+k+'"'+(f?'
 window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj; // też dla licznik.js (kółko przy Tawernie) i powiad.js (menu konta na telefonie)
 async function loadSubCount(){
   if(!CM||!isMod()){subCnt=0;showSubCount();return}
-  if(!subCnt){subCnt=hdrC("sub");showSubCount()}
-  try{var r=await sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new");if(!r.error&&typeof r.count==="number"){subCnt=r.count;hdrC("sub",subCnt)}}catch(e){}
+  if(!subCnt){subCnt=hdrC("sub");if(isAdmin())nwdCnt=hdrC("nwd");showSubCount()}
+  try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new")];
+    if(isAdmin())q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));   // (8.12) szkice newsów do zatwierdzenia
+    var a=await Promise.all(q),r=a[0];if(!r.error&&typeof r.count==="number"){subCnt=r.count;hdrC("sub",subCnt)}
+    if(a[1]&&!a[1].error&&typeof a[1].count==="number"){nwdCnt=a[1].count;hdrC("nwd",nwdCnt)}else if(!isAdmin())nwdCnt=0}catch(e){}
   showSubCount()}
 function favCacheUn(){var u=me();if(!u)return 0;try{var c=JSON.parse(localStorage.getItem("fav.c")||"null");return c&&c.u===u.id?+c.un||0:0}catch(e){return 0}}
-function showSubCount(){var on=isMod()&&subCnt>0;
-  liczUstaw("sub",on?subCnt:0);modBar();
+function showSubCount(){var on=isMod()&&subCnt>0,nwd=isAdmin()?nwdCnt:0;
+  liczUstaw("sub",on?subCnt:0);liczUstaw("pul",isMod()?(on?subCnt:0)+nwd:0);liczUstaw("nwd",nwd);modBar();if(typeof onPul!=="undefined"&&onPul&&PUL.baza)renderPul();   // (8.12) „Pulpit” w menu = zgłoszenia + szkice newsów
   // Odznaka przy nicku = nowe zgłoszenia (moderator) + nowości w ulubionych grach
   // (3.12) powiadomienia i wiadomości mają własne przyciski 🔔 ✉️ obok nicku
-  var fu=(typeof FAV!=="undefined"&&FAV&&FAV.ok&&me())?favUnread().length:favCacheUn(),tot=(on?subCnt:0)+fu;
+  var fu=(typeof FAV!=="undefined"&&FAV&&FAV.ok&&me())?favUnread().length:favCacheUn(),tot=(on?subCnt:0)+nwd+fu;
   liczUstaw("ubn",tot);
   // (6.12) 🔔 ✉️ – wstawiane tylko raz (po zalogowaniu / wylogowaniu); liczby zmienia liczUstaw (data-licz), opisy – na miejscu.
   // Wcześniej porównanie innerHTML z gotowym tekstem nigdy się nie zgadzało i przyciski były podmieniane kilkadziesiąt razy w kilka sekund.
@@ -2355,7 +2379,7 @@ var ADD_TRYB=null;
 function plSlug(p){var a=String(p||"PC").split(",")[0].trim().split(/\s+/);return slug(a[a.length-1]||"pc")||"pc"}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-addtryb]");if(!b)return;ADD_TRYB=b.getAttribute("data-addtryb");var g=$("a_go");if(g)g.click()});
 // ====== AKTUALNOŚCI: wpisy (tylko administrator) ======
-var NCATS=["Ogłoszenie","Premiera","Nowe spolszczenie","Aktualizacja","Podsumowanie","Strona"],nEdit=null,nRows=[];
+var NCATS=["Ogłoszenie","Premiera","Nowe spolszczenie","Aktualizacja","Podsumowanie","Strona"],nEdit=null,nRows=[],nZPul=0;   // nZPul = id newsa otwartego do edycji z zakładki „Newsy” (8.12) – po zapisaniu / anulowaniu wracamy tam
 function nHead(){return VBACK+'<h2>Aktualności – wpisy</h2>'}
 function nFmt(t,e){return '<p class="msg'+(e?' err':'')+'">'+t+'</p>'}
 function renderNews(){
@@ -2396,7 +2420,7 @@ function nFormHtml(x){var isNew=!x.id;
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t||!onNews)return;
   try{
   if(t.id==="nw_new"){nEdit={};renderNews();return}
-  if(t.id==="nw_cancel"){nEdit=null;nDraftClear();renderNews();return}
+  if(t.id==="nw_cancel"){var zc=nZPul&&nEdit&&nEdit.id===nZPul;nZPul=0;nEdit=null;nDraftClear();if(zc){goView(NZHASH);return}renderNews();return}
   if(t.getAttribute("data-nedit")){var r=await sb.from("news").select("*").eq("id",t.getAttribute("data-nedit")).single();if(r.error)return alert("Błąd: "+plMsg(r.error.message));nEdit=r.data;renderNews();return}
   if(t.getAttribute("data-ndel")){if(!confirm("Usunąć ten wpis razem z jego stroną? Komentarze pod wpisem też znikną z widoku."))return;
     var d=await sb.from("news").delete().eq("id",t.getAttribute("data-ndel")).select("id");if(d.error||!d.data||!d.data.length)alert("Nie udało się usunąć: "+(d.error?plMsg(d.error.message):"brak uprawnień"));else odswiezStrone();openNewsList();return}
@@ -2416,6 +2440,8 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
     busy(t,0);
     if(w.error)return fail(/duplicate|unique/i.test(w.error.message)?"Wpis z takim adresem już istnieje. Zmień adres strony.":/image/i.test(w.error.message)?"Brakuje kolumny na obraz w artykule. Uruchom w Supabase plik aktualnosci-obraz.sql.":"Nie udało się zapisać: "+plMsg(w.error.message));
     if(!w.data||!w.data.length)return fail("Zapis się nie powiódł (brak uprawnień administratora).");
+    var zp=nZPul&&nEdit&&nEdit.id===nZPul;nZPul=0;
+    if(zp){nEdit=null;nDraftClear();if(row.published)odswiezStrone();NZ.info={t:row.published?"✅ Zapisano i opublikowano „"+title+"” – strona i Discord za ok. 3 min.":"✏️ Zapisano zmiany w „"+title+"”.",at:Date.now()};goView(NZHASH);return}
     nEdit=null;nDraftClear();odswiezStrone();await openNewsList();$("newsview").insertAdjacentHTML("afterbegin",'<p class="msg" style="color:var(--ok)">Zapisano. Strona wpisu pojawi się w ciągu ok. 3 minut.</p>')}
   }catch(er){alert("Błąd: "+((er&&er.message)||er))}});
 document.addEventListener("input",function(e){if(!e.target||e.target.id!=="nw_title")return;var sl=$("nw_slug");if(sl&&!sl.getAttribute("data-man")&&!(nEdit&&nEdit.id))sl.value=slug(e.target.value).slice(0,90)});
@@ -2975,7 +3001,7 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__vs&&/class="spn"/.test(h))return; /* (5.12) na ekranie jest zapamiętany widok – nie podmieniamy go na kręciołek */if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","nz.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -3333,8 +3359,8 @@ window.sideList=sideList; // (5.12) też dla menu konta na telefonie (powiad.js)
 // Liczby (data-licz) są poprawiane w panelu od razu przez liczUstaw – tu panel zwykle wychodzi taki sam i nie jest przerysowywany.
 (function(){var um=document.getElementById("umenu");if(!um||!window.MutationObserver)return;var t=0;
   new MutationObserver(function(){if(t)return;t=requestAnimationFrame(function(){t=0;if($("pfsideg")&&typeof sideUI==="function")sideUI()})}).observe(um,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["style"]})})();
-function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)wz.remove()}else setTimeout(wmZnUI,0);var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
-  var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,u=me(),show=!!(v&&CM&&(u||authWait())&&own&&(!u||!(onSubs||onMods||onNews)||isMod()));
+function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)wz.remove()}else setTimeout(wmZnUI,0);var n=$("pfsideg"),v=onProf?$("profview"):onFav?$("favview"):onSteam?$("steamview"):onKonto?$("kontoview"):onPul?$("pulview"):onNz?$("nzview"):onSubs?$("subview"):onMods?$("modsview"):onNews?$("newsview"):null;
+  var own=onProf?(PRF.data?!!PRF.data.wlasny:!PRF.key):true,u=me(),show=!!(v&&CM&&(u||authWait())&&own&&(!u||!(onSubs||onMods||onNews||onNz)||isMod()));
   if(!show){if(n)n.style.display="none";return}
   if(!n){n=document.createElement("nav");n.id="pfsideg";n.setAttribute("aria-label","Menu konta")}
   if(n.nextElementSibling!==v)v.parentNode.insertBefore(n,v);
@@ -3351,7 +3377,7 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   if(n.style.display==="none")n.style.display=""; // (5.12) panel ukryty na innej stronie (np. głównej) – wcześniej pokazywało go dopiero czyszczenie stylu, którego już nie robimy
   var r=v.getBoundingClientRect();
   if(r.left>=236){if(n.className!=="pfside wide"){n.style.cssText="";n.className="pfside wide"}var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
-    if(mb&&mb.offsetParent&&(onPul||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top);
+    if(mb&&mb.offsetParent&&(onPul||onNz||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top);
     n.style.left=Math.round(r.left-226-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
   else{if(n.className!=="pfside"){n.style.cssText="";n.className="pfside"}var mw=getComputedStyle(v).maxWidth;if(n.style.maxWidth!==mw)n.style.maxWidth=mw;if(n.style.marginLeft!=="auto"){n.style.marginLeft="auto";n.style.marginRight="auto"}
     var ak=n.querySelector(".pfsb.on");if(ak&&(ak.offsetLeft<n.scrollLeft||ak.offsetLeft+ak.offsetWidth>n.scrollLeft+n.clientWidth))n.scrollLeft=Math.max(0,ak.offsetLeft-12)}}   // (5.12) na telefonie podświetlona pozycja zawsze widoczna w rządku
@@ -4029,12 +4055,13 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
   if(!me()||((roleLoaded||!zp)&&!isAdmin())){v.innerHTML=hd+'<p class="msg">Pulpit jest tylko dla administratora.</p>';v._h=null;return}
   if(!PUL.baza&&!PUL.err){v._h=null;v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Wczytuję statystyki…</p>';return}
   var B=PUL.baza||{konta:0,konta_dni:{},wpisy:0,wpisy_dni:{},zgloszenia:0,zgloszenia_tawerna:0},D=pulDni(),o=D.d,ym=pulDzien(Date.now()).slice(0,7),GD=pulGryDni(),dzis=pulDzien(Date.now());
-  var razem=0;Object.keys(o).forEach(function(k){razem+=o[k]});var PD=(PUL.pob&&PUL.pob.dni)||{},pobRazem=0;Object.keys(PD).forEach(function(k){pobRazem+=+PD[k]||0});var tyg7=pulSuma(o,pulDzien(Date.now()-7*864e5),pulDzien(Date.now()-864e5))/7;
+  var razem=0,ND=isAdmin()||zp?nwdN():0;   // (8.12) szkice newsów (zakładka „Newsy”)
+  Object.keys(o).forEach(function(k){razem+=o[k]});var PD=(PUL.pob&&PUL.pob.dni)||{},pobRazem=0;Object.keys(PD).forEach(function(k){pobRazem+=+PD[k]||0});var tyg7=pulSuma(o,pulDzien(Date.now()-7*864e5),pulDzien(Date.now()-864e5))/7;
   var K=[["#c99bff","<i class=ik-pad></i>",pulN(items.length),"Gier w katalogu","dziś +"+(+GD[dzis]||0)+" · ↑ +"+pulMies(GD,ym)+" w tym miesiącu",pulOst(GD,14),"/#katalog"],
     ["#7cc4ff","<i class=ik-eye></i>",pulN(razem),"Odwiedzin (od 23 paź)","dziś "+pulN(o[dzis]||0)+" · ↑ +"+pulN(pulMies(o,ym))+" w tym miesiącu",pulOst(o,14),null],
     ["#7ccf98","⬇",pulN(pobRazem),"Kliknięć „Pobierz”","dziś +"+pulN(+PD[dzis]||0)+" · ↑ +"+pulN(pulMies(PD,ym))+" w tym miesiącu",pulOst(PD,14),null],
     ["#f2c14e","<i class=ik-chat></i>",pulN(B.wpisy),"Wpisów i odpowiedzi","dziś +"+(+(B.wpisy_dni||{})[dzis]||0)+" · ↑ +"+pulMies(B.wpisy_dni,ym)+" w tym miesiącu",pulOst(B.wpisy_dni,14),"/tawerna/"],
-    ["#ff8a8a","<i class=ik-inbox></i>",pulN((+B.zgloszenia||0)+(+B.zgloszenia_tawerna||0)),"Do załatwienia",(+B.zgloszenia||0)+" zgłoszeń · "+(+B.zgloszenia_tawerna||0)+" z Tawerny",null,(+B.zgloszenia?SHASH:"/tawerna/?widok=zgloszenia")],
+    ["#ff8a8a","<i class=ik-inbox></i>",pulN((+B.zgloszenia||0)+(+B.zgloszenia_tawerna||0)+ND),"Do załatwienia",(+B.zgloszenia||0)+" zgłoszeń · "+(+B.zgloszenia_tawerna||0)+" z Tawerny"+(ND?" · "+ND+" "+pnwOdm(ND):""),null,(+B.zgloszenia?SHASH:ND&&!+B.zgloszenia_tawerna?NZHASH:"/tawerna/?widok=zgloszenia")],
     ["#7cc4ff","<i class=ik-user></i>",pulN(B.konta),"Kont","dziś +"+(+(B.konta_dni||{})[dzis]||0)+" · ↑ +"+pulMies(B.konta_dni,ym)+" w tym miesiącu",pulOst(B.konta_dni,14),null]];
   var h=hd+(PUL.err?'<p class="msg err">Nie wszystko się wczytało: '+esc(PUL.err)+'</p>':'')+'<div class="pukpi">'+K.map(function(k){return '<'+(k[6]?'a href="'+esc(k[6])+'"':'div')+' class="puk" style="--c:'+k[0]+'">'+(k[5]?pulSpark(k[5],k[0]):'')+'<span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></'+(k[6]?'a':'div')+'>'}).join("")+'</div>';
   // (2.12) zachęta do konta w „Bezpieczeństwie pliku” – ile otwarć (niezalogowani), kliknięć i nowych kont
@@ -4084,6 +4111,81 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     (biez&&pop?'<p class="msg" style="font-size:12.5px;margin:0">Zmiana: porównanie z 1–'+dd+' '+PUL_MC[+pop.slice(5)-1]+'.</p>':'')+(wyb==="2026-10"?'<p class="msg" style="font-size:12.5px">Październik niepełny – GoatCounter liczy od 23.10.</p>':'')+(rekord?'<div class="purek"><i class=ik-cup></i> REKORDOWY MIESIĄC</div>':'')+'</div>';
   h+='<div class="purow3"><div class="pucard"><h3>Ostatnie rozmowy</h3>'+R+'</div>'+stat+mies+'</div>';
   if(v._h===h&&v.firstElementChild)return;v.innerHTML=h;v._h=h}   // (2.12) bez zmian = bez przerysowania (dane z pamięci zostają)
+// ====== (8.12) NEWSY – zakładka w Pulpicie (#/newsy) ======
+// Szkic = wpis z published=false i bez godziny (publikuj_o); zaplanowany = published=false z godziną – wypuszcza go zegar w Supabase
+// (cron „newsy-zaplanowane-co-10-min” → funkcja „odswiez” {zaplanowane:true}). Szkice pisze wątek „Aktualności” (Claude) z raportu bota (repo spolszczenia-newsy).
+// Pamięć przeglądarki „nz.c” {u, nw, lek}: lista od razu po wejściu i po F5, baza w tle (przerysowanie tylko przy zmianie); kasowana po wylogowaniu (snapClear).
+// Stan przycisków (otwarte „Zaplanuj”, odtwarzane nagranie, wpisywana godzina) trzymamy w NZ – widok przerysowuje się w całości, gdy coś się zmieni.
+var NZHASH="#/newsy",onNz=false,NZ={u:null,nw:null,lek:null,otw:null,inna:null,innaV:"",zaj:null,info:null,au:null,gra:null,odl:0,bT:0,tT:null};
+function pnwOdm(n){return n===1?"news":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"newsy":"newsów"}
+function nwdN(){return nwdCnt||hdrC("nwd")}   // liczba szkiców: z bazy, a zanim odpowie – z pamięci (hdr.c)
+function pnwImg(x){var c=x.cover||x.image||"";return /^https:\/\//.test(c)?c:/^img\//.test(c)?"/"+c:""}
+function pnwKiedy(iso){var d=new Date(iso),t=new Date(),j=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1),g=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+  return pulDzien(d)===pulDzien(t)?"dziś "+g:pulDzien(d)===pulDzien(j)?"jutro "+g:d.toLocaleDateString("pl-PL",{day:"numeric",month:"long"})+" "+g}
+function pnwT(dni,h){var d=new Date();d.setDate(d.getDate()+dni);d.setHours(h,0,0,0);return d}
+function pnwZrodla(b){var m=/(?:^|\n)[ \t]*\**Źródła:?\**[ \t]*(.+)/i.exec(b||"");if(!m)return "";var L=[],r=/\[([^\]]+)\]\([^)]+\)/g,k;while((k=r.exec(m[1])))L.push(k[1]);return (L.length?L.join(", "):m[1].replace(/[*_]/g,"")).slice(0,160)}
+function pnwLead(x){var t=x.excerpt||String(x.body||"").split(/\n\s*\n/).filter(function(p){return p.trim()&&!/^\s*(#|\**Źródła)/i.test(p)})[0]||"";return t.replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*#_]/g,"").replace(/\s+/g," ").trim().slice(0,260)}
+function pnwAu(x){var a=NZ.lek&&NZ.lek[x.slug];return a&&/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z0-9-]+\.mp3$/.test(a.plik)?a:null}
+function nzPam(zap){try{var u=me();if(zap){if(u&&NZ.nw)localStorage.setItem("nz.c",JSON.stringify({u:u.id,nw:NZ.nw,lek:NZ.lek}));return}
+  if(NZ.nw||!u)return;var c=JSON.parse(localStorage.getItem("nz.c")||"null");if(!c||c.u!==u.id||!Array.isArray(c.nw))return;NZ.nw=c.nw;NZ.lek=c.lek||null;NZ.u=u.id}catch(e){}}
+function nzHtml(){var L=NZ.nw||[];
+  var sz=L.filter(function(x){return !x.publikuj_o}),pl=L.filter(function(x){return x.publikuj_o}).sort(function(a,b){return Date.parse(a.publikuj_o)-Date.parse(b.publikuj_o)}),R=sz.concat(pl);
+  var hd='<div class="pnwbar"><span>'+(R.length?sz.length+' '+(sz.length===1?'szkic':sz.length>=2&&sz.length<=4?'szkice':'szkiców')+' do zatwierdzenia'+(pl.length?' · '+pl.length+' '+(pl.length===1?'zaplanowany':pl.length<=4?'zaplanowane':'zaplanowanych'):''):'Brak szkiców do zatwierdzenia')+'</span><a href="https://github.com/Harddrive-dev/spolszczenia-newsy/issues" target="_blank" rel="noopener">Raporty bota ↗</a></div>'+
+    (NZ.info&&Date.now()-(NZ.info.at||0)<180000?'<p class="pnw-i'+(NZ.info.err?' err':'')+'" role="status">'+esc(NZ.info.t)+'</p>':'');
+  if(!R.length)return '<div class="pnwc" id="pnwc">'+hd+'<p class="pnw-e">Szkice pisze wątek „Aktualności” w projekcie (np. „Newsy z raportu: 1, 2, 3”) – pojawią się tutaj do zatwierdzenia.</p></div>';
+  var teraz=Date.now(),ch=[[pnwT(0,15),"Dziś 15:00"],[pnwT(0,20),"Dziś 20:00"],[pnwT(1,9),"Jutro 9:00"]].filter(function(c){return c[0].getTime()>teraz+5*60000});
+  return '<div class="pnwc" id="pnwc">'+hd+R.map(function(x){var im=pnwImg(x),a=pnwAu(x),zr=pnwZrodla(x.body),m=x.meta||{},plan=!!x.publikuj_o,otw=NZ.otw===x.id,dis=NZ.zaj===x.id?' disabled':'';
+    var tg=(plan?'<span class="pl">🕒 Zaplanowany: '+esc(pnwKiedy(x.publikuj_o))+'</span>':'')+(m.ocena?'<span class="oc">🔥 '+esc(m.ocena)+'/10</span>':'')+(m.plotka?'<span class="pt">🟡 Plotka</span>':'')+'<span class="ct">'+esc(x.category||"")+'</span>'+(/\]\((?:https:\/\/(?:www\.)?grypopolsku\.pl)?\/gra\//.test(x.body||"")?'<span class="ka">📚 W katalogu</span>':'');
+    var B=function(k,t,kl){return '<button'+(kl?' class="'+kl+'"':'')+' type="button" data-pnw="'+k+'" data-id="'+x.id+'"'+dis+'>'+t+'</button>'};
+    var bt=plan?B("pub","✅ Publikuj teraz","ok")+B("plan","🕒 Zmień godzinę"+(otw?' ▴':''),otw?"on":"")+B("cof","↩ Cofnij do szkiców")+B("edit","✏️ Edytuj")
+      :B("pub","✅ Publikuj teraz","ok")+B("plan","🕒 Zaplanuj"+(otw?' ▴':''),otw?"on":"")+B("edit","✏️ Edytuj")+B("del","❌ Odrzuć","no");
+    var pan=otw?'<div class="pnw-h"><small>Kiedy opublikować?</small>'+ch.map(function(c){return '<button type="button" data-pnw="planc" data-id="'+x.id+'" data-t="'+c[0].toISOString()+'"'+dis+'>'+c[1]+'</button>'}).join("")+
+      (NZ.inna===x.id?'<span class="pnw-in"><input type="datetime-local" id="pnw_inna" value="'+esc(NZ.innaV||"")+'" aria-label="Dzień i godzina publikacji"><button type="button" data-pnw="planw" data-id="'+x.id+'"'+dis+'>Zaplanuj</button></span>':'<button type="button" data-pnw="inna" data-id="'+x.id+'">Inna godzina…</button>')+'</div>':'';
+    return '<div class="pnw'+(plan?' plan':'')+'">'+(im?'<img class="pnw-img" src="'+esc(im)+'" alt="" loading="lazy">':'<div class="pnw-img pnw-bi" aria-hidden="true">📰</div>')+
+      '<div><div class="pnw-tg">'+tg+'</div><p class="pnw-t"><a href="'+NHASH+'" data-pnw="edit" data-id="'+x.id+'" title="Otwórz w edytorze">'+esc(x.title)+'</a></p><p class="pnw-l">'+esc(pnwLead(x))+'</p>'+
+      '<div class="pnw-m">'+(a?'<button class="au" type="button" data-pnw="au" data-id="'+x.id+'"><i>'+(NZ.gra===x.id?'❚❚':'▶')+'</i>'+(NZ.gra===x.id?'Pauza':'Posłuchaj')+(a.czas?' · '+Math.floor(a.czas/60)+':'+String(Math.round(a.czas%60)).padStart(2,"0"):'')+'</button>':'')+(zr?'<span>Źródła: '+esc(zr)+'</span>':'')+'</div>'+
+      '<div class="pnw-b">'+bt+'</div>'+pan+'</div></div>'}).join("")+'<p class="pnw-e">Zaplanowane newsy wychodzą same o swojej godzinie (do ~10 min) – strona i Discord.</p></div>'}
+function renderNz(){var v=$("nzview");if(!v)return;var hd=VBACK+'<div class="puhd"><small>Moderacja</small><h2><i class=ik-flame></i> Newsy</h2><p>Szkice od bota – opublikuj od razu, zaplanuj na później albo odrzuć</p></div>';
+  if(!CM){v.innerHTML=hd+'<p class="msg">Newsy są chwilowo niedostępne.</p>';v._h=null;return}
+  nzPam();var zp=!!(NZ.u&&me()&&me().id===NZ.u);   // pamięć tego samego konta admina – lista od razu, zanim wczyta się rola
+  if(!zp&&(authWait()||(me()&&!roleLoaded))){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';v._h=null;return}
+  if(!me()||((roleLoaded||!zp)&&!isAdmin())){v.innerHTML=hd+'<p class="msg">Ta strona jest tylko dla administratora.</p>';v._h=null;return}
+  if(!NZ.nw){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Wczytuję newsy…</p>';v._h=null;return}
+  var h=hd+nzHtml();if(v._h===h&&v.firstElementChild)return;
+  var fa=document.activeElement;if(fa&&fa.id==="pnw_inna"&&v.contains(fa)){NZ.odl=1;return}   // wpisywana godzina nie ginie przy przerysowaniu w tle
+  v.innerHTML=h;v._h=h}
+function showNz(){enterView("nz","Newsy – GryPoPolsku.pl");renderNz();nzLaduj();clearInterval(NZ.tT);NZ.tT=setInterval(function(){if(!onNz){clearInterval(NZ.tT);return}if(!document.hidden)nzLaduj()},120000)}
+async function nzLaduj(){if(!CM||!me()||!isAdmin()||NZ.bT)return;NZ.bT=1;
+  try{var a=await Promise.all([sb.from("news").select("*").eq("published",false).order("created_at",{ascending:false}).limit(30),
+      fetch("/aktualnosci-lektor.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]);
+    if(a[1])NZ.lek=a[1];
+    if(!a[0].error&&Array.isArray(a[0].data)){NZ.nw=a[0].data;NZ.u=me().id;var nd=a[0].data.filter(function(x){return !x.publikuj_o}).length;if(nd!==nwdCnt){nwdCnt=nd;hdrC("nwd",nd);showSubCount()}nzPam(1)}}catch(e){}   // błąd = nic nie zmieniamy (zasada 7)
+  NZ.bT=0;if(onNz)renderNz()}
+async function nzZmien(id,zm,info){NZ.zaj=id;NZ.info=null;renderNz();
+  try{var w=await sb.from("news").update(zm).eq("id",id).eq("published",false).select("id,title");
+    if(w.error||!w.data||!w.data.length)NZ.info={at:Date.now(),t:"Nie udało się: "+(w.error?plMsg(w.error.message):"news jest już opublikowany albo brak uprawnień"),err:1};
+    else{NZ.info={at:Date.now(),t:info.replace("%t",w.data[0].title)};NZ.otw=null;NZ.inna=null;if(zm.published)odswiezStrone()}}catch(e){NZ.info={at:Date.now(),t:"Błąd: "+(e.message||e),err:1}}
+  NZ.zaj=null;await nzLaduj();renderNz()}
+document.addEventListener("click",async function(e){if(!onNz||!e.target.closest)return;
+  var t=e.target.closest("[data-pnw]");if(!t||!$("nzview").contains(t))return;e.preventDefault();var k=t.getAttribute("data-pnw"),id=+t.getAttribute("data-id"),x=(NZ.nw||[]).filter(function(n){return n.id===id})[0];if(!x)return;
+  if(k==="au"){var a=pnwAu(x);if(!a)return;if(!NZ.au){NZ.au=new Audio();NZ.au.onended=NZ.au.onpause=function(){NZ.gra=null;if(onNz)renderNz()}}
+    if(NZ.gra===id){NZ.au.pause();return}NZ.au.src=a.plik;NZ.gra=id;NZ.au.play().catch(function(){if(NZ.gra===id){NZ.gra=null;renderNz()}});renderNz();return}
+  if(k==="plan"){NZ.otw=NZ.otw===id?null:id;NZ.inna=null;renderNz();return}
+  if(k==="inna"){NZ.inna=id;var d=new Date(Date.now()+3600e3);d.setMinutes(0,0,0);NZ.innaV=pulDzien(d)+"T"+String(d.getHours()).padStart(2,"0")+":00";renderNz();var i=$("pnw_inna");if(i)i.focus();return}
+  if(k==="planc"||k==="planw"){var td=k==="planc"?new Date(t.getAttribute("data-t")):new Date(($("pnw_inna")||{}).value||"");
+    if(isNaN(td)||td.getTime()<Date.now()+60000){NZ.info={at:Date.now(),t:"Wybierz dzień i godzinę w przyszłości.",err:1};renderNz();return}
+    return nzZmien(id,{publikuj_o:td.toISOString()},"🕒 Zaplanowano: „%t” – "+pnwKiedy(td.toISOString())+".")}
+  if(k==="cof")return nzZmien(id,{publikuj_o:null},"↩ „%t” wrócił do szkiców.");
+  if(k==="pub"){var n=new Date().toISOString();return nzZmien(id,{published:true,publikuj_o:null,created_at:n,updated_at:n},"✅ Opublikowano „%t” – strona i Discord za ok. 3 min.")}
+  if(k==="del"){if(!confirm("Odrzucić i usunąć szkic „"+x.title+"”? Tego nie da się cofnąć."))return;NZ.zaj=id;renderNz();
+    try{var d2=await sb.from("news").delete().eq("id",id).eq("published",false).select("id");NZ.info=d2.error||!d2.data||!d2.data.length?{at:Date.now(),t:"Nie udało się usunąć: "+(d2.error?plMsg(d2.error.message):"brak uprawnień"),err:1}:{at:Date.now(),t:"❌ Odrzucono „"+x.title+"”."}}catch(er){NZ.info={at:Date.now(),t:"Błąd: "+(er.message||er),err:1}}
+    NZ.zaj=null;await nzLaduj();renderNz();return}
+  if(k==="edit"){var st=nDraftGet();if(st&&(st.title||st.body)&&st.id!==id&&!confirm("W edytorze jest niezapisany tekst wpisu „"+(st.title||"bez tytułu")+"”. Otworzyć ten news i porzucić tamten tekst?"))return;
+    try{var r=await sb.from("news").select("*").eq("id",id).single();if(r.error)throw r.error;nEdit=r.data;nZPul=id;var nb=$("newsview");if(nb)nb.innerHTML="";if(NZ.au)NZ.au.pause();goView(NHASH)}catch(er){NZ.info={at:Date.now(),t:"Nie udało się otworzyć edytora: "+(er.message||er),err:1};renderNz()}}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="pnw_inna")NZ.innaV=e.target.value});
+document.addEventListener("focusout",function(e){if(!e.target||e.target.id!=="pnw_inna"||!NZ.odl)return;if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(".pnw-h"))return;NZ.odl=0;setTimeout(function(){if(onNz)renderNz()},250)});
+window.addEventListener("hashchange",function(){setTimeout(function(){if(!onNz&&NZ.au&&!NZ.au.paused)NZ.au.pause()},0)});   // nagranie nie gra dalej po wyjściu z zakładki
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&onNz)nzLaduj()});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pz]");if(!t||!onPul)return;PUL.zakres=t.getAttribute("data-pz");renderPul();pulLaduj()});
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="pumies"){PUL.mies=e.target.value;renderPul()}});
 // dymek przy słupkach i polach mapy (najechanie myszką albo Tab)
@@ -4094,29 +4196,29 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="pumie
   document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("#pulview [data-tip]");if(el)pokaz(el);else ukryj()});
   addEventListener("scroll",ukryj,{passive:true})})();
 
-function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":""}
+function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":onNz?"nz":""}
 var PEND=null;
 function route(){var h=location.hash,hq=h.indexOf("?");
   // stary adres „#/dyskusje” (linki z Discorda itp.) → nowy „#/ostatnie-komentarze”, bez nowego wpisu w historii
   // (2.12) komentarze połączone z Tawerną: „#/ostatnie-komentarze” i stary „#/dyskusje” prowadzą do Tawerny
-  if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH)showAdd();else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
+  if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH)showAdd();else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===NZHASH)showNz();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
 function goView(h){if(!curViewName())homeScroll=window.scrollY||0;if(location.hash===h)route();else location.hash=h}
 function openVote(){if(!CM)return soon("Głosowanie","Głosowanie jest chwilowo niedostępne.");goView(VHASH)}
 function openAddView(){goView(AHASH)}
 function openSubsView(){goView(SHASH)}
 function openModsView(){goView(MHASH)}
 function openNewsView(){goView(NHASH)}
-function modBar(){var b=$("modbar");if(!b)return;var on=isMod()&&(onAdd||onSubs||onMods||onNews||onPul);b.style.display=on?"":"none";if(!on)return;
+function modBar(){var b=$("modbar");if(!b)return;var on=isMod()&&(onAdd||onSubs||onMods||onNews||onPul||onNz);b.style.display=on?"":"none";if(!on)return;
   var T=function(h,ik,t,akt,kl){return '<a href="'+h+'" class="'+(akt?"on ":"")+(kl||"")+'"'+(akt?' aria-current="page"':'')+'><i class=ik-'+ik+'></i> '+t+'</a>'};
   var h=(isAdmin()?T(PUHASH,"chart","Przegląd",onPul):"")+T(SHASH,"inbox","Zgłoszenia "+liczSpan("sub",subCnt>0?subCnt:0,"bd"),onSubs)+T("/tawerna/?widok=zgloszenia","chat","Zgłoszenia z Tawerny",false,"zew")+
-    (isAdmin()?T(NHASH,"news","Aktualności",onNews)+T(MHASH,"users","Moderatorzy",onMods):"")+'<span class="sp"></span>'+T(AHASH,"plus","Dodaj spolszczenie",onAdd,"add");if(b.__h!==h){b.innerHTML=h;b.__h=h}} // (6.12) bez przerysowania, gdy nic się nie zmieniło; liczba zgłoszeń – data-licz
-function setViewUI(){modBar();document.documentElement.classList.remove("prevw");document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onNw||onFav||onKonto||onOc||onProf||onRank||onPul));$("pulview").style.display=onPul?"":"none";$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd);$("navKat").classList.toggle("navkat",!(onVote||onAdd));$("navVote").classList.toggle("navkat",!!onVote);$("openForm").classList.toggle("navkat",!!onAdd);if(typeof sideUI==="function"){sideUI();setTimeout(sideUI,600);setTimeout(sideUI,2500)}}
+    (isAdmin()?T(NHASH,"news","Aktualności",onNews)+T(MHASH,"users","Moderatorzy",onMods)+T(NZHASH,"flame","Newsy "+liczSpan("nwd",nwdN(),"bd"),onNz):"")+'<span class="sp"></span>'+T(AHASH,"plus","Dodaj spolszczenie",onAdd,"add");var kl=h.replace(/(data-licz="[a-z]+")[^>]*>[^<]*</g,'$1><');if(b.__h!==kl){b.innerHTML=h;b.__h=kl;var ak=b.querySelector("a.on");if(ak&&b.scrollWidth>b.clientWidth){var rb=b.getBoundingClientRect(),ra=ak.getBoundingClientRect();if(ra.left<rb.left||ra.right>rb.right)b.scrollLeft+=ra.left-rb.left-12}}} // (8.12) telefon: otwarta zakładka widoczna w przewijanym rządku; (6.12) bez przerysowania, gdy nic się nie zmieniło; (8.12) same liczby (zgłoszenia, newsy) zmienia liczUstaw w miejscu – pasek nie jest wstawiany od nowa
+function setViewUI(){modBar();document.documentElement.classList.remove("prevw");document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onNw||onFav||onKonto||onOc||onProf||onRank||onPul||onNz));$("pulview").style.display=onPul?"":"none";$("nzview").style.display=onNz?"":"none";$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd);$("navKat").classList.toggle("navkat",!(onVote||onAdd));$("navVote").classList.toggle("navkat",!!onVote);$("openForm").classList.toggle("navkat",!!onAdd);if(typeof sideUI==="function"){sideUI();setTimeout(sideUI,600);setTimeout(sideUI,2500)}}
 function enterView(name,title){
   var was=curViewName();
   if(!was){if(!homeScroll)homeScroll=window.scrollY||0;$("homeview").style.display="none"}
-  onVote=name==="vote";onAdd=name==="add";onSubs=name==="subs";onMods=name==="mods";onNews=name==="news";onSteam=name==="steam";onNw=name==="nw";onFav=name==="fav";onKonto=name==="konto";onOc=name==="oc";onProf=name==="prof";onRank=name==="rank";onPul=name==="pul";setViewUI();
+  onVote=name==="vote";onAdd=name==="add";onSubs=name==="subs";onMods=name==="mods";onNews=name==="news";onSteam=name==="steam";onNw=name==="nw";onFav=name==="fav";onKonto=name==="konto";onOc=name==="oc";onProf=name==="prof";onRank=name==="rank";onPul=name==="pul";onNz=name==="nz";setViewUI();
   document.title=title;if(was!==name)window.scrollTo(0,0)}
-function leaveViews(){onVote=false;onAdd=false;onSubs=false;onMods=false;onNews=false;onSteam=false;onNw=false;onFav=false;onKonto=false;onOc=false;onProf=false;onRank=false;onPul=false;setViewUI()}
+function leaveViews(){onVote=false;onAdd=false;onSubs=false;onMods=false;onNews=false;onSteam=false;onNw=false;onFav=false;onKonto=false;onOc=false;onProf=false;onRank=false;onPul=false;onNz=false;setViewUI()}
 var modAddOn=false;
 // first=true tylko przy wejściu w „Dodaj spolszczenie”. Ponowne rysowanie (np. po powrocie na kartę, gdy Supabase odświeża logowanie)
 // nie może ustawiać kursora w polu „Gra”, bo przeglądarka przewijała wtedy stronę na samą górę.
@@ -4262,7 +4364,7 @@ document.addEventListener("click",async function(ev){
 async function loadLeader(){try{var r=await sb.rpc("vote_counts",{w:0});var nl=(!r.error&&r.data)?r.data.slice(0,3).map(function(x){return{k:x.game_key,v:+x.votes}}):leadRows;if(!r.error)weekC({lead:nl});var zm=JSON.stringify(nl)!==JSON.stringify(leadRows)||!leadReady;leadRows=nl;leadReady=true;if(zm)renderLeader()}catch(e){leadReady=true;renderLeader()}}
 if(CM){loadLeader();setTimeout(function(){leadReady=true;markWeek();renderLeader()},3000);sb.rpc("vote_counts",{w:-1}).then(function(r){if(!r.error&&r.data&&r.data.length){var nk=r.data[0].game_key;weekC({win:nk});if(nk!==winnerKey){winnerKey=nk;if(weekReady&&items.length)renderHome()}}markWeek()}).catch(function(){markWeek()})}
 // ====== KONIEC KOMENTARZY ======
-if(location.hash.indexOf(VHASH)===0||location.hash===AHASH||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash.indexOf("#/profil")===0)route();
+if(location.hash.indexOf(VHASH)===0||location.hash===AHASH||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===NZHASH||location.hash.indexOf("#/profil")===0)route();
 
 var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie

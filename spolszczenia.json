@@ -28350,26 +28350,6 @@
     }
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Captain Tsubasa II: Super Striker",
     "platform": "Famicom",
     "type": "Napisy",
@@ -28390,5 +28370,40 @@
       "kto": "Harddrive",
       "dzien": "2026-12-08"
     }
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
+    }
+  },
+  {
+    "game": "The Godfather 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/the-godfather-2",
+    "genre": "Akcja",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-godfather-2-c2d62f7d.webp",
+    "opis": "The Godfather II (w Polsce wydana jako Ojciec Chrzestny II) to gangsterska przygodowa gra akcji w otwartym świecie (third-person action-adventure / sandbox z elementami strategii), stworzona przez studio EA Redwood Shores i wydana przez Electronic Arts. Produkcja zadebiutowała 7 kwietnia 2009 roku w Ameryce Północnej oraz 10 kwietnia 2009 roku w Europie na PC, PlayStation 3 i Xbox 360. Gra luźno bazuje na fabule drugiego filmu Francisa Forda Coppoli i kontynuuje wątki z pierwszej części gry z 2006 roku.",
+    "upd": "2026-12-08"
   }
 ]

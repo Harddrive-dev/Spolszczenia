@@ -67,10 +67,17 @@ function ytBlock(b,img){let txt="",u=b;const m=/^\[([^\]\n]+)\]\((https?:\/\/[^\
   const id=ytId(u);if(!id)return"";
   return '<figure class="ytf"><div role="button" tabindex="0" class="yt" data-yt="'+id+'" aria-label="Odtwórz film'+(txt?': '+esc(txt):'')+'"'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'><span class="pl"></span></div>'+
     '<figcaption>'+(txt?'<b>'+esc(txt)+'</b> · ':'')+'<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Obejrzyj na YouTube</a></figcaption></figure>'}
+// (9.12) zrzuty / obrazki w treści: akapit z samych linii ![opis](https://cdn.grypopolsku.pl/...) (+ ew. ostatnia linia = podpis) = galeria; klik = pełny rozmiar
+function galeria(b){const ls=b.split("\n").map(l=>l.trim()),re=/^!\[([^\]\n]*)\]\((https:\/\/cdn\.grypopolsku\.pl\/[^\s)]+)\)$/;
+  let pod="";if(ls.length>1&&!re.test(ls[ls.length-1]))pod=ls.pop();
+  if(!ls.length||!ls.every(l=>re.test(l)))return"";
+  return '<figure class="gal'+(ls.length%2?' nep':'')+(ls.length===1?' jed':'')+'">'+ls.map(l=>{const m=re.exec(l);return '<a href="'+esc(m[2])+'" target="_blank" rel="noopener"><img src="'+esc(m[2])+'" alt="'+esc(m[1])+'" loading="lazy" decoding="async" width="1600" height="900"></a>'}).join("")+
+    (pod?'<figcaption>'+inline(pod)+'</figcaption>':'')+'</figure>'}
 function fmt(body,img){let yt=false;
   const h=String(body).replace(/\r/g,"").split(/\n{2,}/).map(b=>{b=b.trim();if(!b)return"";
     if(/^## /.test(b)&&!b.includes("\n"))return"<h2>"+inline(b.slice(3))+"</h2>";
     if(!b.includes("\n")){const y=ytBlock(b,img);if(y){yt=true;return y}}
+    {const g=galeria(b);if(g)return g}
     const ls=b.split("\n");
     if(ls.every(l=>/^- /.test(l)))return"<ul>"+ls.map(l=>"<li>"+inline(l.slice(2))+"</li>").join("")+"</ul>";
     return(/^Źródł[oa]:/.test(b)?'<p class="zr">':"<p>")+ls.map(inline).join("<br>")+"</p>"}).join("\n");

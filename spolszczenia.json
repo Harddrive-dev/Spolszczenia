@@ -28331,5 +28331,36 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Romancing SaGa 2: Revenge of the Seven",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/romancing_saga_2_revenge_of_the_seven",
+    "genre": "RPG",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/romancing-saga-2-revenge-of-the-seven-083d6999.webp",
+    "opis": "Romancing SaGa 2: Revenge of the Seven to pełny trójwymiarowy remake kultowego japońskiego RPG-a (jRPG) z 1993 roku, stworzony przez studio xeen Inc. (twórców remake'u Trials of Mana) i wydany przez Square Enix. Produkcja zadebiutowała 24 października 2024 roku na PC, PlayStation 4, PlayStation 5 oraz Nintendo Switch, a w 2025 roku ukazała się również na Nintendo Switch 2 (31 lipca 2025) oraz Xbox Series X|S (25 września 2025).",
+    "steam": 2455640,
+    "upd": "2026-12-07"
+  },
+  {
+    "game": "Captain Tsubasa II: Super Striker",
+    "platform": "NES",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-captain-tsubasa-2",
+    "yt": "https://www.youtube.com/watch?v=ZW1K3RWK5tw",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/captain-tsubasa-ii-super-striker-6a7b7c96.webp",
+    "opis": "Captain Tsubasa II: Super Striker (w Japonii wydane jako Captain Tsubasa Vol. II: Super Striker) to taktyczna gra sportowa z elementami RPG (Cinematic Soccer), stworzona i wydana przez firmę Tecmo na podstawie kultowej mangi i anime Kapitan Tsubasa (Kapitan Jastrząb). Produkcja zadebiutowała 20 lipca 1990 roku w Japonii na konsolę Famicom (NES). Choć oficjalnie nie ukazała się poza Japonią, zdobyła ogromną popularność na całym świecie – w tym w Polsce (m.in. za sprawą klonów konsoli NES, takich jak Pegasus) oraz dzięki licznym tłumaczeniom fanowskim.",
+    "upd": "2026-12-07"
   }
 ]

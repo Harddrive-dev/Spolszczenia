@@ -349,7 +349,7 @@ header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1
 /* (3.12) 🔔 i ✉️ w pasku u góry – okienka rozwija /powiad.js */
 .hicons{display:inline-flex;gap:6px;align-items:center}.hicons:empty{display:none}
 .hic{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;transition:border-color .15s}
-.hic:hover{border-color:var(--accent)}.hic svg{width:20px;height:20px}.hic .bn{animation:none}
+@media(hover:hover){.hic:hover{border-color:var(--accent)}}.hic svg{width:20px;height:20px}.hic .bn{animation:none}
 @media(max-width:600px){.hic{width:36px;height:36px}.hic svg{width:18px;height:18px}.hicons{gap:4px}}
 @media(max-width:380px){.hic{width:32px;height:32px}.hic svg{width:16px;height:16px}.hbar h1,.hbar .lh{font-size:19px!important}}
 @media(max-width:480px){.hbar .uchip:has(.hic) .sbtn{display:none}} /* telefon: „Moje gry ze Steam” zostaje w menu pod nickiem */

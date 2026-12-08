@@ -28372,6 +28372,21 @@
     }
   },
   {
+    "game": "The Godfather 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/the-godfather-2",
+    "genre": "Akcja",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-godfather-2-c2d62f7d.webp",
+    "opis": "The Godfather II (w Polsce wydana jako Ojciec Chrzestny II) to gangsterska przygodowa gra akcji w otwartym świecie (third-person action-adventure / sandbox z elementami strategii), stworzona przez studio EA Redwood Shores i wydana przez Electronic Arts. Produkcja zadebiutowała 7 kwietnia 2009 roku w Ameryce Północnej oraz 10 kwietnia 2009 roku w Europie na PC, PlayStation 3 i Xbox 360. Gra luźno bazuje na fabule drugiego filmu Francisa Forda Coppoli i kontynuuje wątki z pierwszej części gry z 2006 roku.",
+    "upd": "2026-12-08"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28392,18 +28407,18 @@
     }
   },
   {
-    "game": "The Godfather 2",
+    "game": "The Godfather",
     "platform": "PC",
     "type": "Napisy",
     "prog": 100,
     "ver": "—",
     "author": "—",
     "pl": "of",
-    "lore": "https://lorespeak.pl/games/the-godfather-2",
+    "lore": "https://lorespeak.pl/games/the-godfather",
     "genre": "Akcja",
     "dodano": "2026-12-08",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-godfather-2-c2d62f7d.webp",
-    "opis": "The Godfather II (w Polsce wydana jako Ojciec Chrzestny II) to gangsterska przygodowa gra akcji w otwartym świecie (third-person action-adventure / sandbox z elementami strategii), stworzona przez studio EA Redwood Shores i wydana przez Electronic Arts. Produkcja zadebiutowała 7 kwietnia 2009 roku w Ameryce Północnej oraz 10 kwietnia 2009 roku w Europie na PC, PlayStation 3 i Xbox 360. Gra luźno bazuje na fabule drugiego filmu Francisa Forda Coppoli i kontynuuje wątki z pierwszej części gry z 2006 roku.",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-godfather-45d8caee.webp",
+    "opis": "The Godfather: The Game (w Polsce wydana jako Ojciec Chrzestny) to gangsterska przygodowa gra akcji w otwartym świecie (third-person action-adventure / sandbox), stworzona przez studio EA Redwood Shores (oraz m.in. Headgate Studios na PC i Page 44 Studios na PS2/Xbox/PSP) i wydana przez Electronic Arts. Produkcja zadebiutowała 21 marca 2006 roku w Ameryce Północnej oraz 24 marca 2006 roku w Europie na PC, PlayStation 2 i Xbox. W kolejnych miesiącach ukazały się także wersje na Xbox 360 i PSP (wrzesień 2006) oraz rozbudowane wydania The Don's Edition na PlayStation 3 i Blackhand Edition na Nintendo Wii (marzec/kwiecień 2007).",
     "upd": "2026-12-08"
   }
 ]

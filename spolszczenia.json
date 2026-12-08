@@ -28421,6 +28421,23 @@
     "osobna": true
   },
   {
+    "game": "Prince of Persia: Warrior Within",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "link": "https://mega.nz/file/nB9HgKCb#Lnh56Mgyk7O4kVirZe409NR0tN9yopJmNN5EWkgQT04",
+    "lore": "https://lorespeak.pl/games/prince-of-persia-warrior-within",
+    "genre": "Akcja",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-warrior-within-de23641e.webp",
+    "opis": "Prince of Persia: Warrior Within (w Polsce wydana jako Prince of Persia: Dusza Wojownika) to przygodowa gra akcji z elementami platformowymi (action-adventure / hack and slash / platformer), stworzona przez studio Ubisoft Montreal i wydana przez Ubisoft.",
+    "steam": 13500,
+    "upd": "2026-12-08"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28441,20 +28458,36 @@
     }
   },
   {
-    "game": "Prince of Persia: Warrior Within",
+    "game": "Prince of Persia: The Sands of Time",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "—",
-    "author": "—",
-    "link": "https://mega.nz/file/nB9HgKCb#Lnh56Mgyk7O4kVirZe409NR0tN9yopJmNN5EWkgQT04",
-    "lore": "https://lorespeak.pl/games/prince-of-persia-warrior-within",
+    "author": "Kuziem^",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=1648915994",
     "genre": "Akcja",
     "dodano": "2026-12-08",
-    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-warrior-within-de23641e.webp",
-    "opis": "Prince of Persia: Warrior Within (w Polsce wydana jako Prince of Persia: Dusza Wojownika) to przygodowa gra akcji z elementami platformowymi (action-adventure / hack and slash / platformer), stworzona przez studio Ubisoft Montreal i wydana przez Ubisoft.",
-    "steam": 13500,
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-the-sands-of-time-b0020049.webp",
+    "opis": "Prince of Persia: The Sands of Time (w Polsce wydana jako Prince of Persia: Piaski Czasu) to przygodowa gra akcji z elementami platformowymi (action-adventure / platformer), stworzona przez studio Ubisoft Montreal (przy udziale twórcy marki, Jordana Mechnera) i wydana przez Ubisoft.",
+    "steam": 13600,
     "upd": "2026-12-08"
+  },
+  {
+    "game": "Prince of Persia",
+    "platform": "PC",
+    "type": "Dubbing + napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Kuziem^",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=959947820",
+    "genre": "Akcja",
+    "dodano": "2026-12-08",
+    "opis": "Pod tytułem Prince of Persia (bez żadnego podtytułu) ukazały się dwie przełomowe, zupełnie odrębne produkcje: kultowy oryginał z 1989 roku (który zapoczątkował całą markę) oraz cel-shadingowy reboot Ubisoftu z 2008 roku. Poniżej znajdziesz oba wpisy przygotowane do Twojej bazy, aby uniknąć niejasności.",
+    "steam": 19980,
+    "upd": "2026-12-08",
+    "id": "prince-of-persia-pc",
+    "osobna": true
   }
 ]

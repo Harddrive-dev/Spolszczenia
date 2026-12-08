@@ -25955,9 +25955,9 @@
     "game": "Tales of Maj'Eyal",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 10,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=tales-of-maj-eyal",
     "genre": "RPG",
@@ -25965,8 +25965,13 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-maj-eyal-ada8d9eb.webp",
     "opis": "Tales of Maj'Eyal (w skrócie ToME4) to wydana w 2012 roku (po wieloletnim rozwoju jako projekt open-source) turowa taktyczna gra RPG typu roguelike, stworzona przez Nicolasa Casaliniego (znanego jako DarkGod) i studio Netcore Games. Produkcja stanowi bezpośrednią ewolucję klasycznego ToME 2 (pierwotnie Tales of Middle-earth), ale całkowicie zrywa z uniwersum Tolkiena na rzecz rozbudowanego, autorskiego świata fantasy.",
     "steam": 259680,
-    "upd": "2026-11-25",
-    "instrPaczka": 1
+    "upd": "2026-12-07",
+    "instrPaczka": 1,
+    "ukonczono": "2026-12-08",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-08"
+    }
   },
   {
     "game": "Milki Delivery",

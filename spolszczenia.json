@@ -28516,5 +28516,55 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Nine Parchments",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt?id=nine-parchments",
+    "genre": "Akcja",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/nine-parchments-9394aca8.webp",
+    "opis": "Nine Parchments to kooperacyjna gra fabularna akcji z widokiem izometrycznym (co-op twin-stick blast 'em up / action RPG), stworzona i wydana przez fińskie studio Frozenbyte (twórców serii Trine). Produkcja zadebiutowała 5 grudnia 2017 roku na PC oraz Nintendo Switch, a następnie ukazała się na PlayStation 4 (12 grudnia 2017) oraz Xbox One (7 marca 2018). Gra osadzona jest w tym samym baśniowym uniwersum co cykl Trine.",
+    "steam": 471550,
+    "instrPaczka": 1,
+    "upd": "2026-12-08"
+  },
+  {
+    "game": "The Flintstones: The Rescue of Dino & Hoppy",
+    "platform": "NES",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-flintstones",
+    "genre": "Platformówka",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-flintstones-the-rescue-of-dino-hoppy-famicom-091bbf78.webp",
+    "opis": "The Flintstones: The Rescue of Dino & Hoppy to klasyczna dwuwymiarowa gra platformowa (2D platformer), stworzona przez studio Sol we współpracy z firmą Taito (która była również wydawcą tytułu) i oparta na kultowym serialu animowanym Flintstonowie (Między nami jaskiniowcami) wytwórni Hanna-Barbera. Gra zadebiutowała w grudniu 1991 roku w Ameryce Północnej, 30 kwietnia 1992 roku w Europie oraz 7 sierpnia 1992 roku w Japonii wyłącznie na konsolę NES / Famicom. W Polsce produkcja zdobyła ogromną popularność w latach 90. na konsoli Pegasus.",
+    "upd": "2026-12-08"
+  },
+  {
+    "game": "The Flintstones: The Rescue of Dino & Hoppy",
+    "platform": "Famicom",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-flintstones",
+    "yt": "https://www.youtube.com/watch?v=OPVeCdg4zHo",
+    "genre": "Platformówka",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-flintstones-the-rescue-of-dino-hoppy-famicom-091bbf78.webp",
+    "opis": "The Flintstones: The Rescue of Dino & Hoppy to klasyczna dwuwymiarowa gra platformowa (2D platformer), stworzona przez studio Sol we współpracy z firmą Taito (która była również wydawcą tytułu) i oparta na kultowym serialu animowanym Flintstonowie (Między nami jaskiniowcami) wytwórni Hanna-Barbera. Gra zadebiutowała w grudniu 1991 roku w Ameryce Północnej, 30 kwietnia 1992 roku w Europie oraz 7 sierpnia 1992 roku w Japonii wyłącznie na konsolę NES / Famicom. W Polsce produkcja zdobyła ogromną popularność w latach 90. na konsoli Pegasus.",
+    "upd": "2026-12-08",
+    "id": "the-flintstones-the-rescue-of-dino-hoppy-famicom",
+    "osobna": true
   }
 ]

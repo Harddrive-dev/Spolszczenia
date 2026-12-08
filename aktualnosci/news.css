@@ -421,7 +421,7 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-],.pftabs i[class^=ik-]{bac
 /* (6.12) Premiery i zwiastuny w Aktualnościach (scripts/premiery-widok.mjs) */
 @media (min-width:1280px){main.main:has(.aklay){max-width:1250px}.aklay{display:grid;grid-template-columns:minmax(0,860px) 360px;gap:20px;align-items:start}.akmini{display:none}}
 @media (max-width:1279px){.akside{display:none}}
-.akside{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px;position:sticky;top:14px}
+.akside{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px}
 .akside h2,.akmini h2{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.akside h2+*{margin-top:0}.akside .zwm:first-of-type{margin-top:0}
 .akside h2:not(:first-child){margin-top:16px}
 .akmini h2 a{font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap}

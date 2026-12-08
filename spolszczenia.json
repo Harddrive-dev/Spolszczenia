@@ -27929,7 +27929,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=thief-the-dark-project-remastered",
     "genre": "Inne",
@@ -27938,7 +27938,7 @@
     "opis": "Thief: The Dark Project Remastered to odświeżona edycja przełomowej skradanki z perspektywy pierwszej osoby (immersive sim / stealth), stworzonej pierwotnie w 1998 roku przez studio Looking Glass Studios. Za remaster odpowiada Nightdive Studios, a wydawcą jest firma Atari (we współpracy z Eidos Interactive). Tytuł zadebiutował 3 grudnia 2026 roku na PC oraz konsolach.",
     "steam": 4200960,
     "instrPaczka": 1,
-    "upd": "2026-12-04",
+    "upd": "2026-12-08",
     "spolszczenia": [
       {
         "id": "thief-the-dark-project-remastered--kofii12345",
@@ -27954,7 +27954,7 @@
     ],
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-06"
+      "dzien": "2026-12-08"
     }
   },
   {

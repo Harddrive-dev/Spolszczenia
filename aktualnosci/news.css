@@ -455,3 +455,19 @@ html[data-akv] [data-t][data-c]:not([data-v]),html[data-akv] .akmini{display:non
 html[data-akv="premiery"] .akv[data-c="Premiery"],html[data-akv="zwiastuny"] .akv[data-c="Zwiastuny"]{display:block!important}
 /* zwiastuny: zanim news.js podzieli je na strony – widać tylko pierwsze 24 (bez długiej listy na chwilę) */
 .zwgrid:not(.zwok)>:nth-child(n+25){display:none}
+/* (8.12) lektor AI pod tytułem wpisu */
+.lek{display:grid;grid-template-columns:48px 1fr;column-gap:14px;row-gap:4px;align-items:center;margin:14px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.lek-p{grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--onacc,#fff);display:grid;place-items:center;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.lek-p:hover,.lek-p:focus-visible{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 40%,transparent);outline:0}
+.lek-p svg{width:22px;height:22px;fill:currentColor}.lek .i-pause,.lek.gra .i-play{display:none}.lek.gra .i-pause{display:block}
+.lek-m{flex:1;min-width:0}
+.lek-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}.lek-c{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.lek-bar{position:relative;height:8px;margin:8px 0;border-radius:99px;background:color-mix(in srgb,var(--text) 14%,transparent);cursor:pointer}
+.lek-bar:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lek-f{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--accent)}
+.lek-d{grid-column:2;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lek-s{display:flex;gap:4px;flex-wrap:wrap}
+.lek-s button{font:inherit;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
+@media(hover:hover){.lek-s button:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}}
+.lek-s button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#fff)}
+@media(max-width:600px){.lek{grid-template-columns:44px 1fr;padding:12px;column-gap:12px}.lek-p{grid-row:1;width:44px;height:44px}.lek-d{grid-column:1 / -1}.lek-s{flex-wrap:nowrap;gap:5px;flex:1}.lek-s button{flex:1;padding:5px 0;text-align:center}}

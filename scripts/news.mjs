@@ -30,6 +30,26 @@ const AKV_HEAD='<script>(function(){var h=location.hash;if(h==="#premiery"||h===
 const AKV_CHIPS='<script>(function(){var v=document.documentElement.getAttribute("data-akv");if(!v)return;var c=document.querySelectorAll(".chips .chip"),w=v==="premiery"?"Premiery":"Zwiastuny";for(var i=0;i<c.length;i++)c[i].classList.toggle("on",c[i].getAttribute("data-c")===w)})()</script>';
 const MONTHS=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 function parts(iso){const d=new Date(iso);const f=new Intl.DateTimeFormat("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d);const g=t=>+f.find(x=>x.type===t).value;return{d:g("day"),m:g("month"),y:g("year")}}
+// (8.12) lektor AI do wpisu: aktualnosci-lektor.json { "<slug>": {plik, czas (s)} } – plik MP3 na R2 (do-r2/aktualnosci/audio/), odtwarzacz z prędkością
+const LEKTOR=(()=>{try{return JSON.parse(fs.readFileSync(process.env.NEWS_LEKTOR||"aktualnosci-lektor.json","utf8"))}catch(e){return {}}})();
+const LEK_V=[0.5,0.75,1,1.25,1.5];
+const mmss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+const lekHtml=a=>!a||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z0-9-]+\.mp3$/.test(a.plik)?"":
+  '<div class="lek" id="lek"><button type="button" class="lek-p" aria-label="Posłuchaj wpisu"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>'+
+  '<div class="lek-m"><div class="lek-t"><b>🎧 Posłuchaj wpisu</b><span class="lek-c"><span class="lek-n">0:00</span> / '+mmss(a.czas||0)+'</span></div>'+
+  '<div class="lek-bar" role="slider" tabindex="0" aria-label="Przewiń nagranie" aria-valuemin="0" aria-valuemax="'+(a.czas||0)+'" aria-valuenow="0"><div class="lek-f"></div></div>'+
+  '</div><div class="lek-d"><div class="lek-s" role="group" aria-label="Prędkość czytania">'+LEK_V.map(v=>'<button type="button" data-v="'+v+'"'+(v===1?' class="on"':'')+'>'+String(v).replace(".",",")+'×</button>').join("")+'</div></div>'+
+  '<audio preload="none" src="'+esc(a.plik)+'"></audio></div>'+
+  '<script>(function(){var b=document.getElementById("lek");if(!b)return;var au=b.querySelector("audio"),p=b.querySelector(".lek-p"),f=b.querySelector(".lek-f"),n=b.querySelector(".lek-n"),bar=b.querySelector(".lek-bar"),sb=b.querySelectorAll(".lek-s button"),v=1;'+
+  'try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(e){}'+
+  'function zaz(){for(var i=0;i<sb.length;i++)sb[i].classList.toggle("on",parseFloat(sb[i].getAttribute("data-v"))===v)}zaz();'+
+  'function t(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}'+
+  'p.onclick=function(){if(au.paused){au.playbackRate=v;au.play()}else au.pause()};'+
+  'au.onplay=function(){b.classList.add("gra");au.playbackRate=v};au.onpause=au.onended=function(){b.classList.remove("gra")};'+
+  'au.ontimeupdate=function(){var d=au.duration||'+(a.czas||1)+';f.style.width=(au.currentTime/d*100)+"%";n.textContent=t(au.currentTime);bar.setAttribute("aria-valuenow",Math.floor(au.currentTime))};'+
+  'function idz(x){var r=bar.getBoundingClientRect(),d=au.duration||'+(a.czas||1)+';au.currentTime=Math.min(d,Math.max(0,(x-r.left)/r.width*d));if(au.paused){au.playbackRate=v;au.play()}}'+
+  'bar.onclick=function(e){idz(e.clientX)};bar.onkeydown=function(e){if(e.key==="ArrowRight")au.currentTime+=5;else if(e.key==="ArrowLeft")au.currentTime-=5;else return;e.preventDefault()};'+
+  'for(var i=0;i<sb.length;i++)sb[i].onclick=function(){v=parseFloat(this.getAttribute("data-v"));au.playbackRate=v;zaz();try{localStorage.setItem("lek.v",String(v))}catch(e){}}})()</script>';
 const dateLong=iso=>{const p=parts(iso);return p.d+" "+MONTHS[p.m-1]+" "+p.y};
 const cover=r=>!r.cover?"":/^img\//.test(r.cover)?"/"+r.cover:/^https:\/\//.test(r.cover)?r.cover:"";
 const imgOf=r=>!r.image?"":/^img\//.test(r.image)?"/"+r.image:/^https:\/\//.test(r.image)?r.image:"";
@@ -106,7 +126,7 @@ for(const r of rows){
   const ogi=c||th,img=ogi?(ogi.startsWith("/")?SITE+ogi:ogi):DEF_IMG;
   // obrazki WebP z R2 mają kopię .og.jpg do podglądu linku (Facebook/Messenger nie zawsze pokazują WebP) – robi ją scripts/aktualnosci-r2.py
   const ogImg=/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/[^/?#]+\.webp$/.test(img)?img.replace(/\.webp$/,".og.jpg"):img;
-  const body='<div class="panel"><a class="back" href="/aktualnosci/">← Aktualności</a><article><span class="etag '+cc+'">'+esc(r.category)+'</span> <span class="d"><time datetime="'+esc(r.created_at)+'">'+dateLong(r.created_at)+'</time>'+(r.author?' · '+esc(r.author):'')+'</span><h1>'+esc(r.title)+'</h1>'+(c?'<div class="cover"><img src="'+esc(c)+'" alt="'+esc(r.title)+'"></div>':'')+'<div class="body">'+fmt(r.body)+'</div></article></div>'+gameBox(gry)+
+  const body='<div class="panel"><a class="back" href="/aktualnosci/">← Aktualności</a><article><span class="etag '+cc+'">'+esc(r.category)+'</span> <span class="d"><time datetime="'+esc(r.created_at)+'">'+dateLong(r.created_at)+'</time>'+(r.author?' · '+esc(r.author):'')+'</span><h1>'+esc(r.title)+'</h1>'+lekHtml(LEKTOR[r.slug])+(c?'<div class="cover"><img src="'+esc(c)+'" alt="'+esc(r.title)+'"></div>':'')+'<div class="body">'+fmt(r.body)+'</div></article></div>'+gameBox(gry)+
    '<div class="panel" id="komentarze"><span id="rozmowy"></span><h2 class="ch">💬 Rozmowy o wpisie (<span id="ccount">0</span>)</h2><div id="cform"></div><div id="clist"><p class="msg">Wczytywanie rozmów…</p></div></div>';
   fs.writeFileSync(path.join(dir,"index.html"),page({title:r.title+" – GryPoPolsku.pl",desc,url,body,og:{type:"article",title:r.title,image:ogImg,big:!!ogi},pageType:"post",key:"news:"+r.slug,
    ld:{"@context":"https://schema.org","@type":"NewsArticle",headline:r.title.slice(0,110),description:desc,image:[ogImg],datePublished:r.created_at,dateModified:r.updated_at||r.created_at,inLanguage:"pl",author:{"@type":"Organization",name:r.author||"GryPoPolsku.pl"},publisher:{"@type":"Organization",name:"GryPoPolsku.pl",logo:{"@type":"ImageObject",url:DEF_IMG}},mainEntityOfPage:url}}))}

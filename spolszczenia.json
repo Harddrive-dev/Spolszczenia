@@ -16941,7 +16941,7 @@
   },
   {
     "game": "Bayonetta",
-    "platform": "PC, Nintendo Switch",
+    "platform": "PC",
     "genre": "Akcja",
     "type": "Napisy",
     "status": "Gotowe",
@@ -16960,6 +16960,24 @@
       "kto": "Harddrive",
       "dzien": "2026-12-04"
     }
+  },
+  {
+    "game": "Bayonetta",
+    "platform": "Nintendo Switch",
+    "genre": "Akcja",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=bayonetta",
+    "dodano": "2026-09-17",
+    "upd": "2026-09-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/bayonetta-02b3fb24.webp",
+    "opis": "Czarownica Bayonetta budzi się po latach bez pamięci i walczy z zastępami aniołów. Efektowny slasher, w którym unik w ostatniej chwili spowalnia czas.",
+    "instrPaczka": 1,
+    "id": "bayonetta-switch",
+    "osobna": true
   },
   {
     "game": "Bayonetta 2",

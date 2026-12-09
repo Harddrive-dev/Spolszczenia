@@ -2206,7 +2206,7 @@ function editRows(x){var d=x.data||{};if(!d.game)d=Object.assign({},d,{game:x.ga
   '<div class="sf" data-r="1"><span class="sk">'+(subSamLk(d)?'Link <small>(puste = sam lektor)</small>':'Link *')+'</span><input type="url" id="sl_'+x.id+'" maxlength="500" value="'+esc(d.link||"")+'"></div></div>'}
 // (10.12) zgłoszenie gry z samym lektorem (bot: LoreSpeak / GameReader) – „Oficjalne PL + lektor”, link do spolszczenia niepotrzebny
 function subSamLk(d){return d.pl==="of"&&(/^https?:\/\//i.test(d.lore||"")||/^https?:\/\//i.test(d.gamereader||""))}
-var EDPOLA={status:"Status",prog:"Postęp (%)",ver:"Wersja",author:"Autor / grupa",genre:"Gatunek",link:"Link",upd:"Data aktualizacji"};
+var EDPOLA={lore:"Lektor: LoreSpeak",gamereader:"Lektor: GameReader",status:"Status",prog:"Postęp (%)",ver:"Wersja",author:"Autor / grupa",genre:"Gatunek",link:"Link",upd:"Data aktualizacji"};
 function subDetails(x){var d=x.data||{},h="";
   if(x.kind==="new"&&x.status==="new")return editRows(x)+(d.upd?'<div class="sf"><span class="sk">Data</span><span class="sv">'+esc(d.upd)+'</span></div>':"");
   if(x.kind==="new")h=["platform","genre","type","status","prog","ver","author","upd","link"].filter(function(k){return d[k]!==""&&d[k]!=null}).map(function(k){return '<div><span class="cvmuted">'+k+':</span> '+(k==="link"?'<a class="vlink" target="_blank" rel="noopener" href="'+esc(safe(d[k]))+'">'+esc(d[k])+'</a>':esc(d[k]))+'</div>'}).join("");
@@ -4416,7 +4416,7 @@ function mergeApproved(rows){
           if(c.field==="ver"&&v&&v.length<=30)spx.ver=v;else if(c.field==="status"&&v)spx.status=v;else if(c.field==="author"&&v)spx.author=v.slice(0,100);
           else if(c.field==="prog"&&/^\d{1,3}$/.test(v))spx.prog=Math.min(100,+v);else if(c.field==="upd"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)spx.upd=v});return}
       var przedE={ver:g.ver,status:g.status},updR="";
-      (d.changes||[]).forEach(function(c){if(c.field==="upd"){var u=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(u)&&u<=day)updR=u;return}if(EDIT.indexOf(c.field)<0)return;var v=String(c.to==null?"":c.to).trim();
+      (d.changes||[]).forEach(function(c){if(c.field==="upd"){var u=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(u)&&u<=day)updR=u;return}var v=String(c.to==null?"":c.to).trim();if(c.field==="lore"||c.field==="gamereader"){if(/^https:\/\//i.test(v))g[c.field]=v;return}/* (10.12) lektor od bota */if(EDIT.indexOf(c.field)<0)return;
         if(c.field==="link"&&!/^https?:\/\//i.test(v))return;if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre});
       if(day&&spUpdKey(przedE,g))g.upd=day;if(updR)g.upd=updR}
     else if(r.kind==="modedit"){var gm=find(d.key);if(!gm)return;if(Array.isArray(d.zakres)&&!d.zakres.some(function(p){return p&&String(gm.platform||"").toLowerCase().indexOf(String(p).toLowerCase())>=0}))return;var przedM={ver:gm.ver,status:gm.status};

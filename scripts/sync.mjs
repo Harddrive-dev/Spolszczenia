@@ -65,7 +65,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
     else if(c.field==="prog"&&/^\d{1,3}$/.test(v))sp.prog=Math.min(100,+v);else if(c.field==="upd"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)sp.upd=v}
    continue}
   const przed={ver:g.ver,status:g.status};let updR="";
-  for(const c of d.changes||[]){if(c.field==="upd"){const v=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)updR=v;continue}if(!EDIT.includes(c.field))continue;const v=String(c.to==null?"":c.to).trim();
+  for(const c of d.changes||[]){if(c.field==="upd"){const v=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)updR=v;continue}const v=String(c.to==null?"":c.to).trim();if(c.field==="lore"||c.field==="gamereader"){if(/^https:\/\//i.test(v))g[c.field]=v;continue}/* (10.12) lektor od bota */if(!EDIT.includes(c.field))continue;
    if(c.field==="link"&&!/^https?:\/\//i.test(v))continue;if(c.field==="prog"){if(/^\d{1,3}$/.test(v))g.prog=Math.min(100,+v);continue}/* postęp jako liczba (zmiany od bota, 26.11) */if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre}
   if(day&&spUpd(przed,g))g.upd=day;if(updR)g.upd=updR}
  else if(r.kind==="modedit"){const g=find(d.key);if(!g)continue;if(!wZakresie(g,d)){console.log("Pominięto poprawkę spoza sekcji opiekuna:",r.game,"(",(d.zakres||[]).join(", "),")");continue}const przed={ver:g.ver,status:g.status};

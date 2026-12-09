@@ -28624,6 +28624,22 @@
     }
   },
   {
+    "game": "Remothered: Red Nun's Legacy",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/remothered-red-nuns-legacy",
+    "genre": "Horror",
+    "dodano": "2026-12-09",
+    "img": "https://cdn.grypopolsku.pl/okladki/remothered-red-nun-s-legacy-a6fe956f.webp",
+    "opis": "Remothered: Red Nun's Legacy to trzecia, finałowa odsłona psychologicznej serii survival horrorów Remothered, stworzona i wydana przez włoskie studio Stormind Games 27 października 2026 roku. Gra kontynuuje tradycje klasycznych horrorów skradankowych (inspirowanych m.in. serią Clock Tower), łącząc walkę o przetrwanie bez broni palnej z rozwiązywaniem zagadek i gęstą, psychologiczną narracją.",
+    "steam": 3335310,
+    "upd": "2026-12-09"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28642,21 +28658,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "Remothered: Red Nun's Legacy",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/remothered-red-nuns-legacy",
-    "genre": "Horror",
-    "dodano": "2026-12-09",
-    "img": "https://cdn.grypopolsku.pl/okladki/remothered-red-nun-s-legacy-a6fe956f.webp",
-    "opis": "Remothered: Red Nun's Legacy to trzecia, finałowa odsłona psychologicznej serii survival horrorów Remothered, stworzona i wydana przez włoskie studio Stormind Games 27 października 2026 roku. Gra kontynuuje tradycje klasycznych horrorów skradankowych (inspirowanych m.in. serią Clock Tower), łącząc walkę o przetrwanie bez broni palnej z rozwiązywaniem zagadek i gęstą, psychologiczną narracją.",
-    "steam": 3335310,
-    "upd": "2026-12-09"
   }
 ]

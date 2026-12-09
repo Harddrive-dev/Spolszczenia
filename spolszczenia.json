@@ -28571,5 +28571,37 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "F.E.A.R.",
+    "platform": "Android",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "sir_votoms",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=286874261",
+    "lore": "https://lorespeak.pl/games/fear",
+    "genre": "Horror",
+    "dodano": "2026-12-09",
+    "img": "https://cdn.grypopolsku.pl/okladki/f-e-a-r-d38086d0.webp",
+    "opis": "F.E.A.R. (First Encounter Assault Recon) to pierwszoosobowa strzelanka (FPS) z elementami horroru psychologicznego, stworzona przez studio Monolith Productions i wydana przez Vivendi Universal Games w październiku 2005 roku. Gra zyskała status kultowej dzięki przełomowej sztucznej inteligencji przeciwników, filmowym efektom spowolnienia czasu oraz mrocznej atmosferze inspirowanej japońskim kinem grozy (m.in. The Ring i Ju-On).",
+    "steam": 21090,
+    "upd": "2026-12-09"
+  },
+  {
+    "game": "Lies of P",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/lies-of-p",
+    "genre": "RPG",
+    "dodano": "2026-12-09",
+    "opis": "Lies of P to mroczna gra akcji RPG typu soulslike, stworzona przez południowokoreańskie studio Round8 Studio i wydana przez Neowiz we wrześniu 2023 roku. Produkcja stanowi luźną, mroczną adaptację klasycznej powieści Carla Collodiego Przygody Pinokia, przenosząc jej akcję do pogrążonego w chaosie miasta inspirowanego europejską epoką Belle Époque.",
+    "steam": 1627720,
+    "upd": "2026-12-09"
   }
 ]

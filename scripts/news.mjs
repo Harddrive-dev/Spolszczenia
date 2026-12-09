@@ -16,11 +16,13 @@ const CATS={"Premiera":"c-premiera","Nowe spolszczenie":"c-nowe","Aktualizacja":
 let rows;
 if(process.env.NEWS_FILE){rows=JSON.parse(fs.readFileSync(process.env.NEWS_FILE,"utf8"))}
 else{
-  const res=await fetch(SB+"/rest/v1/news?select=*&published=eq.true&order=created_at.desc&limit=500",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  // (9.12) wszystkie opublikowane wpisy, po 1000 naraz (wcześniej limit 500 – przy 501. wpisie najstarszy znikał razem ze swoją stroną)
+  rows=[];for(let off=0;;off+=1000){
+  const res=await fetch(SB+"/rest/v1/news?select=*&published=eq.true&order=created_at.desc,id.desc&limit=1000&offset="+off,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
   if(!res.ok){const t=await res.text();
-    if(res.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tabela news jeszcze nie istnieje (uruchom aktualnosci.sql w Supabase). Generuję pustą listę.");rows=[]}
+    if(res.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tabela news jeszcze nie istnieje (uruchom aktualnosci.sql w Supabase). Generuję pustą listę.");rows=[];break}
     else{console.error("Błąd Supabase",res.status,t);process.exit(1)}}
-  else rows=await res.json();
+  const part=await res.json();rows=rows.concat(part);if(part.length<1000)break}
 }
 rows=rows.filter(r=>r&&SLUG.test(r.slug||"")&&r.title&&r.body&&r.published!==false);
 
@@ -121,12 +123,26 @@ fs.mkdirSync(OUT,{recursive:true});
 const cats=[...new Set(rows.map(r=>r.category))];
 // (6.12) premiery i zwiastuny (scripts/premiery-widok.mjs) – boczna kolumna na komputerze, ramka na telefonie, pełne widoki pod filtrami
 const PW=rows.length?premieryHtml(OUT,process.env.NEWS_DATA||"spolszczenia.json"):null;
-const listBody=(PW?'<div class="aklay">':'')+'<div class="panel"><h1 class="pt">Aktualności</h1>'+
-  (rows.length?'<input class="srch" id="q" type="search" placeholder="Szukaj w aktualnościach…" aria-label="Szukaj w aktualnościach"><div class="chips"><button type="button" class="chip on" data-c="">Wszystko</button>'+cats.map(c=>'<button type="button" class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")+(PW?PW.chips:'')+'</div>'+AKV_CHIPS+(PW?PW.mini+PW.widoki:'')+item(rows[0],true)+rows.slice(1).map(r=>item(r,false)).join("")+'<p class="empty" id="empty" style="display:none">Brak wpisów pasujących do wyszukiwania.</p>'
-  :'<p class="empty">Na razie nie ma jeszcze żadnych aktualności. Zajrzyj tu wkrótce!</p><input id="q" type="hidden"><span id="empty" style="display:none"></span>')+'</div>'+(PW?PW.aside+'</div>':'');
+// (9.12) lista po NA_STRONE wpisów: /aktualnosci/ = najnowsze, /aktualnosci/strona/2/, /3/… = starsze (przeglądarka pobiera tylko swoją stronę).
+// Wyszukiwarka i filtry kategorii przeszukują wszystkie wpisy: news.js dociąga wtedy mały spis /aktualnosci/spis.json.
+const NA_STRONE=40,STRONY=Math.max(1,Math.ceil(rows.length/NA_STRONE));
+const stronaUrl=k=>k<=1?"/aktualnosci/":"/aktualnosci/strona/"+k+"/";
+function pager(k){if(STRONY<2)return "";const nr=[];for(let i=1;i<=STRONY;i++)if(i===1||i===STRONY||Math.abs(i-k)<=2)nr.push(i);else if(nr[nr.length-1]!=="…")nr.push("…");
+  return '<nav class="pager akpg" aria-label="Strony aktualności">'+(k>1?'<a class="btn" href="'+stronaUrl(k-1)+'" rel="prev">← Nowsze</a>':'')+nr.map(i=>i==="…"?'<span class="gap">…</span>':i===k?'<span class="btn on" aria-current="page">'+i+'</span>':'<a class="btn" href="'+stronaUrl(i)+'">'+i+'</a>').join("")+(k<STRONY?'<a class="btn" href="'+stronaUrl(k+1)+'" rel="next">Starsze wpisy →</a>':'')+'</nav>'}
+function listBody(k){const part=rows.slice((k-1)*NA_STRONE,k*NA_STRONE),p1=k===1;
+  return (PW?'<div class="aklay">':'')+'<div class="panel"><h1 class="pt">Aktualności'+(p1?'':' <span class="ptn">– strona '+k+'</span>')+'</h1>'+
+  (rows.length?'<input class="srch" id="q" type="search" placeholder="Szukaj w aktualnościach…" aria-label="Szukaj w aktualnościach"><div class="chips"><button type="button" class="chip on" data-c="">Wszystko</button>'+cats.map(c=>'<button type="button" class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join("")+(PW?(p1?PW.chips:'<a class="chip" href="/aktualnosci/#premiery">Premiery</a><a class="chip" href="/aktualnosci/#zwiastuny">Zwiastuny</a>'):'')+'</div>'+(p1?AKV_CHIPS+(PW?PW.mini+PW.widoki:''):'')+
+   (p1?item(part[0],true)+part.slice(1).map(r=>item(r,false)).join(""):part.map(r=>item(r,false)).join(""))+'<div id="akwyn"></div><p class="empty" id="empty" style="display:none">Brak wpisów pasujących do wyszukiwania.</p>'+pager(k)
+  :'<p class="empty">Na razie nie ma jeszcze żadnych aktualności. Zajrzyj tu wkrótce!</p><input id="q" type="hidden"><span id="empty" style="display:none"></span>')+'</div>'+(PW?PW.aside+'</div>':'')}
 const listDesc="Aktualności ze świata polskich wersji językowych gier: premiery, nowe spolszczenia, aktualizacje i ogłoszenia GryPoPolsku.pl.";
-fs.writeFileSync(path.join(OUT,"index.html"),page({title:"Aktualności – GryPoPolsku.pl",desc:listDesc,url:SITE+"/aktualnosci/",body:listBody,og:{title:"Aktualności – GryPoPolsku.pl",image:DEF_IMG},pageType:"list",
+fs.writeFileSync(path.join(OUT,"index.html"),page({title:"Aktualności – GryPoPolsku.pl",desc:listDesc,url:SITE+"/aktualnosci/",body:listBody(1),og:{title:"Aktualności – GryPoPolsku.pl",image:DEF_IMG},pageType:"list",
   ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Aktualności – GryPoPolsku.pl",url:SITE+"/aktualnosci/",inLanguage:"pl"}}));
+fs.rmSync(path.join(OUT,"strona"),{recursive:true,force:true});
+for(let k=2;k<=STRONY;k++){const d=path.join(OUT,"strona",String(k)),t="Aktualności – strona "+k+" – GryPoPolsku.pl";fs.mkdirSync(d,{recursive:true});
+  fs.writeFileSync(path.join(d,"index.html"),page({title:t,desc:listDesc+" Strona "+k+".",url:SITE+stronaUrl(k),body:listBody(k),og:{title:t,image:DEF_IMG},pageType:"list",
+    ld:{"@context":"https://schema.org","@type":"CollectionPage",name:t,url:SITE+stronaUrl(k),inLanguage:"pl"}}))}
+// spis wszystkich wpisów do wyszukiwarki (s adres, t tytuł, c kategoria, d data, x zajawka, i okładka, j serduszko)
+fs.writeFileSync(path.join(OUT,"spis.json"),JSON.stringify(rows.map(r=>{const o={s:r.slug,t:r.title,c:r.category||"",cc:CATS[r.category]||"c-ogl",d:(p=>p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"))(parts(r.created_at)),x:r.excerpt||String(r.body).replace(/[#*\[\]()\-]/g," ").replace(/\s+/g," ").trim().slice(0,160)},c=cover(r),h=cover(r)||imgOf(r);if(c)o.i=c;if(h&&h!==c&&/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(h))o.h=h;return o}))+"\n"); // h = obrazek do serduszka, gdy inny niż okładka
 // wpisy
 // gry z katalogu wymienione w tytule wpisu (ramka „Gra z tego wpisu” + plik dla stron gier)
 let KAT=[];try{const d=JSON.parse(fs.readFileSync(process.env.NEWS_DATA||"spolszczenia.json","utf8"));KAT=Array.isArray(d)?d:(d.items||[])}catch(e){console.log("Brak katalogu do powiązań:",e.message)}
@@ -153,7 +169,7 @@ for(const r of rows){
    ld:{"@context":"https://schema.org","@type":"NewsArticle",headline:r.title.slice(0,110),description:desc,image:[ogImg],datePublished:r.created_at,dateModified:r.updated_at||r.created_at,inLanguage:"pl",author:{"@type":"Organization",name:r.author||"GryPoPolsku.pl"},publisher:{"@type":"Organization",name:"GryPoPolsku.pl",logo:{"@type":"ImageObject",url:DEF_IMG}},mainEntityOfPage:url}}))}
 fs.writeFileSync(path.join(OUT,"powiazania.json"),JSON.stringify(POW,null,1)+"\n");
 // sprzątanie usuniętych wpisów
-const keep=new Set(rows.map(r=>r.slug));
+const keep=new Set(rows.map(r=>r.slug));keep.add("strona"); // (9.12) strony listy /aktualnosci/strona/N/
 for(const e of fs.readdirSync(OUT,{withFileTypes:true}))if(e.isDirectory()&&!keep.has(e.name))fs.rmSync(path.join(OUT,e.name),{recursive:true,force:true});
 // sitemap
 let sm=fs.existsSync(SITEMAP)?fs.readFileSync(SITEMAP,"utf8"):'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';

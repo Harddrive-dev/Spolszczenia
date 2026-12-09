@@ -495,3 +495,11 @@ html[data-akv="premiery"] .akv[data-c="Premiery"],html[data-akv="zwiastuny"] .ak
 .nmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nmeta .nul{margin-left:auto}
 .ntop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ntop .back{margin-bottom:0}
 .nul{width:36px;height:36px;border:1px solid var(--line)}.nul svg{width:19px;height:19px}.nul:hover,.nul:focus-visible{border-color:#e0566b}.nul.on{border-color:color-mix(in srgb,#e0566b 55%,var(--line))}
+/* (9.12) strony listy aktualności: 40 wpisów na stronę, na dole numery stron i „Starsze wpisy →” */
+.akpg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:22px 0 6px}
+.akpg .btn{display:inline-block;width:auto;min-width:40px;padding:6px 12px;text-decoration:none;text-align:center}
+.akpg .gap{color:var(--muted);padding:0 4px}
+.akpg .btn.on{background:var(--accent);border-color:var(--accent);color:#1b1206;font-weight:800;cursor:default}
+.akpg.h{display:none}
+.ptn{color:var(--muted);font-weight:600;font-size:.62em;white-space:nowrap}
+a.chip{text-decoration:none;display:inline-flex;align-items:center}

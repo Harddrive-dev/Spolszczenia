@@ -281,10 +281,10 @@ function initList(){
   var PG=document.querySelector(".akpg"),WYN=$("akwyn"),SPIS=null,spisP=null;
   function spisLaduj(){if(!PG||spisP)return;spisP=fetch("/aktualnosci/spis.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(Array.isArray(d)){SPIS=d;apply()}else spisP=null}).catch(function(){spisP=null})}
   var MIES=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
-  function wynItem(x){var u="/aktualnosci/"+encodeURIComponent(x.s)+"/",p=String(x.d||"").split("-"),dl=p.length===3?(+p[2])+" "+MIES[+p[1]-1]+" "+p[0]:"",im=x.h||x.i||"";
+  function wynItem(x,zT){var u="/aktualnosci/"+encodeURIComponent(x.s)+"/",p=String(x.d||"").split("-"),dl=p.length===3?(+p[2])+" "+MIES[+p[1]-1]+" "+p[0]:"",im=x.h||x.i||"";
     var j={slug:x.s,t:String(x.t).slice(0,200),k:String(x.c||"").slice(0,40),img:/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(im)?im:"",d:x.d||""};
     var ini=String(x.t).replace(/[^\p{L}\p{N} ]/gu,"").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()||"G.";
-    return '<div class="it" data-c="'+esc(x.c)+'"><a class="cov" href="'+u+'" aria-label="'+esc(x.t)+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':esc(ini))+'</a><div><div class="nmeta"><span class="etag '+esc(x.cc||"c-ogl")+'">'+esc(x.c)+'</span> <span class="d">'+esc(dl)+'</span>'+
+    return '<div class="it"'+(zT?' data-t="'+esc((x.t+" "+x.x+" "+x.c).toLowerCase())+'"':'')+' data-c="'+esc(x.c)+'"><a class="cov" href="'+u+'" aria-label="'+esc(x.t)+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':esc(ini))+'</a><div><div class="nmeta"><span class="etag '+esc(x.cc||"c-ogl")+'">'+esc(x.c)+'</span> <span class="d">'+esc(dl)+'</span>'+
       '<span class="ulh nul" role="button" tabindex="0" aria-pressed="false" aria-label="Zapisz na później" title="Zapisz na później (Moje ulubione → Aktualności)" data-ul="n" data-j="'+esc(JSON.stringify(j))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span></div>'+
       '<h3><a href="'+u+'">'+esc(x.t)+'</a></h3><p class="ex">'+esc(x.x)+'</p><div class="bar"><a class="more" href="'+u+'">Czytaj i komentuj →</a></div></div></div>'}
   function apply(){var s=(q.value||"").toLowerCase().trim(),n=0,els=document.querySelectorAll("[data-t]"),widok=cat==="Premiery"||cat==="Zwiastuny";
@@ -297,6 +297,13 @@ function initList(){
     var mi=document.querySelector(".akmini");if(mi)mi.classList.toggle("h",widok);
     $("empty").style.display=n?"none":""}
   q.addEventListener("input",apply);q.addEventListener("focus",spisLaduj);
+  // (9.12) przeglądarka trzyma stronę Aktualności do 10 min (GitHub Pages) – po przejściu z innej karty nowego wpisu nie było widać bez F5.
+  // Na pierwszej stronie listy sprawdzamy małą listę 10 najnowszych i dopisujemy na górze to, czego tu jeszcze nie ma.
+  if(!/\/strona\/\d+\/?$/.test(location.pathname))fetch("/aktualnosci/najnowsze.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    var pierwszy=document.querySelector(".panel .hero, .panel .it[data-t]");if(!Array.isArray(d)||!pierwszy)return;var jest={},nowe="";
+    document.querySelectorAll(".panel .hero h3 a, .panel .it[data-t] h3 a").forEach(function(a){jest[a.getAttribute("href")]=1});
+    for(var i=0;i<d.length;i++){if(jest["/aktualnosci/"+d[i].s+"/"])break;nowe+=wynItem(d[i],true)}
+    if(!nowe)return;pierwszy.insertAdjacentHTML("beforebegin",nowe);apply();if(window.UL&&UL.maluj)UL.maluj()}).catch(function(){});
   chips=document.querySelectorAll(".chips button.chip"); // (9.12) na stronach 2, 3… „Premiery” / „Zwiastuny” to zwykłe linki do /aktualnosci/#…
   function wybierz(c){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply();document.documentElement.removeAttribute("data-akv")} // (6.12) znacznik z pierwszej klatki niepotrzebny – dalej rządzi apply()
   chips.forEach(function(c){c.onclick=function(){wybierz(c);var h=cat==="Premiery"?"#premiery":cat==="Zwiastuny"?"#zwiastuny":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+h)}});

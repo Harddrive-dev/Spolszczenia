@@ -142,7 +142,10 @@ for(let k=2;k<=STRONY;k++){const d=path.join(OUT,"strona",String(k)),t="Aktualno
   fs.writeFileSync(path.join(d,"index.html"),page({title:t,desc:listDesc+" Strona "+k+".",url:SITE+stronaUrl(k),body:listBody(k),og:{title:t,image:DEF_IMG},pageType:"list",
     ld:{"@context":"https://schema.org","@type":"CollectionPage",name:t,url:SITE+stronaUrl(k),inLanguage:"pl"}}))}
 // spis wszystkich wpisów do wyszukiwarki (s adres, t tytuł, c kategoria, d data, x zajawka, i okładka, j serduszko)
-fs.writeFileSync(path.join(OUT,"spis.json"),JSON.stringify(rows.map(r=>{const o={s:r.slug,t:r.title,c:r.category||"",cc:CATS[r.category]||"c-ogl",d:(p=>p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"))(parts(r.created_at)),x:r.excerpt||String(r.body).replace(/[#*\[\]()\-]/g," ").replace(/\s+/g," ").trim().slice(0,160)},c=cover(r),h=cover(r)||imgOf(r);if(c)o.i=c;if(h&&h!==c&&/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(h))o.h=h;return o}))+"\n"); // h = obrazek do serduszka, gdy inny niż okładka
+const SPIS=rows.map(r=>{const o={s:r.slug,t:r.title,c:r.category||"",cc:CATS[r.category]||"c-ogl",d:(p=>p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"))(parts(r.created_at)),x:r.excerpt||String(r.body).replace(/[#*\[\]()\-]/g," ").replace(/\s+/g," ").trim().slice(0,160)},c=cover(r),h=cover(r)||imgOf(r);if(c)o.i=c;if(h&&h!==c&&/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(h))o.h=h;return o}); // h = obrazek do serduszka, gdy inny niż okładka
+fs.writeFileSync(path.join(OUT,"spis.json"),JSON.stringify(SPIS)+"\n");
+// (9.12) 10 najnowszych wpisów: lista doczytuje je przy każdym wejściu (przeglądarka trzyma stronę do 10 min – nowy wpis był widoczny dopiero po F5)
+fs.writeFileSync(path.join(OUT,"najnowsze.json"),JSON.stringify(SPIS.slice(0,10))+"\n");
 // wpisy
 // gry z katalogu wymienione w tytule wpisu (ramka „Gra z tego wpisu” + plik dla stron gier)
 let KAT=[];try{const d=JSON.parse(fs.readFileSync(process.env.NEWS_DATA||"spolszczenia.json","utf8"));KAT=Array.isArray(d)?d:(d.items||[])}catch(e){console.log("Brak katalogu do powiązań:",e.message)}

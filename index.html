@@ -1601,14 +1601,18 @@ window.addEventListener("pagehide",function(){if(onCat())saveF(scrollPos())});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#tb a.g,#cards a.g");if(a)saveF(scrollPos())},true);
 // Wstawia HTML tylko gdy coś się zmieniło – przy ładowaniu tabela jest liczona kilka razy (dane, zatwierdzone zmiany),
 // a podmiana wierszy pod kursorem „gubiła” kliknięcia przez ułamek sekundy.
-function setHtml(el,h){if(!el||el.__h===h)return;if(el.__h&&typeof authWait==="function"&&authWait())return; /* (4.12) zaraz po odświeżeniu, zanim wróci logowanie, zostaje zapamiętana tabela – inaczej na chwilę znikały z wierszy rzeczy widoczne tylko po zalogowaniu */el.innerHTML=h;el.__h=h;if(el.id==="tb")fitAu()}
+function setHtml(el,h){if(!el||el.__h===h)return;if(el.__h&&typeof authWait==="function"&&authWait())return; /* (4.12) zaraz po odświeżeniu, zanim wróci logowanie, zostaje zapamiętana tabela – inaczej na chwilę znikały z wierszy rzeczy widoczne tylko po zalogowaniu */el.innerHTML=h;el.__h=h;if(el.id==="tb")fitAuPlan()}
 // Długa nazwa autora: skracamy ją sami („…” tuż za ostatnią literą), żeby ocena ★ stała zaraz obok – bez dziury, jaką zostawia skracanie w CSS
-function fitAu(){document.querySelectorAll("#tb .aun").forEach(function(s){var p=s.parentNode,b=p.querySelector(".ocb"),f=s.getAttribute("data-f");
-  if(f===null){f=s.textContent;s.setAttribute("data-f",f)}s.textContent=f;s.style.flex="";s.removeAttribute("title");
-  if(s.scrollWidth<=s.clientWidth+1)return;var av=s.getBoundingClientRect().width,lo=0,hi=f.length;s.style.flex="none";
-  while(lo<hi){var m=(lo+hi+1)>>1;s.textContent=f.slice(0,m).replace(/\s+$/,"")+"…";if(s.getBoundingClientRect().width<=av+.5)lo=m;else hi=m-1}
-  s.textContent=f.slice(0,lo).replace(/\s+$/,"")+"…";s.title=f})}
-var fitAuT;window.addEventListener("resize",function(){clearTimeout(fitAuT);fitAuT=setTimeout(fitAu,150)});
+function fitAu(){var L=[].slice.call(document.querySelectorAll("#tb .aun"));if(!L.length)return; /* (9.12) bez „zacinania”: najpierw wszystkie zapisy, potem jeden pomiar, długość „…” liczona na kanwie – wcześniej każdy wiersz wymuszał osobne przeliczenie układu strony */
+  var F=L.map(function(s){var f=s.getAttribute("data-f");if(f===null){f=s.textContent;s.setAttribute("data-f",f)}if(s.textContent!==f)s.textContent=f;if(s.style.flex)s.style.flex="";if(s.title)s.removeAttribute("title");return f});
+  var W=L.map(function(s){return s.scrollWidth>s.clientWidth+1?s.getBoundingClientRect().width:0}),cs=null;
+  var cx=fitAu.cx||(fitAu.cx=document.createElement("canvas").getContext("2d"));
+  L.forEach(function(s,i){var av=W[i];if(!av)return;if(!cs){cs=getComputedStyle(s);cx.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily}
+    var f=F[i],cut=function(m){return f.slice(0,m).replace(/\s+$/,"")+"…"},lo=0,hi=f.length;
+    while(lo<hi){var m=(lo+hi+1)>>1;if(cx.measureText(cut(m)).width<=av+.5)lo=m;else hi=m-1}
+    s.style.flex="none";s.textContent=cut(lo);s.title=f})}
+var fitAuT,fitAuR;function fitAuPlan(){if(!fitAuR)fitAuR=requestAnimationFrame(function(){fitAuR=0;fitAu()})} /* kilka podmian tabeli w jednej klatce = jedno skracanie */
+window.addEventListener("resize",function(){clearTimeout(fitAuT);fitAuT=setTimeout(fitAu,150)});
 function odswiezLiczniki(){document.querySelectorAll(".cbtn[data-k]").forEach(function(b){var n=counts[b.getAttribute("data-k")]||0,t=n?"Rozmowy o grze ("+n+")":"Rozmowy o grze",x=b.querySelector("b");if(x)x.textContent=n;b.title=t;b.setAttribute("aria-label",t)})}
 function render(){
   syncBar();var all=filtered(),pages=Math.max(1,Math.ceil(all.length/PS));if(page>pages)page=pages;if(page<1)page=1;saveF();

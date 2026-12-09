@@ -174,7 +174,7 @@ document.addEventListener("click",async function(e){var b=e.target.closest&&e.ta
   if(!me()){openLogin();return}
   if(!favReady||favBusy)return;favBusy=true;var k=document.body.getAttribute("data-key")||"",on=!favOn;favOn=on;favBtn();
   try{var r=on?await sb.from("favorites").insert({game_key:k,seen:favEvDate()}):await sb.from("favorites").delete().eq("game_key",k);if(r.error)throw r.error;
-    favCAdd(on?1:-1,false);favKSet(k,on,on?{c:"",t:new Date().toISOString(),s:favEvDate()||""}:null);
+    favCAdd(on?1:-1,false);favKSet(k,on,on?{c:"",t:new Date().toISOString(),s:favEvDate()||""}:null);try{var vs=JSON.parse(localStorage.getItem("view.snap")||"null");if(vs){delete vs["#/ulubione"];delete vs["#/steam"];localStorage.setItem("view.snap",JSON.stringify(vs))}}catch(e9){}   /* (9.12) zapamiętany wygląd Ulubionych nieaktualny */
     favToast(on?'♥ Dodano do ulubionych. Dostaniesz znak, gdy pojawi się aktualizacja. <a href="/#/ulubione">Moje ulubione →</a>':'Usunięto z ulubionych.')}
   catch(err){favOn=!on;favBtn();favToast("Nie udało się zapisać. Spróbuj ponownie za chwilę.",1)}
   favBusy=false});

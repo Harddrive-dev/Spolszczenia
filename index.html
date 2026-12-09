@@ -1432,7 +1432,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=12" defer></script><script src="/ulub.js?v=3" defer></script>
+<script src="/powiad.js?v=12" defer></script><script src="/ulub.js?v=4" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -3052,7 +3052,7 @@ async function favToggle(k){
   if(FAV.busy[k])return;FAV.busy[k]=1;
   var was=FAV.m[k],on=!was,g=gameByKey(k),ev=g?nwEvent(g).date:"",now=new Date().toISOString();if(!/^\d{4}-\d{2}-\d{2}$/.test(ev))ev="";
   if(on)FAV.m[k]={c:favDay(now),t:now,s:ev};else delete FAV.m[k];
-  favUI();
+  favUI();vsUsun(["#/ulubione","#/steam"]);
   try{var r=on?await sb.from("favorites").insert({game_key:k,seen:ev||null}):await sb.from("favorites").delete().eq("game_key",k);
     if(r.error)throw r.error;
     favToast(on?'♥ Dodano do ulubionych. Dostaniesz znak, gdy pojawi się aktualizacja. <a href="#/ulubione">Moje ulubione →</a>':'Usunięto z ulubionych. <button type="button" class="lnk" data-fundo="'+esc(k)+'">Cofnij</button>')}
@@ -3494,6 +3494,8 @@ function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.in
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
 var PSNT=null;
+// (9.12) po zmianie ulubionych zapamiętany wygląd innych widoków jest nieaktualny – usuwamy go (widok, który jest na ekranie, zapisze się sam od nowa)
+function vsUsun(hs){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(!c)return;var z=false;hs.forEach(function(h){if(c[h]&&location.hash!==h){delete c[h];z=true}});if(z)localStorage.setItem("view.snap",JSON.stringify(c))}catch(e){}}
 // (5.12) zapis „view.snap” – gdy widok Ulubione / Gry ze Steam / Ranking jest gotowy (sesja, pełny katalog), po chwili spokoju; max 3 widoki
 var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview"};
 function viewSnapPlan(){clearTimeout(VSN_T);VSN_T=setTimeout(viewSnapSave,600)}

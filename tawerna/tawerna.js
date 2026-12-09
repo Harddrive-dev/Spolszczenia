@@ -187,24 +187,41 @@ function serBtn(kind,x,on){return '<button type="button" class="twab twser'+(on?
 function doSerce(b){var u=me();if(!u){login();return}var o=b.getAttribute("data-o"),id=+b.getAttribute("data-id"),k=o+id;
   var row=o==="w"?(S.view==="watek"&&S.wpis&&S.wpis.id===id?S.wpis:S.rows.find(function(x){return x.id===id})):S.odp.find(function(x){return x.id===id});
   var prev=!!S.mojeS[k],old=+(b.querySelector("b")||{}).textContent||0,nv=!prev;
-  function paint(on,n){document.querySelectorAll('.twser[data-o="'+o+'"][data-id="'+id+'"]').forEach(function(x){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.innerHTML=(on?IC.serceOn:IC.serce)+'<b>'+n+'</b>'});S.mojeS[k]=on;if(row){row.serca=n;if(o==="w")row.moje_serce=on}}
+  function paint(on,n){document.querySelectorAll('.twser[data-o="'+o+'"][data-id="'+id+'"]').forEach(function(x){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.innerHTML=(on?IC.serceOn:IC.serce)+'<b>'+n+'</b>'});S.mojeS[k]=on;if(row){row.serca=n;if(o==="w")row.moje_serce=on}
+    if(o==="w")pmWpis(id,function(x,e){x.serca=n;x.moje_serce=on;e.s=(e.s||[]).filter(function(q){return q!==k});if(on)e.s.push(k);return x});thZapisz()}
   paint(nv,Math.max(0,old+(nv?1:-1)));
   sb.rpc("tawerna_serce",{p_obiekt:o,p_id:id,p_on:nv}).then(function(r){if(r.error)throw r.error;paint(nv,+r.data)}).catch(function(e){paint(prev,old);toast("Nie udało się dać serduszka: "+plErr(e),true)})}
 // moje serduszka (podświetlenie ♥) – dla wpisów spoza listy „tawerna_lista” i dla odpowiedzi w wątku
 function mojeSerca(o,ids){if(!sb||!me()||!ids.length)return Promise.resolve();return sb.from("tawerna_serca").select("obiekt,obiekt_id").eq("obiekt",o).in("obiekt_id",ids).then(function(r){(r.data||[]).forEach(function(x){S.mojeS[x.obiekt+x.obiekt_id]=true})},function(){})}
 function shBtn(u,t){return '<button type="button" class="twab twsh" data-act="udost" data-u="'+u+'" data-t="'+esc(t||"")+'" title="Udostępnij" aria-haspopup="true">'+IC.udost+'<span class="twlbl">Udostępnij</span></button>'}
 function obsBtn(k){var on=ME.obs.indexOf(k)>=0;return '<button type="button" class="twsmall twobs'+(on?" on":"")+'" data-act="obs" data-g="'+esc(k)+'">'+(on?"✓ Obserwujesz":/^news:/.test(k)?"Obserwuj":"Obserwuj grę")+'</button>'}
-// (9.12) „Zapisane” w pamięci przeglądarki zmieniają się od razu przy Zapisz / Usuń (bez starego wpisu po odświeżeniu)
+// (9.12) Pamięć list i wątków (tw.f, tw.t, tw.pf) zmienia się od razu przy każdej akcji – po odświeżeniu nie widać starego stanu
+function wPam(w){var g=w.gra&&GRY?gra(w.gra):null,x={};for(var k in w)if(k!=="_gn"&&k!=="_gx")x[k]=w[k];if(g){x._gn=g.n;x._gx=!g.news}return x}
+function pmWpis(id,fn){try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(k){var e=m[k];if(!e||!e.rows)return;var r=[];e.rows.forEach(function(x){if(x.id!==id){r.push(x);return}z=true;var y=fn(x,e,false);if(y)r.push(y)});e.rows=r});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
+  try{var t=JSON.parse(localStorage.getItem("tw.t")||"{}")||{},c=t["w"+id];if(c&&c.wpis){var y=fn(c.wpis,c,true);if(y)c.wpis=y;else delete t["w"+id];localStorage.setItem("tw.t",JSON.stringify(t))}}catch(e){}}
+function thZapisz(){if(S.view==="watek"&&S.wpis)try{pm("tw.t","w"+S.wpis.id,JSON.parse(thJson()),25)}catch(e){}}
+function pfLicz(d){var u=me();if(!u)return;var c=pm("tw.pf",u.id);if(c&&c.n&&c.n.w!=null){c.n.w=Math.max(0,c.n.w+d);pm("tw.pf",u.id,c,30)}if(PROF.id===u.id&&PROF.n&&PROF.n.w!=null)PROF.n.w=Math.max(0,PROF.n.w+d)}
+function pmNowy(w){var u=me();if(!u)return;var x=wPam(w);x.moj_glos=null;x.moje_serce=false;
+  try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(k){var e=m[k];if(!e||!e.rows||e.u&&e.u!==u.id)return;var p=new URLSearchParams(k.split("?")[1]||""),wd=p.get("widok"),pr=p.get("profil"),tb=p.get("tab"),ok=false;
+    if(wd==="moje"||(wd==="profil"&&!tb)||(pr===u.id&&!tb))ok=true;
+    else if(wd==="obserwowane")ok=!!(w.gra&&ME.obs.indexOf(w.gra)>=0);
+    else if(!wd&&!pr&&!p.get("szukaj")){var so=p.get("sort")||"gorace";ok=so!=="najlepsze"&&(!p.get("rodzaj")||p.get("rodzaj")===w.rodzaj)&&(!p.get("gra")||p.get("gra")===w.gra)}
+    if(!ok)return;var i=0;if(!wd&&!pr)while(i<e.rows.length&&e.rows[i].przypiety)i++;e.rows=e.rows.filter(function(y){return y.id!==w.id});e.rows.splice(i,0,x);if(e.rows.length>ILE){e.rows.length=ILE;e.k=false}z=true});
+    if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
+  pfLicz(1)}
+// „Zapisane” w pamięci przeglądarki zmieniają się od razu przy Zapisz / Usuń (bez starego wpisu po odświeżeniu)
 function zapWidok(){return S.view==="feed"&&(S.tryb==="zap"||((S.tryb==="profil"||S.tryb==="osoba")&&S.ptab==="z"))}
-function zapPam(id,dodaj){var w=null;if(dodaj){w=(S.wpis&&S.wpis.id===id?S.wpis:null)||S.rows.find(function(x){return x.id===id})||null;if(w){var g=w.gra&&GRY?gra(w.gra):null,x={};for(var k in w)x[k]=w[k];if(g){x._gn=g.n;x._gx=!g.news}w=x}}
+function zapPam(id,dodaj){var w=null;if(dodaj){w=(S.wpis&&S.wpis.id===id?S.wpis:null)||S.rows.find(function(x){return x.id===id})||null;if(w)w=wPam(w)}
   try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(k){if(!/[?&](widok|tab)=zapisane(&|$)/.test(k)||!m[k]||!m[k].rows)return;var e=m[k],r=e.rows.filter(function(x){return x.id!==id});
     if(dodaj){if(!w){delete m[k];z=true;return}r.unshift(w);r.sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at))});if(r.length>ILE){r=r.slice(0,ILE);e.k=false}}
     if(r.length!==e.rows.length||dodaj){e.rows=r;z=true;if(!r.length)delete m[k]}});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
   if(!dodaj&&zapWidok()){var n=S.rows.length;S.rows=S.rows.filter(function(x){return x.id!==id});if(S.rows.length!==n){S.od=Math.max(0,S.od-1);drawList()}}}
 function toggleZap(id){if(!me()){login();return}var on=!!ME.zap[id];if(on)delete ME.zap[id];else ME.zap[id]=1;paintMine();zapPam(id,!on);meZapisz();
   (on?sb.from("tawerna_zapisane").delete().eq("wpis_id",id):sb.from("tawerna_zapisane").insert({wpis_id:id})).then(function(r){if(r.error)throw r.error;toast(on?"Usunięto z zapisanych.":"Zapisano – znajdziesz to w „Zapisane”.")}).catch(function(e){if(on)ME.zap[id]=1;else delete ME.zap[id];paintMine();zapPam(id,on);meZapisz();toast("Nie udało się: "+plErr(e),true)})}
-function toggleObs(k){if(!me()){login();return}var i=ME.obs.indexOf(k),on=i>=0;if(on)ME.obs.splice(i,1);else ME.obs.push(k);paintMine();renderLeft();
-  (on?sb.from("tawerna_obserwuj").delete().eq("gra",k):sb.from("tawerna_obserwuj").insert({gra:k})).then(function(r){if(r.error)throw r.error;toast(on?"Nie obserwujesz już tej gry.":"Obserwujesz "+graNazwa(k)+" – wpisy znajdziesz w „Obserwowane”.")}).catch(function(e){var j=ME.obs.indexOf(k);if(on&&j<0)ME.obs.push(k);if(!on&&j>=0)ME.obs.splice(j,1);paintMine();renderLeft();toast("Nie udało się: "+plErr(e),true)})}
+function obsPam(k,dodaj){try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(q){if(!/[?&]widok=obserwowane(&|$)/.test(q)||!m[q])return;z=true;if(dodaj)delete m[q];else{m[q].rows=(m[q].rows||[]).filter(function(x){return x.gra!==k})}});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
+  if(!dodaj&&S.view==="feed"&&S.tryb==="obs"){var n=S.rows.length;S.rows=S.rows.filter(function(x){return x.gra!==k});if(S.rows.length!==n)drawList()}}   // (9.12) nowa gra: wpisy dojdą z bazy (zamiast starej listy)
+function toggleObs(k){if(!me()){login();return}var i=ME.obs.indexOf(k),on=i>=0;if(on)ME.obs.splice(i,1);else ME.obs.push(k);paintMine();renderLeft();obsPam(k,!on);
+  (on?sb.from("tawerna_obserwuj").delete().eq("gra",k):sb.from("tawerna_obserwuj").insert({gra:k})).then(function(r){if(r.error)throw r.error;toast(on?"Nie obserwujesz już tej gry.":"Obserwujesz "+graNazwa(k)+" – wpisy znajdziesz w „Obserwowane”.")}).catch(function(e){var j=ME.obs.indexOf(k);if(on&&j<0)ME.obs.push(k);if(!on&&j>=0)ME.obs.splice(j,1);paintMine();renderLeft();obsPam(k,true);toast("Nie udało się: "+plErr(e),true)})}
 
 // ---------- układ strony ----------
 function shell(){var root=$("tw");if(!root)return;
@@ -346,7 +363,7 @@ function renderZgl(){var c=$("twc");if(!c)return;
 function zglAkcja(b){var o=b.getAttribute("data-o"),id=+b.getAttribute("data-id"),co=b.getAttribute("data-zgl");
   if(co==="ok"){b.disabled=true;sb.from("tawerna_zgloszenia").update({zalatwione:true}).eq("obiekt",o).eq("obiekt_id",id).then(function(r){if(r.error)throw r.error;toast("Zgłoszenie odrzucone – wpis zostaje.");renderZgl()}).catch(function(e){b.disabled=false;toast("Nie udało się: "+plErr(e),true)});return}
   dialog(o==="w"?"Usunąć ten wpis?":"Usunąć tę odpowiedź?",o==="w"?"Razem z wpisem znikną wszystkie odpowiedzi i zgłoszenia. Tego nie da się cofnąć.":"Tego nie da się cofnąć.",{ok:"Usuń"}).then(function(ok){if(!ok)return;
-    sb.from(o==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id).then(function(r){if(r.error)throw r.error;toast(o==="w"?"Wpis usunięty.":"Odpowiedź usunięta.");GRYTOP=null;renderZgl()}).catch(function(e){toast("Nie udało się usunąć: "+plErr(e),true)})})}
+    sb.from(o==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id).then(function(r){if(r.error)throw r.error;if(o==="w")pmWpis(id,function(){return null});toast(o==="w"?"Wpis usunięty.":"Odpowiedź usunięta.");GRYTOP=null;renderZgl()}).catch(function(e){toast("Nie udało się usunąć: "+plErr(e),true)})})}
 
 // pasek postępu poziomu dookoła zdjęcia (29.11) – progi jak na stronie: 2=30, 3=80, 4=150, 5=250, dalej co 50
 function lvProg(n){return n<=1?0:n===2?30:n===3?80:n===4?150:250+(n-5)*50}
@@ -631,7 +648,7 @@ function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=
   // zdjęcia po kolei (już wgrane mają adres – ponowna próba nie wgrywa ich drugi raz)
   S.imgs.reduce(function(p,x,i){return p.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+S.imgs.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve()).then(function(){btn.textContent="Publikuję…";
   return sb.from("tawerna_wpisy").insert({rodzaj:S.rz,gra:S.graSel||null,tytul:tytul,tresc:tresc,yt:yid||null,zdjecia:S.imgs.map(function(x){return x.url})}).select().single()}).then(function(r){
-    if(r.error)throw r.error;store(dKey(),null);S.comp=false;S.graSel="";S.ytOn=false;S.imgs=[];GRYTOP=null;odswiez();toast("Wpis opublikowany!");go(wUrl(r.data),true)
+    if(r.error)throw r.error;pmNowy(r.data);store(dKey(),null);S.comp=false;S.graSel="";S.ytOn=false;S.imgs=[];GRYTOP=null;odswiez();toast("Wpis opublikowany!");go(wUrl(r.data),true)
   }).catch(function(x){btn.disabled=false;btn.textContent="Opublikuj";err("Nie udało się opublikować: "+plErr(x))})}
 // galeria we wpisie: 1 zdjęcie – duże, 2–4 – siatka; kliknięcie – powiększenie (strzałki, Esc)
 function galHtml(z){z=(z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);if(!z.length)return "";
@@ -753,7 +770,7 @@ function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),t
   // najpierw zdjęcia (funkcja „tawerna-zdjecie” → R2), potem odpowiedź z ich adresami
   im.reduce(function(pr,x,i){return pr.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+im.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve()).then(function(){btn.textContent="Wysyłam…";
   return sb.from("tawerna_odp").insert({wpis_id:S.wid,parent_id:p,tresc:v,zdjecia:im.map(function(x){return x.url})}).select().single()}).then(function(r){if(r.error)throw r.error;
-    store("tw.r."+u.id+"."+S.wid+"."+(p||0),null);S.odp.push(r.data);S.wpis.odpowiedzi=S.odp.length;lvLoad([u.id]).then(function(){drawThread();var el=$("odp-"+r.data.id);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("hl")}})
+    store("tw.r."+u.id+"."+S.wid+"."+(p||0),null);S.odp.push(r.data);S.wpis.odpowiedzi=S.odp.length;var sw=S.wpis;pmWpis(sw.id,function(x){x.odpowiedzi=sw.odpowiedzi;return x});lvLoad([u.id]).then(function(){drawThread();var el=$("odp-"+r.data.id);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("hl")}})
   }).catch(function(x){btn.disabled=false;btn.textContent="Odpowiedz";
     // (2.12) odpowiedź, na którą odpowiadasz, została w międzyczasie usunięta (np. autor ją poprawił, usuwając i pisząc od nowa):
     // tekst przenosimy do pola na górze, wątek wczytujemy na nowo
@@ -774,7 +791,8 @@ function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=
   if(row&&row.user_id===u.id){toast("Na swój wpis nie można głosować.",true);return}
   var prev=o==="w"&&S.view==="feed"?(+(row&&row.moj_glos)||0):(+S.mojeG[o+id]||0),nv=prev===v?0:v,cnt=box.querySelector("b"),old=+cnt.textContent||0;
   function paint(val,n){document.querySelectorAll('.twv[data-o="'+o+'"][data-id="'+id+'"]').forEach(function(bx){var up=bx.querySelector(".up"),dn=bx.querySelector(".dn");up.classList.toggle("on",val===1);dn.classList.toggle("on",val===-1);up.innerHTML=val===1?IC.upOn:IC.up;dn.innerHTML=val===-1?IC.dnOn:IC.dn;bx.querySelector("b").textContent=n})}
-  function keep(val,n){if(row){row.glosy=n;if(o==="w"&&S.view==="feed")row.moj_glos=val}S.mojeG[o+id]=val}
+  function keep(val,n){if(row){row.glosy=n;if(o==="w"&&S.view==="feed")row.moj_glos=val}S.mojeG[o+id]=val;
+    if(o==="w")pmWpis(id,function(x,e,th){x.glosy=n;if(th){e.g=e.g||{};e.g["w"+id]=val}else x.moj_glos=val;return x});thZapisz()}
   paint(nv,old-prev+nv);keep(nv,old-prev+nv);
   sb.rpc("tawerna_glosuj",{p_obiekt:o,p_id:id,p_glos:nv}).then(function(r){if(r.error)throw r.error;paint(nv,+r.data);keep(nv,+r.data)}).catch(function(e){paint(prev,old);keep(prev,old);toast("Nie udało się zagłosować: "+plErr(e),true)})}
 
@@ -793,17 +811,17 @@ function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-
   else if(!upd.tresc){e.textContent="Odpowiedź nie może być pusta.";e.hidden=false;return}
   b.disabled=true;b.textContent="Zapisuję…";
   sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").update(upd).eq("id",id).select().single().then(function(r){if(r.error)throw r.error;
-    if(kind==="w"){S.wpis=r.data;document.title=r.data.tytul+" – Tawerna – GryPoPolsku.pl";history.replaceState({tw:1},"",wUrl(r.data));
+    if(kind==="w"){pmWpis(id,function(x){var y=wPam(r.data);y.moj_glos=x.moj_glos;y.moje_serce=x.moje_serce;return y});S.wpis=r.data;document.title=r.data.tytul+" – Tawerna – GryPoPolsku.pl";history.replaceState({tw:1},"",wUrl(r.data));
       if(upd.rodzaj&&upd.rodzaj!==rzOld)try{sb.functions.invoke("tawerna-discord",{body:{popraw:id}}).catch(function(){})}catch(z){}}   // nowy rodzaj także na Discordzieelse{var i=S.odp.findIndex(function(o){return o.id===id});if(i>=0)S.odp[i]=r.data}
     drawThread();toast("Zapisano zmiany.")}).catch(function(x){b.disabled=false;b.textContent="Zapisz";e.textContent="Nie udało się zapisać: "+plErr(x);e.hidden=false})}
 function delOne(kind,id){dialog(kind==="w"?"Usunąć ten wpis?":"Usunąć tę odpowiedź?",kind==="w"?"Razem z wpisem znikną wszystkie odpowiedzi. Tego nie da się cofnąć.":"Tego nie da się cofnąć.",{ok:"Usuń"}).then(function(ok){if(!ok)return;
   sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id).then(function(r){if(r.error)throw r.error;
-    if(kind==="w"){toast("Wpis usunięty.");GRYTOP=null;go("/tawerna/",true)}else{S.odp=S.odp.filter(function(o){return o.id!==id&&o.parent_id!==id});if(S.wpis.rozwiazanie_id===id)S.wpis.rozwiazanie_id=null;drawThread();toast("Odpowiedź usunięta.")}
+    if(kind==="w"){pmWpis(id,function(){return null});if(S.wpis&&S.wpis.user_id===(me()||{}).id)pfLicz(-1);toast("Wpis usunięty.");GRYTOP=null;go("/tawerna/",true)}else{S.odp=S.odp.filter(function(o){return o.id!==id&&o.parent_id!==id});if(S.wpis.rozwiazanie_id===id)S.wpis.rozwiazanie_id=null;S.wpis.odpowiedzi=S.odp.length;var sw=S.wpis;pmWpis(sw.id,function(x){x.odpowiedzi=sw.odpowiedzi;x.rozwiazanie_id=sw.rozwiazanie_id;return x});drawThread();toast("Odpowiedź usunięta.")}
   }).catch(function(e){toast("Nie udało się usunąć: "+plErr(e),true)})})}
 function setSol(id){var w=S.wpis,nv=w.rozwiazanie_id===id?null:id;
-  sb.rpc("tawerna_rozwiazanie",{p_wpis:w.id,p_odp:nv}).then(function(r){if(r.error)throw r.error;w.rozwiazanie_id=nv;drawThread();toast(nv?"Oznaczono jako rozwiązanie ✓":"Cofnięto rozwiązanie.");if(nv){var el=$("odp-"+nv);if(el)el.scrollIntoView({block:"center",behavior:"smooth"})}}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
+  sb.rpc("tawerna_rozwiazanie",{p_wpis:w.id,p_odp:nv}).then(function(r){if(r.error)throw r.error;w.rozwiazanie_id=nv;var so=nv&&S.odp.find(function(o){return o.id===nv});pmWpis(w.id,function(x,e,th){x.rozwiazanie_id=nv;if(!th&&so){e.sol=e.sol||{};e.sol[nv]={id:so.id,user_id:so.user_id,author:so.author,rola:so.rola,ranga:so.ranga,tresc:so.tresc}}return x});drawThread();toast(nv?"Oznaczono jako rozwiązanie ✓":"Cofnięto rozwiązanie.");if(nv){var el=$("odp-"+nv);if(el)el.scrollIntoView({block:"center",behavior:"smooth"})}}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
 // (2.12) tryb: 0 = odepnij, 1 = tylko przy grze/artykule, 2 = przy grze i na głównej (wpis bez gry: zawsze na głównej)
-function pin(tryb){var w=S.wpis,tak=tryb>0,wsz=tryb===2;sb.rpc("tawerna_przypnij",{p_wpis:w.id,p_tak:tak,p_wszedzie:wsz}).then(function(r){if(r.error)throw r.error;w.przypiety=tak;w.przypiety_wszedzie=tak&&wsz;drawThread();
+function pin(tryb){var w=S.wpis,tak=tryb>0,wsz=tryb===2;sb.rpc("tawerna_przypnij",{p_wpis:w.id,p_tak:tak,p_wszedzie:wsz}).then(function(r){if(r.error)throw r.error;w.przypiety=tak;w.przypiety_wszedzie=tak&&wsz;pmWpis(w.id,function(x){x.przypiety=tak;x.przypiety_wszedzie=tak&&wsz;return x});drawThread();
   toast(!tak?"Wpis odpięty.":!w.gra||wsz?"Wpis przypięty na górze Tawerny"+(w.gra?" i przy "+(/^news:/.test(w.gra)?"artykule.":"grze."):"."):"Wpis przypięty na górze przy "+(/^news:/.test(w.gra)?"artykule.":"grze."))}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
 function przyp(w){return !!w.przypiety&&(!!S.gra||!w.gra||w.przypiety_wszedzie!==false)}   // lista z bazy liczy to sama; wpisy z innych widoków (profil, obserwowane) – tu
 function zglos(o,id){dialog("Zgłoś moderatorom","Napisz krótko, co jest nie tak (np. piractwo, spam, obrażanie). Zgłoszenie widzą tylko ADMIN i moderatorzy.",{ok:"Wyślij zgłoszenie",input:"Powód (opcjonalnie)"}).then(function(v){if(v===null)return;

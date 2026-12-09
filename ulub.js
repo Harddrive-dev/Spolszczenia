@@ -32,10 +32,12 @@
       S=N;zapisz();pow()},function(){})}
   function mapa(typ){return S[typ]||S.z}
   function czy(typ,k){return !!mapa(typ)[String(k)]}
+  // (9.12) zapamiętany wygląd „Moje ulubione” (view.snap) jest po zmianie nieaktualny – usuwamy, chyba że widok jest na ekranie (zapisze się sam)
+  function vsUsun(){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(c&&c["#/ulubione"]&&!(location.pathname==="/"&&location.hash==="#/ulubione")){delete c["#/ulubione"];localStorage.setItem("view.snap",JSON.stringify(c))}}catch(e){}}
   function przelacz(typ,d){var g=G(),u=g.me();if(!u){g.login();return}
     if(!g.sb||!TB[typ])return;if(S.u!==u.id){S={u:u.id,p:{},z:{},n:{},ok:false}}
     var m=mapa(typ),k=klucz(typ,d),bylo=m[k],t=TB[typ][0],kol=TB[typ][1];
-    if(bylo)delete m[k];else m[k]=Object.assign({dodano:new Date().toISOString()},d);zapisz();pow();
+    if(bylo)delete m[k];else m[k]=Object.assign({dodano:new Date().toISOString()},d);zapisz();pow();vsUsun();
     var q=bylo?g.sb.from(t).delete().eq(kol,typ==="p"?+k:k):g.sb.from(t).upsert(d,{onConflict:"user_id,"+kol,ignoreDuplicates:true});
     q.then(function(r){if(r&&r.error){if(bylo)m[k]=bylo;else delete m[k];zapisz();pow();g.toast("Nie udało się zapisać – spróbuj za chwilę.",true)}
       else if(!bylo)g.toast(typ==="p"?"Zapisano w Ulubionych → Czekam na premierę":typ==="n"?"Zapisano w Ulubionych → Aktualności":"Zapisano w Ulubionych → Zapisane zwiastuny")},

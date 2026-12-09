@@ -3149,7 +3149,7 @@ function renderFav(){var v=$("favview");if(!v)return;var zal=!!me()||(authWait()
   else if(!FAV.ok||!items.length){mode="load";snapPut(v,snapGet("fav")||hd+'<p class="msg"><span class="spn"></span>Wczytywanie…</p>')}
   else if(FAV.err){mode="err";v.innerHTML=hd+'<p class="msg">Nie udało się wczytać ulubionych. Odśwież stronę za chwilę.</p>'}
   else if(!favGames().length){mode="empty";v.innerHTML=hd+'<p class="msg dsub">Nie masz jeszcze ulubionych gier. Kliknij serduszko <span class="hrti">'+HRT+'</span> przy grze w katalogu albo obok nazwy gry na jej stronie – gra zapisze się tutaj.</p><p><a class="btn" href="#/">Przejdź do katalogu</a></p>'}
-  else{mode="list";if(v.getAttribute("data-mode")!==mode&&!($("favq")&&$("favlist")&&$("favtabs")&&$("favnote")&&v.querySelector(".fvsort"))){
+  else{mode="list";if(v.getAttribute("data-mode")!==mode&&!($("favq")&&$("favlist")&&$("favtabs")&&$("favnote")&&v.querySelector(".fvsort")&&(!(CM&&zal)||$("fvseg")))){ /* (9.12) stara migawka bez zakładek (sprzed 6.12) – budujemy od nowa, inaczej zakładki nigdy się nie pojawią */
     v.innerHTML=hd+'<p class="msg dsub">Gry, w które chcesz zagrać. Zapisane na Twoim koncie – widać je na komputerze i telefonie.</p><div id="favnote"></div>'+
      '<input id="favq" class="stq" type="search" placeholder="Szukaj gry lub autora…" autocomplete="off" aria-label="Szukaj w ulubionych"><div class="sttabs" id="favtabs"></div>'+
      '<div class="fvsort">Sortuj: <button type="button" data-fvsort="add">ostatnio dodane</button><button type="button" data-fvsort="upd">ostatnia aktualizacja</button><button type="button" data-fvsort="az">A–Z</button></div><div id="favlist"></div>';

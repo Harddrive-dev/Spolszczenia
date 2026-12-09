@@ -1,0 +1,15 @@
+{
+ "_opis": "Ręczne blokady plików spolszczeń (czyta scripts/gry.mjs): czerwona tarcza i wstrzymane „Pobierz”. Klucz jak w skan-pc.json / skan-wyniki.json. Blokada trzyma, dopóki wpis nie zostanie usunięty (po wyjaśnieniu z autorem).",
+ "pliki": {
+  "vet:the-seven-deadly-sins-origin": {
+   "gra": "The Seven Deadly Sins: Origin",
+   "autor": "Misstgun",
+   "wersja": "1.9",
+   "plik": "Spolszczenie_SevenDeadlySins_Origin_PL_V1.9_MisstGun.rar",
+   "rozmiar": 5428429,
+   "sha256": "2800bf121f047deba3fb7c4cb22d3d10e32e91996e0f6c33bdea6f320052841d",
+   "powod": "VirusTotal: 27 z 65 antywirusów (m.in. ESET, BitDefender, Sophos, Avast) wykrywa trojana w pliku URUCHOM - Seven Deadly Sins PL.exe. Czekamy na wyjaśnienie od autora.",
+   "data": "2026-12-09T23:20:00Z"
+  }
+ }
+}

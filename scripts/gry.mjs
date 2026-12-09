@@ -134,6 +134,9 @@ let SKANPC={};
 {const kopia=path.join(OUT,"skan-pc.json");
  try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/skan-pc.json",{signal:AbortSignal.timeout(15000)});if(r.status===404){SKANPC={}}else{if(!r.ok)throw 0;SKANPC=(await r.json()).pliki||{}}fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(kopia,JSON.stringify(SKANPC)+"\n")}
  catch(e){try{SKANPC=JSON.parse(fs.readFileSync(kopia,"utf8"))}catch(e2){SKANPC={}}}}
+// (10.12) ręczne blokady (skan-recznie.json w tym repozytorium): plik groźny wg VirusTotal, choć ClamAV / Defender go nie widzą.
+// Klucz jak w skanerach (vet:…, bz:…, u:…). Blokada trzyma, aż wpis zostanie usunięty ręcznie; sha256 – plik, którego dotyczy. Zablokowana gra znika też ze strony /archiwum/.
+let RECZNIE={};try{RECZNIE=JSON.parse(fs.readFileSync("skan-recznie.json","utf8")).pliki||{}}catch(e){RECZNIE={}}
 // (4.12) lista archiwum z programu na PC (archiwum-pc.json): wszystkie wersje, które są w kopii – także starsze. Brak pliku = strona /archiwum/ bierze dane ze skan-pc.json (same aktualne wersje).
 let ARCHPC=null;
 if(!process.env.GRY_BEZ_SKANU){try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/archiwum-pc.json",{signal:AbortSignal.timeout(15000)});if(r.ok){const d=await r.json();if(d&&d.wpisy&&Object.keys(d.wpisy).length)ARCHPC=d.wpisy}}catch(e){ARCHPC=null}}
@@ -165,9 +168,11 @@ function tarcza(sp){
   const akt=x=>x&&!x.blad&&x.werdykt&&x.werdykt!=="✗"&&(!x.wersja||!sp.ver||sp.ver==="—"||verNorm(x.wersja)===verNorm(sp.ver));
   // (2.12) chmura (ClamAV + czujnik) i komputer właściciela (ClamAV + Microsoft Defender + czujnik): gorszy wynik wygrywa
   const rc=akt(SKAN[k])?SKAN[k]:null,rp=akt(SKANPC[k])?SKANPC[k]:null,ZLE={"🔴":3,"🟡":2,"🟢":1};
-  const r=rc||rp?{...(rp||{}),...(rc||{}),werdykt:[rc&&rc.werdykt,rp&&rp.werdykt].filter(Boolean).sort((a,b)=>(ZLE[b]||0)-(ZLE[a]||0))[0],
+  let r=rc||rp?{...(rp||{}),...(rc||{}),werdykt:[rc&&rc.werdykt,rp&&rp.werdykt].filter(Boolean).sort((a,b)=>(ZLE[b]||0)-(ZLE[a]||0))[0],
     clam:(rc&&rc.clam)||(rp&&rp.clam),defender:rp&&rp.defender,czujnik:(rc&&rc.czujnik)||(rp&&rp.czujnik),
     sprawdzono:[rc&&rc.sprawdzono,rp&&rp.sprawdzono].filter(Boolean).sort().pop()}:null;
+  const rr=RECZNIE[k];   // (10.12) ręczna blokada – trzyma, dopóki ktoś nie usunie wpisu ze skan-recznie.json (link może podawać już nowszy plik niż wersja w katalogu)
+  if(rr)r={...(r||{}),plik:rr.plik||(r&&r.plik),rozmiar:rr.rozmiar||(r&&r.rozmiar),werdykt:"🔴",reczne:rr,sprawdzono:rr.data||(r&&r.sprawdzono)};
   const aktualny=!!r;
   const id="tz"+(++tzN);
   if(!aktualny){
@@ -180,6 +185,7 @@ function tarcza(sp){
   li.push(c.wynik==="czysty"?tzL("ok")+"<span><b>Antywirus ClamAV</b> – brak zagrożeń</span>":c.wynik==="ZAGROŻENIE"?tzL("zl")+"<span><b>Antywirus ClamAV</b> – wykrył: "+esc(c.nazwa||"zagrożenie")+"</span>":tzL("info")+"<span><b>Antywirus ClamAV</b> – nie udało się sprawdzić</span>");
   const df=r.defender;
   if(df)li.push(df.wynik==="czysty"?tzL("ok")+"<span><b>Antywirus Microsoft Defender</b> – brak zagrożeń</span>":df.wynik==="ZAGROŻENIE"?(df.lagodne?tzL("uw")+"<span><b>Antywirus Microsoft Defender</b> – ostrzeżenie: "+esc(df.nazwa||"?")+" (przy łatkach gier to często fałszywy alarm)</span>":tzL("zl")+"<span><b>Antywirus Microsoft Defender</b> – wykrył: "+esc(df.nazwa||"zagrożenie")+"</span>"):tzL("info")+"<span><b>Antywirus Microsoft Defender</b> – nie udało się sprawdzić</span>");
+  if(r.reczne)li.push(tzL("zl")+"<span><b>Sprawdzenie ręczne</b> – "+esc(r.reczne.powod||"plik wstrzymany do wyjaśnienia")+"</span>");
   if(r.mb&&r.mb.wynik==="ZNANY WIRUS")li.push(tzL("zl")+"<span><b>Baza złośliwych plików</b> – plik jest znany jako: "+esc(r.mb.nazwa||"wirus")+"</span>");
   li.push(red.length?tzL("zl")+"<span><b>Skrypty instalacyjne</b> – "+red.map(z=>esc(z.opis)).join("; ")+"</span>":yel.length?tzL("uw")+"<span><b>Skrypty instalacyjne</b> – "+yel.map(z=>esc(z.opis)).join("; ")+"</span>":tzL("ok")+"<span><b>Skrypty instalacyjne</b> – nic podejrzanego</span>");
   if((czy.opis||[]).length)li.push(tzL("info")+"<span><b>W paczce / co robi:</b> "+czy.opis.map(esc).join("; ")+"</span>");
@@ -378,9 +384,9 @@ if(!ONLY.length||process.env.GRY_AZ){
     const rozm=n=>(n>=1073741824?(n/1073741824).toFixed(1)+" GB":n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB").replace(".",",");
     const wers=v=>{v=String(v||"").trim();const m=v.match(/^(\d{4}-\d\d-\d\d)[ T]\d\d:\d\d/);return m?"z "+dateLong(m[1]):(v||"—")};
     const W=[],plikiTxt=l=>l.length===1?String(l[0].nazwa):l.length+" plików ("+l.slice(0,3).map(f=>String(f.nazwa).split(/[\\/]/).pop()).join(", ")+(l.length>3?", …":"")+")";
-    if(ARCHPC){for(const k of Object.keys(ARCHPC)){const x=ARCHPC[k],d=doGry.get(k),ws=(x.wersje||[]).filter(v=>v&&Array.isArray(v.pliki)&&v.pliki.length&&(v.werdykt==="🟢"||v.werdykt==="🟡"));
+    if(ARCHPC){for(const k of Object.keys(ARCHPC)){const x=ARCHPC[k],d=doGry.get(k),ws=(x.wersje||[]).filter(v=>v&&Array.isArray(v.pliki)&&v.pliki.length&&(v.werdykt==="🟢"||v.werdykt==="🟡")&&!RECZNIE[k]);
         ws.forEach((v,i)=>W.push({gra:d?d.o.g.game:String(x.gra||"").replace(/\s*-?\s*\[.*$/,"").trim()||"—",s:d?d.o.s:"",autor:String(x.autor||(d&&d.a)||"").trim(),wer:wers(v.wersja),plik:plikiTxt(v.pliki),roz:v.pliki.reduce((a,f)=>a+(+f.rozmiar||0),0),kiedy:String(v.data||"").slice(0,10),st:i<ws.length-1,akt:ws.length>1&&i===ws.length-1,nr:i}))}}
-    else for(const k of Object.keys(SKANPC)){const v=SKANPC[k];if(!v||!v.plik||(v.werdykt!=="🟢"&&v.werdykt!=="🟡"))continue;const d=doGry.get(k);
+    else for(const k of Object.keys(SKANPC)){const v=SKANPC[k];if(!v||!v.plik||(v.werdykt!=="🟢"&&v.werdykt!=="🟡")||RECZNIE[k])continue;const d=doGry.get(k);
       W.push({gra:d?d.o.g.game:String(v.gra||"").replace(/\s*-?\s*\[.*$/,"").trim()||"—",s:d?d.o.s:"",autor:String(v.autor||(d&&d.a)||"").trim(),wer:wers(v.wersja),plik:String(v.plik),roz:+v.rozmiar||0,kiedy:String(v.sprawdzono||"").slice(0,10)})}
     W.sort((x,y)=>x.gra.localeCompare(y.gra,"pl",{sensitivity:"base"})||x.autor.localeCompare(y.autor,"pl")||(y.nr||0)-(x.nr||0)||y.kiedy.localeCompare(x.kiedy));   // w obrębie spolszczenia: najnowsza wersja pierwsza
     built.arch=W.length;

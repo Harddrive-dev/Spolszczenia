@@ -1,7 +1,8 @@
-/* GryPoPolsku.pl – ulubione premiery i zwiastuny (6.12.2026).
+/* GryPoPolsku.pl – ulubione premiery, zwiastuny i newsy (6.12.2026; newsy 9.12).
    Serduszka ♡ przy premierach i zwiastunach (Aktualności) + zakładki „Czekam na premierę” / „Zapisane zwiastuny” w Ulubionych (index.html).
-   Dane: tabele ulub_premiery (igdb, n, d, p, pl, img) i ulub_zwiastuny (yt, t, g, k) – każdy widzi tylko swoje.
-   Z pamięci najpierw: ul.c {u, p, z} (tylko dla zalogowanego w tej przeglądarce), baza w tle; błąd bazy = nic nie zmieniamy.
+   (9.12) ♡ przy newsach (lista Aktualności i artykuł) → zakładka „Aktualności” w Ulubionych.
+   Dane: tabele ulub_premiery (igdb, n, d, p, pl, img), ulub_zwiastuny (yt, t, g, k) i ulub_newsy (slug, t, k, img, d) – każdy widzi tylko swoje.
+   Z pamięci najpierw: ul.c {u, p, z, n} (tylko dla zalogowanego w tej przeglądarce), baza w tle; błąd bazy = nic nie zmieniamy.
    Strona główna: globalne me()/sb/openModal(loginHtml()); Aktualności i inne: window.__gp z news.js. */
 (function(){
   if(window.UL)return;
@@ -12,32 +13,37 @@
       login:function(){try{if(g&&g.login)return g.login();if(typeof window.openModal==="function"&&typeof window.loginHtml==="function")return window.openModal(window.loginHtml())}catch(e){}location.href="/?zaloguj=1&wroc="+encodeURIComponent(location.pathname+location.hash)},
       toast:function(t,e){try{if(g&&g.toast)return g.toast(t,e);if(typeof window.favToast==="function")return window.favToast(t,e)}catch(x){}}}}
   function tokUid(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var x=JSON.parse(localStorage.getItem(k));return x&&x.user&&x.user.id||null}}}catch(e){}return null}
-  var S={u:null,p:{},z:{},ok:false},sluch=[];
-  function zapisz(){try{if(S.u)localStorage.setItem(K,JSON.stringify({u:S.u,p:S.p,z:S.z}))}catch(e){}}
+  var S={u:null,p:{},z:{},n:{},ok:false},sluch=[];
+  // typ → [tabela, kolumna klucza, kolumny do wczytania]
+  var TB={p:["ulub_premiery","igdb","igdb,n,d,p,pl,img,dodano"],z:["ulub_zwiastuny","yt","yt,t,g,k,dodano"],n:["ulub_newsy","slug","slug,t,k,img,d,dodano"]};
+  function klucz(typ,d){return String(d&&d[TB[typ][1]])}
+  function zapisz(){try{if(S.u)localStorage.setItem(K,JSON.stringify({u:S.u,p:S.p,z:S.z,n:S.n}))}catch(e){}}
   function pow(){maluj();sluch.forEach(function(f){try{f()}catch(e){}})}
-  (function(){var u=tokUid();if(!u)return;try{var c=JSON.parse(localStorage.getItem(K)||"null");if(c&&c.u===u){S.u=u;S.p=c.p||{};S.z=c.z||{}}}catch(e){}})();
+  (function(){var u=tokUid();if(!u)return;try{var c=JSON.parse(localStorage.getItem(K)||"null");if(c&&c.u===u){S.u=u;S.p=c.p||{};S.z=c.z||{};S.n=c.n||{}}}catch(e){}})();
   var ladT=0;
   function wczytaj(){var g=G(),u=g.me(),t=++ladT;
-    if(!u){if(!tokUid()){S={u:null,p:{},z:{},ok:true};try{localStorage.removeItem(K)}catch(e){}pow()}return}
+    if(!u){if(!tokUid()){S={u:null,p:{},z:{},n:{},ok:true};try{localStorage.removeItem(K)}catch(e){}pow()}return}
     if(!g.sb)return;
-    Promise.all([g.sb.from("ulub_premiery").select("igdb,n,d,p,pl,img,dodano").limit(500),g.sb.from("ulub_zwiastuny").select("yt,t,g,k,dodano").limit(500)]).then(function(r){
-      if(t!==ladT||r[0].error||r[1].error)return;var p={},z={};
-      (r[0].data||[]).forEach(function(x){p[String(x.igdb)]=x});(r[1].data||[]).forEach(function(x){z[x.yt]=x});
-      S={u:u.id,p:p,z:z,ok:true};zapisz();pow()},function(){})}
-  function mapa(typ){return typ==="p"?S.p:S.z}
+    // (9.12) trzy tabele równolegle; błąd = nic nie zmieniamy (zostaje pamięć), następne gp-auth ponowi
+    var T=["p","z","n"];
+    Promise.all(T.map(function(x){return g.sb.from(TB[x][0]).select(TB[x][2]).limit(500)})).then(function(r){
+      if(t!==ladT||r.some(function(x){return x.error}))return;var N={u:u.id,p:{},z:{},n:{},ok:true};
+      T.forEach(function(x,i){(r[i].data||[]).forEach(function(y){N[x][klucz(x,y)]=y})});
+      S=N;zapisz();pow()},function(){})}
+  function mapa(typ){return S[typ]||S.z}
   function czy(typ,k){return !!mapa(typ)[String(k)]}
   function przelacz(typ,d){var g=G(),u=g.me();if(!u){g.login();return}
-    if(!g.sb)return;if(S.u!==u.id){S={u:u.id,p:{},z:{},ok:false}}
-    var m=mapa(typ),k=String(typ==="p"?d.igdb:d.yt),bylo=m[k],t=typ==="p"?"ulub_premiery":"ulub_zwiastuny",kol=typ==="p"?"igdb":"yt";
+    if(!g.sb||!TB[typ])return;if(S.u!==u.id){S={u:u.id,p:{},z:{},n:{},ok:false}}
+    var m=mapa(typ),k=klucz(typ,d),bylo=m[k],t=TB[typ][0],kol=TB[typ][1];
     if(bylo)delete m[k];else m[k]=Object.assign({dodano:new Date().toISOString()},d);zapisz();pow();
     var q=bylo?g.sb.from(t).delete().eq(kol,typ==="p"?+k:k):g.sb.from(t).upsert(d,{onConflict:"user_id,"+kol,ignoreDuplicates:true});
     q.then(function(r){if(r&&r.error){if(bylo)m[k]=bylo;else delete m[k];zapisz();pow();g.toast("Nie udało się zapisać – spróbuj za chwilę.",true)}
-      else if(!bylo)g.toast(typ==="p"?"Zapisano w Ulubionych → Czekam na premierę":"Zapisano w Ulubionych → Zapisane zwiastuny")},
+      else if(!bylo)g.toast(typ==="p"?"Zapisano w Ulubionych → Czekam na premierę":typ==="n"?"Zapisano w Ulubionych → Aktualności":"Zapisano w Ulubionych → Zapisane zwiastuny")},
       function(){if(bylo)m[k]=bylo;else delete m[k];zapisz();pow();g.toast("Nie udało się zapisać – spróbuj za chwilę.",true)})}
-  // serduszka na stronie: [data-ul="p" data-j='{"igdb":…}'] / [data-ul="z" data-j='{"yt":…}'] – zmieniamy tylko to, co się zmieniło
+  // serduszka na stronie: [data-ul="p" data-j='{"igdb":…}'] / [data-ul="z" data-j='{"yt":…}'] / [data-ul="n" data-j='{"slug":…}'] – zmieniamy tylko to, co się zmieniło
   var UL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
   function maluj(){document.querySelectorAll("[data-ul]").forEach(function(b){var j;try{j=JSON.parse(b.getAttribute("data-j"))}catch(e){return}
-    var on=czy(b.getAttribute("data-ul"),b.getAttribute("data-ul")==="p"?j.igdb:j.yt);
+    var ty=b.getAttribute("data-ul");if(!TB[ty])return;var on=czy(ty,klucz(ty,j));
     if(b.classList.contains("on")!==on){b.classList.toggle("on",on);if(!b.querySelector("svg"))b.innerHTML=UL_SVG;b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Usuń z ulubionych":"Dodaj do ulubionych");b.title=on?"W Ulubionych – kliknij, aby usunąć":"Dodaj do Ulubionych"}})}
   function klik(e){var b=e.target.closest&&e.target.closest("[data-ul]");if(!b)return;e.preventDefault();e.stopPropagation();var j;try{j=JSON.parse(b.getAttribute("data-j"))}catch(x){return}
     przelacz(b.getAttribute("data-ul"),j)}
@@ -53,5 +59,6 @@
   window.UL={czy:czy,przelacz:przelacz,wczytaj:wczytaj,graj:graj,maluj:maluj,ok:function(){return S.ok},u:function(){return S.u},
     lista:function(typ){var m=mapa(typ);return Object.keys(m).map(function(k){return m[k]})},sluchaj:function(f){sluch.push(f)}};
   document.addEventListener("gp-auth",wczytaj);
+  if(window.__gp&&window.__gp.ready)wczytaj(); // (9.12) sesja sprawdzona, zanim ulub.js się wczytał (skrypt „defer”) – inaczej zapisane czekałyby do następnego gp-auth
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",maluj);else maluj();
 })();

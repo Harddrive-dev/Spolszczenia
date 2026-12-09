@@ -148,8 +148,8 @@ document.addEventListener("click",function(e){var m=$("umenu");if(m&&(!e.target.
 // ---- „Moje ulubione”: serduszko przy nazwie gry (tabela favorites; lista jest na stronie głównej #/ulubione) ----
 // Liczby w menu bierzemy z localStorage „fav.c”, które zapisuje strona główna (tak jak „steam.c”).
 function favC(){var u=me(),c=null;try{c=JSON.parse(localStorage.getItem("fav.c")||"null")}catch(e){}return u&&c&&c.u===u.id?{n:+c.n||0,un:+c.un||0}:{n:0,un:0}}
-// (6.12) w menu „Moje ulubione (n)” = gry + zapisane premiery i zwiastuny (ulub.js albo pamięć ul.c) – tak jak na stronie głównej
-function ulN(){var u=me();if(!u)return 0;try{if(window.UL&&UL.u()===u.id)return UL.lista("p").length+UL.lista("z").length;var c=JSON.parse(localStorage.getItem("ul.c")||"null");if(c&&c.u===u.id)return Object.keys(c.p||{}).length+Object.keys(c.z||{}).length}catch(e){}return 0}
+// (6.12) w menu „Moje ulubione (n)” = gry + zapisane premiery, zwiastuny i (9.12) newsy (ulub.js albo pamięć ul.c) – tak jak na stronie głównej
+function ulN(){var u=me();if(!u)return 0;try{if(window.UL&&UL.u()===u.id)return UL.lista("p").length+UL.lista("z").length+UL.lista("n").length;var c=JSON.parse(localStorage.getItem("ul.c")||"null");if(c&&c.u===u.id)return Object.keys(c.p||{}).length+Object.keys(c.z||{}).length+Object.keys(c.n||{}).length}catch(e){}return 0}
 function favCAdd(d,unr){var u=me();if(!u)return;var c=favC();c.n=Math.max(0,c.n+d);if(unr)c.un=Math.max(0,c.un-1);try{localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:c.n,un:c.un}))}catch(e){}renderUser()}
 var favOn=false,favReady=false,favBusy=false,favTT=null;window.__gpFav=1;
 // Kopia listy ulubionych w tej przeglądarce (localStorage „fav.k”, zapisuje ją też strona główna) – serduszko zaznaczone od razu, bez mignięcia.

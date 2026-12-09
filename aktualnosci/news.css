@@ -490,3 +490,8 @@ html[data-akv="premiery"] .akv[data-c="Premiery"],html[data-akv="zwiastuny"] .ak
 @media(hover:hover){.lek-s button:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}}
 .lek-s button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#fff)}
 @media(max-width:600px){.lek{grid-template-columns:44px 1fr;padding:12px;column-gap:12px}.lek-p{grid-row:1;width:44px;height:44px}.lek-d{grid-column:1 / -1}.lek-s{flex-wrap:nowrap;gap:5px;flex:1}.lek-s button{flex:1;padding:5px 0;text-align:center}}
+
+/* (9.12) ♡ „zapisz na później” przy newsie (ulub.js) – lista: w linijce z datą, po prawej; artykuł: obok „← Aktualności” */
+.nmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nmeta .nul{margin-left:auto}
+.ntop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ntop .back{margin-bottom:0}
+.nul{width:36px;height:36px;border:1px solid var(--line)}.nul svg{width:19px;height:19px}.nul:hover,.nul:focus-visible{border-color:#e0566b}.nul.on{border-color:color-mix(in srgb,#e0566b 55%,var(--line))}

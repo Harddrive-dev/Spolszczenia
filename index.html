@@ -4386,7 +4386,10 @@ var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie
 function mergeApproved(rows){
   var list=baseItems.map(function(g){return Object.assign({},g)}),TYPES=TYPY,EDIT=["status","ver","author","genre","link"],DUBST=["Gotowe","Beta","Testy"];
-  function find(k){return list.filter(function(g){return keyOf(g)===k})[0]}
+  // (9.12) spis gier po kluczu liczony raz – wcześniej każde z ok. 800 zatwierdzonych zgłoszeń przeszukiwało cały katalog (1500 gier) od nowa: ok. 0,45 s pracy po każdym wczytaniu = strona „zacinała się” (zmierzone na żywo 9.12: 450 ms → 5 ms, wynik identyczny)
+  var KI=null,BI=null;function kIdx(a){var m=new Map();for(var i=0;i<a.length;i++){var k=keyOf(a[i]);if(!m.has(k))m.set(k,a[i])}return m}
+  function find(k){if(!KI)KI=kIdx(list);return KI.get(k)}
+  function findBase(k){if(!BI)BI=kIdx(baseItems);return BI.get(k)}
   // linki celowo zastąpione przez moderatora – stare zgłoszenie „new” nie dodaje ich z powrotem jako dodatkowego spolszczenia (jak w sync.mjs)
   var ZAST={};rows.forEach(function(r){if(r.kind!=="modedit")return;((r.data||{}).changes||[]).forEach(function(c){
     if(c.field==="link"&&c.from&&String(c.to||"").trim()!==String(c.from).trim())ZAST[String(c.from).trim()]=1;
@@ -4397,10 +4400,10 @@ function mergeApproved(rows){
       var nid=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(d.id||""))?String(d.id):"";var exG=find(nid||slug(name));if(exG){if(/^https?:\/\//i.test(link)&&!ZAST[link.trim()])spAdd(exG,d,link,zd||day,keyOf);if(ZAST[link.trim()]&&Array.isArray(exG.spolszczenia)){exG.spolszczenia=exG.spolszczenia.filter(function(s){return s.link!==link.trim()||s.id!==keyOf(exG)+"--"+(slug(d.author||"")||"autor")});if(!exG.spolszczenia.length)delete exG.spolszczenia}return}if(!name||(!/^https?:\/\//i.test(link)&&!gOf&&!gLk))return;
       var e={game:name,platform:d.platform||"PC",type:TYPES.indexOf(d.type)>-1?d.type:"Napisy",status:d.status||"Gotowe",prog:Math.max(0,Math.min(100,+d.prog||0)),ver:d.ver||"—",author:d.author||"—"};
       if(/^https?:\/\//i.test(link))e.link=link;if(gOf){e.pl="of";delete e.status}if(/^https?:\/\//i.test(d.lore||""))e.lore=d.lore;if(/^https?:\/\//i.test(d.gamereader||""))e.gamereader=d.gamereader;if(/^https?:\/\//i.test(d.dub||"")){e.dub=d.dub;if(d.dubAuthor)e.dubAuthor=String(d.dubAuthor).slice(0,100);if(DUBST.indexOf(d.dubStatus)>-1)e.dubStatus=d.dubStatus}if(ytId(d.yt))e.yt=d.yt;if(d.ytt)e.ytt=String(d.ytt).slice(0,80);
-      if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=day;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=String(d.img);var bi=baseItems.filter(function(x){return keyOf(x)===(nid||slug(name))})[0];if(bi&&/^https:\/\/cdn\.grypopolsku\.pl\//.test(bi.img||"")&&!(Date.parse(r.created_at||"")>JSON_T))e.img=bi.img; // okładka już przeniesiona na R2 (jak r2img w sync.mjs)
+      if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=day;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=String(d.img);var bi=findBase(nid||slug(name));if(bi&&/^https:\/\/cdn\.grypopolsku\.pl\//.test(bi.img||"")&&!(Date.parse(r.created_at||"")>JSON_T))e.img=bi.img; // okładka już przeniesiona na R2 (jak r2img w sync.mjs)
       if(d.opis)e.opis=opisCut(d.opis);var est=steamParse(Array.isArray(d.steam)?d.steam.join(","):d.steam);if(est&&est.length)steamSet(e,est);if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);e.upd=d.upd||day;if(zd){e.dodano=zd;e.upd=zd}
       var tw=[];(Array.isArray(d.tworcy)?d.tworcy:String(d.tworcy||"").split(",")).forEach(function(x){x=String(x).trim().slice(0,40);if(x&&tw.indexOf(x)<0&&tw.length<30)tw.push(x)});if(tw.length)e.tworcy=tw;var lk=linkiNorm(d.linki);if(lk.length)e.linki=lk;
-      if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
+      if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e);if(KI&&!KI.has(keyOf(e)))KI.set(keyOf(e),e)}
     else if(r.kind==="edit"){var g=find(d.key);if(!g)return;
       if(d.sp){var spx=(g.spolszczenia||[]).filter(function(q){return q.link===d.sp})[0];if(!spx)return;   // (3.12) zmiana dodatkowego spolszczenia – jak w sync.mjs
         (d.changes||[]).forEach(function(c){var v=String(c.to==null?"":c.to).trim();
@@ -4437,7 +4440,7 @@ function mergeApproved(rows){
         if(f==="type"){if(TYPES.indexOf(v)>-1)gm.type=v;return}
         if(f==="prog"){gm.prog=Math.max(0,Math.min(100,+v||0));return}
         if(f==="author"||f==="ver"){gm[f]=v||"—";return} // puste pole = brak autora / wersji (wcześniej puste pole nic nie zmieniało)
-        if(v)gm[f]=v});if(day&&!(d.changes||[]).some(function(c){return c.field==="upd"})&&spUpdKey(przedM,gm))gm.upd=day;if(gm._usun)list.splice(list.indexOf(gm),1)}
+        if(v)gm[f]=v});if(day&&!(d.changes||[]).some(function(c){return c.field==="upd"})&&spUpdKey(przedM,gm))gm.upd=day;if(gm._usun){list.splice(list.indexOf(gm),1);KI=null}}
     else if(r.kind==="link"){var g2=find(d.key);var nl=String(d.newLink||"");if(g2&&/^https?:\/\//i.test(nl))g2.link=nl}});
   return list}
 // Katalog (spolszczenia.json, ok. 1 MB) zapamiętany w przeglądarce (Cache Storage „gp-katalog-v1”).

@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<script>/* lista gier zaczyna się pobierać od razu, równolegle z resztą strony */try{window.__SPJ=fetch("spolszczenia.json",{cache:"no-cache"})}catch(e){}
+<script>/* lista gier zaczyna się pobierać od razu, równolegle z resztą strony */try{window.__SPJ=fetch("spolszczenia.json",{cache:"no-cache"});window.__KCZ=fetch("katalog-czas.json",{cache:"no-cache"})}catch(e){}
 /* (5.12) adres widoku (#/profil, #/ulubione…): strona główna i jej wyszukiwarka są ukryte od pierwszej chwili – po odświeżeniu nie mignie katalog */
 try{var h0=location.hash;if(h0.indexOf("#/")===0&&h0.length>2)document.documentElement.className+=" prevw"}catch(e){}</script>
 <style>.prevw #homeview,.prevw .hero{display:none!important}</style>
@@ -4447,23 +4447,30 @@ function mergeApproved(rows){
 // Przy wejściu pokazujemy od razu zapamiętaną wersję, a w tle pobieramy świeżą (z serwera, ale przy braku zmian serwer odpowiada krótko „bez zmian”).
 // Jeśli świeża różni się od zapamiętanej, rysujemy katalog jeszcze raz i zapamiętujemy nową wersję.
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
-function katUse(d){
+function katUse(d,kt){
   KAT_PEL=false; // (5.12) nowy katalog bez zatwierdzonych zmian – „nowe” przy Steamie liczymy dopiero po approved_changes (przy drugim wczytaniu katalogu migało „2”)
   d.forEach(function(g){if(g.status==="W toku")g.status="Beta"});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
   try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList();if(onPul&&PUL.baza)renderPul()}catch(e){}
   if(!CM)setTimeout(katPel,0); // bez bazy nie ma zatwierdzonych zmian – katalog jest od razu pełny
-  if(CM)Promise.all([sb.rpc("approved_changes"),fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]).then(function(a){var r=a[0],kt=a[1];JSON_T=(kt&&Date.parse(kt.t))||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);katPel()})}
+  // (9.12) z bazy tylko zmiany zatwierdzone po ostatnim przebiegu automatu (czas tej wersji katalogu, 2 godz. zapasu) – wcześniej za każdym wejściem cała lista (ok. 800 zmian, 420 KB)
+  // kt = czas wersji katalogu (katalog-czas.json); 0 = nieznany → cała lista jak dawniej. Gdy funkcji approved_changes_od nie ma w bazie – też cała lista.
+  var my=++KAT_SEQ,ktv=0;
+  if(CM)Promise.resolve(kt).then(function(v){ktv=+v||0;return ktv?sb.rpc("approved_changes_od",{p_od:new Date(ktv-7200000).toISOString()}):sb.rpc("approved_changes")}).then(function(r){return r.error&&ktv?sb.rpc("approved_changes"):r}).then(function(r){if(my!==KAT_SEQ)return; /* w międzyczasie przyszła nowsza wersja katalogu – ona sama dociągnie zmiany */JSON_T=ktv||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);if(my===KAT_SEQ)katPel()})}
+var KAT_SEQ=0;
+// czas wersji katalogu z katalog-czas.json (pobierany od razu w <head>, jak spolszczenia.json); 0 = brak pliku / błąd
+function katCzas(){var p=window.__KCZ;window.__KCZ=null;return (p||fetch("katalog-czas.json",{cache:"no-cache"})).then(function(x){return x.ok?x.json():null}).then(function(k){return (k&&Date.parse(k.t))||0}).catch(function(){return 0})}
 // (5.12) katalog razem z zatwierdzonymi zmianami (nowe wersje) – dopiero wtedy liczymy „nowe” przy grach ze Steama.
 // Wcześniej licznik liczył na starszych wersjach: mignęło np. „2”, które znikało po doczytaniu zmian.
 var KAT_PEL=false;function katPel(){KAT_PEL=true;if(typeof steamUI==="function"){steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}if(typeof favUI==="function"&&me())favUI()}
 function loadCatalog(){
   var pre=window.__SPJ,shown=null;window.__SPJ=null;
   var net=(pre||fetch("spolszczenia.json",{cache:"no-cache"})).then(function(r){if(!r.ok)throw 0;return r.text()});
-  var cached=Promise.resolve(null);try{if(window.caches)cached=caches.open(KAT_CACHE).then(function(c){return c.match(KAT_URL)}).then(function(r){return r?r.text():null}).catch(function(){return null})}catch(e){}
-  cached.then(function(t){if(t&&shown===null){try{var d=JSON.parse(t);if(Array.isArray(d)&&d.length){shown=t;katUse(d)}}catch(e){}}});
+  var ktNet=katCzas(); // czas świeżej wersji; zapamiętana wersja ma swój czas w nagłówku x-kt (9.12)
+  var cached=Promise.resolve(null);try{if(window.caches)cached=caches.open(KAT_CACHE).then(function(c){return c.match(KAT_URL)}).then(function(r){return r?r.text().then(function(t){return {t:t,kt:+(r.headers.get("x-kt")||0)||0}}):null}).catch(function(){return null})}catch(e){}
+  cached.then(function(c){var t=c&&c.t;if(t&&shown===null){try{var d=JSON.parse(t);if(Array.isArray(d)&&d.length){shown=t;katUse(d,c.kt)}}catch(e){}}});
   return net.then(function(t){
-    if(t!==shown){var d=JSON.parse(t);shown=t;katUse(d)}
-    try{if(window.caches)caches.open(KAT_CACHE).then(function(c){return c.put(KAT_URL,new Response(t,{headers:{"Content-Type":"application/json"}}))}).catch(function(){})}catch(e){}
+    if(t!==shown){var d=JSON.parse(t);shown=t;katUse(d,ktNet)}
+    try{if(window.caches)ktNet.then(function(kt){return caches.open(KAT_CACHE).then(function(c){return c.put(KAT_URL,new Response(t,{headers:{"Content-Type":"application/json","x-kt":String(kt||0)}}))})}).catch(function(){})}catch(e){}
   }).catch(function(){if(shown!==null)return;
     $("count").textContent="Nie udało się wczytać spolszczenia.json. Jeśli otwierasz plik z dysku, uruchom lokalny serwer (instrukcja w README) albo wgraj stronę na hosting."})}
 if(CM&&/type=recovery/.test(location.hash||"")){sb.auth.getSession().then(function(r){if(r.data&&r.data.session){history.replaceState(null,"",location.pathname);showNewPass()}})}

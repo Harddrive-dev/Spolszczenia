@@ -18368,31 +18368,6 @@
     "instrPaczka": 1
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "genre": "RPG",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.8",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "dodano": "2026-09-20",
-    "upd": "2026-11-27",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-f3d04f13.webp",
-    "steam": 3679080,
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ],
-    "opis": "The Seven Deadly Sins: Origin to fabularna gra akcji z otwartym światem studia Netmarble, osadzona w uniwersum mangi i anime The Seven Deadly Sins. Gracz wciela się w księcia Tristana z Liones. Przemierza otwarty świat Brytanii, który pogrążył się w chaosie po zderzeniu czasu i przestrzeni. Celem jest przywrócenie porządku w świecie.",
-    "instrPaczka": 1,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-27"
-    }
-  },
-  {
     "game": "The Thing That Happened",
     "platform": "PC",
     "genre": "Akcja",
@@ -28644,26 +28619,6 @@
     "upd": "2026-12-09"
   },
   {
-    "game": "MADiSON",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/madison",
-    "genre": "Horror",
-    "dodano": "2026-11-07",
-    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
-    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
-    "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
-  },
-  {
     "game": "Bless Unleased",
     "platform": "PC",
     "type": "Napisy",
@@ -28681,6 +28636,26 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-09"
+    }
+  },
+  {
+    "game": "MADiSON",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 100,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/madison",
+    "genre": "Horror",
+    "dodano": "2026-11-07",
+    "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
+    "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
+    "steam": 1670870,
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-11-07"
     }
   }
 ]

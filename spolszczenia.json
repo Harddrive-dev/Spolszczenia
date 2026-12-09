@@ -42,9 +42,9 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "v0.1.3",
     "author": "promptowy",
-    "upd": "2025-10-28",
+    "upd": "2026-12-09",
     "link": "https://promptowy.com/silver-pines/#pobierz",
     "genre": "Horror",
     "spolszczenia": [
@@ -60,7 +60,11 @@
       }
     ],
     "steam": 2333000,
-    "opis": "Silver Pines to survival horror w stylu metroidvanii, osadzony w amerykańskim miasteczku. Prywatny detektyw Red Walker przyjeżdża do odludnego Silver Pines, aby odnaleźć zaginionego muzyka Eddiego Velveta. Śledztwo odsłania mroczną przeszłość miasteczka, a detektyw zaczyna doświadczać koszmarów. Trzeba rozwiązywać zagadki i rozważnie gospodarować skromnymi zasobami."
+    "opis": "Silver Pines to survival horror w stylu metroidvanii, osadzony w amerykańskim miasteczku. Prywatny detektyw Red Walker przyjeżdża do odludnego Silver Pines, aby odnaleźć zaginionego muzyka Eddiego Velveta. Śledztwo odsłania mroczną przeszłość miasteczka, a detektyw zaczyna doświadczać koszmarów. Trzeba rozwiązywać zagadki i rozważnie gospodarować skromnymi zasobami.",
+    "zmiana": {
+      "kto": "AnonPL",
+      "dzien": "2026-12-09"
+    }
   },
   {
     "game": "Final Fantasy VIII",

@@ -28662,5 +28662,25 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Bless Unleased",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Niebieski Kot",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/pc/bless-unleased/Bless%20Uleased%20Spolszczenie%20Niebieski%20Kot.rar",
+    "genre": "RPG",
+    "dodano": "2026-12-09",
+    "img": "https://cdn.grypopolsku.pl/okladki/bless-unleased-e1e2d809.webp",
+    "opis": "Bless Unleashed to darmowa (free-to-play) gra akcji MMORPG w klimatach fantasy, stworzona przez południowokoreańskie studio Round8 Studio (twórców Lies of P) i wydana początkowo przez Bandai Namco Entertainment (2020), a później zarządzana na PC przez firmę Valofe. Gra powstała na silniku Unreal Engine 4 i w odróżnieniu od swojego pierwowzoru (Bless Online) została zaprojektowana od podstaw z myślą o dynamicznej, zręcznościowej walce nastawionej na kombinacje ciosów (combos) oraz uniki.",
+    "steam": 1254120,
+    "upd": "2026-12-09",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-09"
+    }
   }
 ]

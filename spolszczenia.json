@@ -28697,7 +28697,7 @@
   },
   {
     "game": "The Seven Deadly Sins: Origin",
-    "platform": "Android",
+    "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
@@ -28713,7 +28713,23 @@
     "upd": "2026-12-10",
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-09"
+      "dzien": "2026-12-10"
     }
+  },
+  {
+    "game": "Guns of Eschaton",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/guns-of-eschaton",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/guns-of-eschaton-6eb417c2.webp",
+    "opis": "Guns of Eschaton to pierwszoosobowa strzelanka typu soulslike (FPS soulslike) osadzona w mrocznych realiach postapokaliptycznego, okultystycznego Dzikiego Zachodu. Produkcja została stworzona przez cypryjskie studio Eschatology Entertainment i wydana przez 4Divinity w grudniu 2026 roku. Projekt zasłynął jako ostatnie dzieło, nad którym przed śmiercią w 2025 roku pracował legendarny dyrektor artystyczny Viktor Antonov (znany m.in. z Half-Life 2 oraz Dishonored).",
+    "steam": 3734220,
+    "upd": "2026-12-10"
   }
 ]

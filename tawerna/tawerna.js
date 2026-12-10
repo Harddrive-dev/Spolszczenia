@@ -88,7 +88,7 @@ function tx(s){return esc(s).replace(TAGRE,function(m,u,pre,tag,pre2,nk){if(u){v
   if(nk!==undefined){var ogon=(nk.match(/[.\-]+$/)||[""])[0];nk=nk.slice(0,nk.length-ogon.length);if(nk.length<2)return m;return pre2+'<a class="twat" href="/#/profil/'+encodeURIComponent(nk)+'">@'+nk+'</a>'+ogon}
   if(/^\d+$/.test(tag))return m;return pre+tagA(tag)})}
 function wUrl(w){var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}  // tak samo jak wSlug() w scripts/tawerna.mjs
-function badge(x){if(x.rola==="admin")return '<span class="modb">Admin</span>';if(x.rola==="mod")return '<span class="modb">Moderator</span>';
+function badge(x){if(x.rola==="bot")return '<span class="botb">Bot</span>';if(x.rola==="admin")return '<span class="modb">Admin</span>';if(x.rola==="mod")return '<span class="modb">Moderator</span>';
   if(x.ranga==="DEV"||x.rola==="dev")return '<span class="devb">DEV'+(x.rola==="dev"&&x.ranga&&x.ranga!=="DEV"?' · <span style="text-transform:none">'+esc(x.ranga)+'</span>':'')+'</span>';/* (2.12) na profilu z nazwą grupy (pisownia grupy jak jest) */if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ""}
 var LV={};
 // (2.12) poziomy zapamiętane w przeglądarce („lv.m”, wspólne z Tawerną, 400 ostatnich osób) – „Lv” widać od razu, baza sprawdza w tle
@@ -97,7 +97,8 @@ function lvZap(id,v){if(LVZ[id]===v)return false;delete LVZ[id];LVZ[id]=v;try{va
 function lvLoad(ids){ids=ids.filter(function(i){return i&&!(i in LV)});if(!sb||!ids.length)return Promise.resolve(false);ids.forEach(function(i){LV[i]=0});
   return sb.rpc("poziomy",{p_ids:ids.slice(0,200)}).then(function(r){if(r.error||!r.data)return false;var zm=false;r.data.forEach(function(x){var v=+x.poziom||1;LV[x.user_id]=v;if(lvZap(x.user_id,v))zm=true});return zm},function(){return false})}
 function lv(id){var v=LV[id]||LVZ[id];return v?'<span class="ulv">Lv '+v+'</span>':""}
-function autor(x){return av(x.avatar_url,x.author)+(x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'" title="Profil w Tawernie">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)}
+function autor(x){if(x.rola==="bot")return av(x.avatar_url,x.author)+'<b>'+esc(x.author||"Bot")+'</b>'+badge(x);   /* (10.12) wpis bota (Darmowe gry): bez profilu i poziomu */
+  return av(x.avatar_url,x.author)+(x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'" title="Profil w Tawernie">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)}
 function pill(kind,x,mine){var v=+mine||0;return '<div class="twv twvp" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
 function ytId(u){var m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/);return m?m[1]:""}
 // (2.12) Podgląd linku jak na X: pierwszy link we wpisie → karta (tylko gdy wpis nie ma własnych zdjęć ani filmu).

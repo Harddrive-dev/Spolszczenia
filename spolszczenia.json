@@ -28657,5 +28657,36 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "Legend of Grimrock 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/legend_of_grimrock_2",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/legend-of-grimrock-2-6e5a3762.webp",
+    "opis": "Legend of Grimrock 2 to staroszkolna, pierwszoosobowa gra RPG typu dungeon crawler (tzw. blobber), stworzona i wydana przez niezależne fińskie studio Almost Human w październiku 2014 roku. Produkcja jest bezpośrednim rozwinięciem pomysłów z pierwszej części (Legend of Grimrock z 2012 roku) i składa hołd klasykom gatunku z przełomu lat 80. i 90., takim jak Dungeon Master czy Eye of the Beholder.",
+    "steam": 251730,
+    "upd": "2026-12-09"
+  },
+  {
+    "game": "Captain Tsubasa I",
+    "platform": "NES",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-captain-tsubasa-1",
+    "yt": "https://www.youtube.com/watch?v=bKuoCBBnroM",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/captain-tsubasa-i-1a94832b.webp",
+    "upd": "2026-12-09"
   }
 ]

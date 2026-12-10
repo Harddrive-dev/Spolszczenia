@@ -371,7 +371,7 @@ function renderList(){
   var c=$("ccount");if(c)c.textContent=W.length+O.length;
   $("clist").innerHTML=(lst.length>1?'<div class="rztabs"><button type="button" data-a="sort" data-s="nowe" class="'+(RZS==="nowe"?"on":"")+'">Najnowsze</button><button type="button" data-a="sort" data-s="pop" class="'+(RZS==="pop"?"on":"")+'">Najpopularniejsze</button></div>':'')+
     (lst.length?lst.map(function(w){return wpisHtml(w,rep[w.id]||[])}).join(""):'<p class="msg">Nikt jeszcze nic nie napisał. Bądź pierwszy!</p>')+
-    '<a class="rzmore" href="/tawerna/?gra='+encodeURIComponent(KEY)+'">'+(/^news:/.test(KEY)?"Wszystkie rozmowy o tym wpisie w Tawernie →":"Wszystkie rozmowy o tej grze w Tawernie →")+'</a>';   // (2.12) artykuł ma swoje subforum
+    '<a class="rzmore" href="'+(lst.length?(/^news:/.test(KEY)?"/tawerna/artykul/"+encodeURIComponent(KEY.slice(5)):"/tawerna/gra/"+encodeURIComponent(KEY))+"/":"/tawerna/?gra="+encodeURIComponent(KEY))+'">'+(/^news:/.test(KEY)?"Wszystkie rozmowy o tym wpisie w Tawernie →":"Wszystkie rozmowy o tej grze w Tawernie →")+'</a>';   // (2.12) artykuł ma swoje subforum
   Object.keys(drafts).forEach(function(k){var t=$(k);if(t&&drafts[k])t.value=drafts[k]});
   rzSkok()}
 // skok do wpisu / odpowiedzi z adresu: #wpis-12, #odp-5, stare #komentarz-40 i #komentarze-c40 (mapa tawerna_z_komentarzy), #komentarze-lista

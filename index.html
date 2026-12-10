@@ -1850,8 +1850,8 @@ async function komSync(){if(!CM||!me())return;try{var r=await sb.rpc("kom_seen_a
 document.addEventListener("visibilitychange",function(){if(!document.hidden)komSync()});
 async function loadKom(){try{
   // (2.12) „Ostatnie rozmowy”: nowe wpisy i odpowiedzi z Tawerny o grach (id: „w12” wpis, „o5” odpowiedź – do linku #wpis-12 / #odp-5)
-  var a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,author,tytul,tresc,bez_tytulu,created_at").not("gra","is",null).not("gra","like","news:%").order("created_at",{ascending:false}).limit(30),
-    sb.from("tawerna_odp").select("id,wpis_id,author,tresc,created_at,tawerna_wpisy!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").order("created_at",{ascending:false}).limit(30)]);
+  var a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,author,tytul,tresc,bez_tytulu,created_at").not("gra","is",null).not("gra","like","news:%").not("gra","like","d:%").order("created_at",{ascending:false}).limit(30),
+    sb.from("tawerna_odp").select("id,wpis_id,author,tresc,created_at,tawerna_wpisy!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").not("tawerna_wpisy.gra","like","d:%").order("created_at",{ascending:false}).limit(30)]);
   if(a[0].error||!a[0].data)return;
   var rows=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra,author:w.author,body:w.bez_tytulu?w.tresc:w.tytul,created_at:w.created_at}})
     .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,wp:o.wpis_id,game_key:o.tawerna_wpisy&&o.tawerna_wpisy.gra,author:o.author,body:o.tresc,created_at:o.created_at}}))
@@ -3243,7 +3243,10 @@ function lvInfo(p){p=+p||0;var b=[0,30,80,150,250],l=1;while(l<5&&p>=b[l])l++;if
 function lvCache(id,v){try{if(v===undefined){var x=+localStorage.getItem("lv."+id);return x>0?x:0}localStorage.setItem("lv."+id,String(v))}catch(e){}return 0}
 async function loadMyLv(id){if(!CM||!id)return;var cl=lvCache(id),e=$("ulv");if(cl&&e){MYLV=cl;e.textContent=cl;e.title="Poziom "+cl;e.style.display=""}
   try{var r=await sb.rpc("poziomy",{p_ids:[id]});if(!r.error&&r.data&&r.data[0]&&me()&&me().id===id){MYLV=+r.data[0].poziom||1;lvCache(id,MYLV);e=$("ulv");e.textContent=MYLV;e.title="Poziom "+MYLV;e.style.display=""}}catch(e2){}}
-function pfGra(k){if(!k)return "";var m=/^news:(.+)$/.exec(k);if(m)return {t:"wpisem w Aktualnościach",h:"/aktualnosci/"+m[1]+"/"};var g=gameByKey(k);return g?{t:g.game,h:"/gra/"+keyOf(g)+"/"}:{t:"",h:""}}
+// (10.12) działy Tawerny: klucz gry „d:<slug>” – nazwa z pamięci „tw.dz” (zapisuje ją Tawerna), inaczej sam adres
+function dzInfo(k){var m=/^d:([a-z0-9-]+)$/.exec(k||"");if(!m)return null;var n="",ik="💬";try{(JSON.parse(localStorage.getItem("tw.dz")||"[]")||[]).forEach(function(d){if(d.slug===m[1]){n=d.nazwa;ik=d.ikona||ik}})}catch(e){}
+  return {t:n||"Dział Tawerny",ik:ik,h:"/tawerna/d/"+m[1]+"/"}}
+function pfGra(k){if(!k)return "";var m=/^news:(.+)$/.exec(k);if(m)return {t:"wpisem w Aktualnościach",h:"/aktualnosci/"+m[1]+"/"};var dz=dzInfo(k);if(dz)return {t:dz.ik+" "+dz.t,h:dz.h};var g=gameByKey(k);return g?{t:g.game,h:"/gra/"+keyOf(g)+"/"}:{t:"",h:""}}
 function pfDzien(t){var d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5),f=function(x){return x.toDateString()};return f(d)===f(n)?"dziś":f(d)===f(y)?"wczoraj":d.getDate()+" "+["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"][d.getMonth()]}
 // Powiadomienia: punkty i awanse (tabela „punkty”) + ❤️ i odpowiedzi pod Twoimi komentarzami (funkcja „moje_powiadomienia”).
 // Kto dał ❤️ – nie pokazujemy (baza tego nie zwraca). Nowe od ostatniej wizyty są podświetlone.
@@ -3342,9 +3345,10 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez 
   h+=pfTworca(d)+pfKacik(d)+pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
   if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div></div></div>';
   pfSet(v,h)}
-function pfKomRow(c,K){var m=/^news:(.+)$/.exec(c.game_key||""),g=m||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
+function pfKomRow(c,K){var dz=dzInfo(c.game_key);if(dz){c=Object.assign({},c,{_t:dz.ik+" "+dz.t,_h:dz.h,_th:c._th||'<span class="thumb ph">'+dz.ik+'</span>'})}
+  var m=/^news:(.+)$/.exec(c.game_key||""),g=m||dz||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
       href=m?"/aktualnosci/"+m[1]+"/":g?"/gra/"+keyOf(g)+"/":c.game_key?(c._h||""):"/tawerna/"+(+c._w||0)+"/",t=m?"Wpis w Aktualnościach":g?g.game:c.game_key?(c._t||""):"🍺 Tawerna",lk=K.lk[c.id]||0,od=K.od[c.id]||0,
-      kot=wo?(wo[1]==="w"&&(m||g)?"#wpis-"+wo[2]:wo[1]==="o"?"#odp-"+wo[2]:""):"",cel=href?href+kot:"";
+      kot=wo?(wo[1]==="w"&&(m||g)?"#wpis-"+wo[2]:wo[1]==="o"?"#odp-"+wo[2]:""):"",cel=dz&&wo?"/tawerna/"+(wo[1]==="w"?wo[2]:(+c._w||0))+"/"+(wo[1]==="o"?"#odp-"+wo[2]:""):href?href+kot:"";
     return '<div class="pfkm'+(cel?' lk" tabindex="0" role="link" data-href="'+esc(cel)+'"':'"')+'>'+(g?thumb(g):c._th||'<span class="thumb ph">'+(m?"<i class=ik-news></i>":"🍺")+'</span>')+
       '<div class="pfkb"><div class="pfkh">'+(href?'<a class="pfgl" href="'+esc(href)+'">'+esc(t)+'</a>':esc(t||"Usunięta gra"))+(c.parent_id?'<span class="pfrep">↪ odpowiedź</span>':'')+'<small>'+esc(komAgo(c.created_at))+'</small></div>'+
       '<p>'+esc(c.body)+'</p><div class="pfkf"><span><i class=ik-heart></i> '+lk+'</span>'+(c.parent_id?'':'<span><i class=ik-chat></i> '+od+' '+(od===1?"odpowiedź":"odpowiedzi")+'</span>')+(cel?'<a class="pfbtn" href="'+esc(cel)+'">Zobacz</a>':'')+'</div></div></div>'}
@@ -3470,7 +3474,7 @@ function pfKomHtml(d){var K=PRF.kom;if(K&&!K.err&&!items.length&&K.rows.some(fun
     (K.more?'<button type="button" class="pfmore" data-pfkmore="1">Pokaż starsze</button>':'')+'</div></div>'}
 // Zakładka „Wpisy” (dawniej „Komentarze”, adres /komentarze przekierowuje) zapamiętana w przeglądarce („pkc”, 10 ostatnich profili; komentarze i tak są publiczne) – od razu, w tle odświeżana
 function pkcGet(uid){try{var c=JSON.parse(localStorage.getItem("pkc")||"{}");return c[uid]?c[uid].k:null}catch(e){return null}}
-function pkcSet(uid,k){try{var c=JSON.parse(localStorage.getItem("pkc")||"{}");var rr=k.rows.slice(0,20).map(function(r){var o={};for(var x in r)o[x]=r[x];var m=/^news:(.+)$/.exec(r.game_key||""),g=m?null:gameByKey(r.game_key);if(m){o._t="Wpis w Aktualnościach";o._h="/aktualnosci/"+m[1]+"/"}else if(g){o._t=g.game;o._h="/gra/"+keyOf(g)+"/";o._th=thumb(g)}return o});
+function pkcSet(uid,k){try{var c=JSON.parse(localStorage.getItem("pkc")||"{}");var rr=k.rows.slice(0,20).map(function(r){var o={};for(var x in r)o[x]=r[x];var m=/^news:(.+)$/.exec(r.game_key||""),dz=dzInfo(r.game_key),g=m||dz?null:gameByKey(r.game_key);if(m){o._t="Wpis w Aktualnościach";o._h="/aktualnosci/"+m[1]+"/"}else if(dz){o._t=dz.ik+" "+dz.t;o._h=dz.h}else if(g){o._t=g.game;o._h="/gra/"+keyOf(g)+"/";o._th=thumb(g)}return o});
   c[uid]={t:Date.now(),k:{rows:rr,lk:k.lk,od:k.od,more:k.more||k.rows.length>20}};var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(10).forEach(function(x){delete c[x]});localStorage.setItem("pkc",JSON.stringify(c))}catch(e){}}
 async function pfKomLoad(uid,more){var K=PRF.kom&&more&&!PRF.kom.err?PRF.kom:{rows:[],lk:{},od:{},more:false,n:20},t=PRF.t;
   if(more)K.n=(K.n||20)+20;
@@ -4068,7 +4072,7 @@ function pulMapaHtml(S){var DN=["Pn","Wt","Śr","Cz","Pt","So","Nd"],DL=["ponied
   var n1=okno(0,7),n2=okno(8,21),top={v:-1};S.forEach(function(r,d){r.forEach(function(v,g){if(v>top.v)top={v:v,d:d,g:g}})});
   if(mx)h+='<div class="puhz"><i class=ik-moon></i> Najciszej w nocy: <b>'+DL[n1.d]+' '+n1.g+':00–'+(n1.g+3)+':00</b> <i class=ik-gear></i> Najciszej za dnia: <b>'+DL[n2.d]+' '+n2.g+':00–'+(n2.g+3)+':00</b> <i class=ik-flame></i> Największy tłok: <b class="t">'+DL[top.d]+' '+top.g+':00</b></div>';
   return {html:h,teraz:S[tw][th],mx:mx}}
-function pulRozmUrl(w){var m=/^news:(.+)$/.exec(w.gra||"");if(m)return "/aktualnosci/"+m[1]+"/#wpis-"+w.id;if(w.gra)return "/gra/"+encodeURIComponent(w.gra)+"/#wpis-"+w.id;
+function pulRozmUrl(w){var m=/^news:(.+)$/.exec(w.gra||"");if(m)return "/aktualnosci/"+m[1]+"/#wpis-"+w.id;if(w.gra&&!dzInfo(w.gra))return "/gra/"+encodeURIComponent(w.gra)+"/#wpis-"+w.id;
   var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}
 function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="puhd"><small>Moderacja</small><h2><i class=ik-chart></i> Pulpit</h2><p>Przegląd strony i aktywności – widzisz go tylko Ty</p></div>';
   if(!CM){v.innerHTML=hd+'<p class="msg">Pulpit jest chwilowo niedostępny.</p>';return}

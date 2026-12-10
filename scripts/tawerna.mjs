@@ -20,14 +20,19 @@ const newsSrc=fs.readFileSync(path.join("scripts","news.mjs"),"utf8");
 const THEMES_HTML=JSON.parse(newsSrc.match(/const THEMES_HTML=("(?:[^"\\]|\\.)*");/)[1]);
 const DC=newsSrc.match(/<a class="btn dc"[\s\S]*?Discord<\/a>/)[0];
 
-let wpisy=[],odp=[];
-if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWERNA_FILE,"utf8"));wpisy=d.wpisy||[];odp=d.odp||[]}
+let wpisy=[],odp=[],dzialy=[];
+if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWERNA_FILE,"utf8"));wpisy=d.wpisy||[];odp=d.odp||[];dzialy=d.dzialy||[]}
 else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
   wpisy=await get("tawerna_wpisy?select=id,user_id,author,rola,ranga,rodzaj,gra,tytul,bez_tytulu,tresc,yt,zdjecia,przypiety,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at&order=created_at.desc&limit=5000")||[];
   odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,glosy,created_at&order=created_at.asc&limit=20000")||[]):[];
+  dzialy=await get("tawerna_dzialy?select=slug,nazwa,ikona,opis,kolejnosc&ukryty=eq.false&order=kolejnosc.asc,nazwa.asc").catch(e=>{console.log("Tawerna: działy niedostępne ("+e.message.slice(0,80)+")");return null})||[];
 }
+// (10.12) działy Tawerny (jak subreddity): wpis w dziale ma gra = „d:<adres>”, dział ma stronę /tawerna/d/<adres>/
+dzialy=dzialy.filter(d=>d&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug||""));
+const DZ={};for(const d of dzialy)DZ["d:"+d.slug]={n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",slug:d.slug};
+const gaNazwa=k=>/^news:/.test(k)?"📰 Aktualności":DZ[k]?DZ[k].ik+" "+DZ[k].n:/^d:/.test(k)?"Tawerna":GRY[k]?GRY[k].n:k;
 wpisy=wpisy.filter(w=>w&&Number.isInteger(+w.id)&&w.tytul);
 const odpW={};for(const o of odp)(odpW[o.wpis_id]=odpW[o.wpis_id]||[]).push(o);
 
@@ -60,16 +65,41 @@ fs.mkdirSync(OUT,{recursive:true});
 // strona główna Tawerny – lista dla Google: ostatnie wpisy jako zwykłe linki (tawerna.js zamienia je na pełną listę)
 const naLiscie=wpisy.slice().sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,40);
 const listaHtml='<h1 class="pt" style="margin:0">Tawerna – pytania, pomoc i rozmowy o spolszczeniach</h1><div id="twlist" class="twc">'+(naLiscie.length?naLiscie.map(w=>
-  '<article class="twp"><div class="twbody"><div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(w.gra?'<span class="twga">'+esc(/^news:/.test(w.gra)?"📰 Aktualności":GRY[w.gra]?GRY[w.gra].n:w.gra)+'</span>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
+  '<article class="twp"><div class="twbody"><div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(w.gra?'<span class="twga">'+esc(gaNazwa(w.gra))+'</span>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
   '<h2><a href="/tawerna/'+wSlug(w)+'/">'+esc(w.tytul)+'</a></h2>'+(w.tresc?'<p class="twtx twcut">'+esc(krotko(w.tresc,220))+'</p>':'')+'</div></article>').join(""):'<div class="twsk"></div><div class="twsk"></div>')+'</div>';
 const listDesc="Tawerna GryPoPolsku.pl: zadaj pytanie o spolszczenie, zgłoś błąd w tłumaczeniu, pokaż zrzuty i poradniki. Odpowiadają gracze i twórcy spolszczeń.";
 fs.writeFileSync(path.join(OUT,"index.html"),page({title:"Tawerna – pytania i pomoc ze spolszczeniami – GryPoPolsku.pl",desc:listDesc,url:SITE+"/tawerna/",main:kolumny(listaHtml),image:SITE+"/icon-192.png",
   ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Tawerna – GryPoPolsku.pl",url:SITE+"/tawerna/",inLanguage:"pl"}}));
 
+// (10.12) strony list z ładnym adresem – nagłówek i ostatnie wpisy jako zwykłe linki (tawerna.js rysuje pełną listę):
+//   działy /tawerna/d/<adres>/, gry z wpisami /tawerna/gra/<adres gry>/, artykuły z wpisami /tawerna/artykul/<adres>/ (stary „?gra=” przekierowuje tawerna.js / 404.html)
+const ARTN={};try{for(const n of JSON.parse(fs.readFileSync(path.join("aktualnosci","spis.json"),"utf8")))if(n&&n.s)ARTN[n.s]=n.t||n.s}catch(e){}
+function listaStrona({dir,url,h1,opis,title,desc,wd,robots}){
+  const main='<h1 class="pt" style="margin:0">'+esc(h1)+'</h1>'+(opis?'<p class="twtx">'+esc(opis)+'</p>':'')+'<div id="twlist" class="twc">'+(wd.length?wd.map(w=>
+    '<article class="twp"><div class="twbody"><div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
+    '<h2><a href="/tawerna/'+wSlug(w)+'/">'+esc(w.tytul)+'</a></h2>'+(w.tresc?'<p class="twtx twcut">'+esc(krotko(w.tresc,220))+'</p>':'')+'</div></article>').join(""):'<div class="twsk"></div><div class="twsk"></div>')+'</div>';
+  fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,"index.html"),page({title,desc,url,main:kolumny(main),image:SITE+"/icon-192.png",
+    ld:{"@context":"https://schema.org","@type":"CollectionPage",name:title,url,inLanguage:"pl"},robots:robots||(wd.length?null:"noindex,follow")}))}
+const wpisyO=k=>wpisy.filter(w=>w.gra===k).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,40);
+const sprzataj=(d,zostaw)=>{if(fs.existsSync(d))for(const e of fs.readdirSync(d,{withFileTypes:true}))if(e.isDirectory()&&!zostaw.has(e.name))fs.rmSync(path.join(d,e.name),{recursive:true,force:true})};
+const DZDIR=path.join(OUT,"d"),GRDIR=path.join(OUT,"gra"),ARDIR=path.join(OUT,"artykul");
+for(const k of Object.keys(DZ)){const d=DZ[k],url=SITE+"/tawerna/d/"+d.slug+"/";
+  listaStrona({dir:path.join(DZDIR,d.slug),url,h1:d.ik+" "+d.n+" – dział Tawerny",opis:d.opis,title:d.n+" – dział Tawerny – GryPoPolsku.pl",desc:d.opis||("Dział „"+d.n+"” w Tawernie GryPoPolsku.pl – rozmowy graczy."),wd:wpisyO(k)})}
+sprzataj(DZDIR,new Set(Object.values(DZ).map(d=>d.slug)));   // schowany / usunięty dział
+const kluczeZ=[...new Set(wpisy.map(w=>w.gra).filter(Boolean))];
+const GRYZ=kluczeZ.filter(k=>GRY[k]&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(k)),ARTZ=kluczeZ.map(k=>/^news:([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(k)).filter(Boolean).map(m=>m[1]);
+for(const k of GRYZ){const g=GRY[k],url=SITE+"/tawerna/gra/"+k+"/";
+  listaStrona({dir:path.join(GRDIR,k),url,h1:"Rozmowy o grze "+g.n,opis:"",title:g.n+" – rozmowy i pomoc w Tawernie – GryPoPolsku.pl",desc:"Pytania, pomoc i rozmowy graczy o spolszczeniu "+g.n+" w Tawernie GryPoPolsku.pl.",wd:wpisyO(k)})}
+sprzataj(GRDIR,new Set(GRYZ));
+for(const sl of ARTZ){const t=ARTN[sl]||sl.replace(/-/g," "),url=SITE+"/tawerna/artykul/"+sl+"/";   // rozmowa jest też pod artykułem – ta lista tylko dla ludzi (noindex)
+  listaStrona({dir:path.join(ARDIR,sl),url,h1:"Rozmowy o wpisie: "+t,opis:"",title:t+" – rozmowy w Tawernie – GryPoPolsku.pl",desc:"Rozmowy graczy o wpisie „"+t+"” z Aktualności GryPoPolsku.pl.",wd:wpisyO("news:"+sl),robots:"noindex,follow"})}
+sprzataj(ARDIR,new Set(ARTZ));
+
 // strony wpisów
 const zrobione=new Set();
 for(const w of wpisy){
-  const s=wSlug(w),url=SITE+"/tawerna/"+s+"/",od=odpW[w.id]||[],g=w.gra&&GRY[w.gra];zrobione.add(s);
+  const s=wSlug(w),url=SITE+"/tawerna/"+s+"/",od=odpW[w.id]||[],g=w.gra&&GRY[w.gra],dz=w.gra&&DZ[w.gra];zrobione.add(s);
   const desc=krotko(w.tresc||(RZ[w.rodzaj]+(g?" – "+g.n:"")+": "+w.tytul),155)||w.tytul;
   const sol=w.rozwiazanie_id&&od.find(o=>o.id===w.rozwiazanie_id);
   const zdj=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(u=>/^https:\/\/cdn\.grypopolsku\.pl\/tawerna\//.test(u)).slice(0,4);
@@ -77,7 +107,7 @@ for(const w of wpisy){
   const odpHtml=od.map(o=>'<div class="twa'+(o.parent_id?" rep":"")+(sol&&o.id===sol.id?" sol":"")+'" id="odp-'+o.id+'"><div class="twam">'+(sol&&o.id===sol.id?'<div class="twmeta"><span class="twok" style="margin-left:0">✓ Rozwiązanie</span></div>':'')+
     '<div class="twau"><b>'+esc(o.author||"Gracz")+'</b>'+badge(o)+'<span class="d">· '+dataPl(o.created_at)+'</span></div><div class="twtx">'+tx(o.tresc)+'</div></div></div>').join("");
   const art='<a class="twback" href="/tawerna/">← Tawerna</a><div id="twth" data-pre="1"><article class="twp'+(w.przypiety?" pin":"")+'" id="wpis"><div class="twbody">'+
-    '<div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(g?'<a class="twga" href="/gra/'+esc(w.gra)+'/">'+esc(g.n)+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
+    '<div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(g?'<a class="twga" href="/gra/'+esc(w.gra)+'/">'+esc(g.n)+'</a>':dz?'<a class="twga" href="/tawerna/d/'+esc(dz.slug)+'/">'+esc(dz.ik+" "+dz.n)+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau"><b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataPl(w.created_at)+'</span></div>'+(w.bez_tytulu?'<h1 class="twsr">':'<h1>')+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+tx(w.tresc)+'</div>':'')+galeria+
     (g?'<a class="twgame" href="/gra/'+esc(w.gra)+'/" style="text-decoration:none;color:inherit;padding:8px">'+(g.img?'<img src="'+esc(g.img)+'" alt="" style="width:90px">':'')+'<div><span class="d">Spolszczenie</span><div style="font-weight:700">'+esc(g.n)+'</div></div></a>':'')+
     '</div></article><div class="twbox twans" id="odpowiedzi"><h3>'+od.length+' '+(od.length===1?"odpowiedź":"odpowiedzi")+'</h3>'+odpHtml+'</div></div>';
@@ -99,6 +129,7 @@ let sm=fs.existsSync(SITEMAP)?fs.readFileSync(SITEMAP,"utf8"):'<?xml version="1.
 sm=sm.replace(/<url>\s*<loc>[^<]*\/tawerna\/[^<]*<\/loc>[\s\S]*?<\/url>\s*/g,"");
 const lm=iso=>String(iso||new Date().toISOString()).slice(0,10);
 sm=sm.replace("</urlset>",'<url><loc>'+SITE+'/tawerna/</loc><lastmod>'+lm(wpisy.map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>\n'+
+  Object.keys(DZ).filter(k=>wpisy.some(w=>w.gra===k)).concat(GRYZ).map(k=>'<url><loc>'+SITE+'/tawerna/'+(DZ[k]?'d/'+DZ[k].slug:'gra/'+k)+'/</loc><lastmod>'+lm(wpisy.filter(w=>w.gra===k).map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n').join("")+
   wpisy.filter(w=>(w.tresc||"").length>=20||(odpW[w.id]||[]).length).map(w=>'<url><loc>'+SITE+'/tawerna/'+wSlug(w)+'/</loc><lastmod>'+lm(w.ostatnia_akt||w.edited_at||w.created_at)+'</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n').join("")+"</urlset>");
 fs.writeFileSync(SITEMAP,sm);
 console.log("Tawerna: "+wpisy.length+" wpisów, "+odp.length+" odpowiedzi");

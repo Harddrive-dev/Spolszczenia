@@ -567,3 +567,21 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twczzi span:last-child{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twczzi:hover,.twczzi:focus-visible{background:var(--bg);transform:translateY(-2px);outline:0}
 .twczlab{margin:8px 16px 2px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+/* (10.12) działy Tawerny (jak subreddity) */
+.twl .twdz{display:flex!important;align-items:center;gap:10px}
+.twl .twdz>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.twdzi{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:16px;line-height:1}
+.twdzo{margin-left:auto;color:var(--accent);font-size:13px;font-weight:800}
+.twdzik{font-size:34px;font-weight:400}
+.twdzop{flex-basis:100%;margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.twgadz{white-space:nowrap}
+.twglh{padding:8px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.twglist .twdzi{width:32px;height:32px}
+.twdzdlg label.twdzf{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);flex:1}
+.twdzdlg .twdzr{display:flex;gap:10px}
+.twdzdlg .twdzfi{flex:0 0 76px}
+.twdzdlg .twdzfi input{text-align:center;font-size:20px}
+.twdzdlg textarea{resize:vertical}
+.twdzch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);cursor:pointer}
+.twdza{font-size:13px!important;min-height:18px}
+.twchdz{display:contents}

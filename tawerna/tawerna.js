@@ -56,9 +56,23 @@ function newsLoad(){if(!sb)return Promise.resolve();return sb.from("news").selec
   if(r.error||!r.data)return;newsUstaw(r.data);try{localStorage.setItem("tw.news",JSON.stringify(r.data))}catch(e){}},function(){})}
 function gryLoad(){if(GRYP)return GRYP;var np=newsLoad();GRYP=fetch("/spolszczenia.json").then(function(r){return r.json()}).then(function(a){var m={};
   (a||[]).forEach(function(g){if(!g||!g.game)return;var k=g.osobna&&g.id?g.id:slug(g.game);if(!k||m[k])return;m[k]={k:k,n:g.game,img:g.img||"",pl:g.platform||"",ty:g.type||"",st:g.status||"",ver:g.ver&&g.ver!=="—"?g.ver:"",au:g.author||"",q:slug(g.game).replace(/-/g," ")}});GRY=m;return np.then(function(){return m})}).catch(function(){GRY={};return GRY});return GRYP}
-function gra(k){return GRY&&GRY[k]||(NEWS&&NEWS[k])||null}
-function graNazwa(k){var g=gra(k);return g?g.n:/^news:/.test(k||"")?"Artykuł "+String(k).slice(5).replace(/-/g," "):k}
-function graTag(k){return /^news:/.test(k||"")?"📰 "+graNazwa(k):hashtag(graNazwa(k))}   // lewy pasek, „Na czasie”: gra = #tag, artykuł = 📰 tytuł
+// (10.12) działy Tawerny jak subreddity (np. „Darmowe gry”) – klucz „d:<adres>” w polu „gra”, opis w tabeli tawerna_dzialy.
+// Lista od razu z pamięci („tw.dz”, publiczna), baza w tle; menu i nagłówek przerysowują się tylko przy zmianie.
+var DZ=null,DZL=[],DZ0=false;
+function dzUstaw(a){var m={},l=[];(a||[]).forEach(function(d){if(!d||!d.slug)return;var k="d:"+d.slug;m[k]={k:k,dz:1,slug:d.slug,n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",ukryty:!!d.ukryty,img:""};if(!d.ukryty)l.push(m[k])});DZ=m;DZL=l}
+try{var dzc=JSON.parse(localStorage.getItem("tw.dz")||"null");if(dzc)dzUstaw(dzc)}catch(e){}
+function dzLoad(){if(!sb)return Promise.resolve();return sb.from("tawerna_dzialy").select("slug,nazwa,ikona,opis,kolejnosc,ukryty").order("kolejnosc").order("nazwa").then(function(r){
+  if(r.error||!r.data)return;var j=JSON.stringify(r.data),zm=j!==localStorage.getItem("tw.dz");dzUstaw(r.data);try{localStorage.setItem("tw.dz",j)}catch(e){}
+  if(zm){var cz=$("twchdz");if(cz)cz.innerHTML=dzChips()}if(zm&&$("twl")){renderLeft();if(S.view==="feed"&&jestDz(S.gra)){renderRight();var h=$("twdzh");if(h)h.outerHTML=gameHead(S.gra,true)}}},function(){})}
+// (10.12) telefon: działy jako kafelki w rzędzie pod zakładkami (lewego menu tam nie ma)
+function dzChips(){return DZL.map(function(d){return '<button type="button" class="twchip'+(S.gra===d.k?" on":"")+'" data-nav="g:'+esc(d.k)+'">'+esc(d.ik)+' '+esc(d.n)+'</button>'}).join("")}
+function jestDz(k){return /^d:/.test(k||"")}
+// (10.12) ładne adresy list: dział /tawerna/d/<adres>/, artykuł /tawerna/artykul/<adres>/, gra /tawerna/gra/<adres>/ (stare „?gra=” działają i są zamieniane)
+function dzUrl(k){k=String(k||"");return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
+function isAdmin(){return role()==="admin"}
+function gra(k){return GRY&&GRY[k]||(NEWS&&NEWS[k])||(DZ&&DZ[k])||null}
+function graNazwa(k){var g=gra(k);return g?g.n:/^news:/.test(k||"")?"Artykuł "+String(k).slice(5).replace(/-/g," "):jestDz(k)?String(k).slice(2).replace(/-/g," "):k}
+function graTag(k){return /^news:/.test(k||"")?"📰 "+graNazwa(k):jestDz(k)?((gra(k)||{}).ik||"💬")+" "+graNazwa(k):hashtag(graNazwa(k))}   // lewy pasek, „Na czasie”: gra = #tag, artykuł = 📰 tytuł
 
 // ---------- pomocnicze ----------
 function ago(ts){var d=new Date(ts),s=(Date.now()-d)/1000;if(isNaN(s))return "";if(s<60)return "przed chwilą";if(s<3600)return Math.floor(s/60)+" min";
@@ -169,9 +183,9 @@ function twOdpLoad(){var u=me();if(!u||!sb)return Promise.resolve([]);
 function readUrl(){var p=new URLSearchParams(location.search),m=location.pathname.match(/^\/tawerna\/(\d+)(?:-[^\/]*)?\/?$/),w=p.get("w")||(m&&m[1])||document.body.getAttribute("data-w");
   if(w&&/^\d+$/.test(w)){S.view="watek";S.wid=+w}else{S.view="feed";S.wid=null}
   var so=p.get("sort")||store("tw.sort");S.sort=SORTS.some(function(x){return x[0]===so})?so:"gorace";   // (3.12) bez wyboru w adresie – ostatnio wybrana zakładka (jak na X)
-  var r=p.get("rodzaj");S.rodzaj=RZ[r]?r:"";S.gra=(p.get("gra")||"").slice(0,200);
+  var r=p.get("rodzaj");S.rodzaj=RZ[r]?r:"";S.gra=(p.get("gra")||"").slice(0,200);var dm=location.pathname.match(/^\/tawerna\/(d|gra|artykul)\/([^\/]+)\/?$/);if(dm&&!S.gra){var dk=decodeURIComponent(dm[2]).slice(0,195);S.gra=dm[1]==="d"?"d:"+dk:dm[1]==="artykul"?"news:"+dk:dk}
   var wd=p.get("widok");S.q=szCzysc(p.get("szukaj")||"");if(S.q&&!wd)wd="szukaj";S.tryb=Object.keys(TRYB).filter(function(k){return TRYB[k]===wd})[0]||(p.get("moje")==="1"?"moje":"");var pr=p.get("profil");S.prof=null;if(pr&&/^[0-9a-f-]{36}$/i.test(pr)){S.tryb="osoba";S.prof=pr}if(S.tryb){S.gra="";S.rodzaj=""}var pt=p.get("tab");S.ptab=pt==="odpowiedzi"?"o":pt==="zapisane"?"z":"w"}
-function feedUrl(){var p=new URLSearchParams();if(S.tryb==="osoba")p.set("profil",S.prof);else if(S.tryb==="szukaj")p.set("szukaj",S.q||"");else if(S.tryb)p.set("widok",TRYB[S.tryb]);if((S.tryb==="osoba"||S.tryb==="profil")&&S.ptab!=="w")p.set("tab",S.ptab==="o"?"odpowiedzi":"zapisane");if(!S.tryb){if(S.sort!=="gorace")p.set("sort",S.sort);if(S.rodzaj)p.set("rodzaj",S.rodzaj);if(S.gra)p.set("gra",S.gra)}var q=p.toString();return "/tawerna/"+(q?"?"+q:"")}
+function feedUrl(){var p=new URLSearchParams();if(S.tryb==="osoba")p.set("profil",S.prof);else if(S.tryb==="szukaj")p.set("szukaj",S.q||"");else if(S.tryb)p.set("widok",TRYB[S.tryb]);if((S.tryb==="osoba"||S.tryb==="profil")&&S.ptab!=="w")p.set("tab",S.ptab==="o"?"odpowiedzi":"zapisane");var dzb=!S.tryb&&!!S.gra;if(!S.tryb){if(S.sort!=="gorace")p.set("sort",S.sort);if(S.rodzaj)p.set("rodzaj",S.rodzaj);if(S.gra&&!dzb)p.set("gra",S.gra)}var q=p.toString();return (dzb?dzUrl(S.gra):"/tawerna/")+(q?"?"+q:"")}
 
 var ME_ING=false;   // (9.12) trwa wczytywanie moich danych (zapisane, obserwowane) – listy „Zapisane”/„Obserwowane” czekają, zamiast pokazać „Brak”
 function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return Promise.resolve()}var uid=u.id;ME_ING=true;
@@ -194,9 +208,9 @@ function doSerce(b){var u=me();if(!u){login();return}var o=b.getAttribute("data-
 // moje serduszka (podświetlenie ♥) – dla wpisów spoza listy „tawerna_lista” i dla odpowiedzi w wątku
 function mojeSerca(o,ids){if(!sb||!me()||!ids.length)return Promise.resolve();return sb.from("tawerna_serca").select("obiekt,obiekt_id").eq("obiekt",o).in("obiekt_id",ids).then(function(r){(r.data||[]).forEach(function(x){S.mojeS[x.obiekt+x.obiekt_id]=true})},function(){})}
 function shBtn(u,t){return '<button type="button" class="twab twsh" data-act="udost" data-u="'+u+'" data-t="'+esc(t||"")+'" title="Udostępnij" aria-haspopup="true">'+IC.udost+'<span class="twlbl">Udostępnij</span></button>'}
-function obsBtn(k){var on=ME.obs.indexOf(k)>=0;return '<button type="button" class="twsmall twobs'+(on?" on":"")+'" data-act="obs" data-g="'+esc(k)+'">'+(on?"✓ Obserwujesz":/^news:/.test(k)?"Obserwuj":"Obserwuj grę")+'</button>'}
+function obsBtn(k){var on=ME.obs.indexOf(k)>=0;return '<button type="button" class="twsmall twobs'+(on?" on":"")+'" data-act="obs" data-g="'+esc(k)+'">'+(on?"✓ Obserwujesz":/^news:/.test(k)?"Obserwuj":jestDz(k)?"Obserwuj dział":"Obserwuj grę")+'</button>'}
 // (9.12) Pamięć list i wątków (tw.f, tw.t, tw.pf) zmienia się od razu przy każdej akcji – po odświeżeniu nie widać starego stanu
-function wPam(w){var g=w.gra&&GRY?gra(w.gra):null,x={};for(var k in w)if(k!=="_gn"&&k!=="_gx")x[k]=w[k];if(g){x._gn=g.n;x._gx=!g.news}return x}
+function wPam(w){var g=w.gra&&GRY?gra(w.gra):null,x={};for(var k in w)if(k!=="_gn"&&k!=="_gx")x[k]=w[k];if(g){x._gn=g.n;x._gx=!g.news&&!g.dz}return x}
 function pmWpis(id,fn){try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(k){var e=m[k];if(!e||!e.rows)return;var r=[];e.rows.forEach(function(x){if(x.id!==id){r.push(x);return}z=true;var y=fn(x,e,false);if(y)r.push(y)});e.rows=r});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
   try{var t=JSON.parse(localStorage.getItem("tw.t")||"{}")||{},c=t["w"+id];if(c&&c.wpis){var y=fn(c.wpis,c,true);if(y)c.wpis=y;else delete t["w"+id];localStorage.setItem("tw.t",JSON.stringify(t))}}catch(e){}}
 function thZapisz(){if(S.view==="watek"&&S.wpis)try{pm("tw.t","w"+S.wpis.id,JSON.parse(thJson()),25)}catch(e){}}
@@ -221,7 +235,7 @@ function toggleZap(id){if(!me()){login();return}var on=!!ME.zap[id];if(on)delete
 function obsPam(k,dodaj){try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(q){if(!/[?&]widok=obserwowane(&|$)/.test(q)||!m[q])return;z=true;if(dodaj)delete m[q];else{m[q].rows=(m[q].rows||[]).filter(function(x){return x.gra!==k})}});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
   if(!dodaj&&S.view==="feed"&&S.tryb==="obs"){var n=S.rows.length;S.rows=S.rows.filter(function(x){return x.gra!==k});if(S.rows.length!==n)drawList()}}   // (9.12) nowa gra: wpisy dojdą z bazy (zamiast starej listy)
 function toggleObs(k){if(!me()){login();return}var i=ME.obs.indexOf(k),on=i>=0;if(on)ME.obs.splice(i,1);else ME.obs.push(k);paintMine();renderLeft();obsPam(k,!on);
-  (on?sb.from("tawerna_obserwuj").delete().eq("gra",k):sb.from("tawerna_obserwuj").insert({gra:k})).then(function(r){if(r.error)throw r.error;toast(on?"Nie obserwujesz już tej gry.":"Obserwujesz "+graNazwa(k)+" – wpisy znajdziesz w „Obserwowane”.")}).catch(function(e){var j=ME.obs.indexOf(k);if(on&&j<0)ME.obs.push(k);if(!on&&j>=0)ME.obs.splice(j,1);paintMine();renderLeft();obsPam(k,true);toast("Nie udało się: "+plErr(e),true)})}
+  (on?sb.from("tawerna_obserwuj").delete().eq("gra",k):sb.from("tawerna_obserwuj").insert({gra:k})).then(function(r){if(r.error)throw r.error;toast(on?(jestDz(k)?"Nie obserwujesz już działu "+graNazwa(k)+".":"Nie obserwujesz już tej gry."):"Obserwujesz "+graNazwa(k)+" – wpisy znajdziesz w „Obserwowane”.")}).catch(function(e){var j=ME.obs.indexOf(k);if(on&&j<0)ME.obs.push(k);if(!on&&j>=0)ME.obs.splice(j,1);paintMine();renderLeft();obsPam(k,true);toast("Nie udało się: "+plErr(e),true)})}
 
 // ---------- układ strony ----------
 function shell(){var root=$("tw");if(!root)return;
@@ -247,10 +261,10 @@ var LI={szukaj:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
 function li(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LI[k]+'</svg>'}
 function hashtag(n){return "#"+String(n||"").replace(/\[[^\]]*\]/g," ").replace(/['’`]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").split(/[^A-Za-z0-9]+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
-function renderLeft(){var l=$("twl");if(!l)return;var u=me()||(MEC&&!G.ready?{id:MEC.u}:null),f=S.view==="feed";meZapisz();if(!GRY&&ME.obs.length){gryLoad().then(renderLeft)}
+function renderLeft(){var l=$("twl");if(!l)return;if(!DZ0){DZ0=true;dzLoad()}var u=me()||(MEC&&!G.ready?{id:MEC.u}:null),f=S.view==="feed";meZapisz();if(!GRY&&ME.obs.length){gryLoad().then(renderLeft)}
   function it(spec,on,ic,label,extra){var need=!u&&spec!==""&&spec!=="czas";
     return '<a class="twmi'+(on?" on":"")+'" href="/tawerna/'+(spec?"?widok="+TRYB[spec]:"")+'" '+(need?'data-act="zaloguj"':'data-nav="'+spec+'"')+'>'+li(ic)+'<span>'+label+'</span>'+(extra||"")+'</a>'}
-  var obsList=u?ME.obs.map(function(k){return '<a class="twmi twtag'+(f&&S.gra===k?" on":"")+'" href="/tawerna/?gra='+encodeURIComponent(k)+'" data-nav="g:'+esc(k)+'" title="'+esc(graNazwa(k))+'">'+esc(graTag(k))+'</a>'}).join(""):"";
+  var obsList=u?ME.obs.filter(function(k){return !jestDz(k)}).map(function(k){return '<a class="twmi twtag'+(f&&S.gra===k?" on":"")+'" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'" title="'+esc(graNazwa(k))+'">'+esc(graTag(k))+'</a>'}).join(""):"";
   l.innerHTML='<nav class="twnav" aria-label="Tawerna">'+
     it("",f&&!S.tryb&&!S.gra,"dla","Dla Ciebie")+it("obs",f&&S.tryb==="obs","obs","Obserwowane")+it("czas",f&&S.tryb==="czas","czas","Na czasie")+
     it("pow",f&&S.tryb==="pow","pow","Powiadomienia",powN()?'<span class="twbd">'+(powN()>99?"99+":powN())+'</span>':'')+
@@ -261,13 +275,18 @@ function renderLeft(){var l=$("twl");if(!l)return;var u=me()||(MEC&&!G.ready?{id
     (isMod()?it("zgl",f&&S.tryb==="zgl","zgl","Zgłoszenia",ZGLN?'<span class="twbd">'+ZGLN+'</span>':''):'')+
     it("profil",f&&(S.tryb==="profil"||(S.tryb==="osoba"&&u&&S.prof===u.id)),"prof","Mój profil")+
     '</nav><button type="button" class="twnew" data-act="nowy">Napisz wpis</button>'+
+    (DZL.length||isAdmin()?'<div class="twsec">Działy</div><div class="twnav">'+DZL.map(function(d){return '<a class="twmi twtag twdz'+(f&&S.gra===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="g:'+esc(d.k)+'" title="'+esc(d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
+      (isAdmin()?'<button type="button" class="twmi twmut" data-act="dznowy">+ Nowy dział</button>':'')+'</div>':'')+
     '<div class="twsec">Obserwowane gry</div><div class="twnav">'+obsList+
-    (u?'<button type="button" class="twmi twmut" data-act="obsdodaj">+ Obserwuj grę</button><div class="twgpick" id="twobox" hidden><input class="twin" id="twog" type="search" autocomplete="off" placeholder="Nazwa gry…" aria-label="Wyszukaj grę do obserwowania"><div class="twglist" id="twogl" hidden></div></div>':'<button type="button" class="twmi twmut" data-act="zaloguj">Zaloguj się, żeby obserwować gry</button>')+'</div>'}
+    (u?'<button type="button" class="twmi twmut" data-act="obsdodaj">+ Obserwuj grę</button><div class="twgpick" id="twobox" hidden><input class="twin" id="twog" type="search" autocomplete="off" placeholder="Nazwa gry albo działu…" aria-label="Wyszukaj grę albo dział do obserwowania"><div class="twglist" id="twogl" hidden></div></div>':'<button type="button" class="twmi twmut" data-act="zaloguj">Zaloguj się, żeby obserwować gry</button>')+'</div>'}
 var GRYTOP=null,CZAS=null,TOPSW=false;
 // (2.12) „Na czasie” od razu z pamięci („tw.top”, publiczne: nazwy i okładki gier), świeże liczby w tle – bez skakania prawej kolumny
 try{GRYTOP=JSON.parse(localStorage.getItem("tw.top")||"null")}catch(e){GRYTOP=null}
-function topG(t){var g=gra(t.k);return g?{n:g.n,img:g.img}:{n:t.n||graNazwa(t.k),img:t.img||""}}
+function topG(t){var g=gra(t.k);return g?{n:g.n,img:g.img,ik:g.ik}:{n:t.n||graNazwa(t.k),img:t.img||""}}
 function renderRight(){var r=$("twr");if(!r)return;
+  if(S.view==="feed"&&jestDz(S.gra)){var dd=gra(S.gra)||{n:graNazwa(S.gra),ik:"💬",opis:""};   // (10.12) dział
+    r.innerHTML='<div class="twbox"><h3>'+esc(dd.ik+" "+dd.n)+'</h3>'+(dd.opis?'<p>'+esc(dd.opis)+'</p>':'')+'<p>Kliknij „Obserwuj dział”, a nowe wpisy z tego działu znajdziesz w „Obserwowane”.</p></div>'+
+      '<div class="twbox"><h3>Zasady Tawerny</h3><ul class="twrules"><li>Tylko legalne źródła – bez linków do pirackich gier i plików ISO.</li><li>Piszemy rzeczowo i z szacunkiem.</li><li>Porządku pilnują ADMIN i moderatorzy. Coś nie tak? Kliknij „Zgłoś”.</li></ul></div>';return}
   if(S.view==="feed"&&S.gra&&/^news:/.test(S.gra)){var gn=gra(S.gra)||{slug:S.gra.slice(5)};   // (2.12) subforum artykułu
     r.innerHTML='<div class="twbox"><h3>O artykule</h3>'+(gn.n?'<p style="color:var(--text)">'+esc(gn.n)+'</p>':'')+'<a class="twnew" style="margin-top:10px;text-decoration:none" href="/aktualnosci/'+encodeURIComponent(gn.slug)+'/">Czytaj artykuł</a></div>'+
       '<div class="twbox"><h3>Rozmowy o artykule</h3><ul class="twrules"><li>Pytania i wrażenia po lekturze – wszystko tutaj.</li><li>Te same wpisy widać pod artykułem w Aktualnościach.</li><li>Kliknij „Obserwuj”, żeby nie przegapić nowych wpisów.</li></ul></div>';
@@ -282,7 +301,7 @@ function renderRight(){var r=$("twr");if(!r)return;
   if(!GRYTOP||!TOPSW)topLoad()}
 function czasTxt(t){return t.w+" "+(t.w===1?"wpis":t.w%10>=2&&t.w%10<=4&&(t.w%100<10||t.w%100>=20)?"wpisy":"wpisów")+(t.o?" · "+odpN(t.o):"")}
 function topHtml(){if(!GRYTOP.length)return '<p>Jeszcze żadna gra nie ma wpisów. Napisz pierwszy!</p>';
-  return '<ol>'+GRYTOP.slice(0,5).map(function(t){var g=topG(t);if(t.tag)return '<li><a href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"><span class="twtagi">#</span><span><b style="display:block;overflow:hidden;text-overflow:ellipsis">#'+esc(t.tag)+'</b><small>'+czasTxt(t)+'</small></span></a></li>';return '<li><a href="/tawerna/?gra='+encodeURIComponent(t.k)+'" data-nav="g:'+esc(t.k)+'">'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="" loading="lazy">':'')+'<span><b style="display:block;overflow:hidden;text-overflow:ellipsis">'+esc(g.n)+'</b><small>'+czasTxt(t)+'</small></span></a></li>'}).join("")+'</ol>'}
+  return '<ol>'+GRYTOP.slice(0,5).map(function(t){var g=topG(t);if(t.tag)return '<li><a href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"><span class="twtagi">#</span><span><b style="display:block;overflow:hidden;text-overflow:ellipsis">#'+esc(t.tag)+'</b><small>'+czasTxt(t)+'</small></span></a></li>';return '<li><a href="'+dzUrl(t.k)+'" data-nav="g:'+esc(t.k)+'">'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="" loading="lazy">':g&&g.ik?'<span class="twtagi">'+esc(g.ik)+'</span>':'')+'<span><b style="display:block;overflow:hidden;text-overflow:ellipsis">'+esc(g.n)+'</b><small>'+czasTxt(t)+'</small></span></a></li>'}).join("")+'</ol>'}
 // „Na czasie”: gry z największym ruchem w ostatnich 7 dniach (gdy cicho – od początku)
 function topLoad(){if(!sb)return Promise.resolve();var od=new Date(Date.now()-7*864e5).toISOString();
   function q(all){var x=sb.from("tawerna_wpisy").select("gra,odpowiedzi,ostatnia_akt,tytul,tresc").order("ostatnia_akt",{ascending:false}).limit(1000);return all?x:x.gte("ostatnia_akt",od)}
@@ -297,7 +316,7 @@ function topLoad(){if(!sb)return Promise.resolve();var od=new Date(Date.now()-7*
     var zm=JSON.stringify(nowe.slice(0,30))!==JSON.stringify((GRYTOP||[]).slice(0,30));GRYTOP=nowe;try{localStorage.setItem("tw.top",JSON.stringify(nowe.slice(0,30)))}catch(e){}
     var t=$("twtop");if(t&&zm)t.innerHTML='<h3>Na czasie</h3>'+topHtml();if(!zm)return;if(S.view==="feed"&&S.tryb==="czas")drawCzas()})},function(){})}
 function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}
-  l.innerHTML=GRYTOP.length?GRYTOP.slice(0,30).map(function(t,i){var g=topG(t);if(t.tag)return '<a class="twp kl twczas" href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"><b class="twnr">'+(i+1)+'</b><span class="twtagi">#</span><span class="twbody"><span class="twmeta">Tag</span><b style="font-size:16px">#'+esc(t.tag)+'</b><span class="d">'+czasTxt(t)+'</span></span></a>';return '<a class="twp kl twczas" href="/tawerna/?gra='+encodeURIComponent(t.k)+'" data-nav="g:'+esc(t.k)+'"><b class="twnr">'+(i+1)+'</b>'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="" loading="lazy">':'')+'<span class="twbody"><span class="twmeta">'+esc(/^news:/.test(t.k)?"📰 Artykuł w Aktualnościach":hashtag(graNazwa(t.k)))+'</span><b style="font-size:16px">'+esc(g.n)+'</b><span class="d">'+czasTxt(t)+'</span></span></a>'}).join(""):'<div class="twempty"><b>Na razie cisza</b>Gdy pojawią się wpisy, zobaczysz tu gry, o których najwięcej się mówi.</div>'}
+  l.innerHTML=GRYTOP.length?GRYTOP.slice(0,30).map(function(t,i){var g=topG(t);if(t.tag)return '<a class="twp kl twczas" href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"><b class="twnr">'+(i+1)+'</b><span class="twtagi">#</span><span class="twbody"><span class="twmeta">Tag</span><b style="font-size:16px">#'+esc(t.tag)+'</b><span class="d">'+czasTxt(t)+'</span></span></a>';return '<a class="twp kl twczas" href="'+dzUrl(t.k)+'" data-nav="g:'+esc(t.k)+'"><b class="twnr">'+(i+1)+'</b>'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="" loading="lazy">':'')+'<span class="twbody"><span class="twmeta">'+esc(/^news:/.test(t.k)?"📰 Artykuł w Aktualnościach":hashtag(graNazwa(t.k)))+'</span><b style="font-size:16px">'+esc(g.n)+'</b><span class="d">'+czasTxt(t)+'</span></span></a>'}).join(""):'<div class="twempty"><b>Na razie cisza</b>Gdy pojawią się wpisy, zobaczysz tu gry, o których najwięcej się mówi.</div>'}
 
 // ---------- powiadomienia w Tawernie ----------
 function renderPow(){var c=$("twc"),u=me();if(!c)return;
@@ -382,7 +401,7 @@ function szGry(){var q=S.q.toLowerCase(),qs=slug(S.q).replace(/-/g," ");if(!GRY|
   return Object.keys(GRY).map(function(k){return GRY[k]}).filter(function(g){return g.n.toLowerCase().indexOf(q)>=0||(qs&&g.q.indexOf(qs)>=0)}).sort(function(a,b){return a.n.length-b.n.length}).slice(0,30)}
 function szHead(){var g=szGry().slice(0,4);
   return '<span class="twini">'+li("szukaj")+'</span><div class="twgt"><h2>'+(S.q?'Wyniki dla „'+esc(S.q)+'”':'Szukaj w Tawernie')+'</h2><span class="d">Szukam w tytułach i treści wpisów, nazwach gier i autorach</span>'+
-    (g.length?'<div class="twszg">'+g.map(function(x){return '<a href="/tawerna/?gra='+encodeURIComponent(x.k)+'" data-nav="g:'+esc(x.k)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+'</span></a>'}).join("")+'</div>':'')+'</div>'}
+    (g.length?'<div class="twszg">'+g.map(function(x){return '<a href="'+dzUrl(x.k)+'" data-nav="g:'+esc(x.k)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+'</span></a>'}).join("")+'</div>':'')+'</div>'}
 function szZapytanie(T){if(S.q.length<2)return Promise.resolve({data:[]});var w="*"+S.q+"*",
     f=["tytul.ilike."+w,"tresc.ilike."+w,"author.ilike."+w],gk=szGry().map(function(g){return '"'+g.k.replace(/"/g,"")+'"'});
   if(gk.length)f.push("gra.in.("+gk.join(",")+")");
@@ -481,7 +500,7 @@ if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.t
     (S.tryb==="szukaj"?'<div class="twgame twgh" id="twszh">'+szHead()+'</div>':S.tryb?'<div class="twgame twgh"><span class="twini">'+li(S.tryb==="moje"?"moje":S.tryb)+'</span><div class="twgt"><h2>'+TRYBN[S.tryb]+'</h2><span class="d">'+TRYBD[S.tryb]+'</span></div></div>':'')+
     (zwykly?'<div id="twcomp"></div><div class="twtabs" role="tablist">'+SORTS.map(function(s){return '<button type="button" role="tab" class="twtab'+(S.sort===s[0]?" on":"")+'" aria-selected="'+(S.sort===s[0])+'" data-sort="'+s[0]+'">'+s[1]+'</button>'}).join("")+'</div>':'')+
     '<div class="twchips"><button type="button" class="twchip'+(!S.rodzaj&&!S.tryb&&!S.gra?" on":"")+'" data-nav="">Dla Ciebie</button>'+
-      '<button type="button" class="twchip'+(S.tryb==="obs"?" on":"")+'" '+(me()?'data-nav="obs"':'data-act="zaloguj"')+'>Obserwowane</button><button type="button" class="twchip'+(S.tryb==="czas"?" on":"")+'" data-nav="czas">Na czasie</button>'+
+      '<button type="button" class="twchip'+(S.tryb==="obs"?" on":"")+'" '+(me()?'data-nav="obs"':'data-act="zaloguj"')+'>Obserwowane</button><button type="button" class="twchip'+(S.tryb==="czas"?" on":"")+'" data-nav="czas">Na czasie</button>'+'<span id="twchdz" class="twchdz">'+dzChips()+'</span>'+
       (zwykly?Object.keys(RZ).map(function(k){return '<button type="button" class="twchip'+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'">'+RZ[k]+'</button>'}).join(""):'')+
       '<button type="button" class="twchip'+(S.tryb==="zap"?" on":"")+'" '+(me()?'data-nav="zap"':'data-act="zaloguj"')+'>Zapisane</button>'+'</div>'+
     (zwykly?'<div class="twrz-row">'+'<button type="button" class="twrb'+(!S.rodzaj?" on":"")+'" data-nav="'+(S.gra?"g:"+esc(S.gra):"")+'">Wszystkie</button>'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'')+
@@ -492,11 +511,14 @@ if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.t
 function newsHead(k,feed){var g=gra(k)||{n:graNazwa(k),slug:String(k).slice(5)},d=g.data?new Date(g.data).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
   return '<div class="twgame twgh twnh">'+(g.img?'<img src="'+esc(g.img)+'" alt="">':'<span class="twini">📰</span>')+
     '<div class="twgt"><span class="d">'+(feed?"Wpisy o artykule":"Wpis o artykule")+' · 📰 Aktualności'+(d?' · '+esc(d):'')+'</span><h2>'+esc(g.n)+'</h2>'+(g.kat?'<span class="d">'+esc(g.kat)+'</span>':'')+'</div>'+
-    '<div class="twgb"><a class="twsmall" href="/aktualnosci/'+encodeURIComponent(g.slug)+'/">Czytaj artykuł</a>'+obsBtn(k)+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="/tawerna/?gra='+encodeURIComponent(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o artykule</a>')+'</div></div>'}
-function gameHead(k,feed){if(/^news:/.test(k||""))return newsHead(k,feed);var g=gra(k);
+    '<div class="twgb"><a class="twsmall" href="/aktualnosci/'+encodeURIComponent(g.slug)+'/">Czytaj artykuł</a>'+obsBtn(k)+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o artykule</a>')+'</div></div>'}
+function dzHead(k,feed){var d=gra(k)||{n:graNazwa(k),ik:"💬",opis:""};   // (10.12) nagłówek działu (jak subreddit)
+  return '<div class="twgame twgh twdzh" id="twdzh"><span class="twini twdzik" aria-hidden="true">'+esc(d.ik)+'</span><div class="twgt"><span class="d">'+(feed?"Dział Tawerny":"Wpis w dziale")+'</span><h2>'+esc(d.n)+'</h2></div>'+
+    '<div class="twgb">'+obsBtn(k)+(feed&&isAdmin()?'<button type="button" class="twsmall" data-act="dzedytuj" data-g="'+esc(k)+'">Edytuj dział</button>':'')+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy w dziale</a>')+'</div>'+(feed&&d.opis?'<p class="twdzop">'+esc(d.opis)+'</p>':'')+'</div>'}
+function gameHead(k,feed){if(/^news:/.test(k||""))return newsHead(k,feed);if(jestDz(k))return dzHead(k,feed);var g=gra(k);
   return '<div class="twgame twgh">'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="">':'<span class="twini">'+esc(String(graNazwa(k)).replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase())+'</span>')+
     '<div class="twgt"><span class="d">'+(feed?"Wpisy o grze":"Wpis o grze")+(g&&g.pl?' · '+esc(g.pl):'')+'</span><h2>'+esc(graNazwa(k))+'</h2><span class="d">'+esc(hashtag(graNazwa(k)))+'</span></div>'+
-    '<div class="twgb"><a class="twsmall" href="/gra/'+encodeURIComponent(k)+'/">Strona gry i spolszczenie</a>'+obsBtn(k)+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="/tawerna/?gra='+encodeURIComponent(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a>')+'</div></div>'}
+    '<div class="twgb"><a class="twsmall" href="/gra/'+encodeURIComponent(k)+'/">Strona gry i spolszczenie</a>'+obsBtn(k)+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a>')+'</div></div>'}
 function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTML='<div class="twempty"><b>Tawerna jest chwilowo niedostępna</b>Spróbuj odświeżyć stronę za chwilę.</div>';return}S.busy=true;
   var T=sb.from("tawerna_wpisy").select("*"),zid=Object.keys(ME.zap).map(Number),q;
   if(first&&!S.rows.length&&S.tryb!=="szukaj"){var fc=pm("tw.f",feedUrl());if(fc&&fc.rows&&fc.rows.length&&pmMoje(fc)){var tk0=S.tok,rys=function(){if(tk0!==S.tok||S.view!=="feed")return;if(!S.rows.length){S.rows=zapWidok()&&(ME.u||MEC)?fc.rows.filter(function(x){return ME.zap[x.id]}):fc.rows;S.koniec=!!fc.k;Object.assign(S.sol,fc.sol||{});(fc.s||[]).forEach(function(x){S.mojeS[x]=true})}drawList()};
@@ -520,20 +542,20 @@ function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTM
     var p2=sid.length?sb.from("tawerna_odp").select("id,user_id,author,rola,ranga,tresc").in("id",sid).then(function(x){(x.data||[]).forEach(function(o){S.sol[o.id]=o})},function(){}):null;
     return Promise.all([p2,p3,p4,lvLoad(ids)]).then(function(){if(tok===S.tok)drawList(first)})}).catch(function(e){S.busy=false;var l=$("twlist");if(l&&first)l.innerHTML='<div class="twempty"><b>Nie udało się wczytać wpisów</b>'+esc(plErr(e))+'</div>';else toast("Nie udało się wczytać: "+plErr(e),true)})}
 function drawList(){var l=$("twlist");if(!l)return;
-  if(S.view==="feed"&&S.tryb!=="szukaj"&&S.tryb!=="czas"&&S.rows.length){var r=S.rows.slice(0,ILE).map(function(w){if(!w.gra||!GRY)return w;var g=gra(w.gra),x={};for(var k in w)x[k]=w[k];x._gn=g?g.n:"";x._gx=!!(g&&!g.news);return x}),sol={},sr=[];r.forEach(function(w){if(w.rozwiazanie_id&&S.sol[w.rozwiazanie_id])sol[w.rozwiazanie_id]=S.sol[w.rozwiazanie_id];if(S.mojeS["w"+w.id])sr.push("w"+w.id)});
+  if(S.view==="feed"&&S.tryb!=="szukaj"&&S.tryb!=="czas"&&S.rows.length){var r=S.rows.slice(0,ILE).map(function(w){if(!w.gra||!GRY)return w;var g=gra(w.gra),x={};for(var k in w)x[k]=w[k];x._gn=g?g.n:"";x._gx=!!(g&&!g.news&&!g.dz);return x}),sol={},sr=[];r.forEach(function(w){if(w.rozwiazanie_id&&S.sol[w.rozwiazanie_id])sol[w.rozwiazanie_id]=S.sol[w.rozwiazanie_id];if(S.mojeS["w"+w.id])sr.push("w"+w.id)});
     pm("tw.f",feedUrl(),{u:me()?me().id:"",rows:r,k:S.koniec&&S.rows.length<=ILE,sol:sol,s:sr},12)}   // (2.12) pierwsza strona listy do pamięci
   if(!S.rows.length){put(l,'<div class="twempty"><b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Brak zapisanych wpisów":"Brak wpisów w Tawernie"):S.tryb==="szukaj"?(S.q.length<2?"Wpisz, czego szukasz":"Nic nie znaleziono dla „"+esc(S.q)+"”"):S.tryb==="moje"?"Nie masz jeszcze wpisów":S.tryb==="obs"?(ME.obs.length?"Na razie brak wpisów o obserwowanych grach":"Nie obserwujesz jeszcze żadnej gry"):S.tryb==="zap"?"Nie masz zapisanych wpisów":S.gra?"O tej grze nikt jeszcze nie pisał":S.sort==="bez"?"Wszystkie wpisy mają odpowiedzi 🎉":"Tu jeszcze pusto")+'</b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":me()&&me().id===S.prof?"Kliknij „Napisz wpis”, żeby zacząć.":"Ten gracz jeszcze nic tu nie napisał."):S.tryb==="obs"?"Wejdź w grę i kliknij „Obserwuj grę” albo użyj „+ Obserwuj grę” w menu.":S.tryb==="zap"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":S.tryb==="szukaj"?(S.q.length<2?"Wpisz co najmniej 2 litery.":"Spróbuj innego słowa albo nazwy gry."):S.sort==="bez"?"Zajrzyj później.":"Bądź pierwszy – kliknij „Napisz wpis”.")+'</div>');return}
   put(l,S.rows.map(card).join("")+(S.koniec?'':'<button type="button" class="twmore" data-act="wiecej">Pokaż więcej wpisów</button>'))}
 // (2.12) znaczek przy wpisie: gra (filtr Tawerny) albo 📰 wpis w Aktualnościach (rozmowy spod wpisu – gra = „news:<adres>”)
-function gaChip(w){if(!w.gra)return '';var m=/^news:(.+)$/.exec(w.gra);if(m){var tn=graNazwa(w.gra);return '<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'" title="'+esc(tn)+'">📰 '+esc(tn.length>42?tn.slice(0,40)+"…":tn)+'</a>'}   // (2.12) do subforum artykułu
-  return '<a class="twga" href="/tawerna/?gra='+encodeURIComponent(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc(!GRY&&w._gn?w._gn:graNazwa(w.gra))+'</a>'}
+function gaChip(w){if(!w.gra)return '';if(jestDz(w.gra)){var dn=gra(w.gra);return '<a class="twga twgadz" href="'+dzUrl(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc((dn?dn.ik+" ":"")+graNazwa(w.gra))+'</a>'}   // (10.12) działvar m=/^news:(.+)$/.exec(w.gra);if(m){var tn=graNazwa(w.gra);return '<a class="twga" href="'+dzUrl(w.gra)+'" data-nav="g:'+esc(w.gra)+'" title="'+esc(tn)+'">📰 '+esc(tn.length>42?tn.slice(0,40)+"…":tn)+'</a>'}   // (2.12) do subforum artykułu
+  return '<a class="twga" href="'+dzUrl(w.gra)+'" data-nav="g:'+esc(w.gra)+'">'+esc(!GRY&&w._gn?w._gn:graNazwa(w.gra))+'</a>'}
 function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.yt?ytBox(w.yt):"";
   return '<article class="twp kl'+(przyp(w)?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
     '<div class="twmeta">'+(przyp(w)?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span></div>'+
     (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(lkTekst(w)?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(lkTekst(w))+'</p>':'')+galHtml(w.zdjecia)+y+lkBox(w)+
     (s?'<div class="twsol"><div class="h"><b>Rozwiązanie</b><span class="d">od</span><b>'+esc(s.author)+'</b>'+badge(s)+'</div><p class="twcut">'+tx(String(s.tresc).slice(0,400))+'</p></div>':'')+
-    '<div class="twact">'+pill("w",w,w.moj_glos)+'<a class="twab" href="'+u+'#odpowiedzi" aria-label="'+odpN(w.odpowiedzi)+'" title="Odpowiedzi">'+IC.odp+(+w.odpowiedzi||0)+'</a>'+serBtn("w",w,S.mojeS["w"+w.id]||w.moje_serce)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&(GRY?gra(w.gra)&&!/^news:/.test(w.gra):w._gx)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
+    '<div class="twact">'+pill("w",w,w.moj_glos)+'<a class="twab" href="'+u+'#odpowiedzi" aria-label="'+odpN(w.odpowiedzi)+'" title="Odpowiedzi">'+IC.odp+(+w.odpowiedzi||0)+'</a>'+serBtn("w",w,S.mojeS["w"+w.id]||w.moje_serce)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&(GRY?gra(w.gra)&&!/^(news|d):/.test(w.gra):w._gx)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
 
 // ---------- pisanie wpisu ----------
 // (2.12) pole wpisu od razu z pamięci („tw.cp”: nick + zdjęcie), zanim wczyta się logowanie – bez skoku „Zaloguj się” → pole i bez mrugania zdjęcia
@@ -560,7 +582,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
     '<div class="twexp" aria-hidden="'+(!S.comp)+'"><div class="twexpi">'+
       '<span class="twhint">'+CI.rz+'Rodzaj wpisu:</span>'+
       '<div class="twrow" role="radiogroup" aria-label="Rodzaj wpisu">'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rz===k?" on":"")+'" role="radio" aria-checked="'+(S.rz===k)+'" data-rz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>'+
-      '<div class="twgpick" id="twgp">'+(S.graSel?'<span class="twgsel">🎮 '+esc(gs?gs.n:S.graSel)+'<button type="button" data-act="grax" aria-label="Usuń grę">✕</button></span>':'<input class="twin" id="twg" type="search" autocomplete="off" placeholder="Gra (opcjonalnie) – zacznij wpisywać nazwę…" aria-label="Gra"><div class="twglist" id="twgl" hidden></div>')+'</div>'+
+      '<div class="twgpick" id="twgp">'+(S.graSel?'<span class="twgsel">'+(gs&&gs.dz?esc(gs.ik):"🎮")+' '+esc(gs?gs.n:S.graSel)+'<button type="button" data-act="grax" aria-label="Usuń">✕</button></span>':'<input class="twin" id="twg" type="search" autocomplete="off" placeholder="Gra albo dział (opcjonalnie) – zacznij wpisywać…" aria-label="Gra albo dział"><div class="twglist" id="twgl" hidden></div>')+'</div>'+
       '<div id="twsim"></div>'+
       '<textarea class="twtb" id="twb" maxlength="10000" rows="3" placeholder="Dodaj szczegóły: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
       '<div class="twimgin" id="twimgs">'+imgsHtml()+'</div>'+
@@ -598,10 +620,14 @@ function openComp(){if(S.view!=="feed"||S.tryb){if(S.tryb){S.tryb="";history.pus
   if(!$("twbox"))renderComp();compOpen();var c=$("twcomp");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){var t=$("twt");if(t)t.focus({preventScroll:true})},250)}
 var gIdx=-1;
 // wyszukiwarka gier z katalogu (pole „Gra” przy pisaniu wpisu i „+ Obserwuj grę” w menu)
-function gpick(e){var g=e&&e.target&&e.target.id?e.target:$("twg");if(!g)return;var l=$(g.id+"l"),attr=g.id==="twog"?"data-gko":"data-gk";if(!l)return;var q=slug(g.value).replace(/-/g," ").trim();if(q.length<2){l.hidden=true;return}
+function gpick(e){var g=e&&e.target&&e.target.id?e.target:$("twg");if(!g)return;var l=$(g.id+"l"),attr=g.id==="twog"?"data-gko":"data-gk";if(!l)return;var q=slug(g.value).replace(/-/g," ").trim();
+  // (10.12) działy: puste pole = lista działów, przy wpisywaniu – pasujące działy na górze
+  function dzBtn(d){return '<button type="button" '+attr+'="'+esc(d.k)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+' <small style="color:var(--muted)">· dział</small></span></button>'}
+  if(q.length<2){if(DZL.length){gIdx=-1;l.innerHTML='<div class="twglh">Działy Tawerny</div>'+DZL.map(dzBtn).join("");l.hidden=false}else l.hidden=true;return}
+  var wq=q.split(" "),dzt=DZL.filter(function(d){var n=slug(d.n).replace(/-/g," ");return wq.every(function(x){return n.indexOf(x)>=0})});
   gryLoad().then(function(m){var w=q.split(" "),a=[];for(var k in m){var x=m[k];if(w.every(function(p){return x.q.indexOf(p)>=0}))a.push(x);if(a.length>60)break}
     a.sort(function(A,B){return(A.q.indexOf(q)===0?0:1)-(B.q.indexOf(q)===0?0:1)||A.n.length-B.n.length});a=a.slice(0,8);gIdx=-1;
-    l.innerHTML=a.length?a.map(function(x){return '<button type="button" '+attr+'="'+esc(x.k)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+'</span></button>'}).join(""):'<div style="padding:10px;color:var(--muted);font-size:14px">Nie ma takiej gry w katalogu.</div>';l.hidden=false})}
+    l.innerHTML=a.length||dzt.length?dzt.map(dzBtn).join("")+a.map(function(x){return '<button type="button" '+attr+'="'+esc(x.k)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+'</span></button>'}).join(""):'<div style="padding:10px;color:var(--muted);font-size:14px">Nie ma takiej gry w katalogu ani takiego działu.</div>';l.hidden=false})}
 function gkey(e){var l=$(e.target.id+"l");if(!l||l.hidden)return;var b=l.querySelectorAll("button[data-gk],button[data-gko]");if(!b.length)return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();gIdx=(gIdx+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach(function(x,i){x.classList.toggle("on",i===gIdx)})}
   else if(e.key==="Enter"&&gIdx>=0){e.preventDefault();b[gIdx].click()}else if(e.key==="Escape"){l.hidden=true}}
@@ -785,6 +811,26 @@ function dialog(title,text,opts){return new Promise(function(res){var o=document
   o.onclick=function(e){if(e.target===o)end(null);var k=e.target.closest("[data-k]");if(!k)return;if(k.getAttribute("data-k")==="1"){var ta=o.querySelector("textarea");end(ta?ta.value:true)}else end(null)};
   document.addEventListener("keydown",kd);document.body.appendChild(o);var f=o.querySelector("textarea")||o.querySelector("[data-k='1']");f.focus()})}
 
+// (10.12) ADMIN: nowy dział / edycja działu (ikona, nazwa, opis, schowanie) – adres działu = nazwa bez polskich znaków
+function dzForm(k){if(!isAdmin())return;var d=k?gra(k):null,o=document.createElement("div");o.className="twov";
+  o.innerHTML='<div class="twdlg twdzdlg" role="dialog" aria-modal="true" aria-label="'+(d?"Edytuj dział":"Nowy dział")+'"><h3>'+(d?"Edytuj dział":"Nowy dział")+'</h3>'+
+    '<div class="twdzr"><label class="twdzf twdzfi">Ikona<input class="twin" id="dzi" maxlength="8" value="'+esc(d?d.ik:"💬")+'"></label><label class="twdzf">Nazwa<input class="twin" id="dzn" maxlength="40" value="'+esc(d?d.n:"")+'" placeholder="np. Darmowe gry"></label></div>'+
+    '<label class="twdzf">Opis – widać go w nagłówku działu<textarea class="twin" id="dzo" maxlength="300" rows="3" placeholder="O czym się tu pisze?">'+esc(d?d.opis:"")+'</textarea></label>'+
+    (d?'<label class="twdzch"><input type="checkbox" id="dzu"> Schowaj dział (znika z menu, wpisy zostają)</label>':'<p class="twdza" id="dza"></p>')+
+    '<p class="twerr" id="dze" hidden></p><div class="twrow"><button type="button" class="twsmall" data-k="0">Anuluj</button><button type="button" class="twpub" data-k="1">'+(d?"Zapisz":"Utwórz dział")+'</button></div></div>';
+  function end(){document.removeEventListener("keydown",kd);o.remove()}function kd(e){if(e.key==="Escape")end()}
+  function adr(){return slug($("dzn").value).slice(0,40).replace(/-+$/,"")}
+  function err(m){var e=$("dze");e.textContent=m;e.hidden=false}
+  o.oninput=function(){var a=$("dza");if(a)a.textContent=adr()?"Adres: grypopolsku.pl/tawerna/d/"+adr()+"/":""};
+  o.onclick=function(e){if(e.target===o){end();return}var b=e.target.closest("[data-k]");if(!b)return;if(b.getAttribute("data-k")!=="1"){end();return}
+    var n=$("dzn").value.replace(/\s+/g," ").trim(),ik=$("dzi").value.trim()||"💬",op=$("dzo").value.replace(/\s+/g," ").trim(),s2=d?d.slug:adr();
+    if(n.length<2)return err("Nazwa musi mieć co najmniej 2 znaki.");if(!s2||s2.length<2)return err("Nazwa musi mieć litery albo cyfry.");if(!d&&DZ&&DZ["d:"+s2])return err("Dział o takim adresie już jest.");
+    var row={nazwa:n,ikona:ik.slice(0,8),opis:op.slice(0,300)};if(d)row.ukryty=!!($("dzu")&&$("dzu").checked);else{row.slug=s2;row.kolejnosc=(DZL.length+1)*10}
+    b.disabled=true;(d?sb.from("tawerna_dzialy").update(row).eq("slug",d.slug):sb.from("tawerna_dzialy").insert(row)).then(function(r){if(r.error)throw r.error;end();
+      return dzLoad().then(function(){renderLeft();toast(d?"Zapisano dział „"+n+"”.":"Dział „"+n+"” gotowy.");if(!d)navTo("g:d:"+s2);else if(S.view==="feed"&&S.gra===k){renderRight();var h=$("twdzh");if(h)h.outerHTML=gameHead(k,true)}})})
+      .catch(function(e2){b.disabled=false;err("Nie udało się: "+plErr(e2))})};
+  document.addEventListener("keydown",kd);document.body.appendChild(o);var u0=$("dzu");if(u0&&d&&d.ukryty)u0.checked=true;$("dzn").focus();o.oninput()}
+
 // ---------- głosy ----------
 function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=box.getAttribute("data-o"),id=+box.getAttribute("data-id"),v=+b.getAttribute("data-v");
   var row=o==="w"?(S.view==="watek"&&S.wpis&&S.wpis.id===id?S.wpis:S.rows.find(function(x){return x.id===id})):S.odp.find(function(x){return x.id===id});
@@ -863,7 +909,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   var ptb=t.closest("[data-ptab]");if(ptb){S.ptab=ptb.getAttribute("data-ptab");history.replaceState({tw:1},"",feedUrl());document.querySelectorAll("[data-ptab]").forEach(function(b){b.classList.toggle("on",b===ptb)});$("twlist").innerHTML='<div class="twsk"></div>';profList();return}
   var srt=t.closest("[data-sort]");if(srt){S.sort=srt.getAttribute("data-sort");store("tw.sort",S.sort==="gorace"||S.sort==="bez"?null:S.sort);history.replaceState({tw:1},"",feedUrl());renderFeed();return}
   var rz=t.closest("[data-rz]");if(rz){S.rz=rz.getAttribute("data-rz");S.rzSet=true;document.querySelectorAll("[data-rz]").forEach(function(b){var on=b===rz;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});var d=store(dKey())||{};d.rz=S.rz;store(dKey(),d);var rb=document.querySelector(".twrzb");if(rb){rb.className="twic twrzb r-"+S.rz;rb.querySelector("span").textContent=RZ[S.rz]}return}
-  var gko=t.closest("[data-gko]");if(gko){var kk=gko.getAttribute("data-gko");if(ME.obs.indexOf(kk)<0)toggleObs(kk);else toast("Już obserwujesz tę grę.");return}
+  var gko=t.closest("[data-gko]");if(gko){var kk=gko.getAttribute("data-gko");if(ME.obs.indexOf(kk)<0)toggleObs(kk);else toast(jestDz(kk)?"Już obserwujesz ten dział.":"Już obserwujesz tę grę.");return}
   var gk=t.closest("[data-gk]");if(gk){S.graSel=gk.getAttribute("data-gk");var t0=$("twt"),b0=$("twb"),y0=$("twy");var d2={t:t0.value,b:b0.value,y:y0?y0.value:"",rz:S.rz};store(dKey(),d2);renderComp();simSoon();return}
   var a=t.closest("[data-act]");
   if(!t.closest(".twddm")&&!(a&&a.getAttribute("data-act")==="dd"))ddClose(null);
@@ -871,6 +917,8 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   if(a){var act=a.getAttribute("data-act"),id=+a.getAttribute("data-id");if(a.tagName==="A"&&act!=="kopiuj")e.preventDefault();
     switch(act){
       case "imgx":S.imgs.splice(id,1);imgsPaint();return;
+      case "dznowy":dzForm(null);return;
+      case "dzedytuj":dzForm(a.getAttribute("data-g"));return;
       case "rimgx":var rb=a.closest(".twrf");if(rb&&rb._imgs){rb._imgs.splice(id,1);rb._paint()}return;
       case "dd":var m=a.nextSibling;ddClose(m);m.hidden=!m.hidden;a.setAttribute("aria-expanded",String(!m.hidden));return;
       case "zap":e.preventDefault();e.stopPropagation();toggleZap(id);return;
@@ -1082,7 +1130,8 @@ window.__twCzat=function(z,nowa){if(z){CZ.msgs=null;CZ.p=null;CZ.st=null;CZ.avz=
 window.__twPrzeczytane=function(){ME.pn=0;ME.twn=0;ME.twSeen=Date.now();try{renderLeft();renderBottom()}catch(e){}};
 document.addEventListener("visibilitychange",function(){if(!document.hidden)czNowe()});
 
-readUrl();route(false);
+readUrl();try{if(S.view==="feed"&&!S.tryb&&S.gra&&/[?&]gra=/.test(location.search))history.replaceState(history.state,"",feedUrl()+location.hash)}catch(e){}   // (10.12) stary adres „?gra=” → ładny
+route(false);
 if(G.ready){onAuth();czParam()}   // sesja mogła się wczytać, zanim ten skrypt zaczął nasłuchiwać
 // powrót do karty po dłuższej chwili: odśwież liczniki powiadomień (przeczytane na innym urządzeniu znikają)
 // ---------- podpowiedzi jak na X: „#” → gry (#tagi), „@” → nicki (@wzmianki, funkcja tawerna_nicki) ----------

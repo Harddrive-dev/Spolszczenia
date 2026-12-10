@@ -281,12 +281,14 @@ function initList(){
   var PG=document.querySelector(".akpg"),WYN=$("akwyn"),SPIS=null,spisP=null;
   function spisLaduj(){if(!PG||spisP)return;spisP=fetch("/aktualnosci/spis.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(Array.isArray(d)){SPIS=d;apply()}else spisP=null}).catch(function(){spisP=null})}
   var MIES=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+  // (10.12) dopisany bez F5 wpis też ma licznik rozmów „💬 n” (jak po F5) – liczby z pamięci akt.c / ostatniego pobrania
+  try{window.__akc=JSON.parse(localStorage.getItem("akt.c")||"null")}catch(e){}
   function wynItem(x,zT){var u="/aktualnosci/"+encodeURIComponent(x.s)+"/",p=String(x.d||"").split("-"),dl=p.length===3?(+p[2])+" "+MIES[+p[1]-1]+" "+p[0]:"",im=x.h||x.i||"";
     var j={slug:x.s,t:String(x.t).slice(0,200),k:String(x.c||"").slice(0,40),img:/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(im)?im:"",d:x.d||""};
     var ini=String(x.t).replace(/[^\p{L}\p{N} ]/gu,"").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()||"G.";
     return '<div class="it"'+(zT?' data-t="'+esc((x.t+" "+x.x+" "+x.c).toLowerCase())+'"':'')+' data-c="'+esc(x.c)+'"><a class="cov" href="'+u+'" aria-label="'+esc(x.t)+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':esc(ini))+'</a><div><div class="nmeta"><span class="etag '+esc(x.cc||"c-ogl")+'">'+esc(x.c)+'</span> <span class="d">'+esc(dl)+'</span>'+
       '<span class="ulh nul" role="button" tabindex="0" aria-pressed="false" aria-label="Zapisz na później" title="Zapisz na później (Moje ulubione → Aktualności)" data-ul="n" data-j="'+esc(JSON.stringify(j))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span></div>'+
-      '<h3><a href="'+u+'">'+esc(x.t)+'</a></h3><p class="ex">'+esc(x.x)+'</p><div class="bar"><a class="more" href="'+u+'">Czytaj i komentuj →</a></div></div></div>'}
+      '<h3><a href="'+u+'">'+esc(x.t)+'</a></h3><p class="ex">'+esc(x.x)+'</p><div class="bar">'+(zT?'<a class="pb" href="'+u+'#komentarze" data-cnt="'+esc(x.s)+'">💬 '+(+((window.__akc||{})["news:"+x.s])||0)+'</a>':'')+'<a class="more" href="'+u+'">Czytaj i komentuj →</a></div></div></div>'}
   function apply(){var s=(q.value||"").toLowerCase().trim(),n=0,els=document.querySelectorAll("[data-t]"),widok=cat==="Premiery"||cat==="Zwiastuny";
     var wsz=!!(PG&&SPIS&&!widok&&(s||cat)),h="";
     // (6.12) widoki „Premiery” / „Zwiastuny” (data-v) – tylko pod swoim filtrem, wtedy bez listy wpisów i bez ramki na telefonie
@@ -331,7 +333,7 @@ function initList(){
     function zam(){o.remove();document.removeEventListener("keydown",esc)}function esc(k){if(k.key==="Escape")zam()}
     o.onclick=function(k){if(k.target===o||k.target.closest(".zwx"))zam()};document.addEventListener("keydown",esc);document.body.appendChild(o)});
   // (5.12) liczniki rozmów od razu z pamięci („akt.c”), baza w tle – tekst zmienia się tylko przy innej liczbie
-  function pokaz(c){document.querySelectorAll("[data-cnt]").forEach(function(el){var t="💬 "+(c["news:"+el.getAttribute("data-cnt")]||0);if(el.textContent!==t)el.textContent=t})}
+  function pokaz(c){window.__akc=c;document.querySelectorAll("[data-cnt]").forEach(function(el){var t="💬 "+(c["news:"+el.getAttribute("data-cnt")]||0);if(el.textContent!==t)el.textContent=t})}
   try{var c0=JSON.parse(localStorage.getItem("akt.c")||"null");if(c0&&typeof c0==="object")pokaz(c0)}catch(e){}
   if(!sb)return;
   sb.from("tawerna_wpisy").select("gra,odpowiedzi").like("gra","news:%").limit(2000).then(function(r){   // (2.12) rozmowy = wpisy z Tawerny + odpowiedzi

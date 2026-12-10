@@ -20,9 +20,15 @@
   apply(x)})();
 (function(){document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".hbar .themes .tb"),w=document.querySelector(".hbar .themes");if(!w)return;
   if(t&&t.classList.contains("cur")&&!w.classList.contains("open")){w.classList.add("open");return}w.classList.remove("open")})})();
+/* (10.12) jeden czy dwa rzędy paska – od pierwszej klatki jak przy ostatniej wizycie przy tej samej szerokości okna (wspólna pamięć „hdr.dwa” ze stroną główną);
+   bez tego pasek zaczynał w jednym rzędzie i po chwili przeskakiwał na dwa – cała strona zjeżdżała o ~36 px (Tawerna, Aktualności, strony gier i platform) */
+(function(){try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null");if(!dw||dw.w!==innerWidth||!dw.d)return;
+  function f(){var h=document.querySelector("header.hbar");if(h){h.classList.add("dwa");return true}return false}
+  if(f())return;var mo=new MutationObserver(function(){if(f())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener("DOMContentLoaded",function(){mo.disconnect()})}catch(e){}})();
 (function(){var kol=0;function fit(){var h=document.querySelector("header.hbar");if(!h)return;var b=h.querySelector(".btns"),l=h.querySelector(".hlogo"),r=h.querySelector(".hright");if(!b)return;
   h.classList.remove("dwa");var bb=b.getBoundingClientRect(),za=b.scrollWidth>b.clientWidth+2||(l&&l.scrollWidth>l.clientWidth+2)||(l&&l.getBoundingClientRect().right>bb.left+2)||(r&&bb.right>r.getBoundingClientRect().left+2);
-  if(za)h.classList.add("dwa")}
+  if(za)h.classList.add("dwa");try{localStorage.setItem("hdr.dwa",JSON.stringify({w:innerWidth,d:za?1:0}))}catch(e){}}
   function plan(){if(kol)return;kol=requestAnimationFrame(function(){kol=0;fit()})}
   window.__fitHbar=fit;addEventListener("resize",plan);
   function start(){fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var r=document.querySelector("header.hbar .hright");if(r&&window.ResizeObserver)new ResizeObserver(plan).observe(r)}

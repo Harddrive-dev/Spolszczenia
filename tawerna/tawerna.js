@@ -69,7 +69,7 @@ function dzChips(){return DZL.map(function(d){return '<button type="button" clas
 function jestDz(k){return /^d:/.test(k||"")}
 // (10.12) ładne adresy list: dział /tawerna/d/<adres>/, artykuł /tawerna/artykul/<adres>/, gra /tawerna/gra/<adres>/ (stare „?gra=” działają i są zamieniane)
 function dzUrl(k){k=String(k||"");return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
-function isAdmin(){return role()==="admin"}
+function isAdmin(){var r=role();if(!r&&!G.ready&&typeof MEC!=="undefined"&&MEC)return !!MEC.adm;return r==="admin"}   // (10.12) jak isMod – do czasu sprawdzenia roli z pamięci („+ Nowy dział” nie przesuwa menu)
 function gra(k){return GRY&&GRY[k]||(NEWS&&NEWS[k])||(DZ&&DZ[k])||null}
 function graNazwa(k){var g=gra(k);return g?g.n:/^news:/.test(k||"")?"Artykuł "+String(k).slice(5).replace(/-/g," "):jestDz(k)?String(k).slice(2).replace(/-/g," "):k}
 function graTag(k){return /^news:/.test(k||"")?"📰 "+graNazwa(k):jestDz(k)?((gra(k)||{}).ik||"💬")+" "+graNazwa(k):hashtag(graNazwa(k))}   // lewy pasek, „Na czasie”: gra = #tag, artykuł = 📰 tytuł
@@ -356,7 +356,7 @@ var ZGLN=0,ZTAB="nowe";
 // Pamięć „tw.me” z numerem konta (prywatna) – znika po wylogowaniu; prawdziwe dane z bazy podmieniają ją w tle.
 var MEC=null;try{MEC=JSON.parse(localStorage.getItem("tw.me")||"null");if(MEC&&!Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})){MEC=null;localStorage.removeItem("tw.me")}}catch(e){MEC=null}
 if(MEC){ME.obs=MEC.obs||[];ME.pn=MEC.pn||0;(MEC.zap||[]).forEach(function(x){ME.zap[x]=1});ME.twn=MEC.twn||0;ZGLN=MEC.zgl||0}
-function meZapisz(){var u=me();if(!u||!G.ready||ME.u!==u.id)return;try{var t=JSON.stringify({u:u.id,mod:isMod(),obs:ME.obs||[],zap:Object.keys(ME.zap||{}),pn:ME.pn||0,twn:ME.twn||0,zgl:ZGLN||0});if(localStorage.getItem("tw.me")!==t)localStorage.setItem("tw.me",t);MEC=JSON.parse(t)}catch(e){}}
+function meZapisz(){var u=me();if(!u||!G.ready||ME.u!==u.id)return;try{var t=JSON.stringify({u:u.id,mod:isMod(),adm:isAdmin(),obs:ME.obs||[],zap:Object.keys(ME.zap||{}),pn:ME.pn||0,twn:ME.twn||0,zgl:ZGLN||0});if(localStorage.getItem("tw.me")!==t)localStorage.setItem("tw.me",t);MEC=JSON.parse(t)}catch(e){}}
 function zglLicz(){if(!sb||!isMod())return Promise.resolve();return sb.from("tawerna_zgloszenia").select("obiekt,obiekt_id").eq("zalatwione",false).limit(1000).then(function(r){var k={};(r.data||[]).forEach(function(x){k[x.obiekt+x.obiekt_id]=1});var n=Object.keys(k).length;if(n!==ZGLN){ZGLN=n;renderLeft()}},function(){})}
 function renderZgl(){var c=$("twc");if(!c)return;
   c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("zgl")+'</span><div class="twgt"><h2>Zgłoszenia</h2><span class="d">Wpisy i odpowiedzi zgłoszone przez graczy. Widzą to tylko ADMIN i moderatorzy.</span></div></div>'+

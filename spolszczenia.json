@@ -28661,6 +28661,21 @@
     "upd": "2026-12-10"
   },
   {
+    "game": "The Sun Origin",
+    "platform": "Android",
+    "type": "Dubbing + napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Gawron0",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5058",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-sun-origin-2bb0eafa.webp",
+    "opis": "The Sun Origin to postapokaliptyczna strzelanka pierwszoosobowa (FPS) z elementami RPG i survivalu, stworzona przez studio AGaming+ (wydana pierwotnie na urządzenia z systemem Android w 2017 roku, a później przeniesiona na PC / Steam). Gra wyraźnie czerpie inspirację ze wschodnioeuropejskiej klasyki gatunku, przede wszystkim z serii S.T.A.L.K.E.R. oraz Metro, przenosząc klimat skażonych pustkowi, anomalii i frakcji na urządzenia mobilne i komputery.",
+    "upd": "2026-12-10"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28681,18 +28696,24 @@
     }
   },
   {
-    "game": "The Sun Origin",
+    "game": "The Seven Deadly Sins: Origin",
     "platform": "Android",
-    "type": "Dubbing + napisy",
+    "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "Gawron0",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5058",
-    "genre": "Strzelanka",
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
     "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-sun-origin-2bb0eafa.webp",
-    "opis": "The Sun Origin to postapokaliptyczna strzelanka pierwszoosobowa (FPS) z elementami RPG i survivalu, stworzona przez studio AGaming+ (wydana pierwotnie na urządzenia z systemem Android w 2017 roku, a później przeniesiona na PC / Steam). Gra wyraźnie czerpie inspirację ze wschodnioeuropejskiej klasyki gatunku, przede wszystkim z serii S.T.A.L.K.E.R. oraz Metro, przenosząc klimat skażonych pustkowi, anomalii i frakcji na urządzenia mobilne i komputery.",
-    "upd": "2026-12-10"
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-09"
+    }
   }
 ]

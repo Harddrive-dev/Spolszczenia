@@ -3,7 +3,7 @@
 import fs from "node:fs";
 const slug=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const krotka=p=>({"Nintendo Switch":"Switch","Game Boy Advance":"GBA","Game Boy / GBC":"GBC","Nintendo NDS":"NDS","Nintendo 3DS":"3DS","Nintendo 64":"N64","PC Steam":"PC","VR PC":"VR","Meta Quest":"Quest","Java (telefony)":"Java"})[p]||p.replace(/^(Sony|Nintendo|Sega)\s+/,"");
+const krotka=p=>({"Nintendo Switch":"Switch","Game Boy Advance":"GBA","Game Boy / GBC":"GBC","Nintendo NDS":"NDS","Nintendo 3DS":"3DS","Nintendo 64":"N64","NES / Famicom":"NES","PC Steam":"PC","VR PC":"VR","Meta Quest":"Quest","Java (telefony)":"Java"})[p]||p.replace(/^(Sony|Nintendo|Sega)\s+/,"");
 export function stopkaPlatform(plik="spolszczenia.json"){
   try{const d=JSON.parse(fs.readFileSync(plik,"utf8")),all=Array.isArray(d)?d:(d.items||[]),m=new Map(),bylo=new Set();
     for(const g of all){if(!g||!g.game)continue;const s=g.osobna&&g.id?g.id:slug(g.game);if(!s)continue;

@@ -130,6 +130,18 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
 const AUTOR_LINKI={"na100procent":[{t:"▶️ Kanał YouTube autora",u:"https://www.youtube.com/@Na100procent"}]};
 for(const g of list){const kto=[g.author,...(Array.isArray(g.tworcy)?g.tworcy:[])].join(" | ").toLowerCase();
  for(const [a,lk] of Object.entries(AUTOR_LINKI)){if(!kto.includes(a))continue;const L=Array.isArray(g.linki)?g.linki:[];for(const x of lk)if(!L.some(y=>y&&y.u===x.u)&&L.length<10)L.push(x);if(L.length)g.linki=L}}
+// (10.12, prośba właściciela) NES i Famicom to jedna konsola → jedna platforma „NES / Famicom” (stare nazwy: „Nintendo NES”, „NES”, „Famicom”, „NES/Famicom”).
+// Ten sam spis jest w index.html (PLAT_ALIAS). Osobna karta tej samej gry na „drugą” z tych platform (np. …-famicom) po połączeniu byłaby dublem –
+// usuwamy ją, brakujące pola (film, wersja) przechodzą do głównego wpisu, a stary adres strony gry przekierowuje na główny (aliasy).
+const PLAT_ALIAS={"nintendo nes":"NES / Famicom","nes":"NES / Famicom","famicom":"NES / Famicom","nintendo famicom":"NES / Famicom","nes/famicom":"NES / Famicom","nes / famicom":"NES / Famicom","nintendo nes / famicom":"NES / Famicom"};
+const platJedna=v=>[...new Set(String(v||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>PLAT_ALIAS[x.toLowerCase()]||x))].join(", ");
+for(const g of list)if(g.platform)g.platform=platJedna(g.platform);
+for(let i=0;i<list.length;i++){const g=list[i];if(!g.osobna||!g.id)continue;
+ const m=list.find(x=>x!==g&&!x.osobna&&slug(x.game||"")===slug(g.game||"")&&x.platform===g.platform);if(!m)continue;
+ for(const f of ["yt","ytt","lore","gamereader","opis","instr","steam","premiera"])if(g[f]!=null&&m[f]==null)m[f]=g[f];
+ if((!m.ver||m.ver==="—")&&g.ver&&g.ver!=="—")m.ver=g.ver;
+ const al=new Set(m.aliasy||[]);al.add(g.id);m.aliasy=[...al].sort();
+ console.log("Połączono osobną kartę:",g.game,"(",g.id,"→",keyOf(m),")");list.splice(i--,1)}
 const after=JSON.stringify(list,null,2);
 if(after===before){console.log("Brak zmian");process.exit(0)}
 fs.writeFileSync("spolszczenia.json",after+"\n");fs.writeFileSync("katalog-czas.json",JSON.stringify({t:CZAS})+"\n");console.log("Zaktualizowano spolszczenia.json, wpisów:",list.length);

@@ -86,7 +86,7 @@ const NCATS={"Premiera":"c-premiera","Nowe spolszczenie":"c-nowe","Aktualizacja"
 const ALLG=[];for(const g of all){const sl=g.game&&pslug(g);if(sl)ALLG.push({s:sl,g})}
 // Ta sama gra na kilku platformach (osobne karty o tej samej nazwie, np. Manhunt 2 PC/PSP/PS2): przyciski platform obok ścieżki
 const nazwaGr=t=>String(t||"").replace(/[™®©]/g,"").replace(/\s+/g," ").trim().toLowerCase();
-const krotkaPl=p=>{p=String(p||"PC").split(",")[0].trim();return({"Nintendo Switch":"Switch","Game Boy Advance":"GBA","Game Boy / GBC":"GBC","Nintendo NDS":"NDS","Nintendo 3DS":"3DS","Nintendo 64":"N64","PC Steam":"PC","VR PC":"VR","Meta Quest":"Quest","Java (telefony)":"Java"})[p]||p.replace(/^(Sony|Nintendo|Sega)\s+/,"")};
+const krotkaPl=p=>{p=String(p||"PC").split(",")[0].trim();return({"Nintendo Switch":"Switch","Game Boy Advance":"GBA","Game Boy / GBC":"GBC","Nintendo NDS":"NDS","Nintendo 3DS":"3DS","Nintendo 64":"N64","NES / Famicom":"NES","PC Steam":"PC","VR PC":"VR","Meta Quest":"Quest","Java (telefony)":"Java"})[p]||p.replace(/^(Sony|Nintendo|Sega)\s+/,"")};
 const PLGR=new Map();for(const o of ALLG){const k=nazwaGr(o.g.game);if(!PLGR.has(k))PLGR.set(k,[]);PLGR.get(k).push(o)}
 for(const [k,l] of PLGR){const sl=[...new Set(l.map(o=>o.s))];if(sl.length<2){PLGR.delete(k);continue}l.sort((a,b)=>(krotkaPl(a.g.platform)==="PC"?0:1)-(krotkaPl(b.g.platform)==="PC"?0:1)||krotkaPl(a.g.platform).localeCompare(krotkaPl(b.g.platform)))}
 const plBtns=(g,s)=>{const l=PLGR.get(nazwaGr(g.game));if(!l)return"";return'<nav class="pfs" aria-label="Wersje na inne platformy">'+l.map(o=>o.s===s?'<b aria-current="page">'+esc(krotkaPl(o.g.platform))+'</b>':'<a href="/gra/'+o.s+'/" title="'+esc(g.game)+' – '+esc(o.g.platform||"PC")+'">'+esc(krotkaPl(o.g.platform))+'</a>').join("")+'</nav>'};
@@ -98,7 +98,7 @@ const AROUT=process.env.GRY_ARCH||"archiwum";   // (4.12) strona „Archiwum spo
 const PLOUT=process.env.GRY_PLAT||"platforma",PL_MIN=5,PL_NA=50;   // PL_NA = ile gier na jednej karcie strony platformy
 const plNorm=p=>{p=String(p||"").trim();return p==="PC Steam"?"PC":p};
 const plLista=g=>[...new Set(String(g.platform||"PC").split(/\s*,\s*/).map(plNorm).filter(Boolean))];
-const PLNAZ={"VR PC":"VR (PC)","Meta Quest":"Meta Quest","Java (telefony)":"telefony z Javą","Game Boy / GBC":"Game Boy i Game Boy Color","Game Boy Advance":"Game Boy Advance","Nintendo Switch":"Nintendo Switch"};
+const PLNAZ={"NES / Famicom":"NES / Famicom","VR PC":"VR (PC)","Meta Quest":"Meta Quest","Java (telefony)":"telefony z Javą","Game Boy / GBC":"Game Boy i Game Boy Color","Game Boy Advance":"Game Boy Advance","Nintendo Switch":"Nintendo Switch"};
 const plNazwa=p=>PLNAZ[p]||krotkaPl(p);
 const PLG=new Map();{const bylo=new Set();for(const o of ALLG)for(const p of plLista(o.g)){const k=p+"|"+o.s;if(bylo.has(k))continue;bylo.add(k);if(!PLG.has(p))PLG.set(p,[]);PLG.get(p).push(o)}}
 const PLSTR=[...PLG.entries()].filter(e=>e[1].length>=PL_MIN&&slug(krotkaPl(e[0]))).sort((a,b)=>b[1].length-a[1].length).map(e=>e[0]);

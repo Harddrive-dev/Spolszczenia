@@ -1281,7 +1281,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
   </div>
   <div class="fsec">O grze</div>
   <div class="fg2">
-    <label>Platforma<select id="f_platform"><option selected>PC</option><option>Nintendo NES</option><option>Nintendo SNES</option><option>Nintendo 64</option><option>Nintendo NDS</option><option>Nintendo 3DS</option><option>Nintendo Switch</option><option>Nintendo Wii</option><option>Game Boy Advance</option><option>Game Boy / GBC</option><option>Sony PSX</option><option>Sony PS2</option><option>Sony PS3</option><option>Sony PSP</option><option>Xbox</option><option>Dreamcast</option><option>Sega Mega Drive</option><option>Amiga</option></select></label>
+    <label>Platforma<select id="f_platform"><option selected>PC</option><option>NES / Famicom</option><option>Nintendo SNES</option><option>Nintendo 64</option><option>Nintendo NDS</option><option>Nintendo 3DS</option><option>Nintendo Switch</option><option>Nintendo Wii</option><option>Game Boy Advance</option><option>Game Boy / GBC</option><option>Sony PSX</option><option>Sony PS2</option><option>Sony PS3</option><option>Sony PSP</option><option>Xbox</option><option>Dreamcast</option><option>Sega Mega Drive</option><option>Amiga</option></select></label>
     <label>Gatunek<select id="f_genre"><option value="">— brak —</option><option>Akcja</option><option>Platformówka</option><option>Przygodowa</option><option>RPG</option><option>Strzelanka</option><option>Horror</option><option>Strategia</option><option>Symulacja</option><option>Sportowa / wyścigi</option><option>Bijatyka</option><option>Logiczna</option><option>Metroidvania</option><option>Inne</option></select></label>
   </div>
   <button class="fmore" type="button" id="f_lekb" aria-expanded="false">＋ Dodaj link do lektora (LoreSpeak / GameReader 2.0) – opcjonalnie</button>
@@ -1290,7 +1290,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
     <label>🎙 Link do lektora w GameReader 2.0<input id="f_gr" type="url" maxlength="400" placeholder="https://…"></label>
   </div>
   <label class="fnote">Uwagi dla moderatora (opcjonalnie)<textarea id="f_note" rows="2" maxlength="400" placeholder="np. skąd wiesz o spolszczeniu, co zawiera"></textarea></label>
-  <datalist id="plist"><option>PC</option><option>Nintendo NES</option><option>Nintendo SNES</option><option>Nintendo 64</option><option>Nintendo NDS</option><option>Nintendo 3DS</option><option>Nintendo Switch</option><option>Nintendo Wii</option><option>Game Boy Advance</option><option>Game Boy / GBC</option><option>Sony PSX</option><option>Sony PS2</option><option>Sony PS3</option><option>Sony PSP</option><option>Xbox</option><option>Dreamcast</option><option>Sega Mega Drive</option><option>Amiga</option></datalist>
+  <datalist id="plist"><option>PC</option><option>NES / Famicom</option><option>Nintendo SNES</option><option>Nintendo 64</option><option>Nintendo NDS</option><option>Nintendo 3DS</option><option>Nintendo Switch</option><option>Nintendo Wii</option><option>Game Boy Advance</option><option>Game Boy / GBC</option><option>Sony PSX</option><option>Sony PS2</option><option>Sony PS3</option><option>Sony PSP</option><option>Xbox</option><option>Dreamcast</option><option>Sega Mega Drive</option><option>Amiga</option></datalist>
   <p class="btns" style="justify-content:flex-start;margin-top:14px"><button class="btn on fsend" id="send">Wyślij zgłoszenie</button></p>
   <p class="msg" id="fmsg"></p>
   <p class="msg" style="margin-top:6px">Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.</p>
@@ -2271,7 +2271,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
 
 // ====== WYBÓR PLATFORM (rozwijana lista z możliwością wyboru kilku) ======
 function platList(){var c={};(items||[]).forEach(function(g){String(g.platform||"").split(",").forEach(function(x){x=x.trim();if(/^pc\b/i.test(x))x="PC";if(x)c[x]=(c[x]||0)+1})});
-  var base=["PC","Nintendo NES","Nintendo SNES","Nintendo 64","Nintendo NDS","Nintendo 3DS","Nintendo Switch","Nintendo Wii","Game Boy Advance","Game Boy / GBC","Sony PSX","Sony PS2","Sony PS3","Sony PSP","Xbox","Dreamcast","Sega Mega Drive","Amiga"];Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(x){if(base.indexOf(x)<0&&c[x]>=2)base.push(x)});return base}
+  var base=["PC","NES / Famicom","Nintendo SNES","Nintendo 64","Nintendo NDS","Nintendo 3DS","Nintendo Switch","Nintendo Wii","Game Boy Advance","Game Boy / GBC","Sony PSX","Sony PS2","Sony PS3","Sony PSP","Xbox","Dreamcast","Sega Mega Drive","Amiga"];Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(x){if(base.indexOf(x)<0&&c[x]>=2)base.push(x)});return base}
 function platSplit(v){return String(v||"").split(",").map(function(x){return x.trim()}).filter(Boolean)}
 function platBtnText(arr){return arr.length?arr.join(", "):"— wybierz platformę —"}
 function platPicker(id,val){var sel=platSplit(val),all=platList();sel.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
@@ -4452,14 +4452,18 @@ function mergeApproved(rows){
         if(f==="author"||f==="ver"){gm[f]=v||"—";return} // puste pole = brak autora / wersji (wcześniej puste pole nic nie zmieniało)
         if(v)gm[f]=v});if(day&&!(d.changes||[]).some(function(c){return c.field==="upd"})&&spUpdKey(przedM,gm))gm.upd=day;if(gm._usun){list.splice(list.indexOf(gm),1);KI=null}}
     else if(r.kind==="link"){var g2=find(d.key);var nl=String(d.newLink||"");if(g2&&/^https?:\/\//i.test(nl))g2.link=nl}});
+  list.forEach(function(g){if(g.platform)g.platform=platJedna(g.platform)}); // (10.12) NES i Famicom = jedna platforma „NES / Famicom” (jak w sync.mjs)
   return list}
+// (10.12) Ta sama konsola pod kilkoma nazwami → jedna platforma w katalogu (ten sam spis w scripts/sync.mjs: PLAT_ALIAS)
+var PLAT_ALIAS={"nintendo nes":"NES / Famicom","nes":"NES / Famicom","famicom":"NES / Famicom","nintendo famicom":"NES / Famicom","nes/famicom":"NES / Famicom","nes / famicom":"NES / Famicom","nintendo nes / famicom":"NES / Famicom"};
+function platJedna(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.trim();if(!x)return;x=PLAT_ALIAS[x.toLowerCase()]||x;if(o.indexOf(x)<0)o.push(x)});return o.join(", ")}
 // Katalog (spolszczenia.json, ok. 1 MB) zapamiętany w przeglądarce (Cache Storage „gp-katalog-v1”).
 // Przy wejściu pokazujemy od razu zapamiętaną wersję, a w tle pobieramy świeżą (z serwera, ale przy braku zmian serwer odpowiada krótko „bez zmian”).
 // Jeśli świeża różni się od zapamiętanej, rysujemy katalog jeszcze raz i zapamiętujemy nową wersję.
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
 function katUse(d,kt){
   KAT_PEL=false; // (5.12) nowy katalog bez zatwierdzonych zmian – „nowe” przy Steamie liczymy dopiero po approved_changes (przy drugim wczytaniu katalogu migało „2”)
-  d.forEach(function(g){if(g.status==="W toku")g.status="Beta"});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
+  d.forEach(function(g){if(g.status==="W toku")g.status="Beta";if(g.platform)g.platform=platJedna(g.platform)});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
   try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList();if(onPul&&PUL.baza)renderPul()}catch(e){}
   if(!CM)setTimeout(katPel,0); // bez bazy nie ma zatwierdzonych zmian – katalog jest od razu pełny
   // (9.12) z bazy tylko zmiany zatwierdzone po ostatnim przebiegu automatu (czas tej wersji katalogu, 2 godz. zapasu) – wcześniej za każdym wejściem cała lista (ok. 800 zmian, 420 KB)

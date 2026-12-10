@@ -10903,9 +10903,16 @@
     "upd": "2026-10-30",
     "lore": "https://lorespeak.pl/games/mass-effect-edycja-legendarna",
     "pl": "of",
-    "img": "https://cdn.grypopolsku.pl/okladki/mass-effect-edycja-legendarna-beb73713.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/mass-effect-edycja-legendarna-1eade834.webp",
     "opis": "Zbiór trzech części Mass Effect w ulepszonej wersji. Dowódca Shepard broni galaktyki przed Żniwiarzami.",
-    "steam": 1328670
+    "steam": 1328670,
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 0,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    }
   },
   {
     "game": "High On Life",
@@ -17596,18 +17603,18 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.2",
+    "ver": "1.3",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=grime-ii",
     "dodano": "2026-07-19",
-    "upd": "2026-12-03",
+    "upd": "2026-12-10",
     "img": "https://cdn.grypopolsku.pl/okladki/grime-ii-d22e3e01.webp",
     "steam": 2529790,
     "opis": "GRIME II to surrealistyczna gra akcji w stylu metroidvanii studia Clover Bite, kontynuacja gry GRIME z 2021 roku. Gracz wciela się w Bezkształtnego – mimika, który pochłania stworzenia. Za pomocą macek zrobionych z dłoni łapie wrogów i przywołuje później formy w ich kształcie. Akcja toczy się w nowej, dziwnej krainie uniwersum GRIME, zdominowanej przez sztukę.",
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-03"
+      "dzien": "2026-12-10"
     }
   },
   {
@@ -23821,7 +23828,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=kingdom-two-crowns",
     "genre": "Strategia",
@@ -23829,11 +23836,11 @@
     "img": "https://cdn.grypopolsku.pl/okladki/kingdom-two-crowns-8c988649.webp",
     "opis": "Kingdom Two Crowns to klimatyczna gra strategiczna 2D z piękną oprawą pixel-art, w której wcielasz się w monarchę budującego własne królestwo od zera.\n\nPrzemierzając krainę na wierzchowcu, rekrutujesz poddanych, wznosisz mury, rozwijasz gospodarkę i odkrywasz nowe wyspy, by w nocy odpierać fale potworów czyhających na Twoją koronę. Całość opiera się na intuicyjnym sterowaniu i systemie zarządzania monetami, a unikalny tryb kooperacji pozwala przeżyć tę przygodę solo lub wspólnie z drugim graczem.",
     "steam": 701160,
-    "upd": "2026-12-02",
+    "upd": "2026-12-10",
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-02"
+      "dzien": "2026-12-10"
     }
   },
   {

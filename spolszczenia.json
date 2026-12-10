@@ -6418,7 +6418,24 @@
       "YaReX",
       "Silent Angel",
       "Neo"
-    ]
+    ],
+    "spolszczenia": [
+      {
+        "id": "silent-hill-4-the-room--kofii12345",
+        "author": "kofii12345",
+        "link": "https://bazarowespolszczenia.pl/gra/silent_hill_4_the_room",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2026-12-10",
+        "dodano": "2026-12-10"
+      }
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    }
   },
   {
     "game": "Silent Hill: Shattered Memories",

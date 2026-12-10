@@ -28679,5 +28679,20 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
+  },
+  {
+    "game": "The Sun Origin",
+    "platform": "Android",
+    "type": "Dubbing + napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Gawron0",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5058",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-sun-origin-2bb0eafa.webp",
+    "opis": "The Sun Origin to postapokaliptyczna strzelanka pierwszoosobowa (FPS) z elementami RPG i survivalu, stworzona przez studio AGaming+ (wydana pierwotnie na urządzenia z systemem Android w 2017 roku, a później przeniesiona na PC / Steam). Gra wyraźnie czerpie inspirację ze wschodnioeuropejskiej klasyki gatunku, przede wszystkim z serii S.T.A.L.K.E.R. oraz Metro, przenosząc klimat skażonych pustkowi, anomalii i frakcji na urządzenia mobilne i komputery.",
+    "upd": "2026-12-10"
   }
 ]

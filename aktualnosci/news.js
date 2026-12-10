@@ -303,7 +303,10 @@ function initList(){
     var pierwszy=document.querySelector(".panel .hero, .panel .it[data-t]");if(!Array.isArray(d)||!pierwszy)return;var jest={},nowe="";
     document.querySelectorAll(".panel .hero h3 a, .panel .it[data-t] h3 a").forEach(function(a){jest[a.getAttribute("href")]=1});
     for(var i=0;i<d.length;i++){if(jest["/aktualnosci/"+d[i].s+"/"])break;nowe+=wynItem(d[i],true)}
-    if(!nowe)return;pierwszy.insertAdjacentHTML("beforebegin",nowe);apply();if(window.UL&&UL.maluj)UL.maluj()}).catch(function(){});
+    if(!nowe)return;var przed=pierwszy.previousElementSibling;pierwszy.insertAdjacentHTML("beforebegin",nowe);
+    // (10.12) wyróżniony (złota ramka) ma być najnowszy wpis – jak po F5: stary „hero” staje się zwykłym wpisem, pierwszy dopisany dostaje „hero”
+    var nw1=przed?przed.nextElementSibling:pierwszy.parentNode.firstElementChild;if(pierwszy.classList.contains("hero")&&nw1&&nw1!==pierwszy&&nw1.classList.contains("it")){pierwszy.classList.remove("hero");pierwszy.classList.add("it");nw1.classList.remove("it");nw1.classList.add("hero")}
+    apply();if(window.UL&&UL.maluj)UL.maluj()}).catch(function(){});
   chips=document.querySelectorAll(".chips button.chip"); // (9.12) na stronach 2, 3… „Premiery” / „Zwiastuny” to zwykłe linki do /aktualnosci/#…
   function wybierz(c){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply();document.documentElement.removeAttribute("data-akv")} // (6.12) znacznik z pierwszej klatki niepotrzebny – dalej rządzi apply()
   chips.forEach(function(c){c.onclick=function(){wybierz(c);var h=cat==="Premiery"?"#premiery":cat==="Zwiastuny"?"#zwiastuny":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+h)}});

@@ -28646,6 +28646,21 @@
     }
   },
   {
+    "game": "The Flintstones: The Surprise at Dinosaur Peak",
+    "platform": "NES / Famicom",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-flintstones-dinosaur-peak",
+    "genre": "Platformówka",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-flintstones-the-surprise-at-dinosaur-peak-2944b328.webp",
+    "opis": "The Flintstones: The Surprise at Dinosaur Peak to klasyczna, dwuwymiarowa gra platformowa stworzona przez japońskie studio Sol (we współpracy z Taito) i wydana przez Taito w 1994 roku na konsolę NES (Famicom).",
+    "upd": "2026-12-10"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28664,20 +28679,5 @@
       "kto": "Harddrive",
       "dzien": "2026-11-07"
     }
-  },
-  {
-    "game": "The Flintstones: The Surprise at Dinosaur Peak",
-    "platform": "NES / Famicom",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "TalesOfManiac",
-    "link": "https://talesofmaniac.pl/#projekt-flintstones-dinosaur-peak",
-    "genre": "Platformówka",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-flintstones-the-surprise-at-dinosaur-peak-2944b328.webp",
-    "opis": "The Flintstones: The Surprise at Dinosaur Peak to klasyczna, dwuwymiarowa gra platformowa stworzona przez japońskie studio Sol (we współpracy z Taito) i wydana przez Taito w 1994 roku na konsolę NES (Famicom).",
-    "upd": "2026-12-10"
   }
 ]

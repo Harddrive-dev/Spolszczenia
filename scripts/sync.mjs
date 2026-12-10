@@ -133,8 +133,8 @@ for(const g of list){const kto=[g.author,...(Array.isArray(g.tworcy)?g.tworcy:[]
 // (10.12, prośba właściciela) NES i Famicom to jedna konsola → jedna platforma „NES / Famicom” (stare nazwy: „Nintendo NES”, „NES”, „Famicom”, „NES/Famicom”).
 // Ten sam spis jest w index.html (PLAT_ALIAS). Osobna karta tej samej gry na „drugą” z tych platform (np. …-famicom) po połączeniu byłaby dublem –
 // usuwamy ją, brakujące pola (film, wersja) przechodzą do głównego wpisu, a stary adres strony gry przekierowuje na główny (aliasy).
-const PLAT_ALIAS={"nintendo nes":"NES / Famicom","nes":"NES / Famicom","famicom":"NES / Famicom","nintendo famicom":"NES / Famicom","nes/famicom":"NES / Famicom","nes / famicom":"NES / Famicom","nintendo nes / famicom":"NES / Famicom"};
-const platJedna=v=>[...new Set(String(v||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>PLAT_ALIAS[x.toLowerCase()]||x))].join(", ");
+const PLAT_ALIAS={"nintendones":"NES / Famicom","nes":"NES / Famicom","famicom":"NES / Famicom","nintendofamicom":"NES / Famicom","nes/famicom":"NES / Famicom","nintendones/famicom":"NES / Famicom"};
+const platJedna=v=>[...new Set(String(v||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>PLAT_ALIAS[x.toLowerCase().replace(/\s+/g,"").replace(/famicon/g,"famicom")]||x))].join(", ");
 for(const g of list)if(g.platform)g.platform=platJedna(g.platform);
 for(let i=0;i<list.length;i++){const g=list[i];if(!g.osobna||!g.id)continue;
  const m=list.find(x=>x!==g&&!x.osobna&&slug(x.game||"")===slug(g.game||"")&&x.platform===g.platform);if(!m)continue;

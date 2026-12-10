@@ -4455,8 +4455,8 @@ function mergeApproved(rows){
   list.forEach(function(g){if(g.platform)g.platform=platJedna(g.platform)}); // (10.12) NES i Famicom = jedna platforma „NES / Famicom” (jak w sync.mjs)
   return list}
 // (10.12) Ta sama konsola pod kilkoma nazwami → jedna platforma w katalogu (ten sam spis w scripts/sync.mjs: PLAT_ALIAS)
-var PLAT_ALIAS={"nintendo nes":"NES / Famicom","nes":"NES / Famicom","famicom":"NES / Famicom","nintendo famicom":"NES / Famicom","nes/famicom":"NES / Famicom","nes / famicom":"NES / Famicom","nintendo nes / famicom":"NES / Famicom"};
-function platJedna(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.trim();if(!x)return;x=PLAT_ALIAS[x.toLowerCase()]||x;if(o.indexOf(x)<0)o.push(x)});return o.join(", ")}
+var PLAT_ALIAS={"nintendones":"NES / Famicom","nes":"NES / Famicom","famicom":"NES / Famicom","nintendofamicom":"NES / Famicom","nes/famicom":"NES / Famicom","nintendones/famicom":"NES / Famicom"};
+function platJedna(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.trim();if(!x)return;x=PLAT_ALIAS[x.toLowerCase().replace(/\s+/g,"").replace(/famicon/g,"famicom")]||x;if(o.indexOf(x)<0)o.push(x)});return o.join(", ")}
 // Katalog (spolszczenia.json, ok. 1 MB) zapamiętany w przeglądarce (Cache Storage „gp-katalog-v1”).
 // Przy wejściu pokazujemy od razu zapamiętaną wersję, a w tle pobieramy świeżą (z serwera, ale przy braku zmian serwer odpowiada krótko „bez zmian”).
 // Jeśli świeża różni się od zapamiętanej, rysujemy katalog jeszcze raz i zapamiętujemy nową wersję.

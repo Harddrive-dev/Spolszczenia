@@ -18023,16 +18023,16 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
+    "ver": "1.8",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=palia",
     "dodano": "2026-06-24",
-    "upd": "2026-11-16",
+    "upd": "2026-12-09",
     "img": "https://cdn.grypopolsku.pl/okladki/palia-39139cc0.webp",
     "steam": 2707930,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-16"
+      "dzien": "2026-12-10"
     },
     "opis": "Palia to darmowy symulator życia w świecie fantasy studia Singularity 6, w który gra się razem z innymi. Gracz buduje i urządza własny dom, tworzy przedmioty i zwiedza kolorową krainę. Może łowić ryby, gotować, uprawiać rośliny i zaprzyjaźniać się z mieszkańcami. Gra stawia na relaks i spokojne tempo zamiast walki.",
     "instrPaczka": 1

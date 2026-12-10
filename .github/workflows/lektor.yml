@@ -1,0 +1,84 @@
+name: Lektor do newsa (Gemini)
+# Nagrywa lektora głosem „Newsy GryPoPolsku 2” przez Gemini API (sekret GEMINI_API_KEY, saldo projektu „gameplay”).
+# Uruchamia Claude: gh api -X POST repos/Harddrive-dev/Spolszczenia/actions/workflows/lektor.yml/dispatches -f ref=main -f inputs[slug]=… -f inputs[tekst]=…
+# wgraj=true → MP3 do do-r2/aktualnosci/audio/ + wpis w aktualnosci-lektor.json (potem automat sync.yml wgrywa na CDN); zawsze też jako plik do pobrania (Artifacts).
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Adres newsa (slug) – nazwa pliku MP3"
+        required: true
+      tekst:
+        description: "Tekst dla lektora (bez linków i emoji)"
+        required: true
+      wersja:
+        description: "Dopisek do nazwy pliku przy poprawce, np. -v2 (puste = bez)"
+        required: false
+        default: ""
+      wgraj:
+        description: "Wgraj na stronę (false = tylko plik do odsłuchu w Artifacts)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: aktualizacja-katalogu
+  cancel-in-progress: false
+jobs:
+  lektor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Narzędzia
+        run: |
+          pip install -q google-genai
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Nagranie (Gemini)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GLOS: voice_whu4um8101s4
+          STYL: "Friendly gaming news host, unhurried calm pace, slightly slower than normal conversation, clear pauses between sentences and list items"
+          TEKST: ${{ inputs.tekst }}
+        run: |
+          printf '%s' "$TEKST" > /tmp/tekst.txt
+          python3 scripts/lektor.py /tmp/tekst.txt /tmp/lektor.wav
+      - name: MP3 (jak lektor-mp3.sh – cisza, loudnorm 2×, mono 64k)
+        env:
+          SLUG: ${{ inputs.slug }}
+          WERSJA: ${{ inputs.wersja }}
+        run: |
+          case "$SLUG$WERSJA" in *[!a-z0-9-]*|'') echo "Zły slug"; exit 1;; esac
+          out="/tmp/$SLUG$WERSJA.mp3"; in=/tmp/lektor.wav
+          trim="silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse"
+          json=$(ffmpeg -nostdin -hide_banner -nostats -i "$in" -af "$trim,loudnorm=I=-17:TP=-2:LRA=11:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
+          g(){ echo "$json" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
+          ffmpeg -nostdin -hide_banner -nostats -loglevel error -y -i "$in" -af "$trim,loudnorm=I=-17:TP=-2:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=44100,alimiter=limit=0.75:attack=5:release=50:level=false" -ac 1 -c:a libmp3lame -compression_level 0 -b:a 64k "$out"
+          czas=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")
+          echo "Długość: $czas s"; echo "CZAS=$czas" >> $GITHUB_ENV; echo "PLIK=$out" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lektor-${{ inputs.slug }}${{ inputs.wersja }}
+          path: ${{ env.PLIK }}
+          retention-days: 7
+      - name: Wgranie do repo
+        if: inputs.wgraj
+        env:
+          SLUG: ${{ inputs.slug }}
+          WERSJA: ${{ inputs.wersja }}
+        run: |
+          mkdir -p do-r2/aktualnosci/audio && cp "$PLIK" do-r2/aktualnosci/audio/
+          python3 - <<'PY'
+          import json, os, math
+          p = "aktualnosci-lektor.json"; d = json.load(open(p, encoding="utf-8"))
+          s, w = os.environ["SLUG"], os.environ["WERSJA"]
+          d[s] = {"plik": f"https://cdn.grypopolsku.pl/aktualnosci/audio/{s}{w}.mp3", "czas": round(float(os.environ["CZAS"])), "glos": "Newsy GryPoPolsku 2"}
+          open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+          PY
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add do-r2 aktualnosci-lektor.json && git commit -q -m "Lektor: $SLUG$WERSJA (Gemini)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

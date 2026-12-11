@@ -47,8 +47,20 @@ for (let before = ""; ;) {
 }
 console.log(`Wiadomości na kanale: ${wiad.length}`);
 
+// Bot bez uprawnienia „Message Content” dostaje wiadomości z pustymi ramkami – pełną treść naszych ogłoszeń
+// czytamy więc przez sam webhook (on widzi swoje wiadomości w całości).
+const ileWh = {};
+for (const m of wiad) ileWh[m.webhook_id || (m.author && m.author.bot ? "bot" : "ludzie")] = (ileWh[m.webhook_id || (m.author && m.author.bot ? "bot" : "ludzie")] || 0) + 1;
+console.log("Nadawcy:", JSON.stringify(ileWh));
+for (const m of wiad) {
+  if (m.webhook_id !== wh.id || (m.embeds || []).length) continue;
+  const r = await api(`${HOOK}/messages/${m.id}`);
+  if (r.ok) { const pel = await r.json(); m.embeds = pel.embeds || []; m.content = pel.content; }
+  await sleep(250);
+}
 const doPodmiany = wiad.filter(m => m.webhook_id === wh.id && (m.embeds || []).some(e => TYPY.some(([p]) => (e.title || "").startsWith(p)) && !(e.image && /karta\d+\.png/.test(e.image.url || ""))));
 console.log(`Ogłoszeń do podmiany: ${doPodmiany.length}`);
+if (!doPodmiany.length) console.log("Przykładowe tytuły:", wiad.filter(m => m.webhook_id === wh.id).slice(0, 5).map(m => (m.embeds || []).map(e => e.title).join(" | ") || "(bez ramek)").join(" ; "));
 
 let ok = 0, bez = 0, bl = 0, rys = 0;
 for (const m of doPodmiany.reverse()) {   // od najstarszych

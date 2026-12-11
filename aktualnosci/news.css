@@ -18,6 +18,13 @@ h2.pt,h1.pt{font-size:26px;margin:0 0 12px;letter-spacing:normal}
 /* (8.12) kategoria „Newsy” – pomarańcz z logo; na jasnym tle ciemniejszy */
 .c-plotka{color:#a16207}:root[data-theme="dark"] .c-plotka,:root.hw .c-plotka,:root.jes .c-plotka,:root.swi .c-plotka{color:#facc15}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-plotka{color:#facc15}}
 .c-newsy{color:#c2410c}:root[data-theme="dark"] .c-newsy,:root.hw .c-newsy,:root.jes .c-newsy,:root.swi .c-newsy{color:#f88818}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-newsy{color:#f88818}}
+/* (11.12) nowe kategorie: Zapowiedź, Zwiastun, Wydarzenie, Za darmo */
+.c-zapow{color:#a21caf}.c-zwiast{color:#0e7490}.c-wydarz{color:#be123c}.c-darmo{color:#4d7c0f}
+:root[data-theme="dark"] .c-zapow,:root.hw .c-zapow,:root.jes .c-zapow,:root.swi .c-zapow{color:#e879f9}
+:root[data-theme="dark"] .c-zwiast,:root.hw .c-zwiast,:root.jes .c-zwiast,:root.swi .c-zwiast{color:#22d3ee}
+:root[data-theme="dark"] .c-wydarz,:root.hw .c-wydarz,:root.jes .c-wydarz,:root.swi .c-wydarz{color:#fb7185}
+:root[data-theme="dark"] .c-darmo,:root.hw .c-darmo,:root.jes .c-darmo,:root.swi .c-darmo{color:#a3e635}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-zapow{color:#e879f9}:root:not([data-theme="light"]) .c-zwiast{color:#22d3ee}:root:not([data-theme="light"]) .c-wydarz{color:#fb7185}:root:not([data-theme="light"]) .c-darmo{color:#a3e635}}
 .d{color:var(--muted);font-size:13px}
 .hero{display:grid;grid-template-columns:290px 1fr;gap:18px;border:1px solid var(--accent);border-radius:14px;padding:16px;margin-bottom:8px;background:var(--bg)}
 .cov{background:linear-gradient(135deg,#3a2a3f,#5a3320);border-radius:10px;display:grid;place-items:center;font-weight:800;color:#ffffff66;font-size:44px;overflow:hidden;min-height:130px}

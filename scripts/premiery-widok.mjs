@@ -58,5 +58,5 @@ export function premieryHtml(dir,katalogPlik){
       h+=link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small></span><span class="prpl">'+plb(g.pl)+naszaPl(g)+'</span>'+hp(g),"prw p-"+(PLB[g.pl]?PLB[g.pl][0]:"nie"))}
     prAll='<div class="akv h" data-v="1" data-c="Premiery" data-t=""><h2 class="akvt"><i class=ik-cal></i> Kalendarz premier <small>z informacją, czy gra wyjdzie po polsku</small></h2><div class="prtabs" role="group" aria-label="Pokaż"><button type="button" class="chip on" data-pf="">Wszystkie</button><button type="button" class="chip" data-pf="pl">Po polsku</button><button type="button" class="chip" data-pf="brak">Bez polskiego</button></div>'+h+IGDB+'</div>'}
   const chips=(prem.length?'<button type="button" class="chip chv" data-c="Premiery"><i class=ik-cal></i> Premiery</button>':'')+(zw.length?'<button type="button" class="chip chv" data-c="Zwiastuny"><i class=ik-film></i> Zwiastuny</button>':'');
-  return {aside,mini,widoki:prAll+zwAll,chips};
+  return {aside,mini,widoki:prAll+zwAll,chips,jestPr:!!prAll,jestZw:!!zwAll};
 }

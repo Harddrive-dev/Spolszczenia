@@ -309,11 +309,41 @@ function initList(){
     // (10.12) wyróżniony (złota ramka) ma być najnowszy wpis – jak po F5: stary „hero” staje się zwykłym wpisem, pierwszy dopisany dostaje „hero”
     var nw1=przed?przed.nextElementSibling:pierwszy.parentNode.firstElementChild;if(pierwszy.classList.contains("hero")&&nw1&&nw1!==pierwszy&&nw1.classList.contains("it")){pierwszy.classList.remove("hero");pierwszy.classList.add("it");nw1.classList.remove("it");nw1.classList.add("hero")}
     apply();if(window.UL&&UL.maluj)UL.maluj()}).catch(function(){});
-  chips=document.querySelectorAll(".chips button.chip"); // (9.12) na stronach 2, 3… „Premiery” / „Zwiastuny” to zwykłe linki do /aktualnosci/#…
-  function wybierz(c){cat=c.getAttribute("data-c")||"";chips.forEach(function(x){x.classList.toggle("on",x===c)});apply();document.documentElement.removeAttribute("data-akv")} // (6.12) znacznik z pierwszej klatki niepotrzebny – dalej rządzi apply()
-  chips.forEach(function(c){c.onclick=function(){wybierz(c);var h=cat==="Premiery"?"#premiery":cat==="Zwiastuny"?"#zwiastuny":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+h)}});
-  // (6.12) #premiery / #zwiastuny – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”)
-  function zHash(){var h=location.hash,c=h==="#premiery"?'.chip[data-c="Premiery"]':h==="#zwiastuny"?'.chip[data-c="Zwiastuny"]':null,el=c&&document.querySelector(c);if(el){wybierz(el);var p=document.querySelector(".chips");if(zHash.o!==undefined&&h!==zHash.o)window.scrollTo(0,0)}else document.documentElement.removeAttribute("data-akv");zHash.o=h} // (6.12) #premiery / #zwiastuny: strona zawsze od góry – przy wejściu z adresu bez przewijania, po kliknięciu „Pełny kalendarz premier →” / „Wszystkie zwiastuny →” na samą górę (cały pasek widoczny; prośba właściciela)
+  // (11.12) nowy pasek: widoki (.akseg [data-w]: "" = Wiadomości, Premiery, Zwiastuny = wideo) + zakładki kategorii i menu „Więcej” (.akbar [data-c]).
+  // Jedna zmienna „cat” jak wcześniej: widok albo kategoria. Adres: #premiery, #zwiastuny, #<kategoria> (np. #zapowiedz, #za-darmo).
+  var SEG=[].slice.call(document.querySelectorAll(".akseg button[data-w]")),TABS=[].slice.call(document.querySelectorAll(".akbar [data-c]")),MORE=document.querySelector(".akmore"),POP=$("akpop"),TB=document.querySelector(".aktabs");
+  function jestWidok(c){return c==="Premiery"||c==="Zwiastuny"}
+  function stan(){var w=jestWidok(cat),wm=null;
+    SEG.forEach(function(b){var o=b.getAttribute("data-w")===(w?cat:"");if(b.classList.contains("on")!==o)b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+    TABS.forEach(function(b){var o=!w&&b.getAttribute("data-c")===cat;if(b.classList.contains("on")!==o)b.classList.toggle("on",o);if(b.classList.contains("akt"))b.setAttribute("aria-pressed",o);if(o&&b.classList.contains("akpi"))wm=b});
+    if(MORE){var kl="akt akmore"+(MORE.classList.contains("otw")?" otw":"")+(wm?" on "+((wm.className.match(/c-[a-z]+/)||[""])[0]):""),t=wm?wm.getAttribute("data-l"):"Więcej";if(MORE.className!==kl)MORE.className=kl;if(MORE.firstChild.textContent!==t)MORE.firstChild.textContent=t}
+    if(TB&&TB.classList.contains("h")!==w)TB.classList.toggle("h",w)}
+  function wybierz(c,anim){var go=function(){cat=c;stan();apply()},d=document.documentElement;
+    if(anim&&document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.startViewTransition(go);else go();
+    d.removeAttribute("data-akv");d.removeAttribute("data-akk");var st=$("akkst");if(st)st.remove()} // (6.12) znaczniki z pierwszej klatki niepotrzebne – dalej rządzi apply()
+  function hashDla(c){if(c==="Premiery")return "#premiery";if(c==="Zwiastuny")return "#zwiastuny";var h="";TABS.forEach(function(b){if(c&&b.getAttribute("data-c")===c)h="#"+b.getAttribute("data-k")});return h}
+  function zamknijMenu(){if(!POP)return;if(POP.hidePopover){try{POP.hidePopover()}catch(e){}}POP.classList.remove("open");if(MORE){MORE.classList.remove("otw");MORE.setAttribute("aria-expanded","false")}}
+  function klik(c){wybierz(c,true);zamknijMenu();var h=hashDla(c);if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);zHash.o=h}
+  SEG.forEach(function(b){b.addEventListener("click",function(){klik(b.getAttribute("data-w")||"")})});
+  TABS.forEach(function(b){b.addEventListener("click",function(){klik(b.getAttribute("data-c")||"");if(b.classList.contains("akt")&&b.scrollIntoView&&TB&&TB.scrollWidth>TB.clientWidth)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})})});
+  // (11.12) telefon: przyklejone zostają tylko zakładki – pasek wysuwa się w górę o wysokość przełączników i szukajki
+  (function(){var N=document.querySelector(".akbar");if(!N||!TB)return;var ost="";var lic=function(){var v=-TB.offsetTop+"px";if(v!==ost){ost=v;N.style.setProperty("--akst",v)}};lic();if(window.ResizeObserver)new ResizeObserver(lic).observe(N);else addEventListener("resize",lic)})();
+  // menu „Więcej”: wbudowany popover przeglądarki (Esc / klik obok zamyka); starsze przeglądarki – zwykłe pokaż/ukryj
+  if(MORE&&POP){var natyw=typeof POP.showPopover==="function";
+    var poz=function(){if(!MORE.classList.contains("otw"))return;if(window.matchMedia&&matchMedia("(max-width:640px)").matches){POP.style.left=POP.style.top="";return}
+      var r=MORE.getBoundingClientRect(),w=POP.offsetWidth;POP.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";POP.style.top=(r.bottom+6)+"px"};
+    var ustaw=function(o){MORE.classList.toggle("otw",o);MORE.setAttribute("aria-expanded",o);if(o)poz()};
+    if(natyw)POP.addEventListener("toggle",function(e){ustaw(e.newState==="open")});
+    else{MORE.removeAttribute("popovertarget");MORE.addEventListener("click",function(e){e.stopPropagation();var o=!POP.classList.contains("open");POP.classList.toggle("open",o);ustaw(o)});
+      document.addEventListener("click",function(e){if(POP.classList.contains("open")&&!POP.contains(e.target)){POP.classList.remove("open");ustaw(false)}})}
+    addEventListener("scroll",poz,{passive:true});addEventListener("resize",poz)}
+  // #premiery / #zwiastuny / #<kategoria> – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”, link do kategorii z Discorda)
+  function zHash(){var h=location.hash.slice(1),c=null;
+    if(h==="premiery"||h==="zwiastuny"){var w=h==="premiery"?"Premiery":"Zwiastuny";if(SEG.some(function(b){return b.getAttribute("data-w")===w}))c=w}
+    else if(h)TABS.forEach(function(b){if(b.getAttribute("data-k")===h)c=b.getAttribute("data-c")});
+    if(c!==null){if(c!==cat||zHash.o===undefined)wybierz(c);if(jestWidok(c)&&zHash.o!==undefined&&location.hash!==zHash.o)window.scrollTo(0,0)} // (6.12) widoki: strona zawsze od góry (prośba właściciela)
+    else{if(zHash.o!==undefined&&cat&&!h)wybierz("");document.documentElement.removeAttribute("data-akv");document.documentElement.removeAttribute("data-akk");var st=$("akkst");if(st)st.remove()}
+    zHash.o=location.hash}
   zHash();addEventListener("hashchange",zHash);
   // (6.12) zwiastuny: po 24 na stronie, na dole numery stron (1 2 3 … jak w katalogu)
   (function(){var g=document.querySelector(".zwgrid");if(!g)return;var el=[].slice.call(g.children),N=24,ile=Math.ceil(el.length/N);if(ile<2){g.classList.add("zwok");return}

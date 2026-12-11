@@ -14,17 +14,13 @@ h2.pt,h1.pt{font-size:26px;margin:0 0 12px;letter-spacing:normal}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 13px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc);font-weight:700}
 .etag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;border:1px solid currentColor;vertical-align:middle}
-.c-premiera{color:var(--pur)}.c-nowe{color:var(--ok)}.c-akt{color:var(--blue)}.c-strona{color:var(--accent)}.c-ogl{color:var(--warn)}.c-pods{color:#2aa198}
-/* (8.12) kategoria „Newsy” – pomarańcz z logo; na jasnym tle ciemniejszy */
-.c-plotka{color:#a16207}:root[data-theme="dark"] .c-plotka,:root.hw .c-plotka,:root.jes .c-plotka,:root.swi .c-plotka{color:#facc15}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-plotka{color:#facc15}}
-.c-newsy{color:#c2410c}:root[data-theme="dark"] .c-newsy,:root.hw .c-newsy,:root.jes .c-newsy,:root.swi .c-newsy{color:#f88818}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-newsy{color:#f88818}}
-/* (11.12) nowe kategorie: Zapowiedź, Zwiastun, Wydarzenie, Za darmo */
-.c-zapow{color:#a21caf}.c-zwiast{color:#0e7490}.c-wydarz{color:#be123c}.c-darmo{color:#4d7c0f}
-:root[data-theme="dark"] .c-zapow,:root.hw .c-zapow,:root.jes .c-zapow,:root.swi .c-zapow{color:#e879f9}
-:root[data-theme="dark"] .c-zwiast,:root.hw .c-zwiast,:root.jes .c-zwiast,:root.swi .c-zwiast{color:#22d3ee}
-:root[data-theme="dark"] .c-wydarz,:root.hw .c-wydarz,:root.jes .c-wydarz,:root.swi .c-wydarz{color:#fb7185}
-:root[data-theme="dark"] .c-darmo,:root.hw .c-darmo,:root.jes .c-darmo,:root.swi .c-darmo{color:#a3e635}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-zapow{color:#e879f9}:root:not([data-theme="light"]) .c-zwiast{color:#22d3ee}:root:not([data-theme="light"]) .c-wydarz{color:#fb7185}:root:not([data-theme="light"]) .c-darmo{color:#a3e635}}
+/* kolory kategorii (etykiety przy wpisach, zakładki paska, strony gier). (11.12) kolor w zmiennej --kc – z niej korzysta kropka i podkreślenie zakładki */
+.c-premiera{--kc:var(--pur)}.c-nowe{--kc:var(--ok)}.c-akt{--kc:var(--blue)}.c-strona{--kc:var(--accent)}.c-ogl{--kc:var(--warn)}.c-pods{--kc:#2aa198}
+/* (8.12) Newsy – pomarańcz z logo, (9.12) Plotka – żółty, (11.12) Zapowiedź, Zwiastun, Wydarzenie, Za darmo; na jasnym tle ciemniejsze */
+.c-plotka{--kc:#a16207}.c-newsy{--kc:#c2410c}.c-zapow{--kc:#a21caf}.c-zwiast{--kc:#0e7490}.c-wydarz{--kc:#be123c}.c-darmo{--kc:#4d7c0f}
+:root[data-theme="dark"] .c-plotka,:root.hw .c-plotka,:root.jes .c-plotka,:root.swi .c-plotka{--kc:#facc15}:root[data-theme="dark"] .c-newsy,:root.hw .c-newsy,:root.jes .c-newsy,:root.swi .c-newsy{--kc:#f88818}:root[data-theme="dark"] .c-zapow,:root.hw .c-zapow,:root.jes .c-zapow,:root.swi .c-zapow{--kc:#e879f9}:root[data-theme="dark"] .c-zwiast,:root.hw .c-zwiast,:root.jes .c-zwiast,:root.swi .c-zwiast{--kc:#22d3ee}:root[data-theme="dark"] .c-wydarz,:root.hw .c-wydarz,:root.jes .c-wydarz,:root.swi .c-wydarz{--kc:#fb7185}:root[data-theme="dark"] .c-darmo,:root.hw .c-darmo,:root.jes .c-darmo,:root.swi .c-darmo{--kc:#a3e635}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-plotka{--kc:#facc15}:root:not([data-theme="light"]) .c-newsy{--kc:#f88818}:root:not([data-theme="light"]) .c-zapow{--kc:#e879f9}:root:not([data-theme="light"]) .c-zwiast{--kc:#22d3ee}:root:not([data-theme="light"]) .c-wydarz{--kc:#fb7185}:root:not([data-theme="light"]) .c-darmo{--kc:#a3e635}}
+.c-premiera,.c-nowe,.c-akt,.c-strona,.c-ogl,.c-pods,.c-plotka,.c-newsy,.c-zapow,.c-zwiast,.c-wydarz,.c-darmo{color:var(--kc)}
 .d{color:var(--muted);font-size:13px}
 .hero{display:grid;grid-template-columns:290px 1fr;gap:18px;border:1px solid var(--accent);border-radius:14px;padding:16px;margin-bottom:8px;background:var(--bg)}
 .cov{background:linear-gradient(135deg,#3a2a3f,#5a3320);border-radius:10px;display:grid;place-items:center;font-weight:800;color:#ffffff66;font-size:44px;overflow:hidden;min-height:130px}
@@ -510,3 +506,49 @@ html[data-akv="premiery"] .akv[data-c="Premiery"],html[data-akv="zwiastuny"] .ak
 .akpg.h{display:none}
 .ptn{color:var(--muted);font-weight:600;font-size:.62em;white-space:nowrap}
 a.chip{text-decoration:none;display:inline-flex;align-items:center}
+/* (11.12) pasek Aktualności jak w dużych serwisach: widok (Wiadomości / Kalendarz premier / Wideo) + szukajka, zakładki kategorii, menu „Więcej” (popover) */
+.akbar{position:sticky;top:0;z-index:30;margin:0 -22px 16px;padding:12px 22px 0;background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid var(--line)}
+.akr1{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.akseg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.akseg button,.akseg a{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.akseg button:hover,.akseg a:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.akseg .on,.akseg .on:hover{background:var(--accent);color:var(--onacc);box-shadow:0 2px 10px color-mix(in srgb,var(--accent) 35%,transparent)}
+.akseg .kr{display:none}
+.aks{flex:1;min-width:200px;position:relative;display:block}
+.aks svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.aks input{width:100%;box-sizing:border-box;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:15px;padding:0 16px 0 40px;transition:border-color .2s,box-shadow .2s}
+.aks input:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.aks input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.aktabs{display:flex;align-items:stretch;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.aktabs::-webkit-scrollbar{display:none}
+.aktabs.h,html[data-akv] .aktabs{display:none}
+.akbar .akt{scroll-snap-align:start;flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);padding:11px 9px 12px;cursor:pointer;position:relative;border-radius:8px 8px 0 0;white-space:nowrap;transition:color .2s,background .2s}
+.akbar .akt::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--kc,var(--accent));transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.akbar .akt:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.akbar .akt:hover::after{transform:scaleX(.35)}
+.akbar .akt.on{color:var(--text)}.akbar .akt.on::after{transform:scaleX(1)}
+.akt i{width:8px;height:8px;border-radius:50%;background:var(--kc);flex:none}
+.aksep{flex:none;width:1px;margin:10px 6px;background:var(--line)}
+.akmore .chv{width:14px;height:14px;transition:transform .2s}.akmore.otw .chv{transform:rotate(180deg)}.akmore.otw{color:var(--text)}
+.akpop{display:none;position:fixed;inset:auto;margin:0;padding:6px;min-width:260px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 18px 50px #0006;z-index:1000}
+.akpop:popover-open{display:block}
+.akpop.open{display:block}
+.akpop b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 12px 4px}
+.akpop .akpi{display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;font:inherit;font-size:14.5px;color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer;text-align:left;transition:background .15s}
+.akpop .akpi:hover,.akpop .akpi.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.akpop .akpi i{width:9px;height:9px;border-radius:50%;background:var(--kc);flex:none}
+.akpop .akpi span{flex:1}.akpop .akpi.on span{font-weight:700}
+.akpop .akpi em{font-style:normal;font-size:12px;color:var(--muted)}
+.akpop::backdrop{background:transparent}
+@media (max-width:640px){
+ .akbar{margin:0 -14px 14px;padding:10px 14px 0;top:var(--akst,-116px)} /* na telefonie przy przewijaniu zostają same zakładki (news.js liczy --akst) */
+ .akr1{gap:10px}.akseg{width:100%;box-sizing:border-box}.akseg button,.akseg a{flex:1;justify-content:center;padding:8px 6px;font-size:13px}
+ .akseg .dl{display:none}.akseg .kr{display:inline}.aks{min-width:0;flex-basis:100%}
+ .aktabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}
+ .akbar .akt{font-size:14px;padding:10px 9px 11px}
+ .akpop{left:0!important;right:0;bottom:0;top:auto!important;width:auto;min-width:0;border-radius:20px 20px 0 0;padding:8px 10px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0008}
+ .akpop::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 6px}
+ .akpop .akpi{padding:12px}
+ .akpop::backdrop{background:#0006;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+}
+@media (prefers-reduced-motion:reduce){.akbar .akt::after,.akmore .chv{transition:none}}

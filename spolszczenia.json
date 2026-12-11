@@ -28765,5 +28765,25 @@
       "kto": "Harddrive",
       "dzien": "2026-12-10"
     }
+  },
+  {
+    "game": "Final Fantasy VIII Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Ogród Balamb",
+    "link": "https://balamb.pl/down/FFVIIIRPL_Steam_v1.0_balamb.7z",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-viii-remastered-fca074c8.webp",
+    "opis": "Final Fantasy VIII Remastered to odświeżona wersja kultowej, turowej gry jRPG z 1999 roku, stworzona i wydana przez firmę Square Enix we wrześniu 2019 roku (we współpracy ze studiem Dotemu odpowiedzialnym za przygotowanie portu). Produkcja przenosi klasyczną odsłonę z pierwszego PlayStation na współczesne platformy, oferując odświeżoną oprawę graficzną modeli postaci oraz szereg ułatwień dla współczesnych graczy.",
+    "steam": 1026680,
+    "upd": "2026-12-11",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-11"
+    }
   }
 ]

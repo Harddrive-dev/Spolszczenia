@@ -127,7 +127,8 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
  else if(!/ i (inni|in\.)$/.test(au)&&!au.includes(",")&&!GRUPA_RE.test(au))g.author=au+" i inni"}
 // (1.12) Linki autorów w „Informacje o spolszczeniu” przy wszystkich ich grach (także przyszłych) – prośba właściciela.
 // Klucz = nick autora małymi literami (szukany w polu Autor i w Twórcach). Link dokładamy tylko, gdy go jeszcze nie ma.
-const AUTOR_LINKI={"na100procent":[{t:"▶️ Kanał YouTube autora",u:"https://www.youtube.com/@Na100procent"}]};
+const AUTOR_LINKI={"na100procent":[{t:"▶️ Kanał YouTube autora",u:"https://www.youtube.com/@Na100procent"}],
+ "ogród balamb":[{t:"🔗 Strona autora",u:"https://balamb.pl/"}]};   // (11.12) strona Ogrodu Balamb przy wszystkich ich grach
 for(const g of list){const kto=[g.author,...(Array.isArray(g.tworcy)?g.tworcy:[])].join(" | ").toLowerCase();
  for(const [a,lk] of Object.entries(AUTOR_LINKI)){if(!kto.includes(a))continue;const L=Array.isArray(g.linki)?g.linki:[];for(const x of lk)if(!L.some(y=>y&&y.u===x.u)&&L.length<10)L.push(x);if(L.length)g.linki=L}}
 // (10.12, prośba właściciela) NES i Famicom to jedna konsola → jedna platforma „NES / Famicom” (stare nazwy: „Nintendo NES”, „NES”, „Famicom”, „NES/Famicom”).

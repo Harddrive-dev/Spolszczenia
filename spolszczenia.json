@@ -18681,9 +18681,10 @@
     "steam": 640820,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-13"
+      "dzien": "2026-12-11"
     },
-    "ukonczono": "2026-11-13"
+    "ukonczono": "2026-11-13",
+    "lore": "https://lorespeak.pl/games/pathfinder-kingmaker"
   },
   {
     "game": "Trials of Mana",

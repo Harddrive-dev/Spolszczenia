@@ -1,7 +1,9 @@
 name: Lektor do newsa (Gemini)
 # Nagrywa lektora głosem „Newsy GryPoPolsku 2” przez Gemini API (sekret GEMINI_API_KEY, saldo projektu „gameplay”).
 # Uruchamia Claude: gh api -X POST repos/Harddrive-dev/Spolszczenia/actions/workflows/lektor.yml/dispatches -f ref=main -f inputs[slug]=… -f inputs[tekst]=…
-# wgraj=true → MP3 do do-r2/aktualnosci/audio/ + wpis w aktualnosci-lektor.json (potem automat sync.yml wgrywa na CDN); zawsze też jako plik do pobrania (Artifacts).
+# wgraj=true (domyślnie, życzenie właściciela 11.12: lektor od razu na R2) → MP3 do do-r2/aktualnosci/audio/ + wpis w aktualnosci-lektor.json,
+# a na końcu ten automat sam uruchamia sync.yml, który wgrywa plik na CDN (R2). Zawsze też kopia w Artifacts (7 dni).
+# z_przebiegu=<numer przebiegu> → NIE nagrywa od nowa: bierze gotowe MP3 z Artifacts tamtego przebiegu (ten sam slug i wersja) i tylko wgrywa.
 on:
   workflow_dispatch:
     inputs:
@@ -19,8 +21,13 @@ on:
         description: "Wgraj na stronę (false = tylko plik do odsłuchu w Artifacts)"
         type: boolean
         default: true
+      z_przebiegu:
+        description: "Numer wcześniejszego przebiegu – wgraj jego gotowe MP3 zamiast nagrywać od nowa (puste = nagraj)"
+        required: false
+        default: ""
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: aktualizacja-katalogu
   cancel-in-progress: false
@@ -34,11 +41,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Gotowe MP3 z wcześniejszego przebiegu
+        if: inputs.z_przebiegu != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: lektor-${{ inputs.slug }}${{ inputs.wersja }}
+          run-id: ${{ inputs.z_przebiegu }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/gotowe
       - name: Narzędzia
         run: |
-          pip install -q google-genai
+          [ -n "${{ inputs.z_przebiegu }}" ] || pip install -q google-genai
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Nagranie (Gemini)
+        if: inputs.z_przebiegu == ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GLOS: voice_whu4um8101s4
@@ -48,6 +64,7 @@ jobs:
           printf '%s' "$TEKST" > /tmp/tekst.txt
           python3 scripts/lektor.py /tmp/tekst.txt /tmp/lektor.wav
       - name: MP3 (jak lektor-mp3.sh – cisza, loudnorm 2×, mono 64k)
+        if: inputs.z_przebiegu == ''
         env:
           SLUG: ${{ inputs.slug }}
           WERSJA: ${{ inputs.wersja }}
@@ -60,7 +77,18 @@ jobs:
           ffmpeg -nostdin -hide_banner -nostats -loglevel error -y -i "$in" -af "$trim,loudnorm=I=-17:TP=-2:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=44100,alimiter=limit=0.75:attack=5:release=50:level=false" -ac 1 -c:a libmp3lame -compression_level 0 -b:a 64k "$out"
           czas=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")
           echo "Długość: $czas s"; echo "CZAS=$czas" >> $GITHUB_ENV; echo "PLIK=$out" >> $GITHUB_ENV
+      - name: MP3 z wcześniejszego przebiegu
+        if: inputs.z_przebiegu != ''
+        env:
+          SLUG: ${{ inputs.slug }}
+          WERSJA: ${{ inputs.wersja }}
+        run: |
+          case "$SLUG$WERSJA" in *[!a-z0-9-]*|'') echo "Zły slug"; exit 1;; esac
+          out="/tmp/$SLUG$WERSJA.mp3"; cp "/tmp/gotowe/$SLUG$WERSJA.mp3" "$out"
+          czas=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")
+          echo "Długość: $czas s"; echo "CZAS=$czas" >> $GITHUB_ENV; echo "PLIK=$out" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
+        if: inputs.z_przebiegu == ''
         with:
           name: lektor-${{ inputs.slug }}${{ inputs.wersja }}
           path: ${{ env.PLIK }}
@@ -82,3 +110,8 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add do-r2 aktualnosci-lektor.json && git commit -q -m "Lektor: $SLUG$WERSJA (Gemini)"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - name: Wysyłka na CDN (sync.yml)
+        if: inputs.wgraj
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/sync.yml/dispatches" -f ref=main

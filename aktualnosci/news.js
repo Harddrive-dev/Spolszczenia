@@ -331,13 +331,15 @@ function initList(){
   (function(){var N=document.querySelector(".akbar");if(!N||!TB)return;var ost="";var lic=function(){var v=-TB.offsetTop+"px";if(v!==ost){ost=v;N.style.setProperty("--akst",v)}};lic();if(window.ResizeObserver)new ResizeObserver(lic).observe(N);else addEventListener("resize",lic)})();
   // menu „Więcej”: wbudowany popover przeglądarki (Esc / klik obok zamyka); starsze przeglądarki – zwykłe pokaż/ukryj
   if(MORE&&POP){var natyw=typeof POP.showPopover==="function";
-    var poz=function(){if(!MORE.classList.contains("otw"))return;if(window.matchMedia&&matchMedia("(max-width:640px)").matches){POP.style.left=POP.style.top="";return}
-      var r=MORE.getBoundingClientRect(),w=POP.offsetWidth;POP.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";POP.style.top=(r.bottom+6)+"px"};
-    var ustaw=function(o){MORE.classList.toggle("otw",o);MORE.setAttribute("aria-expanded",o);if(o)poz()};
-    if(natyw)POP.addEventListener("toggle",function(e){ustaw(e.newState==="open")});
-    else{MORE.removeAttribute("popovertarget");MORE.addEventListener("click",function(e){e.stopPropagation();var o=!POP.classList.contains("open");POP.classList.toggle("open",o);ustaw(o)});
+    // (11.12) miejsce menu ustawiane PRZED pokazaniem (beforetoggle) – wcześniej przez 1 klatkę rysowało się w lewym górnym rogu (zgłoszenie właściciela)
+    var poz=function(){if(window.matchMedia&&matchMedia("(max-width:640px)").matches){POP.style.left=POP.style.top=POP.style.right="";return}
+      var r=MORE.getBoundingClientRect();POP.style.right="auto";POP.style.left=Math.max(8,Math.min(r.right,document.documentElement.clientWidth-8)-320)+"px";POP.style.top=(r.bottom+6)+"px"};
+    var ustaw=function(o){MORE.classList.toggle("otw",o);MORE.setAttribute("aria-expanded",o)};
+    if(natyw){POP.addEventListener("beforetoggle",function(e){if(e.newState==="open")poz()});POP.addEventListener("toggle",function(e){ustaw(e.newState==="open")})}
+    else{MORE.removeAttribute("popovertarget");MORE.addEventListener("click",function(e){e.stopPropagation();var o=!POP.classList.contains("open");if(o)poz();POP.classList.toggle("open",o);ustaw(o)});
       document.addEventListener("click",function(e){if(POP.classList.contains("open")&&!POP.contains(e.target)){POP.classList.remove("open");ustaw(false)}})}
-    addEventListener("scroll",poz,{passive:true});addEventListener("resize",poz)}
+    var pozO=function(){if(MORE.classList.contains("otw"))poz()};
+    addEventListener("scroll",pozO,{passive:true});addEventListener("resize",pozO)}
   // #premiery / #zwiastuny / #<kategoria> – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”, link do kategorii z Discorda)
   function zHash(){var h=location.hash.slice(1),c=null;
     if(h==="premiery"||h==="zwiastuny"){var w=h==="premiery"?"Premiery":"Zwiastuny";if(SEG.some(function(b){return b.getAttribute("data-w")===w}))c=w}

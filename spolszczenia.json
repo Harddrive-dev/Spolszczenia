@@ -12397,7 +12397,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/mafia-iii-edycja-ostateczna-b19dd3a8.webp",
     "genre": "Akcja",
     "opis": "Akcja w Nowym Bordeaux w 1968 roku. Lincoln Clay, weteran wojny w Wietnamie, wypowiada wojnę lokalnej mafii.",
-    "steam": 360430
+    "steam": 360430,
+    "lore": "https://lorespeak.pl/games/mafia-iii-edycja-ostateczna",
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-11"
+    }
   },
   {
     "game": "Assassin's Creed Unity",
@@ -28895,5 +28900,21 @@
       "kto": "Harddrive",
       "dzien": "2026-12-10"
     }
+  },
+  {
+    "game": "Professor Layton and the New World of Steam",
+    "platform": "PC, Nintendo Switch",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/professor_layton_and_the_new_world_of_steam",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/professor-layton-and-the-new-world-of-steam-63f02287.webp",
+    "opis": "Professor Layton and the New World of Steam (w Japonii znana jako Reiton-kyōju to Jōki no Shin Sekai) to przygodowa gra logiczna stworzona i wydana przez japońskie studio Level-5 10 grudnia 2026 roku (9 grudnia w zależności od strefy czasowej). Jest to ósma główna odsłona kultowej serii o brytyjskim dżentelmenie i archeologu Hershelu Laytonie — pierwsza od 2013 roku z samym Profesorem w roli głównej — a zarazem pierwsza część cyklu, która trafiła również na PC (Steam) oraz PlayStation 5.",
+    "steam": 3384600,
+    "upd": "2026-12-11"
   }
 ]

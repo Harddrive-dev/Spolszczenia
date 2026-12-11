@@ -4,6 +4,16 @@
 (function(){
   if(!document.getElementById("twtk-css")){var st=document.createElement("style");st.id="twtk-css";st.textContent='.twtk{display:flex;align-items:center;gap:10px;height:38px;margin:14px 0;padding:0 6px 0 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;font-size:14px}.main>.twtk{margin-inline:min(0px,calc(50% - min(624px,50vw - 24px)))}.twtk-l{flex:none;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}.twtk-l:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}.twtk-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}.twtk-t{display:flex;width:max-content;will-change:transform}.twtk-t>div{display:flex;align-items:center;white-space:nowrap}.twtk-t a{color:var(--text);text-decoration:none;padding:4px 6px;border-radius:8px;transition:color .15s}.twtk-t a:hover{color:var(--accent)}.twtk-t a b{font-weight:700}.twtk-t a span{color:var(--muted)}.twtk-t i{font-style:normal;color:var(--muted);padding:0 8px}.twtk-t.st{animation:none}.twtk-t.st a{color:var(--muted)}@media (prefers-reduced-motion:reduce){.twtk-v{overflow-x:auto}.twtk-t{animation:none}.twtk-t>div[aria-hidden]{display:none}}.inview .twtk{display:none}.inview .twtk{display:none}';document.head.appendChild(st)}
   if(!document.getElementById("twtk"))return;
+  // (11.12) poza Aktualnościami pasek pokazuje najnowsze newsy (plik /aktualnosci/najnowsze.json – bez bazy); w Aktualnościach zostaje Tawerna
+  var AK=!/^\/aktualnosci(\/|$)/.test(location.pathname);
+  if(AK){var bx=document.getElementById("twtk"),lb=bx.querySelector(".twtk-l"),tk=document.getElementById("twtkt"),os="";
+    bx.setAttribute("aria-label","Najnowsze w Aktualnościach");if(lb){lb.href="/aktualnosci/";lb.textContent="📰 Aktualności"}
+    var es=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    var kd=function(d){var a=new Date(new Date().toLocaleDateString("sv",{timeZone:"Europe/Warsaw"})),b=new Date(d),n=Math.round((a-b)/864e5);return n<=0?"dziś":n===1?"wczoraj":n+" dni"};
+    var mk=function(L){L=(L||[]).slice(0,8);var k=JSON.stringify(L.map(function(w){return w.s}));if(k===os&&tk.firstChild)return;os=k;if(!L.length){tk.className="twtk-t st";tk.innerHTML='<a href="/aktualnosci/">Najnowsze wieści ze świata gier – zajrzyj do Aktualności →</a>';return}
+      var h=L.map(function(w){return '<a href="/aktualnosci/'+encodeURIComponent(w.s)+'/"><b>'+es(w.c||"News")+'</b> '+es(String(w.t||"").slice(0,90))+' <span>· '+kd(w.d)+'</span></a>'}).join('<i>•</i>');
+      tk.className="twtk-t";tk.innerHTML='<div>'+h+'<i>•</i></div><div aria-hidden="true">'+h+'<i>•</i></div>';W=0;ruch()};
+  }
 
   var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",box=document.getElementById("twtk"),tr=document.getElementById("twtkt"),ost="";
   function e(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -27,16 +37,21 @@
   function ruch(){if(RM)return;T0=0;if(!RAF)RAF=requestAnimationFrame(krok)}
   document.addEventListener("visibilitychange",function(){T0=0});addEventListener("resize",function(){W=0});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){W=0});
-  var c=null;try{c=JSON.parse(localStorage.getItem("tw.tick"))}catch(x){}
-  if(c&&c.l)maluj(c.l);else tr.innerHTML='<a href="/tawerna/">&nbsp;</a>';
-  if(!c||Date.now()-(+c.t||0)>12e4){
+  if(AK){
+    var ca=null;try{ca=JSON.parse(localStorage.getItem("ak.tick"))}catch(x){}
+    if(ca&&ca.l)mk(ca.l);else tk.innerHTML='<a href="/aktualnosci/">&nbsp;</a>';
+    if(!ca||Date.now()-(+ca.t||0)>12e4)fetch("/aktualnosci/najnowsze.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){if(!Array.isArray(L))return;try{localStorage.setItem("ak.tick",JSON.stringify({t:Date.now(),l:L.slice(0,8)}))}catch(x){}mk(L)}).catch(function(){});
+  }
+  var c=null;if(!AK){try{c=JSON.parse(localStorage.getItem("tw.tick"))}catch(x){}
+  if(c&&c.l)maluj(c.l);else tr.innerHTML='<a href="/tawerna/">&nbsp;</a>';}
+  if(!AK&&(!c||Date.now()-(+c.t||0)>12e4)){
     fetch(U+"?select=id,tytul,author,created_at&order=created_at.desc&limit=8&created_at=gt."+encodeURIComponent(new Date(Date.now()-7*864e5).toISOString()),{headers:{apikey:K,Authorization:"Bearer "+K}})
       .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){if(!Array.isArray(L))return;try{localStorage.setItem("tw.tick",JSON.stringify({t:Date.now(),l:L}))}catch(x){}maluj(L)}).catch(function(){})}
   // (5.12) liczenie na Pulpicie (funkcja „zdarzenie”): tw_pok – pasek widziany (raz na przeglądarkę na dobę), tw_klik – klik w wpis albo „🍺 Tawerna” na pasku
   function zd(n,keep){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1")return;
     fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:n})}).catch(function(){})}catch(x){}}
-  try{var dz=new Date().toLocaleDateString("sv",{timeZone:"Europe/Warsaw"});if(localStorage.getItem("tw.pok")!==dz){localStorage.setItem("tw.pok",dz);setTimeout(function(){zd("tw_pok")},1500)}}catch(x){}
-  box.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("a"))zd("tw_klik",true)});
+  try{var dz=new Date().toLocaleDateString("sv",{timeZone:"Europe/Warsaw"});if(localStorage.getItem(AK?"ak.pok":"tw.pok")!==dz){localStorage.setItem(AK?"ak.pok":"tw.pok",dz);setTimeout(function(){zd(AK?"ak_pok":"tw_pok")},1500)}}catch(x){}
+  box.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("a"))zd(AK?"ak_klik":"tw_klik",true)});
   // telefon: dotknięcie zatrzymuje / wznawia przesuwanie (klik w wpis i tak go otwiera)
   box.addEventListener("touchstart",function(){box.classList.toggle("stop")},{passive:true});
 

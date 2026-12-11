@@ -68,11 +68,17 @@ const lekHtml=a=>!a||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z
   '<audio preload="none" src="'+esc(a.plik)+'"></audio></div>'+
   '<script>(function(){var b=document.getElementById("lek");if(!b)return;var au=b.querySelector("audio"),p=b.querySelector(".lek-p"),f=b.querySelector(".lek-f"),n=b.querySelector(".lek-n"),bar=b.querySelector(".lek-bar"),sb=b.querySelectorAll(".lek-s button"),v=1;'+
   'try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(e){}if(['+LEK_V.join(",")+'].indexOf(v)<0)v=1;'+
+  // (11.12) Pulpit: ile osób klika „Posłuchaj” (funkcja „zdarzenie”): lk_pok = otwarty wpis z lektorem, lk_klik = włączone nagranie, lk_kon = dosłuchane (naprawdę odsłuchane ≥ 80% nagrania – przewinięcie się nie liczy).
+  // Każde raz na wpis na przeglądarkę na dzień (pamięć `lek.z`), bez robotów i bez admina (gp.ja).
+  'var Z={p:"lk_pok",k:"lk_klik",e:"lk_kon"};function zd(c){try{var D=new Date().toLocaleDateString("sv"),z={};try{z=JSON.parse(localStorage.getItem("lek.z")||"{}")}catch(e){}if(!z||z.d!==D||!z.k)z={d:D,k:{}};'+
+  'var k=location.pathname,s=z.k[k]||"";if(s.indexOf(c)>=0)return;z.k[k]=s+c;localStorage.setItem("lek.z",JSON.stringify(z));'+
+  'if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1")return;'+
+  'fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",Authorization:"Bearer sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV","Content-Type":"application/json"},body:JSON.stringify({p_nazwa:Z[c]})}).catch(function(){})}catch(e){}}zd("p");'+
   'function zaz(){for(var i=0;i<sb.length;i++)sb[i].classList.toggle("on",parseFloat(sb[i].getAttribute("data-v"))===v)}zaz();'+
   'function t(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}'+
   'p.onclick=function(){if(au.paused){au.playbackRate=v;au.play()}else au.pause()};'+
-  'au.onplay=function(){b.classList.add("gra");au.playbackRate=v};au.onpause=au.onended=function(){b.classList.remove("gra")};'+
-  'au.ontimeupdate=function(){var d=au.duration||'+(a.czas||1)+';f.style.width=(au.currentTime/d*100)+"%";n.textContent=t(au.currentTime);bar.setAttribute("aria-valuenow",Math.floor(au.currentTime))};'+
+  'au.onplay=function(){b.classList.add("gra");au.playbackRate=v;zd("k")};au.onpause=function(){b.classList.remove("gra")};au.onended=function(){b.classList.remove("gra")};'+
+  'var gr=0,ost=0;au.ontimeupdate=function(){var d=au.duration||'+(a.czas||1)+',dt=au.currentTime-ost;ost=au.currentTime;if(dt>0&&dt<2)gr+=dt;if(gr>=d*.8)zd("e");f.style.width=(au.currentTime/d*100)+"%";n.textContent=t(au.currentTime);bar.setAttribute("aria-valuenow",Math.floor(au.currentTime))};'+
   'function idz(x){var r=bar.getBoundingClientRect(),d=au.duration||'+(a.czas||1)+';au.currentTime=Math.min(d,Math.max(0,(x-r.left)/r.width*d));if(au.paused){au.playbackRate=v;au.play()}}'+
   'bar.onclick=function(e){idz(e.clientX)};bar.onkeydown=function(e){if(e.key==="ArrowRight")au.currentTime+=5;else if(e.key==="ArrowLeft")au.currentTime-=5;else return;e.preventDefault()};'+
   'for(var i=0;i<sb.length;i++)sb[i].onclick=function(){v=parseFloat(this.getAttribute("data-v"));au.playbackRate=v;zaz();try{localStorage.setItem("lek.v",String(v))}catch(e){}}})()</script>';

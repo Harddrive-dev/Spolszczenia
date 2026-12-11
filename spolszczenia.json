@@ -136,6 +136,28 @@
     ]
   },
   {
+    "game": "Final Fantasy X",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-x-30d73930.webp",
+    "platform": "Sony PS2",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Ogród Balamb",
+    "link": "https://balamb.pl/projekty/final-fantasy-x-pl/",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "opis": "Tidus trafia do świata Spira i dołącza do pielgrzymki Yuny, która ma pokonać potwora zwanego Sin. Pierwsza część serii z w pełni trójwymiarowym światem.",
+    "id": "final-fantasy-x-ps2",
+    "osobna": true,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
+  },
+  {
     "game": "Final Fantasy XIII",
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-xiii-6da2dbd4.webp",
     "platform": "PC Steam",
@@ -149,6 +171,28 @@
     "genre": "RPG",
     "opis": "Lightning i grupa uciekinierów zostają naznaczeni przez bogów i muszą walczyć z systemem, który ma ich zniszczyć. Szybkie walki oparte są na zmianie ról postaci.",
     "steam": 292120,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
+  },
+  {
+    "game": "Final Fantasy XIII",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-xiii-6da2dbd4.webp",
+    "platform": "Sony PS3",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.1",
+    "author": "Ogród Balamb",
+    "link": "https://balamb.pl/projekty/final-fantasy-xiii-pl/",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "opis": "Lightning i grupa uciekinierów zostają naznaczeni przez bogów i muszą walczyć z systemem, który ma ich zniszczyć. Szybkie walki oparte są na zmianie ról postaci.",
+    "id": "final-fantasy-xiii-ps3",
+    "osobna": true,
     "linki": [
       {
         "t": "🔗 Strona autora",

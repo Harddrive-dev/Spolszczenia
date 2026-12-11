@@ -5,6 +5,7 @@
 // DRY=1 – nic nie wysyła, tylko wypisuje, co by wysłało.
 import fs from "node:fs";
 import { execSync } from "node:child_process";
+import { karta } from "./discord-karta.mjs";
 
 const SITE = "https://grypopolsku.pl";
 const HOOK = process.env.DISCORD_WEBHOOK || "";               // kanał z katalogiem (#nowe-spolszczenia)
@@ -24,7 +25,7 @@ const recent = d => d === today || d === yesterday;
 const onlyZap = g => g.status === "Zapowiedź" && !(g.spolszczenia || []).some(x => x && x.status && x.status !== "Zapowiedź");
 const authors = g => [g.author, ...(g.spolszczenia || []).map(x => x && x.author)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
 const kind = g => (g.pl === "of" ? "Oficjalna PL" : g.type || "Napisy");
-const COLORS = { nowa: 0x4fcf8a, sp: 0x4fcf8a, dub: 0xe8905f, aktualizacja: 0x4fb3ff, wpis: 0xb57cff, test: 0xe8905f };
+const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, aktualizacja: 0x4fb3ff, wpis: 0xb57cff, test: 0xe8905f };
 
 function gameEmbed(g, typ, extra) {
   const fields = [];
@@ -45,6 +46,8 @@ function gameEmbed(g, typ, extra) {
   if (extra) e.description = extra;
   const t = img(g.img);
   if (t) e.thumbnail = { url: t };
+  // duża karta w stylu strony (discord-karta.mjs) – rysowana dopiero przy wysyłce; gdy się nie uda, zostają pola i mała okładka
+  e._karta = () => karta(g, typ, { okladka: t, pola: fields });
   return e;
 }
 
@@ -111,11 +114,33 @@ async function publish(ch, id) {
 }
 
 async function send(embeds, content, hook = HOOK) {
+  // karty: każda jako załącznik (attachment://kartaN.png) w obrazku ramki – bez wgrywania gdziekolwiek
+  const files = [];
+  const gotowe = [];
+  for (const [i, e] of embeds.entries()) {
+    const { _karta, ...r } = e;
+    const b = _karta ? await _karta() : null;
+    if (b) { const n = `karta${i}.png`; files.push([n, b]); r.image = { url: "attachment://" + n }; delete r.fields; delete r.thumbnail; }
+    gotowe.push(r);
+  }
+  embeds = gotowe;
   const body = { username: "GryPoPolsku.pl", avatar_url: SITE + "/icon-192.png", embeds, allowed_mentions: { parse: [] } };
   if (content) body.content = content;
-  if (DRY || !hook) { console.log(JSON.stringify(body, null, 1)); return; }
+  if (files.length) body.attachments = files.map(([n], i) => ({ id: i, filename: n }));
+  if (DRY || !hook) {
+    console.log(JSON.stringify(body, null, 1));
+    if (process.env.KARTY_DIR) for (const [n, b] of files) fs.writeFileSync(`${process.env.KARTY_DIR}/${Date.now()}-${n}`, b);
+    return;
+  }
+  const req = () => {
+    if (!files.length) return { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+    const fd = new FormData();
+    fd.append("payload_json", JSON.stringify(body));
+    files.forEach(([n, b], i) => fd.append(`files[${i}]`, new Blob([b], { type: "image/png" }), n));
+    return { method: "POST", body: fd };
+  };
   for (let i = 0; i < 3; i++) {
-    const r = await fetch(hook + (hook.includes("?") ? "&" : "?") + "wait=true", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(hook + (hook.includes("?") ? "&" : "?") + "wait=true", req());
     if (r.status === 429) { const j = await r.json().catch(() => ({})); await new Promise(z => setTimeout(z, ((j.retry_after || 2) + 0.5) * 1000)); continue; }
     if (!r.ok) { console.log("Discord:", r.status, (await r.text()).slice(0, 200)); return; }
     const msg = await r.json().catch(() => null);

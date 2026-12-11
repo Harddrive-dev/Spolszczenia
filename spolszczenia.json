@@ -33,7 +33,13 @@
       "kto": "Harddrive",
       "dzien": "2026-11-02"
     },
-    "ukonczono": "2026-11-02"
+    "ukonczono": "2026-11-02",
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Silver Pines",
@@ -79,7 +85,13 @@
     "link": "https://balamb.pl/projekty/final-fantasy-viii-pl/",
     "genre": "RPG",
     "opis": "Squall, uczeń akademii Garden i przyszły najemnik SeeD, trafia w sam środek wojny czarownic. Gra słynie z systemu Junction i karcianki Triple Triad.",
-    "steam": 39150
+    "steam": 39150,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Final Fantasy IX",
@@ -94,7 +106,13 @@
     "link": "https://balamb.pl/projekty/final-fantasy-ix-pl/",
     "genre": "RPG",
     "opis": "Powrót serii do baśniowej fantasy. Złodziej Zidane i księżniczka Garnet wyruszają w podróż po świecie pełnym zamków, statków powietrznych i tajemnic.",
-    "steam": 377840
+    "steam": 377840,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Final Fantasy X",
@@ -109,7 +127,13 @@
     "link": "https://balamb.pl/projekty/final-fantasy-x-pl/",
     "genre": "RPG",
     "opis": "Tidus trafia do świata Spira i dołącza do pielgrzymki Yuny, która ma pokonać potwora zwanego Sin. Pierwsza część serii z w pełni trójwymiarowym światem.",
-    "steam": 359870
+    "steam": 359870,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Final Fantasy XIII",
@@ -124,7 +148,13 @@
     "link": "https://balamb.pl/projekty/final-fantasy-xiii-pl/",
     "genre": "RPG",
     "opis": "Lightning i grupa uciekinierów zostają naznaczeni przez bogów i muszą walczyć z systemem, który ma ich zniszczyć. Szybkie walki oparte są na zmianie ról postaci.",
-    "steam": 292120
+    "steam": 292120,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Final Fantasy XIII-2",
@@ -139,7 +169,13 @@
     "link": "https://balamb.pl/projekty/final-fantasy-xiii-2-pl/",
     "genre": "RPG",
     "opis": "Serah i podróżnik Noel przemierzają epoki, by naprawić rozdarty czas. Do składu drużyny można zwerbować oswojone potwory.",
-    "steam": 292140
+    "steam": 292140,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Final Fantasy XV",
@@ -154,7 +190,13 @@
     "link": "https://balamb.pl/projekty/final-fantasy-xv-pl/",
     "genre": "RPG",
     "opis": "Książę Noctis i trzej przyjaciele wyruszają w podróż samochodem przez rozległy świat. Walki toczą się w czasie rzeczywistym.",
-    "steam": 637650
+    "steam": 637650,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Crisis Core: Final Fantasy VII Reunion",
@@ -169,7 +211,13 @@
     "link": "https://balamb.pl/projekty/crisis-core-reunion-pl/",
     "genre": "RPG",
     "opis": "Odnowiona wersja gry opowiadającej o Zacku Fairze, żołnierzu SOLDIER, na kilka lat przed wydarzeniami z Final Fantasy VII.",
-    "steam": 1608070
+    "steam": 1608070,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Crisis Core: Final Fantasy VII Reunion",
@@ -185,7 +233,13 @@
     "genre": "RPG",
     "opis": "Odnowiona wersja gry opowiadającej o Zacku Fairze, żołnierzu SOLDIER, na kilka lat przed wydarzeniami z Final Fantasy VII.",
     "id": "crisis-core-final-fantasy-vii-reunion-switch",
-    "osobna": true
+    "osobna": true,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Final Fantasy VII Remake Intergrade",
@@ -201,7 +255,13 @@
     "genre": "RPG",
     "lore": "https://lorespeak.pl/games/final-fantasy-vii-remake-intergrade",
     "opis": "Odświeżona wersja pierwszej części remake'u Final Fantasy VII, rozgrywającej się w Midgar. W pakiecie jest też dodatkowy epizod z Yuffie.",
-    "steam": 1462040
+    "steam": 1462040,
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
   },
   {
     "game": "Kingdom Come: Deliverance",
@@ -28726,6 +28786,32 @@
     "upd": "2026-12-11"
   },
   {
+    "game": "Final Fantasy VIII Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Ogród Balamb",
+    "link": "https://balamb.pl/down/FFVIIIRPL_Steam_v1.0_balamb.7z",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-viii-remastered-fca074c8.webp",
+    "opis": "Final Fantasy VIII Remastered to odświeżona wersja kultowej, turowej gry jRPG z 1999 roku, stworzona i wydana przez firmę Square Enix we wrześniu 2019 roku (we współpracy ze studiem Dotemu odpowiedzialnym za przygotowanie portu). Produkcja przenosi klasyczną odsłonę z pierwszego PlayStation na współczesne platformy, oferując odświeżoną oprawę graficzną modeli postaci oraz szereg ułatwień dla współczesnych graczy.",
+    "steam": 1026680,
+    "upd": "2026-12-11",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-11"
+    },
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://balamb.pl/"
+      }
+    ]
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28764,26 +28850,6 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-10"
-    }
-  },
-  {
-    "game": "Final Fantasy VIII Remastered",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "Ogród Balamb",
-    "link": "https://balamb.pl/down/FFVIIIRPL_Steam_v1.0_balamb.7z",
-    "genre": "RPG",
-    "dodano": "2026-12-11",
-    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-viii-remastered-fca074c8.webp",
-    "opis": "Final Fantasy VIII Remastered to odświeżona wersja kultowej, turowej gry jRPG z 1999 roku, stworzona i wydana przez firmę Square Enix we wrześniu 2019 roku (we współpracy ze studiem Dotemu odpowiedzialnym za przygotowanie portu). Produkcja przenosi klasyczną odsłonę z pierwszego PlayStation na współczesne platformy, oferując odświeżoną oprawę graficzną modeli postaci oraz szereg ułatwień dla współczesnych graczy.",
-    "steam": 1026680,
-    "upd": "2026-12-11",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-11"
     }
   }
 ]

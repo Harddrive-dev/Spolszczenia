@@ -318,7 +318,8 @@ function initList(){
     TABS.forEach(function(b){var o=!w&&b.getAttribute("data-c")===cat;if(b.classList.contains("on")!==o)b.classList.toggle("on",o);if(b.classList.contains("akt"))b.setAttribute("aria-pressed",o);if(o&&b.classList.contains("akpi"))wm=b});
     if(MORE){var kl="akt akmore"+(MORE.classList.contains("otw")?" otw":"")+(wm?" on "+((wm.className.match(/c-[a-z]+/)||[""])[0]):""),t=wm?wm.getAttribute("data-l"):"Więcej";if(MORE.className!==kl)MORE.className=kl;if(MORE.firstChild.textContent!==t)MORE.firstChild.textContent=t}
     if(TB&&TB.classList.contains("h")!==w)TB.classList.toggle("h",w)}
-  function wybierz(c,anim){var go=function(){cat=c;stan();apply()},d=document.documentElement;
+  function wybierz(c,anim){var zr=false,go=function(){if(zr)return;zr=true;cat=c;stan();apply()},d=document.documentElement; // (11.12) zapas: gdy przeglądarka wstrzyma klatki (karta w tle), filtr i tak działa po 250 ms
+    if(anim)setTimeout(go,250);
     if(anim&&document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.startViewTransition(go);else go();
     d.removeAttribute("data-akv");d.removeAttribute("data-akk");var st=$("akkst");if(st)st.remove()} // (6.12) znaczniki z pierwszej klatki niepotrzebne – dalej rządzi apply()
   function hashDla(c){if(c==="Premiery")return "#premiery";if(c==="Zwiastuny")return "#zwiastuny";var h="";TABS.forEach(function(b){if(c&&b.getAttribute("data-c")===c)h="#"+b.getAttribute("data-k")});return h}

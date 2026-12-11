@@ -42,10 +42,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "v0.942",
-    "author": ".niux",
+    "ver": "—",
+    "author": "Promptowy",
     "upd": "2026-12-09",
-    "link": "https://bazarowespolszczenia.pl/gra/silver_pines",
+    "link": "https://promptowy.com/silver-pines/?v=3",
     "genre": "Horror",
     "spolszczenia": [
       {
@@ -62,8 +62,8 @@
     "steam": 2333000,
     "opis": "Silver Pines to survival horror w stylu metroidvanii, osadzony w amerykańskim miasteczku. Prywatny detektyw Red Walker przyjeżdża do odludnego Silver Pines, aby odnaleźć zaginionego muzyka Eddiego Velveta. Śledztwo odsłania mroczną przeszłość miasteczka, a detektyw zaczyna doświadczać koszmarów. Trzeba rozwiązywać zagadki i rozważnie gospodarować skromnymi zasobami.",
     "zmiana": {
-      "kto": "AnonPL",
-      "dzien": "2026-12-09"
+      "kto": "Harddrive",
+      "dzien": "2026-12-11"
     }
   },
   {

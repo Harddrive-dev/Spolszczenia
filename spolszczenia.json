@@ -28909,6 +28909,22 @@
     "upd": "2026-12-11"
   },
   {
+    "game": "The Legend of Zelda – Remastered PL 1.0",
+    "platform": "NES / Famicom",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-zelda-remastered",
+    "yt": "https://www.youtube.com/watch?v=ntGq-d7gk90",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-zelda-remastered-pl-1-0-1223e041.webp",
+    "opis": "The Legend of Zelda – Remastered nie jest oficjalnym tytułem wydanym przez Nintendo, lecz nieoficjalnym, fanowskim pakietem odświeżającym (HD Pack) dla oryginalnej, pierwszej odsłony serii The Legend of Zelda z 1986 roku (NES). Projekt powstał w 2020 roku z myślą o emulatorze Mesen (obsługującym podmianę grafik i dźwięków w czasie rzeczywistym dla gier 8-bitowych) i zdobył ogromną popularność wśród miłośników retro.",
+    "upd": "2026-12-11"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28948,21 +28964,5 @@
       "kto": "Harddrive",
       "dzien": "2026-12-10"
     }
-  },
-  {
-    "game": "The Legend of Zelda – Remastered PL 1.0",
-    "platform": "NES / Famicom",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "TalesOfManiac",
-    "link": "https://talesofmaniac.pl/#projekt-zelda-remastered",
-    "yt": "https://www.youtube.com/watch?v=ntGq-d7gk90",
-    "genre": "RPG",
-    "dodano": "2026-12-11",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-zelda-remastered-pl-1-0-1223e041.webp",
-    "opis": "The Legend of Zelda – Remastered nie jest oficjalnym tytułem wydanym przez Nintendo, lecz nieoficjalnym, fanowskim pakietem odświeżającym (HD Pack) dla oryginalnej, pierwszej odsłony serii The Legend of Zelda z 1986 roku (NES). Projekt powstał w 2020 roku z myślą o emulatorze Mesen (obsługującym podmianę grafik i dźwięków w czasie rzeczywistym dla gier 8-bitowych) i zdobył ogromną popularność wśród miłośników retro.",
-    "upd": "2026-12-11"
   }
 ]

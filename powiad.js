@@ -68,6 +68,9 @@
     (a.pw||[]).forEach(function(x){if(x.typ!=="premiera"&&x.typ!=="mamy"&&x.typ!=="wersja")return;var t=new Date(x.created_at).getTime(),l=String(x.kom_id||"/");if(!/^\/[^\/]/.test(l)&&l!=="/")l="/";
       var tyt=x.typ==="premiera"?'📅 Dziś premiera: <b>'+esc(x.moj)+'</b>':x.typ==="mamy"?'🎉 <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"mamy spolszczenie")+'!':'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"nowa wersja spolszczenia");
       items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">'+tyt+(x.typ==="premiera"&&x.tresc?'<span class="hdq">'+esc(x.tresc)+'</span>':'')+'<span class="hdt">♥ Ulubione · '+ile(x.created_at)+'</span></span></a>'})});
+    // (11.12) przyjęte zgłoszenie (+10 pkt; powiad_sys typ „zgl”, kom_id = link do gry, moj = gra, avatar = okładka)
+    (a.pw||[]).forEach(function(x){if(x.typ!=="zgl")return;var t=new Date(x.created_at).getTime(),l=String(x.kom_id||"/");if(!/^\/[^\/]/.test(l)&&l!=="/")l="/";
+      items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">✅ <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"zgłoszenie przyjęte")+'<span class="hdt">📮 Zgłoszenia · '+ile(x.created_at)+'</span></span></a>'})});
     // ❤️ – kilka serduszek pod tym samym wpisem = jedno powiadomienie
     var g={};(a.serca||[]).forEach(function(x){var k=x.obiekt+x.obiekt_id,t=new Date(x.created_at).getTime(),o=g[k];if(o){o.n++;if(t>o.t){o.t=t;o.x=x}return}g[k]={t:t,n:1,x:x}});
     Object.keys(g).forEach(function(k){var o=g[k],x=o.x,ile2=o.n-1,inni=ile2===1?"inna osoba":(ile2%10>=2&&ile2%10<=4&&(ile2%100<10||ile2%100>=20)?"inne osoby":"innych osób");

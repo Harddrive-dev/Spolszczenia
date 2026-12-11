@@ -734,7 +734,7 @@ a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 
 .pfp{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.pfp:last-child{border:0}
 .pfp .pt{flex:none;min-width:52px;text-align:center;font-weight:800;border-radius:8px;padding:3px 6px;background:rgba(245,179,1,.14);color:#f5b301}.pfp .pt.up{background:var(--accent);color:#1f1513}
 .pfp small{margin-left:auto;color:var(--muted);white-space:nowrap}.pfp a{color:inherit;font-weight:700}
-.pfk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pfk div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.pfk b{display:block;font-size:20px;color:#f5b301}.pfk span{font-size:13.5px}.pfk small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pfk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.pfk div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.pfk b{display:block;font-size:20px;color:#f5b301}.pfk span{font-size:13.5px}.pfk small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .pfa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pfdz{display:block;margin-top:3px;font-style:normal;font-size:12.5px;color:var(--muted)}.pfdz .pfz{color:#f5b301;font-weight:800}
 .pfdz.ok{color:var(--text)}a.pfdz{text-decoration:none;transition:color .15s}a.pfdz:hover{color:var(--accent)}
@@ -1432,7 +1432,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=12" defer></script><script src="/ulub.js?v=4" defer></script>
+<script src="/powiad.js?v=13" defer></script><script src="/ulub.js?v=4" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -3258,11 +3258,13 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
   // punkty i awanse
   (h||[]).forEach(function(x){var przed=lvInfo(sum).lv;sum+=+x.pkt||0;var t=new Date(x.created_at).getTime(),g=gra(x.gra);
     if((x.typ==="like"||x.typ==="podbicie")&&x.wpis_id)g={t:g.t||"zobacz w Tawernie",h:"/tawerna/"+(+x.wpis_id)+"/"+(x.odp_id?"#odp-"+(+x.odp_id):"")};   // (3.12) ▲ i ❤️ prowadzą do wpisu w Tawernie, nie do opisu gry
-    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod "+(x.odp_id?"Twoją odpowiedzią":"Twoim wpisem"):x.typ==="podbicie"?"▲ Ktoś podbił "+(x.odp_id?"Twoją odpowiedź":"Twój wpis"):x.typ==="glos"?"Głos na grę tygodnia":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
+    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod "+(x.odp_id?"Twoją odpowiedzią":"Twoim wpisem"):x.typ==="podbicie"?"▲ Ktoś podbił "+(x.odp_id?"Twoją odpowiedź":"Twój wpis"):x.typ==="glos"?"Głos na grę tygodnia":x.typ==="zgloszenie"?"✅ Przyjęte zgłoszenie":x.typ==="rozwiazanie"?"✓ Rozwiązanie w Tawernie":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
     var po=lvInfo(sum).lv;if(po>przed)pk.push({t:t+1,h:item('Lv '+po,'pu','<b>Awans na '+po+' poziom!</b>',"","",t+1)})});
   // ❤️ (zgrupowane po komentarzu) i odpowiedzi
   // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12) → strona wpisu w Tawernie (od 3.12 też przy grach)
-  (pw||[]).forEach(function(x){if(x.typ==="premiera"||x.typ==="mamy"||x.typ==="wersja"){var tu=new Date(x.created_at).getTime(),lu=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lu))lu="/";   // (6.12) ulubione (powiad_sys)
+  (pw||[]).forEach(function(x){if(x.typ==="zgl"){var tg=new Date(x.created_at).getTime(),lg=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lg))lg="/";   // (11.12) przyjęte zgłoszenie (+10 pkt, powiad_sys)
+      km.push({t:tg,nw:!!(sn&&tg>sn),h:item("✅","pp",'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"zgłoszenie przyjęte"),"","📮 Zgłoszenia",tg,!!(sn&&tg>sn),lg)});return}
+    if(x.typ==="premiera"||x.typ==="mamy"||x.typ==="wersja"){var tu=new Date(x.created_at).getTime(),lu=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lu))lu="/";   // (6.12) ulubione (powiad_sys)
       km.push({t:tu,nw:!!(sn&&tu>sn),h:item(x.typ==="premiera"?"📅":x.typ==="mamy"?"🎉":"♥","pp",x.typ==="premiera"?'Dziś premiera: <b>'+esc(x.moj)+'</b>':x.typ==="mamy"?'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"mamy spolszczenie")+'!':'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"nowa wersja spolszczenia"),x.typ==="premiera"?(x.tresc||""):"","♥ Ulubione",tu,!!(sn&&tu>sn),lu)});return}
     if(x.typ==="zapr"||x.typ==="znaj"){var tz=new Date(x.created_at).getTime(),nz=!!(sn&&tz>sn),kid=String(x.kom_id||"").slice(1),lz=x.typ==="zapr"?PHASH+"/"+(me()?me().id:"")+"/znajomi":PHASH+"/"+kid;
       km.push({t:tz,nw:nz,h:item('<i class=ik-users></i>','po','<b>'+esc(x.kto||"Gracz")+'</b> '+(x.typ==="zapr"?"zaprasza Cię do znajomych":"przyjmuje Twoje zaproszenie do znajomych"),"",'<a class="pfbtn" href="'+esc(lz)+'">'+(x.typ==="zapr"?"Zobacz zaproszenie":"Profil")+'</a>',tz,nz,lz)});return}
@@ -3343,7 +3345,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez 
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3><i class=ik-bell></i> Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
   var st='<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3><div class="pfl"><span>Głosy na grę tygodnia</span><b>'+d.glosy+'</b></div><div class="pfl"><span>Ocenione spolszczenia</span><b>'+d.oceny+'</b></div><a class="pfl pfll" href="'+esc(pfUrl(d,"wpisy"))+'"><span>Wpisy i odpowiedzi</span><b>'+d.komentarze+' ›</b></a><div class="pfl"><span>Otrzymane <i class=ik-heart></i></span><b>'+d.lajki+'</b></div>'+(d.wlasny&&d.ulubione!=null?'<div class="pfl"><span>Gry w ulubionych</span><b>'+d.ulubione+'</b></div>':'')+'</div>';
   h+=pfTworca(d)+pfKacik(d)+pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
-  if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div></div></div>';
+  if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div><div><b>+10 pkt</b><span>✅ Przyjęte zgłoszenie</span><small>nowa gra albo poprawka, po zatwierdzeniu</small></div></div></div>';
   pfSet(v,h)}
 function pfKomRow(c,K){var dz=dzInfo(c.game_key);if(dz){c=Object.assign({},c,{_t:dz.ik+" "+dz.t,_h:dz.h,_th:c._th||'<span class="thumb ph">'+dz.ik+'</span>'})}
   var m=/^news:(.+)$/.exec(c.game_key||""),g=m||dz||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),

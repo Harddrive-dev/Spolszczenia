@@ -28693,6 +28693,23 @@
     "upd": "2026-12-10"
   },
   {
+    "game": "Nested Lands",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Vantoro Polish Localizations",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50167#p50167",
+    "yt": "https://youtu.be/DABeiCvsuIA?si=8rGKbVC9CZCCzhKH",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/nested-lands-e401c84c.webp",
+    "opis": "Nested Lands to bezlitosna średniowieczna gra RPG, oferująca rozbudowane budowanie wioski, zarządzanie dużą społecznością oraz walkę. Zbieraj ocalałych, wznieś osadę, twórz przedmioty, rozwijaj swoje umiejętności, przetrwaj i wytrwaj w pojedynkę lub w sieciowym trybie kooperacji.",
+    "steam": 2553040,
+    "upd": "2026-12-11"
+  },
+  {
     "game": "MADiSON",
     "platform": "PC",
     "type": "Napisy",
@@ -28732,22 +28749,5 @@
       "kto": "Harddrive",
       "dzien": "2026-12-10"
     }
-  },
-  {
-    "game": "Nested Lands",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "Vantoro Polish Localizations",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50167#p50167",
-    "yt": "https://youtu.be/DABeiCvsuIA?si=8rGKbVC9CZCCzhKH",
-    "genre": "RPG",
-    "dodano": "2026-12-11",
-    "img": "https://cdn.grypopolsku.pl/okladki/nested-lands-e401c84c.webp",
-    "opis": "Nested Lands to bezlitosna średniowieczna gra RPG, oferująca rozbudowane budowanie wioski, zarządzanie dużą społecznością oraz walkę. Zbieraj ocalałych, wznieś osadę, twórz przedmioty, rozwijaj swoje umiejętności, przetrwaj i wytrwaj w pojedynkę lub w sieciowym trybie kooperacji.",
-    "steam": 2553040,
-    "upd": "2026-12-11"
   }
 ]

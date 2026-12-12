@@ -277,16 +277,21 @@ document.addEventListener("click",async function(ev){
 // (12.12, prośba właściciela) jeden wspólny odtwarzacz dla przycisków ▶ na liście: klik = graj / pauza, inny wpis = przełącz.
 // Postęp jako tło przycisku (--p), w miejscu czasu – ile zostało. Prędkość jak na stronie wpisu (lek.v).
 function lkGraj(){if(window.__lkb)return;window.__lkb=1;var A=null,B=null;
+  // (12.12) Pulpit: lkl_klik = włączone z listy, lkl_kon = dosłuchane ≥ 80% – raz na wpis na dobę (pamięć lek.z, jak na stronie wpisu; tu litery K / E), bez robotów i admina
+  function zd(s,c){try{var D=new Date().toLocaleDateString("sv"),z={};try{z=JSON.parse(localStorage.getItem("lek.z")||"{}")}catch(e){}if(!z||z.d!==D||!z.k)z={d:D,k:{}};
+    var k="/aktualnosci/"+s+"/",w=z.k[k]||"";if(w.indexOf(c)>=0)return;z.k[k]=w+c;localStorage.setItem("lek.z",JSON.stringify(z));
+    if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1")return;
+    fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",Authorization:"Bearer sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV","Content-Type":"application/json"},body:JSON.stringify({p_nazwa:c==="K"?"lkl_klik":"lkl_kon"})}).catch(function(){})}catch(e){}}
   function mm(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
   function stop(){if(!B)return;B.classList.remove("gra");B.style.removeProperty("--p");var c=B.querySelector(".lkc");if(c)c.textContent=c.getAttribute("data-c");B.setAttribute("aria-pressed","false")}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lkb");if(!b)return;e.preventDefault();
     if(b===B&&A){if(A.paused)A.play().catch(function(){});else A.pause();return}
     if(A){A.pause();stop()}
     var a=new Audio(b.getAttribute("data-a")),v=1;try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(x){}if([1,1.25,1.5].indexOf(v)<0)v=1;
-    A=a;B=b;a.preload="auto";
+    A=a;B=b;a.preload="auto";var sl=b.getAttribute("data-s")||"",kon=0;if(sl)zd(sl,"K");
     a.addEventListener("play",function(){if(B===b){b.classList.add("gra");b.setAttribute("aria-pressed","true")}});
     a.addEventListener("pause",function(){if(B===b){b.classList.remove("gra");b.setAttribute("aria-pressed","false")}});
-    a.addEventListener("timeupdate",function(){if(B!==b||!a.duration)return;b.style.setProperty("--p",(a.currentTime/a.duration*100).toFixed(1)+"%");var c=b.querySelector(".lkc");if(c)c.textContent="−"+mm(a.duration-a.currentTime)});
+    a.addEventListener("timeupdate",function(){if(B!==b||!a.duration)return;b.style.setProperty("--p",(a.currentTime/a.duration*100).toFixed(1)+"%");var c=b.querySelector(".lkc");if(c)c.textContent="−"+mm(a.duration-a.currentTime);if(!kon&&sl&&a.currentTime>=a.duration*0.8){kon=1;zd(sl,"E")}});
     a.addEventListener("ended",function(){if(B===b){stop();A=null;B=null}});
     a.play().then(function(){a.playbackRate=v}).catch(function(){stop();A=null;B=null});a.playbackRate=v})}
 function initList(){

@@ -60,6 +60,11 @@ function parts(iso){const d=new Date(iso);const f=new Intl.DateTimeFormat("pl-PL
 const LEKTOR=(()=>{try{return JSON.parse(fs.readFileSync(process.env.NEWS_LEKTOR||"aktualnosci-lektor.json","utf8"))}catch(e){return {}}})();
 const LEK_V=[1,1.25,1.5];   // (8.12) wolniejsze usunięte – źle brzmiały
 const mmss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+// (12.12, prośba właściciela) przycisk ▶ przy każdym wpisie na liście Aktualności – odtwarza lektora bez wchodzenia we wpis (news.js: lkb)
+const lekOk=a=>!!(a&&/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z0-9-]+\.mp3$/.test(a.plik));
+const LKB_SVG='<span class="lki"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span>';
+const lekBtn=s=>{const a=LEKTOR[s];if(!lekOk(a))return"";const c=mmss(a.czas||0);
+  return '<button type="button" class="lkb" data-a="'+esc(a.plik)+'" data-s="'+esc(s)+'" aria-label="Posłuchaj wpisu ('+c+')" title="Posłuchaj wpisu">'+LKB_SVG+'<span class="lkt">Posłuchaj</span><span class="lkc" data-c="'+c+'">'+c+'</span></button>'};
 const lekHtml=a=>!a||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z0-9-]+\.mp3$/.test(a.plik)?"":
   '<div class="lek" id="lek"><button type="button" class="lek-p" aria-label="Posłuchaj wpisu"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>'+
   '<div class="lek-m"><div class="lek-t"><b>🎧 Posłuchaj wpisu</b><span class="lek-c"><span class="lek-n">0:00</span> / '+mmss(a.czas||0)+'</span></div>'+
@@ -145,7 +150,7 @@ function item(r,hero){
   const u="/aktualnosci/"+r.slug+"/",cc=CATS[r.category]||"c-ogl";
   const ex=r.excerpt||String(r.body).replace(/[#*\[\]()\-]/g," ").replace(/\s+/g," ").trim().slice(0,160);
   const t=(r.title+" "+ex+" "+r.category).toLowerCase();
-  const inner='<div class="nmeta"><span class="etag '+cc+'">'+esc(r.category)+'</span> <span class="d">'+dateLong(r.created_at)+'</span>'+nHeart(r)+'</div><h3><a href="'+u+'">'+esc(r.title)+'</a></h3><p class="ex">'+esc(ex)+'</p><div class="bar"><a class="pb" href="'+u+'#komentarze" data-cnt="'+esc(r.slug)+'">💬 0</a><a class="more" href="'+u+'">Czytaj i komentuj →</a></div>';
+  const inner='<div class="nmeta"><span class="etag '+cc+'">'+esc(r.category)+'</span> <span class="d">'+dateLong(r.created_at)+'</span>'+nHeart(r)+'</div><h3><a href="'+u+'">'+esc(r.title)+'</a></h3><p class="ex">'+esc(ex)+'</p><div class="bar"><a class="pb" href="'+u+'#komentarze" data-cnt="'+esc(r.slug)+'">💬 0</a><a class="more" href="'+u+'">Czytaj i komentuj →</a>'+lekBtn(r.slug)+'</div>';
   return hero?'<div class="hero" data-t="'+esc(t)+'" data-c="'+esc(r.category)+'">'+coverBox(r,u)+'<div>'+inner+'</div></div>':'<div class="it" data-t="'+esc(t)+'" data-c="'+esc(r.category)+'">'+coverBox(r,u)+'<div>'+inner+'</div></div>'}
 
 fs.mkdirSync(OUT,{recursive:true});
@@ -175,7 +180,7 @@ for(let k=2;k<=STRONY;k++){const d=path.join(OUT,"strona",String(k)),t="Aktualno
   fs.writeFileSync(path.join(d,"index.html"),akMain(page({title:t,desc:listDesc+" Strona "+k+".",url:SITE+stronaUrl(k),body:listBody(k),og:{title:t,image:DEF_IMG},pageType:"list",
     ld:{"@context":"https://schema.org","@type":"CollectionPage",name:t,url:SITE+stronaUrl(k),inLanguage:"pl"}})))}
 // spis wszystkich wpisów do wyszukiwarki (s adres, t tytuł, c kategoria, d data, x zajawka, i okładka, j serduszko)
-const SPIS=rows.map(r=>{const o={s:r.slug,t:r.title,c:r.category||"",cc:CATS[r.category]||"c-ogl",d:(p=>p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"))(parts(r.created_at)),x:r.excerpt||String(r.body).replace(/[#*\[\]()\-]/g," ").replace(/\s+/g," ").trim().slice(0,160)},c=cover(r),h=cover(r)||imgOf(r);if(c)o.i=c;if(h&&h!==c&&/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(h))o.h=h;return o}); // h = obrazek do serduszka, gdy inny niż okładka
+const SPIS=rows.map(r=>{const o={s:r.slug,t:r.title,c:r.category||"",cc:CATS[r.category]||"c-ogl",d:(p=>p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0"))(parts(r.created_at)),x:r.excerpt||String(r.body).replace(/[#*\[\]()\-]/g," ").replace(/\s+/g," ").trim().slice(0,160)},c=cover(r),h=cover(r)||imgOf(r);if(c)o.i=c;if(h&&h!==c&&/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(h))o.h=h;const l=LEKTOR[r.slug];if(lekOk(l)){o.l=l.plik;o.lc=Math.round(l.czas||0)}return o}); // h = obrazek do serduszka, gdy inny niż okładka
 fs.writeFileSync(path.join(OUT,"spis.json"),JSON.stringify(SPIS)+"\n");
 // (9.12) 10 najnowszych wpisów: lista doczytuje je przy każdym wejściu (przeglądarka trzyma stronę do 10 min – nowy wpis był widoczny dopiero po F5)
 fs.writeFileSync(path.join(OUT,"najnowsze.json"),JSON.stringify(SPIS.slice(0,10))+"\n");

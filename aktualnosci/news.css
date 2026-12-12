@@ -552,3 +552,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
  .akpop::backdrop{background:#0006;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 }
 @media (prefers-reduced-motion:reduce){.akbar .akt::after,.akmore .chv{transition:none}}
+/* (12.12) ▶ lektor przy wpisie na liście Aktualności (news.mjs lekBtn, news.js lkGraj) – postęp jako tło (--p) */
+.lkb{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 24%,transparent) var(--p,0%),transparent var(--p,0%));transition:transform .15s,border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums}
+.lkb:hover,.lkb:focus-visible{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent);outline:0}
+.lkb.gra{border-color:var(--accent)}
+.lki{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--onacc,#fff);display:grid;place-items:center;flex:none}
+.lki svg{width:13px;height:13px;fill:currentColor}.lkb .i-pause,.lkb.gra .i-play{display:none}.lkb.gra .i-pause{display:block}
+.lkc{color:var(--muted);font-weight:500}
+@media(max-width:600px){.lkt{display:none}}

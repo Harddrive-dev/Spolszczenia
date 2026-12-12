@@ -274,6 +274,21 @@ document.addEventListener("click",async function(ev){
   }catch(e){cmsg("Błąd: "+((e&&e.message)||e),1)}});
 
 // ---- lista ----
+// (12.12, prośba właściciela) jeden wspólny odtwarzacz dla przycisków ▶ na liście: klik = graj / pauza, inny wpis = przełącz.
+// Postęp jako tło przycisku (--p), w miejscu czasu – ile zostało. Prędkość jak na stronie wpisu (lek.v).
+function lkGraj(){if(window.__lkb)return;window.__lkb=1;var A=null,B=null;
+  function mm(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+  function stop(){if(!B)return;B.classList.remove("gra");B.style.removeProperty("--p");var c=B.querySelector(".lkc");if(c)c.textContent=c.getAttribute("data-c");B.setAttribute("aria-pressed","false")}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lkb");if(!b)return;e.preventDefault();
+    if(b===B&&A){if(A.paused)A.play().catch(function(){});else A.pause();return}
+    if(A){A.pause();stop()}
+    var a=new Audio(b.getAttribute("data-a")),v=1;try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(x){}if([1,1.25,1.5].indexOf(v)<0)v=1;
+    A=a;B=b;a.preload="auto";
+    a.addEventListener("play",function(){if(B===b){b.classList.add("gra");b.setAttribute("aria-pressed","true")}});
+    a.addEventListener("pause",function(){if(B===b){b.classList.remove("gra");b.setAttribute("aria-pressed","false")}});
+    a.addEventListener("timeupdate",function(){if(B!==b||!a.duration)return;b.style.setProperty("--p",(a.currentTime/a.duration*100).toFixed(1)+"%");var c=b.querySelector(".lkc");if(c)c.textContent="−"+mm(a.duration-a.currentTime)});
+    a.addEventListener("ended",function(){if(B===b){stop();A=null;B=null}});
+    a.play().then(function(){a.playbackRate=v}).catch(function(){stop();A=null;B=null});a.playbackRate=v})}
 function initList(){
   var q=$("q"),chips=document.querySelectorAll(".chip"),cat="";
   // (9.12) lista ma strony po 40 wpisów (.akpg). Szukanie / filtr kategorii = wyniki ze WSZYSTKICH wpisów: mały spis /aktualnosci/spis.json,
@@ -283,12 +298,16 @@ function initList(){
   var MIES=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
   // (10.12) dopisany bez F5 wpis też ma licznik rozmów „💬 n” (jak po F5) – liczby z pamięci akt.c / ostatniego pobrania
   try{window.__akc=JSON.parse(localStorage.getItem("akt.c")||"null")}catch(e){}
+  // (12.12) ▶ lektor przy wpisie (tak samo jak lekBtn w news.mjs) – dla wyników z spis.json i wpisów doklejanych bez F5
+  function lkBtn(x){if(!x.l||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z0-9-]+\.mp3$/.test(x.l))return"";var s=+x.lc||0,c=Math.floor(s/60)+":"+("0"+s%60).slice(-2);
+    return '<button type="button" class="lkb" data-a="'+esc(x.l)+'" data-s="'+esc(x.s)+'" aria-label="Posłuchaj wpisu ('+c+')" title="Posłuchaj wpisu"><span class="lki"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span><span class="lkt">Posłuchaj</span><span class="lkc" data-c="'+c+'">'+c+'</span></button>'}
+  lkGraj();
   function wynItem(x,zT){var u="/aktualnosci/"+encodeURIComponent(x.s)+"/",p=String(x.d||"").split("-"),dl=p.length===3?(+p[2])+" "+MIES[+p[1]-1]+" "+p[0]:"",im=x.h||x.i||"";
     var j={slug:x.s,t:String(x.t).slice(0,200),k:String(x.c||"").slice(0,40),img:/^(https:\/\/cdn\.grypopolsku\.pl\/|\/img\/)/.test(im)?im:"",d:x.d||""};
     var ini=String(x.t).replace(/[^\p{L}\p{N} ]/gu,"").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()||"G.";
     return '<div class="it"'+(zT?' data-t="'+esc((x.t+" "+x.x+" "+x.c).toLowerCase())+'"':'')+' data-c="'+esc(x.c)+'"><a class="cov" href="'+u+'" aria-label="'+esc(x.t)+'">'+(x.i?'<img src="'+esc(x.i)+'" alt="" loading="lazy">':esc(ini))+'</a><div><div class="nmeta"><span class="etag '+esc(x.cc||"c-ogl")+'">'+esc(x.c)+'</span> <span class="d">'+esc(dl)+'</span>'+
       '<span class="ulh nul" role="button" tabindex="0" aria-pressed="false" aria-label="Zapisz na później" title="Zapisz na później (Moje ulubione → Aktualności)" data-ul="n" data-j="'+esc(JSON.stringify(j))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span></div>'+
-      '<h3><a href="'+u+'">'+esc(x.t)+'</a></h3><p class="ex">'+esc(x.x)+'</p><div class="bar">'+(zT?'<a class="pb" href="'+u+'#komentarze" data-cnt="'+esc(x.s)+'">💬 '+(+((window.__akc||{})["news:"+x.s])||0)+'</a>':'')+'<a class="more" href="'+u+'">Czytaj i komentuj →</a></div></div></div>'}
+      '<h3><a href="'+u+'">'+esc(x.t)+'</a></h3><p class="ex">'+esc(x.x)+'</p><div class="bar">'+(zT?'<a class="pb" href="'+u+'#komentarze" data-cnt="'+esc(x.s)+'">💬 '+(+((window.__akc||{})["news:"+x.s])||0)+'</a>':'')+'<a class="more" href="'+u+'">Czytaj i komentuj →</a>'+lkBtn(x)+'</div></div></div>'}
   function apply(){var s=(q.value||"").toLowerCase().trim(),n=0,els=document.querySelectorAll("[data-t]"),widok=cat==="Premiery"||cat==="Zwiastuny";
     var wsz=!!(PG&&SPIS&&!widok&&(s||cat)),h="";
     // (6.12) widoki „Premiery” / „Zwiastuny” (data-v) – tylko pod swoim filtrem, wtedy bez listy wpisów i bez ramki na telefonie

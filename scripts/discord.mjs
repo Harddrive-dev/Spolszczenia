@@ -167,7 +167,8 @@ if (!PRE || PRE === head) { console.log("Brak nowego commitu – nic do ogłosze
 
 const news = newsEvents(), all = catalogEvents();
 if (!news.length && !all.length) { console.log("Brak zmian do ogłoszenia."); process.exit(0); }
-for (let i = 0; i < news.length; i += 10) await send(news.slice(i, i + 10), null, HOOK_NEWS);
+// każdy wpis z Aktualności jako osobna wiadomość (właściciel 12.12 – sklejone w jedną źle wyglądały)
+for (const e of news) await send([e], null, HOOK_NEWS);
 const shown = all.slice(0, MAX);
 for (let i = 0; i < shown.length; i += 10) await send(shown.slice(i, i + 10));
 if (all.length > MAX) await send([], `…i jeszcze ${all.length - MAX} zmian w katalogu. Wszystkie nowości: ${SITE}/#katalog`);

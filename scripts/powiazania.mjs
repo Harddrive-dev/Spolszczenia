@@ -11,6 +11,8 @@ const arab=s=>s.split("-").map(w=>RZ[w]?String(RZ[w]):w).join("-");
 // (np. „Grand Theft Auto VI” -> „gta-6”, „Red Dead Redemption 2” -> „rdr-2”).
 function nazwy(game){
   const s=arab(slug(game)),out=[s];
+  // Wersja demo („Exodus - Demo”) łączy się też z newsami o samej grze („Exodus z darmowym demem…”).
+  const bez=s.replace(/-(demo|prolog|prologue)$/,"");if(bez!==s&&bez)out.push(bez);
   let w=s.split("-");if(w[0]==="the"&&w.length>3)w=w.slice(1);
   const nr=w[w.length-1],slowa=w.slice(0,-1);
   if(/^\d+$/.test(nr)&&slowa.length>=3&&slowa.every(x=>/^[a-z]/.test(x)))out.push(slowa.map(x=>x[0]).join("")+"-"+nr);
@@ -23,8 +25,7 @@ function nazwy(game){
 export function gryWTytule(title,list){
   const t="-"+arab(slug(title))+"-",found=[];
   for(const g of list){
-    if(!g||!g.game)continue;const n=nazwy(g.game),a=n[0];if(!a)continue;
-    if(!a.includes("-")&&a.length<5)continue;
+    if(!g||!g.game)continue;const n=nazwy(g.game).filter(x=>x.includes("-")||x.length>=5),a=n[0];if(!a)continue;
     // s = zwykły adres gry (klucz w powiazania.json, tak jak szuka go gry.mjs), a = wersja z liczbą arabską do porównań
     if(n.some(x=>t.includes("-"+x+"-")))found.push({s:slug(g.game),a,g});
   }

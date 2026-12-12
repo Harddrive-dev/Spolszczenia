@@ -17,16 +17,17 @@ const KOLOR = { nowa: "#a95dfb", sp: "#a95dfb", dub: "#e8905f", aktualizacja: "#
 
 export function kartaHtml(g, typ, o = {}) {
   const pola = (o.pola || []).filter(p => p.value && p.value !== "—").slice(0, 5);
+  // 12.12: wszystko większe – na telefonie Discord pokazuje kartę ok. 3× mniejszą (najmniejszy tekst ≥ 22 px)
   const okl = o.okladka || "";
   const nazwa = String(g.game || "");
-  const fs1 = nazwa.length > 46 ? 36 : nazwa.length > 30 ? 44 : nazwa.length > 18 ? 56 : 66;
-  const linie = pola.length > 3 ? 2 : 3; // dużo kafelków = tytuł najwyżej w 2 linijkach, żeby nic na siebie nie wjechało
+  const fs1 = nazwa.length > 46 ? 44 : nazwa.length > 30 ? 52 : nazwa.length > 18 ? 62 : 74;
+  const linie = 2; // dużo kafelków = tytuł najwyżej w 2 linijkach, żeby nic na siebie nie wjechało
   const kol = KOLOR[typ] || "#a95dfb";
   // krótki opis z katalogu (bez zgadywania – tylko to, co już jest w opisie gry); wypełnia miejsce między tytułem a kafelkami
   let opis = String(g.opis || "").replace(/\s+/g, " ").trim();
-  if (opis.length > 230) { opis = opis.slice(0, 230); opis = opis.slice(0, opis.lastIndexOf(" ")).replace(/[,;:–-]+$/, "") + "…"; }
-  const dl = (nazwa.length > 30 ? 2 : 1) + (pola.length > 4 ? 1 : 0); // ile linijek zajmuje tytuł + drugi rząd kafelków
-  const opisLinie = Math.max(0, 5 - dl - (nazwa.length > 18 ? 1 : 0));
+  if (opis.length > 120) { opis = opis.slice(0, 120); opis = opis.slice(0, opis.lastIndexOf(" ")).replace(/[,;:–-]+$/, "") + "…"; }
+  const dl = (nazwa.length > 22 ? 2 : 1) + (pola.length > 3 ? 1 : 0); // ile linijek zajmuje tytuł + drugi rząd kafelków
+  const opisLinie = dl >= 3 ? 0 : dl === 2 ? 1 : 2;
   const gatunek = g.genre ? `<span class=gat>${esc(g.genre)}</span>` : "";
   const kafle = pola.map(p => `<div class=k><i>${esc(p.name)}</i><b>${esc(String(p.value).slice(0, 60))}</b></div>`).join("");
   return `<!doctype html><html><head><meta charset=utf-8>
@@ -44,16 +45,16 @@ body{font-family:Inter,"Inter Display",sans-serif;color:#f4efe6;position:relativ
 .okl{position:absolute;left:48px;top:56px;width:267px;height:400px;border-radius:14px;background:#1d1b26 ${okl ? `url("${esc(okl)}") center/cover` : ""};
  box-shadow:0 0 0 3px ${kol}cc,0 18px 50px rgba(0,0,0,.6),0 0 60px ${kol}55}
 .okl.brak{display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:800;color:${kol}}
-.prawa{position:absolute;left:355px;right:44px;top:50px;bottom:56px;display:flex;flex-direction:column}
-.logo{width:310px;height:70px;background:url(${LOGO}) no-repeat;transform:scale(.62);transform-origin:0 0;mix-blend-mode:lighten;margin-bottom:-22px}
-.ety{align-self:flex-start;background:${kol};color:#1d0e33;font-weight:800;letter-spacing:2px;border-radius:9px;padding:7px 16px;font-size:18px;margin-top:6px}
-h1{font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:14px;font-size:${fs1}px;display:-webkit-box;-webkit-line-clamp:${linie};flex:none;padding-bottom:5px;-webkit-box-orient:vertical;overflow:hidden}
-.opis{margin-top:12px;font-size:20px;line-height:1.38;color:#d9d2c7;font-weight:500;display:-webkit-box;-webkit-line-clamp:${opisLinie};-webkit-box-orient:vertical;overflow:hidden;min-height:0;flex:0 1 auto}
-.gat{display:inline-block;color:#b781ff;font-weight:800;font-size:14px;letter-spacing:1.4px;text-transform:uppercase;border:1.5px solid #b781ff88;border-radius:7px;padding:1px 8px;margin-right:9px;vertical-align:2px}
-.kafle{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px;flex:none}
-.k{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 13px;max-width:100%}
-.k i{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#b781ff;margin-bottom:3px}
-.k b{display:block;font-size:19px;font-weight:600;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px}
+.prawa{position:absolute;left:350px;right:40px;top:40px;bottom:42px;display:flex;flex-direction:column}
+.logo{width:310px;height:70px;background:url(${LOGO}) no-repeat;transform:scale(.72);transform-origin:0 0;mix-blend-mode:lighten;margin-bottom:-18px}
+.ety{align-self:flex-start;background:${kol};color:#1d0e33;font-weight:800;letter-spacing:2px;border-radius:10px;padding:7px 16px;font-size:26px;margin-top:6px}
+h1{font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:12px;font-size:${fs1}px;display:-webkit-box;-webkit-line-clamp:${linie};flex:none;padding-bottom:5px;-webkit-box-orient:vertical;overflow:hidden}
+.opis{margin-top:10px;font-size:27px;line-height:1.3;color:#d9d2c7;font-weight:500;display:-webkit-box;-webkit-line-clamp:${opisLinie};-webkit-box-orient:vertical;overflow:hidden;min-height:0;flex:0 1 auto}
+.gat{display:inline-block;color:#b781ff;font-weight:800;font-size:20px;letter-spacing:1.4px;text-transform:uppercase;border:2px solid #b781ff88;border-radius:8px;padding:1px 9px;margin-right:10px;vertical-align:3px}
+.kafle{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px;flex:none}
+.k{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 14px;max-width:100%}
+.k i{display:block;font-style:normal;font-size:17px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b781ff;margin-bottom:3px}
+.k b{display:block;font-size:29px;font-weight:800;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px}
 </style></head><body><div class=tlo></div><div class=cien></div><div class=ramka></div>
 <div class="okl${okl ? "" : " brak"}">${okl ? "" : esc(nazwa.slice(0, 1).toUpperCase())}</div>
 <div class=prawa><div class=logo></div><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div><h1>${esc(nazwa)}</h1>${opis && opisLinie ? `<p class=opis>${gatunek}${esc(opis)}</p>` : ""}<div class=kafle>${kafle}</div></div></body></html>`;

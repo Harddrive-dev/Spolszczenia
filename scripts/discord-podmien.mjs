@@ -72,7 +72,7 @@ for (const m of wiad) {
   if (r.ok) { const pel = await r.json(); m.embeds = pel.embeds || []; m.content = pel.content; }
   await sleep(250);
 }
-const WERSJA = "k2";   // zmienić przy następnej zmianie wyglądu karty
+const WERSJA = "k3";   // zmienić przy następnej zmianie wyglądu karty
 const juzNowa = e => e.image && new RegExp(WERSJA + "-karta\\d+\\.png").test(e.image.url || "");
 const doPodmiany = wiad.filter(m => m.webhook_id === wh.id && (m.embeds || []).some(e => TYPY.some(([p]) => (e.title || "").startsWith(p)) && !juzNowa(e)));
 console.log(`Ogłoszeń do podmiany: ${doPodmiany.length}`);

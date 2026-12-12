@@ -20,14 +20,9 @@ export function kartaHtml(g, typ, o = {}) {
   // 12.12: wszystko większe – na telefonie Discord pokazuje kartę ok. 3× mniejszą (najmniejszy tekst ≥ 22 px)
   const okl = o.okladka || "";
   const nazwa = String(g.game || "");
-  const fs1 = nazwa.length > 46 ? 44 : nazwa.length > 30 ? 52 : nazwa.length > 18 ? 62 : 74;
+  const fs1 = nazwa.length > 46 ? 42 : nazwa.length > 18 ? 52 : 74;   // 2 linijki nazwy + 2 rzędy kafelków muszą się zmieścić
   const linie = 2; // dużo kafelków = tytuł najwyżej w 2 linijkach, żeby nic na siebie nie wjechało
   const kol = KOLOR[typ] || "#a95dfb";
-  // krótki opis z katalogu (bez zgadywania – tylko to, co już jest w opisie gry); wypełnia miejsce między tytułem a kafelkami
-  let opis = String(g.opis || "").replace(/\s+/g, " ").trim();
-  if (opis.length > 120) { opis = opis.slice(0, 120); opis = opis.slice(0, opis.lastIndexOf(" ")).replace(/[,;:–-]+$/, "") + "…"; }
-  const dl = (nazwa.length > 22 ? 2 : 1) + (pola.length > 3 ? 1 : 0); // ile linijek zajmuje tytuł + drugi rząd kafelków
-  const opisLinie = dl >= 3 ? 0 : dl === 2 ? 1 : 2;
   const gatunek = g.genre ? `<span class=gat>${esc(g.genre)}</span>` : "";
   const kafle = pola.map(p => `<div class=k><i>${esc(p.name)}</i><b>${esc(String(p.value).slice(0, 60))}</b></div>`).join("");
   return `<!doctype html><html><head><meta charset=utf-8>
@@ -47,17 +42,17 @@ body{font-family:Inter,"Inter Display",sans-serif;color:#f4efe6;position:relativ
 .okl.brak{display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:800;color:${kol}}
 .prawa{position:absolute;left:350px;right:40px;top:40px;bottom:42px;display:flex;flex-direction:column}
 .logo{width:310px;height:70px;background:url(${LOGO}) no-repeat;transform:scale(.72);transform-origin:0 0;mix-blend-mode:lighten;margin-bottom:-18px}
-.ety{align-self:flex-start;background:${kol};color:#1d0e33;font-weight:800;letter-spacing:2px;border-radius:10px;padding:7px 16px;font-size:26px;margin-top:6px}
+.gora{display:flex;align-items:center;gap:12px;margin-top:6px;flex:none}
+.ety{background:${kol};color:#1d0e33;font-weight:800;letter-spacing:2px;border-radius:10px;padding:7px 16px;font-size:26px}
 h1{font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:12px;font-size:${fs1}px;display:-webkit-box;-webkit-line-clamp:${linie};flex:none;padding-bottom:5px;-webkit-box-orient:vertical;overflow:hidden}
-.opis{margin-top:10px;font-size:27px;line-height:1.3;color:#d9d2c7;font-weight:500;display:-webkit-box;-webkit-line-clamp:${opisLinie};-webkit-box-orient:vertical;overflow:hidden;min-height:0;flex:0 1 auto}
-.gat{display:inline-block;color:#b781ff;font-weight:800;font-size:20px;letter-spacing:1.4px;text-transform:uppercase;border:2px solid #b781ff88;border-radius:8px;padding:1px 9px;margin-right:10px;vertical-align:3px}
+.gat{color:#b781ff;font-weight:800;font-size:26px;letter-spacing:1.8px;text-transform:uppercase;border:2px solid #b781ff99;border-radius:10px;padding:5px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
 .kafle{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px;flex:none}
-.k{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 14px;max-width:100%}
-.k i{display:block;font-style:normal;font-size:17px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b781ff;margin-bottom:3px}
-.k b{display:block;font-size:29px;font-weight:800;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px}
+.k{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 16px;max-width:100%}
+.k i{display:block;font-style:normal;font-size:20px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b781ff;margin-bottom:3px}
+.k b{display:block;font-size:35px;font-weight:800;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px}
 </style></head><body><div class=tlo></div><div class=cien></div><div class=ramka></div>
 <div class="okl${okl ? "" : " brak"}">${okl ? "" : esc(nazwa.slice(0, 1).toUpperCase())}</div>
-<div class=prawa><div class=logo></div><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div><h1>${esc(nazwa)}</h1>${opis && opisLinie ? `<p class=opis>${gatunek}${esc(opis)}</p>` : ""}<div class=kafle>${kafle}</div></div></body></html>`;
+<div class=prawa><div class=logo></div><div class=gora><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div>${gatunek}</div><h1>${esc(nazwa)}</h1><div class=kafle>${kafle}</div></div></body></html>`;
 }
 
 // okładka pobierana wcześniej i wklejana do karty (gdy się nie pobierze – zamiast niej pierwsza litera nazwy, nie pusta ramka)

@@ -107,7 +107,8 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
   if(!d.key||!nick)continue;
   if(r.kind==="modedit"){const g=find(d.key);if(g&&!wZakresie(g,d))continue;if((d.changes||[]).some(c=>c.field!=="usun"))ZM.set(d.key,{kto:nick,dzien})}
   else if(r.kind==="edit"||r.kind==="link")ZM.set(d.key,{kto:nick,dzien})}
- for(const g of list){delete g.opisOd;delete g.instrOd;const z=ZM.get(keyOf(g));if(z)g.zmiana=z;else delete g.zmiana}}
+ // (12.12) Stare zgłoszenia są kasowane po 30 dniach (zegar zgloszenia-sprzatanie) – podpis zostaje w pliku, zmienia go tylko nowsza zmiana.
+ for(const g of list){delete g.opisOd;delete g.instrOd;const z=ZM.get(keyOf(g));if(z&&!(g.zmiana&&String(g.zmiana.dzien||"")>z.dzien))g.zmiana=z}}
 // Dawne adresy stron gier (po zmianie nazwy): pole „aliasy”, z którego gry.mjs robi przekierowania na obecną stronę.
 {const cur=new Map(list.filter(g=>!g.osobna).map(g=>[slug(g.game||""),g])),nxt=new Map(renames);
  for(const [a,b] of renames){let t=b,n=0;while(!cur.has(t)&&nxt.has(t)&&n++<10)t=nxt.get(t);const g=cur.get(t);if(!g||cur.has(a))continue;

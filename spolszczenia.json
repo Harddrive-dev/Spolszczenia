@@ -29,10 +29,6 @@
     "miesiaca": true,
     "opis": "Środkowa część wielkiego remake'u Final Fantasy VII. Cloud i jego towarzysze opuszczają Midgar i ruszają w świat w pościgu za Sephirothem.",
     "steam": 2909400,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    },
     "linki": [
       {
         "t": "🔗 Strona autora",
@@ -1079,11 +1075,7 @@
         "d": "https://cdn.grypopolsku.pl/zrzuty/batman-the-telltale-series/3.webp?v=5f43af91",
         "m": "https://cdn.grypopolsku.pl/zrzuty/batman-the-telltale-series/3-miniatura.webp?v=14cd7d63"
       }
-    ],
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    }
+    ]
   },
   {
     "game": "Beneath a Steel Sky",
@@ -1906,11 +1898,7 @@
     "upd": "2026-10-23",
     "opis": "Odświeżona wersja klasycznej przygodówki LucasArts z nową oprawą graficzną i dźwiękową.",
     "img": "https://cdn.grypopolsku.pl/okladki/day-of-the-tentacle-remastered-a43b74a4.webp",
-    "steam": 388210,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-04"
-    }
+    "steam": 388210
   },
   {
     "game": "Dead City",
@@ -2798,10 +2786,6 @@
     "dodano": "2026-10-28",
     "genre": "Logiczna",
     "img": "https://cdn.grypopolsku.pl/okladki/elvenland-26b2e1f6.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    },
     "opis": "Gra logiczna, znana też pod tytułami Elven Mists i Jewel Land. Krainę elfów spowiły gęste, magiczne mgły."
   },
   {
@@ -3604,10 +3588,6 @@
     "dodano": "2026-10-28",
     "opis": "Przygodowa gra o przetrwaniu i trudnych wyborach moralnych. Twoje decyzje decydują o losie załogi i pasażerów.",
     "steam": 274290,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    },
     "ukonczono": "2026-11-03"
   },
   {
@@ -3935,10 +3915,6 @@
     "genre": "Horror",
     "dodano": "2026-10-28",
     "steam": 2206210,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "opis": "GYLT to przygodowa gra akcji z elementami horroru, osadzona w mrocznym i melancholijnym świecie. Młoda Sally szuka zaginionej kuzynki i trafia do dziwnej wersji swojego miasteczka, gdzie koszmary nabierają kształtu. Trzeba ukrywać się przed potworami albo stawiać im czoła, korzystając z latarki. Gra porusza temat przemocy w szkole i jej emocjonalnych skutków."
   },
   {
@@ -4170,10 +4146,6 @@
     "link": "https://grajpopolsku.pl/download/igneous/",
     "dodano": "2026-10-28",
     "genre": "Platformówka",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    },
     "opis": "Krótka darmowa gra studentów DigiPen z 2009 roku – połączenie wyścigów z platformówką. Gracz steruje małym niebieskim totemem tiki, który toczy się co sił przez wybuchający wulkan, przeskakując rzeki lawy i uciekając przed walącymi się skałami. Gra ma cztery poziomy."
   },
   {
@@ -4387,10 +4359,6 @@
     "dodano": "2026-10-28",
     "opis": "Budujesz i zarządzasz parkiem pełnym dinozaurów. Musisz dbać o gości, bezpieczeństwo i zwierzęta.",
     "steam": 648350,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "bax001",
       "raf93278",
@@ -5211,10 +5179,6 @@
     "dodano": "2026-10-28",
     "genre": "Symulacja",
     "img": "https://cdn.grypopolsku.pl/okladki/moonlight-walks-c9192731.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    },
     "opis": "Darmowa powieść wizualna (visual novel) stworzona w Ren'Py przez American Bishoujo. Młody Amerykanin przed studiami odwiedza ciocię i wujka na North Sand Island, małej wyspie na wybrzeżu Atlantyku. Pewnej nocy, fotografując księżyc w pełni, dostrzega tajemniczą dziewczynę w długiej białej sukni spacerującą samotnie po plaży. Gra ma 21 ścieżek i 4 zakończenia."
   },
   {
@@ -5461,11 +5425,7 @@
     "link": "https://grajpopolsku.pl/download/one-afternoon/",
     "dodano": "2026-10-28",
     "genre": "Symulacja",
-    "img": "https://cdn.grypopolsku.pl/okladki/one-afternoon-92310d0a.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/one-afternoon-92310d0a.webp"
   },
   {
     "game": "OneShot",
@@ -5481,10 +5441,6 @@
     "dodano": "2026-10-28",
     "opis": "Gra przygodowa z zagadkami, w której przez cały czas rozmawiasz z samą grą, a jej decyzje zależą od ciebie.",
     "steam": 420530,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "Karambito",
       "Blackout"
@@ -5505,10 +5461,6 @@
     "opis": "Rozszerzona wersja OneShot z dodatkowymi poprawkami.",
     "id": "oneshot-world-machine-edition",
     "steam": 2915460,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "Karambito",
       "Blackout"
@@ -5891,10 +5843,6 @@
     "dodano": "2026-10-28",
     "opis": "Gra akcji, w której kontrolujesz czas i walczysz z korporacją. Całość przeplatana serialem aktorskim.",
     "steam": 474960,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "Marek Grzyb",
       "S3rafin"
@@ -7436,11 +7384,7 @@
         "dodano": ""
       }
     ],
-    "steam": 1281590,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-05"
-    }
+    "steam": 1281590
   },
   {
     "game": "The Dark Pictures Anthology: Little Hope",
@@ -7457,11 +7401,7 @@
     "opis": "Interaktywny horror od Supermassive Games. Grupa ludzi utyka w mglistym miasteczku Little Hope, a o ich losach decydują wybory.",
     "id": "the-dark-pictures-anthology-little-hope",
     "yt": "https://www.youtube.com/watch?v=cd5IUE-Q-o8",
-    "steam": 1194630,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    }
+    "steam": 1194630
   },
   {
     "game": "The Dark Pictures Anthology: Man of Medan",
@@ -7492,11 +7432,7 @@
         "dodano": ""
       }
     ],
-    "steam": 939850,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-05"
-    }
+    "steam": 939850
   },
   {
     "game": "The Dark Pictures Anthology: The Devil in Me",
@@ -7525,11 +7461,7 @@
         "dodano": "2026-11-07"
       }
     ],
-    "steam": 1567020,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "steam": 1567020
   },
   {
     "game": "The Dig",
@@ -7971,11 +7903,7 @@
     "link": "https://grajpopolsku.pl/download/thief-sword-another-stories-przygody-raiki/",
     "genre": "Przygodowa",
     "dodano": "2026-10-28",
-    "img": "https://cdn.grypopolsku.pl/okladki/thief-01b085a8.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/thief-01b085a8.webp"
   },
   {
     "game": "This is the Police (GOG)",
@@ -8767,11 +8695,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/blair-witch-626e0573.webp",
     "opis": "Horror psychologiczny z Lasem Black Hills w tle. Były policjant Ellis szuka zaginionego chłopca i walczy z własnymi koszmarami.",
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 1092660,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 1092660
   },
   {
     "game": "Valor Mortis",
@@ -8847,11 +8771,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "steam": 1145360,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 1145360
   },
   {
     "game": "The Callisto Protocol",
@@ -8904,11 +8824,7 @@
     "prog": 0,
     "img": "https://cdn.grypopolsku.pl/okladki/minecraft-dungeons-ii-a8063144.webp",
     "opis": "Kontynuacja gry akcji RPG ze świata Minecrafta. Wyruszasz samotnie lub w kooperacji do lochów, walcząc z hordami potworów i zdobywając ekwipunek.",
-    "steam": 1912410,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 1912410
   },
   {
     "game": "Dune: Awakening",
@@ -8986,11 +8902,7 @@
     "prog": 0,
     "img": "https://cdn.grypopolsku.pl/okladki/onimusha-way-of-the-sword-780b47af.webp",
     "opis": "Gra akcji z elementami samurajskimi. Miyamoto Musashi walczy z demonami w feudalnej Japonii.",
-    "steam": 2638890,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 2638890
   },
   {
     "game": "STAR WARS Zero Company",
@@ -9237,11 +9149,7 @@
     "status": "Gotowe",
     "prog": 0,
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 2592160,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    }
+    "steam": 2592160
   },
   {
     "game": "Aliens: Dark Descent",
@@ -9268,11 +9176,7 @@
     "status": "Gotowe",
     "prog": 0,
     "img": "https://cdn.grypopolsku.pl/okladki/control-ultimate-edition-751c91f2.webp",
-    "steam": 870780,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 870780
   },
   {
     "game": "Assassin's Creed Black Flag Resynced",
@@ -9521,11 +9425,7 @@
     "status": "Gotowe",
     "prog": 0,
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 3768760,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    }
+    "steam": 3768760
   },
   {
     "game": "Forza Horizon 6",
@@ -9566,11 +9466,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-v-enhanced-ecca0160.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-v-enhanced-ecca0160.webp"
   },
   {
     "game": "Sherlock Holmes The Awakened",
@@ -9603,11 +9499,7 @@
     "status": "Gotowe",
     "prog": 0,
     "author": "VOXALTER",
-    "steam": 1086940,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 1086940
   },
   {
     "game": "Directive 8020",
@@ -9734,11 +9626,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "steam": 752590,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "steam": 752590
   },
   {
     "game": "Avatar: Frontiers of Pandora",
@@ -9866,11 +9754,7 @@
     "prog": 0,
     "img": "https://cdn.grypopolsku.pl/okladki/assassin-s-creed-revelations-4d613bfe.webp",
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 201870,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    }
+    "steam": 201870
   },
   {
     "game": "Assassin's Creed Odyssey",
@@ -9886,11 +9770,7 @@
     "status": "Gotowe",
     "prog": 0,
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 812140,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    }
+    "steam": 812140
   },
   {
     "game": "Assassin's Creed Origins",
@@ -10214,11 +10094,7 @@
     "prog": 0,
     "author": "kofii12345",
     "link": "https://bazarowespolszczenia.pl/gra/nobody_wants_to_die",
-    "steam": 1939970,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "steam": 1939970
   },
   {
     "game": "Mirror's Edge Catalyst",
@@ -10332,11 +10208,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "steam": 1182900,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "steam": 1182900
   },
   {
     "game": "Thief",
@@ -10351,11 +10223,7 @@
     "prog": 0,
     "img": "https://cdn.grypopolsku.pl/okladki/thief-01b085a8.webp",
     "opis": "Garrett, mistrz złodziei, wraca do miasta pełnego zagrożeń. Skradanka w stylu klasycznej serii.",
-    "steam": 239160,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 239160
   },
   {
     "game": "Silent Hill 2 Remake",
@@ -10371,11 +10239,7 @@
     "prog": 0,
     "img": "https://cdn.grypopolsku.pl/okladki/silent-hill-2-remake-f7a22a18.webp",
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 2124490,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-29"
-    }
+    "steam": 2124490
   },
   {
     "game": "Phantom Blade Zero",
@@ -10394,10 +10258,6 @@
     "opis": "Gra akcji od chińskiego studia S-GAME, w której szybka i widowiskowa walka w stylu sztuk walki spotyka mroczny świat inspirowany wuxia. Całość utrzymana jest w estetyce, którą twórcy określają jako „kung fu punk\".",
     "lore": "https://lorespeak.pl/games/phantom-blade-zero",
     "steam": 4115450,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    },
     "ukonczono": "2026-11-01",
     "spolszczenia": [
       {
@@ -10558,11 +10418,7 @@
         "upd": "2026-10-12"
       }
     ],
-    "steam": 1551980,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-09"
-    }
+    "steam": 1551980
   },
   {
     "game": "A.I.L.A",
@@ -10595,11 +10451,7 @@
     "status": "Gotowe",
     "prog": 0,
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 1030830,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-30"
-    }
+    "steam": 1030830
   },
   {
     "game": "Mafia: Edycja Ostateczna",
@@ -10630,11 +10482,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/alan-wake-2-deluxe-edition-6097f8d7.webp",
     "aliasy": [
       "alan-wake-2-deluxe-edition"
-    ],
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    ]
   },
   {
     "game": "Alan Wake Remastered",
@@ -10648,11 +10496,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "img": "https://cdn.grypopolsku.pl/okladki/alan-wake-remastered-feedc6ec.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/alan-wake-remastered-feedc6ec.webp"
   },
   {
     "game": "Remnant: From the Ashes",
@@ -10845,11 +10689,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-san-andreas-the-definitive-edition-00099f95.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-san-andreas-the-definitive-edition-00099f95.webp"
   },
   {
     "game": "Max Payne 2",
@@ -10968,11 +10808,7 @@
     "author": "—",
     "img": "https://cdn.grypopolsku.pl/okladki/hollow-knight-silksong-69d5490e.webp",
     "opis": "Hornet wyrusza do królestwa Pharloom. Kontynuacja Hollow Knight z nowymi umiejętnościami i wrogami.",
-    "steam": 1030300,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-30"
-    }
+    "steam": 1030300
   },
   {
     "game": "FINAL FANTASY XVI + 2dlc",
@@ -10987,11 +10823,7 @@
     "steam": 2515020,
     "type": "Napisy",
     "status": "Gotowe",
-    "prog": 0,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-08"
-    }
+    "prog": 0
   },
   {
     "game": "Bully: Scholarship Edition",
@@ -11196,11 +11028,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-vice-city-the-definitive-edition-32490991.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-vice-city-the-definitive-edition-32490991.webp"
   },
   {
     "game": "Grand Theft Auto IV: The Complete Edition",
@@ -11234,11 +11062,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-iii-the-definitive-edition-eb74ebce.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/grand-theft-auto-iii-the-definitive-edition-eb74ebce.webp"
   },
   {
     "game": "METAL GEAR SOLID Δ: SNAKE EATER",
@@ -11288,11 +11112,7 @@
     "steam": 2369390,
     "type": "Napisy",
     "status": "Gotowe",
-    "prog": 0,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "prog": 0
   },
   {
     "game": "Styx: Master of Shadows",
@@ -11419,11 +11239,7 @@
     "steam": 990080,
     "type": "Napisy",
     "status": "Gotowe",
-    "prog": 0,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "prog": 0
   },
   {
     "game": "Far Cry 2",
@@ -11507,11 +11323,7 @@
     "prog": 0,
     "lore": "https://lorespeak.pl/games/resident-evil-4-remake",
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "steam": 2050650,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "steam": 2050650
   },
   {
     "game": "Resident Evil 2 Remake",
@@ -11552,11 +11364,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "steam": 934700,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-10-31"
-    }
+    "steam": 934700
   },
   {
     "game": "Dark Messiah of Might & Magic",
@@ -11638,6 +11446,17 @@
         "ver": "—",
         "upd": "2026-11-07",
         "dodano": "2026-11-07"
+      },
+      {
+        "id": "world-of-warcraft-forever--wowpopolsku",
+        "author": "WoWPoPolsku",
+        "link": "https://wowpopolsku.pl/wiesci/forever-0-1-1/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2026-10-31",
+        "dodano": "2026-10-31"
       }
     ]
   },
@@ -11672,10 +11491,6 @@
     "genre": "Horror",
     "opis": "Tym razem grasz dzieckiem uwięzionym nocą w sypialni. Nasłuchujesz kroków koszmarnych animatroników za drzwiami i w szafie, bo słuch jest tu ważniejszy niż wzrok.",
     "steam": 388090,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "PlayandTuto",
       "Karambito",
@@ -11832,10 +11647,6 @@
     "genre": "Horror",
     "opis": "Nowy pracownik firmy Circus Baby's Rentals wykonuje polecenia głosu z głośnika w podziemnym kompleksie. Każda noc to inne zadanie, a animatroniki skrywają mroczną tajemnicę.",
     "steam": 506610,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "PlayandTuto",
       "Karambito",
@@ -11876,10 +11687,6 @@
     "upd": "2026-11-01",
     "opis": "Parodia edukacyjnych gier z lat 90., która szybko zmienia się w horror. Zbierasz zeszyty w szkole, rozwiązujesz zadania, a za każdy błąd Baldi goni Cię coraz szybciej.",
     "steam": 1712830,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-01"
-    },
     "tworcy": [
       "Karambito",
       "Noel",
@@ -12130,11 +11937,7 @@
     "status": "Gotowe",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4190",
     "steam": 397540,
-    "gamereader": "https://www.gamereader.pl/biblioteka",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-06"
-    }
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Grand Theft Auto",
@@ -12151,11 +11954,7 @@
     "status": "Gotowe",
     "link": "https://www.gta-mods.pl/pliki/444/spolszczenie-do-gta-1#google_vignette",
     "gamereader": "https://www.gamereader.pl/biblioteka",
-    "opis": "Pierwsza odsłona słynnej serii, oglądana z góry. Jako przestępca kradniesz auta i wykonujesz zlecenia w trzech miastach: Liberty City, San Andreas i Vice City.",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "opis": "Pierwsza odsłona słynnej serii, oglądana z góry. Jako przestępca kradniesz auta i wykonujesz zlecenia w trzech miastach: Liberty City, San Andreas i Vice City."
   },
   {
     "game": "Late Shift",
@@ -12358,11 +12157,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 0,
-    "img": "https://cdn.grypopolsku.pl/okladki/driver-san-francisco-c4ee5b10.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    }
+    "img": "https://cdn.grypopolsku.pl/okladki/driver-san-francisco-c4ee5b10.webp"
   },
   {
     "game": "Pacific Drive",
@@ -12878,10 +12673,6 @@
     "dodano": "2026-10-22",
     "upd": "2026-10-22",
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-resonance-fd9c9843.webp",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-08"
-    },
     "opis": "Turowa gra RPG od Square Enix i Lancarse, pierwsza odsłona Final Fantasy w stylu graficznym HD-2D, wydana 22 października 2026 roku. To rozbudowany remake pierwszego wątku fabularnego mobilnej gry Final Fantasy Brave Exvius. W walkach można przyzywać postacie z całej serii, m.in. Wojownika Światła, Terrę i Zidane'a."
   },
   {
@@ -14478,10 +14269,6 @@
       }
     ],
     "steam": 3949550,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    },
     "opis": "1666: Amsterdam to mroczna przygodowa gra akcji z perspektywy trzeciej osoby studia Panache Digital Games. Akcja toczy się w Amsterdamie w 1666 roku, a co 333 lata w mieście budzi się coś złego. Noa, zwana Kolekcjonerką, używa czarów, aby demaskować demoniczne istoty kryjące się pod ludzkimi twarzami. Za dnia prowadzi śledztwo, a nocą staje do walki z demonami."
   },
   {
@@ -14736,10 +14523,6 @@
       }
     ],
     "steam": 2362060,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-05"
-    },
     "opis": "Code Vein II to fabularna gra akcji Bandai Namco Studios, kontynuacja Code Vein. W świecie przyszłości ludzie żyją obok Zjaw, które po pojawieniu się Luny Rapacis zamieniły się w bezmyślne potwory. Gracz jako łowca Zjaw podróżuje w przeszłość z dziewczyną o imieniu Lou, która potrafi manipulować czasem. Wraz z wybranymi partnerami walczy z potężnymi wrogami, aby powstrzymać upadek świata."
   },
   {
@@ -17146,10 +16929,6 @@
     "upd": "2026-10-11",
     "img": "https://cdn.grypopolsku.pl/okladki/bayonetta-2-76e8e4d5.webp",
     "opis": "Bayonetta rusza do piekła, by uratować duszę przyjaciółki Jeanne. Kontynuacja jeszcze szybszej i bardziej widowiskowej walki znanej z pierwszej części.",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    },
     "instrPaczka": 1
   },
   {
@@ -17225,10 +17004,6 @@
     "upd": "2026-11-11",
     "img": "https://cdn.grypopolsku.pl/okladki/blades-of-time-d7339dbf.webp",
     "steam": 208670,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-11"
-    },
     "ukonczono": "2026-11-11",
     "tworcy": [
       "Vetix",
@@ -17313,10 +17088,6 @@
     "opis": "Daymare: 1998 to klasyczny survival horror z widokiem z trzeciej osoby (TPP), stanowiący duchowego spadkobiercę zombijowych serii z lat 90. (szczególnie Resident Evil 2).\n\nGra przenosi cię do małego miasteczka opanowanego przez śmiertelny wirus zmieniający ludzi w krwiożercze potwory.",
     "lore": "https://lorespeak.pl/games/daymare-1998",
     "yt": "https://www.youtube.com/watch?v=c31w7JwlqHI",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-08"
-    },
     "ukonczono": "2026-11-03",
     "tworcy": [
       "Vetix",
@@ -17491,10 +17262,6 @@
     "upd": "2026-11-05",
     "img": "https://cdn.grypopolsku.pl/okladki/e-shop-tycoon-c4762d6c.webp",
     "steam": 4249850,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-05"
-    },
     "opis": "E-Shop Tycoon to symulator zarządzania sklepem internetowym. Gracz zaczyna od zera jako start-up i krok po kroku buduje imperium handlu online. Optymalizuje logistykę magazynu, zatrudnia i szkoli pracowników oraz urządza biura. Musi też radzić sobie z wydarzeniami w branży i kryzysami marketingowymi.",
     "instrPaczka": 1
   },
@@ -17572,10 +17339,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/f-i-s-t-forged-in-shadow-torch-bb9c1279.webp",
     "steam": 1330470,
     "yt": "https://www.youtube.com/watch?v=PuTJxOmZg0w",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-08"
-    },
     "tworcy": [
       "Vetix",
       "Undertaker"
@@ -18367,10 +18130,6 @@
     "upd": "2026-11-07",
     "img": "https://cdn.grypopolsku.pl/okladki/space-hulk-deathwing-enhanced-edition-94b1adb4.webp",
     "steam": 816090,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    },
     "opis": "Space Hulk: Deathwing – Enhanced Edition to strzelanka pierwszoosobowa studia Streum On, oparta na kultowej grze planszowej ze świata Warhammer 40,000. Gracz jest Bibliotekarzem z Pierwszej Kompanii Mrocznych Aniołów, zwanej Deathwing. Wraz z oddziałem w terminatorskich pancerzach przemierza ciasne korytarze kosmicznego wraku i walczy z Genokradami. Grać można samemu albo w trybie współpracy dla 2–4 graczy.",
     "instrPaczka": 1
   },
@@ -18509,10 +18268,6 @@
     "upd": "2026-11-07",
     "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-heroes-trails-beyond-the-horizon-b61560d7.webp",
     "steam": 3316940,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    },
     "opis": "The Legend of Heroes: Trails beyond the Horizon to fabularna gra RPG studia Nihon Falcom z serii Trails. Zbliża się przepowiedziany koniec kontynentu Zemuria, a ludzkość przygotowuje się do pierwszego lotu w kosmos. Gracz zwiedza Republikę Calvardu z trzema różnymi bohaterami. Walki łączą działanie w czasie rzeczywistym z systemem turowym.",
     "instrPaczka": 1
   },
@@ -18810,10 +18565,6 @@
     "upd": "2026-09-11",
     "img": "https://cdn.grypopolsku.pl/okladki/forsaken-realms-vahrin-s-call-8fa1421b.webp",
     "steam": 951770,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    },
     "opis": "Forsaken Realms: Vahrin's Call to narracyjna gra RPG akcji w świecie fantasy. Gracz jest najemnikiem, który trafia do zniszczonego wojną miasta Vahrin, stojącego na skraju upadku. Postać rozwija się bez klas – można korzystać z dowolnej broni, zbroi, umiejętności, alchemii i pułapek. Od decyzji gracza zależy, czy pomoże miastu i jaki los je czeka."
   },
   {
@@ -18882,10 +18633,6 @@
     "upd": "2026-10-01",
     "img": "https://cdn.grypopolsku.pl/okladki/road-to-vostok-b21ba8e8.webp",
     "steam": 1963610,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-05"
-    },
     "opis": "Road to Vostok to hardkorowa gra survivalowa dla jednego gracza, osadzona w postapokaliptycznej strefie przygranicznej między Finlandią a Rosją. Gracz szuka zapasów, planuje i przygotowuje się do przekroczenia granicy. Po drugiej stronie znajduje się Vostok – strefa, w której śmierć oznacza utratę wszystkiego. Gra stawia na realizm i ostrożność, bo jeden błąd może zakończyć całą wyprawę."
   },
   {
@@ -18939,10 +18686,6 @@
     "upd": "2026-09-30",
     "img": "https://cdn.grypopolsku.pl/okladki/new-arc-line-ba585567.webp",
     "steam": 2458310,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-02"
-    },
     "opis": "New Arc Line to drużynowa gra RPG dla jednego gracza, w której magia ściera się ze steampunkową rewolucją. Bohater przybywa do New Arc – miasta postępu na wybrzeżu Nowego Świata. Szuka tam lekarstwa na śmiertelną chorobę, która dotknęła jego rodzinę. Gracz staje po stronie czarów, elfów i krasnoludów albo steampunkowych gadżetów, sterowców i dział Tesli."
   },
   {
@@ -19007,11 +18750,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/fallout-4-498e20a8.webp",
     "opis": "Postapokaliptyczna gra RPG z otwartym światem: po 200 latach w krypcie bohater wychodzi na zrujnowane pustkowia Bostonu w poszukiwaniu porwanego syna.",
     "yt": "https://www.youtube.com/watch?v=pTnaw_mwCBo",
-    "steam": 377160,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 377160
   },
   {
     "game": "Fallout: New Vegas",
@@ -19028,11 +18767,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/fallout-new-vegas-64f5d773.webp",
     "opis": "Kurier postrzelony i pogrzebany na pustyni Mojave rusza tropem swoich oprawców, a jego wybory decydują o losie Nowego Vegas.",
     "yt": "https://www.youtube.com/watch?v=VEh7nN4zaUk",
-    "steam": 22380,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 22380
   },
   {
     "game": "Star Wars: Knights of the Old Republic",
@@ -19049,11 +18784,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/star-wars-knights-of-the-old-republic-ba447b03.webp",
     "opis": "Klasyczne RPG od BioWare osadzone 4000 lat przed filmami: bohater odkrywa swoją przeszłość i staje między Jasną a Ciemną Stroną Mocy.",
     "yt": "https://www.youtube.com/watch?v=N9VbB4I5QJs",
-    "steam": 32370,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 32370
   },
   {
     "game": "Portal 2",
@@ -19070,11 +18801,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/portal-2-7d006f82.webp",
     "opis": "Logiczna gra z perspektywy pierwszej osoby: Chell wraca do laboratoriów Aperture Science i z pomocą działa portalowego rozwiązuje kolejne komory testowe.",
     "yt": "https://www.youtube.com/watch?v=wln19NZjFV4",
-    "steam": 620,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 620
   },
   {
     "game": "Gothic II Returning: New Balance",
@@ -19090,11 +18817,7 @@
     "upd": "2026-11-03",
     "img": "https://cdn.grypopolsku.pl/okladki/gothic-ii-returning-new-balance-b7d12836.webp",
     "opis": "Rozbudowana modyfikacja Gothic II: nowe lokacje, zadania, gildie i przebalansowana rozgrywka w świecie Khorinis.",
-    "yt": "https://www.youtube.com/watch?v=80nTVSzv0mQ",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "yt": "https://www.youtube.com/watch?v=80nTVSzv0mQ"
   },
   {
     "game": "Divinity: Original Sin 2",
@@ -19115,11 +18838,7 @@
     "steam": 435150,
     "aliasy": [
       "divinity-original-sin-2-definitive-edition"
-    ],
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    ]
   },
   {
     "game": "Enderal: Forgotten Stories",
@@ -19140,11 +18859,7 @@
     "aliasy": [
       "enderal-forgotten-stories-special-edition"
     ],
-    "steam": 933480,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 933480
   },
   {
     "game": "The Elder Scrolls IV: Oblivion",
@@ -19161,11 +18876,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/the-elder-scrolls-iv-oblivion-814831ce.webp",
     "opis": "Klasyczne RPG z otwartym światem: bohater musi zamknąć bramy Otchłani, przez które demony najeżdżają prowincję Cyrodiil.",
     "yt": "https://www.youtube.com/watch?v=8LWe7TWhEnI",
-    "steam": 22330,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 22330
   },
   {
     "game": "South Park: The Stick of Truth",
@@ -19182,11 +18893,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/south-park-the-stick-of-truth-d626134f.webp",
     "opis": "Turowe RPG w stylu serialu South Park: Nowy Chłopiec dołącza do zabawy w fantasy, która szybko wymyka się spod kontroli.",
     "yt": "https://www.youtube.com/watch?v=5fUgwe3jNXU",
-    "steam": 213670,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-03"
-    }
+    "steam": 213670
   },
   {
     "game": "The Elder Scrolls IV: Oblivion Remastered",
@@ -19252,10 +18959,6 @@
     "upd": "2026-11-04",
     "opis": "Przygodówka od twórców Life is Strange. Cztery przyjaciółki spędzają lato 1995 roku w Velvet Cove, a po 27 latach spotykają się, by zmierzyć się z tym, co wtedy ukryły.",
     "steam": 1902960,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-09"
-    },
     "tworcy": [
       "S3rafin",
       "Stroy Decroix"
@@ -19291,11 +18994,7 @@
     "status": "Gotowe",
     "img": "https://cdn.grypopolsku.pl/okladki/far-cry-blood-dragon-f92bb87d.webp",
     "opis": "Samodzielny dodatek do Far Cry 3, utrzymany w stylu neonowych filmów akcji z lat 80. Cybernetyczny komandos Rex Colt walczy na wyspie pełnej żołnierzy i smoków strzelających laserami.",
-    "steam": 233270,
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-04"
-    }
+    "steam": 233270
   },
   {
     "game": "Grand Theft Auto San Andreas: Dosłowne Tłumaczenie (Edycja Parodystyczna)",
@@ -28939,11 +28638,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/madison-f8121bff.webp",
     "opis": "MADiSON to pierwszoosobowy horror psychologiczny z 2022 roku, stworzony przez studio BLOODIOUS GAMES. Gra słynie z niezwykle gęstej, przytłaczającej atmosfery i uchodzi za jedną z najstraszniejszych produkcji ostatnich lat.\n\nWcielasz się w postać Luki, który budzi się zamknięty w ciemnym pokoju z zakrwawionymi dłońmi. Okazuje się, że chłopak stał się celem demonicznej siły (tytułowej Madison), która zmusza go do dokończenia okrutnego rytuału rozpoczętego dekady wcześniej.",
     "steam": 1670870,
-    "upd": "2026-11-07",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-07"
-    }
+    "upd": "2026-11-07"
   },
   {
     "game": "The Seven Deadly Sins: Origin",

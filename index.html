@@ -2245,7 +2245,12 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
       if(!samLk&&!/^https?:\/\//i.test(lk)){bad("Link musi zaczynać się od https://");return}
       if((nd.lore&&!/^https:\/\//i.test(nd.lore))||(nd.gamereader&&!/^https:\/\//i.test(nd.gamereader))){bad("Linki do lektora muszą zaczynać się od https://");return}
       if(nd.id){nd.id=slug(nd.id);if(items.some(function(g){return keyOf(g)===nd.id})){bad("Adres /gra/"+nd.id+"/ jest już zajęty – zmień „Osobny adres”.");return}}
-      else if(!od.dodatkowe&&items.some(function(g){return slug(g.game)===slug(nd.game)})){var gx=items.filter(function(g){return slug(g.game)===slug(nd.game)})[0];bad("Gra „"+nd.game+"” jest już w katalogu ("+gx.platform+"). Jeśli to inna platforma, wpisz „Osobny adres”, np. "+slug(nd.game)+"-"+subKon(nd.platform)+" – albo odrzuć zgłoszenie.");return}
+      else if(!od.dodatkowe&&items.some(function(g){return slug(g.game)===slug(nd.game)})){
+        // (12.12) gra już jest w katalogu: ta sama platforma = kolejne spolszczenie przy tej grze (jak w sync.mjs / mergeApproved, np. Grounded 2 od innego autora);
+        // inna platforma = osobna karta („Osobny adres”); ten sam link = już jest
+        var gx=items.filter(function(g){return keyOf(g)===slug(nd.game)})[0]||items.filter(function(g){return slug(g.game)===slug(nd.game)})[0],pn=function(v){return platJedna(v||"PC").toLowerCase().replace(/\s+/g,"")};
+        if(lk&&(gx.link===lk||spExtra(gx).some(function(s){return s.link===lk}))){bad("To spolszczenie (ten sam link) już jest przy grze „"+gx.game+"” – odrzuć zgłoszenie.");return}
+        if(pn(gx.platform)!==pn(nd.platform)){bad("Gra „"+nd.game+"” jest już w katalogu ("+gx.platform+"). Jeśli to inna platforma, wpisz „Osobny adres”, np. "+slug(nd.game)+"-"+subKon(nd.platform)+" – albo odrzuć zgłoszenie.");return}}
       if(nd.steam&&!/^\d{1,8}([\s,;]+\d{1,8})*$/.test(nd.steam)){bad("Steam ID to sam numer (np. 372360) – albo zostaw puste.");return}
       if(nd.yt&&!/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/.test(nd.yt)){bad("Link do YouTube musi wyglądać tak: https://www.youtube.com/watch?v=… albo https://youtu.be/… – albo zostaw puste.");return}
       if(lk)nd.link=lk;if(od.pl==="of")nd.pl="of";nd.prog=Math.max(0,Math.min(100,+nd.prog||0));

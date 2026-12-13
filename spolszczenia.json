@@ -20026,7 +20026,20 @@
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4956",
     "dodano": "2026-10-30",
     "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-2-76a693bd.webp",
-    "opis": "Resident Evil 2 to klasyczny survival horror Capcomu z 1998 roku, wydany pierwotnie na PlayStation. Policjant Leon S. Kennedy i studentka Claire Redfield trafiają do Raccoon City opanowanego przez zombie po wycieku wirusa T. Gracz przemierza komisariat i podziemne laboratoria, oszczędzając amunicję i rozwiązując zagadki. Gra ma dwie kampanie, a decyzje w pierwszej wpływają na przebieg drugiej."
+    "opis": "Resident Evil 2 to klasyczny survival horror Capcomu z 1998 roku, wydany pierwotnie na PlayStation. Policjant Leon S. Kennedy i studentka Claire Redfield trafiają do Raccoon City opanowanego przez zombie po wycieku wirusa T. Gracz przemierza komisariat i podziemne laboratoria, oszczędzając amunicję i rozwiązując zagadki. Gra ma dwie kampanie, a decyzje w pierwszej wpływają na przebieg drugiej.",
+    "spolszczenia": [
+      {
+        "id": "resident-evil-2--cuba-z-retrofajne",
+        "author": "Cuba z RetroFajne",
+        "link": "https://retrofajne.pl/spolszczenia/playstation-1/resident-evil-2/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-13",
+        "dodano": "2026-12-13"
+      }
+    ]
   },
   {
     "game": "Grand Theft Auto1: Definitive Retro Edition (GTA 1 + London '69 + London '61)",
@@ -29166,31 +29179,6 @@
     "upd": "2026-12-13"
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.9",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-10",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    },
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ]
-  },
-  {
     "game": "Broken Sword 2",
     "platform": "Sony PSX",
     "type": "Napisy",
@@ -29219,5 +29207,126 @@
     "img": "https://cdn.grypopolsku.pl/okladki/medal-of-honor-dc15c0dc.webp",
     "opis": "Medal of Honor to przełomowa pierwszoosobowa strzelanka (FPS) osadzona w realiach II wojny światowej, stworzona przez studio DreamWorks Interactive i wydana przez Electronic Arts pod koniec 1999 roku wyłącznie na pierwszą konsolę Sony PlayStation (PSX). Pomysłodawcą i producentem gry był słynny reżyser Steven Spielberg, który zainspirowany pracami nad filmem Szeregowiec Ryan postanowił stworzyć interaktywną, realistyczną opowieść wojenną na konsole. Produkcja zapoczątkowała jedną z najważniejszych serii FPS w historii i udowodniła, że gatunek ten może doskonale funkcjonować na kontrolerze konsolowym.",
     "upd": "2026-12-13"
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
+    ]
+  },
+  {
+    "game": "Sniper Elite 3",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-elite-3",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-3-5eef85b7.webp",
+    "opis": "Sniper Elite 3 to taktyczna trzecioosobowa strzelanka z elementami skradanki, stworzona przez brytyjskie studio Rebellion Developments i wydana w czerwcu 2014 roku (na PC przez Rebellion, a na konsole we współpracy z 505 Games). Produkcja jest chronologicznym prequelem Sniper Elite V2 i przenosi akcję ze zrujnowanego Berlina w upalne, rozległe plenery Afryki Północnej okresu II wojny światowej. W 2019 roku ukazała się także kompletna edycja Sniper Elite 3 Ultimate Edition na konsolę Nintendo Switch, zawierająca wszystkie wydane wcześniej dodatki DLC (w tym kampanię Save Churchill).",
+    "steam": 238090,
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Sniper Elite V2 Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-elite-v2-remastered",
+    "genre": "Akcja",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-v2-remastered-570cf69f.webp",
+    "opis": "Sniper Elite V2 Remastered to odświeżona edycja taktycznej trzecioosobowej strzelanki z elementami skradanki, stworzona i wydana przez brytyjskie studio Rebellion Developments 14 maja 2019 roku na komputery PC oraz konsole PlayStation 4, Xbox One i Nintendo Switch. Gra jest remasterem wydanego w 2012 roku Sniper Elite V2 (będącego z kolei rebootem oryginalnego Sniper Elite z 2005 roku) i oferuje poprawioną oprawę graficzną, wszystkie wydane wcześniej dodatki DLC, nowy tryb fotograficzny oraz zestaw dodatkowych grywalnych postaci z serii Zombie Army.",
+    "steam": 728740,
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Medal of Honor: Underground",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/medal-of-honor-underground/",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/medal-of-honor-underground-08e4b8a6.webp",
+    "opis": "Medal of Honor: Underground to pierwszoosobowa strzelanka (FPS) osadzona w realiach II wojny światowej, stworzona przez studio DreamWorks Interactive i wydana przez Electronic Arts w październiku 2000 roku na pierwszą konsolę Sony PlayStation (PSX) — pod koniec jej rynkowego życia (w tym samym okresie na rynek trafiało już PlayStation 2). Produkcja jest bezpośrednim prequelem pierwszej części Medal of Honor z 1999 roku i wyróżnia się przede wszystkim tym, że główną bohaterką jest kobieta działająca we francuskim ruchu oporu, co było wówczas rzadkością w grach wojennych.",
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Resident Evil: Director's Cut",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/resident-evil-directors-cut/",
+    "genre": "Horror",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-director-s-cut-fceea015.webp",
+    "opis": "Resident Evil: Director's Cut to rozszerzona i poprawiona reedycja przełomowego survival horroru z 1996 roku, stworzona i wydana przez firmę Capcom we wrześniu 1997 roku na konsolę Sony PlayStation (PSX). Wydanie powstało z powodu opóźnień prac nad Resident Evil 2 (pierwotnej wersji znanej jako Resident Evil 1.5), aby wypełnić lukę w kalendarzu wydawniczym Capcomu i zrekompensować graczom czas oczekiwania (w zestawie dołączano zresztą płytę demonstracyjną Resident Evil 2). W 1998 roku ukazała się również edycja DualShock Version, wzbogacona o obsługę analogowych gałek oraz wibracji, ale ze zmienioną — i powszechnie krytykowaną — ścieżką dźwiękową.",
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Resident Evil 3: Nemesis",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "0.9.2 BETA",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/resident-evil-3-nemesis/",
+    "genre": "Horror",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-3-nemesis-dreamcast-b063a097.webp",
+    "opis": "Resident Evil 3: Nemesis (w Japonii wydana jako Biohazard 3: Last Escape) to trzecia główna odsłona kultowej serii survival horror, stworzona i wydana przez firmę Capcom we wrześniu 1999 roku na konsolę Sony PlayStation (PSX), a następnie przeniesiona na komputery PC, Segę Dreamcast oraz Nintendo GameCube. Pierwotnie gra była projektowana jako poboczna odsłona cyklu (spin-off), podczas gdy główny zespół pracował nad Resident Evil Code: Veronica, jednak w trakcie produkcji Capcom awansował ją do pełnoprawnej trzeciej części numerowanej.",
+    "upd": "2026-12-13",
+    "id": "resident-evil-3-nemesis-psx",
+    "osobna": true
+  },
+  {
+    "game": "Resident Evil 3: Nemesis",
+    "platform": "Dreamcast",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "0.9 BETA",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/sega-dreamcast/resident-evil-3-nemesis/",
+    "genre": "Horror",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-3-nemesis-dreamcast-b063a097.webp",
+    "opis": "Resident Evil 3: Nemesis (w Japonii wydana jako Biohazard 3: Last Escape) to trzecia główna odsłona kultowej serii survival horror, stworzona i wydana przez firmę Capcom we wrześniu 1999 roku na konsolę Sony PlayStation (PSX), a następnie przeniesiona na komputery PC, Segę Dreamcast oraz Nintendo GameCube. Pierwotnie gra była projektowana jako poboczna odsłona cyklu (spin-off), podczas gdy główny zespół pracował nad Resident Evil Code: Veronica, jednak w trakcie produkcji Capcom awansował ją do pełnoprawnej trzeciej części numerowanej.",
+    "upd": "2026-12-13",
+    "id": "resident-evil-3-nemesis-dreamcast",
+    "osobna": true
   }
 ]

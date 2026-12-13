@@ -29131,7 +29131,8 @@
       "kto": "Harddrive",
       "dzien": "2026-12-13"
     },
-    "yt": "https://www.youtube.com/watch?v=9gOVUOZDlz8"
+    "yt": "https://www.youtube.com/watch?v=9gOVUOZDlz8",
+    "ukonczono": "2026-12-13"
   },
   {
     "game": "The Lamplighters League",
@@ -29148,6 +29149,21 @@
     "opis": "The Lamplighters League (często z podtytułem and the Tower at the End of the World) to turowa gra taktyczna z elementami skradanki w czasie rzeczywistym, stworzona przez amerykańskie studio Harebrained Schemes (twórców trylogii Shadowrun i BattleTech) i wydana przez Paradox Interactive 3 października 2023 roku. Produkcja osadzona jest w alternatywnych latach 30. XX wieku i stylizowana na klasyczną przygodówkę pulp w klimacie filmów o Indianie Jonesie.",
     "steam": 1167750,
     "upd": "2026-12-12"
+  },
+  {
+    "game": "Alundra",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "0.9 BETA",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/alundra/",
+    "genre": "RPG",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/alundra-c048f563.webp",
+    "opis": "Alundra (wydana w Europie jako The Adventures of Alundra) to kultowa dwuwymiarowa gra z gatunku action RPG, stworzona przez japońskie studio Matrix Software i wydana w 1997 roku na konsolę PlayStation (przez Sony w Japonii i Europie oraz przez Working Designs w Ameryce Północnej). Za projektem stali byli twórcy klasycznego Landstalkera ze studia Climax Entertainment, dzięki czemu gra szybko zyskała status jednego z najlepszych klonów serii The Legend of Zelda w historii — wyróżniając się jednak znacznie mroczniejszą, dojrzałą fabułą i wyjątkowo wymagającymi łamigłówkami.",
+    "upd": "2026-12-13"
   },
   {
     "game": "The Seven Deadly Sins: Origin",
@@ -29175,18 +29191,33 @@
     ]
   },
   {
-    "game": "Alundra",
+    "game": "Broken Sword 2",
     "platform": "Sony PSX",
     "type": "Napisy",
     "status": "Testy",
     "prog": 0,
-    "ver": "0.9 BETA",
+    "ver": "0.2 BETA",
     "author": "Cuba z RetroFajne",
-    "link": "https://retrofajne.pl/spolszczenia/playstation-1/alundra/",
-    "genre": "RPG",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/broken-sword-2/",
+    "genre": "Przygodowa",
     "dodano": "2026-12-13",
-    "img": "https://cdn.grypopolsku.pl/okladki/alundra-c048f563.webp",
-    "opis": "Alundra (wydana w Europie jako The Adventures of Alundra) to kultowa dwuwymiarowa gra z gatunku action RPG, stworzona przez japońskie studio Matrix Software i wydana w 1997 roku na konsolę PlayStation (przez Sony w Japonii i Europie oraz przez Working Designs w Ameryce Północnej). Za projektem stali byli twórcy klasycznego Landstalkera ze studia Climax Entertainment, dzięki czemu gra szybko zyskała status jednego z najlepszych klonów serii The Legend of Zelda w historii — wyróżniając się jednak znacznie mroczniejszą, dojrzałą fabułą i wyjątkowo wymagającymi łamigłówkami.",
+    "img": "https://cdn.grypopolsku.pl/okladki/broken-sword-2-850d6e84.webp",
+    "opis": "Broken Sword II: The Smoking Mirror (w Polsce wydana jako Broken Sword II: W cieniu templariuszy – Zwierciadło dymów lub po prostu Broken Sword II: Zwierciadło dymów) to klasyczna dwuwymiarowa gra przygodowa typu point-and-click, stworzona przez brytyjskie studio Revolution Software pod kierownictwem Charlesa Cecila i wydana pierwotnie w październiku 1997 roku na komputery PC (Windows) oraz konsolę PlayStation. Produkcja stanowi bezpośrednią kontynuację przebojowego Broken Sword: The Shadow of the Templars (1996) i była czwartą oraz ostatnią grą studia zbudowaną na autorskim silniku Virtual Theatre.",
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Medal of Honor",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "0.7.3 BETA",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/medal-of-honor/",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/medal-of-honor-dc15c0dc.webp",
+    "opis": "Medal of Honor to przełomowa pierwszoosobowa strzelanka (FPS) osadzona w realiach II wojny światowej, stworzona przez studio DreamWorks Interactive i wydana przez Electronic Arts pod koniec 1999 roku wyłącznie na pierwszą konsolę Sony PlayStation (PSX). Pomysłodawcą i producentem gry był słynny reżyser Steven Spielberg, który zainspirowany pracami nad filmem Szeregowiec Ryan postanowił stworzyć interaktywną, realistyczną opowieść wojenną na konsole. Produkcja zapoczątkowała jedną z najważniejszych serii FPS w historii i udowodniła, że gatunek ten może doskonale funkcjonować na kontrolerze konsolowym.",
     "upd": "2026-12-13"
   }
 ]

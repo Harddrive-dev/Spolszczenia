@@ -122,6 +122,23 @@ for(const g of list)if(g.opis)g.opis=opisCut(g.opis);
 // dawne nazwy gatunków (np. z wcześniejszych edycji w panelu, które automat nanosi przy każdym przebiegu) -> obecne
 const GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","Survival":"Akcja"};
 for(const g of list)if(GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre];
+// (13.12, prośba właściciela) Twórcy gier VetSpolszczenia z ich publicznego API (/api/projects – pola „przygotowal” i „pomagali”).
+// Pobieramy najwyżej co 12 h (kopia: vet-tworcy.json), dopisujemy osoby do „Twórców” gry z linkiem do ich projektu (projekt.html?id=…).
+// Tylko DOPISUJEMY (nikogo nie usuwamy); nick bez emoji na końcu („Rogal 🥐” → „Rogal”). Błąd sieci = zostaje stara kopia.
+{const PLIK="vet-tworcy.json";let VT={t:0,p:{}};try{VT=JSON.parse(fs.readFileSync(PLIK,"utf8"))}catch(e){}
+ const vetId=g=>{const m=String(g.link||"").match(/vetspolszczenia\.pl\/projekt\.html\?id=([^&#\s]+)/i);if(!m)return"";let id=m[1];try{id=decodeURIComponent(id)}catch(e){}return id.toLowerCase()};
+ const nieW=new Set(VT.b||[]),brak=list.some(g=>{const id=vetId(g);return id&&!VT.p[id]&&!nieW.has(id)}),wiek=Date.now()-(VT.t||0); // nowa gra Vet spoza kopii = pobierz od razu (najwyżej co godzinę)
+ if(wiek>12*3600e3||(brak&&wiek>3600e3)){try{const r=await fetch("https://vetspolszczenia.pl/api/projects",{headers:{"user-agent":"GryPoPolsku.pl-katalog/1.0 (+https://grypopolsku.pl)"},signal:AbortSignal.timeout(20000)});
+   if(r.ok){const d=await r.json(),l=Array.isArray(d)?d:(d&&d.projects)||[],nick=x=>String(x&&typeof x==="object"?x.nick||"":x||"").replace(/[^\p{L}\p{N}._\-\s]+/gu,"").trim().slice(0,40),pr={};
+    const lista=v=>{if(Array.isArray(v))return v;if(typeof v==="string"&&v.trim()){try{const x=JSON.parse(v);return Array.isArray(x)?x:[]}catch(e){}}return[]};
+    for(const v of l){if(!v||!v.id)continue;const n=[nick(v.przygotowal),...lista(v.pomagali).map(nick)].filter(Boolean);pr[String(v.id).toLowerCase()]=[...new Set(n)]}
+    if(Object.values(pr).filter(x=>x.length).length>=l.length/3){VT={t:Date.now(),p:pr,b:[...new Set(list.map(vetId).filter(id=>id&&!pr[id]))]}; // b = gry z naszego katalogu, których projektu nie ma w API (bez ponownego pytania co godzinę)
+    fs.writeFileSync(PLIK,JSON.stringify(VT,null,1)+"\n");console.log("Vet – twórcy z API:",Object.keys(pr).length,"projektów")}}
+   else console.log("Vet – API HTTP",r.status,"(zostaje stara kopia)")}catch(e){console.log("Vet – API niedostępne:",String(e.message||e).slice(0,80))}}
+ let dop=0;for(const g of list){const id=vetId(g);if(!id)continue;
+  const n=VT.p[id];if(!n||!n.length)continue;const tw=Array.isArray(g.tworcy)?g.tworcy.slice():[];const low=new Set(tw.map(x=>String(x).toLowerCase()));
+  for(const x of n)if(!low.has(x.toLowerCase())&&tw.length<30){tw.push(x);low.add(x.toLowerCase());dop++}if(tw.length)g.tworcy=tw}
+ if(dop)console.log("Vet – dopisani twórcy:",dop)}
 // (13.12, prośba właściciela) Jedna pisownia nicku twórcy w całym katalogu (Autor, Twórcy, dodatkowe spolszczenia) – strony /tworca/ i podpisy się zgadzają.
 // Tylko pewne przypadki (ta sama nazwa inną wielkością liter / spacją albo prawdziwe imię z nickiem w nawiasie). Pozostałe pary – tylko po potwierdzeniu właściciela.
 const AUTOR_ALIAS={"promptowy":"Promptowy","Winegar":"WinegaR","VHS":"vhs","Bartłomiej Duda (Ikskoks)":"ikskoks","ikskoks (GNU FreeDink)":"ikskoks","Twig":"twig",

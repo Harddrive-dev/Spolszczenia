@@ -4255,9 +4255,9 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="pumie
   document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("#pulview [data-tip]");if(el)pokaz(el);else ukryj()});
   addEventListener("scroll",ukryj,{passive:true})})();
 
-// ====== (14.12) „📊 Statystyki” dla twórców spolszczeń (#/statystyki) – DEV grupy z listy STAT_GR (na razie tylko VetSpolszczenia) i admin ======
+// ====== (14.12) „📊 Statystyki” dla twórców spolszczeń (#/statystyki) – DEV grupy z listy STAT_GR (VetSpolszczenia, od 13.12 wieczorem też ikskoks) i admin (przełącznik grup, DST.gr) ======
 // Liczby daje funkcja Supabase „statystyki” (Umami + tabele pobrania / oceny / tawerna_wpisy; tylko gry grupy). Pamięć „dst.c” (konto, kasowana po wylogowaniu).
-var STATHASH="#/statystyki",onDst=false,STAT_GR=["VetSpolszczenia"],DST={okres:"30d",d:{},err:"",sort:"pob",q:"",all:0,ld:{}};
+var STATHASH="#/statystyki",onDst=false,STAT_GR=["VetSpolszczenia","ikskoks"],DST={okres:"30d",gr:"",d:{},err:"",sort:"pob",q:"",all:0,ld:{}};
 function dstGr(g){return (g||[]).some(function(x){return STAT_GR.some(function(s){return String(x).toLowerCase()===s.toLowerCase()})})}
 // czy konto ma „Statystyki” – po wczytaniu roli z bazy, wcześniej z pamięci „ja.c” (bez skakania menu)
 function dstMa(){if(roleLoaded)return isAdmin()||(isDev()&&dstGr(myGrp));var j=jaId();if(!j)return false;try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return !!(c&&c.id===j.id&&(c.r==="admin"||(c.r==="dev"&&dstGr(c.g))))}catch(e){return false}}
@@ -4265,16 +4265,17 @@ function umodtHash(){return isAdmin()?PUHASH:isMod()?SHASH:STATHASH}
 function dstPam(zap){try{var u=me()||jaId();if(!u)return;if(zap){localStorage.setItem("dst.c",JSON.stringify({u:u.id,d:DST.d}));return}
   var c=JSON.parse(localStorage.getItem("dst.c")||"null");if(c&&c.u===u.id&&c.d&&!Object.keys(DST.d).length)DST.d=c.d}catch(e){}}
 function showDst(){enterView("dst","Statystyki spolszczeń – GryPoPolsku.pl");dstPam();renderDst();dstLaduj()}
-async function dstLaduj(){var z=DST.okres;if(!CM||!me()||DST.ld[z])return;if(roleLoaded&&!dstMa())return;DST.ld[z]=1;
+function dstKl(){return (isAdmin()?DST.gr||STAT_GR[0]:"")+"|"+DST.okres}
+async function dstLaduj(){var z=dstKl(),ok=DST.okres,gr=isAdmin()?DST.gr||STAT_GR[0]:"";if(!CM||!me()||DST.ld[z])return;if(roleLoaded&&!dstMa())return;DST.ld[z]=1;
   try{try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();   // przeglądarka twórcy nie nabija sobie wejść
-    var r=await sb.functions.invoke("statystyki",{body:{okres:z}});
+    var r=await sb.functions.invoke("statystyki",{body:gr?{okres:ok,grupa:gr}:{okres:ok}});
     if(r.error||!r.data||(r.data.error&&r.data.error!=="wkrotce"))throw new Error((r.data&&r.data.error)||(r.error&&r.error.message)||"Błąd funkcji");
     var zm=JSON.stringify(r.data.gry||r.data)!==JSON.stringify((DST.d[z]||{}).gry||DST.d[z]);DST.d[z]=r.data;DST.err="";dstPam(1);if(zm&&onDst)renderDst()}
   catch(e){DST.err=String(e&&e.message||e);if(onDst)renderDst();setTimeout(function(){DST.ld[z]=0},30000);return}
   setTimeout(function(){DST.ld[z]=0},300000)}
 function dstOcena(G){var s=0,n=0,nw=0;G.forEach(function(g){if(g.oc){s+=g.oc.s*g.oc.n;n+=g.oc.n;nw+=g.oc.nw||0}});return {s:n?Math.round(s/n*10)/10:0,n:n,nw:nw}}
 function dstDz(d){var x=new Date(d+"T12:00:00");return x.getDate()+" "+["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"][x.getMonth()]}
-function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[DST.okres],gr=(D&&D.grupa)||"Twojej grupy";
+function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()],gr=(D&&D.grupa)||"Twojej grupy";
   var hd=VBACK+'<div class="puhd"><small>Dla twórców spolszczeń</small><h2><i class=ik-chart></i> Statystyki'+(D&&D.grupa?' – '+esc(D.grupa):'')+'</h2><p>Jak radzą sobie Wasze spolszczenia na GryPoPolsku.pl – widzą to tylko konta DEV grupy i administrator</p></div>';
   if(!CM){v.innerHTML=hd+'<p class="msg">Statystyki są chwilowo niedostępne.</p>';return}
   var zp=!!D;if(!zp&&(authWait()||(me()&&!roleLoaded))){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';return}
@@ -4282,6 +4283,7 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[DST.okres],gr=(
   if(roleLoaded&&!dstMa()){v.innerHTML=hd+'<p class="msg">'+(isDev()?'Statystyki dla Twojej grupy pojawią się wkrótce.':'Statystyki są dla twórców spolszczeń (konta DEV).')+'</p>';return}
   if(D&&D.error==="wkrotce"){v.innerHTML=hd+'<p class="msg">Statystyki dla Twojej grupy pojawią się wkrótce.</p>';return}
   var O=[["7d","7 dni"],["30d","30 dni"],["all","Od początku"]],h=hd+'<div class="dsto" role="group" aria-label="Okres">'+O.map(function(o){return '<button type="button" class="btn'+(o[0]===DST.okres?' on':'')+'" data-dsto="'+o[0]+'"'+(o[0]===DST.okres?' aria-pressed="true"':'')+'>'+o[1]+'</button>'}).join("")+'</div>';
+  if(isAdmin()&&STAT_GR.length>1)h+='<div class="dsto" role="group" aria-label="Grupa"><small class="cvmuted" style="align-self:center">Grupa:</small>'+STAT_GR.map(function(g){var on=g===(DST.gr||STAT_GR[0]);return '<button type="button" class="btn'+(on?' on':'')+'" data-dstg="'+esc(g)+'"'+(on?' aria-pressed="true"':'')+'>'+esc(g)+'</button>'}).join("")+'</div>';
   if(DST.err&&!D)h+='<p class="msg err">Nie udało się wczytać statystyk: '+esc(DST.err)+'</p>';
   if(!D){v.innerHTML=h+(DST.err?'':'<p class="msg"><span class="spn"></span>Wczytuję statystyki…</p>');return}
   var G=D.gry||[],S=function(k){var r=0;G.forEach(function(g){r+=k==="tw"?(g.tw?g.tw.n:0):(+g[k]||0)});return r},oc=dstOcena(G),twNw=0;G.forEach(function(g){if(g.tw)twNw+=g.tw.nw||0});
@@ -4306,8 +4308,8 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[DST.okres],gr=(
   h+='<p class="dstn">Liczymy kliknięcia przycisku „Pobierz” na stronach gier (od 2 grudnia) – nie wiemy, czy plik pobrał się do końca. Wejścia na strony gier liczymy od 13 grudnia. Roboty się nie liczą, a przeglądarka, w której otworzysz tę stronę, przestaje nabijać liczby.'+(mix?' * do 13 grudnia kliknięcia na stronie gry z kilkoma spolszczeniami liczyliśmy razem.':'')+' Liczby odświeżają się co kilka minut.'+(D.uwagi?'<br>Część danych chwilowo niedostępna – spróbuj później.':'')+'</p>';
   var kl=h.replace(/ value="[^"]*"/,"");if(v._h===kl)return;var foc=document.activeElement&&document.activeElement.id==="dstq",ss=foc?document.activeElement.selectionStart:0;
   v.innerHTML=h;v._h=kl;if(foc){var qi=$("dstq");qi.focus();try{qi.setSelectionRange(ss,ss)}catch(e){}}}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#dstview [data-dsto],#dstview [data-dsts],#dstview [data-dstall]");if(!t)return;
-  if(t.dataset.dsto){DST.okres=t.dataset.dsto;renderDst();dstLaduj()}else if(t.dataset.dsts){DST.sort=t.dataset.dsts;renderDst()}else{DST.all=1;renderDst()}});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#dstview [data-dsto],#dstview [data-dsts],#dstview [data-dstall],#dstview [data-dstg]");if(!t)return;
+  if(t.dataset.dstg){DST.gr=t.dataset.dstg;DST.all=0;DST.q="";renderDst();dstLaduj()}else if(t.dataset.dsto){DST.okres=t.dataset.dsto;renderDst();dstLaduj()}else if(t.dataset.dsts){DST.sort=t.dataset.dsts;renderDst()}else{DST.all=1;renderDst()}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="dstq"){DST.q=e.target.value;renderDst()}});
 function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":onNz?"nz":onDst?"dst":""}
 var PEND=null;

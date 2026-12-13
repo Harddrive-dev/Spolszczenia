@@ -102,7 +102,7 @@ window.addEventListener("resize",fitChip);
 // (2.12) pasek u góry zapamiętany w przeglądarce („hdr.h”, prywatne – kasowane po wylogowaniu): strony Aktualności, Tawerny i gier wstawiają go od razu, zanim wczyta się baza
 var ROLOK=0;function hdrH(u,h){try{var o=JSON.parse(localStorage.getItem("hdr.h")||"null");var r=ROLOK?myRole:(o&&o.u===u?o.r:null);if(!o||o.u!==u||o.h!==h||o.r!==r)localStorage.setItem("hdr.h",JSON.stringify({u:u,h:h,r:r}))}catch(e){}}
 // (14.12) „📊 Statystyki” w menu DEV-a – tylko grupy z listy (jak STAT_GR w index.html); grupy z pamięci „ja.c” (zapisuje strona główna)
-function statGr(u){try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return !!(c&&c.id===u&&(c.g||[]).some(function(x){return /^vetspolszczenia$/i.test(String(x))}))}catch(e){return false}}
+function statGr(u){try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return !!(c&&c.id===u&&(c.g||[]).some(function(x){return /^(vetspolszczenia|ikskoks)$/i.test(String(x))}))}catch(e){return false}}
 function rolaZ(u){if(ROLOK)return myRole;if(myRole)return myRole;try{var o=JSON.parse(localStorage.getItem("hdr.h")||"null");return o&&o.u===u?o.r:null}catch(e){return null}}
 // (3.12) 🔔 Powiadomienia i ✉️ Wiadomości obok nicku (jak w index.html) – klik rozwija podgląd z /powiad.js; zanim się wczyta, to zwykłe linki do Tawerny
 var PD_DZW='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>',

@@ -4298,8 +4298,8 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()],gr=(D&
     ["#7cc4ff","<i class=ik-eye></i>",pulN(S("wej")),"Wejść na strony gier",D.od<D.umOd?"liczone od 13 grudnia":okr],
     ["#f2c14e","★",oc.n?String(oc.s).replace(".",","):"–","Średnia ocena",oc.n+" "+(oc.n===1?"ocena":oc.n%10>=2&&oc.n%10<=4&&(oc.n%100<10||oc.n%100>=20)?"oceny":"ocen")+(oc.nw?" · nowych +"+oc.nw:"")],
     ["#c99bff","<i class=ik-chat></i>",pulN(S("tw")),"Wpisów w Tawernie","przy Waszych grach"+(twNw?" · nowych +"+twNw:"")],
-    ["#ff9f6e","<i class=ik-pad></i>",pulN(G.length),"Spolszczeń w katalogu",G.filter(function(g){return g.dod}).length?"w tym "+G.filter(function(g){return g.dod}).length+" dodatkowych":"główne spolszczenia gier"]];
-  h+='<div class="pukpi dstk">'+K.map(function(k){return '<div class="puk" style="--c:'+k[0]+'"><span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></div>'}).join("")+'</div>';
+    ["#ff9f6e","<i class=ik-pad></i>",pulN(G.length),"Spolszczeń w katalogu",""]];
+  h+='<div class="pukpi dstk">'+K.map(function(k){return '<div class="puk" style="--c:'+k[0]+'"><span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span>'+(k[4]?'<em>'+esc(k[4])+'</em>':'')+'</div>'}).join("")+'</div>';
   // wykres: kliknięcia „Pobierz” dzień po dniu
   var mx=1;dni.forEach(function(d){mx=Math.max(mx,+W[d]||0)});
   h+='<div class="dstw"><h3>Kliknięcia „Pobierz” dzień po dniu <small>'+(DST.okres==="7d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></h3><div class="dstwb'+(dni.length>10?' dl':'')+'">'+dni.map(function(d,i){var n=+W[d]||0;var hp=n?Math.max(3,Math.round(n*84/mx)):0;return '<div class="dstc" title="'+esc(dstDz(d)+": "+n)+'"><i style="height:'+hp+'%"></i>'+(n?'<b'+(n===mx?' class="mx"':'')+' style="bottom:calc('+hp+'% + 2px)">'+n+'</b>':'')+'<small>'+(dni.length<=10||(i%5===0&&dni.length-1-i>=3)||i===dni.length-1?esc(dstDz(d)):'')+'</small></div>'}).join("")+'</div></div>';

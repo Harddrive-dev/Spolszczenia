@@ -125,7 +125,7 @@ for(const g of list)if(GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre];
 // (13.12, prośba właściciela) Twórcy gier VetSpolszczenia z ich publicznego API (/api/projects – pola „przygotowal” i „pomagali”).
 // Pobieramy najwyżej co 12 h (kopia: vet-tworcy.json), dopisujemy osoby do „Twórców” gry z linkiem do ich projektu (projekt.html?id=…).
 // Tylko DOPISUJEMY (nikogo nie usuwamy); nick bez emoji na końcu („Rogal 🥐” → „Rogal”). Błąd sieci = zostaje stara kopia.
-{const PLIK="vet-tworcy.json";let VT={t:0,p:{}};try{VT=JSON.parse(fs.readFileSync(PLIK,"utf8"))}catch(e){}
+{const PLIK="dane/vet-tworcy.json";let VT={t:0,p:{}};try{VT=JSON.parse(fs.readFileSync(PLIK,"utf8"))}catch(e){}
  const vetId=g=>{const m=String(g.link||"").match(/vetspolszczenia\.pl\/projekt\.html\?id=([^&#\s]+)/i);if(!m)return"";let id=m[1];try{id=decodeURIComponent(id)}catch(e){}return id.toLowerCase()};
  const nieW=new Set(VT.b||[]),brak=list.some(g=>{const id=vetId(g);return id&&!VT.p[id]&&!nieW.has(id)}),wiek=Date.now()-(VT.t||0); // nowa gra Vet spoza kopii = pobierz od razu (najwyżej co godzinę)
  if(wiek>12*3600e3||(brak&&wiek>3600e3)){try{const r=await fetch("https://vetspolszczenia.pl/api/projects",{headers:{"user-agent":"GryPoPolsku.pl-katalog/1.0 (+https://grypopolsku.pl)"},signal:AbortSignal.timeout(20000)});
@@ -163,7 +163,7 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
 // Klucz = nick autora małymi literami (szukany w polu Autor i w Twórcach). Link dokładamy tylko, gdy go jeszcze nie ma.
 // (13.12) Linki twórców są w tworcy.json (klucz = adres strony twórcy /tworca/<klucz>/, np. "ogrod-balamb"). Do „Informacji o spolszczeniu”
 // trafiają TYLKO, gdy twórca jest jedynym autorem głównego spolszczenia gry (prośba właściciela); przy wspólnych pracach są zdejmowane.
-{let TWL={};try{TWL=JSON.parse(fs.readFileSync("tworcy.json","utf8"))}catch(e){}
+{let TWL={};try{TWL=JSON.parse(fs.readFileSync("dane/tworcy.json","utf8"))}catch(e){}
  const sl=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const wszystkie=new Set();for(const v of Object.values(TWL))for(const x of (v&&v.linki)||[])if(x&&x.u)wszystkie.add(x.u);
  for(const g of list){const au=String(g.author||"").trim(),tw=Array.isArray(g.tworcy)?g.tworcy.map(x=>String(x).trim()).filter(Boolean):[];

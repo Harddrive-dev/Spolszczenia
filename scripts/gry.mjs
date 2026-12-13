@@ -89,7 +89,7 @@ const TW_MIN=2,twNorm=x=>String(x||"").replace(/\s+i inni$/i,"").trim(),twOk=x=>
 const twG0=g=>(Array.isArray(g.tworcy)&&g.tworcy.length?g.tworcy.map(x=>typeof x==="string"?x:(x&&x.name)||""):String(g.author||"").replace(/\s+i inni$/,"").split(/\s*,\s*/)).map(x=>String(x).trim()).filter(x=>x&&x!=="—");
 const TWSET=(()=>{const m=new Map();for(const o of ALLG){const k=new Set();for(const x of twG0(o.g).concat(String(o.g.author||"").split(/\s*,\s*/),...(Array.isArray(o.g.spolszczenia)?o.g.spolszczenia:[]).map(sp=>String(sp&&sp.author||"").split(/\s*,\s*/))).map(twNorm).filter(twOk))k.add(slug(x));for(const x of k)if(x)m.set(x,(m.get(x)||0)+1)}return new Set([...m].filter(e=>e[1]>=TW_MIN).map(e=>e[0]))})();
 // (13.12, prośba właściciela) linki twórcy (tworcy.json) w karcie jego spolszczenia, w rzędzie z „Plik czysty” – każdy tłumacz przy swoim tłumaczeniu
-let TWL={};try{TWL=JSON.parse(fs.readFileSync("tworcy.json","utf8"))}catch(e){}
+let TWL={};try{TWL=JSON.parse(fs.readFileSync("dane/tworcy.json","utf8"))}catch(e){}
 // ikonka po adresie (Discord, YouTube, kawa/wsparcie, reszta = strona); nazwa z tworcy.json w podpowiedzi (title) i dla czytników ekranu
 const TWIK={dc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>',
  yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>',
@@ -157,7 +157,7 @@ let SKANPC={};
  catch(e){try{SKANPC=JSON.parse(fs.readFileSync(kopia,"utf8"))}catch(e2){SKANPC={}}}}
 // (10.12) ręczne blokady (skan-recznie.json w tym repozytorium): plik groźny wg VirusTotal, choć ClamAV / Defender go nie widzą.
 // Klucz jak w skanerach (vet:…, bz:…, u:…). Blokada trzyma, aż wpis zostanie usunięty ręcznie; sha256 – plik, którego dotyczy. Zablokowana gra znika też ze strony /archiwum/.
-let RECZNIE={};try{RECZNIE=JSON.parse(fs.readFileSync("skan-recznie.json","utf8")).pliki||{}}catch(e){RECZNIE={}}
+let RECZNIE={};try{RECZNIE=JSON.parse(fs.readFileSync("dane/skan-recznie.json","utf8")).pliki||{}}catch(e){RECZNIE={}}
 // (4.12) lista archiwum z programu na PC (archiwum-pc.json): wszystkie wersje, które są w kopii – także starsze. Brak pliku = strona /archiwum/ bierze dane ze skan-pc.json (same aktualne wersje).
 let ARCHPC=null;
 if(!process.env.GRY_BEZ_SKANU){try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/archiwum-pc.json",{signal:AbortSignal.timeout(15000)});if(r.ok){const d=await r.json();if(d&&d.wpisy&&Object.keys(d.wpisy).length)ARCHPC=d.wpisy}}catch(e){ARCHPC=null}}
@@ -400,7 +400,7 @@ if(!ONLY.length||process.env.GRY_AZ){
     built.plat.push({sl,upd:od||dzisD})}
   // ── (13.12) Strony twórców /tworca/<nick>/ + lista A–Z /tworca/ (prośba właściciela): wszystkie spolszczenia twórcy + jego linki (tworcy.json).
   // Strona powstaje dla twórcy z co najmniej TW_MIN grami (pojedyncze = prawie puste strony, Google ich nie lubi). Liczą się Autor, Twórcy i dodatkowe spolszczenia.
-  {const TWOUT=process.env.GRY_TW||"tworca";let TWL={};try{TWL=JSON.parse(fs.readFileSync("tworcy.json","utf8"))}catch(e){}
+  {const TWOUT=process.env.GRY_TW||"tworca";let TWL={};try{TWL=JSON.parse(fs.readFileSync("dane/tworcy.json","utf8"))}catch(e){}
     const TW=new Map();
     // „jednostka” = jedno tłumaczenie: główne (Autor/Twórcy) albo każde dodatkowe spolszczenie osobno. Współpraca = razem w JEDNYM tłumaczeniu
     // (osobne, alternatywne spolszczenia tej samej gry to NIE współpraca); solo = twórca ma w tej grze tłumaczenie zrobione sam.

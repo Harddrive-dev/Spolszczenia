@@ -4,7 +4,7 @@
 // Błąd jednego kanału nie psuje reszty; plik zmienia się tylko, gdy są nowe zwiastuny.
 import fs from "node:fs";
 const OUT="aktualnosci/zwiastuny.json",DNI=30,MAX=150;
-const KAN=JSON.parse(fs.readFileSync("zwiastuny-kanaly.json","utf8")).kanaly||[];
+const KAN=JSON.parse(fs.readFileSync("dane/zwiastuny-kanaly.json","utf8")).kanaly||[];
 let stare=[];try{stare=JSON.parse(fs.readFileSync(OUT,"utf8"))}catch(e){}
 const ent=s=>String(s).replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n));
 // zwiastun gry: „trailer / teaser / reveal / gameplay / zwiastun”; bez filmów, seriali, transmisji, recenzji
@@ -18,7 +18,7 @@ const gry_tylko=t=>TAK.test(t)&&!NIE.test(t)&&!DODATEK.test(t);
 const SERIAL=/\b(prime original|prime video|amazon original|netflix|hbo|max original|apple tv\+?|disney\+|peacock|hulu|paramount\+|crunchyroll|tv series|tv show|(?:original|limited|prequel|spinoff|spin-off|live-action|animated|streaming) series|series premiere|season \d+|episodes?|in theaters|in cinemas|starring|box office|feature film|the movie)\b/i;
 const serial=o=>SERIAL.test(String(o||"").replace(/xbox series [xs](?:\s*[|/&]\s*[xs])?|xbox series/gi,""));
 // (6.12 wieczorem) zwiastuny usunięte ręcznie: zwiastuny-pomin.json {"filmy":["<id filmu>", …]} – nie wracają przy kolejnych przebiegach
-let POMIN=new Set();try{POMIN=new Set((JSON.parse(fs.readFileSync("zwiastuny-pomin.json","utf8")).filmy||[]).map(String))}catch(e){}
+let POMIN=new Set();try{POMIN=new Set((JSON.parse(fs.readFileSync("dane/zwiastuny-pomin.json","utf8")).filmy||[]).map(String))}catch(e){}
 const gra=t=>t.split(/\s+[-–—|]\s+|:\s+(?=official|launch|gameplay|reveal|announce|teaser|trailer)/i)[0].replace(/\s*\((?:official|trailer)[^)]*\)\s*$/i,"").trim();
 const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"");
 async function kanal(k){
@@ -44,7 +44,7 @@ async function kanal(k){
 const nowe=(await Promise.all(KAN.map(kanal))).flat();
 // (6.12) zwiastuny dodane ręcznie (zwiastuny-reczne.json) – bez filtra, zawsze na liście przez 30 dni od daty dodania;
 // tytuł i kanał z YouTube (oEmbed), gdy nie są wpisane
-let RECZ=[];try{RECZ=JSON.parse(fs.readFileSync("zwiastuny-reczne.json","utf8")).filmy||[]}catch(e){}
+let RECZ=[];try{RECZ=JSON.parse(fs.readFileSync("dane/zwiastuny-reczne.json","utf8")).filmy||[]}catch(e){}
 const reczne=[];
 for(const r of RECZ){if(!r||!/^[A-Za-z0-9_-]{11}$/.test(r.id||""))continue;const by=stare.find(z=>z.id===r.id);
   let t=r.t||(by&&by.t),k=r.k||(by&&by.k);

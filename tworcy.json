@@ -24,10 +24,6 @@
       {
         "t": "▶️ Kanał YouTube",
         "u": "https://www.youtube.com/@VetSpolszczenia"
-      },
-      {
-        "t": "☕ Postaw kawę",
-        "u": "https://buycoffee.to/vetix"
       }
     ],
     "ekipa": [
@@ -62,5 +58,21 @@
       }
     ],
     "ekipa_zrodlo": "https://vetspolszczenia.pl/onas"
+  },
+  "vetix": {
+    "linki": [
+      {
+        "t": "☕ Postaw kawę",
+        "u": "https://buycoffee.to/vetix"
+      }
+    ]
+  },
+  "misstgun": {
+    "linki": [
+      {
+        "t": "☕ Postaw kawę",
+        "u": "https://buycoffee.to/misstgun"
+      }
+    ]
   }
 }

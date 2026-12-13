@@ -18250,11 +18250,11 @@
       "dzien": "2026-12-01"
     },
     "instrPaczka": 1,
-    "ukonczono": "2026-12-01",
     "tworcy": [
       "Vetix",
       "PiksarPan"
-    ]
+    ],
+    "ukonczono": "2026-12-01"
   },
   {
     "game": "Pumpkin Jack",

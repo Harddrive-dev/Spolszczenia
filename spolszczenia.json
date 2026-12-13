@@ -28978,27 +28978,6 @@
     }
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.9",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-10",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    }
-  },
-  {
     "game": "Dino Crisis",
     "platform": "PC",
     "type": "Napisy",
@@ -29021,12 +29000,17 @@
       {
         "t": "🔗 Strona autora",
         "u": "https://retrofajne.pl/"
+      },
+      {
+        "t": "▶️ Kanał YouTube",
+        "u": "https://www.youtube.com/@RetroFajne"
       }
     ],
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-13"
-    }
+    },
+    "yt": "https://www.youtube.com/watch?v=9gOVUOZDlz8"
   },
   {
     "game": "The Lamplighters League",
@@ -29043,5 +29027,26 @@
     "opis": "The Lamplighters League (często z podtytułem and the Tower at the End of the World) to turowa gra taktyczna z elementami skradanki w czasie rzeczywistym, stworzona przez amerykańskie studio Harebrained Schemes (twórców trylogii Shadowrun i BattleTech) i wydana przez Paradox Interactive 3 października 2023 roku. Produkcja osadzona jest w alternatywnych latach 30. XX wieku i stylizowana na klasyczną przygodówkę pulp w klimacie filmów o Indianie Jonesie.",
     "steam": 1167750,
     "upd": "2026-12-12"
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    }
   }
 ]

@@ -146,5 +146,33 @@
         "u": "https://buycoffee.to/talesofmaniac"
       }
     ]
+  },
+  "dykugierkuje": {
+    "linki": [
+      {
+        "t": "🔗 Strona twórcy",
+        "u": "https://dykugierkuje.pl/"
+      },
+      {
+        "t": "▶️ Kanał YouTube",
+        "u": "https://www.youtube.com/@DykuGierkuje"
+      },
+      {
+        "t": "Twitch",
+        "u": "https://www.twitch.tv/dykugierkuje"
+      },
+      {
+        "t": "TikTok",
+        "u": "https://www.tiktok.com/@dyku_gierkuje"
+      },
+      {
+        "t": "Instagram",
+        "u": "https://www.instagram.com/dyku_gierkuje/"
+      },
+      {
+        "t": "☕ Wesprzyj (Tipply)",
+        "u": "https://tipply.pl/u/dyku_gierkuje"
+      }
+    ]
   }
 }

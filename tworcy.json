@@ -29,6 +29,38 @@
         "t": "☕ Postaw kawę",
         "u": "https://buycoffee.to/vetix"
       }
-    ]
+    ],
+    "ekipa": [
+      {
+        "n": "Vetix",
+        "r": "Założyciel · tłumacz"
+      },
+      {
+        "n": "MH Kage",
+        "r": "Tester / marketing",
+        "w": "mhkage."
+      },
+      {
+        "n": "Misstgun",
+        "r": "Tłumacz / tester"
+      },
+      {
+        "n": "Undertaker",
+        "r": "Tester / moderator"
+      },
+      {
+        "n": "Kamilek005",
+        "r": "Tester / moderator"
+      },
+      {
+        "n": "Rogal",
+        "r": "Tester / moderator"
+      },
+      {
+        "n": "Lisa_",
+        "r": "Tester / moderator"
+      }
+    ],
+    "ekipa_zrodlo": "https://vetspolszczenia.pl/onas"
   }
 }

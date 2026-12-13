@@ -78,7 +78,7 @@ const lekHtml=a=>!a||!/^https:\/\/cdn\.grypopolsku\.pl\/aktualnosci\/audio\/[a-z
   'var Z={p:"lk_pok",k:"lk_klik",e:"lk_kon"};function zd(c){try{var D=new Date().toLocaleDateString("sv"),z={};try{z=JSON.parse(localStorage.getItem("lek.z")||"{}")}catch(e){}if(!z||z.d!==D||!z.k)z={d:D,k:{}};'+
   'var k=location.pathname,s=z.k[k]||"";if(s.indexOf(c)>=0)return;z.k[k]=s+c;localStorage.setItem("lek.z",JSON.stringify(z));'+
   'if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1")return;'+
-  'fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",Authorization:"Bearer sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV","Content-Type":"application/json"},body:JSON.stringify({p_nazwa:Z[c]})}).catch(function(){})}catch(e){}}zd("p");'+
+  'if(window.gpZd&&gpZd(Z[c]))return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",Authorization:"Bearer sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV","Content-Type":"application/json"},body:JSON.stringify({p_nazwa:Z[c]})}).catch(function(){})}catch(e){}}zd("p");'+
   'function zaz(){for(var i=0;i<sb.length;i++)sb[i].classList.toggle("on",parseFloat(sb[i].getAttribute("data-v"))===v)}zaz();'+
   'function t(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}'+
   'p.onclick=function(){if(au.paused){au.playbackRate=v;au.play()}else au.pause()};'+

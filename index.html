@@ -1299,7 +1299,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
 <div id="homeview">
 <!-- (5.12) pasek „Ostatnio w Tawernie” – przesuwające się najnowsze wpisy (z ostatnich 7 dni). Najpierw z pamięci (tw.tick), baza w tle co 2 min. -->
 <div class="twtk" id="twtk" aria-label="Ostatnio w Tawernie"><a class="twtk-l" href="/tawerna/">🍺 Tawerna</a><div class="twtk-v"><div class="twtk-t" id="twtkt"></div></div></div>
-<script src="/twtk.js?v=6"></script>
+<script src="/twtk.js?v=7"></script>
 
 
 <section class="hero" id="hero" aria-label="Szukaj spolszczenia">
@@ -2884,7 +2884,7 @@ function steamUI(){
   if(onSteam)renderSteam()}
 /* licznik podpowiedzi „Twoje gry ze Steam” (okienko na stronie głównej; na pozostałych stronach liczy /steamtip.js): zobaczyło (raz na przeglądarkę) → kliknięć → kont; bez admina i robotów.
    (4.12: ten kawałek miał wejść 3.12, ale nie został zapisany – strona główna do 4.12 nie liczyła.) */
-function stZd(n){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1"||!sb)return;sb.rpc("zdarzenie",{p_nazwa:n}).then(function(){},function(){})}catch(e){}}
+function stZd(n){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1"||!sb)return;if(window.gpZd&&gpZd(n))return;sb.rpc("zdarzenie",{p_nazwa:n}).then(function(){},function(){})}catch(e){}}
 var STUNR='<span class="unrd" title="Nowość, której jeszcze nie widziałeś"></span>';
 function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ==="Aktualizacja"||(e.typ==="Nowe"&&g.ukonczono&&e.date===g.ukonczono))&&e.ver&&e.ver!=="—"?"wersja "+e.ver:"";return '<a class="ncard'+(ur?" unr":"")+'" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game)+'">'+(ur?STUNR:"")+thumb(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(e.aut?(e.type||"Napisy")+' · '+e.aut:nwMeta(g))+'</small><span class="nev"><i class="'+(e.typ==="Aktualizacja"?"u":"n")+'">'+esc(e.typ)+'</i>'+esc([v,nwDay(e.date)].filter(Boolean).join(" · "))+'</span></span></a>'}
   var t=g.pl==="of"?"Oficjalna PL":[g.type||"",g.status?stText(g):""].filter(Boolean).join(" · ");if(g.lore||g.gamereader)t+=(t?" · ":"")+"Lektor";
@@ -3975,13 +3975,21 @@ function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();
   if(!PUL.wTrakcie&&Date.now()-(PUL.gcOst||0)>=300000&&Date.now()>=(PUL.gcStop||0))pulLaduj(true);   // GoatCounter (odwiedziny) co 5 min – ma ostry limit zapytań
   fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).then(function(k){var t=k&&k.t;if(!t)return;if(PUL.katT&&PUL.katT!==t)loadCatalog();PUL.katT=t}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&onPul&&Date.now()-(PUL.ost||0)>20000)pulOdswiez()});
-// „Teraz na stronie” na żywo: karty otwarte w ostatnich 90 s (plik /licznik.js), bez przeglądarki admina
-async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.rpc("pulpit_teraz");if(!r.error){var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
+// „Teraz na stronie” na żywo: (13.12) z Umami przez funkcję „pulpit” – osoby z ostatnich 5 min (wcześniej sygnał „jestem” co 45 s do Supabase), bez przeglądarki admina (umami.disabled)
+async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.functions.invoke("pulpit",{body:{umami:"teraz"}});if(!r.error&&r.data&&r.data.teraz){r={data:r.data.teraz};var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
+// (13.12) suma: stare liczby z Supabase (tabele zdarzenia / pobrania – też zapas, gdy Umami zablokowany) + nowe z Umami
+function pulZdSum(a,b){var r={};[a||{},b||{}].forEach(function(o){Object.keys(o).forEach(function(n){var d=o[n]||{};r[n]=r[n]||{};Object.keys(d).forEach(function(k){r[n][k]=(r[n][k]||0)+(+d[k]||0)})})});return r}
+function pulPobSum(a,b){if(!b)return a;a=a||{};var dni={},m={};[a.dni||{},b.dni||{}].forEach(function(o){Object.keys(o).forEach(function(k){dni[k]=(dni[k]||0)+(+o[k]||0)})});
+  (a.top||[]).concat(b.top||[]).forEach(function(x){m[x.gra]=(m[x.gra]||0)+(+x.n||0)});
+  return{dni:dni,top:Object.keys(m).map(function(g){return{gra:g,n:m[g]}}).sort(function(x,y){return y.n-x.n}).slice(0,10)}}
 // (2.12) dane z bazy (Pobierz, wpisy, zgłoszenia, konta, ostatnie rozmowy) – osobno, szybko, nie czekają na GoatCountera
 async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTrakcie=1;var z=PUL.zakres;
   try{var a=await Promise.all([sb.rpc("pulpit_pobrania",{p_od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}),sb.rpc("pulpit_baza"),
-      sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6),sb.rpc("pulpit_zdarzenia")]);if(a[3]&&!a[3].error)PUL.zd=a[3].data||{};
-    if(!a[0].error&&z===PUL.zakres)PUL.pob=a[0].data;if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
+      sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6),sb.rpc("pulpit_zdarzenia"),
+      sb.functions.invoke("pulpit",{body:{umami:"zd",od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}}).catch(function(){return{error:1}})]);
+    var um=a[4]&&!a[4].error&&a[4].data&&!a[4].data.error?a[4].data:null;   // (13.12) nowe liczby z Umami – dodajemy do starych z Supabase
+    if(a[3]&&!a[3].error)PUL.zd=pulZdSum(a[3].data||{},um&&um.zd);
+    if(!a[0].error&&z===PUL.zakres)PUL.pob=pulPobSum(a[0].data,um&&um.pob);if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
     if(a[2]&&a[2].data)PUL.rozm=a[2].data;else if(!PUL.rozm)PUL.rozm=[]}catch(er){if(!PUL.baza)PUL.err=String(er&&er.message||er)}
   PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
 async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;pulBaza();if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
@@ -4122,7 +4130,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     '<span class="pucalm'+(spok?'':' tlok')+'">'+(tn===0?'Nikogo teraz nie ma – dobry moment na zmiany':spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
     '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę · w tej godzinie już '+pulN(tejGodz)+' · dziś '+pulN(o[dzis]||0)+' (średnio '+pulN(Math.round(tyg7))+')</p>'+
     (T&&T.gdzie?'<div class="puchips">'+Object.keys(T.gdzie).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}).map(function(g){return '<span class="pucp">'+esc(TG[g]||g)+' · '+T.gdzie[g]+'</span>'}).join("")+'</div>':'')+
-    '<p>Bez Ciebie – ta przeglądarka się nie liczy. „Teraz” odświeża się co 30 s, reszta pulpitu co 5 min.</p></div>'+
+    '<p>„Teraz” = osoby z ostatnich 5 min (Umami), bez Ciebie – ta przeglądarka się nie liczy. Odświeża się co 30 s, reszta pulpitu co 5 min.</p></div>'+
     '<div class="puhm"><h3>Kiedy ludzie są na stronie <small>średnio osób na godzinę · ostatnie 4 tygodnie · zielona ramka = teraz</small></h3>'+(M2.mx?M2.html:'<p class="msg">Za mało danych.</p>')+'</div></div>';
   // ostatnie rozmowy | statystyki odwiedzin | miesięczne
   var R=(PUL.rozm||[]).map(function(w){var g=w.gra&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
@@ -4511,7 +4519,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=12" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
+<script src="/licznik.js?v=13" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

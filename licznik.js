@@ -64,7 +64,7 @@
       var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}}
   // (5.12) Pulpit: klik w przycisk Tawerna, gdy było przy nim kółko z liczbą nowych wpisów (tw_kol)
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");var kb=a&&a.querySelector(".twnw");if(!kb||kb.style.display==="none")return; // (6.12) kółko jest zawsze w przycisku – liczy się tylko widoczne
-    try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);
+    try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;if(window.gpZd&&gpZd("tw_kol"))return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);
   // błysk – (6.12) co 4 sekundy (tylko gdy karta jest widoczna)
   function blysk(){if(document.hidden)return;linki().forEach(function(a){a.classList.add("twnav","twbl");setTimeout(function(){a.classList.remove("twbl")},1300)})}
   setTimeout(function(){blysk();setInterval(blysk,4000)},1200)

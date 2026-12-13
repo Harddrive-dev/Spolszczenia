@@ -25473,7 +25473,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.5.4",
+    "ver": "1.5.8",
     "author": "FeelTHEVoice",
     "link": "https://github.com/feelthevoicepoland-spolszczenia/NEVERNESS-TO-EVERNESS-PL/releases/download/1.0/SPOLSZCZENIE.-.NTE.1.5.4.rar",
     "genre": "RPG",
@@ -25481,7 +25481,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/nte-neverness-to-everness-83754486.webp",
     "opis": "Neverness to Everness (NTE) to darmowa gra action RPG z otwartym światem (często określana jako urban open-world RPG lub supernatural urban RPG) w stylistyce anime, z elementami symulacji życia i monetyzacją typu gacha.",
     "steam": 4508340,
-    "upd": "2026-11-22",
+    "upd": "2026-12-13",
     "zrzuty": [
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/nte-neverness-to-everness/1.webp?v=cb646193",
@@ -25516,7 +25516,7 @@
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-22"
+      "dzien": "2026-12-13"
     },
     "yt": "https://www.youtube.com/watch?v=_AS7KC3rGQI",
     "tworcy": [
@@ -28997,5 +28997,51 @@
       "kto": "Harddrive",
       "dzien": "2026-12-10"
     }
+  },
+  {
+    "game": "Dino Crisis",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "0.9",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/2026/11/21/dino-crisis-ps1-spolszczenie-polska-wersja-beta/",
+    "lore": "https://lorespeak.pl/games/dino-crisis",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/dino-crisis-e43f8ff8.webp",
+    "opis": "Dino Crisis to kultowa gra z gatunku survival horror, stworzona i wydana przez japońską firmę Capcom w lipcu 1999 roku na konsolę PlayStation (a później przeniesiona na PC, Segę Dreamcast oraz cyfrowo m.in. na PS4, PS5 i GOG). Za produkcję odpowiadał Shinji Mikami — twórca serii Resident Evil — dzięki czemu gra szybko zyskała miano „Resident Evil z dinozaurami”, choć w rzeczywistości wyróżniała się pełnym trójwymiarowym środowiskiem w czasie rzeczywistym, szybszą akcją oraz znacznie bardziej agresywnymi przeciwnikami.",
+    "steam": 4249130,
+    "upd": "2026-12-13",
+    "tworcy": [
+      "Cuba"
+    ],
+    "status": "Gotowe",
+    "linki": [
+      {
+        "t": "🔗 Strona autora",
+        "u": "https://retrofajne.pl/"
+      }
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-13"
+    }
+  },
+  {
+    "game": "The Lamplighters League",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/the_lamplighters_league",
+    "genre": "RPG",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-lamplighters-league-0643fd78.webp",
+    "opis": "The Lamplighters League (często z podtytułem and the Tower at the End of the World) to turowa gra taktyczna z elementami skradanki w czasie rzeczywistym, stworzona przez amerykańskie studio Harebrained Schemes (twórców trylogii Shadowrun i BattleTech) i wydana przez Paradox Interactive 3 października 2023 roku. Produkcja osadzona jest w alternatywnych latach 30. XX wieku i stylizowana na klasyczną przygodówkę pulp w klimacie filmów o Indianie Jonesie.",
+    "steam": 1167750,
+    "upd": "2026-12-12"
   }
 ]

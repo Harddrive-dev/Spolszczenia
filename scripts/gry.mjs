@@ -18,7 +18,7 @@ const THEMES_HTML=JSON.parse(newsSrc.match(/const THEMES_HTML=("(?:[^"\\]|\\.)*"
 const ver=f=>{try{return crypto.createHash("md5").update(fs.readFileSync(path.join(NEWS,f))).digest("hex").slice(0,8)}catch(e){return "0"}};
 const V={css:ver("news.css"),js:ver("news.js"),theme:ver("theme.js"),decor:ver("decor.js")};
 V.licz=(()=>{try{return crypto.createHash("md5").update(fs.readFileSync("licznik.js")).digest("hex").slice(0,8)}catch(e){return "0"}})();   // /licznik.js (2.12)
-V.pop=(()=>{try{return crypto.createHash("md5").update(fs.readFileSync("popularne.js")).digest("hex").slice(0,8)}catch(e){return "0"}})();   // /popularne.js – „🔥 Popularne teraz” (13.12)
+V.pop="63865f3a";   // /popularne.js – „🔥 Popularne teraz” (13.12). STAŁA, nie hash pliku: zmiana numeru = przepisanie WSZYSTKICH 1580 stron gier, a GitHub Pages potrafi na tym przekroczyć czas publikacji (13.12). Plik i tak odświeża się w przeglądarkach w ~10 min (max-age=600); numer podbijać tylko przy zmianie ramki na stronach gier.
 V.tk=(()=>{try{return crypto.createHash("md5").update(fs.readFileSync("twtk.js")).digest("hex").slice(0,8)}catch(e){return "0"}})();   // /twtk.js – pasek „Ostatnio w Tawernie” (5.12)
 const all=JSON.parse(fs.readFileSync(DATA,"utf8"));all.forEach(g=>{if(g.status==="W toku")g.status="Beta"});
 const games=all.filter(g=>g.game&&(!ONLY.length||ONLY.includes(g.game)));

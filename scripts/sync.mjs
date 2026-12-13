@@ -151,7 +151,7 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
  const wszystkie=new Set();for(const v of Object.values(TWL))for(const x of (v&&v.linki)||[])if(x&&x.u)wszystkie.add(x.u);
  for(const g of list){const au=String(g.author||"").trim(),tw=Array.isArray(g.tworcy)?g.tworcy.map(x=>String(x).trim()).filter(Boolean):[];
   const kto=tw.length?tw:(au&&au!=="—"?au.split(/\s*,\s*/):[]),solo=kto.length===1&&!/\s+i (inni|in\.)$/i.test(au)?sl(kto[0]):"";
-  const moje=solo&&TWL[solo]&&Array.isArray(TWL[solo].linki)?TWL[solo].linki.filter(x=>x&&x.t&&/^https:\/\//.test(x.u)):[];
+  const moje=[];   // (13.12) linki twórców są teraz w karcie spolszczenia na stronie gry (gry.mjs twLinki) – tu tylko zdejmujemy stare z „Informacji”
   let L=Array.isArray(g.linki)?g.linki.filter(y=>!(y&&wszystkie.has(y.u)&&!moje.some(x=>x.u===y.u))):[];
   for(const x of moje)if(!L.some(y=>y&&y.u===x.u)&&L.length<10)L.push({t:x.t,u:x.u});
   if(L.length)g.linki=L;else delete g.linki}}

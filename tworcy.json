@@ -1,4 +1,34 @@
 {
-  "na100procent": {"linki": [{"t": "▶️ Kanał YouTube", "u": "https://www.youtube.com/@Na100procent"}]},
-  "ogrod-balamb": {"linki": [{"t": "🔗 Strona twórcy", "u": "https://balamb.pl/"}]}
+  "na100procent": {
+    "linki": [
+      {
+        "t": "▶️ Kanał YouTube",
+        "u": "https://www.youtube.com/@Na100procent"
+      }
+    ]
+  },
+  "ogrod-balamb": {
+    "linki": [
+      {
+        "t": "🔗 Strona twórcy",
+        "u": "https://balamb.pl/"
+      }
+    ]
+  },
+  "vetspolszczenia": {
+    "linki": [
+      {
+        "t": "💬 Discord",
+        "u": "https://discord.com/invite/2Cmvk45tXW"
+      },
+      {
+        "t": "▶️ Kanał YouTube",
+        "u": "https://www.youtube.com/@VetSpolszczenia"
+      },
+      {
+        "t": "☕ Postaw kawę (BuyCoffee)",
+        "u": "https://buycoffee.to/vetix"
+      }
+    ]
+  }
 }

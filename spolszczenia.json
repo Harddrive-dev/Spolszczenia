@@ -16982,7 +16982,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/another-crab-s-treasure-3d24120e.webp",
     "steam": 1887840,
     "opis": "Another Crab's Treasure to gra akcji w stylu soulslike studia Aggro Crab, osadzona w podwodnym królestwie. Krab pustelnik Kril traci muszlę, którą zabrał mu rekin lichwiarz. Zamiast muszli nosi śmieci, takie jak puszki czy kubki, które chronią go przed atakami wrogów. Wyrusza na poszukiwanie skarbu, aby odkupić swój dom, a gra łączy wymagające walki z dużą dawką humoru.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Asterigos: Curse of the Stars",
@@ -17025,7 +17028,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-04"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Bayonetta",
@@ -17043,7 +17049,10 @@
     "opis": "Czarownica Bayonetta budzi się po latach bez pamięci i walczy z zastępami aniołów. Efektowny slasher, w którym unik w ostatniej chwili spowalnia czas.",
     "instrPaczka": 1,
     "id": "bayonetta-switch",
-    "osobna": true
+    "osobna": true,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Bayonetta 2",
@@ -17063,7 +17072,10 @@
       "kto": "Harddrive",
       "dzien": "2026-11-02"
     },
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Bayonetta 3",
@@ -17079,7 +17091,10 @@
     "upd": "2026-10-05",
     "img": "https://cdn.grypopolsku.pl/okladki/bayonetta-3-bb167ce2.webp",
     "opis": "Bayonetta podróżuje przez alternatywne światy, by powstrzymać zagrażający wszechświatu byt. Do walki wchodzą wielkie przyzywane demony i nowa bohaterka, Viola.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Black Desert",
@@ -17122,7 +17137,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/blades-of-fire-475c8f0e.webp",
     "opis": "Gra akcji od twórców Metroid Dread, w której samodzielnie kujesz broń i walczysz z królową, która zamieniła stal w kamień. Mechanika kuźni jest tu kluczowa.",
     "steam": 2091020,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Blades of Time",
@@ -17211,7 +17229,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/crownhold-2d7da00b.webp",
     "steam": 4579940,
     "opis": "Crownhold to krótka gra przyrostowa o rozbudowie królestwa. Gracz zaczyna od małego zamku i stopniowo powiększa swoje włości. Zarządza surowcami, odkrywa obce krainy i buduje armię. Z czasem może oblegać zamki wrogów i podbijać ich ziemie.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Daymare: 1998",
@@ -17256,7 +17277,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/dead-rising-3-271138ad.webp",
     "steam": 265550,
     "opis": "Dead Rising 3 to gra akcji z otwartym światem studia Capcom Vancouver z 2013 roku. Mechanik Nick Ramos próbuje uciec z kalifornijskiego miasta Los Perdidos, opanowanego przez hordy zombie. Bohater może łączyć przedmioty w szalone bronie i pojazdy, aby rozprawiać się z nieumarłymi. Na ucieczkę ma ograniczony czas, zanim wojsko zrówna miasto z ziemią.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Dementium II HD",
@@ -17272,7 +17296,10 @@
     "upd": "2026-10-30",
     "img": "https://cdn.grypopolsku.pl/okladki/dementium-ii-hd-e180244c.webp",
     "opis": "Odświeżony horror z Nintendo DS. Bohater budzi się w szpitalu psychiatrycznym po operacji mózgu i musi uciec przed koszmarnymi istotami.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Devil May Cry 4 Special Edition",
@@ -17290,7 +17317,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/devil-may-cry-4-special-edition-ff9b458b.webp",
     "opis": "Młody Nero i Dante stają naprzeciw siebie w mieście Fortuna. To rozszerzone wydanie z dodatkowymi grywalnymi postaciami, w tym Vergilem.",
     "steam": 329050,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Devil May Cry HD Collection",
@@ -17313,7 +17343,8 @@
     },
     "tworcy": [
       "Vetix",
-      "Misstgun"
+      "Misstgun",
+      "Zombik"
     ],
     "instrPaczka": 1,
     "ukonczono": "2026-12-04"
@@ -17333,7 +17364,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/digimon-story-time-stranger-94ed3ad1.webp",
     "steam": 1984270,
     "opis": "Digimon Story Time Stranger to fabularna gra RPG studia Media.Vision z serii Digimon Story. Gracz odkrywa tajemnicę, która zagraża zarówno światu ludzi, jak i cyfrowemu światu Digimonów. Zbiera i rozwija wiele różnych Digimonów, które walczą u jego boku w turowych bitwach. Ważną rolę odgrywa więź między ludźmi a Digimonami, a historia dotyczy upadku świata.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Dinkum",
@@ -17354,7 +17388,10 @@
       "kto": "Harddrive",
       "dzien": "2026-11-25"
     },
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Drillbound",
@@ -17392,7 +17429,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/dungeons-3-dbea07e8.webp",
     "steam": 493900,
     "opis": "Dungeons 3 to strategia studia Realmforge Studios, w której gracz jest Władcą Lochów. Buduje podziemny loch, w którym mieszkają jego potwory, i dba o ich potrzeby. Następnie wyprowadza armię na powierzchnię, aby podbijać krainy dobra. Pomaga mu mroczna elfka Thalya, a całość pełna jest humoru i parodii fantasy.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "E-Shop Tycoon",
@@ -17413,7 +17453,10 @@
       "dzien": "2026-11-05"
     },
     "opis": "E-Shop Tycoon to symulator zarządzania sklepem internetowym. Gracz zaczyna od zera jako start-up i krok po kroku buduje imperium handlu online. Optymalizuje logistykę magazynu, zatrudnia i szkoli pracowników oraz urządza biura. Musi też radzić sobie z wydarzeniami w branży i kryzysami marketingowymi.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Eternal Strands",
@@ -17430,7 +17473,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/eternal-strands-fc3bec92.webp",
     "steam": 1491410,
     "opis": "Eternal Strands to przygodowa gra akcji studia Yellow Brick Games, założonego przez weteranów branży. Brynn, młoda Tkaczka, chce ocalić świat przed zagładą i odkryć tajemnice Enklawy. Walczy z ogromnymi stworzeniami, wspinając się na nie i korzystając z magii żywiołów oraz potężnych broni. Magiczne moce oddziałują z otoczeniem, np. ogień rozprzestrzenia się po trawie.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "EVE Online",
@@ -17451,7 +17497,10 @@
       "kto": "Harddrive",
       "dzien": "2026-12-03"
     },
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Evil Genius 2: World Domination",
@@ -17472,7 +17521,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-29"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "F.I.S.T.: Forged In Shadow Torch",
@@ -17536,7 +17588,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/fatal-frame-project-zero-mask-of-the-lunar-eclipse-b97cff62.webp",
     "opis": "Japoński survival horror. Trzy dziewczyny wracają na wyspę Rogetsu, by odzyskać utracone wspomnienia, a z duchami walczą specjalnym aparatem Camera Obscura.",
     "steam": 2130460,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Final Fantasy Type-0 HD",
@@ -17594,7 +17649,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/forager-06c5f4bd.webp",
     "opis": "Pikselowa gra, w której zbierasz surowce, budujesz fabryki i wykupujesz kolejne wyspy. Prosta pętla szybko zamienia się w rozbudowane zarządzanie.",
     "steam": 751780,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Forspoken",
@@ -17657,7 +17715,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-10"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Hitman World of Assassination",
@@ -17678,7 +17739,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-28"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Halo: The Master Chief Collection",
@@ -17716,7 +17780,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/hearth-and-hamlet-2a592af4.webp",
     "steam": 4315040,
     "opis": "Hearth and Hamlet to przytulna gra przyrostowa o budowaniu średniowiecznego miasta w pikselowym świecie pełnym magii. Gracz zaczyna od ogniska, a kończy na całym królestwie. Zbiera surowce, przydziela pracowników i prowadzi badania nad nowymi technologiami. Może też uchwalać prawa i handlować z dalekimi krainami.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Hole Is Mine",
@@ -17754,7 +17821,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/in-sound-mind-9b995bff.webp",
     "steam": 1119980,
     "opis": "In Sound Mind to psychologiczny horror z perspektywy pierwszej osoby studia We Create Stuff. Bohater budzi się w dziwnym budynku i odkrywa ślady osób, które zmarły po eksperymentalnej terapii. Przemierza zakamarki własnego umysłu, rozwiązując zagadki i walcząc z nietypowymi bossami. Muzykę do gry stworzył zespół The Living Tombstone.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Indiana Jones and the Infernal Machine",
@@ -17771,7 +17841,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/indiana-jones-and-the-infernal-machine-ec71849f.webp",
     "steam": 904540,
     "opis": "Indiana Jones and the Infernal Machine to przygodowa gra akcji LucasArts z 1999 roku. Jest rok 1947, a sowieccy agenci badają ruiny legendarnej Wieży Babel. CIA prosi Indianę Jonesa, aby sprawdził, czego szukają. Gra łączy wspinaczkę, eksplorację i zagadki z walką w trójwymiarowym świecie.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Kingdoms of Amalur: Re-Reckoning",
@@ -17810,7 +17883,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/lightning-returns-final-fantasy-xiii-e309bb77.webp",
     "opis": "Finał trylogii Final Fantasy XIII. Lightning ma trzynaście dni, by ocalić dusze ludzi przed końcem świata, a czas w grze płynie nieubłaganie.",
     "steam": 345350,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Lake",
@@ -17912,7 +17988,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/lost-in-random-148414bb.webp",
     "opis": "Baśniowa gra akcji w świecie, gdzie wszystkim rządzą kości. Even wyrusza na ratunek siostrze Odd z pomocą żywej kostki Dicey, łącząc walkę z kartami.",
     "steam": 1462570,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Lucius II",
@@ -17934,7 +18013,10 @@
       "dzien": "2026-11-29"
     },
     "opis": "Lucius II: The Prophecy to horror akcji studia Shiver Games, kontynuacja gry Lucius. Lucius, syn diabła, budzi się w szpitalu psychiatrycznym po wydarzeniach z pierwszej części. Ucieka z niego i wyrusza do miasta, aby wypełnić swoje mroczne przeznaczenie. Wykorzystuje nadprzyrodzone moce, a ofiary może eliminować w pomysłowy sposób.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Momodora: Reverie Under The Moonlight",
@@ -17955,7 +18037,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-13"
-    }
+    },
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Ninja Gaiden 2 Black",
@@ -17973,7 +18058,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/ninja-gaiden-2-black-6cf42fda.webp",
     "opis": "Odświeżona wersja Ninja Gaiden 2. Ryu Hayabusa walczy z Czarnym Pająkiem i demonami w szybkich, brutalnych starciach.",
     "steam": 3287520,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Ninja Gaiden 4",
@@ -17991,7 +18079,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/ninja-gaiden-4-44635b18.webp",
     "opis": "Nowa odsłona serii o wymagającej walce ninja, z nowym bohaterem Yakumo i powrotem Ryu Hayabusy. Akcja dzieje się w mrocznej, futurystycznej wersji Tokio.",
     "steam": 2627260,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "New Super Lucky's Tale",
@@ -18029,7 +18120,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/ni-no-kuni-wrath-of-the-white-witch-remastered-ea249237.webp",
     "opis": "Oliver po stracie matki trafia do magicznego świata i próbuje ją uratować. Baśniowe jRPG z oprawą studia Ghibli.",
     "steam": 798460,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Outcast - Second Contact",
@@ -18063,7 +18157,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/overlord-raising-hell-af69d257.webp",
     "steam": 12710,
     "opis": "Overlord: Raising Hell to rozszerzone wydanie gry Overlord studia Triumph Studios, zawierające dodatkową zawartość. Gracz wciela się w Władcę Ciemności, który odbudowuje swoją potęgę w baśniowym świecie pełnym zepsutych bohaterów. Zamiast walczyć samemu, dowodzi hordą złośliwych, psotnych sługusów. Można być złym albo naprawdę złym, a decyzje wpływają na wygląd mrocznej wieży i świata.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Oxygen Not Included",
@@ -18084,7 +18181,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-05"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Palia",
@@ -18105,7 +18205,10 @@
       "dzien": "2026-12-10"
     },
     "opis": "Palia to darmowy symulator życia w świecie fantasy studia Singularity 6, w który gra się razem z innymi. Gracz buduje i urządza własny dom, tworzy przedmioty i zwiedza kolorową krainę. Może łowić ryby, gotować, uprawiać rośliny i zaprzyjaźniać się z mieszkańcami. Gra stawia na relaks i spokojne tempo zamiast walki.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Patrician 4",
@@ -18122,7 +18225,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/patrician-4-497d7f26.webp",
     "steam": 57620,
     "opis": "Patrician IV to strategia ekonomiczna studia Gaming Minds, kolejna część znanej serii. Gracz jest kupcem w północnej Europie w czasach świetności Hanzy. Handluje towarami między miastami, buduje statki i rozwija swoje przedsiębiorstwo. Z czasem może zdobyć wpływy polityczne, a nawet zostać przywódcą całej Hanzy.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Persona 5 Strikers",
@@ -18144,7 +18250,11 @@
       "dzien": "2026-12-01"
     },
     "instrPaczka": 1,
-    "ukonczono": "2026-12-01"
+    "ukonczono": "2026-12-01",
+    "tworcy": [
+      "Vetix",
+      "PiksarPan"
+    ]
   },
   {
     "game": "Pumpkin Jack",
@@ -18161,7 +18271,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/pumpkin-jack-728ac5b9.webp",
     "steam": 1186640,
     "opis": "Pumpkin Jack to trójwymiarowa platformówka akcji studia Evil Raptor, utrzymana w klimacie Halloween. Gracz wciela się w Jacka, mitycznego Dyniowego Władcę, który pomaga siłom Zła pokonać Dobro. Przemierza niesamowite krainy, walczy z wrogami i rozwiązuje proste zagadki. Gra nawiązuje do klasycznych platformówek z PlayStation 2.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "ReCore: Definitive Edition",
@@ -18178,7 +18291,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/recore-definitive-edition-d55f9416.webp",
     "steam": 537450,
     "opis": "ReCore: Definitive Edition to przygodowa gra akcji Armature Studio i Comcept, współtworzona przez Keijiego Inafune. Joule Adams, jedna z ostatnich przedstawicielek ludzkości, budzi się na pustynnej planecie Far Eden. Towarzyszą jej roboty z wymiennymi rdzeniami, które pomagają w walce i eksploracji. Wydanie Definitive zawiera dodatkową zawartość i poprawki.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Risk of Rain 2",
@@ -18199,7 +18315,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-02"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Rock Bottom",
@@ -18237,7 +18356,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/scarlet-nexus-7098ea7c.webp",
     "opis": "W przyszłości pełnej mutantów młodzi żołnierze walczą dzięki mocom psychokinezy. Efektowne jRPG akcji z dwoma bohaterami do wyboru.",
     "steam": 775500,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "SoulCalibur VI",
@@ -18254,7 +18376,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/soulcalibur-vi-7f78a109.webp",
     "opis": "Bijatyka z bronią białą, która wraca do wydarzeń z pierwszej części serii. Znani wojownicy walczą o miecz Soul Edge.",
     "steam": 544750,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Soulstice",
@@ -18271,7 +18396,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/soulstice-294a9a81.webp",
     "opis": "Dwie siostry, Briar i duch Lute, walczą z Upiorami w gotyckim świecie. Slasher z ładną oprawą, w którym obie bohaterki współpracują w walce.",
     "steam": 1602080,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Space Hulk: Deathwing Enhanced Edition",
@@ -18293,7 +18421,10 @@
       "dzien": "2026-11-07"
     },
     "opis": "Space Hulk: Deathwing – Enhanced Edition to strzelanka pierwszoosobowa studia Streum On, oparta na kultowej grze planszowej ze świata Warhammer 40,000. Gracz jest Bibliotekarzem z Pierwszej Kompanii Mrocznych Aniołów, zwanej Deathwing. Wraz z oddziałem w terminatorskich pancerzach przemierza ciasne korytarze kosmicznego wraku i walczy z Genokradami. Grać można samemu albo w trybie współpracy dla 2–4 graczy.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Starsector",
@@ -18313,7 +18444,10 @@
       "dzien": "2026-11-16"
     },
     "opis": "Starsector to kosmiczna gra strategiczna i sandbox studia Fractal Softworks. Gracz dowodzi flotą statków w Sektorze Perseusza, gdzie po upadku dawnego imperium walczą ze sobą różne frakcje. Może handlować, wykonywać zlecenia, walczyć z piratami, zakładać kolonie albo prowadzić wojny. Bitwy kosmiczne toczą się w czasie rzeczywistym, a statki można dowolnie uzbrajać i ulepszać.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Stranger of Paradise: Final Fantasy Origin",
@@ -18355,7 +18489,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-29"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "The Dark Queen of Mortholme",
@@ -18372,7 +18509,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/the-dark-queen-of-mortholme-e943c10f.webp",
     "steam": 3587610,
     "opis": "The Dark Queen of Mortholme to krótka gra niezależna, w której gracz jest ostatnim bossem – Mroczną Królową Mortholme. Bohater przybywa, aby ją pokonać, i łatwo przegrywa, ale wraca raz za razem. Z każdym starciem między królową a bohaterem rodzi się nietypowa więź. Gra opowiada o zmianie perspektywy i pięknie przemiany.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "The Guild 1 Remake: Europa 1410",
@@ -18393,7 +18533,10 @@
       "dzien": "2026-12-06"
     },
     "opis": "The Guild 1 Remake: Europa 1410 to symulacja ekonomiczna, nowa wersja klasycznej gry Europa 1400: The Guild. Gracz zakłada dynastię w średniowiecznej Europie i wybiera dla niej zawód. Handluje, angażuje się w politykę i intrygi, aby piąć się po szczeblach władzy. Członkowie rodu starzeją się, więc trzeba zadbać o dziedziców i przyszłość dynastii.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "The Gunk",
@@ -18435,7 +18578,10 @@
       "dzien": "2026-11-07"
     },
     "opis": "The Legend of Heroes: Trails beyond the Horizon to fabularna gra RPG studia Nihon Falcom z serii Trails. Zbliża się przepowiedziany koniec kontynentu Zemuria, a ludzkość przygotowuje się do pierwszego lotu w kosmos. Gracz zwiedza Republikę Calvardu z trzema różnymi bohaterami. Walki łączą działanie w czasie rzeczywistym z systemem turowym.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "The Thing That Happened",
@@ -18456,7 +18602,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-30"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Unknown 9: Awakening",
@@ -18473,7 +18622,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/unknown-9-awakening-56c67f51.webp",
     "steam": 1477940,
     "opis": "Unknown 9: Awakening to przygodowa gra akcji studia Reflector Entertainment. Haroona, młoda kwestorka, ma wrodzony dar podróżowania do Uskoku – tajemniczego wymiaru przenikającego się z rzeczywistością. Poszukuje potężnej, ukrytej wiedzy i walczy z tajnym ugrupowaniem o złych zamiarach. Jej moce pozwalają m.in. przejmować na chwilę kontrolę nad wrogami.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Valkyria Chronicles",
@@ -18507,7 +18659,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/vigil-the-longest-night-20a347de.webp",
     "steam": 720560,
     "opis": "Vigil: The Longest Night to dwuwymiarowa gra akcji w stylu metroidvanii studia Glass Heart Games, inspirowana Salt and Sanctuary i Castlevanią. Leila, członkini Zakonu Czuwających, wyrusza w podróż przez świat, w którym zgasło światło dnia. Szuka prawdy o swojej tajemniczej siostrze i mierzy się z przerażającymi istotami ukrytymi w ciemności. Gra oferuje rozległe mapy, rozwój postaci i wymagające walki.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Wildfrost",
@@ -18524,7 +18679,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/wildfrost-c74a1f1e.webp",
     "opis": "Karciany roguelike o śnieżnym świecie skutym wieczną zimą. Prowadzisz karawanę i układasz talię, a licznik ataku każdej karty wymusza planowanie.",
     "steam": 1811990,
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Yooka-Replaylee",
@@ -18566,7 +18724,10 @@
       "dzien": "2026-11-22"
     },
     "opis": "You Know The Drill to relaksująca gra przyrostowa o kopaniu pod ziemią. Gracz wierci w głąb ziemi i wydobywa rudy. Za zebrane surowce ulepsza swoje wiertło, aby kopać jeszcze głębiej. Z każdym podejściem odblokowuje kolejne ulepszenia i nowe możliwości.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Zoria: Age of Shattering",
@@ -18583,7 +18744,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/zoria-age-of-shattering-b7e2ece7.webp",
     "steam": 1159090,
     "opis": "Zoria: Age of Shattering to drużynowa, taktyczna gra RPG z turowymi walkami studia Tiny Trinket Games. Gracz prowadzi drużynę czterech bohaterów przez rozległe krainy fantastycznego kontynentu. Każda postać ma unikalne umiejętności i cechy, które przydają się w walce. Oprócz przygód trzeba też zarządzać bazą wypadową i rozwijać ją.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Pathfinder: Kingmaker",
@@ -19661,7 +19825,10 @@
     "opis": "Stygian: Outer Gods (2026) to survival horror z elementami RPG zaprezentowany z perspektywy pierwszej osoby (FPP), stworzony przez studio Misterial Games i wydany przez Fulqrum Publishing na silniku Unreal Engine 5. Tytuł osadzony jest w tym samym uniwersum co taktyczne RPG Stygian: Reign of the Old Ones z 2019 roku, inspirowanym prozą H.P.",
     "steam": 2581410,
     "upd": "2026-11-10",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Sonic Rivals",
@@ -19771,7 +19938,10 @@
     "opis": "Kingdom Inc. (2026) to niezależna gra strategiczna łącząca mechaniki budowania fabryki (automation/crafting), symulatora miasta oraz gry przygodowej, stworzona przez studio Leaping Turtle.   W odróżnieniu od klasycznych gier budowlanych, w Kingdom Inc. gracz wciela się w rolę zarządcy upadającego królestwa Yensburg i przekształca je w sprawnie działające „przedsiębiorstwo” produkcyjne.",
     "steam": 4538080,
     "upd": "2026-11-11",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "System Shock 2: 25th Anniversary Remaster",
@@ -23797,7 +23967,10 @@
       "kto": "Harddrive",
       "dzien": "2026-12-01"
     },
-    "wazne": 1
+    "wazne": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "The Necromancer’s Tale",
@@ -23850,7 +24023,10 @@
     "opis": "Kingdom Eighties to gra należąca do gatunku strategii czasu rzeczywistego (RTS) z silnymi elementami tower defense, budowania bazy oraz przygodówki (side-scroller).",
     "steam": 1956040,
     "upd": "2026-11-13",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Kingdom Two Crowns",
@@ -23871,7 +24047,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-10"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Kingdom: Classic",
@@ -23888,7 +24067,10 @@
     "opis": "Kingdom: Classic to minimalistyczna, dwuwymiarowa gra strategiczna z nastrojową oprawą pixel-art, która zapoczątkowała całą serię.\n\nJako monarcha przemierzający krainę na wierzchowcu, musisz zbudować swoje królestwo od podstaw za pomocą prostego systemu wydawania złotych monet. Za dnia rekrutujesz poddanych, wznosisz mury i rozwijasz gospodarkę, by nocą odpierać coraz silniejsze ataki tajemniczych stworów czyhających na Twoją koronę. Gra stawia na samodzielne odkrywanie zasad i wysokie wyzwanie.",
     "steam": 368230,
     "upd": "2026-11-13",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Kingdom: New Lands",
@@ -23905,7 +24087,10 @@
     "opis": "Kingdom: New Lands to nastrojowa, dwuwymiarowa gra strategiczna z oprawą pixel-art, rozwijająca pomysły znane z pierwowzoru o rozbudowany element odkrywania nieznanego.\n\nJako monarcha przemierzasz konno kolejne wyspy, rekrutując poddanych, wznosząc umocnienia i odpierając nocne ataki tajemniczych stworów czyhających na Twoją koronę.",
     "steam": 496300,
     "upd": "2026-11-13",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "over the hill",
@@ -23969,7 +24154,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-07"
-    }
+    },
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Ys Origin",
@@ -23986,7 +24174,10 @@
     "opis": "Ys Origin to dynamiczna gra action RPG typu hack-and-slash, będąca fabularnym prequelem kultowej japońskiej serii Ys, której akcja rozgrywa się 700 lat przed wydarzeniami z pierwszej części.",
     "steam": 207350,
     "upd": "2026-11-13",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Twin Mirror",
@@ -24106,7 +24297,10 @@
     "opis": "TCG Card Shop Simulator to symulator ekonomiczny / gra typu tycoon z perspektywy pierwszej osoby (FPP), skupiająca się na prowadzeniu własnego sklepu z kolekcjonerskimi grami karcianymi.",
     "steam": 3070070,
     "upd": "2026-11-14",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "DERELIKT",
@@ -24236,7 +24430,10 @@
     "upd": "2026-11-15",
     "genre": "Horror",
     "opis": "Kooperacyjny horror od Swain Games dla 1–4 graczy, dostępny we wczesnym dostępie. Sprzętem do wykrywania zjawisk paranormalnych szukasz śladów, ustalasz składniki rytuału i próbujesz wypędzić demona – jeden błąd i możesz już nie wyjść.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "The Hundred Line -Last Defense Academy-",
@@ -24322,7 +24519,10 @@
     "opis": "Battlefleet Gothic: Armada 2 to taktyczna strategia czasu rzeczywistego (RTS) osadzona w mrocznym uniwersum Warhammera 40,000, w której przejmujesz dowodzenie nad potężnymi flotami kosmicznymi. Wydana w 2019 roku produkcja studia Tindalos Interactive jest bezpośrednią kontynuacją gry z 2016 roku, znacząco rozbudowaną pod względem skali i zawartości.",
     "steam": 573100,
     "upd": "2026-11-16",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Cat Quest II",
@@ -24373,7 +24573,10 @@
     "opis": "Golf With Your Friends to dynamiczna, zręcznościowa gra imprezowa o minigolfie, nastawiona przede wszystkim na rywalizację ze znajomymi w sieci. Produkcja studia Blacklight Interactive (wydana przez Team17) stawia na szalone, nierealistyczne tory pełne przeszkód oraz możliwość modyfikowania zasad rozgrywki.",
     "steam": 431240,
     "upd": "2026-11-16",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Remnant II",
@@ -24499,7 +24702,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-03"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Pascal's Wager: Definitive Edition",
@@ -24516,7 +24722,10 @@
     "opis": "Pascal's Wager: Definitive Edition to mroczna gra RPG akcji typu soulslike, stworzona przez studio TipsWorks. Pierwotnie zadebiutowała na urządzeniach mobilnych w 2020 roku, zyskując uznanie jako jedna z pierwszych pełnoprawnych produkcji „konsolowej jakości” na smartfony, a edycja Definitive Edition przeniosła ją w odświeżonej formie na PC i Nintendo Switch wraz ze wszystkimi dodatkami.",
     "steam": 1456650,
     "upd": "2026-11-17",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Kunitsu-Gami: Path of the Goddess",
@@ -24729,7 +24938,10 @@
       "kto": "Harddrive",
       "dzien": "2026-11-24"
     },
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles",
@@ -24746,7 +24958,10 @@
     "opis": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles to wydana w 2021 roku trójwymiarowa bijatyka arenówka z elementami przygodowej gry akcji, stworzona przez studio CyberConnect2 (znane z serii Naruto: Ultimate Ninja Storm) i wydana przez firmę Sega. Produkcja jest wierną adaptacją pierwszego sezonu popularnego anime Kimetsu no Yaiba oraz kinowego hitu Mugen Train.",
     "steam": 1490890,
     "upd": "2026-11-19",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2",
@@ -24764,7 +24979,10 @@
     "steam": 2928600,
     "upd": "2026-11-19",
     "ukonczono": "2026-11-19",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Middle-earth: Shadow of War",
@@ -24912,7 +25130,10 @@
     "opis": "PowerWash Simulator to wydany w 2022 roku relaksujący symulator mycia ciśnieniowego z perspektywy pierwszej osoby (FPP), stworzony przez brytyjskie studio FuturLab i wydany przez Square Enix Collective. Produkcja zdobyła ogromną popularność jako tzw. gra typu cozy – pozbawiona presji czasu, rywalizacji i przemocy, skupiająca się na satysfakcjonującym przywracaniu porządku.",
     "steam": 1290000,
     "upd": "2026-11-19",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Coromon",
@@ -24951,7 +25172,11 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-09"
-    }
+    },
+    "tworcy": [
+      "Vetix",
+      "pavlikdc"
+    ]
   },
   {
     "game": "Contract J.A.C.K.",
@@ -25355,7 +25580,11 @@
     "opis": "Fell Seal: Arbiter's Mark to turowa gra taktyczna RPG (Tactical RPG / Strategy RPG), silnie inspirowana klasykami takimi jak Final Fantasy Tactics oraz Tactics Ogre.\n\nRozgrywka skupia się na prowadzeniu drużyny najemników przez liniową kampanię fabularną, toczeniu turowych bitew na izometrycznych, podzielonych na pola (siatkę) mapach z uwzględnieniem ukształtowania terenu oraz na rozbudowanym systemie rozwoju postaci, obejmującym ponad 30 klas i setki umiejętności.",
     "steam": 699170,
     "upd": "2026-11-22",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix",
+      "xionix"
+    ]
   },
   {
     "game": "NTE: Neverness to Everness",
@@ -25747,7 +25976,11 @@
       "kto": "Harddrive",
       "dzien": "2026-11-25"
     },
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix",
+      "Lisa_"
+    ]
   },
   {
     "game": "Tales of Symphonia",
@@ -25890,7 +26123,11 @@
     "img": "https://cdn.grypopolsku.pl/okladki/god-of-war-ii-fbf979c2.webp",
     "opis": "God of War II to wydana w 2007 roku na konsolę PlayStation 2 przygodowa gra akcji (action-adventure / hack and slash), stworzona przez studio Santa Monica Studio i wydana przez Sony Computer Entertainment. Jest bezpośrednią kontynuacją pierwszego God of War z 2005 roku.",
     "upd": "2026-11-24",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix",
+      "pavlikdc"
+    ]
   },
   {
     "game": "Lil Gator Game",
@@ -25907,7 +26144,10 @@
     "opis": "Lil Gator Game to wydana w grudniu 2022 roku urocza, trójwymiarowa platformówka przygodowa / gra eksploracyjna (typu cozy game), stworzona przez niezależne studio MegaWobble i wydana przez Playtonic Friends.",
     "steam": 1586800,
     "upd": "2026-11-24",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "Aragami 2",
@@ -25929,7 +26169,11 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-30"
-    }
+    },
+    "tworcy": [
+      "Vetix",
+      "Lisa_"
+    ]
   },
   {
     "game": "Dwarf Fortress",
@@ -25950,7 +26194,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-03"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "My Time at Portia",
@@ -25967,7 +26214,10 @@
     "opis": "My Time at Portia to wydana w styczniu 2019 roku (po okresie wczesnego dostępu) przygodowa gra symulacyjna z elementami RPG (life sim / crafting RPG), stworzona przez chińskie studio Pathea Games i wydana przez Team17. Produkcja doczekała się kontynuacji zatytułowanej My Time at Sandrock.",
     "steam": 666140,
     "upd": "2026-11-25",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "My Time at Sandrock",
@@ -25984,7 +26234,10 @@
     "opis": "My Time at Sandrock to wydana w listopadzie 2023 roku przygodowa gra symulacyjna z elementami RPG (life sim / crafting RPG), stworzona przez chińskie studio Pathea Games i wydana przez PM Studios oraz Focus Entertainment. Produkcja stanowi bezpośrednią kontynuację ciepło przyjętego My Time at Portia, rozgrywającą się w tym samym uniwersum.",
     "steam": 1084600,
     "upd": "2026-11-25",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Shadowrun: Dragonfall - Director's Cut",
@@ -26005,7 +26258,11 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-30"
-    }
+    },
+    "tworcy": [
+      "Vetix",
+      "Undertaker"
+    ]
   },
   {
     "game": "Shadowrun: Hong Kong",
@@ -26026,7 +26283,11 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-30"
-    }
+    },
+    "tworcy": [
+      "Vetix",
+      "Undertaker"
+    ]
   },
   {
     "game": "Tales of Maj'Eyal",
@@ -26048,7 +26309,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-08"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Milki Delivery",
@@ -26134,7 +26398,11 @@
     "opis": "Dino Crisis 2 to gra przygodowa akcji z elementami strzelanki stworzona i wydana przez firmę Capcom w 2000 roku (początkowo na konsolę PlayStation, a później także na PC oraz współczesne platformy cyfrowe, takie jak GOG czy Steam). W przeciwieństwie do pierwszej części, która była klasycznym survival horrorem w stylu Resident Evil, kontynuacja postawiła na dynamiczną, zręcznościową akcję i walkę z całymi hordami prehistorycznych gadów.",
     "steam": 4249140,
     "instrPaczka": 1,
-    "upd": "2026-11-28"
+    "upd": "2026-11-28",
+    "tworcy": [
+      "Vetix",
+      "pavlikdc"
+    ]
   },
   {
     "game": "Call of Duty 2: Big Red One",
@@ -26167,7 +26435,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-03"
-    }
+    },
+    "tworcy": [
+      "Misstgun"
+    ]
   },
   {
     "game": "ENDER LILIES: Quietus of the Knights",
@@ -26366,7 +26637,10 @@
     "opis": "The Mortuary Assistant to pierwszoosobowy horror psychologiczny z elementami symulatora, stworzony przez niezależne studio DarkStone Digital (za projekt odpowiada głównie Brian Clarke) i wydany przez DreadXP w sierpniu 2022 roku. Gra zdobyła dużą popularność dzięki nietypowemu połączeniu realistycznych procedur zakładu pogrzebowego z nieprzewidywalnymi zjawiskami paranormalnymi.",
     "steam": 1295920,
     "instrPaczka": 1,
-    "upd": "2026-12-01"
+    "upd": "2026-12-01",
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Melvor Idle 2: A RuneScape Adventure",
@@ -26387,7 +26661,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-03"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "UFO 50",
@@ -27956,7 +28233,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-i-vi-bundle-e0120c15.webp",
     "opis": "FINAL FANTASY I-VI Bundle to kolekcja sześciu klasycznych japońskich gier RPG, które ukształtowały historię gatunku i zapoczątkowały jedną z najważniejszych serii w branży. Zestaw obejmuje odświeżone wersje pierwszych sześciu odsłon FINAL FANTASY w wydaniu Pixel Remaster. Każda część przedstawia odrębną historię, świat i bohaterów, ale wszystkie łączy charakterystyczne połączenie fantastycznej przygody, eksploracji, rozwoju postaci oraz turowych starć.",
     "instrPaczka": 1,
-    "upd": "2026-12-03"
+    "upd": "2026-12-03",
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Enigma of Fear",
@@ -28006,7 +28286,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-08"
-    }
+    },
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Hotel Dusk: Room 215",
@@ -28157,7 +28440,10 @@
     "instrPaczka": 1,
     "upd": "2026-12-05",
     "id": "final-fantasy-i-vi-bundle-switch",
-    "osobna": true
+    "osobna": true,
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "The Legend of Heroes: Trails into Reverie",
@@ -28891,6 +29177,10 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-10"
-    }
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
+    ]
   }
 ]

@@ -102,13 +102,17 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
 // Podpis na stronie gry: „Ostatnia zmiana wpisu: nick · data” – ostatnia zmiana zrobiona przez człowieka
 // (zgłoszenie poprawki, „Edytuj wpis”), nie przez import ani bota. Nick: user_name zgłoszenia.
 // (16.11: podpisy „Autor opisu” i „Autor instrukcji” usunięte na prośbę właściciela.)
+// (13.12, prośba właściciela) Bot nigdy nie jest pokazywany jako autor zmiany: zgłoszenia z data.bot albo podpisem „🤖 Bot” pomijamy,
+// a stary podpis bota w pliku kasujemy (zostaje brak linijki, dopóki zmiany nie zrobi człowiek).
+const jestBot=(d,nick)=>!!(d&&d.bot)||/^🤖|^bot$/i.test(String(nick||"").trim());
 {const ZM=new Map();
  for(const r of rows){const d=r.data||{},nick=String(r.user_name||"").trim().slice(0,30),dzien=String(r.created_at||"").slice(0,10);
   if(!d.key||!nick)continue;
+  if(jestBot(d,nick))continue; // (13.12, właściciel) zmian zrobionych przez bota nie podpisujemy na stronie
   if(r.kind==="modedit"){const g=find(d.key);if(g&&!wZakresie(g,d))continue;if((d.changes||[]).some(c=>c.field!=="usun"))ZM.set(d.key,{kto:nick,dzien})}
   else if(r.kind==="edit"||r.kind==="link")ZM.set(d.key,{kto:nick,dzien})}
  // (12.12) Stare zgłoszenia są kasowane po 30 dniach (zegar zgloszenia-sprzatanie) – podpis zostaje w pliku, zmienia go tylko nowsza zmiana.
- for(const g of list){delete g.opisOd;delete g.instrOd;const z=ZM.get(keyOf(g));if(z&&!(g.zmiana&&String(g.zmiana.dzien||"")>z.dzien))g.zmiana=z}}
+ for(const g of list){delete g.opisOd;delete g.instrOd;if(g.zmiana&&jestBot(null,g.zmiana.kto))delete g.zmiana;const z=ZM.get(keyOf(g));if(z&&!(g.zmiana&&String(g.zmiana.dzien||"")>z.dzien))g.zmiana=z}}
 // Dawne adresy stron gier (po zmianie nazwy): pole „aliasy”, z którego gry.mjs robi przekierowania na obecną stronę.
 {const cur=new Map(list.filter(g=>!g.osobna).map(g=>[slug(g.game||""),g])),nxt=new Map(renames);
  for(const [a,b] of renames){let t=b,n=0;while(!cur.has(t)&&nxt.has(t)&&n++<10)t=nxt.get(t);const g=cur.get(t);if(!g||cur.has(a))continue;

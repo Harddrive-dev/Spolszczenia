@@ -141,7 +141,7 @@ for(const g of list)if(GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre];
  if(dop)console.log("Vet – dopisani twórcy:",dop)}
 // (13.12, prośba właściciela) Jedna pisownia nicku twórcy w całym katalogu (Autor, Twórcy, dodatkowe spolszczenia) – strony /tworca/ i podpisy się zgadzają.
 // Tylko pewne przypadki (ta sama nazwa inną wielkością liter / spacją albo prawdziwe imię z nickiem w nawiasie). Pozostałe pary – tylko po potwierdzeniu właściciela.
-const AUTOR_ALIAS={"promptowy":"Promptowy","Winegar":"WinegaR","VHS":"vhs","Bartłomiej Duda (Ikskoks)":"ikskoks","ikskoks (GNU FreeDink)":"ikskoks","Twig":"twig",
+const AUTOR_ALIAS={"Cuba":"Cuba z RetroFajne",/* (13.12) Dino Crisis: Autor „Cuba z RetroFajne” + Twórcy „Cuba” = ta sama osoba */"promptowy":"Promptowy","Winegar":"WinegaR","VHS":"vhs","Bartłomiej Duda (Ikskoks)":"ikskoks","ikskoks (GNU FreeDink)":"ikskoks","Twig":"twig",
  "hydefromt70s":"HydeFromT70s","aRPi":"aRPI","geras":"Geras","Cin25":"cin25","Mateu990":"mateu990","Tirey93":"tirey93","dizzy9":"Dizzy9","IronSquad":"Iron Squad",
  "kasica":"Kasica","Mapet":"mapet","StroyDecroix":"Stroy Decroix","barytas":"Barytas","MasaGratoR":"Masagrator","Mr.Blue":"Mr. Blue",
  // (13.12) pary potwierdzone przez właściciela („resztę połącz”); pisownia = ta, która jest częściej w katalogu

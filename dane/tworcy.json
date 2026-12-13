@@ -98,5 +98,29 @@
         "u": "https://buycoffee.to/ikskoks"
       }
     ]
+  },
+  "cuba-z-retrofajne": {
+    "linki": [
+      {
+        "t": "🔗 Strona twórcy",
+        "u": "https://retrofajne.pl/"
+      },
+      {
+        "t": "▶️ Kanał YouTube",
+        "u": "https://www.youtube.com/@RetroFajne"
+      },
+      {
+        "t": "Facebook",
+        "u": "https://www.facebook.com/share/1EMsPrpnMP/"
+      },
+      {
+        "t": "Instagram",
+        "u": "https://www.instagram.com/retrofajne.pl/"
+      },
+      {
+        "t": "☕ Postaw kawę",
+        "u": "https://suppi.pl/retrofajne"
+      }
+    ]
   }
 }

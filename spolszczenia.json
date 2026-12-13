@@ -4634,7 +4634,12 @@
       "Michał Rzeźnik",
       "MasterAlvaro",
       "mziab"
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/life-is-strange-before-the-storm-remastered",
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-13"
+    }
   },
   {
     "game": "Life is Strange: True Colors",
@@ -17244,11 +17249,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=bloodstained-ritual-of-the-night",
     "dodano": "2026-10-02",
-    "upd": "2026-10-02",
+    "upd": "2026-12-12",
     "img": "https://cdn.grypopolsku.pl/okladki/bloodstained-ritual-of-the-night-9a6d5e7d.webp",
     "opis": "Duchowy spadkobierca Castlevanii od Kojiego Igarashiego. Miriam, naznaczona klątwą kryształów, przemierza zamek pełen demonów w stylu metroidvanii.",
     "steam": 692850,
@@ -17256,7 +17261,11 @@
       "Misstgun",
       "Vetix"
     ],
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-13"
+    }
   },
   {
     "game": "Crown Siege",
@@ -18026,15 +18035,19 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=momodora-reverie-under-the-moonlight",
     "dodano": "2026-10-01",
-    "upd": "2026-10-01",
+    "upd": "2026-12-12",
     "img": "https://cdn.grypopolsku.pl/okladki/momodora-reverie-under-the-moonlight-a40f86fb.webp",
     "steam": 428550,
     "opis": "Momodora: Reverie Under The Moonlight to czwarta część serii platformówek Momodora studia Bombservice. Kapłanka Kaho wyrusza przez przeklętą krainę, aby spotkać się z królową i rozproszyć zło, które zagraża życiu. Walczy liściem klonu jak mieczem i łukiem, wykonując kombinacje ciosów i uniki. Gra ma styl metroidvanii i wymagające walki z bossami.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-13"
+    }
   },
   {
     "game": "Ninja Gaiden 2 Black",
@@ -19363,18 +19376,18 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "0.0.21a",
+    "ver": "2.5.0",
     "author": "Arima",
     "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3619908590",
     "genre": "RPG",
     "dodano": "2026-11-04",
     "img": "https://cdn.grypopolsku.pl/okladki/where-winds-meet-20cee151.webp",
-    "upd": "2026-12-02",
+    "upd": "2026-12-13",
     "opis": "RPG akcji w otwartym świecie, osadzone w Chinach z czasów X wieku. Jako młody wojownik poznajesz sztuki walki wuxia i odkrywasz tajemnice swojej przeszłości.",
     "steam": 3564740,
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-12-02"
+      "dzien": "2026-12-13"
     }
   },
   {
@@ -19489,9 +19502,10 @@
     "opis": "The Wolf Among Us Remastered to odświeżona wersja narracyjnego thrillera noir studia Telltale, opartego na komiksach Fables. Postacie z baśni i legend żyją w ukryciu w nowojorskiej dzielnicy Fabletown. Gracz wciela się w szeryfa Bigby'ego Wolfa – dawnego Złego Wilka – który bada serię brutalnych morderstw. Każdy wybór w rozmowach i scenach akcji ma swoje konsekwencje.",
     "yt": "https://www.youtube.com/watch?v=QmJmk6czXfA",
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-26"
-    }
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-13"
+    },
+    "lore": "https://lorespeak.pl/games/the-wolf-among-us-remastered"
   },
   {
     "game": "Islets",
@@ -24237,15 +24251,16 @@
     "instr": "1. Pobierz spolszczenie (przycisk powyżej) i rozpakuj plik ZIP – w środku jest plik **pakchunk88-WindowsNoEditor.pak**.\n2. Otwórz folder gry: w Steam kliknij grę prawym przyciskiem → **Zarządzaj** → **Przeglądaj pliki lokalne**.\n3. Wejdź do folderu **LIS\\Content\\Paks** i wklej tam plik **pakchunk88-WindowsNoEditor.pak**.\n4. Uruchom grę – napisy będą po polsku.",
     "opis": "Odświeżona wersja przygodówki Life is Strange, przygotowana przez Deck Nine w 2022 roku – z lepszą grafiką i animacjami nagranymi metodą motion capture. Studentka fotografii Max Caulfield odkrywa, że potrafi cofać czas, i razem z przyjaciółką Chloe próbuje rozwikłać tajemnice miasteczka Arcadia Bay.",
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-17"
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-13"
     },
     "linki": [
       {
         "t": "💬 Temat na forum",
         "u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3316437247"
       }
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/life-is-strange-remastered"
   },
   {
     "game": "Call of Duty: Black Ops II",
@@ -25867,7 +25882,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-eternia-remastered",
     "yt": "https://www.youtube.com/watch?v=Te74vh1qpYs",
@@ -25876,10 +25891,10 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-eternia-remastered-switch-2ddb16ff.webp",
     "opis": "Tales of Eternia Remastered to odświeżona wersja klasycznego japońskiego RPG akcji z 2000 roku (znanego w Ameryce Północnej również jako Tales of Destiny II), wydana przez Bandai Namco 16 października 2026 roku. Gra jest dostępna na PC (Steam), PS4, PS5, Xbox Series X/S oraz Nintendo Switch i Switch 2, choć nie figuruje w bieżących ofertach tej wyszukiwarki zakupowej.",
     "steam": 3470960,
-    "upd": "2026-12-03",
+    "upd": "2026-12-13",
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-12-03"
+      "dzien": "2026-12-13"
     }
   },
   {
@@ -28156,7 +28171,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-trigger",
     "yt": "https://www.youtube.com/watch?v=XiH0IN4ZaQE",
@@ -28165,12 +28180,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-trigger-4d0cdabe.webp",
     "opis": "Chrono Trigger w wersji na PC (wydanej na platformie Steam w lutym 2018 roku przez Square Enix) to oficjalny port jednej z najbardziej kultowych gier jRPG w historii, która pierwotnie zadebiutowała w 1995 roku na konsoli Super Nintendo (SNES). Za powstaniem oryginału stał tzw. „Dream Team” japońskich twórców: Hironobu Sakaguchi (twórca Final Fantasy), Yuji Horii (twórca Dragon Quest) oraz Akira Toriyama (autor Dragon Balla, odpowiadający za projekty postaci).",
     "steam": 613830,
-    "upd": "2026-12-06",
+    "upd": "2026-12-13",
     "id": "chrono-trigger-pc",
     "osobna": true,
     "zmiana": {
       "kto": "🤖 Bot",
-      "dzien": "2026-12-06"
+      "dzien": "2026-12-13"
     }
   },
   {
@@ -28928,7 +28943,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-zelda-remastered",
     "yt": "https://www.youtube.com/watch?v=ntGq-d7gk90",
@@ -28936,7 +28951,11 @@
     "dodano": "2026-12-11",
     "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-zelda-remastered-pl-1-0-1223e041.webp",
     "opis": "The Legend of Zelda – Remastered nie jest oficjalnym tytułem wydanym przez Nintendo, lecz nieoficjalnym, fanowskim pakietem odświeżającym (HD Pack) dla oryginalnej, pierwszej odsłony serii The Legend of Zelda z 1986 roku (NES). Projekt powstał w 2020 roku z myślą o emulatorze Mesen (obsługującym podmianę grafik i dźwięków w czasie rzeczywistym dla gier 8-bitowych) i zdobył ogromną popularność wśród miłośników retro.",
-    "upd": "2026-12-11"
+    "upd": "2026-12-13",
+    "zmiana": {
+      "kto": "🤖 Bot",
+      "dzien": "2026-12-13"
+    }
   },
   {
     "game": "MADiSON",

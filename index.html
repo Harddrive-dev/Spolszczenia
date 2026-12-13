@@ -3969,7 +3969,7 @@ function pulPam(zap){try{var u=me();if(zap){if(u&&PUL.baza&&!PUL.err)localStorag
   if(PUL.baza||!u)return;var c=JSON.parse(localStorage.getItem("pul.c")||"null");if(!c||c.u!==u.id||!c.baza)return;
   PUL.zakres=c.z||PUL.zakres;PUL.gc=c.gc||{};PUL.baza=c.baza;PUL.rozm=c.rozm;PUL.pob=c.pob;PUL.zd=c.zd||null;PUL.teraz=PUL.teraz||c.teraz;PUL.zPam=u.id}catch(e){}}
 async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
-function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},30000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
+function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},10000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
 // (2.12) Pulpit odświeża się sam co minutę (wcześniej co 5 min) i od razu po powrocie do karty; liczba gier – gdy automat zmieni katalog (mały plik katalog-czas.json)
 function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();
   if(!PUL.wTrakcie&&Date.now()-(PUL.gcOst||0)>=300000&&Date.now()>=(PUL.gcStop||0))pulLaduj(true);   // GoatCounter (odwiedziny) co 5 min – ma ostry limit zapytań
@@ -4130,7 +4130,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     '<span class="pucalm'+(spok?'':' tlok')+'">'+(tn===0?'Nikogo teraz nie ma – dobry moment na zmiany':spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
     '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę · w tej godzinie już '+pulN(tejGodz)+' · dziś '+pulN(o[dzis]||0)+' (średnio '+pulN(Math.round(tyg7))+')</p>'+
     (T&&T.gdzie?'<div class="puchips">'+Object.keys(T.gdzie).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}).map(function(g){return '<span class="pucp">'+esc(TG[g]||g)+' · '+T.gdzie[g]+'</span>'}).join("")+'</div>':'')+
-    '<p>„Teraz” = osoby z ostatnich 5 min (Umami), bez Ciebie – ta przeglądarka się nie liczy. Odświeża się co 30 s, reszta pulpitu co 5 min.</p></div>'+
+    '<p>„Teraz” = osoby z ostatnich 5 min (Umami), bez Ciebie – ta przeglądarka się nie liczy. „Teraz” odświeża się co 10 s, reszta pulpitu co 5 min.</p></div>'+
     '<div class="puhm"><h3>Kiedy ludzie są na stronie <small>średnio osób na godzinę · ostatnie 4 tygodnie · zielona ramka = teraz</small></h3>'+(M2.mx?M2.html:'<p class="msg">Za mało danych.</p>')+'</div></div>';
   // ostatnie rozmowy | statystyki odwiedzin | miesięczne
   var R=(PUL.rozm||[]).map(function(w){var g=w.gra&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";

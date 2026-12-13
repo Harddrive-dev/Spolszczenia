@@ -11970,7 +11970,8 @@
       "Heidi",
       "Woczok",
       "Marek Grzyb"
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/life-is-strange-double-exposure"
   },
   {
     "game": "Tell Me Why",
@@ -29112,7 +29113,7 @@
     "platform": "Sony PSX",
     "type": "Napisy",
     "prog": 0,
-    "ver": "0.9",
+    "ver": "0.9.0 BETA 1",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/2026/11/21/dino-crisis-ps1-spolszczenie-polska-wersja-beta/",
     "lore": "https://lorespeak.pl/games/dino-crisis",
@@ -29125,7 +29126,7 @@
     "tworcy": [
       "Cuba z RetroFajne"
     ],
-    "status": "Gotowe",
+    "status": "Testy",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-13"
@@ -29172,5 +29173,20 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "Alundra",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "0.9 BETA",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/alundra/",
+    "genre": "RPG",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/alundra-c048f563.webp",
+    "opis": "Alundra (wydana w Europie jako The Adventures of Alundra) to kultowa dwuwymiarowa gra z gatunku action RPG, stworzona przez japońskie studio Matrix Software i wydana w 1997 roku na konsolę PlayStation (przez Sony w Japonii i Europie oraz przez Working Designs w Ameryce Północnej). Za projektem stali byli twórcy klasycznego Landstalkera ze studia Climax Entertainment, dzięki czemu gra szybko zyskała status jednego z najlepszych klonów serii The Legend of Zelda w historii — wyróżniając się jednak znacznie mroczniejszą, dojrzałą fabułą i wyjątkowo wymagającymi łamigłówkami.",
+    "upd": "2026-12-13"
   }
 ]

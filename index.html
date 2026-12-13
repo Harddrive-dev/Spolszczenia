@@ -601,7 +601,17 @@ html{-webkit-tap-highlight-color:transparent}
 #ocview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 #rankview{max-width:780px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 /* Pulpit admina (2.12) */
-#pulview,#nzview{max-width:1240px;margin:6px auto 40px}
+#pulview,#nzview,#dstview{max-width:1240px;margin:6px auto 40px}
+#dstview .dsto{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}#dstview .dsto .btn.on{border-color:var(--accent);color:var(--accent)}
+#dstview .pukpi.dstk{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){#dstview .pukpi.dstk{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#dstview .pukpi.dstk{grid-template-columns:repeat(2,minmax(0,1fr))}#dstview .dstk .puk:last-child{grid-column:span 2}#dstview .puhd h2{font-size:24px}}
+.dstw,.dstt{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}.dstw h3,.dstt h3{margin:0 0 10px;font-size:17px}.dstw h3 small{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.dstwb{display:flex;align-items:stretch;gap:3px;height:150px;padding-bottom:20px}.dstc{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.dstc i{display:block;background:linear-gradient(#7ccf98,color-mix(in srgb,#7ccf98 55%,transparent));border-radius:4px 4px 0 0;transition:filter .15s}.dstc:hover i{filter:brightness(1.25)}
+.dstc b{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:var(--text);font-weight:600}.dstc small{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:var(--muted)}
+.dsttop{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}.dsttop h3{margin:0}#dstq{max-width:260px;flex:1}
+.dsttw{overflow-x:auto}.dstt table{width:100%;min-width:0;border-collapse:collapse;font-size:14px}.dstt th{text-align:left;border-bottom:1px solid var(--line);padding:0}.dstt th button{all:unset;cursor:pointer;display:block;padding:8px 6px;color:var(--muted);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;border-radius:6px}.dstt th button:hover,.dstt th button:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.dstt th button.on{color:var(--text)}
+.dstt th.nu button{text-align:right;width:100%;box-sizing:border-box}.dstt th.nu{width:12%}.dstt td{padding:8px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top}.dstt td.nu{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dstt td small{display:block;color:var(--muted);font-size:12px}.dstt td.nu small{display:inline}.dstt tbody tr{transition:background .12s}.dstt tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}.dstt td a{color:var(--text);font-weight:600}.dstt td a:hover{color:var(--accent)}.dstt sup{color:var(--accent);cursor:help}
+.dstall{display:block;margin:12px auto 0}
+@media(max-width:600px){.dstt thead,.dstt tbody,.dstt table{display:block}.dstt thead tr{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.dstt thead tr::before{content:"Sortuj:";color:var(--muted);font-size:12.5px;margin-right:2px}.dstt th,.dstt th.nu{border:0;width:auto}.dstt th button,.dstt th.nu button{width:auto;padding:5px 8px;border:1px solid var(--line);border-radius:999px;text-transform:none;letter-spacing:0}.dstt tbody{margin-top:6px}.dstt tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.dstt td{border:0;padding:2px 4px}.dstt td:first-child{grid-column:1/-1;padding-bottom:6px}.dstt td.nu{text-align:left}.dstt td.nu::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted)}.dstt td[colspan]{grid-column:1/-1}}.dstn{color:var(--muted);font-size:13px;margin:14px 4px 0;line-height:1.5}
 .puhd{text-align:center;margin:4px 0 18px}.puhd small{color:var(--muted)}.puhd h2{margin:0;font-size:28px}.puhd p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .pukpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .puk{position:relative;display:block;border:1px solid var(--c);border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--surface)),var(--surface) 60%);color:var(--text);text-decoration:none;overflow:hidden;transition:transform .15s,box-shadow .15s}
@@ -842,7 +852,7 @@ button.pfgra0:hover,button.pfgra0:focus-visible{color:var(--accent)}
 .puszw{margin-top:10px;padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .puszw h4{margin:0 0 10px;font-size:17px}.puszw h4 a{color:var(--text);text-decoration:none}.puszw h4 a:hover{color:var(--accent)}.puszw h4 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
 /* (4.12) widoki konta bez „← Wróć do katalogu” (jest „Katalog gier” w pasku u góry); dotyczy też zapamiętanych kopii widoków */
-#favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback,#nzview .vback{display:none}
+#favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback,#nzview .vback,#dstview .vback{display:none}
 /* (4.12) „Moje gry ze Steam”: karty jak w „Moich ulubionych” + serduszko (puste = dodaj do ulubionych, pełne = jest w ulubionych) */
 #steamview .ncard{background:var(--bg);height:100%;box-sizing:border-box;padding-right:34px}
 #steamview .ncard .ntxt b,#steamview .ncard small,#steamview .ncard .nev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1235,7 +1245,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
 <div id="steamview" style="display:none" aria-live="polite"></div>
 <div id="ocview" style="display:none"></div>
 <div id="rankview" style="display:none"></div>
-<div id="pulview" style="display:none"></div><div id="nzview" style="display:none"></div>
+<div id="pulview" style="display:none"></div><div id="dstview" style="display:none"></div><div id="nzview" style="display:none"></div>
 <div id="nwview" style="display:none"></div>
 <div id="favview" style="display:none"></div>
 <div id="kontoview" style="display:none"></div>
@@ -2024,7 +2034,7 @@ function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");if(u)rejZ();c.style.d
   if(typeof FAV!=="undefined"&&FAV)favLoad();
   if(!u){$("ulv").style.display="none";MYLV=null;avFor=null;try{if(!authTok()){localStorage.removeItem("prof.d");snapClear()}}catch(e){}if(typeof POWN!=="undefined"){POWN=0;MSGN=0;powUI()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key){PRF.data=null;PRF.hist=null;renderProf()}PROF={ok:null,row:null,u:null};NICKASKED=false;$("fz").style.display="none";$("fz").value="";$("unm").textContent="Zaloguj się";box.innerHTML=USER_ICON;$("umenu").className="umenu";if(typeof steamUI==="function")steamUI();return}
   if(PROF.u!==u.id)loadProfile();
-  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}if(typeof onNz!=="undefined"&&onNz){renderNz();nzLaduj()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()?"":"none";$("umodn").textContent=isAdmin()?"Pulpit":"Moderacja";modBar();
+  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}if(typeof onNz!=="undefined"&&onNz){renderNz();nzLaduj()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()||dstMa()?"":"none";$("umodn").textContent=isAdmin()?"Pulpit":isMod()?"Moderacja":"Statystyki";if(typeof onDst!=="undefined"&&onDst){renderDst();dstLaduj()}modBar();
   var n=nick()||"Użytkownik",av=myAvatar()||"";
   $("unm").textContent=n;var im0=box.querySelector("img");
   if(/^https:\/\//i.test(av)&&im0&&im0.getAttribute("src")===av&&box.childNodes.length===1){}
@@ -2073,7 +2083,7 @@ $("mclose").onclick=closeModal;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 if(CM){
   $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){openModal(loginHtml());return}$("umenu").className="umenu";goView(PHASH);window.scrollTo(0,0)}; // (4.12) klik w nick = od razu profil; menu konta jest teraz panelem na profilu (pfSide)
-  $("umodt").onclick=function(){$("umenu").className="umenu";goView(isAdmin()?PUHASH:SHASH)};   // (4.12) jedna pozycja: admin → Pulpit, moderator → Zgłoszenia; reszta w pasku zakładek (modBar)
+  $("umodt").onclick=function(){$("umenu").className="umenu";goView(umodtHash())};   // (14.12) DEV z grupą ze statystykami → #/statystyki; (4.12) jedna pozycja: admin → Pulpit, moderator → Zgłoszenia; reszta w pasku zakładek (modBar)
   $("ulogout").onclick=function(){$("umenu").className="umenu";sb.auth.signOut({scope:"local"})}; // tylko to urządzenie (domyślnie Supabase wylogowuje wszędzie)
   document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#uchip"))$("umenu").className="umenu"});
   document.addEventListener("click",async function(ev){
@@ -3021,7 +3031,7 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__vs&&/class="spn"/.test(h))return; /* (5.12) na ekranie jest zapamiętany widok – nie podmieniamy go na kręciołek */if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","nz.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","nz.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","dst.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -3380,7 +3390,7 @@ function sideList(){var u=me(),L=[];
     if(!wszystko&&sc0)L=sc0.l.slice();else
     ["uprof","umsg","uznaj","ufav","usteam","umodt","ukonto","ulogout"].forEach(function(id){if(rdy[id]===false&&sc0){var ce=sc0.l.filter(function(x){return x[0]===id})[0];if(ce){L.push(ce);return}}
       var e=$(id);if(!e||e.style.display==="none"||!e.innerHTML.trim())return;
-      L.push([id,e.innerHTML.replace(/\sid="[^"]*"/g,""),{uprof:PHASH,umsg:PHASH+"/"+u.id+"/wiadomosci",uznaj:PHASH+"/"+u.id+"/znajomi",ufav:"#/ulubione",usteam:STHASH,umodt:isAdmin()?PUHASH:SHASH,ukonto:KHASH}[id]||""])});
+      L.push([id,e.innerHTML.replace(/\sid="[^"]*"/g,""),{uprof:PHASH,umsg:PHASH+"/"+u.id+"/wiadomosci",uznaj:PHASH+"/"+u.id+"/znajomi",ufav:"#/ulubione",usteam:STHASH,umodt:umodtHash(),ukonto:KHASH}[id]||""])});
     if(wszystko)try{localStorage.setItem("side.h",JSON.stringify({u:u.id,l:L}))}catch(e1){}}
   else{try{var sc=JSON.parse(localStorage.getItem("side.h")||"null");if(sc&&sc.l)L=sc.l}catch(e2){}}
   return L}
@@ -4245,12 +4255,66 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="pumie
   document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("#pulview [data-tip]");if(el)pokaz(el);else ukryj()});
   addEventListener("scroll",ukryj,{passive:true})})();
 
-function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":onNz?"nz":""}
+// ====== (14.12) „📊 Statystyki” dla twórców spolszczeń (#/statystyki) – DEV grupy z listy STAT_GR (na razie tylko VetSpolszczenia) i admin ======
+// Liczby daje funkcja Supabase „statystyki” (Umami + tabele pobrania / oceny / tawerna_wpisy; tylko gry grupy). Pamięć „dst.c” (konto, kasowana po wylogowaniu).
+var STATHASH="#/statystyki",onDst=false,STAT_GR=["VetSpolszczenia"],DST={okres:"30d",d:{},err:"",sort:"pob",q:"",all:0,ld:{}};
+function dstGr(g){return (g||[]).some(function(x){return STAT_GR.some(function(s){return String(x).toLowerCase()===s.toLowerCase()})})}
+// czy konto ma „Statystyki” – po wczytaniu roli z bazy, wcześniej z pamięci „ja.c” (bez skakania menu)
+function dstMa(){if(roleLoaded)return isAdmin()||(isDev()&&dstGr(myGrp));var j=jaId();if(!j)return false;try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return !!(c&&c.id===j.id&&(c.r==="admin"||(c.r==="dev"&&dstGr(c.g))))}catch(e){return false}}
+function umodtHash(){return isAdmin()?PUHASH:isMod()?SHASH:STATHASH}
+function dstPam(zap){try{var u=me()||jaId();if(!u)return;if(zap){localStorage.setItem("dst.c",JSON.stringify({u:u.id,d:DST.d}));return}
+  var c=JSON.parse(localStorage.getItem("dst.c")||"null");if(c&&c.u===u.id&&c.d&&!Object.keys(DST.d).length)DST.d=c.d}catch(e){}}
+function showDst(){enterView("dst","Statystyki spolszczeń – GryPoPolsku.pl");dstPam();renderDst();dstLaduj()}
+async function dstLaduj(){var z=DST.okres;if(!CM||!me()||DST.ld[z])return;if(roleLoaded&&!dstMa())return;DST.ld[z]=1;
+  try{try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();   // przeglądarka twórcy nie nabija sobie wejść
+    var r=await sb.functions.invoke("statystyki",{body:{okres:z}});
+    if(r.error||!r.data||(r.data.error&&r.data.error!=="wkrotce"))throw new Error((r.data&&r.data.error)||(r.error&&r.error.message)||"Błąd funkcji");
+    var zm=JSON.stringify(r.data.gry||r.data)!==JSON.stringify((DST.d[z]||{}).gry||DST.d[z]);DST.d[z]=r.data;DST.err="";dstPam(1);if(zm&&onDst)renderDst()}
+  catch(e){DST.err=String(e&&e.message||e);if(onDst)renderDst();setTimeout(function(){DST.ld[z]=0},30000);return}
+  setTimeout(function(){DST.ld[z]=0},300000)}
+function dstOcena(G){var s=0,n=0,nw=0;G.forEach(function(g){if(g.oc){s+=g.oc.s*g.oc.n;n+=g.oc.n;nw+=g.oc.nw||0}});return {s:n?Math.round(s/n*10)/10:0,n:n,nw:nw}}
+function dstDz(d){var x=new Date(d+"T12:00:00");return x.getDate()+" "+["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"][x.getMonth()]}
+function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[DST.okres],gr=(D&&D.grupa)||"Twojej grupy";
+  var hd=VBACK+'<div class="puhd"><small>Dla twórców spolszczeń</small><h2><i class=ik-chart></i> Statystyki'+(D&&D.grupa?' – '+esc(D.grupa):'')+'</h2><p>Jak radzą sobie Wasze spolszczenia na GryPoPolsku.pl – widzą to tylko konta DEV grupy i administrator</p></div>';
+  if(!CM){v.innerHTML=hd+'<p class="msg">Statystyki są chwilowo niedostępne.</p>';return}
+  var zp=!!D;if(!zp&&(authWait()||(me()&&!roleLoaded))){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';return}
+  if(!me()){v.innerHTML=hd+'<p class="msg">Zaloguj się, żeby zobaczyć statystyki.</p>';return}
+  if(roleLoaded&&!dstMa()){v.innerHTML=hd+'<p class="msg">'+(isDev()?'Statystyki dla Twojej grupy pojawią się wkrótce.':'Statystyki są dla twórców spolszczeń (konta DEV).')+'</p>';return}
+  if(D&&D.error==="wkrotce"){v.innerHTML=hd+'<p class="msg">Statystyki dla Twojej grupy pojawią się wkrótce.</p>';return}
+  var O=[["7d","7 dni"],["30d","30 dni"],["all","Od początku"]],h=hd+'<div class="dsto" role="group" aria-label="Okres">'+O.map(function(o){return '<button type="button" class="btn'+(o[0]===DST.okres?' on':'')+'" data-dsto="'+o[0]+'"'+(o[0]===DST.okres?' aria-pressed="true"':'')+'>'+o[1]+'</button>'}).join("")+'</div>';
+  if(DST.err&&!D)h+='<p class="msg err">Nie udało się wczytać statystyk: '+esc(DST.err)+'</p>';
+  if(!D){v.innerHTML=h+(DST.err?'':'<p class="msg"><span class="spn"></span>Wczytuję statystyki…</p>');return}
+  var G=D.gry||[],S=function(k){var r=0;G.forEach(function(g){r+=k==="tw"?(g.tw?g.tw.n:0):(+g[k]||0)});return r},oc=dstOcena(G),twNw=0;G.forEach(function(g){if(g.tw)twNw+=g.tw.nw||0});
+  var W=D.wykres||{},dni=Object.keys(W).sort(),dzis=dni[dni.length-1],okr=DST.okres==="7d"?"w 7 dni":DST.okres==="30d"?"w 30 dni":"od 2 grudnia";
+  var K=[["#7ccf98","⬇",pulN(S("pob")),"Kliknięć „Pobierz”",okr+" · dziś +"+pulN(W[dzis]||0)],
+    ["#7cc4ff","<i class=ik-eye></i>",pulN(S("wej")),"Wejść na strony gier",D.od<D.umOd?"liczone od 13 grudnia":okr],
+    ["#f2c14e","★",oc.n?String(oc.s).replace(".",","):"–","Średnia ocena",oc.n+" "+(oc.n===1?"ocena":oc.n%10>=2&&oc.n%10<=4&&(oc.n%100<10||oc.n%100>=20)?"oceny":"ocen")+(oc.nw?" · nowych +"+oc.nw:"")],
+    ["#c99bff","<i class=ik-chat></i>",pulN(S("tw")),"Wpisów w Tawernie","przy Waszych grach"+(twNw?" · nowych +"+twNw:"")],
+    ["#ff9f6e","<i class=ik-pad></i>",pulN(G.length),"Spolszczeń w katalogu",G.filter(function(g){return g.dod}).length?"w tym "+G.filter(function(g){return g.dod}).length+" dodatkowych":"główne spolszczenia gier"]];
+  h+='<div class="pukpi dstk">'+K.map(function(k){return '<div class="puk" style="--c:'+k[0]+'"><span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></div>'}).join("")+'</div>';
+  // wykres: kliknięcia „Pobierz” dzień po dniu
+  var mx=1;dni.forEach(function(d){mx=Math.max(mx,+W[d]||0)});
+  h+='<div class="dstw"><h3>Kliknięcia „Pobierz” dzień po dniu <small>'+(DST.okres==="7d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></h3><div class="dstwb">'+dni.map(function(d,i){var n=+W[d]||0;var hp=n?Math.max(3,Math.round(n*100/mx)):0;return '<div class="dstc" title="'+esc(dstDz(d)+": "+n)+'"><i style="height:'+hp+'%"></i>'+(n&&(dni.length<=10||n===mx)?'<b style="bottom:calc('+Math.min(hp,88)+'% + 2px)">'+n+'</b>':'')+'<small>'+(dni.length<=10||(i%5===0&&dni.length-1-i>=3)||i===dni.length-1?esc(dstDz(d)):'')+'</small></div>'}).join("")+'</div></div>';
+  // tabela gier
+  var q=DST.q.trim().toLowerCase(),L=G.filter(function(g){return !q||g.n.toLowerCase().indexOf(q)>=0}),so=DST.sort,
+    wart=function(g){return so==="n"?g.n:so==="oc"?(g.oc?g.oc.s*1000+g.oc.n:-1):so==="tw"?(g.tw?g.tw.n:0):(+g[so]||0)};
+  L.sort(function(a,b){if(so==="n")return a.n.localeCompare(b.n,"pl");return wart(b)-wart(a)||(+b.pob||0)-(+a.pob||0)||(+b.wej||0)-(+a.wej||0)||a.n.localeCompare(b.n,"pl")});
+  var ile=DST.all||q?L.length:Math.min(L.length,30),Hd=[["n","Gra"],["wej","Wejścia"],["pob","Pobierz"],["oc","Ocena"],["tw","Tawerna"]],mix=0;
+  h+='<div class="dstt"><div class="dsttop"><h3>Wasze spolszczenia</h3><input id="dstq" type="search" placeholder="Szukaj gry…" value="'+esc(DST.q)+'" aria-label="Szukaj gry"></div><div class="dsttw"><table><thead><tr>'+Hd.map(function(x){return '<th'+(x[0]==="n"?'':' class="nu"')+'><button type="button" data-dsts="'+x[0]+'" class="'+(so===x[0]?'on':'')+'">'+x[1]+(so===x[0]?' ▾':'')+'</button></th>'}).join("")+'</tr></thead><tbody>'+
+    L.slice(0,ile).map(function(g){if(g.mix)mix=1;return '<tr><td><a href="/gra/'+esc(g.p)+'/">'+esc(g.n)+'</a><small>'+esc(g.pl)+(g.dod?' · dodatkowe spolszczenie':'')+'</small></td><td class="nu" data-l="Wejścia">'+pulN(g.wej)+'</td><td class="nu" data-l="Pobierz">'+pulN(g.pob)+(g.mix?'<sup title="Do 13 grudnia kliknięcia na tej stronie liczyliśmy razem z innymi spolszczeniami tej gry">*</sup>':'')+'</td><td class="nu" data-l="Ocena">'+(g.oc?'★ '+String(g.oc.s).replace(".",",")+' <small>('+g.oc.n+')</small>':'–')+'</td><td class="nu" data-l="Tawerna">'+(g.tw?pulN(g.tw.n):'–')+'</td></tr>'}).join("")+
+    (L.length?'':'<tr><td colspan="5" class="cvmuted">Nie ma takiej gry.</td></tr>')+'</tbody></table></div>'+(ile<L.length?'<button type="button" class="btn dstall" data-dstall="1">Pokaż wszystkie ('+L.length+')</button>':'')+'</div>';
+  h+='<p class="dstn">Liczymy kliknięcia przycisku „Pobierz” na stronach gier (od 2 grudnia) – nie wiemy, czy plik pobrał się do końca. Wejścia na strony gier liczymy od 13 grudnia. Roboty się nie liczą, a przeglądarka, w której otworzysz tę stronę, przestaje nabijać liczby.'+(mix?' * do 13 grudnia kliknięcia na stronie gry z kilkoma spolszczeniami liczyliśmy razem.':'')+' Liczby odświeżają się co kilka minut.'+(D.uwagi?'<br>Część danych chwilowo niedostępna – spróbuj później.':'')+'</p>';
+  var kl=h.replace(/ value="[^"]*"/,"");if(v._h===kl)return;var foc=document.activeElement&&document.activeElement.id==="dstq",ss=foc?document.activeElement.selectionStart:0;
+  v.innerHTML=h;v._h=kl;if(foc){var qi=$("dstq");qi.focus();try{qi.setSelectionRange(ss,ss)}catch(e){}}}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#dstview [data-dsto],#dstview [data-dsts],#dstview [data-dstall]");if(!t)return;
+  if(t.dataset.dsto){DST.okres=t.dataset.dsto;renderDst();dstLaduj()}else if(t.dataset.dsts){DST.sort=t.dataset.dsts;renderDst()}else{DST.all=1;renderDst()}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="dstq"){DST.q=e.target.value;renderDst()}});
+function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":onNz?"nz":onDst?"dst":""}
 var PEND=null;
 function route(){var h=location.hash,hq=h.indexOf("?");
   // stary adres „#/dyskusje” (linki z Discorda itp.) → nowy „#/ostatnie-komentarze”, bez nowego wpisu w historii
   // (2.12) komentarze połączone z Tawerną: „#/ostatnie-komentarze” i stary „#/dyskusje” prowadzą do Tawerny
-  if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH)showAdd();else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===NZHASH)showNz();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
+  if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH)showAdd();else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===NZHASH)showNz();else if(h===STATHASH)showDst();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
 function goView(h){if(!curViewName())homeScroll=window.scrollY||0;if(location.hash===h)route();else location.hash=h}
 function openVote(){if(!CM)return soon("Głosowanie","Głosowanie jest chwilowo niedostępne.");goView(VHASH)}
 function openAddView(){goView(AHASH)}
@@ -4259,17 +4323,17 @@ function openModsView(){goView(MHASH)}
 function openNewsView(){goView(NHASH)}
 // (10.12) przed sprawdzeniem roli – z pamięci („ja.c”), żeby pasek Moderacji stał od pierwszej klatki (inaczej Pulpit / Zgłoszenia zjeżdżały o ~60 px)
 function modJa(){if(roleLoaded)return {mod:isMod(),adm:isAdmin()};var j=jaId();if(!j)return {mod:false,adm:false};try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");var r=c&&c.id===j.id?c.r:null;return {mod:r==="admin"||r==="mod",adm:r==="admin"}}catch(e){return {mod:false,adm:false}}}
-function modBar(){var b=$("modbar");if(!b)return;var mj=modJa(),on=mj.mod&&(onAdd||onSubs||onMods||onNews||onPul||onNz);b.style.display=on?"":"none";if(!on)return;
+function modBar(){var b=$("modbar");if(!b)return;var mj=modJa(),on=mj.mod&&(onAdd||onSubs||onMods||onNews||onPul||onNz||onDst);b.style.display=on?"":"none";if(!on)return;
   var T=function(h,ik,t,akt,kl){return '<a href="'+h+'" class="'+(akt?"on ":"")+(kl||"")+'"'+(akt?' aria-current="page"':'')+'><i class=ik-'+ik+'></i> '+t+'</a>'};
   var h=(mj.adm?T(PUHASH,"chart","Przegląd",onPul):"")+T(SHASH,"inbox","Zgłoszenia "+liczSpan("sub",subCnt>0?subCnt:0,"bd"),onSubs)+T("/tawerna/?widok=zgloszenia","chat","Zgłoszenia z Tawerny",false,"zew")+
-    (mj.adm?T(NHASH,"news","Aktualności",onNews)+T(MHASH,"users","Moderatorzy",onMods)+T(NZHASH,"flame","Newsy "+liczSpan("nwd",nwdN(),"bd"),onNz):"")+'<span class="sp"></span>'+T(AHASH,"plus","Dodaj spolszczenie",onAdd,"add");var kl=h.replace(/(data-licz="[a-z]+")[^>]*>[^<]*</g,'$1><');if(b.__h!==kl){b.innerHTML=h;b.__h=kl;var ak=b.querySelector("a.on");if(ak&&b.scrollWidth>b.clientWidth){var rb=b.getBoundingClientRect(),ra=ak.getBoundingClientRect();if(ra.left<rb.left||ra.right>rb.right)b.scrollLeft+=ra.left-rb.left-12}}} // (8.12) telefon: otwarta zakładka widoczna w przewijanym rządku; (6.12) bez przerysowania, gdy nic się nie zmieniło; (8.12) same liczby (zgłoszenia, newsy) zmienia liczUstaw w miejscu – pasek nie jest wstawiany od nowa
-function setViewUI(){modBar();document.documentElement.classList.remove("prevw");document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onNw||onFav||onKonto||onOc||onProf||onRank||onPul||onNz));$("pulview").style.display=onPul?"":"none";$("nzview").style.display=onNz?"":"none";$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd);$("navKat").classList.toggle("navkat",!(onVote||onAdd));$("navVote").classList.toggle("navkat",!!onVote);$("openForm").classList.toggle("navkat",!!onAdd);if(typeof sideUI==="function"){sideUI();setTimeout(sideUI,600);setTimeout(sideUI,2500)}}
+    (mj.adm?T(NHASH,"news","Aktualności",onNews)+T(MHASH,"users","Moderatorzy",onMods)+T(NZHASH,"flame","Newsy "+liczSpan("nwd",nwdN(),"bd"),onNz)+T(STATHASH,"chart","Twórcy",onDst):"")+'<span class="sp"></span>'+T(AHASH,"plus","Dodaj spolszczenie",onAdd,"add");var kl=h.replace(/(data-licz="[a-z]+")[^>]*>[^<]*</g,'$1><');if(b.__h!==kl){b.innerHTML=h;b.__h=kl;var ak=b.querySelector("a.on");if(ak&&b.scrollWidth>b.clientWidth){var rb=b.getBoundingClientRect(),ra=ak.getBoundingClientRect();if(ra.left<rb.left||ra.right>rb.right)b.scrollLeft+=ra.left-rb.left-12}}} // (8.12) telefon: otwarta zakładka widoczna w przewijanym rządku; (6.12) bez przerysowania, gdy nic się nie zmieniło; (8.12) same liczby (zgłoszenia, newsy) zmienia liczUstaw w miejscu – pasek nie jest wstawiany od nowa
+function setViewUI(){modBar();document.documentElement.classList.remove("prevw");document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onNw||onFav||onKonto||onOc||onProf||onRank||onPul||onNz||onDst));$("pulview").style.display=onPul?"":"none";$("dstview").style.display=onDst?"":"none";$("nzview").style.display=onNz?"":"none";$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd);$("navKat").classList.toggle("navkat",!(onVote||onAdd));$("navVote").classList.toggle("navkat",!!onVote);$("openForm").classList.toggle("navkat",!!onAdd);if(typeof sideUI==="function"){sideUI();setTimeout(sideUI,600);setTimeout(sideUI,2500)}}
 function enterView(name,title){
   var was=curViewName();
   if(!was){if(!homeScroll)homeScroll=window.scrollY||0;$("homeview").style.display="none"}
-  onVote=name==="vote";onAdd=name==="add";onSubs=name==="subs";onMods=name==="mods";onNews=name==="news";onSteam=name==="steam";onNw=name==="nw";onFav=name==="fav";onKonto=name==="konto";onOc=name==="oc";onProf=name==="prof";onRank=name==="rank";onPul=name==="pul";onNz=name==="nz";setViewUI();
+  onVote=name==="vote";onAdd=name==="add";onSubs=name==="subs";onMods=name==="mods";onNews=name==="news";onSteam=name==="steam";onNw=name==="nw";onFav=name==="fav";onKonto=name==="konto";onOc=name==="oc";onProf=name==="prof";onRank=name==="rank";onPul=name==="pul";onNz=name==="nz";onDst=name==="dst";setViewUI();
   document.title=title;if(was!==name)window.scrollTo(0,0)}
-function leaveViews(){onVote=false;onAdd=false;onSubs=false;onMods=false;onNews=false;onSteam=false;onNw=false;onFav=false;onKonto=false;onOc=false;onProf=false;onRank=false;onPul=false;onNz=false;setViewUI()}
+function leaveViews(){onVote=false;onAdd=false;onSubs=false;onMods=false;onNews=false;onSteam=false;onNw=false;onFav=false;onKonto=false;onOc=false;onProf=false;onRank=false;onPul=false;onNz=false;onDst=false;setViewUI()}
 var modAddOn=false;
 // first=true tylko przy wejściu w „Dodaj spolszczenie”. Ponowne rysowanie (np. po powrocie na kartę, gdy Supabase odświeża logowanie)
 // nie może ustawiać kursora w polu „Gra”, bo przeglądarka przewijała wtedy stronę na samą górę.
@@ -4415,7 +4479,7 @@ document.addEventListener("click",async function(ev){
 async function loadLeader(){try{var r=await sb.rpc("vote_counts",{w:0});var nl=(!r.error&&r.data)?r.data.slice(0,3).map(function(x){return{k:x.game_key,v:+x.votes}}):leadRows;if(!r.error)weekC({lead:nl});var zm=JSON.stringify(nl)!==JSON.stringify(leadRows)||!leadReady;leadRows=nl;leadReady=true;if(zm)renderLeader()}catch(e){leadReady=true;renderLeader()}}
 if(CM){loadLeader();setTimeout(function(){leadReady=true;markWeek();renderLeader()},3000);sb.rpc("vote_counts",{w:-1}).then(function(r){if(!r.error&&r.data&&r.data.length){var nk=r.data[0].game_key;weekC({win:nk});if(nk!==winnerKey){winnerKey=nk;if(weekReady&&items.length)renderHome()}}markWeek()}).catch(function(){markWeek()})}
 // ====== KONIEC KOMENTARZY ======
-if(location.hash.indexOf(VHASH)===0||location.hash===AHASH||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===NZHASH||location.hash.indexOf("#/profil")===0)route();
+if(location.hash.indexOf(VHASH)===0||location.hash===AHASH||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===NZHASH||location.hash===STATHASH||location.hash.indexOf("#/profil")===0)route();
 
 var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie
@@ -4519,7 +4583,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=14" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
+<script src="/licznik.js?v=15" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

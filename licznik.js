@@ -1,14 +1,14 @@
 // GryPoPolsku.pl – mały licznik (2.12.2026), bez ciasteczek i bez danych osobowych.
 // (13.12) Statystyki liczy Umami na naszym serwerze (statystyki.grypopolsku.pl, skrypt licznik.js z data-website-id):
 //  – „Teraz na stronie” bierze Pulpit z Umami (osoby z ostatnich 5 min) – koniec sygnału „jestem” co 45 s do Supabase (funkcja „obecny”);
-//  – kliknięcie linku z data-pob="<gra>" (przyciski „Pobierz”) = zdarzenie Umami „pobierz” {gra}; gdy Umami nie działa (np. bloker) – jak dawniej funkcja Supabase „pobranie”;
+//  – kliknięcie linku z data-pob="<gra>" (przyciski „Pobierz”) = zdarzenie Umami „pobierz” {gra} (+ od 14.12 gs = "<gra>|<spolszczenie>" z data-sp – Statystyki twórców); gdy Umami nie działa (np. bloker) – jak dawniej funkcja Supabase „pobranie”;
 //  – window.gpZd(nazwa) – zdarzenia z pasków i zachęt do Umami (zwraca true); false = Umami niedostępny albo zdarzenie *_rej (zostaje w Supabase, sprawdza konto).
 //  Pulpit sumuje stare liczby z Supabase i nowe z Umami. Przeglądarka admina się nie liczy (gp.ja + umami.disabled).
 (function(){
   var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
   function rpc(f,b,keep){try{fetch(U+f,{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
   window.gpZd=function(n,d){try{if(/_rej$/.test(n)||!window.umami||typeof umami.track!=="function")return false;umami.track(n,d);return true}catch(e){return false}};
-  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-pob]");if(!a)return;var g=a.getAttribute("data-pob");if(!window.gpZd("pobierz",{gra:g}))rpc("pobranie",{p_gra:g},true)},true);
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-pob]");if(!a)return;var g=a.getAttribute("data-pob"),sp=a.getAttribute("data-sp");if(!window.gpZd("pobierz",sp?{gra:g,gs:g+"|"+sp}:{gra:g}))rpc("pobranie",{p_gra:g},true)},true);
   window.gpLicznikStop=function(){try{localStorage.setItem("umami.disabled","1")}catch(e){}};   // Pulpit admina: ta przeglądarka przestaje się liczyć
 })();
 // 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął

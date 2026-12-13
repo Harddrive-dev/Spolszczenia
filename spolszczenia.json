@@ -25772,10 +25772,6 @@
     "upd": "2026-11-22",
     "linki": [
       {
-        "t": "▶️ Kanał YouTube",
-        "u": "https://www.youtube.com/@TalesofManiac"
-      },
-      {
         "t": "🔗 Strona autora",
         "u": "https://talesofmaniac.pl/#start"
       }
@@ -25808,10 +25804,6 @@
     "osobna": true,
     "linki": [
       {
-        "t": "▶️ Kanał YouTube",
-        "u": "https://www.youtube.com/@TalesofManiac"
-      },
-      {
         "t": "🔗 Strona autora",
         "u": "https://talesofmaniac.pl/#start"
       }
@@ -25842,10 +25834,6 @@
     "steam": 351970,
     "upd": "2026-12-04",
     "linki": [
-      {
-        "t": "▶️ Kanał YouTube",
-        "u": "https://www.youtube.com/@TalesofManiac"
-      },
       {
         "t": "🔗 Strona autora",
         "u": "https://talesofmaniac.pl/#start"
@@ -25878,10 +25866,6 @@
     "upd": "2026-12-02",
     "linki": [
       {
-        "t": "▶️ Kanał YouTube",
-        "u": "https://www.youtube.com/@TalesofManiac"
-      },
-      {
         "t": "🔗 Strona autora",
         "u": "https://talesofmaniac.pl/#start"
       }
@@ -25913,10 +25897,6 @@
     "id": "chrono-cross-the-radical-dreamers-edition-switch",
     "osobna": true,
     "linki": [
-      {
-        "t": "▶️ Kanał YouTube",
-        "u": "https://www.youtube.com/@TalesofManiac"
-      },
       {
         "t": "🔗 Strona autora",
         "u": "https://talesofmaniac.pl/#start"
@@ -29382,6 +29362,21 @@
     "osobna": true
   },
   {
+    "game": "Dink Smallwood (GNU FreeDink)",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "ikskoks",
+    "link": "https://ikskoks.pl/download/pc-dink-smallwood-gnu-freedink-spolszczenie-v1-0/",
+    "genre": "RPG",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/dink-smallwood-gnu-freedink-80b1ecb4.webp",
+    "opis": "GNU FreeDink to darmowa, otwarta wersja klasycznej gry akcji RPG Dink Smallwood. Spolszczenie jest przeznaczone do wersji GNU FreeDink.",
+    "upd": "2026-12-13"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29405,20 +29400,5 @@
       "Misstgun",
       "Vetix"
     ]
-  },
-  {
-    "game": "Dink Smallwood (GNU FreeDink)",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "ikskoks",
-    "link": "https://ikskoks.pl/download/pc-dink-smallwood-gnu-freedink-spolszczenie-v1-0/",
-    "genre": "RPG",
-    "dodano": "2026-12-13",
-    "img": "https://cdn.grypopolsku.pl/okladki/dink-smallwood-gnu-freedink-80b1ecb4.webp",
-    "opis": "GNU FreeDink to darmowa, otwarta wersja klasycznej gry akcji RPG Dink Smallwood. Spolszczenie jest przeznaczone do wersji GNU FreeDink.",
-    "upd": "2026-12-13"
   }
 ]

@@ -14470,14 +14470,15 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.7",
-        "upd": "2026-10-30"
+        "ver": "1.9.1",
+        "upd": "2026-12-13",
+        "dodano": ""
       }
     ],
     "steam": 1374490,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-13"
+      "dzien": "2026-12-13"
     },
     "opis": "RuneScape: Dragonwilds to gra survivalowa ze świata RuneScape, w której można grać samemu lub ze znajomymi. Na zapomnianym kontynencie Ashenfall przebudziły się smoki. Gracz zbiera surowce, buduje, rozwija umiejętności i tworzy przedmioty, a przy okazji wykonuje zadania i walczy ze znanymi z serii stworami. Ostatecznym wyzwaniem jest pokonanie groźnej Królowej Smoków."
   },
@@ -15562,34 +15563,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/granblue-fantasy-relink-a148ef61.webp",
     "steam": 881020,
     "opis": "Granblue Fantasy: Relink to fabularna gra akcji Cygames osadzona w Sky Realm – świecie tysięcy wysp dryfujących wśród chmur. Gracz jest kapitanem podniebnej załogi, do której dołączają mały smok Vyrn i tajemnicza dziewczynka Lyria. Drużyna podróżuje statkiem do Estalucii, walcząc z wrogami w widowiskowych bitwach. Misje można wykonywać samemu albo z innymi w trybie dla czterech graczy."
-  },
-  {
-    "game": "Kona",
-    "platform": "PC",
-    "genre": "Przygodowa",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "kofii12345",
-    "link": "https://bazarowespolszczenia.pl/gra/kona",
-    "dodano": "2026-08-02",
-    "upd": "2026-08-02",
-    "img": "https://cdn.grypopolsku.pl/okladki/kona-b8f74300.webp",
-    "spolszczenia": [
-      {
-        "id": "kona--vetspolszczenia",
-        "author": "VetSpolszczenia",
-        "link": "https://vetspolszczenia.pl/projekt.html?id=kona",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.1",
-        "upd": "2026-11-01"
-      }
-    ],
-    "steam": 365160,
-    "opis": "Kona to narracyjna gra przygodowa z elementami survivalu studia Parabole. Jest rok 1970, a nad jeziorem Atamipek w północnej Kanadzie szaleje dziwna śnieżyca. Gracz wciela się w detektywa, który bada niepokojącą, opustoszałą wioskę i surrealistyczne wydarzenia. Musi przy tym walczyć z mrozem, aby przetrwać."
   },
   {
     "game": "How Many Dudes?",

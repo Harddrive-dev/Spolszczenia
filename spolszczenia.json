@@ -29209,31 +29209,6 @@
     "upd": "2026-12-13"
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.9",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-10",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    },
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ]
-  },
-  {
     "game": "Sniper Elite 3",
     "platform": "PC",
     "type": "Napisy",
@@ -29242,12 +29217,17 @@
     "author": "—",
     "pl": "of",
     "lore": "https://lorespeak.pl/games/sniper-elite-3",
-    "genre": "Strzelanka",
+    "genre": "Akcja",
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-3-5eef85b7.webp",
     "opis": "Sniper Elite 3 to taktyczna trzecioosobowa strzelanka z elementami skradanki, stworzona przez brytyjskie studio Rebellion Developments i wydana w czerwcu 2014 roku (na PC przez Rebellion, a na konsole we współpracy z 505 Games). Produkcja jest chronologicznym prequelem Sniper Elite V2 i przenosi akcję ze zrujnowanego Berlina w upalne, rozległe plenery Afryki Północnej okresu II wojny światowej. W 2019 roku ukazała się także kompletna edycja Sniper Elite 3 Ultimate Edition na konsolę Nintendo Switch, zawierająca wszystkie wydane wcześniej dodatki DLC (w tym kampanię Save Churchill).",
     "steam": 238090,
-    "upd": "2026-12-13"
+    "upd": "2026-12-13",
+    "status": "Gotowe",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-13"
+    }
   },
   {
     "game": "Sniper Elite V2 Remastered",
@@ -29327,6 +29307,116 @@
     "opis": "Resident Evil 3: Nemesis (w Japonii wydana jako Biohazard 3: Last Escape) to trzecia główna odsłona kultowej serii survival horror, stworzona i wydana przez firmę Capcom we wrześniu 1999 roku na konsolę Sony PlayStation (PSX), a następnie przeniesiona na komputery PC, Segę Dreamcast oraz Nintendo GameCube. Pierwotnie gra była projektowana jako poboczna odsłona cyklu (spin-off), podczas gdy główny zespół pracował nad Resident Evil Code: Veronica, jednak w trakcie produkcji Capcom awansował ją do pełnoprawnej trzeciej części numerowanej.",
     "upd": "2026-12-13",
     "id": "resident-evil-3-nemesis-dreamcast",
+    "osobna": true
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
+    ]
+  },
+  {
+    "game": "Sniper Elite V2",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-elite-v2",
+    "genre": "Akcja",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-v2-df8a2b11.webp",
+    "opis": "Sniper Elite V2 to taktyczna trzecioosobowa strzelanka z elementami skradanki, stworzona przez brytyjskie studio Rebellion Developments i wydana 1 maja 2012 roku (na PC przez Rebellion, a na konsole PlayStation 3 i Xbox 360 we współpracy z 505 Games; w 2013 roku ukazała się także wersja na Nintendo Wii U). Produkcja stanowi pełnoprawny remake (reboot) pierwszego Sniper Elite z 2005 roku, przenosząc jego założenia na nowocześniejszy silnik graficzny Asura i wprowadzając kultową już rentgenowską kamerę zabójstw.",
+    "steam": 63380,
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Windblown",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/windblown",
+    "genre": "Akcja",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/windblown-e81838f5.webp",
+    "opis": "Windblown to dynamiczna, trójwymiarowa gra akcji z gatunku roguelite (izometryczny hack and slash), stworzona i wydana przez francuskie studio Motion Twin — twórców przebojowego Dead Cells. Produkcja zadebiutowała we wczesnym dostępie (Steam Early Access) 24 października 2024 roku na PC (Windows), a pełna wersja 1.0 ukazała się pod koniec 2026 roku. Gra łączy błyskawiczną walkę, unikanie ataków z prędkością błyskawicy oraz swobodną kooperację sieciową dla maksymalnie trzech graczy.",
+    "steam": 1911610,
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Digseum",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=digseum",
+    "genre": "Symulacja",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/digseum-0fb903d5.webp",
+    "opis": "Digseum to krótka, minimalistyczna gra typu incremental / clicker o archeologii i zarządzaniu muzeum, stworzona przez niezależnego dewelopera Rikodu (we współpracy z Hospitality Studio) i wydana na PC (Steam) 11 grudnia 2024 roku. Produkcja zdobyła bardzo wysokie oceny graczy dzięki satysfakcjonującej pętli rozgrywki, przejrzystej oprawie pikselowej oraz zamkniętej strukturze pozwalającej na pełne ukończenie kampanii bez sztucznego rozciągania czasu gry.",
+    "steam": 3361470,
+    "instrPaczka": 1,
+    "upd": "2026-12-13",
+    "tworcy": [
+      "Misstgun",
+      "Rogal"
+    ]
+  },
+  {
+    "game": "GoldenEye 007",
+    "platform": "Nintendo 64",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/2026/11/17/goldeneye-007-nintendo-64-spolszczenie-1-0/",
+    "genre": "Akcja",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/goldeneye-007-fc684b0b.webp",
+    "opis": "GoldenEye 007 to kamień milowy w historii gier wideo i jedna z najważniejszych pierwszoosobowych strzelanek (FPS) wszech czasów. Gra została stworzona przez brytyjskie studio Rare (wówczas Rareware) pod kierownictwem Martina Hollisa i wydana przez Nintendo w sierpniu 1997 roku wyłącznie na konsolę Nintendo 64. Oparta na filmie o przygodach Jamesa Bonda z 1995 roku (z Pierce’em Brosnanem w roli głównej), produkcja udowodniła, że strzelanki FPS mogą być ogromnym sukcesem na konsolach, wprowadzając przy tym rewolucyjne mechaniki skradania, celowania snajperskiego oraz kultowy tryb wieloosobowy dla czterech graczy.",
+    "upd": "2026-12-13"
+  },
+  {
+    "game": "Resident Evil 2",
+    "platform": "Nintendo 64",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "1.3.2 BETA",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/2026/11/14/resident-evil-2-na-nintendo-64-polskie-napisy-retrofajne-pl-1-3-2-beta/",
+    "genre": "Horror",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-2-n64-b526813b.webp",
+    "opis": "Resident Evil 2 w wersji na konsolę Nintendo 64 (w Japonii wydane jako Biohazard 2) to jeden z najbardziej imponujących technicznie portów w historii gier wideo. Przeniesieniem przebojowego survival horroru firmy Capcom z dwóch płyt CD-ROM (około 1,2 GB danych) na pojedynczy kartridż N64 o pojemności zaledwie 64 MB (512 megabitów) zajęło się amerykańskie studio Angel Studios (późniejsze Rockstar San Diego), wydając grę pod koniec 1999 roku (w Europie i Japonii na początku 2000 roku). Mimo drastycznych ograniczeń nośnika produkcja zachowała całą zawartość oryginału z PlayStation, a dodatkowo wzbogaciła ją o unikalne usprawnienia techniczne i ekskluzywne funkcje.",
+    "upd": "2026-12-13",
+    "id": "resident-evil-2-n64",
     "osobna": true
   }
 ]

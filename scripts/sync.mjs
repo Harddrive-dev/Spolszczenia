@@ -122,6 +122,18 @@ for(const g of list)if(g.opis)g.opis=opisCut(g.opis);
 // dawne nazwy gatunków (np. z wcześniejszych edycji w panelu, które automat nanosi przy każdym przebiegu) -> obecne
 const GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","Survival":"Akcja"};
 for(const g of list)if(GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre];
+// (13.12, prośba właściciela) Jedna pisownia nicku twórcy w całym katalogu (Autor, Twórcy, dodatkowe spolszczenia) – strony /tworca/ i podpisy się zgadzają.
+// Tylko pewne przypadki (ta sama nazwa inną wielkością liter / spacją albo prawdziwe imię z nickiem w nawiasie). Pozostałe pary – tylko po potwierdzeniu właściciela.
+const AUTOR_ALIAS={"promptowy":"Promptowy","Winegar":"WinegaR","VHS":"vhs","Bartłomiej Duda (Ikskoks)":"ikskoks","ikskoks (GNU FreeDink)":"ikskoks","Twig":"twig",
+ "hydefromt70s":"HydeFromT70s","aRPi":"aRPI","geras":"Geras","Cin25":"cin25","Mateu990":"mateu990","Tirey93":"tirey93","dizzy9":"Dizzy9","IronSquad":"Iron Squad",
+ "kasica":"Kasica","Mapet":"mapet","StroyDecroix":"Stroy Decroix","barytas":"Barytas","MasaGratoR":"Masagrator","Mr.Blue":"Mr. Blue",
+ // (13.12) pary potwierdzone przez właściciela („resztę połącz”); pisownia = ta, która jest częściej w katalogu
+ "Annica":"Annica88","Piopal":"Piopal1","Pawcio":"Pawcio5021","ValthemarPL":"Valthemar","Hiko":"Hikooo","Vantoro Polish Localization":"Vantoro Polish Localizations",
+ "Kuziem^'s":"Kuziem^","Raf99":"raf001","raf93278":"raf001","Robinson":"Robin","ozon":"ozonek"};
+{const al=x=>{const s=String(x||""),m=s.match(/^(.*?)(\s+i inni)$/);const b=m?m[1]:s;return (AUTOR_ALIAS[b.trim()]||b)+(m?m[2]:"")};
+ const alL=s=>String(s).split(/(\s*,\s*)/).map((p,i)=>i%2?p:al(p)).join("");
+ for(const g of list){if(g.author)g.author=alL(g.author);if(Array.isArray(g.tworcy))g.tworcy=[...new Set(g.tworcy.map(x=>typeof x==="string"?al(x.trim()):x))];
+  for(const sp of (Array.isArray(g.spolszczenia)?g.spolszczenia:[]))if(sp&&sp.author)sp.author=alL(sp.author)}}
 // Autor / Twórcy (zasada właściciela, 20.11): jeden twórca -> pole Autor (gdy Autor pusty lub „—”); sekcja „Twórca spolszczenia” tylko gdy wpisany ręcznie (⋯ → Informacje);
 // kilku twórców -> wszyscy w Twórcach, a pusty Autor = „pierwsza osoba i inni”;
 // (21.11) gdy Autor to jedna osoba (nie grupa, bez przecinka) -> „Osoba i inni”; nazwy grup zostają bez zmian.
@@ -132,10 +144,17 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
  else if(!/ i (inni|in\.)$/.test(au)&&!au.includes(",")&&!GRUPA_RE.test(au))g.author=au+" i inni"}
 // (1.12) Linki autorów w „Informacje o spolszczeniu” przy wszystkich ich grach (także przyszłych) – prośba właściciela.
 // Klucz = nick autora małymi literami (szukany w polu Autor i w Twórcach). Link dokładamy tylko, gdy go jeszcze nie ma.
-const AUTOR_LINKI={"na100procent":[{t:"▶️ Kanał YouTube autora",u:"https://www.youtube.com/@Na100procent"}],
- "ogród balamb":[{t:"🔗 Strona autora",u:"https://balamb.pl/"}]};   // (11.12) strona Ogrodu Balamb przy wszystkich ich grach
-for(const g of list){const kto=[g.author,...(Array.isArray(g.tworcy)?g.tworcy:[])].join(" | ").toLowerCase();
- for(const [a,lk] of Object.entries(AUTOR_LINKI)){if(!kto.includes(a))continue;const L=Array.isArray(g.linki)?g.linki:[];for(const x of lk)if(!L.some(y=>y&&y.u===x.u)&&L.length<10)L.push(x);if(L.length)g.linki=L}}
+// (13.12) Linki twórców są w tworcy.json (klucz = adres strony twórcy /tworca/<klucz>/, np. "ogrod-balamb"). Do „Informacji o spolszczeniu”
+// trafiają TYLKO, gdy twórca jest jedynym autorem głównego spolszczenia gry (prośba właściciela); przy wspólnych pracach są zdejmowane.
+{let TWL={};try{TWL=JSON.parse(fs.readFileSync("tworcy.json","utf8"))}catch(e){}
+ const sl=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const wszystkie=new Set();for(const v of Object.values(TWL))for(const x of (v&&v.linki)||[])if(x&&x.u)wszystkie.add(x.u);
+ for(const g of list){const au=String(g.author||"").trim(),tw=Array.isArray(g.tworcy)?g.tworcy.map(x=>String(x).trim()).filter(Boolean):[];
+  const kto=tw.length?tw:(au&&au!=="—"?au.split(/\s*,\s*/):[]),solo=kto.length===1&&!/\s+i (inni|in\.)$/i.test(au)?sl(kto[0]):"";
+  const moje=solo&&TWL[solo]&&Array.isArray(TWL[solo].linki)?TWL[solo].linki.filter(x=>x&&x.t&&/^https:\/\//.test(x.u)):[];
+  let L=Array.isArray(g.linki)?g.linki.filter(y=>!(y&&wszystkie.has(y.u)&&!moje.some(x=>x.u===y.u))):[];
+  for(const x of moje)if(!L.some(y=>y&&y.u===x.u)&&L.length<10)L.push({t:x.t,u:x.u});
+  if(L.length)g.linki=L;else delete g.linki}}
 // (10.12, prośba właściciela) NES i Famicom to jedna konsola → jedna platforma „NES / Famicom” (stare nazwy: „Nintendo NES”, „NES”, „Famicom”, „NES/Famicom”).
 // Ten sam spis jest w index.html (PLAT_ALIAS). Osobna karta tej samej gry na „drugą” z tych platform (np. …-famicom) po połączeniu byłaby dublem –
 // usuwamy ją, brakujące pola (film, wersja) przechodzą do głównego wpisu, a stary adres strony gry przekierowuje na główny (aliasy).

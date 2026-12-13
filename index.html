@@ -1318,6 +1318,9 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
   <div class="hs"><div class="hsw"><input type="search" id="hq" placeholder="Wpisz nazwę gry albo autora…" aria-label="Szukaj gry" autocomplete="off" aria-controls="hql" aria-expanded="false"><div class="hql" id="hql" role="listbox" style="display:none"></div></div><button class="hb" type="button" id="hqb">Szukaj</button></div>
   <div class="hp">Popularne platformy: <a href="/platforma/pc/">PC</a><a href="/platforma/switch/">Switch</a><a href="/platforma/psp/">PSP</a><a href="/platforma/ps2/">PS2</a><a href="/platforma/nds/">NDS</a><a href="/platforma/gba/">GBA</a></div>
 </section>
+<!-- (13.12) „🔥 Popularne teraz” – 10 gier najczęściej pobieranych / oglądanych (popularne.json z naszego VPS); od razu z pamięci „pop.c”, serwer w tle -->
+<section id="popA" data-pop="a" aria-label="Popularne teraz" style="display:none"></section>
+<script src="/popularne.js?v=1"></script>
 <div class="featrow" id="featrow"><section class="feat" id="week" aria-label="Gra tygodnia" style="display:none"></section><section class="mpanel vbox" id="leader" aria-label="Głosuj na grę tygodnia" style="display:none"></section></div>
 
 <div class="home" id="home" style="display:none">

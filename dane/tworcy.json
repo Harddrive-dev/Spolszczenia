@@ -122,5 +122,29 @@
         "u": "https://suppi.pl/retrofajne"
       }
     ]
+  },
+  "talesofmaniac": {
+    "linki": [
+      {
+        "t": "🔗 Strona twórcy",
+        "u": "https://talesofmaniac.pl/"
+      },
+      {
+        "t": "▶️ Kanał YouTube",
+        "u": "https://www.youtube.com/@TalesofManiac"
+      },
+      {
+        "t": "Facebook",
+        "u": "https://www.facebook.com/TalesOfManiac/"
+      },
+      {
+        "t": "💬 Discord",
+        "u": "https://discord.gg/7s2BPbPUwA"
+      },
+      {
+        "t": "☕ Postaw kawę",
+        "u": "https://buycoffee.to/talesofmaniac"
+      }
+    ]
   }
 }

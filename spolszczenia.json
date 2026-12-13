@@ -2151,22 +2151,9 @@
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-17"
+      "dzien": "2026-12-13"
     },
     "yt": "https://www.youtube.com/watch?v=EwZljbWld9E&t=13s",
-    "spolszczenia": [
-      {
-        "id": "dink-smallwood-hd--ikskoks",
-        "author": "ikskoks",
-        "link": "https://ikskoks.pl/download/pc-dink-smallwood-gnu-freedink-spolszczenie-v1-0/",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0",
-        "upd": "2026-11-17",
-        "dodano": "2026-11-17"
-      }
-    ],
     "upd": "2026-11-17",
     "tworcy": [
       "ikskoks"
@@ -29418,5 +29405,20 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "Dink Smallwood (GNU FreeDink)",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "ikskoks",
+    "link": "https://ikskoks.pl/download/pc-dink-smallwood-gnu-freedink-spolszczenie-v1-0/",
+    "genre": "RPG",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/dink-smallwood-gnu-freedink-80b1ecb4.webp",
+    "opis": "GNU FreeDink to darmowa, otwarta wersja klasycznej gry akcji RPG Dink Smallwood. Spolszczenie jest przeznaczone do wersji GNU FreeDink.",
+    "upd": "2026-12-13"
   }
 ]

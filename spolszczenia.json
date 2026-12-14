@@ -12085,7 +12085,8 @@
     "img": "https://cdn.grypopolsku.pl/okladki/sleeping-dogs-definitive-edition-e337509a.webp",
     "genre": "Akcja",
     "opis": "Gra akcji z otwartym światem w Hongkongu. Policjant pod przykryciem Wei Shen infiltruje triady, a walka wręcz, strzelaniny i pościgi samochodowe składają się na jedną rozgrywkę.",
-    "steam": 307690
+    "steam": 307690,
+    "lore": "https://lorespeak.pl/games/sleeping-dogs-definitive-edition"
   },
   {
     "game": "Tomb Raider I-III Remastered",
@@ -22340,21 +22341,6 @@
     "dodano": "2022-08-12",
     "img": "https://cdn.grypopolsku.pl/okladki/the-legend-of-zelda-spirit-tracks-2e02c080.webp",
     "opis": "The Legend of Zelda: Spirit Tracks to przygodowa gra akcji Nintendo, wydana w 2009 roku na Nintendo DS. Link jest młodym maszynistą, który podróżuje po świecie pociągiem po tytułowych Torach Ducha. Towarzyszy mu duch księżniczki Zeldy, który może przejmować kontrolę nad zbrojami Phantomów. Całą grę obsługuje się rysikiem, a nawet melodie gra się na fletni."
-  },
-  {
-    "game": "X4: Foundations",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "genre": "Symulacja",
-    "author": "marko22",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=3651",
-    "dodano": "2021-04-11",
-    "steam": 392160,
-    "img": "https://cdn.grypopolsku.pl/okladki/x4-foundations-a026564e.webp",
-    "opis": "X4: Foundations to kosmiczny symulator i sandbox studia Egosoft. Gracz zaczyna z jednym statkiem i może zbudować ogromne kosmiczne imperium. Eksploruje gwiazdy, handluje, walczy, buduje stacje i dowodzi flotami. Cały wszechświat jest w pełni symulowany – tysiące statków i stacji handluje i walczy także bez udziału gracza."
   },
   {
     "game": "Mario Kart 64",

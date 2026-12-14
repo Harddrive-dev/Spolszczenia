@@ -10,6 +10,16 @@
    "sha256": "2800bf121f047deba3fb7c4cb22d3d10e32e91996e0f6c33bdea6f320052841d",
    "powod": "VirusTotal: 27 z 65 antywirusów (m.in. ESET, BitDefender, Sophos, Avast) wykrywa trojana w pliku URUCHOM - Seven Deadly Sins PL.exe. Czekamy na wyjaśnienie od autora.",
    "data": "2026-12-09T23:20:00Z"
+  },
+  "u:e9224096b45b": {
+   "gra": "Grand Theft Auto1: Definitive Retro Edition (GTA 1 + London '69 + London '61)",
+   "autor": "Na100procent",
+   "wersja": "1.98",
+   "plik": "GTA1_DRE_1.98.rar",
+   "rozmiar": 205600459,
+   "sha256": "f570bc51467df36287a9d71619b46e3336f8324dd3632f9ed0940cf045ed190c",
+   "powod": "Microsoft Defender wykrywa Trojan:Win32/Pomal!rfn, VirusTotal: 22 z 62 antywirusów (najwięcej w plikach London1961.exe i London1969.exe). Czekamy na wyjaśnienie od autora.",
+   "data": "2026-12-14T20:15:00Z"
   }
  }
 }

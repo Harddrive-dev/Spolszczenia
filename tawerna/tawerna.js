@@ -1170,7 +1170,7 @@ function okRys(){var b=$("okz");if(!b)return;put(b,okHtml())}
 function okPobierz(){OKT=Date.now();fetch(OKURL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d||!d.t||!Array.isArray(d.nasze)||!Array.isArray(d.hity)){if(!OKD){OKD={blad:1};okRys();OKD=null}return}
   if(OKD&&OKD.t===d.t)return;OKD={t:d.t,nasze:d.nasze,hity:d.hity};try{localStorage.setItem("ok.c",JSON.stringify(OKD))}catch(e){}okRys()}).catch(function(){if(!OKD){OKD={blad:1};okRys();OKD=null}})}
-// czat okazji – jeden wspólny pokój (tabela okazje_czat), ostatnie 40 wiadomości; co 15 s nowe, co 2 min całość (żeby znikały usunięte)
+// czat okazji – jeden wspólny pokój (tabela okazje_czat), ostatnie 40 wiadomości; nowe od razu (Realtime, niżej), zapas: odpytywanie, co 2 min całość
 var OKPOLA="id,user_id,author,avatar_url,rola,ranga,tresc,created_at";
 function okMsg(x){var u=me(),moje=u&&x.user_id===u.id;
   return '<div class="okmsg'+(moje?' my':'')+'" data-okid="'+(+x.id)+'"><span class="okau">'+av(x.avatar_url,x.author)+'</span><div class="b"><small>'+
@@ -1191,10 +1191,17 @@ function okCzatLaduj(cale){if(!sb)return;OKCT=Date.now();var last=!cale&&OKC&&OK
   q.then(function(r){if(r.error||!r.data)return;var d=r.data;if(!last)OKCP=Date.now();d=d.slice().sort(function(x,y){return x.id-y.id});
     var nowa=last?(OKC||[]).concat(d.filter(function(x){return x.id>last})).slice(-40):d,stare=JSON.stringify(OKC||null),nw=JSON.stringify(nowa);if(stare===nw)return;
     OKC=nowa;okCzatZap();lvLoad(nowa.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});okCzatRys()},function(){})}
-function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;return}var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
-  if(document.hidden)return;if(Date.now()-OKT>600000)okPobierz();if(Date.now()-OKCT>=15000)okCzatLaduj(Date.now()-OKCP>120000)}
+// (14.12) czat od razu: Supabase Realtime (INSERT/DELETE w okazje_czat); odpytywanie zostaje jako zapas – co 15 s bez połączenia, co minutę z nim
+var OKRT=null,OKRTOK=false;
+function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazje-czat").on("postgres_changes",{event:"INSERT",schema:"public",table:"okazje_czat"},function(p){var x=p&&p.new;if(!x||!x.id||(OKC||[]).some(function(w){return w.id===x.id}))return;
+    OKC=(OKC||[]).concat([x]).sort(function(a,b){return a.id-b.id}).slice(-40);okCzatZap();lvLoad([x.user_id]).then(function(z){if(z)okCzatRys()});okCzatRys()})
+  .on("postgres_changes",{event:"DELETE",schema:"public",table:"okazje_czat"},function(p){var id=p&&p.old&&p.old.id;if(!id||!(OKC||[]).some(function(w){return w.id===id}))return;OKC=OKC.filter(function(w){return w.id!==id});okCzatZap();okCzatRys()})
+  .subscribe(function(st){var by=OKRTOK;OKRTOK=st==="SUBSCRIBED";if(OKRTOK&&!by&&okJest())okCzatLaduj(true)})}catch(e){OKRT=null}}   // po (ponownym) połączeniu dociągamy, co mogło umknąć
+function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=null;OKRTOK=false}
+function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
+  if(document.hidden)return;if(Date.now()-OKT>600000)okPobierz();if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
 function okStart(){okRys();okCzatRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
-  if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);if(!OKTM)OKTM=setInterval(okTik,5000)}
+  if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();if(!OKTM)OKTM=setInterval(okTik,5000)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&okJest())okTik()});
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!$("okz"))return;
   var m=t.closest("[data-okm]");if(m){e.preventDefault();var k=m.getAttribute("data-okm");OKO[k]=!OKO[k];var y=m.getBoundingClientRect().top;okRys();if(!OKO[k]){var m2=document.querySelector('[data-okm="'+k+'"]');if(m2)window.scrollBy(0,m2.getBoundingClientRect().top-y)}return}

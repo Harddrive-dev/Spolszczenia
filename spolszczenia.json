@@ -29065,5 +29065,60 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "Conker's Bad Fur Day",
+    "platform": "Nintendo 64",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.5",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/nintendo-64/conkers-bad-fur-day/",
+    "genre": "Platformówka",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/conker-s-bad-fur-day-82cb9545.webp",
+    "opis": "Conker's Bad Fur Day to platformówka z 2001 roku wydana na konsolę Nintendo 64 przez studio Rare. Bohaterem jest Conker, chciwa, lubiąca alkohol ruda wiewiórka, która musi wrócić do domu do swojej dziewczyny Berri po wieczorze spędzonym w miejscowym pubie. Gra składa się z liniowego ciągu wyzwań obejmujących skakanie, zagadki i walki z przeciwnikami, a tryb wieloosobowy pozwala rywalizować czterem graczom.",
+    "upd": "2026-12-14"
+  },
+  {
+    "game": "Adventure Time: The Secret of the Nameless Kingdom",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=adventure-time-the-secret-of-the-nameless-kingdom",
+    "genre": "RPG",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/adventure-time-the-secret-of-the-nameless-kingdom-da08f99a.webp",
+    "opis": "Adventure Time: The Secret of the Nameless Kingdom to przygodowa gra akcji z elementami RPG, osadzona w świecie serialu Pora na przygodę. Gracz steruje Finnem i jego psem Jakiem, którzy odkrywają tajemnice w nieznanych rejonach Krainy Ooo.",
+    "instrPaczka": 1,
+    "upd": "2026-12-14",
+    "tworcy": [
+      "Misstgun"
+    ]
+  },
+  {
+    "game": "Dumpster Gang",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=dumpster-gang",
+    "genre": "Symulacja",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/dumpster-gang-3ccd88f3.webp",
+    "opis": "Dumpster Gang to gra akcji z elementami symulacji, w której gracz steruje bandą psotnych szopów praczy. Celem jest kradzież przedmiotów, wykonywanie absurdalnych misji oraz ucieczka przed tępicielem, który chce wsadzić bohaterów za kratki. Gra obsługuje rozgrywkę kooperacyjną dla 1–4 graczy.",
+    "steam": 2870790,
+    "instrPaczka": 1,
+    "upd": "2026-12-14",
+    "tworcy": [
+      "Vetix",
+      "Lisa_"
+    ]
   }
 ]

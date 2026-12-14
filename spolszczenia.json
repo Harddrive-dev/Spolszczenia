@@ -10662,7 +10662,7 @@
     "dodano": "2026-10-30",
     "upd": "2026-10-30",
     "lore": "https://lorespeak.pl/games/tormented-souls",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4765&sid=21fbb134a57cd4275591012ed5818c7e",
+    "link": "https://bazarowespolszczenia.pl/gra/tormented_souls",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
@@ -10670,7 +10670,11 @@
     "author": "kofii12345",
     "img": "https://cdn.grypopolsku.pl/okladki/tormented-souls-94981fe0.webp",
     "opis": "Horror w stylu klasycznych gier. Bohaterka trafia do szpitala, w którym czyha na nią zło.",
-    "steam": 1367590
+    "steam": 1367590,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-14"
+    }
   },
   {
     "game": "Hitman: Blood Money",

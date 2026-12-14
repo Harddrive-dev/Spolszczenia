@@ -29042,31 +29042,6 @@
     "upd": "2026-12-13"
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.9",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-10",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    },
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ]
-  },
-  {
     "game": "Conker's Bad Fur Day",
     "platform": "Nintendo 64",
     "type": "Napisy",
@@ -29119,6 +29094,31 @@
     "tworcy": [
       "Vetix",
       "Lisa_"
+    ]
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
     ]
   }
 ]

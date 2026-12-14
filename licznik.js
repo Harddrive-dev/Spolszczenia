@@ -8,7 +8,10 @@
   var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
   function rpc(f,b,keep){try{fetch(U+f,{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
   window.gpZd=function(n,d){try{if(/_rej$/.test(n)||!window.umami||typeof umami.track!=="function")return false;umami.track(n,d);return true}catch(e){return false}};
-  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-pob]");if(!a)return;var g=a.getAttribute("data-pob"),sp=a.getAttribute("data-sp");if(!window.gpZd("pobierz",sp?{gra:g,gs:g+"|"+sp}:{gra:g}))rpc("pobranie",{p_gra:g},true)},true);
+  // (14.12) „1 osoba = 1 pobranie”: ta sama przeglądarka liczy się raz na spolszczenie na dobę (pamięć pob.z {klucz: data}); kolejne kliknięcia dalej pobierają plik, tylko licznik stoi
+  function pobRaz(k){try{var d=new Date(),dz=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),z=JSON.parse(localStorage.getItem("pob.z")||"{}"),n={};
+    if(z[k]===dz)return false;for(var x in z)if(z[x]===dz)n[x]=dz;n[k]=dz;localStorage.setItem("pob.z",JSON.stringify(n));return true}catch(e){return true}}
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-pob]");if(!a)return;var g=a.getAttribute("data-pob"),sp=a.getAttribute("data-sp");if(!pobRaz(sp?g+"|"+sp:g))return;if(!window.gpZd("pobierz",sp?{gra:g,gs:g+"|"+sp}:{gra:g}))rpc("pobranie",{p_gra:g},true)},true);
   window.gpLicznikStop=function(){try{localStorage.setItem("umami.disabled","1")}catch(e){}};   // Pulpit admina: ta przeglądarka przestaje się liczyć
 })();
 // 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął

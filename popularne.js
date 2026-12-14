@@ -45,11 +45,18 @@
   if(c)rysuj(el,c.d);else if(el.dataset.pop!=="c"){el.innerHTML=szkielet();el.style.display=""}
   el.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-popo]");if(!b)return;try{localStorage.setItem(KO,b.dataset.popo)}catch(x){}var cc=pam();if(cc)rysuj(el,cc.d)});
   // serwer w tle; błąd ≠ „pusto” – zostaje to, co w pamięci (chyba że jej nie ma)
-  function pobierz(){fetch(URL).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+  var tm=0,tPop=0,czeka=0;
+  function pobierz(){fetch(URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
       if(!d||!Array.isArray(d.d1)||!Array.isArray(d.d7))throw new Error("format");
       var stary=pam(),nowy=JSON.stringify(d);
       try{localStorage.setItem(KL,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
       if(!stary||JSON.stringify(stary.d)!==nowy)rysuj(el,d)})
-    .catch(function(){if(!pam())rysuj(el,null)})}
+    .catch(function(){if(!pam())rysuj(el,null)}).then(zaplanuj)}
   pobierz();
+  // (14.12) odświeżanie razem z serwerem: serwer liczy listę co 15 min (pole t = kiedy policzył),
+  // więc następne pobranie = t + 15 min + 45 s; gdy serwer jeszcze nie zdążył (to samo t) – ponów za 1 min.
+  // Karta w tle nie pobiera nic; po powrocie do karty – od razu, jeśli czas już minął.
+  function zaplanuj(){clearTimeout(tm);var c=pam(),t=c&&c.d&&Date.parse(c.d.t),za=t?t+9e5+45e3-Date.now():6e4;
+    if(t&&t===tPop)za=Date.now()-t>18e5?3e5:6e4;tPop=t;tm=setTimeout(function(){if(document.hidden)czeka=1;else pobierz()},Math.min(Math.max(za,3e4),9e5+45e3))}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&czeka){czeka=0;pobierz()}});
 })();

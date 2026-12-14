@@ -499,7 +499,7 @@ function profList(){var id=S.prof,l=$("twlist");if(!l)return;
 function renderFeed(){var c=$("twc");if(!c)return;if(S.gra&&!S.tryb&&gra(S.gra))document.title=graNazwa(S.gra)+" – Tawerna – GryPoPolsku.pl";   // (2.12) tytuł karty po wczytaniu nazwy gry / artykułu
 if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.tryb==="profil"||S.tryb==="osoba")return renderProfil();if((S.gra||S.tryb==="szukaj")&&!GRY){c.innerHTML='<div class="twsk"></div><div class="twsk"></div>';gryLoad().then(function(){if(S.view==="feed"){renderRight();renderFeed()}});return}
   var zwykly=!S.tryb;
-  c.innerHTML=(S.gra?'<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(S.gra,true)+(S.gra===OKK&&!S.tryb?'<section class="okz" id="okz" aria-label="Promocje teraz"></section><section class="okchat" id="okczat" aria-label="Czat okazji"></section>':''):'')+
+  c.innerHTML=(S.gra?'<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(S.gra,true)+(S.gra===OKK&&!S.tryb?okSzkielet():''):'')+(S.gra===OKK&&!S.tryb?'<div id="okwp"'+(OKU.tab!=="w"?' hidden':'')+'>':'')+
     szBox("twszm")+
     (S.tryb==="szukaj"?'<div class="twgame twgh" id="twszh">'+szHead()+'</div>':S.tryb?'<div class="twgame twgh"><span class="twini">'+li(S.tryb==="moje"?"moje":S.tryb)+'</span><div class="twgt"><h2>'+TRYBN[S.tryb]+'</h2><span class="d">'+TRYBD[S.tryb]+'</span></div></div>':'')+
     (zwykly?'<div id="twcomp"></div><div class="twtabs" role="tablist">'+SORTS.map(function(s){return '<button type="button" role="tab" class="twtab'+(S.sort===s[0]?" on":"")+'" aria-selected="'+(S.sort===s[0])+'" data-sort="'+s[0]+'">'+s[1]+'</button>'}).join("")+'</div>':'')+
@@ -508,7 +508,7 @@ if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.t
       (zwykly?Object.keys(RZ).map(function(k){return '<button type="button" class="twchip'+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'">'+RZ[k]+'</button>'}).join(""):'')+
       '<button type="button" class="twchip'+(S.tryb==="zap"?" on":"")+'" '+(me()?'data-nav="zap"':'data-act="zaloguj"')+'>Zapisane</button>'+'</div>'+
     (zwykly?'<div class="twrz-row">'+'<button type="button" class="twrb'+(!S.rodzaj?" on":"")+'" data-nav="'+(S.gra?"g:"+esc(S.gra):"")+'">Wszystkie</button>'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'')+
-    '<div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div><div class="twsk"></div></div>';
+    '<div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div><div class="twsk"></div></div>'+(S.gra===OKK&&!S.tryb?'</div>':'');
   if(S.gra===OKK&&!S.tryb)okStart();   // (14.12) Super okazje – z pamięci od razu
   if(zwykly)renderComp();S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;
   if(S.tryb==="czas"){if(GRYTOP)drawCzas();topLoad();return}
@@ -1145,28 +1145,63 @@ function okZl(v){v=+v;if(!isFinite(v))return "";return (v===0?"0":v.toFixed(2).r
 function okDo(s){if(!s)return "";var d=new Date(s);if(isNaN(d))return "";var h=d.getHours(),m=d.getMinutes();
   return "do "+("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+(h||m?", "+h+":"+("0"+m).slice(-2):"")}
 function okUrl(u){return /^https:\/\//i.test(u||"")?String(u):""}
-function okRow(g,pl){var u=okUrl(g.url),img=okUrl(g.img),slug=pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo;
-  var ini=String(g.n||"?").replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase();
-  return '<div class="okr" role="link" tabindex="0" data-oku="'+esc(u)+'" title="Otwórz ofertę w sklepie '+esc(g.sklep||"")+'">'+
-    '<span class="okimg"><b>'+esc(ini)+'</b>'+(img?'<i style="background-image:url(&quot;'+esc(img)+'&quot;)"></i><img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'x\')">':'')+'</span>'+
-    '<span class="okn"><span class="t">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
-      '<span class="m">'+(slug?'<span class="okpl">PL</span>':'')+(f?'<span class="okfree">ZA DARMO</span>':'')+(g.hl&&!f?'<span class="okhl">najniżej w historii</span>':'')+'<span>'+esc(String(g.sklep||"").replace(/^Epic Game Store$/,"Epic Games Store"))+'</span>'+(g.do?'<span>· '+esc(okDo(g.do))+'</span>':'')+'</span></span>'+
-    '<span class="okcut'+(f?' f':'')+'">−'+cut+'%</span><span class="okc"><span class="mc'+(f?' f':'')+'">−'+cut+'%</span><b>'+(f?'ZA DARMO':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+'</span></div>'}
-function okLista(a,k,pl,ile,txt){a=Array.isArray(a)?a:[];var on=OKO[k],w=on?a:a.slice(0,ile);
-  return w.map(function(g){return okRow(g,pl)}).join("")+(a.length>ile?'<button type="button" class="okmore" data-okm="'+k+'">'+(on?'Zwiń ▴':txt+' ('+a.length+') ▾')+'</button>':'')}
 function okWiek(){if(!OKD||!OKD.t)return null;var t=new Date(OKD.t);return isNaN(t)?null:(Date.now()-t)/60000}
 function okOds(){var m=okWiek();if(m==null)return "";if(m>75){var d=new Date(OKD.t);return '<span class="oklive off">⏸ dane z '+d.getHours()+':'+("0"+d.getMinutes()).slice(-2)+'</span>'}
   m=Math.max(0,Math.floor(m));return '<span class="oklive"><i></i>LIVE</span><span class="ods">odświeżono '+(m<1?"przed chwilą":m+" min temu")+'</span>'}
-function okHtml(){var hd='<div class="okh"><h2>🏷️ Promocje teraz</h2><span id="okods" class="okods">'+okOds()+'</span></div>';
-  if(!OKD)return hd+'<div class="okskel">'+'<div class="twsk"></div>'.repeat(3)+'</div>';
-  if(OKD.blad)return hd+'<p class="oksub">Promocje są chwilowo niedostępne. Spróbuj za kilka minut.</p>';
-  return hd+'<p class="oksub">Tylko oficjalne sklepy – bez sklepów z kluczami. Klik w wiersz = oferta w sklepie, klik w nazwę z „PL” = nasza strona gry.</p>'+
-    '<div class="oksec">🇵🇱 <b>Po polsku</b><span class="okse">– mamy spolszczenie albo polską wersję</span></div>'+
-    ((OKD.nasze||[]).length?okLista(OKD.nasze,"p",true,6,"Pokaż wszystkie po polsku"):'<p class="oksub">Teraz żadna gra z naszego katalogu nie ma dużej promocji. Zajrzyj później.</p>')+
-    '<div class="oksec">⭐ Hity – największe przeceny</div>'+
-    ((OKD.hity||[]).length?okLista(OKD.hity,"h",false,5,"Pokaż wszystkie hity"):'<p class="oksub">Brak dużych przecen.</p>')+
-    '<div class="okft">Ceny w zł dla Polski, sprawdzane co 30 minut · źródło: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener">IsThereAnyDeal</a> · Steam, GOG, Epic, Ubisoft, EA, Microsoft, Battle.net</div>'}
-function okRys(){var b=$("okz");if(!b)return;put(b,okHtml())}
+// (14.12 wieczorem) nowy wygląd jak na dużych stronach z promocjami: zakładki Okazje / Czat / Wpisy, kafelki (albo lista), filtry, sklepy, sortowanie, wyszukiwarka, odliczanie
+// Ustawienia widoku w pamięci „ok.u” (zakładka, filtr, sklep, sortowanie, kafelki/lista) – po F5 od razu ta sama zakładka, bez mignięcia.
+var OKU={tab:"o",f:"",sk:"",sort:"pop",v:"k"},OKQ="",OKCN=0;try{var oku=JSON.parse(localStorage.getItem("ok.u")||"null");if(oku)Object.keys(OKU).forEach(function(k){if(typeof oku[k]==="string")OKU[k]=oku[k]})}catch(e){}
+if(!/^[ocw]$/.test(OKU.tab))OKU.tab="o";
+function okUZap(){try{localStorage.setItem("ok.u",JSON.stringify(OKU))}catch(e){}}
+var OKSK={steam:["Steam","#171a21","#66c0f4","S"],gog:["GOG","#5c2a86","#fff","G"],epic:["Epic Games","#2b2b2b","#fff","E"],microsoft:["Microsoft","#107c10","#fff","M"],ea:["EA","#ff4747","#fff","EA"],ubisoft:["Ubisoft","#0070ff","#fff","U"],battle:["Battle.net","#148eff","#fff","B"]};
+function okSkK(n){n=String(n||"").toLowerCase();return /steam/.test(n)?"steam":/gog/.test(n)?"gog":/epic/.test(n)?"epic":/microsoft|xbox/.test(n)?"microsoft":/^ea\b|origin/.test(n)?"ea":/ubisoft/.test(n)?"ubisoft":/battle|blizzard/.test(n)?"battle":""}
+function okSkIk(k){var s=OKSK[k];return s?'<i class="okski" style="background:'+s[1]+';color:'+s[2]+'" aria-hidden="true">'+s[3]+'</i>':''}
+function okSkN(g){var k=okSkK(g.sklep);return k?OKSK[k][0]:String(g.sklep||"")}
+function okIle(s){if(!s)return "";var h=(new Date(s)-Date.now())/36e5;if(!(h>0))return "";if(h<24)return '<span class="okcd pilne" title="'+esc(okDo(s))+'">⏳ kończy się za '+Math.max(1,Math.round(h))+' godz.</span>';
+  var d=Math.round(h/24),dw=d%10>=2&&d%10<=4&&(d%100<10||d%100>=20);return '<span class="okcd" title="'+esc(okDo(s))+'">⏳ '+(d===1?"został 1 dzień":(dw?"zostały ":"zostało ")+d+" dni")+'</span>'}
+function okBez(s){return String(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function okWsz(){if(!OKD||OKD.blad)return [];return (OKD.nasze||[]).map(function(g){return {g:g,pl:true}}).concat((OKD.hity||[]).map(function(g){return {g:g,pl:false}}))}
+function okFiltr(){var q=okBez(OKQ).trim(),a=okWsz().filter(function(x){var g=x.g;return (!OKU.f||(OKU.f==="pl"&&x.pl)||(OKU.f==="free"&&g.darmo)||(OKU.f==="hl"&&g.hl))&&(!OKU.sk||okSkK(g.sklep)===OKU.sk)&&(!q||okBez(g.n).indexOf(q)>=0)});
+  var dd=function(x){return x.g.do?new Date(x.g.do).getTime():9e15};
+  if(OKU.sort==="cut")a.sort(function(x,y){return (+y.g.cut||0)-(+x.g.cut||0)});else if(OKU.sort==="cena")a.sort(function(x,y){return (+x.g.cena||0)-(+y.g.cena||0)});else if(OKU.sort==="kon")a.sort(function(x,y){return dd(x)-dd(y)});
+  return a}
+function okKafel(x){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo,low=+g.low;
+  var ini=String(g.n||"?").replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase();
+  return '<div class="okk" role="link" tabindex="0" data-oku="'+esc(u)+'" title="Otwórz ofertę w sklepie '+esc(okSkN(g))+'">'+
+    '<div class="okki"><b>'+esc(ini)+'</b>'+(img?'<i style="background-image:url(&quot;'+esc(img)+'&quot;)"></i><img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'x\')">':'')+
+      '<span class="okkc'+(f?' f':'')+'">'+(f?'ZA DARMO':'−'+cut+'%')+'</span>'+(slug?'<span class="okkpl" title="Mamy spolszczenie albo polską wersję">PL</span>':'')+'</div>'+
+    '<div class="okkb"><div class="okkt"><span class="okkn">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
+      '<span class="okkm"><span class="oksk">'+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span>'+okIle(g.do)+'</span>'+
+      '<span class="okkm">'+(g.hl&&!f?'<span class="okhl">najniżej w historii</span>':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">📉 najniżej było '+esc(okZl(low))+'</span>':''))+'</span></div>'+
+      '<div class="okkp"><b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+'</div></div></div>'}
+function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map(okKafel).join("")+'</div>'}
+function okWynHtml(){if(!OKD)return '<div class="okg">'+'<div class="twsk okks"></div>'.repeat(8)+'</div>';
+  if(OKD.blad)return '<p class="oksub">Promocje są chwilowo niedostępne. Spróbuj za kilka minut.</p>';
+  var a=okFiltr();if(!a.length)return '<p class="oksub okpusto">'+(OKQ.trim()?'Nic nie znaleziono dla „'+esc(OKQ.trim())+'”.':'Brak promocji dla tych filtrów.')+'</p>';
+  if(!OKU.f&&!OKU.sk&&OKU.sort==="pop"&&!OKQ.trim()){var p=a.filter(function(x){return x.pl}),h=a.filter(function(x){return !x.pl}),N=12;   // 12 = równe rzędy przy 2, 3, 4 i 6 kolumnach
+    return (p.length?'<div class="oksec">🇵🇱 <b>Po polsku</b><span class="okse">– mamy spolszczenie albo polską wersję</span></div>'+okSiatka(OKO.p?p:p.slice(0,N))+(p.length>N?'<button type="button" class="okmore" data-okm="p">'+(OKO.p?'Zwiń ▴':'Pokaż wszystkie po polsku ('+p.length+') ▾')+'</button>':''):'<p class="oksub">Teraz żadna gra z naszego katalogu nie ma dużej promocji.</p>')+
+      (h.length?'<div class="oksec">⭐ <b>Hity</b><span class="okse">– największe przeceny</span></div>'+okSiatka(OKO.h?h:h.slice(0,N))+(h.length>N?'<button type="button" class="okmore" data-okm="h">'+(OKO.h?'Zwiń ▴':'Pokaż wszystkie hity ('+h.length+') ▾')+'</button>':''):'')}
+  var ile=OKO.n||24;return '<div class="oksec"><b>'+a.length+'</b> '+(a.length===1?"promocja":a.length%10>=2&&a.length%10<=4&&(a.length%100<10||a.length%100>=20)?"promocje":"promocji")+'</div>'+okSiatka(a.slice(0,ile))+(a.length>ile?'<button type="button" class="okmore" data-okm="n">Pokaż więcej ('+(a.length-ile)+') ▾</button>':'')}
+function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);if(k&&sk.indexOf(k)<0)sk.push(k)});sk.sort(function(a,b){return Object.keys(OKSK).indexOf(a)-Object.keys(OKSK).indexOf(b)});
+  var ch=function(v,t){return '<button type="button" class="okch'+(OKU.f===v?' on':'')+'" data-okf="'+v+'">'+t+'</button>'};
+  return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+ch("pl","🇵🇱 Po polsku")+ch("free","🎁 Za darmo")+ch("hl","📉 Najniżej w historii")+'</div>'+
+      '<label class="okq"><span aria-hidden="true">🔍</span><input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry w okazjach…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label></div>'+
+    '<div class="okbar"><div class="okchs">'+sk.map(function(k){return '<button type="button" class="okch oksk'+(OKU.sk===k?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'</button>'}).join("")+'</div>'+
+      '<div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
+      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
+    '<div class="okliv" id="okods">'+okOds()+'</div>'+
+    '<div id="okwyn">'+okWynHtml()+'</div>'+
+    '<div class="okft">Tylko oficjalne sklepy – bez sklepów z kluczami · ceny w zł dla Polski, sprawdzane co 30 minut · źródło: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener">IsThereAnyDeal</a></div>'}
+function okRys(){var b=$("okz");if(!b)return;var q=$("okq"),fo=q&&document.activeElement===q;put(b,okHtml());okTabsRys();if(fo){var q2=$("okq");if(q2){q2.focus();try{q2.setSelectionRange(q2.value.length,q2.value.length)}catch(e){}}}}
+function okWyn(){var w=$("okwyn");if(w)put(w,okWynHtml())}
+function okTabs(){var n=okWsz().length;
+  return [["o","🏷️","Okazje",n?'<small>'+n+'</small>':''],["c","💬","Czat",OKCN?'<small class="nw">'+(OKCN>99?"99+":OKCN)+'</small>':'<i class="oklv" aria-hidden="true"></i>'],["w","📝","Wpisy",""]].map(function(t){
+    return '<button type="button" role="tab" class="oktb'+(OKU.tab===t[0]?' on':'')+'" aria-selected="'+(OKU.tab===t[0])+'" data-okt="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+t[3]+'</button>'}).join("")}
+function okTabsRys(){var t=$("okt");if(t)put(t,okTabs())}
+function okSzkielet(){return '<nav class="okt" id="okt" role="tablist" aria-label="Super okazje">'+okTabs()+'</nav><section class="okz" id="okz" aria-label="Promocje teraz"'+(OKU.tab!=="o"?' hidden':'')+'></section><section class="okchat" id="okczat" aria-label="Czat okazji"'+(OKU.tab!=="c"?' hidden':'')+'></section>'}
+function okZakladka(t){OKU.tab=t;okUZap();var z=$("okz"),c=$("okczat"),w=$("okwp");if(z)z.hidden=t!=="o";if(c)c.hidden=t!=="c";if(w)w.hidden=t!=="w";if(t==="c"){OKCN=0;var l=$("okml");if(l)l.scrollTop=l.scrollHeight}okTabsRys()}
+function okNowe(x){var u=me();if(OKU.tab!=="c"&&!(u&&x.user_id===u.id)){OKCN++;okTabsRys()}}
+
 function okPobierz(){OKT=Date.now();fetch(OKURL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d||!d.t||!Array.isArray(d.nasze)||!Array.isArray(d.hity)){if(!OKD){OKD={blad:1};okRys();OKD=null}return}
   if(OKD&&OKD.t===d.t)return;OKD={t:d.t,nasze:d.nasze,hity:d.hity};try{localStorage.setItem("ok.c",JSON.stringify(OKD))}catch(e){}okRys()}).catch(function(){if(!OKD){OKD={blad:1};okRys();OKD=null}})}
@@ -1189,26 +1224,32 @@ function okCzatZap(){try{localStorage.setItem("ok.cz",JSON.stringify((OKC||[]).s
 function okCzatLaduj(cale){if(!sb)return;OKCT=Date.now();var last=!cale&&OKC&&OKC.length?OKC[OKC.length-1].id:0;
   var q=sb.from("okazje_czat").select(OKPOLA);q=last?q.gt("id",last).order("id",{ascending:true}).limit(40):q.order("id",{ascending:false}).limit(40);
   q.then(function(r){if(r.error||!r.data)return;var d=r.data;if(!last)OKCP=Date.now();d=d.slice().sort(function(x,y){return x.id-y.id});
-    var nowa=last?(OKC||[]).concat(d.filter(function(x){return x.id>last})).slice(-40):d,stare=JSON.stringify(OKC||null),nw=JSON.stringify(nowa);if(stare===nw)return;
+    if(last)d.filter(function(x){return x.id>last}).forEach(okNowe);var nowa=last?(OKC||[]).concat(d.filter(function(x){return x.id>last})).slice(-40):d,stare=JSON.stringify(OKC||null),nw=JSON.stringify(nowa);if(stare===nw)return;
     OKC=nowa;okCzatZap();lvLoad(nowa.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});okCzatRys()},function(){})}
 // (14.12) czat od razu: Supabase Realtime (INSERT/DELETE w okazje_czat); odpytywanie zostaje jako zapas – co 15 s bez połączenia, co minutę z nim
 var OKRT=null,OKRTOK=false;
 function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazje-czat").on("postgres_changes",{event:"INSERT",schema:"public",table:"okazje_czat"},function(p){var x=p&&p.new;if(!x||!x.id||(OKC||[]).some(function(w){return w.id===x.id}))return;
-    OKC=(OKC||[]).concat([x]).sort(function(a,b){return a.id-b.id}).slice(-40);okCzatZap();lvLoad([x.user_id]).then(function(z){if(z)okCzatRys()});okCzatRys()})
+    OKC=(OKC||[]).concat([x]).sort(function(a,b){return a.id-b.id}).slice(-40);okCzatZap();okNowe(x);lvLoad([x.user_id]).then(function(z){if(z)okCzatRys()});okCzatRys()})
   .on("postgres_changes",{event:"DELETE",schema:"public",table:"okazje_czat"},function(p){var id=p&&p.old&&p.old.id;if(!id||!(OKC||[]).some(function(w){return w.id===id}))return;OKC=OKC.filter(function(w){return w.id!==id});okCzatZap();okCzatRys()})
   .subscribe(function(st){var by=OKRTOK;OKRTOK=st==="SUBSCRIBED";if(OKRTOK&&!by&&okJest())okCzatLaduj(true)})}catch(e){OKRT=null}}   // po (ponownym) połączeniu dociągamy, co mogło umknąć
 function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=null;OKRTOK=false}
 function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
   if(document.hidden)return;if(Date.now()-OKT>600000)okPobierz();if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
-function okStart(){okRys();okCzatRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
+function okStart(){okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
   if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();if(!OKTM)OKTM=setInterval(okTik,5000)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&okJest())okTik()});
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!$("okz"))return;
-  var m=t.closest("[data-okm]");if(m){e.preventDefault();var k=m.getAttribute("data-okm");OKO[k]=!OKO[k];var y=m.getBoundingClientRect().top;okRys();if(!OKO[k]){var m2=document.querySelector('[data-okm="'+k+'"]');if(m2)window.scrollBy(0,m2.getBoundingClientRect().top-y)}return}
+  var tb=t.closest("[data-okt]");if(tb){e.preventDefault();okZakladka(tb.getAttribute("data-okt"));return}
+  var fb=t.closest("[data-okf]");if(fb){e.preventDefault();OKU.f=fb.getAttribute("data-okf");OKO.n=0;okUZap();okRys();return}
+  var sbt=t.closest("[data-oks]");if(sbt){e.preventDefault();var sk2=sbt.getAttribute("data-oks");OKU.sk=OKU.sk===sk2?"":sk2;OKO.n=0;okUZap();okRys();return}
+  var vb=t.closest("[data-okv]");if(vb){e.preventDefault();OKU.v=vb.getAttribute("data-okv");okUZap();okRys();return}
+  var m=t.closest("[data-okm]");if(m){e.preventDefault();var k=m.getAttribute("data-okm");if(k==="n"){OKO.n=(OKO.n||24)+24;okWyn();return}OKO[k]=!OKO[k];var y=m.getBoundingClientRect().top;okWyn();if(!OKO[k]){var m2=document.querySelector('[data-okm="'+k+'"]');if(m2)window.scrollBy(0,m2.getBoundingClientRect().top-y)}return}
   var x=t.closest("[data-okx]");if(x){e.preventDefault();var id=+x.getAttribute("data-okx");x.disabled=true;
     sb.from("okazje_czat").delete().eq("id",id).then(function(r){if(r.error)throw r.error;OKC=(OKC||[]).filter(function(w){return w.id!==id});okCzatZap();okCzatRys()}).catch(function(er){x.disabled=false;toast("Nie udało się usunąć: "+plErr(er),true)});return}
   if(t.closest("a,button,input"))return;var r=t.closest("[data-oku]");if(r){var u=okUrl(r.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")}});
-document.addEventListener("keydown",function(e){if(e.key!=="Enter"||!e.target||!e.target.matches||!e.target.matches(".okr[data-oku]"))return;var u=okUrl(e.target.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")});
+document.addEventListener("keydown",function(e){if(e.key!=="Enter"||!e.target||!e.target.matches||!e.target.matches(".okk[data-oku]"))return;var u=okUrl(e.target.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="okso"){OKU.sort=e.target.value;OKO.n=0;okUZap();okWyn()}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="okq"){OKQ=e.target.value.slice(0,60);OKO.n=0;okWyn()}});
 document.addEventListener("submit",function(e){if(!e.target||e.target.id!=="okcf")return;e.preventDefault();var i=$("okci"),v=i?i.value.trim():"";if(!v||OKSEND||!sb)return;if(!me()){login();return}
   OKSEND=true;sb.from("okazje_czat").insert({tresc:v}).select(OKPOLA).single().then(function(r){OKSEND=false;if(r.error)throw r.error;i.value="";
     if(!(OKC||[]).some(function(w){return w.id===r.data.id}))OKC=(OKC||[]).concat([r.data]).slice(-40);okCzatZap();okCzatRys();var l=$("okml");if(l)l.scrollTop=l.scrollHeight}).catch(function(er){OKSEND=false;toast("Nie udało się wysłać: "+plErr(er),true)})});

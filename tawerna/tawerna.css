@@ -589,43 +589,65 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 /* (10.12) odznaka wpisów bota (dział Darmowe gry) */
 .botb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:1px 8px;margin-left:6px;background:#5aa9ff;color:#04203d}
 
-/* (14.12) 🔥 Super okazje – karta promocji (okazje.json z VPS) i czat okazji w dziale d:okazje */
-.okz{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;margin:14px 0 0}
-.okh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-.okh h2{margin:0;font-size:20px}
-.okods{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* (14.12) 🔥 Super okazje – zakładki Okazje / Czat / Wpisy, kafelki z promocjami (okazje.json z VPS), czat okazji w dziale d:okazje */
+.okz[hidden],.okchat[hidden],#okwp[hidden]{display:none!important}
+.okt{display:flex;gap:4px;margin:14px 0 0;border-bottom:1px solid var(--line)}
+.oktb{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:800;font-size:15px;padding:10px 14px;cursor:pointer;display:flex;gap:7px;align-items:center;white-space:nowrap;transition:color .15s,border-color .15s}
+.oktb:hover{color:var(--text);border-bottom-color:color-mix(in srgb,var(--accent) 40%,transparent)}.oktb.on{color:var(--text);border-bottom-color:var(--accent)}
+.oktb small{font-size:11px;font-weight:800;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.oktb small.nw{background:#e5484d;border-color:#e5484d;color:#fff}
+.oklv{width:7px;height:7px;border-radius:50%;background:#ff4d4d;animation:okp 1.6s infinite}
+.okz{margin:0}
+.okbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.okchs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.okch{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.okch:hover{border-color:var(--accent);transform:translateY(-1px)}.okch.on{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+.okski{width:16px;height:16px;border-radius:4px;flex:none;display:inline-flex;align-items:center;justify-content:center;font:900 8.5px/1 Arial,sans-serif;font-style:normal;letter-spacing:-.02em}
+.okq{display:flex;align-items:center;gap:6px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 12px;min-width:220px;transition:border-color .15s}
+.okq:focus-within{border-color:var(--accent)}.okq span{font-size:13px;opacity:.7}
+.okq input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:13px;padding:7px 0;outline:none}
+.okbr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.oksel{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}.oksel:hover{border-color:var(--accent)}
+.okvt{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.okvt button{background:var(--surface);border:0;color:var(--muted);padding:6px 10px;cursor:pointer;font-size:14px;transition:color .15s}.okvt button:hover{color:var(--text)}.okvt button.on{background:var(--accent);color:var(--onacc)}
+.okliv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
 .oklive{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#ff6b6b;background:color-mix(in srgb,#ff4d4d 12%,transparent);border:1px solid color-mix(in srgb,#ff4d4d 35%,transparent);border-radius:999px;padding:3px 10px}
 .oklive i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:okp 1.6s infinite}
 .oklive.off{color:var(--muted);background:none;border-color:var(--line)}
 @keyframes okp{0%{box-shadow:0 0 0 0 rgba(255,77,77,.7)}70%{box-shadow:0 0 0 7px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
-.okods .ods{font-size:12.5px;color:var(--muted)}
-.oksub{font-size:13px;color:var(--muted);margin:4px 0 8px}
-.okskel{display:grid;gap:10px;margin-top:10px}.okskel .twsk{height:150px}
-.oksec{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.okods .ods,.okliv .ods{font-size:12.5px;color:var(--muted)}
+.oksub{font-size:13px;color:var(--muted);margin:4px 0 8px}.okpusto{padding:24px 0;text-align:center}
+.oksec{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
 .oksec b{color:var(--accent)}
-.okr{cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;border:1px solid transparent;transition:background .15s,border-color .15s,transform .15s;color:inherit}
-.okr:hover,.okr:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);transform:translateY(-1px);outline:none}
-.okimg{position:relative;width:120px;height:45px;border-radius:6px;flex:none;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 35%,#222),#111);display:flex;align-items:center;justify-content:center}
-.okimg>b{font:800 13px/1 Inter,Arial,sans-serif;color:#fff;opacity:.8}
-.okimg i{position:absolute;inset:-6px;background:center/cover no-repeat;filter:blur(8px) brightness(.7)}
-.okimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.okimg.x i,.okimg.x img{display:none}
-.okn{min-width:0;flex:1;display:block}
-.okn .t{display:block;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-.okn .t a{color:var(--text);text-decoration:none}.okn .t a:hover{color:var(--accent);text-decoration:underline}
-.okn .m{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.okpl{font-size:11px;font-weight:800;color:#fff;background:#c9302c;border-radius:4px;padding:1px 5px}
+.okg{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.okk{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.okk:hover,.okk:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.35);outline:none}
+.okks{height:auto;aspect-ratio:205/190;border-radius:14px}
+.okki{position:relative;aspect-ratio:400/187;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 35%,#222),#111);display:flex;align-items:center;justify-content:center;flex:none}
+.okki>b{font:800 18px/1 Inter,Arial,sans-serif;color:#fff;opacity:.8}
+.okki i{position:absolute;inset:-8px;background:center/cover no-repeat;filter:blur(10px) brightness(.7)}
+.okki img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.okki.x i,.okki.x img{display:none}
+.okkc{position:absolute;left:8px;top:8px;background:#4c8b2b;color:#fff;font-weight:900;font-size:14px;border-radius:7px;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.okkc.f{background:#f0b232;color:#1b1b1b}
+.okkpl{position:absolute;right:8px;top:8px;background:#c9302c;color:#fff;font-weight:900;font-size:11px;border-radius:5px;padding:2px 6px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.okkb{padding:9px 11px 11px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.okkt{display:flex;flex-direction:column;gap:5px;min-width:0}
+.okkn{font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;color:var(--text)}
+.okkn a{color:var(--text);text-decoration:none}.okkn a:hover{color:var(--accent);text-decoration:underline}
+.okkm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:var(--muted)}.okkm:empty{display:none}
+.oksk{display:inline-flex;align-items:center;gap:5px}
+.okcd{font-size:12px;color:var(--muted)}.okcd.pilne{color:#ff6b6b;font-weight:700}
 .okhl{font-size:11px;font-weight:700;color:#7cd992;border:1px solid color-mix(in srgb,#7cd992 50%,transparent);border-radius:4px;padding:0 5px}
-.okfree{font-size:11px;font-weight:800;color:#1b1b1b;background:#f0b232;border-radius:4px;padding:1px 6px}
-.okcut{flex:none;font-weight:800;font-size:13px;color:#fff;background:#4c8b2b;border-radius:6px;padding:4px 7px;min-width:44px;text-align:center}
-.okcut.f{background:#f0b232;color:#1b1b1b}
-.okc{flex:none;text-align:right;min-width:78px}
-.okc b{display:block;font-size:15px;color:var(--text)}
-.okc s{font-size:12px;color:var(--muted)}
-.okc .mc{display:none;font-weight:800;font-size:12px;color:#fff;background:#4c8b2b;border-radius:5px;padding:1px 6px;margin-bottom:3px}.okc .mc.f{background:#f0b232;color:#1b1b1b}
-.okmore{display:block;width:100%;margin:6px 0 4px;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:10px;padding:8px;font:inherit;font-size:13px;cursor:pointer;transition:color .15s,border-color .15s,transform .15s}
+.oklow{font-size:11.5px;color:var(--muted)}
+.okkp{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}.okkp b{font-size:18px;color:var(--text)}.okkp b.f{color:#f0b232}.okkp s{font-size:12.5px;color:var(--muted)}
+.okl{grid-template-columns:1fr;gap:8px}
+.okl .okk{flex-direction:row;align-items:center}.okl .okki{width:150px}.okl .okkc{font-size:12px;left:5px;top:5px;padding:2px 6px}.okl .okkpl{right:5px;top:5px}
+.okl .okkb{flex-direction:row;align-items:center;gap:12px;padding:8px 14px 8px 12px}.okl .okkt{flex:1}.okl .okkn{min-height:0;-webkit-line-clamp:1}
+.okl .okkp{margin:0;flex-direction:column;align-items:flex-end;gap:0;flex:none}
+.okmore{display:block;width:100%;margin:10px 0 0;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:10px;padding:9px;font:inherit;font-size:13px;cursor:pointer;transition:color .15s,border-color .15s,transform .15s}
 .okmore:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
-.okft{font-size:11.5px;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.okft{font-size:11.5px;color:var(--muted);margin:16px 0 4px}
 .okft a{color:var(--muted)}.okft a:hover{color:var(--accent)}
 .okchat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
 .okchat h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
@@ -646,6 +668,9 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .okin button,.okzal{background:var(--accent);color:var(--onacc);border:0;border-radius:999px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
 .okzal{display:block;width:100%;padding:10px 16px;margin-top:10px}
 .okin button:hover,.okzal:hover{transform:translateY(-1px);filter:brightness(1.08)}
-@media (max-width:700px){.okz{padding:12px 10px 8px}.okr{gap:8px;padding:8px 4px;align-items:flex-start}.okimg{width:64px;height:30px}.okimg>b{font-size:9px}
-  .okcut{display:none}.okc .mc{display:inline-block}.okc{min-width:0}.okc b{font-size:14px}.okn .t{font-size:14px;white-space:normal}.okn .m{font-size:12px;gap:4px}
-  .okchat{padding:12px}.okin input{font-size:16px}.okse{display:none}}
+@media (max-width:700px){.okt{gap:0}.oktb{flex:1;justify-content:center;padding:10px 4px;font-size:14px;gap:5px}
+  .okbar{gap:8px}.okchs{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:6px;scrollbar-width:none;padding:2px 0;margin:-2px 0}.okchs::-webkit-scrollbar{display:none}.okch{padding:5px 10px;font-size:12.5px}.okq{order:-1;width:100%;margin:0 0 2px;min-width:0}.okq input{font-size:16px}
+  .okbr{margin-left:0;width:100%}.oksel{flex:1}
+  .okg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okkb{padding:7px 8px 9px}.okkn{font-size:13px}.okkp b{font-size:16px}.okkc{font-size:12px;left:6px;top:6px}
+  .okl .okki{width:96px}.okl .okkb{padding:6px 10px 6px 8px;gap:8px}.okl .okkm{font-size:11.5px}
+  .okse{display:none}.okchat{padding:12px}.okin input{font-size:16px}}

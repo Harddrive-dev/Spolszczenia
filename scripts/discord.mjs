@@ -170,6 +170,7 @@ if (!news.length && !all.length) { console.log("Brak zmian do ogłoszenia."); pr
 // każdy wpis z Aktualności jako osobna wiadomość (właściciel 12.12 – sklejone w jedną źle wyglądały)
 for (const e of news) await send([e], null, HOOK_NEWS);
 const shown = all.slice(0, MAX);
-for (let i = 0; i < shown.length; i += 10) await send(shown.slice(i, i + 10));
+// każda gra jako osobna wiadomość (właściciel 14.12 – 3 spolszczenia w jednej wiadomości)
+for (const e of shown) await send([e]);
 if (all.length > MAX) await send([], `…i jeszcze ${all.length - MAX} zmian w katalogu. Wszystkie nowości: ${SITE}/#katalog`);
 console.log(`Ogłoszono: wpisy ${news.length}, katalog ${shown.length}${all.length > MAX ? ` (+ podsumowanie ${all.length - MAX})` : ""}.`);

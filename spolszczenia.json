@@ -29110,31 +29110,6 @@
     "upd": "2026-12-13"
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.9",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-10",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    },
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ]
-  },
-  {
     "game": "Persona 5 Royal",
     "platform": "PC",
     "type": "Napisy",
@@ -29211,5 +29186,46 @@
     "opis": "Sovereign Syndicate to steampunkowa gra RPG z otwartym światem, osadzona w fantazyjnym steampunkowym Londynie. Gracz wciela się w trzech bohaterów: Atticusa Daleya, Clarę Reed i robota Ottona, a ich historie się przeplatają. Zamiast kości o wyniku decyduje system kart tarota. Grę w 2024 roku wydało studio Crimson Herring Studios.",
     "steam": 1674920,
     "upd": "2026-12-14"
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
+    ]
+  },
+  {
+    "game": "Tokyo Xanadu eX+",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/tokyoxanaduexplus/mods/8",
+    "genre": "RPG",
+    "dodano": "2026-12-12",
+    "img": "https://cdn.grypopolsku.pl/okladki/tokyo-xanadu-ex-0b335562.webp",
+    "opis": "Tokyo Xanadu eX+ to action RPG studia Nihon Falcom, wydany na PC 8 grudnia 2017 roku. Bohaterem jest licealista Kou Tokisaka, który trafia do koszmarnej krainy zwanej Eclipse, co zmienia jego świat. Akcja toczy się w mieście Morimiya, gdzie gracz walczy z potworami i rozwija relacje z postaciami.",
+    "steam": 587260,
+    "upd": "2026-12-12"
   }
 ]

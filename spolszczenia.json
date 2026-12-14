@@ -13376,6 +13376,17 @@
         "ver": "1.0",
         "upd": "2026-11-09",
         "dodano": "2026-11-09"
+      },
+      {
+        "id": "well-dweller--marko22",
+        "author": "marko22",
+        "link": "https://marko22.pl/well-dweller",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0.0",
+        "upd": "2026-12-14",
+        "dodano": "2026-12-14"
       }
     ]
   },
@@ -29083,6 +29094,22 @@
     ]
   },
   {
+    "game": "Path Of Exile 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1.0",
+    "author": "GrandeDios",
+    "link": "https://www.nexusmods.com/pathofexile2/mods/50",
+    "genre": "RPG",
+    "dodano": "2026-12-13",
+    "img": "https://cdn.grypopolsku.pl/okladki/path-of-exile-2-fcf7430b.webp",
+    "opis": "Path of Exile 2 to akcyjna gra RPG studia Grinding Gear Games, będąca kontynuacją Path of Exile z 2013 roku. Akcja toczy się w mrocznym świecie Wraeclast, gdzie wraca zapomniane zagrożenie rozprzestrzeniające Skażenie. Gra oferuje kooperację dla do sześciu graczy.",
+    "steam": 2694490,
+    "upd": "2026-12-13"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29108,19 +29135,81 @@
     ]
   },
   {
-    "game": "Path Of Exile 2",
+    "game": "Persona 5 Royal",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1.0",
-    "author": "GrandeDios",
-    "link": "https://www.nexusmods.com/pathofexile2/mods/50",
+    "ver": "1.0",
+    "author": "Snowy",
+    "link": "https://www.nexusmods.com/persona5royal/mods/73",
     "genre": "RPG",
-    "dodano": "2026-12-13",
-    "img": "https://cdn.grypopolsku.pl/okladki/path-of-exile-2-fcf7430b.webp",
-    "opis": "Path of Exile 2 to akcyjna gra RPG studia Grinding Gear Games, będąca kontynuacją Path of Exile z 2013 roku. Akcja toczy się w mrocznym świecie Wraeclast, gdzie wraca zapomniane zagrożenie rozprzestrzeniające Skażenie. Gra oferuje kooperację dla do sześciu graczy.",
-    "steam": 2694490,
-    "upd": "2026-12-13"
+    "dodano": "2026-12-12",
+    "img": "https://cdn.grypopolsku.pl/okladki/persona-5-royal-c33b3836.webp",
+    "opis": "Persona 5 Royal to turowa gra RPG, w której bohater przenosi się do tokijskiego liceum i poznaje wizję zagłady. Musi ratować innych przed wynaturzonymi pragnieniami, ukrywając się pod maską Widmowego Złodzieja. Gracz eksploruje lochy, buduje relacje i prowadzi strategiczne walki.",
+    "steam": 1687950,
+    "upd": "2026-12-12"
+  },
+  {
+    "game": "Warcraft II: Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Piopal1",
+    "link": "https://www.nexusmods.com/warcraft2/mods/11",
+    "genre": "Strategia",
+    "dodano": "2026-12-08",
+    "img": "https://cdn.grypopolsku.pl/okladki/warcraft-ii-remastered-bf733d18.webp",
+    "opis": "Warcraft II: Remastered to oficjalna, odświeżona edycja kultowej strategii czasu rzeczywistego (RTS) z 1995 roku, stworzona i wydana przez Blizzard Entertainment 13 listopada 2024 roku na komputery PC (Battle.net). Gra zadebiutowała jako niespodzianka (shadow drop) z okazji 30-lecia marki Warcraft — zarówno jako samodzielny tytuł, jak i element zbiorczego pakietu Warcraft Remastered Battle Chest. Remaster łączy w sobie podstawową kampanię Tides of Darkness oraz oficjalny dodatek Beyond the Dark Portal.",
+    "upd": "2026-12-08"
+  },
+  {
+    "game": "The Pandora Directive",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "0.9.0",
+    "author": "marko22",
+    "link": "https://marko22.pl/pandora",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-pandora-directive-131df8b5.webp",
+    "opis": "The Pandora Directive to czwarta część serii przygodowych gier graficznych o Texie Murphym, wydanych przez Access Software. Gra została wydana na Steamie w 2014 roku z obsługą systemów Windows, macOS i Linux.",
+    "upd": "2026-12-14"
+  },
+  {
+    "game": "Ashes of the Singularity: Escalation",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.0",
+    "author": "marko22",
+    "link": "https://marko22.pl/ashes-escalation",
+    "genre": "Strategia",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/ashes-of-the-singularity-escalation-4b4e07ed.webp",
+    "opis": "Ashes of the Singularity: Escalation to strategiczna gra czasu rzeczywistego, w której dowodzi się dużymi armiami na rozległych mapach. Gracz może wybrać stronę Koalicji Postludzkiej albo Substratu i prowadzić kampanie dla jednego gracza lub grać przez sieć w trybie wieloosobowym. Gra rozszerza podstawową wersję Ashes of the Singularity o większe mapy, więcej jednostek i fabułę.",
+    "steam": 507490,
+    "upd": "2026-12-14"
+  },
+  {
+    "game": "Sovereign Syndicate",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.0",
+    "author": "marko22",
+    "link": "https://marko22.pl/sovereign-syndicate",
+    "genre": "RPG",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/sovereign-syndicate-eba99b78.webp",
+    "opis": "Sovereign Syndicate to steampunkowa gra RPG z otwartym światem, osadzona w fantazyjnym steampunkowym Londynie. Gracz wciela się w trzech bohaterów: Atticusa Daleya, Clarę Reed i robota Ottona, a ich historie się przeplatają. Zamiast kości o wyniku decyduje system kart tarota. Grę w 2024 roku wydało studio Crimson Herring Studios.",
+    "steam": 1674920,
+    "upd": "2026-12-14"
   }
 ]

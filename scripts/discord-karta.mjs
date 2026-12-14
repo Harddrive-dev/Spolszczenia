@@ -41,7 +41,7 @@ body{font-family:Inter,"Inter Display",sans-serif;color:#f4efe6;position:relativ
  box-shadow:0 0 0 3px ${kol}cc,0 18px 50px rgba(0,0,0,.6),0 0 60px ${kol}55}
 .okl.brak{display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:800;color:${kol}}
 .prawa{position:absolute;left:350px;right:40px;top:40px;bottom:42px;display:flex;flex-direction:column}
-.logo{width:310px;height:70px;background:url(${LOGO}) no-repeat;transform:scale(.72);transform-origin:0 0;mix-blend-mode:lighten;margin-bottom:-18px}
+.logo{width:310px;height:70px;background:url(${LOGO}) no-repeat;transform:scale(.72);transform-origin:0 0;mix-blend-mode:lighten;margin-bottom:-18px;flex:none}
 .gora{display:flex;align-items:center;gap:12px;margin-top:6px;flex:none}
 .ety{background:${kol};color:#1d0e33;font-weight:800;letter-spacing:2px;border-radius:10px;padding:7px 16px;font-size:26px}
 h1{font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:12px;font-size:${fs1}px;display:-webkit-box;-webkit-line-clamp:${linie};flex:none;padding-bottom:5px;-webkit-box-orient:vertical;overflow:hidden}
@@ -52,7 +52,15 @@ h1{font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:12px;font-siz
 .k b{display:block;font-size:35px;font-weight:800;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px}
 </style></head><body><div class=tlo></div><div class=cien></div><div class=ramka></div>
 <div class="okl${okl ? "" : " brak"}">${okl ? "" : esc(nazwa.slice(0, 1).toUpperCase())}</div>
-<div class=prawa><div class=logo></div><div class=gora><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div>${gatunek}</div><h1>${esc(nazwa)}</h1><div class=kafle>${kafle}</div></div></body></html>`;
+<div class=prawa><div class=logo></div><div class=gora><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div>${gatunek}</div><h1>${esc(nazwa)}</h1><div class=kafle>${kafle}</div></div>
+<script>
+// 14.12: nazwa w 2 linijkach + 2 rzędy kafelków nie mieściły się (Wuthering Waves – etykieta wjechała na logo) → zmniejszamy nazwę, aż wszystko się zmieści
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  const p = document.querySelector(".prawa"), h = document.querySelector("h1");
+  let r = parseFloat(getComputedStyle(h).fontSize);
+  while (p.scrollHeight > p.clientHeight + 1 && r > 34) { r -= 2; h.style.fontSize = r + "px"; }
+});
+</script></body></html>`;
 }
 
 // okładka pobierana wcześniej i wklejana do karty (gdy się nie pobierze – zamiast niej pierwsza litera nazwy, nie pusta ramka)

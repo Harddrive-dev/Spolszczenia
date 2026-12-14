@@ -69,6 +69,9 @@
       var tyt=x.typ==="premiera"?'📅 Dziś premiera: <b>'+esc(x.moj)+'</b>':x.typ==="mamy"?'🎉 <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"mamy spolszczenie")+'!':'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"nowa wersja spolszczenia");
       items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">'+tyt+(x.typ==="premiera"&&x.tresc?'<span class="hdq">'+esc(x.tresc)+'</span>':'')+'<span class="hdt">♥ Ulubione · '+ile(x.created_at)+'</span></span></a>'})});
     // (11.12) przyjęte zgłoszenie (+10 pkt; powiad_sys typ „zgl”, kom_id = link do gry, moj = gra, avatar = okładka)
+    // (14.12) gra z ulubionych w promocji (Super okazje; kom_id = /tawerna/d/okazje/?ok=<id>, moj = gra, tresc = „−90% · 12,99 zł w GOG”, avatar = obrazek)
+    (a.pw||[]).forEach(function(x){if(x.typ!=="okazja")return;var t=new Date(x.created_at).getTime(),l=String(x.kom_id||"/");if(!/^\/[^\/]/.test(l)&&l!=="/")l="/";
+      items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">🏷️ <b>'+esc(x.moj)+'</b> jest w promocji: '+esc(x.tresc||"")+'<span class="hdt">♥ Ulubione · '+ile(x.created_at)+'</span></span></a>'})});
     (a.pw||[]).forEach(function(x){if(x.typ!=="zgl")return;var t=new Date(x.created_at).getTime(),l=String(x.kom_id||"/");if(!/^\/[^\/]/.test(l)&&l!=="/")l="/";
       items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">✅ <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"zgłoszenie przyjęte")+'<span class="hdt">📮 Zgłoszenia · '+ile(x.created_at)+'</span></span></a>'})});
     // ❤️ – kilka serduszek pod tym samym wpisem = jedno powiadomienie

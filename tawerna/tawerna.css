@@ -674,3 +674,16 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
   .okg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okkb{padding:7px 8px 9px}.okkn{font-size:13px}.okkp b{font-size:16px}.okkc{font-size:12px;left:6px;top:6px}
   .okl .okki{width:96px}.okl .okkb{padding:6px 10px 6px 8px;gap:8px}.okl .okkm{font-size:11.5px}
   .okse{display:none}.okchat{padding:12px}.okin input{font-size:16px}}
+/* (14.12 wieczorem) Super okazje – krok 2: 🔥 przy kafelku, „Twoje ulubione w promocji”, podświetlenie okazji z powiadomienia */
+.okkp{align-items:center}
+.okog{margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:3px 9px;font:inherit;font-size:12.5px;font-weight:800;line-height:1.3;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.okog:hover,.okog:focus-visible{transform:translateY(-1px);border-color:#ff7a3d;outline:none}
+.okog.on{background:color-mix(in srgb,#ff7a3d 18%,transparent);border-color:#ff7a3d;color:#ffb38a}
+.okog b{font-size:12.5px;color:inherit}
+.okl .okog{margin:4px 0 0}
+.okfav{background:linear-gradient(135deg,color-mix(in srgb,#e5484d 14%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#e5484d 40%,var(--line));border-radius:16px;padding:2px 14px 14px;margin-top:14px}
+.okfav .oksec b{color:#ff8a8f}
+.okfavi{margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13.5px}
+.okfavi button{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--accent);cursor:pointer;text-decoration:underline}
+.okk.okhi{border-color:#f0b232;box-shadow:0 0 0 3px color-mix(in srgb,#f0b232 55%,transparent),0 8px 24px rgba(0,0,0,.35)}
+@media (max-width:700px){.okfav{padding:2px 10px 10px}.okog{padding:2px 7px;font-size:12px}}

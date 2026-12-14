@@ -1,4 +1,18 @@
 {
+ "the-simpsons-hit-run": [
+  {
+   "slug": "the-simpsons-hit-run-pokaz-rozgrywki-19-kwietnia-2027",
+   "title": "The Simpsons: Hit & Run – pokaz rozgrywki 19 kwietnia 2027, w Dzień Simpsonów",
+   "category": "Zapowiedź",
+   "date": "2026-12-14"
+  },
+  {
+   "slug": "the-simpsons-hit-run-remake-latem-2027",
+   "title": "The Simpsons: Hit & Run wraca. Remake latem 2027 roku",
+   "category": "Zapowiedź",
+   "date": "2026-12-11"
+  }
+ ],
  "pragmata": [
   {
    "slug": "pragmata-testerzy-capcomu-chcieli-oddania-czasu-produkcji",
@@ -106,14 +120,6 @@
    "slug": "exodus-darmowe-demo-na-steamie",
    "title": "Exodus z darmowym demem na Steamie. Jest już spolszczenie!",
    "category": "Newsy",
-   "date": "2026-12-11"
-  }
- ],
- "the-simpsons-hit-run": [
-  {
-   "slug": "the-simpsons-hit-run-remake-latem-2027",
-   "title": "The Simpsons: Hit & Run wraca. Remake latem 2027 roku",
-   "category": "Zapowiedź",
    "date": "2026-12-11"
   }
  ],

@@ -29188,6 +29188,22 @@
     "upd": "2026-12-14"
   },
   {
+    "game": "Tokyo Xanadu eX+",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/tokyoxanaduexplus/mods/8",
+    "genre": "RPG",
+    "dodano": "2026-12-12",
+    "img": "https://cdn.grypopolsku.pl/okladki/tokyo-xanadu-ex-0b335562.webp",
+    "opis": "Tokyo Xanadu eX+ to action RPG studia Nihon Falcom, wydany na PC 8 grudnia 2017 roku. Bohaterem jest licealista Kou Tokisaka, który trafia do koszmarnej krainy zwanej Eclipse, co zmienia jego świat. Akcja toczy się w mieście Morimiya, gdzie gracz walczy z potworami i rozwija relacje z postaciami.",
+    "steam": 587260,
+    "upd": "2026-12-12"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29211,21 +29227,5 @@
       "Misstgun",
       "Vetix"
     ]
-  },
-  {
-    "game": "Tokyo Xanadu eX+",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1",
-    "author": "VVeasel",
-    "link": "https://www.nexusmods.com/tokyoxanaduexplus/mods/8",
-    "genre": "RPG",
-    "dodano": "2026-12-12",
-    "img": "https://cdn.grypopolsku.pl/okladki/tokyo-xanadu-ex-0b335562.webp",
-    "opis": "Tokyo Xanadu eX+ to action RPG studia Nihon Falcom, wydany na PC 8 grudnia 2017 roku. Bohaterem jest licealista Kou Tokisaka, który trafia do koszmarnej krainy zwanej Eclipse, co zmienia jego świat. Akcja toczy się w mieście Morimiya, gdzie gracz walczy z potworami i rozwija relacje z postaciami.",
-    "steam": 587260,
-    "upd": "2026-12-12"
   }
 ]

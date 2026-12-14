@@ -25942,7 +25942,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-symphonia",
     "yt": "https://www.youtube.com/watch?v=AT8URCek-tk",
@@ -25951,7 +25951,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-symphonia-85b7fe20.webp",
     "opis": "Tales of Symphonia to wydana pierwotnie w 2003 roku (w Europie w 2004 na konsolę Nintendo GameCube) kultowa gra jRPG akcji stworzona przez studio Namco Tales Studio. Jest uznawana za jedną z najważniejszych i najbardziej przełomowych odsłon serii Tales of, która spopularyzowała cykl na Zachodzie. Doczekała się również portów oraz remasterów (m.in. na PS2, PS3, PC oraz jako Tales of Symphonia Remastered w 2023 roku na PS4, Xbox One i Nintendo Switch).",
     "steam": 372360,
-    "upd": "2026-11-24"
+    "upd": "2026-12-14"
   },
   {
     "game": "Tales of Eternia Remastered",
@@ -29373,5 +29373,21 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "Sniper Elite 4",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-elite-4",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-4-4b87a197.webp",
+    "opis": "Sniper Elite 4 to taktyczna trzecioosobowa strzelanka z elementami skradanki, stworzona i wydana przez brytyjskie studio Rebellion Developments 14 lutego 2017 roku na komputery PC oraz konsole PlayStation 4 i Xbox One (w listopadzie 2020 roku ukazała się także wersja na Nintendo Switch). Produkcja kontynuuje wydarzenia bezpośrednio po zakończeniu Sniper Elite 3 i przenosi teatr działań na malowniczy, pełen zróżnicowanych lokacji Półwysep Apeniński podczas kampanii włoskiej w 1943 roku.",
+    "steam": 312660,
+    "upd": "2026-12-13"
   }
 ]

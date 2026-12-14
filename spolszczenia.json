@@ -19876,28 +19876,19 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
-    "author": "Na100procent",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4962",
+    "ver": "1.0.1",
+    "author": "MrD",
+    "link": "https://www.nexusmods.com/systemshock225thanniversaryremaster/mods/7",
     "genre": "RPG",
     "dodano": "2026-11-11",
     "img": "https://cdn.grypopolsku.pl/okladki/system-shock-2-25th-anniversary-remaster-00691b01.webp",
     "opis": "System Shock 2: 25th Anniversary Remaster (znany również jako Enhanced Edition) to kompletne odświeżenie kultowej arcydzieła gatunku Immersive Sim z 1999 roku, przygotowane przez Nightdive Studios na silniku KEX Engine.",
     "steam": 866570,
-    "upd": "2026-11-11",
-    "spolszczenia": [
-      {
-        "id": "system-shock-2-25th-anniversary-remaster--mrd",
-        "author": "MrD",
-        "link": "https://www.nexusmods.com/systemshock225thanniversaryremaster/mods/7",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0.1",
-        "upd": "2025-07-06",
-        "dodano": "2025-07-06"
-      }
-    ]
+    "upd": "2026-12-14",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-14"
+    }
   },
   {
     "game": "Silent Hill Origins",
@@ -20101,24 +20092,6 @@
     "steam": 524220,
     "img": "https://cdn.grypopolsku.pl/okladki/nier-automata-1a0a64d8.webp",
     "opis": "NieR:Automata to fabularna gra akcji Square Enix i PlatinumGames. Ludzkość została wypędzona z Ziemi przez maszyny obcych i schroniła się na Księżycu. Androidy 2B, 9S i A2 walczą o odzyskanie planety opanowanej przez potężne maszyny. Gra słynie z widowiskowej walki, muzyki i filozoficznej historii z wieloma zakończeniami."
-  },
-  {
-    "game": "NOX",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "genre": "RPG",
-    "author": "Na100procent",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4936",
-    "dodano": "2026-10-22",
-    "img": "https://cdn.grypopolsku.pl/okladki/nox-d7625bc6.webp",
-    "opis": "Nox to fabularna gra akcji studia Westwood, wydana w 2000 roku. Jack Mower, zwykły chłopak z Ziemi, zostaje wciągnięty przez telewizor do magicznego świata Nox. Aby wrócić do domu, musi powstrzymać złą nekromantkę Hecubah. Gracz wybiera jedną z trzech klas – wojownika, czarodzieja lub przywoływacza – a każda ma własną kampanię.",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-01"
-    }
   },
   {
     "game": "Saint Seiya: Ougon Densetsu Kanketsu Hen",
@@ -26276,22 +26249,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/avowed-2fd51a54.webp",
     "opis": "Avowed to pierwszoosobowa gra akcji RPG w klimacie fantasy, stworzona przez studio Obsidian Entertainment i wydana przez Xbox Game Studios. Produkcja zadebiutowała w lutym 2025 roku na PC oraz Xbox Series X|S, a w lutym 2026 roku trafiła także na PlayStation 5.",
     "steam": 2457220,
-    "upd": "2026-12-01"
-  },
-  {
-    "game": "KULT: HERETIC KINGDOMS",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "Na100procent",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50025#p50025",
-    "genre": "RPG",
-    "dodano": "2026-12-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/kult-heretic-kingdoms-2bd108e0.webp",
-    "opis": "Kult: Heretic Kingdoms (wydana w Ameryce Północnej także pod tytułem Heretic Kingdoms: The Inquisition) to izometryczna gra akcji RPG z 2004 roku, stworzona przez słowackie studio Games Farm. Produkcja wyróżnia się nietypowym światem dark fantasy pozbawionym bogów oraz oryginalnymi mechanikami rozwoju postaci i leczenia.",
-    "steam": 277650,
     "upd": "2026-12-01"
   },
   {

@@ -19954,7 +19954,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.98",
+    "ver": "2.0",
     "genre": "Akcja",
     "author": "Na100procent",
     "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQBAO1mifeaaTohALx32bBWSAf3rQcov5dpLEx5E5CGCmD0?e=m8pXBc",
@@ -19969,7 +19969,7 @@
       "dzien": "2026-12-15"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-14"
+    "upd": "2026-12-15"
   },
   {
     "game": "Re-Volt",
@@ -26071,10 +26071,10 @@
   {
     "game": "GTA 2: Definitive Retro Edition",
     "platform": "PC",
-    "type": "Napisy",
+    "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.26",
+    "ver": "1.31",
     "author": "Na100procent",
     "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC2cRmGlsGNR4R49a9aSzuxATEc5sQ2FoAh6MAKSsTiRMs?e=BhEVpR",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
@@ -26082,7 +26082,7 @@
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
     "opis": "GTA 2: Definitive Retro Edition to nieoficjalne, darmowe, fanowskie odświeżenie kultowej gry akcji Grand Theft Auto 2 z 1999 roku, przygotowane na PC przez polskiego moddera i opublikowane w listopadzie 2026 roku (m.in. za pośrednictwem społeczności Graj Po Polsku). Projekt powstał jako kontynuacja analogicznej inicjatywy odświeżającej pierwszą część serii (GTA 1: Definitive Retro Edition).",
-    "upd": "2026-12-14",
+    "upd": "2026-12-15",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-15"

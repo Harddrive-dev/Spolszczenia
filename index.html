@@ -351,7 +351,7 @@ body:has(.overlay.open){overflow:hidden}
 .msg.ok{color:var(--ok)}
 .dsta{white-space:nowrap;padding-left:18px!important}.dsta .mini+.mini{margin-left:6px}.plup.plblysk{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 @media(max-width:600px){.dstt td.dsta{display:block;text-align:left;padding-top:4px}.dstt th.dsta{display:none}}
-.pudev{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.pudev h4{margin:0 0 8px;font-size:14px}.pudev ul{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;font-size:13.5px;line-height:1.5}.pudev li{padding:3px 0;border-top:1px solid rgba(255,255,255,.05);overflow-wrap:anywhere}.pudev time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}.pudev ins{color:var(--ok);text-decoration:none}.pudev del{color:var(--bad)}.pudz{display:inline-block;width:16px;text-align:center;font-weight:700}.pudz.p{color:var(--ok)}.pudz.m{color:var(--bad)}.pudz.z{color:var(--warn)}
+.pudev{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.pudev h4{margin:0 0 8px;font-size:14px}.pudev ul{list-style:none;margin:0;padding:0 8px 0 0;max-height:236px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;}.pudev ul::-webkit-scrollbar{width:6px}.pudev ul::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}.pudev ul{font-size:13.5px;line-height:1.5}.pudev li{padding:3px 0;border-top:1px solid rgba(255,255,255,.05);overflow-wrap:anywhere}.pudev time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}.pudev ins{color:var(--ok);text-decoration:none}.pudev del{color:var(--bad)}.pudz{display:inline-block;width:16px;text-align:center;font-weight:700}.pudz.p{color:var(--ok)}.pudz.m{color:var(--bad)}.pudz.z{color:var(--warn)}
 .rhint{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1px solid var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;color:var(--accent);font-size:14px;line-height:1.4}
 .rolling{display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 0 24px;text-align:center}
 .stage{perspective:700px;height:120px;display:flex;align-items:center;justify-content:center}
@@ -1248,6 +1248,9 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-]{background:var(--accent)}
 .ik-pin{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M9%204h6l-1%206%203%203H7l3-3zM12%2013v7%22/%3E%3C/svg%3E')}
 /* (15.12) wyraźny pomarańczowy uchwyt do rozciągania pól tekstowych – wszędzie na stronie (to samo w news.css) */
 textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,var(--accent) 40% 50%,transparent 50% 62%,var(--accent) 62% 72%,transparent 72% 84%,var(--accent) 84%);border-radius:0 0 8px 0}
+
+/* (15.12 wieczorem) miejsce na pulsujące „NOWOŚCI” nad Aktualnościami od pierwszej klatki – wcześniej dokładał je dopiero licznik.js (defer), pasek podskakiwał o kilka px po F5 */
+.btn.aknav,.hbar .btns a.btn[href="/aktualnosci/"]{position:relative;overflow:visible}.hbar .btns{padding-top:11px!important;margin-top:-7px}
 </style>
 <script>
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
@@ -1323,15 +1326,17 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
 (function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0)return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   var x=c&&c[hs];if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
+  if(hs==="#/glosowanie"){var pn=new Date();pn.setHours(0,0,0,0);pn.setDate(pn.getDate()-((pn.getDay()+6)%7));if(x.t<pn.getTime())return}/* (15.12) głosowanie: tylko migawka z tego tygodnia */
   document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__h=x.h;v.__e=v.firstElementChild;window.__PSN={k:x.k,t:Date.now()};window.__PSNON=1;if(x.sd&&!document.getElementById("pfsideg"))v.insertAdjacentHTML("beforebegin",x.sd); /* panel konta z lewej też od razu */
   setTimeout(function(){if(window.__PSNON){window.__PSNON=0;try{if(onProf)renderProf()}catch(e){}}},4000);
   var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();</script>
 <script>/* (5.12) Ulubione, Gry ze Steam, Ranking: zapamiętany wygląd całego widoku („view.snap”) od razu na ekranie, zanim przeglądarka pobierze supabase.js
    (jak profil i strona główna). Przez pierwsze 4 s widok nie jest wstawiany drugi raz, jeśli nowa treść jest taka sama (bez mrugnięcia okładek). */
-(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview"},hs=location.hash,id=M[hs];if(!id)return;
+(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/glosowanie":"voteview"},hs=location.hash,id=M[hs];if(!id)return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null"),x=c&&c[hs],v=document.getElementById(id),tok=false;
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
+  if(hs==="#/glosowanie"){var pn=new Date();pn.setHours(0,0,0,0);pn.setDate(pn.getDate()-((pn.getDay()+6)%7));if(x.t<pn.getTime())return}/* (15.12) głosowanie: tylko migawka z tego tygodnia */
   var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();
   if(d&&d.set)Object.defineProperty(v,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}});
   document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__vs=1;setTimeout(function(){v.__vs=0},4000);
@@ -3686,12 +3691,12 @@ var PSNT=null;
 // (9.12) po zmianie ulubionych zapamiętany wygląd innych widoków jest nieaktualny – usuwamy go (widok, który jest na ekranie, zapisze się sam od nowa)
 function vsUsun(hs){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(!c)return;var z=false;hs.forEach(function(h){if(c[h]&&location.hash!==h){delete c[h];z=true}});if(z)localStorage.setItem("view.snap",JSON.stringify(c))}catch(e){}}
 // (5.12) zapis „view.snap” – gdy widok Ulubione / Gry ze Steam / Ranking jest gotowy (sesja, pełny katalog), po chwili spokoju; max 3 widoki
-var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview"};
+var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/glosowanie":"voteview"};
 function viewSnapPlan(){clearTimeout(VSN_T);VSN_T=setTimeout(viewSnapSave,600)}
 function viewSnapSave(){try{var hs=location.hash,id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(hs==="#/steam"&&(!STEAM.seenOk||(STEAM.fresh&&STEAM.fresh.length)))return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null")||{},sd=$("pfsideg");c[hs]={h:v.innerHTML,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var s=JSON.stringify(c);if(s.length<1500000)localStorage.setItem("view.snap",s)}catch(e){}}
-(function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();
+(function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview","voteview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();
 function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0||!items.length||window.__PSNON)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
@@ -4684,7 +4689,7 @@ async function loadVote(){
   // (5.12) lista i głosy od razu z pamięci („gl.c”, ten sam tydzień; mój głos tylko dla tego samego konta) – bez „Wczytywanie…”, baza w tle
   var przed=null;if(!vLoaded){var gc=null;try{gc=JSON.parse(localStorage.getItem("gl.c")||"null")}catch(e0){}var ja0=jaId();
     if(gc&&gc.w===weekRange()&&Array.isArray(gc.rows)&&items.length){vState={rows:gc.rows,mine:ja0&&gc.u===ja0.id?gc.mine:null};vLoaded=true;renderVote("");przed=JSON.stringify(vState)}
-    else $("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>'}
+    else if(!$("voteview").__vs)$("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>'}
   try{
     var got=await Promise.all([sb.rpc("vote_counts",{w:0}),me()?sb.rpc("my_vote"):Promise.resolve(null)]);
     var rr=got[0],m=got[1];if(rr.error)throw rr.error;

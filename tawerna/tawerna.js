@@ -1066,7 +1066,7 @@ function czBtn(){var u=me(),b=$("twcz");
 // (5.12) licznik nowych wiadomości od razu z pamięci paska u góry („hdr.c”, wspólna z news.js), baza w tle
 function czNowe(){if(!sb||!me())return;var u=me().id;try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");if(c&&c.u===u&&!CZ.n&&+c.msg){CZ.n=+c.msg;czBtn()}}catch(e){}
   sb.rpc("wiadomosci_nowe").then(function(r){if(r.error||!me()||me().id!==u)return;var n=+r.data||0;try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");if(c&&c.u===u){c.msg=n;localStorage.setItem("hdr.c",JSON.stringify(c))}}catch(e){}if(n!==CZ.n){CZ.n=n;czBtn()}},function(){})}
-function czOtworz(on,z){if(!me()){login();return}CZ.open=on!==false;var pn=$("twczp");
+function czOtworz(on,z){if(!me()){login();return}CZ.bezFok=!!CZ.przyw;CZ.przyw=false;CZ.open=on!==false;var pn=$("twczp");
   if(!CZ.open){if(pn)pn.remove();clearInterval(CZ.t);CZ.t=null;czStan();czBtn();var b=$("twcz");if(b&&document.activeElement===document.body)b.focus();return}
   if(!pn){pn=document.createElement("section");pn.id="twczp";pn.className="twczp";pn.setAttribute("aria-label","Czat");document.body.appendChild(pn)}
   if(z!==undefined){CZ.z=z;CZ.nowa=false}
@@ -1127,7 +1127,8 @@ function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(
       '<a class="twczn2" href="/tawerna/?profil='+esc(z)+'" data-nav="p:'+esc(z)+'">'+av(zd||null,nick)+'<span><b>'+esc(nick)+'</b>'+(p.poziom?'<small>Poziom '+esc(p.poziom)+(p.ranga?' · '+esc(p.ranga):p.rola==="admin"?' · ADMIN':'')+'</small>':'')+'</span></a>','')+
     '<div class="twczmsg" id="twczmsg">'+czWiad()+'</div>'+czForm();
   m=$("twczmsg");if(m&&dol)m.scrollTop=m.scrollHeight;t=$("twczt");if(t){czWys(t);var kon=sa!=null&&sa<=t.value.length?[sa,Math.min(se,t.value.length)]:[t.value.length,t.value.length];
-    if(fok||start&&matchMedia("(pointer:fine)").matches){t.focus();t.setSelectionRange(kon[0],kon[1])}
+    // (15.12 wieczorem) czat przywrócony po F5 – bez kursora (ramka pola wskakiwała chwilę po wczytaniu = mignięcie)
+    if(fok||start&&!CZ.bezFok&&matchMedia("(pointer:fine)").matches){t.focus();t.setSelectionRange(kon[0],kon[1])}
     else if(sa!=null)try{t.setSelectionRange(kon[0],kon[1])}catch(e){}}} // (6.12) np. „+” → Emoji: pole przerysowane bez fokusu – emoji trafiało na początek tekstu
 function czWys(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,120)+"px"}
 // (4.12) Reakcje w czacie (👍 ❤️ 😂 😮 🙏): jedna od osoby na wiadomość; klik w tę samą = zabierz. Baza: wiadomosc_reakcja / rozmowa_reakcje.
@@ -1201,7 +1202,7 @@ document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="twcz
 document.addEventListener("gp-auth",function(){var u=me();if(!u){CZ=czPusty();try{sessionStorage.removeItem("cz.s")}catch(e){}}czBtn();czNowe();
   // (3.12) ✉️ z paska u góry na innych stronach: /tawerna/?czat=1 (lista), ?czat=nowa (nowa rozmowa), ?czat=<id osoby> (rozmowa z nią)
   if(czParam())return;
-  if(u&&!CZ.open){var s0=null;try{s0=JSON.parse(sessionStorage.getItem("cz.s")||"null")}catch(e){}if(s0&&s0.u===u.id&&!matchMedia("(max-width:760px)").matches)czOtworz(true,s0.z||null)}});
+  if(u&&!CZ.open){var s0=null;try{s0=JSON.parse(sessionStorage.getItem("cz.s")||"null")}catch(e){}if(s0&&s0.u===u.id&&!matchMedia("(max-width:760px)").matches){CZ.przyw=true;czOtworz(true,s0.z||null)}}});
 setInterval(function(){if(!document.hidden)czNowe()},30000);
 function czParam(){var u=me(),qc=null;try{qc=new URLSearchParams(location.search).get("czat")}catch(e){}if(!u||!qc)return false;
   try{var U=new URL(location.href);U.searchParams.delete("czat");history.replaceState(history.state,"",U.pathname+U.search+U.hash)}catch(e){}

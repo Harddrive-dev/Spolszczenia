@@ -576,3 +576,6 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 
 /* (15.12) wyraźny pomarańczowy uchwyt do rozciągania pól tekstowych – wszędzie (to samo w index.html) */
 textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,var(--accent) 40% 50%,transparent 50% 62%,var(--accent) 62% 72%,transparent 72% 84%,var(--accent) 84%);border-radius:0 0 8px 0}
+
+/* (15.12 wieczorem) miejsce na pulsujące „NOWOŚCI” nad Aktualnościami od pierwszej klatki – wcześniej dokładał je dopiero licznik.js (defer), pasek podskakiwał o kilka px po F5 */
+.btn.aknav,.hbar .btns a.btn[href="/aktualnosci/"]{position:relative;overflow:visible}.hbar .btns{padding-top:11px!important;margin-top:-7px}

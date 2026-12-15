@@ -751,7 +751,7 @@ function pjCard(w){var k=w.gra,g=gra(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&
       '<button type="button" class="pjp ok'+(S.pjf==="nap"?" on":"")+'" data-pjf="nap" title="Pokaż naprawione">✅ Naprawione: '+c.n+'</button></div>'+
     '<div class="pjb"><a class="pob" href="'+u+'" title="Pobieranie na stronie gry – tam jest też wynik sprawdzenia pliku">⬇ Pobierz'+(ver?" "+esc(ver):"")+'</a>'+(GRY&&gra(k)?obsBtn(k):'')+'<a class="twsmall pjall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a></div></div>'+
     (g.zm&&g.zmV&&g.zmV===ver?'<details class="pjzm"><summary>📝 Co nowego w wersji '+esc(ver)+'</summary><p>'+esc(g.zm).replace(/\n/g,"<br>")+'</p></details>':'')+
-    '<p class="pjft">Wersja i „Co nowego” biorą się z karty gry. Gdy autor doda nowe wydanie w Panelu twórcy, pojawi się tu samo – także jako odpowiedź „📦 Wydanie”.</p></section>'}
+    '</section>'}   // (15.12) bez dopisku „Wersja i Co nowego biorą się z karty gry…” (prośba właściciela)
 function pjChips(){var c=pjLicz();if(!c.o&&!c.n&&!c.r)return "";
   return '<div class="pjbugs">'+[["","Wszystkie"],["otw","🐞 Otwarte błędy ("+c.o+")"],["nap","✅ Naprawione ("+c.n+")"],["wyd","📦 Wydania ("+c.r+")"]].map(function(x){return '<button type="button" class="pjch'+((S.pjf||"")===x[0]?" on":"")+'" data-pjf="'+x[0]+'" aria-pressed="'+((S.pjf||"")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'}
 function pjBlad(b){var id=+b.getAttribute("data-id"),st=b.getAttribute("data-s")||null,o=S.odp.find(function(x){return x.id===id});if(!o)return;

@@ -573,3 +573,6 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .rzzw[open]>summary::before{transform:rotate(90deg)}
 .rzzw>summary:hover{color:var(--accent)}
 .rzzw[open]>summary{margin-bottom:6px}
+
+/* (15.12) wyraźny pomarańczowy uchwyt do rozciągania pól tekstowych – wszędzie (to samo w index.html) */
+textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,var(--accent) 40% 50%,transparent 50% 62%,var(--accent) 62% 72%,transparent 72% 84%,var(--accent) 84%);border-radius:0 0 8px 0}

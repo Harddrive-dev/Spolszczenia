@@ -31,21 +31,29 @@
   var NAZWY={ver:"wersja",link:"link do pobrania",zmiany:"„Co nowego”",zmianyV:"",status:"status",author:"autor",opis:"opis",genre:"gatunek",img:"okładka",instr:"instrukcja",prog:"postęp",type:"rodzaj",tworcy:"twórcy",linki:"linki",yt:"film",steam:"Steam",lore:"lektor",gamereader:"lektor",dub:"dubbing",premiera:"data premiery",spolszczenia:"dodatkowe spolszczenia",wazne:"ostrzeżenie"};
 
   // ---------- strona gry: podmiana w miejscu ----------
-  function naStronie(z,t0){if(!z.ile)return;var ch=z.ch,a=document.querySelector('a[data-pob][data-sp="main"]'),spr=a&&a.closest(".spr");
+  function naStronie(z,t0){if(!z.ile)return;var ch=z.ch,ok={},a=document.querySelector('a[data-pob][data-sp="main"]'),spr=a&&a.closest(".spr");
     if(!spr){var x=document.querySelector('.spr');spr=x}
     if(spr){var sm=spr.querySelector(".sx>small");
-      if(ch.ver&&sm){var v=String(ch.ver.to||"").trim(),p=sm.textContent.split(" · ").filter(function(s){return !/^wersja /.test(s)});if(v&&v!=="—")p.push("wersja "+v);sm.textContent=p.join(" · ")}
+      if(ch.ver&&sm){var v=String(ch.ver.to||"").trim(),p=sm.textContent.split(" · ").filter(function(s){return !/^wersja /.test(s)});if(v&&v!=="—")p.push("wersja "+v);sm.textContent=p.join(" · ");ok.ver=1}
       if(ch.link&&a&&url(ch.link.to)&&url(ch.link.to)!==a.getAttribute("href")){var nl=url(ch.link.to),cdn=/^https:\/\/cdn\.grypopolsku\.pl\//.test(nl),ext=(nl.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)||[])[1];
         a.setAttribute("href",nl);if(cdn){a.removeAttribute("target");a.setAttribute("download","")}else{a.removeAttribute("download");a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}   // jak dlBtn w scripts/gry.mjs
-        var sp=a.querySelector("span");if(sp)sp.textContent=cdn?"⬇ Pobierz":"Pobierz ↗";var hs=a.querySelector("small");if(!hs){hs=document.createElement("small");a.appendChild(hs)}hs.textContent=cdn?(ext?"plik "+ext.toUpperCase():"plik"):host(nl);
+        var sp=a.querySelector("span");if(sp)sp.textContent=cdn?"⬇ Pobierz":"Pobierz ↗";var hs=a.querySelector("small");if(!hs){hs=document.createElement("small");a.appendChild(hs)}hs.textContent=cdn?(ext?"plik "+ext.toUpperCase():"plik"):host(nl);ok.link=1;
         var tz=spr.querySelector("button.tz"),tc=spr.querySelector(".tzc");if(tz){tz.style.display="none";if(tc)tc.style.display="none";tz.insertAdjacentHTML("afterend",'<small class="gpzn">🛡️ Nowy plik – sprawdzimy go antywirusami wkrótce.</small>')}}
       var zt=ch.zmiany?String(ch.zmiany.to||"").trim():null,zv=String((ch.zmianyV&&ch.zmianyV.to)||(ch.ver&&ch.ver.to)||"").trim();
       if(zt){var dz=spr.querySelector("details.spzm"),h='<summary>Co nowego'+(zv?' w wersji '+esc(zv):'')+'</summary><p>'+esc(zt).replace(/\n/g,"<br>")+'</p>';
-        if(dz)dz.innerHTML=h;else{var ref=spr.querySelector(".tzc")||spr.querySelector("button.tz")||sm;if(ref)ref.insertAdjacentHTML("afterend",'<details class="spzm">'+h+'</details>')}}
+        if(dz)dz.innerHTML=h;else{var ref=spr.querySelector(".tzc")||spr.querySelector("button.tz")||sm;if(ref)ref.insertAdjacentHTML("afterend",'<details class="spzm">'+h+'</details>')}ok.zmiany=ok.zmianyV=1}
       else if(ch.ver&&!(ch.zmianyV&&String(ch.zmianyV.to||"").trim()===String(ch.ver.to||"").trim())){var st=spr.querySelector("details.spzm");if(st)st.remove()}}   // nowa wersja bez opisu = stare „Co nowego” znika (jak w gry.mjs: tylko gdy zmianyV === ver)
-    var co=Object.keys(ch).map(function(k){return NAZWY[k]===undefined?k:NAZWY[k]}).filter(function(s,i,w){return s&&w.indexOf(s)===i});
-    var cel=document.querySelector(".spl")||document.querySelector("main h1");if(!cel)return;styl();
-    cel.insertAdjacentHTML(cel.classList.contains("spl")?"beforebegin":"afterend",'<div class="gpzm" role="status"><span class="spn" aria-hidden="true"></span>Ten wpis zmienił się przed chwilą'+(co.length?' ('+esc(co.join(", "))+')':'')+'. <b>Nowa wersja i link do pobrania już działają.</b><span class="gpzn">Pełna strona gry odświeży się sama za kilka minut.</span></div>');
+    // (15.12, zgłoszenie właściciela: zmiana opisu) opis gry („O grze”, akapity jak w gry.mjs: podział na pustej linii) i pola w tabelce obok okładki
+    if(ch.opis){var op=String(ch.opis.to||"").trim(),ps=op?op.split(/\n\s*\n/).map(function(x){return '<p>'+esc(x.trim())+'</p>'}).join(""):"",sek=null;
+      [].forEach.call(document.querySelectorAll(".panel.opis"),function(d){var h2=d.querySelector("h2");if(!sek&&h2&&h2.textContent.trim()==="O grze")sek=d});
+      if(sek){[].forEach.call(sek.querySelectorAll(":scope>p"),function(x){x.remove()});sek.querySelector("h2").insertAdjacentHTML("afterend",ps);ok.opis=1}
+      else if(op){var pn=document.querySelector(".panel");if(pn){pn.insertAdjacentHTML("afterend",'<div class="panel opis"><h2 class="ch">O grze</h2>'+ps+'</div>');ok.opis=1}}}
+    var DT={ver:"Wersja",genre:"Gatunek",author:"Autor",status:"Status"};
+    Object.keys(DT).forEach(function(k){if(!ch[k])return;var v=String(ch[k].to==null?"":ch[k].to).trim();if(!v)return;[].forEach.call(document.querySelectorAll("dl.gl dt"),function(dt){if(dt.textContent.trim()===DT[k]&&dt.nextElementSibling){dt.nextElementSibling.textContent=v;ok[k]=1}})});
+    var wsz=Object.keys(ch).every(function(k){return ok[k]}),co=Object.keys(ch).map(function(k){return NAZWY[k]===undefined?k:NAZWY[k]}).filter(function(s,i,w){return s&&w.indexOf(s)===i});
+    var cel=document.querySelector(".bcr")||document.querySelector("main h1");if(!cel)return;styl();
+    cel.insertAdjacentHTML("afterend",'<div class="gpzm" role="status"><span class="spn" aria-hidden="true"></span>Ten wpis zmienił się przed chwilą'+(co.length?' ('+esc(co.join(", "))+')':'')+'. '+
+      (wsz?'<b>Zmiany widać już na tej stronie.</b><span class="gpzn">Pełna strona gry odświeży się sama za kilka minut.</span>':'<b>Pełna strona z tymi zmianami pojawi się sama za kilka minut.</b>'+(Object.keys(ok).length?'<span class="gpzn">Część zmian widać już teraz.</span>':''))+'</div>');
     czekaj(t0,false)}
 
   // ---------- 404: nowa gra, strona jeszcze się buduje ----------

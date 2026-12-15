@@ -3031,7 +3031,9 @@ function steamUI(){
   var sc=null;try{sc=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}if(!(sc&&me()&&sc.uid===me().id))sc=null;
   // „early” także wtedy, gdy lista gier ze Steama jest już znana, ale katalog jeszcze się wczytuje – inaczej licznik na chwilę pokazywał 0
   var early=!!(sc&&(STEAM.st===null||(STEAM.st==="linked"&&!items.length)));
-  var show=CM&&STEAM.st!=="off"&&STEAM.st!==null||(CM&&!me()&&STEAM.st!=="off")||(CM&&early);
+  // (15.12 wieczorem, zgłoszenie właściciela: pasek „latał” na koncie bez Steama) zalogowany, stan Steama jeszcze nieznany = od razu „Połącz Steam”
+  // (jak w news.js) – wcześniej przycisk był chowany do odpowiedzi bazy i wskakiwał z powrotem, przesuwając cały pasek
+  var show=CM&&STEAM.st!=="off"&&STEAM.st!==null||(CM&&!me()&&STEAM.st!=="off")||(CM&&early)||(CM&&!!me()&&STEAM.st===null);
   b.style.display=show?"":"none";
   var m=steamMatches(),lbl,cnt="";
   var un=0;

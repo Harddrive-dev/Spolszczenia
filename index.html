@@ -4422,15 +4422,15 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()];
   if(!D&&(authWait()||(me()&&!roleLoaded))){v._h="";v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';return}
   if(!me()){v._h="";v.innerHTML=hd+'<p class="msg">Zaloguj się, żeby zobaczyć panel.</p>';return}
   if(roleLoaded&&!dstMa()){v._h="";v.innerHTML=hd+'<p class="msg">'+(isDev()?'Panel pojawi się, gdy Twoje konto DEV dostanie grupę.':'Panel jest dla twórców spolszczeń (konta DEV).')+'</p>';return}
-  var O=[["7d","7 dni"],["30d","30 dni"],["all","Od początku"]],h=hd;
+  var O=[["1d","Dziś"],["7d","7 dni"],["30d","30 dni"],["all","Od początku"]],h=hd;
   if(LG.length>1)h+='<div class="pt-gr" role="group" aria-label="Grupa"><small>Grupa:</small>'+LG.map(function(g){var on=g===akt;return '<button type="button" class="'+(on?'on':'')+'" data-dstg="'+esc(g)+'"'+(on?' aria-pressed="true"':'')+'>'+esc(g)+'</button>'}).join("")+'</div>';
   h+='<div class="pt-bar"><div class="pt-seg" role="group" aria-label="Okres">'+O.map(function(o){var on=o[0]===DST.okres;return '<button type="button" class="'+(on?'on':'')+'" data-dsto="'+o[0]+'"'+(on?' aria-pressed="true"':'')+'>'+o[1]+'</button>'}).join("")+'</div><small>Dane odświeżają się co kilka minut</small></div>';
   if(DST.err&&!D)h+='<p class="msg err">Nie udało się wczytać panelu: '+esc(DST.err)+'</p>';
   if(!D){v._h="";v.innerHTML=h+(DST.err?'':'<p class="msg"><span class="spn"></span>Wczytuję dane…</p>');return}
   var G=D.gry||[],S=function(k){var r=0;G.forEach(function(g){r+=k==="tw"?(g.tw?g.tw.n:0):(+g[k]||0)});return r},oc=dstOcena(G),twNw=0;G.forEach(function(g){if(g.tw)twNw+=g.tw.nw||0});
-  var W=D.wykres||{},WW=D.wykresWej||{},dni=Object.keys(W).sort(),ile=DST.okres==="7d"?7:30,okr=DST.okres==="7d"?"w 7 dni":DST.okres==="30d"?"w 30 dni":"od 2 grudnia",
+  var W=D.wykres||{},WW=D.wykresWej||{},dni=Object.keys(W).sort(),ile=DST.okres==="7d"?7:30,okr=DST.okres==="1d"?"dziś":DST.okres==="7d"?"w 7 dni":DST.okres==="30d"?"w 30 dni":"od 2 grudnia",
     P=dni.map(function(d){return +W[d]||0}),Wj=dni.map(function(d){return WW[d]==null?null:+WW[d]||0}),pp=D.poprz,
-    zm=function(a,b,pel,c0){var c=pp&&pel?dstProc(a,b):null;return c==null?'<span class="pt-kc">'+esc(c0)+'</span>':'<span class="pt-kc '+(c>=0?'up':'dn')+'">'+(c>=0?'↑ ':'↓ ')+Math.abs(c)+'%<em> vs poprzednie '+ile+' dni</em></span>'},
+    zm=function(a,b,pel,c0){var c=pp&&pel?dstProc(a,b):null;return c==null?'<span class="pt-kc">'+esc(c0)+'</span>':'<span class="pt-kc '+(c>=0?'up':'dn')+'">'+(c>=0?'↑ ':'↓ ')+Math.abs(c)+'%<em> '+(DST.okres==="1d"?'vs wczoraj o tej porze':'vs poprzednie '+ile+' dni')+'</em></span>'},
     bo=D.bezOdp||[],al=D.alarmy||[];
   var K=[["#f2c14e","⬇ Kliknięcia „Pobierz”",pulN(S("pob")),zm(S("pob"),pp&&pp.pob,pp&&pp.pelnePob,okr),dstSpark(P,"#f2c14e")],
     ["#7cc4ff","<i class=ik-eye></i> Wejścia na strony gier",pulN(S("wej")),zm(S("wej"),pp&&pp.wej,pp&&pp.pelneWej,D.od<D.umOd?"liczone od 13 grudnia":okr),dstSpark(Wj,"#7cc4ff")],
@@ -4443,7 +4443,7 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()];
   if(bo.length)uw+='<div class="pt-al y"><span class="pt-ai" aria-hidden="true">💬</span><div><b>'+(bo.length===1?'1 wpis':bo.length+(bo.length<5?' wpisy':' wpisów'))+' w Tawernie bez odpowiedzi</b>'+bo.map(function(b){return '<a class="pt-aw" href="/tawerna/'+(+b.id)+'/">„'+esc(b.t||"bez tytułu")+'” <span>· '+esc(b.n)+'</span></a>'}).join("")+'</div></div>';
   var os=(D.ostatnio||[]).map(function(o){return '<li><span class="pt-oi" aria-hidden="true">'+(o.typ==="ocena"?'★':'💬')+'</span><div>'+(o.typ==="ocena"?'Nowa ocena '+(+o.o||0)+'★ – <a href="/gra/'+esc(o.p)+'/">'+esc(o.n)+'</a>':'Nowy wpis <a href="/tawerna/'+(+o.id)+'/">„'+esc(o.tt||"bez tytułu")+'”</a> – '+esc(o.n))+'<small>'+esc(komAgo(o.t))+'</small></div></li>'}).join("");
   // (15.12, uwaga właściciela) „Ostatnio” pod wykresem (2 kolumny) – ramka wykresu nie rozciąga się już do wysokości prawej kolumny
-  h+='<div class="pt-mid"><div class="pt-lc"><div class="pt-c"><div class="pt-ct"><h3>Pobrania i wejścia</h3><small>'+(DST.okres==="7d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></div>'+dstWykres(dni,P,Wj)+'</div>'+
+  h+='<div class="pt-mid"><div class="pt-lc"><div class="pt-c"><div class="pt-ct"><h3>Pobrania i wejścia</h3><small>'+(DST.okres==="7d"||DST.okres==="1d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></div>'+dstWykres(dni,P,Wj)+'</div>'+
     '<div class="pt-c"><h3>Ostatnio</h3>'+(os?'<ul class="pt-os">'+os+'</ul>':'<p class="pt-nic">W ostatnich 2 tygodniach nie było nowych ocen ani wpisów.</p>')+'</div></div>'+
     '<div class="pt-c"><h3>Wymaga uwagi</h3>'+(uw||'<p class="pt-nic">✔ Nic nie czeka – pliki są w porządku, a wpisy w Tawernie mają odpowiedzi.</p>')+'</div></div>';
   // tabela „Moje spolszczenia”

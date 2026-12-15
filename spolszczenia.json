@@ -29205,6 +29205,22 @@
     "upd": "2026-12-15"
   },
   {
+    "game": "Stray",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/stray",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-14",
+    "img": "https://cdn.grypopolsku.pl/okladki/stray-8127ab41.webp",
+    "opis": "Stray to przygodowa gra z perspektywy trzeciej osoby, w której zaginiony kot trafia do zrujnowanego, zamkniętego w kwarantannie cyberpunkowego miasta zamieszkanego przez roboty i groźne stworzenia. W podróży na powierzchnię pomaga mu latający dron B-12, który przechowuje przedmioty i hakuje technologię, by rozwiązywać zagadki. Grę wydało studio BlueTwelve Studio, a wydawcą jest Annapurna Interactive; premiera na PC nastąpiła 19 lipca 2022 roku.",
+    "steam": 1332010,
+    "upd": "2026-12-14"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29228,21 +29244,5 @@
       "Misstgun",
       "Vetix"
     ]
-  },
-  {
-    "game": "Stray",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/stray",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-14",
-    "img": "https://cdn.grypopolsku.pl/okladki/stray-8127ab41.webp",
-    "opis": "Stray to przygodowa gra z perspektywy trzeciej osoby, w której zaginiony kot trafia do zrujnowanego, zamkniętego w kwarantannie cyberpunkowego miasta zamieszkanego przez roboty i groźne stworzenia. W podróży na powierzchnię pomaga mu latający dron B-12, który przechowuje przedmioty i hakuje technologię, by rozwiązywać zagadki. Grę wydało studio BlueTwelve Studio, a wydawcą jest Annapurna Interactive; premiera na PC nastąpiła 19 lipca 2022 roku.",
-    "steam": 1332010,
-    "upd": "2026-12-14"
   }
 ]

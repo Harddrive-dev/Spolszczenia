@@ -29213,5 +29213,20 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "Kronville: Stolen Dreams",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "$nake",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=48740#p48740",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-15",
+    "img": "https://cdn.grypopolsku.pl/okladki/kronville-stolen-dreams-658f5b33.webp",
+    "opis": "Kronville: Stolen Dreams to przygodowa gra logiczna typu HOPA (Hidden Object Puzzle Adventure — ukryte obiekty i zagadki), stworzona przez niezależne studio Itera Laboratories (znane również jako 4 Friends Games) i wydana w 2015 roku przez firmę Big Fish Games (a następnie m.in. na platformie Steam, GameHouse oraz urządzeniach mobilnych). Tytuł łączy mroczną, lekko steampunkową atmosferę XIX-wiecznego miasteczka z klasyczną mechaniką gier typu „wskaż i kliknij” (point-and-click).",
+    "upd": "2026-12-15"
   }
 ]

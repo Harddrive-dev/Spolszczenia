@@ -68,6 +68,7 @@ input.stq{display:block;width:100%;box-sizing:border-box;height:48px;font-size:1
 .nwhead>.nwl{flex:1 1 320px;min-width:0}
 .nwhead .stq{margin-top:14px}
 .nwcal{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);margin-bottom:12px}
+.nwcal:empty{min-height:250px;min-width:264px}/* (15.12) miejsce na kalendarzyk, zanim się narysuje – lista nie zjeżdża po F5 */
 .nwcal .ct{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:13px}
 .nwcal .nav{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;width:28px;height:26px;font:inherit;font-size:16px;line-height:1;cursor:pointer}
 .nwcal .nav:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}.nwcal .nav:disabled{opacity:.3;cursor:default}
@@ -4505,7 +4506,7 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()];
       (D&&D.grupa?'<div class="pt-hb"><a class="btn" href="/tworca/'+esc(slug(D.grupa))+'/"><i class=ik-link></i> Moja strona twórcy</a><a class="btn on" href="'+AHASH+'/dev"><i class=ik-plus></i> Dodaj nowe spolszczenie</a></div>':'')+'</div>';
   if(!CM){v._h="";v.innerHTML=hd+'<p class="msg">Panel jest chwilowo niedostępny.</p>';return}
   if(!D&&(authWait()||(me()&&!roleLoaded))){v._h="";v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';return}
-  if(!me()){v._h="";v.innerHTML=hd+'<p class="msg">Zaloguj się, żeby zobaczyć panel.</p>';return}
+  if(!me()&&!(D&&authWait())){v._h="";v.innerHTML=hd+'<p class="msg">Zaloguj się, żeby zobaczyć panel.</p>';return}/* (15.12) po F5 panel od razu z pamięci, bez mignięcia „Zaloguj się” */
   if(roleLoaded&&!dstMa()){v._h="";v.innerHTML=hd+'<p class="msg">'+(isDev()?'Panel pojawi się, gdy Twoje konto DEV dostanie grupę.':'Panel jest dla twórców spolszczeń (konta DEV).')+'</p>';return}
   var O=[["1d","Dziś"],["7d","7 dni"],["30d","30 dni"],["all","Od początku"]],h=hd;
   if(LG.length>1)h+='<div class="pt-gr" role="group" aria-label="Grupa"><small>Grupa:</small>'+LG.map(function(g){var on=g===akt;return '<button type="button" class="'+(on?'on':'')+'" data-dstg="'+esc(g)+'"'+(on?' aria-pressed="true"':'')+'>'+esc(g)+'</button>'}).join("")+'</div>';
@@ -4613,12 +4614,13 @@ var modAddOn=false;
 // nie może ustawiać kursora w polu „Gra”, bo przeglądarka przewijała wtedy stronę na samą górę.
 function renderAdd(first){
   // „Sprawdzam uprawnienia…” także zanim Supabase odtworzy sesję – inaczej mignęłaby ramka „Aby wysłać zgłoszenie, zaloguj się”.
-  var wait=authWait()||!!(CM&&me()&&!roleLoaded&&!isMod()),asMod=!!(CM&&isMod());
+  // (15.12) po F5 rola z pamięci („ja.c”, modJa) – formularz od razu, bez „Sprawdzam uprawnienia…” (stopka skakała o ~370 px)
+  var wait0=authWait()||!!(CM&&me()&&!roleLoaded&&!isMod()),asMod=!!(CM&&(isMod()||(wait0&&modJa().mod))),wait=wait0&&!asMod&&!jaId();
   if(asMod&&!modAddOn){$("modadd").innerHTML=addFormHtml();modAddOn=true}
   if(!asMod&&modAddOn){$("modadd").innerHTML="";modAddOn=false}
   $("modadd").style.display=asMod?"":"none";
   $("form").style.display=(asMod||wait)?"none":"";
-  if(!asMod&&!wait){$("f_login").style.display=me()?"none":"";if(!$("f_game").value)fLoad();else fUI()}
+  if(!asMod&&!wait){$("f_login").style.display=(me()||jaId())?"none":"";if(!$("f_game").value)fLoad();else fUI()}
   if(wait){$("modadd").style.display="";$("modadd").innerHTML='<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';modAddOn=false}
   if((first||wait)&&!renderAdd.bezFocus)renderAdd.focus=1;
   if(renderAdd.focus&&!wait){renderAdd.focus=0;setTimeout(function(){var g=$(asMod?"a_game":"f_game");if(g&&!/Mobi|Android/i.test(navigator.userAgent))g.focus({preventScroll:window.scrollY>0})},50)}}

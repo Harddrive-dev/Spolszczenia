@@ -1332,7 +1332,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
   var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();</script>
 <script>/* (5.12) Ulubione, Gry ze Steam, Ranking: zapamiętany wygląd całego widoku („view.snap”) od razu na ekranie, zanim przeglądarka pobierze supabase.js
    (jak profil i strona główna). Przez pierwsze 4 s widok nie jest wstawiany drugi raz, jeśli nowa treść jest taka sama (bez mrugnięcia okładek). */
-(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/glosowanie":"voteview"},hs=location.hash,id=M[hs];if(!id)return;
+(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/glosowanie":"voteview","#/konto":"kontoview"},hs=location.hash,id=M[hs];if(!id)return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null"),x=c&&c[hs],v=document.getElementById(id),tok=false;
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
@@ -3691,12 +3691,12 @@ var PSNT=null;
 // (9.12) po zmianie ulubionych zapamiętany wygląd innych widoków jest nieaktualny – usuwamy go (widok, który jest na ekranie, zapisze się sam od nowa)
 function vsUsun(hs){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(!c)return;var z=false;hs.forEach(function(h){if(c[h]&&location.hash!==h){delete c[h];z=true}});if(z)localStorage.setItem("view.snap",JSON.stringify(c))}catch(e){}}
 // (5.12) zapis „view.snap” – gdy widok Ulubione / Gry ze Steam / Ranking jest gotowy (sesja, pełny katalog), po chwili spokoju; max 3 widoki
-var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/glosowanie":"voteview"};
+var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/glosowanie":"voteview","#/konto":"kontoview"};
 function viewSnapPlan(){clearTimeout(VSN_T);VSN_T=setTimeout(viewSnapSave,600)}
 function viewSnapSave(){try{var hs=location.hash,id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(hs==="#/steam"&&(!STEAM.seenOk||(STEAM.fresh&&STEAM.fresh.length)))return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null")||{},sd=$("pfsideg");c[hs]={h:v.innerHTML,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var s=JSON.stringify(c);if(s.length<1500000)localStorage.setItem("view.snap",s)}catch(e){}}
-(function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview","voteview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();
+(function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview","voteview","kontoview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();
 function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0||!items.length||window.__PSNON)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
@@ -4096,7 +4096,7 @@ var PNM={email:"e-mail i hasło",google:"Google",discord:"Discord"};
 var KWYL=0;   // (2.12) „Wyloguj ze wszystkich urządzeń” – komunikat po wylogowaniu
 function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2><i class=ik-gear></i> Ustawienia konta</h2>';
   if(!CM){v.innerHTML=hd+'<p class="msg">Funkcja jest chwilowo niedostępna.</p>';return}
-  if(authWait()){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam logowanie…</p>';return}
+  if(authWait()){if(!v.__vs)v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam logowanie…</p>';return}
   if(!me()){v.innerHTML=hd+(KWYL?'<p class="msg" style="color:var(--ok,#4cc38a)">✔ Wylogowano ze wszystkich urządzeń. Na innych urządzeniach strona wyloguje się najpóźniej w ciągu godziny.</p>':'')+'<p class="msg dsub">Zaloguj się, aby zmienić swój nick na stronie albo hasło.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p>';return}
   var u=me(),pv=kProv(),ns;
   var P0=PROF,pc0=PROF.ok===null?profCache():null;if(pc0&&pc0.r)PROF={ok:true,row:pc0.r,u:P0.u}; // (5.12) nick z pamięci („prof.c”) zamiast kręciołka

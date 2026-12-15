@@ -19,13 +19,14 @@ function av(url,name){if(G.av)return G.av(url,name);var l=esc(String(name||"?").
 function plErr(e){var m=String(e&&(e.message||e)||"");
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "Brak połączenia z serwerem. Spróbuj za chwilę.";
   if(/JWT|not authenticated|Zaloguj/i.test(m))return "Zaloguj się ponownie.";
+  if(/tawerna_jeden_projekt/i.test(m))return "Ta gra ma już temat projektu.";
   if(/tytul/i.test(m)&&/check/i.test(m))return "Tytuł musi mieć od 3 do 150 znaków.";
   if(/check constraint/i.test(m))return "Coś jest za długie albo w złym formacie.";
   if(/row-level security|permission denied/i.test(m))return "Nie masz do tego uprawnień.";
   return m||"Coś poszło nie tak."}
 
-var RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi"};
-var RZD={pomoc:"Coś nie działa, potrzebujesz pomocy",blad:"Literówka, zły tekst, brak polskich liter",poradnik:"Jak zainstalować, ustawić, obejść problem",zrzuty:"Pokaż grę po polsku",dyskusja:"Pogadajmy o grze lub spolszczeniu",zapowiedzi:"Zwiastuny, premiery i newsy – także o grach, których jeszcze nie ma w katalogu"};
+var RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi",projekt:"📦 Projekt"};
+var RZD={pomoc:"Coś nie działa, potrzebujesz pomocy",blad:"Literówka, zły tekst, brak polskich liter",poradnik:"Jak zainstalować, ustawić, obejść problem",zrzuty:"Pokaż grę po polsku",dyskusja:"Pogadajmy o grze lub spolszczeniu",zapowiedzi:"Zwiastuny, premiery i newsy – także o grach, których jeszcze nie ma w katalogu",projekt:"Temat Twojego spolszczenia: opis, nowe wersje, znane błędy (tylko DEV – gra Twojej grupy)"};
 var SORTS=[["gorace","Gorące"],["nowe","Nowe"],["najlepsze","Najlepsze"],["bez","Bez odpowiedzi"]];
 var IC={
   serce:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',
@@ -55,7 +56,7 @@ try{var nc=JSON.parse(localStorage.getItem("tw.news")||"null");if(nc)newsUstaw(n
 function newsLoad(){if(!sb)return Promise.resolve();return sb.from("news").select("slug,title,image,cover,category,created_at").eq("published",true).order("created_at",{ascending:false}).limit(500).then(function(r){
   if(r.error||!r.data)return;newsUstaw(r.data);try{localStorage.setItem("tw.news",JSON.stringify(r.data))}catch(e){}},function(){})}
 function gryLoad(){if(GRYP)return GRYP;var np=newsLoad();GRYP=fetch("/spolszczenia.json").then(function(r){return r.json()}).then(function(a){var m={};
-  (a||[]).forEach(function(g){if(!g||!g.game)return;var k=g.osobna&&g.id?g.id:slug(g.game);if(!k||m[k])return;m[k]={k:k,n:g.game,img:g.img||"",pl:g.platform||"",ty:g.type||"",st:g.status||"",ver:g.ver&&g.ver!=="—"?g.ver:"",au:g.author||"",q:slug(g.game).replace(/-/g," ")}});GRY=m;return np.then(function(){return m})}).catch(function(){GRY={};return GRY});return GRYP}
+  (a||[]).forEach(function(g){if(!g||!g.game)return;var k=g.osobna&&g.id?g.id:slug(g.game);if(!k||m[k])return;m[k]={k:k,n:g.game,img:g.img||"",pl:g.platform||"",ty:g.type||"",st:g.status||"",ver:g.ver&&g.ver!=="—"?g.ver:"",au:g.author||"",upd:g.upd||"",zm:g.zmiany||"",zmV:g.zmianyV||"",q:slug(g.game).replace(/-/g," ")}});GRY=m;return np.then(function(){return m})}).catch(function(){GRY={};return GRY});return GRYP}
 // (10.12) działy Tawerny jak subreddity (np. „Darmowe gry”) – klucz „d:<adres>” w polu „gra”, opis w tabeli tawerna_dzialy.
 // Lista od razu z pamięci („tw.dz”, publiczna), baza w tle; menu i nagłówek przerysowują się tylko przy zmianie.
 var DZ=null,DZL=[],DZ0=false;
@@ -276,8 +277,8 @@ function renderLeft(){var l=$("twl");if(!l)return;if(!DZ0){DZ0=true;dzLoad()}var
     (isMod()?it("zgl",f&&S.tryb==="zgl","zgl","Zgłoszenia",ZGLN?'<span class="twbd">'+ZGLN+'</span>':''):'')+
     it("profil",f&&(S.tryb==="profil"||(S.tryb==="osoba"&&u&&S.prof===u.id)),"prof","Mój profil")+
     '</nav><button type="button" class="twnew" data-act="nowy">Napisz wpis</button>'+
-    (DZL.length||isAdmin()?'<div class="twsec">Działy</div><div class="twnav">'+DZL.map(function(d){return '<a class="twmi twtag twdz'+(f&&S.gra===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="g:'+esc(d.k)+'" title="'+esc(d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
-      (isAdmin()?'<button type="button" class="twmi twmut" data-act="dznowy">+ Nowy dział</button>':'')+'</div>':'')+
+    ('<div class="twsec">Działy</div><div class="twnav">'+'<a class="twmi twtag twdz'+(f&&!S.tryb&&!S.gra&&S.rodzaj==="projekt"?" on":"")+'" href="/tawerna/?rodzaj=projekt" data-nav="pj" title="Tematy prowadzone przez twórców spolszczeń"><span class="twdzi" aria-hidden="true">📦</span><span>Projekty twórców</span></a>'+DZL.map(function(d){return '<a class="twmi twtag twdz'+(f&&S.gra===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="g:'+esc(d.k)+'" title="'+esc(d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
+      (isAdmin()?'<button type="button" class="twmi twmut" data-act="dznowy">+ Nowy dział</button>':'')+'</div>')+
     '<div class="twsec">Obserwowane gry</div><div class="twnav">'+obsList+
     (u?'<button type="button" class="twmi twmut" data-act="obsdodaj">+ Obserwuj grę</button><div class="twgpick" id="twobox" hidden><input class="twin" id="twog" type="search" autocomplete="off" placeholder="Nazwa gry albo działu…" aria-label="Wyszukaj grę albo dział do obserwowania"><div class="twglist" id="twogl" hidden></div></div>':'<button type="button" class="twmi twmut" data-act="zaloguj">Zaloguj się, żeby obserwować gry</button>')+'</div>'}
 var GRYTOP=null,CZAS=null,TOPSW=false;
@@ -361,7 +362,7 @@ var ZGLN=0,ZTAB="nowe";
 // Pamięć „tw.me” z numerem konta (prywatna) – znika po wylogowaniu; prawdziwe dane z bazy podmieniają ją w tle.
 var MEC=null;try{MEC=JSON.parse(localStorage.getItem("tw.me")||"null");if(MEC&&!Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})){MEC=null;localStorage.removeItem("tw.me")}}catch(e){MEC=null}
 if(MEC){ME.obs=MEC.obs||[];ME.pn=MEC.pn||0;(MEC.zap||[]).forEach(function(x){ME.zap[x]=1});ME.twn=MEC.twn||0;ZGLN=MEC.zgl||0}
-function meZapisz(){var u=me();if(!u||!G.ready||ME.u!==u.id)return;try{var t=JSON.stringify({u:u.id,mod:isMod(),adm:isAdmin(),obs:ME.obs||[],zap:Object.keys(ME.zap||{}),pn:ME.pn||0,twn:ME.twn||0,zgl:ZGLN||0});if(localStorage.getItem("tw.me")!==t)localStorage.setItem("tw.me",t);MEC=JSON.parse(t)}catch(e){}}
+function meZapisz(){var u=me();if(!u||!G.ready||ME.u!==u.id)return;try{var t=JSON.stringify({u:u.id,mod:isMod(),adm:isAdmin(),dev:role()==="dev",obs:ME.obs||[],zap:Object.keys(ME.zap||{}),pn:ME.pn||0,twn:ME.twn||0,zgl:ZGLN||0});if(localStorage.getItem("tw.me")!==t)localStorage.setItem("tw.me",t);MEC=JSON.parse(t)}catch(e){}}
 function zglLicz(){if(!sb||!isMod())return Promise.resolve();return sb.from("tawerna_zgloszenia").select("obiekt,obiekt_id").eq("zalatwione",false).limit(1000).then(function(r){var k={};(r.data||[]).forEach(function(x){k[x.obiekt+x.obiekt_id]=1});var n=Object.keys(k).length;if(n!==ZGLN){ZGLN=n;renderLeft()}},function(){})}
 function renderZgl(){var c=$("twc");if(!c)return;
   c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("zgl")+'</span><div class="twgt"><h2>Zgłoszenia</h2><span class="d">Wpisy i odpowiedzi zgłoszone przez graczy. Widzą to tylko ADMIN i moderatorzy.</span></div></div>'+
@@ -504,6 +505,7 @@ if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.t
   c.innerHTML=(S.gra?'<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(S.gra,true)+(S.gra===OKK&&!S.tryb?okSzkielet():''):'')+(S.gra===OKK&&!S.tryb?'<div id="okwp"'+(OKU.tab!=="w"?' hidden':'')+'>':'')+
     szBox("twszm")+
     (S.tryb==="szukaj"?'<div class="twgame twgh" id="twszh">'+szHead()+'</div>':S.tryb?'<div class="twgame twgh"><span class="twini">'+li(S.tryb==="moje"?"moje":S.tryb)+'</span><div class="twgt"><h2>'+TRYBN[S.tryb]+'</h2><span class="d">'+TRYBD[S.tryb]+'</span></div></div>':'')+
+    (zwykly&&!S.gra&&S.rodzaj==="projekt"?'<div class="twgame twgh pjfh"><span class="twini" aria-hidden="true">📦</span><div class="twgt"><h2>Projekty twórców</h2><span class="d">Tematy prowadzone przez twórców spolszczeń: nowe wersje, znane błędy, pytania. Temat projektu zakłada DEV przy grze swojej grupy.</span></div></div>':'')+
     (zwykly?'<div id="twcomp"></div><div class="twtabs" role="tablist">'+SORTS.map(function(s){return '<button type="button" role="tab" class="twtab'+(S.sort===s[0]?" on":"")+'" aria-selected="'+(S.sort===s[0])+'" data-sort="'+s[0]+'">'+s[1]+'</button>'}).join("")+'</div>':'')+
     '<div class="twchips"><button type="button" class="twchip'+(!S.rodzaj&&!S.tryb&&!S.gra?" on":"")+'" data-nav="">Dla Ciebie</button>'+
       '<button type="button" class="twchip'+(S.tryb==="obs"?" on":"")+'" '+(me()?'data-nav="obs"':'data-act="zaloguj"')+'>Obserwowane</button><button type="button" class="twchip'+(S.tryb==="czas"?" on":"")+'" data-nav="czas">Na czasie</button>'+'<span id="twchdz" class="twchdz">'+dzChips()+'</span>'+
@@ -560,7 +562,7 @@ function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.y
   return '<article class="twp kl'+(przyp(w)?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
     '<div class="twmeta">'+(przyp(w)?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span></div>'+
-    (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(lkTekst(w)?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(lkTekst(w))+'</p>':'')+galHtml(w.zdjecia)+y+lkBox(w)+
+    (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(lkTekst(w)?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(fmtPlain(lkTekst(w)))+'</p>':'')+galHtml(w.zdjecia)+y+lkBox(w)+
     (s?'<div class="twsol"><div class="h"><b>Rozwiązanie</b><span class="d">od</span><b>'+esc(s.author)+'</b>'+badge(s)+'</div><p class="twcut">'+tx(String(s.tresc).slice(0,400))+'</p></div>':'')+
     '<div class="twact">'+pill("w",w,w.moj_glos)+'<a class="twab" href="'+u+'#odpowiedzi" aria-label="'+odpN(w.odpowiedzi)+'" title="Odpowiedzi">'+IC.odp+(+w.odpowiedzi||0)+'</a>'+serBtn("w",w,S.mojeS["w"+w.id]||w.moje_serce)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&(GRY?gra(w.gra)&&!/^(news|d):/.test(w.gra):w._gx)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
 
@@ -581,17 +583,17 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
   if(!u&&!cp){c._cp=0;c.innerHTML='<div class="twcomp twlog"><p>🍺 Zaloguj się, żeby napisać wpis, odpowiadać i głosować. Czytać może każdy.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var nick=u?(G.nick?G.nick():""):cp.n||"",a=u?(G.avatar?G.avatar():null):cp.a||null;
   if(u){var c0=store("tw.cp");if(!c0||c0.u!==u.id||c0.n!==nick||c0.a!==a)store("tw.cp",{u:u.id,n:nick,a:a})}
-  var d=store(dKey())||{};if(!S.graSel&&S.gra)S.graSel=S.gra;if(d.rz&&RZ[d.rz]&&!S.rzSet)S.rz=d.rz;
+  var d=store(dKey())||{};if(!S.graSel&&S.gra)S.graSel=S.gra;if(d.rz&&RZ[d.rz]&&!S.rzSet)S.rz=d.rz;if(S.rz==="projekt"&&!pjMoge())S.rz="dyskusja";
   if(d.t||d.b||d.y||S.imgs.length)S.comp=true;   // rozpoczęty szkic – od razu rozwinięte
   var gs=S.graSel?gra(S.graSel):null,yt=S.ytOn||d.y;
   var H='<div class="twcomp twx2'+(S.comp?' on':' zw')+'" id="twbox">'+av(a,nick)+'<div class="twcf">'+
     '<input class="twtt" id="twt" maxlength="150" autocomplete="off" placeholder="'+(S.comp?"Tytuł – krótko, o co chodzi?":"Co słychać w spolszczeniach?")+'" aria-label="Tytuł wpisu" value="'+esc(d.t||"")+'">'+
     '<div class="twexp" aria-hidden="'+(!S.comp)+'"><div class="twexpi">'+
       '<span class="twhint">'+CI.rz+'Rodzaj wpisu:</span>'+
-      '<div class="twrow" role="radiogroup" aria-label="Rodzaj wpisu">'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(S.rz===k?" on":"")+'" role="radio" aria-checked="'+(S.rz===k)+'" data-rz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>'+
+      '<div class="twrow" role="radiogroup" aria-label="Rodzaj wpisu">'+rzKeys().map(function(k){return '<button type="button" class="twrb r-'+k+(S.rz===k?" on":"")+'" role="radio" aria-checked="'+(S.rz===k)+'" data-rz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>'+
       '<div class="twgpick" id="twgp">'+(S.graSel?'<span class="twgsel">'+(gs&&gs.dz?esc(gs.ik):"🎮")+' '+esc(gs?gs.n:S.graSel)+'<button type="button" data-act="grax" aria-label="Usuń">✕</button></span>':'<input class="twin" id="twg" type="search" autocomplete="off" placeholder="Gra albo dział (opcjonalnie) – zacznij wpisywać…" aria-label="Gra albo dział"><div class="twglist" id="twgl" hidden></div>')+'</div>'+
       '<div id="twsim"></div>'+
-      '<textarea class="twtb" id="twb" maxlength="10000" rows="3" placeholder="Dodaj szczegóły: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
+      '<div class="twfmtw">'+fmtBar()+'</div><textarea class="twtb" id="twb" maxlength="10000" rows="3" placeholder="Dodaj szczegóły: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
       '<div class="twimgin" id="twimgs">'+imgsHtml()+'</div>'+
       (yt?'<input class="twin" id="twy" placeholder="Link do filmu YouTube" aria-label="Link do filmu YouTube" value="'+esc(d.y||"")+'">':'')+
       '<p class="twerr" id="twe" hidden></p>'+
@@ -677,9 +679,12 @@ function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=
   if(yv&&!yid)return err("To nie wygląda na link do filmu YouTube.");
   if(S.rz==="pomoc"&&tresc.length<10)return err("Opisz problem trochę dokładniej – łatwiej będzie pomóc.");
   if(S.rz==="zrzuty"&&!S.imgs.length&&!yid)return err("Przy „Zrzutach” dodaj co najmniej jedno zdjęcie (📷 Zdjęcia).");
+  if(S.rz==="projekt"&&(!S.graSel||/^(d|news):/.test(S.graSel)))return err("Temat projektu zakłada się przy grze z katalogu – wybierz grę (🎮).");
   e.hidden=true;btn.disabled=true;btn.textContent="Publikuję…";
   // zdjęcia po kolei (już wgrane mają adres – ponowna próba nie wgrywa ich drugi raz)
-  S.imgs.reduce(function(p,x,i){return p.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+S.imgs.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve()).then(function(){btn.textContent="Publikuję…";
+  // (15.12) temat projektu: najpierw funkcja „tawerna-projekt” sprawdza, czy to gra grupy DEV-a (baza wpuści wpis tylko z tym prawem)
+  var pre=S.rz==="projekt"?sb.functions.invoke("tawerna-projekt",{body:{gra:S.graSel}}).then(fnBlad):Promise.resolve();
+  pre.then(function(){return S.imgs.reduce(function(p,x,i){return p.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+S.imgs.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve())}).then(function(){btn.textContent="Publikuję…";
   return sb.from("tawerna_wpisy").insert({rodzaj:S.rz,gra:S.graSel||null,tytul:tytul,tresc:tresc,yt:yid||null,zdjecia:S.imgs.map(function(x){return x.url})}).select().single()}).then(function(r){
     if(r.error)throw r.error;pmNowy(r.data);store(dKey(),null);S.comp=false;S.graSel="";S.ytOn=false;S.imgs=[];GRYTOP=null;odswiez();toast("Wpis opublikowany!");go(wUrl(r.data),true)
   }).catch(function(x){btn.disabled=false;btn.textContent="Opublikuj";err("Nie udało się opublikować: "+plErr(x))})}
@@ -697,8 +702,63 @@ function lbOpen(a,i){var o=document.createElement("div");o.className="twlb";o.se
 // po nowym wpisie automat od razu przygotowuje jego stronę dla Google (jak przy innych zmianach na stronie)
 function odswiez(){try{if(sb&&sb.functions)sb.functions.invoke("odswiez",{body:{}}).catch(function(){})}catch(e){}}
 
+// ---------- (15.12) formatowanie wpisów (dla wszystkich) ----------
+// **pogrubienie**, *kursywa*, „## nagłówek”, listy „- ” i „1. ”, zwijany fragment „[zwijane: Tytuł] … [/zwijane]”. Tekst bez tych znaczków – jak dawniej (tx).
+var FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+function fmtIn(h){return h.split(/(<[^>]+>)/).map(function(p,i){if(i%2)return p;return p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")}).join("")}
+function fmt(s){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
+  var out="",par=[],lst=null,zw=0;
+  function fp(){if(par.length){out+='<p>'+par.map(function(x){return fmtIn(tx(x))}).join("<br>")+'</p>';par=[]}}
+  function fl(){if(lst){out+='</'+lst+'>';lst=null}}
+  s.replace(/\r/g,"").split("\n").forEach(function(l){var m;
+    if((m=l.match(/^\s*\[zwijane:?\s*([^\]]*)\]\s*$/i))){fp();fl();out+='<details class="twzw"><summary>'+fmtIn(tx(m[1].trim()||"Więcej"))+'</summary>';zw++;return}
+    if(/^\s*\[\/zwijane\]\s*$/i.test(l)){fp();fl();if(zw){zw--;out+='</details>'}return}
+    if((m=l.match(/^\s*#{2,3}\s+(.+)$/))){fp();fl();out+='<h3>'+fmtIn(tx(m[1]))+'</h3>';return}
+    if((m=l.match(/^\s*[-*•]\s+(.+)$/))){fp();if(lst!=="ul"){fl();out+='<ul>';lst="ul"}out+='<li>'+fmtIn(tx(m[1]))+'</li>';return}
+    if((m=l.match(/^\s*(\d{1,2})[.)]\s+(.+)$/))){fp();if(lst!=="ol"){fl();out+='<ol'+(+m[1]>1?' start="'+(+m[1])+'"':'')+'>';lst="ol"}out+='<li>'+fmtIn(tx(m[2]))+'</li>';return}
+    if(!l.trim()){fp();fl();return}
+    fl();par.push(l)});
+  fp();fl();while(zw-->0)out+='</details>';
+  return '<div class="twf">'+out+'</div>'}
+function fmtPlain(s){return String(s==null?"":s).replace(/^[ \t]*\[\/?zwijane[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/\n{3,}/g,"\n\n").trim()}   // podgląd na liście
+var FMB=[["b","<b>B</b>","Pogrubienie: **tekst**"],["i","<i>I</i>","Kursywa: *tekst*"],["h","H","Nagłówek: ## Tytuł"],["ul","•","Lista: - punkt"],["ol","1.","Lista numerowana: 1. punkt"],["zw","⊟","Zwijany fragment"]];
+function fmtBar(){return '<span class="twfmt" role="toolbar" aria-label="Formatowanie tekstu">'+FMB.map(function(b){return '<button type="button" class="twfb" data-fmt="'+b[0]+'" title="'+esc(b[2])+'" aria-label="'+esc(b[2])+'">'+b[1]+'</button>'}).join("")+'</span>'}
+function fmtDo(btn){var box=btn.closest("[data-tx],.twrfx,#twbox"),ta=box&&(box.id==="twbox"?$("twb"):box.querySelector("textarea"));if(!ta)return;
+  if(box.id==="twbox")compOpen();if(box.classList.contains("twrfx")&&!box.classList.contains("on"))box.classList.add("on");
+  var k=btn.getAttribute("data-fmt"),a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b),ins,c0,c1;
+  if(k==="b"||k==="i"){var mk=k==="b"?"**":"*",w=sel||"tekst";ins=mk+w+mk;c0=a+mk.length;c1=c0+w.length}
+  else if(k==="zw"){var w2=sel||"Treść widoczna po rozwinięciu";ins=(a&&v[a-1]!=="\n"?"\n":"")+"[zwijane: Tytuł]\n"+w2+"\n[/zwijane]\n";c0=a+ins.indexOf("Tytuł");c1=c0+5}
+  else{var ls=v.lastIndexOf("\n",a-1)+1,blok=v.slice(ls,b),nb=blok.split("\n").map(function(x,i){return (k==="h"?"## ":k==="ul"?"- ":(i+1)+". ")+x}).join("\n");
+    ta.value=v.slice(0,ls)+nb+v.slice(b);ta.focus();ta.setSelectionRange(ls+nb.length,ls+nb.length);ta.dispatchEvent(new Event("input",{bubbles:true}));return}
+  ta.value=v.slice(0,a)+ins+v.slice(b);ta.focus();ta.setSelectionRange(c0,c1);ta.dispatchEvent(new Event("input",{bubbles:true}))}
+// ---------- (15.12) TEMAT PROJEKTU – rodzaj „projekt”: zakłada DEV dla gry swojej grupy (funkcja „tawerna-projekt” + baza), przypięty przy grze,
+// karta z wersją z katalogu, odpowiedzi „🐞 Błąd” ze stanem (zmienia autor tematu – tawerna_blad), „📦 Wydanie” dopisuje baza po nowej wersji w katalogu.
+function pjMoge(){var r=role();if(!r&&!G.ready&&typeof MEC!=="undefined"&&MEC&&MEC.dev)return true;return r==="dev"||r==="admin"||r==="mod"}
+function rzKeys(edycja){return Object.keys(RZ).filter(function(k){return k!=="projekt"||(edycja?isMod():pjMoge())})}
+function fnBlad(r){if(!r||!r.error)return r&&r.data;return (r.error.context&&r.error.context.json?r.error.context.json().catch(function(){return{}}):Promise.resolve({})).then(function(j){throw new Error(j&&j.error||r.error.message||"Błąd serwera")})}
+function pjLicz(){var c={o:0,n:0,r:0};(S.odp||[]).forEach(function(x){if(x.typ==="blad"){if(x.stan==="otwarty")c.o++;else c.n++}else if(x.typ==="wydanie")c.r++});return c}
+function pjOk(o){var f=S.pjf||"";return !f||(f==="otw"?o.typ==="blad"&&o.stan==="otwarty":f==="nap"?o.typ==="blad"&&o.stan!=="otwarty":o.typ==="wydanie")}
+function pjLab(o){if(o.typ==="wydanie")return '<span class="pjl rel">📦 Wydanie'+(o.wersja?" "+esc(o.wersja):"")+'</span>';if(o.typ!=="blad")return "";
+  return o.stan==="naprawiony"?'<span class="pjl fix">✅ Naprawione'+(o.wersja?" w "+esc(o.wersja):"")+'</span>':o.stan==="nieodtw"?'<span class="pjl nie">🔁 Nie da się odtworzyć</span>':'<span class="pjl bug">🐞 Błąd · otwarty</span>'}
+function pjCard(w){var k=w.gra,g=gra(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL"):"",u="/gra/"+encodeURIComponent(k)+"/";
+  return '<section class="pjc">'+(g.img?'<a class="pjim" href="'+u+'"><img src="'+esc(g.img)+'" alt="" loading="lazy"></a>':'')+'<div class="pjci">'+
+    '<div class="pjh">📦 Temat projektu <span class="n">· prowadzi <b>'+esc(w.author||"twórca")+'</b>'+badge(w)+'</span></div>'+
+    '<h2><a href="'+u+'">'+esc(g.n||graNazwa(k))+'</a></h2>'+
+    '<div class="pjr">'+(ver?'<span class="pjp">Wersja <b>'+esc(ver)+'</b>'+(upd?' · '+upd:'')+'</span>':'')+(g.st?'<span class="pjp">'+esc(g.st)+'</span>':'')+
+      '<button type="button" class="pjp bug'+(S.pjf==="otw"?" on":"")+'" data-pjf="otw" title="Pokaż otwarte błędy">🐞 Otwarte błędy: '+c.o+'</button>'+
+      '<button type="button" class="pjp ok'+(S.pjf==="nap"?" on":"")+'" data-pjf="nap" title="Pokaż naprawione">✅ Naprawione: '+c.n+'</button></div>'+
+    '<div class="pjb"><a class="pob" href="'+u+'" title="Pobieranie na stronie gry – tam jest też wynik sprawdzenia pliku">⬇ Pobierz'+(ver?" "+esc(ver):"")+'</a>'+(GRY&&gra(k)?obsBtn(k):'')+'<a class="twsmall pjall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a></div></div>'+
+    (g.zm&&g.zmV&&g.zmV===ver?'<details class="pjzm"><summary>📝 Co nowego w wersji '+esc(ver)+'</summary><p>'+esc(g.zm).replace(/\n/g,"<br>")+'</p></details>':'')+
+    '<p class="pjft">Wersja i „Co nowego” biorą się z karty gry. Gdy autor doda nowe wydanie w Panelu twórcy, pojawi się tu samo – także jako odpowiedź „📦 Wydanie”.</p></section>'}
+function pjChips(){var c=pjLicz();if(!c.o&&!c.n&&!c.r)return "";
+  return '<div class="pjbugs">'+[["","Wszystkie"],["otw","🐞 Otwarte błędy ("+c.o+")"],["nap","✅ Naprawione ("+c.n+")"],["wyd","📦 Wydania ("+c.r+")"]].map(function(x){return '<button type="button" class="pjch'+((S.pjf||"")===x[0]?" on":"")+'" data-pjf="'+x[0]+'" aria-pressed="'+((S.pjf||"")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'}
+function pjBlad(b){var id=+b.getAttribute("data-id"),st=b.getAttribute("data-s")||null,o=S.odp.find(function(x){return x.id===id});if(!o)return;
+  var g=S.wpis&&S.wpis.gra?gra(S.wpis.gra):null,p=st==="naprawiony"?dialog("Naprawione w wersji…","Wpisz numer wersji, w której jest poprawka (możesz zostawić puste).",{input:"np. "+(g&&g.ver?g.ver:"2.1"),ok:"Zapisz"}):Promise.resolve("");
+  p.then(function(v){if(v===null)return;v=String(v||"").trim().slice(0,30);
+    return sb.rpc("tawerna_blad",{p_odp:id,p_stan:st,p_wersja:v||null}).then(function(r){if(r.error)throw r.error;o.typ=st?"blad":null;o.stan=st;o.wersja=st==="naprawiony"?(v||null):null;drawThread();
+      toast(!st?"To już nie jest zgłoszenie błędu.":st==="naprawiony"?"Oznaczono jako naprawione ✅":st==="nieodtw"?"Oznaczono: nie da się odtworzyć.":"Błąd jest otwarty 🐞")})}).catch(function(e){toast("Nie udało się: "+plErr(e),true)})}
 // ---------- wątek ----------
-function renderThread(){var c=$("twc");if(!c)return;var pre=$("twth"),keep=pre&&pre.getAttribute("data-pre")==="1"&&+document.body.getAttribute("data-w")===S.wid?pre.innerHTML:null;
+function renderThread(){var c=$("twc");if(!c)return;if(S.pjw!==S.wid){S.pjw=S.wid;S.pjf=""}var pre=$("twth"),keep=pre&&pre.getAttribute("data-pre")==="1"&&+document.body.getAttribute("data-w")===S.wid?pre.innerHTML:null;
   c.innerHTML='<a class="twback" href="'+feedUrl()+'" data-act="wstecz">← Tawerna</a><div id="twth">'+(keep?keep:'<div class="twsk" style="height:200px"></div><div class="twsk"></div>')+'</div>';
   var id=S.wid,tc=pm("tw.t","w"+id),tj=null;   // (2.12) wątek od razu z pamięci, baza w tle – przerysowanie tylko przy zmianie
   if(tc&&tc.wpis&&tc.wpis.id===id&&pmMoje(tc)){S.wpis=tc.wpis;S.odp=tc.odp||[];S.mojeG=tc.g||{};(tc.s||[]).forEach(function(x){S.mojeS[x]=true});document.title=S.wpis.tytul+" – Tawerna – GryPoPolsku.pl";drawThread();tj=thJson()}
@@ -716,24 +776,28 @@ function ddClose(except){document.querySelectorAll(".twddm").forEach(function(m)
 function canEdit(x){var u=me();return !!u&&(x.user_id===u.id||isMod())}
 function thJson(){var w=S.wpis||{},s=[];if(S.mojeS["w"+w.id])s.push("w"+w.id);(S.odp||[]).forEach(function(o){if(S.mojeS["o"+o.id])s.push("o"+o.id)});
   return JSON.stringify({u:me()?me().id:"",wpis:S.wpis,odp:S.odp,g:S.mojeG,s:s})}
-function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w"+w.id,JSON.parse(thJson()),25)}catch(e){}/* (2.12) do pamięci */var u=me(),mineW=u&&w.user_id===u.id,canSol=u&&(mineW||isMod());
+function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w"+w.id,JSON.parse(thJson()),25)}catch(e){}/* (2.12) do pamięci */var u=me(),mineW=u&&w.user_id===u.id,pj=w.rodzaj==="projekt",canSol=u&&!pj&&(mineW||isMod()),pjMod=pj&&u&&(mineW||isMod());
   var top=[],kids={},byId={};S.odp.forEach(function(o){byId[o.id]=o});
   S.odp.forEach(function(o){var p=o.parent_id,guard=0;while(p&&byId[p]&&byId[p].parent_id&&guard++<20)p=byId[p].parent_id;if(p&&byId[p])(kids[p]=kids[p]||[]).push(o);else top.push(o)});
   var solO=w.rozwiazanie_id&&byId[w.rozwiazanie_id];if(solO)top=top.filter(function(o){return o!==solO});
+  var topW=pj&&S.pjf?top.filter(pjOk):top;   // (15.12) filtr w temacie projektu (błędy / wydania)
   function one(o,rep){var sol=o.id===w.rozwiazanie_id;
-    return '<div class="twa'+(rep?" rep":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
-      '<div class="twau">'+autor(o)+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-      '<div class="twtx" data-tx="o'+o.id+'">'+tx(o.tresc)+'</div>'+galHtml(o.zdjecia)+   // (2.12) zdjęcia w odpowiedzi
+    return '<div class="twa'+(rep?" rep":"")+(o.typ==="wydanie"?" pjrel":o.typ==="blad"&&o.stan!=="otwarty"?" pjfx":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
+      '<div class="twau">'+autor(o)+pjLab(o)+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
+      '<div class="twtx" data-tx="o'+o.id+'">'+fmt(o.tresc)+'</div>'+galHtml(o.zdjecia)+   // (2.12) zdjęcia w odpowiedzi
       '<div class="twact">'+pill("o",o,S.mojeG["o"+o.id])+serBtn("o",o,S.mojeS["o"+o.id])+'<button type="button" class="twab" data-act="odpodp" data-id="'+o.id+'">'+IC.odp+'Odpowiedz</button>'+
       (canSol?'<button type="button" class="twab'+(sol?" ok":"")+'" data-act="rozw" data-id="'+o.id+'">'+IC.ok+(sol?"Cofnij rozwiązanie":"To rozwiązanie")+'</button>':'')+
-      dd((canEdit(o)?'<button type="button" data-act="edo" data-id="'+o.id+'">'+IC.ed+'Edytuj</button><button type="button" data-act="delo" data-id="'+o.id+'">'+IC.del+'Usuń</button>':'')+
+      dd((pjMod&&o.typ!=="wydanie"?(o.typ!=="blad"?'<button type="button" data-act="pjbl" data-s="otwarty" data-id="'+o.id+'">🐞 Oznacz jako błąd</button>':
+        (o.stan!=="naprawiony"?'<button type="button" data-act="pjbl" data-s="naprawiony" data-id="'+o.id+'">✅ Naprawione w…</button>':'')+(o.stan!=="nieodtw"?'<button type="button" data-act="pjbl" data-s="nieodtw" data-id="'+o.id+'">🔁 Nie da się odtworzyć</button>':'')+
+        (o.stan!=="otwarty"?'<button type="button" data-act="pjbl" data-s="otwarty" data-id="'+o.id+'">↩ Otwórz ponownie</button>':'')+'<button type="button" data-act="pjbl" data-s="" data-id="'+o.id+'">✕ To nie błąd</button>'):'')+
+        (canEdit(o)?'<button type="button" data-act="edo" data-id="'+o.id+'">'+IC.ed+'Edytuj</button><button type="button" data-act="delo" data-id="'+o.id+'">'+IC.del+'Usuń</button>':pjMod?'<button type="button" data-act="delo" data-id="'+o.id+'">'+IC.del+'Usuń (Twój temat)</button>':'')+
       (u&&o.user_id!==u.id?'<button type="button" data-act="zglos" data-o="o" data-id="'+o.id+'">'+IC.flag+'Zgłoś</button>':''))+
       '</div><div id="rf-'+o.id+'"></div></div></div>'+(kids[o.id]||[]).map(function(k){return one(k,true)}).join("")}
   var g=w.gra?gra(w.gra):null;
-  t.innerHTML=(w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
+  t.innerHTML=(pj&&w.gra?pjCard(w):w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+tx(lkTekst(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
+    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+fmt(lkTekst(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
     '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+serBtn("w",w,S.mojeS["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
     (canEdit(w)?'<button type="button" class="twab" data-act="edw">'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
@@ -743,8 +807,8 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
     (u&&!mineW?'<button type="button" data-act="zglos" data-o="w" data-id="'+w.id+'">'+IC.flag+'Zgłoś</button>':''))+'</div></div></article>'+
     '<div id="twrf0" class="twrf twbox twrfx"></div>'+   // (2.12) pole odpowiedzi jak na X: od razu pod wpisem, nad odpowiedziami
     (solO?'<div class="twbox twsolbox" id="rozwiazanie"><div class="twsolh">'+IC.ok+'Rozwiązanie · ta odpowiedź pomogła</div>'+one(solO,false)+'</div>':'')+
-    '<div class="twbox twans" id="odpowiedzi"><h3>Odpowiedzi ('+S.odp.length+')</h3>'+(mineW&&!w.rozwiazanie_id&&S.odp.length&&w.rodzaj==="pomoc"?'<p style="margin:6px 0 0">Któraś odpowiedź pomogła? Kliknij przy niej <b style="color:var(--ok)">✓ To rozwiązanie</b> – inni od razu ją zobaczą.</p>':'')+
-    top.map(function(o){return one(o,false)}).join("")+'</div>';
+    '<div class="twbox twans" id="odpowiedzi"><h3>Odpowiedzi ('+S.odp.length+')</h3>'+(pj?pjChips():'')+(mineW&&!w.rozwiazanie_id&&S.odp.length&&w.rodzaj==="pomoc"?'<p style="margin:6px 0 0">Któraś odpowiedź pomogła? Kliknij przy niej <b style="color:var(--ok)">✓ To rozwiązanie</b> – inni od razu ją zobaczą.</p>':'')+
+    topW.map(function(o){return one(o,false)}).join("")+(pj&&S.pjf&&!topW.length?'<p class="pjnic">Nic tu jeszcze nie ma.</p>':'')+'</div>';
   replyForm($("twrf0"),null);
   var h=location.hash.match(/^#odp-(\d+)$/);if(h){var el=$("odp-"+h[1]);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}}else if(location.hash==="#odpowiedzi"){var o=$("odpowiedzi");if(o)o.scrollIntoView()}}
 function replyForm(box,parent){if(!box)return;var u=me();
@@ -764,7 +828,8 @@ function replyFormX(box,parent){var u=me(),w=S.wpis||{};
     '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><div class="twimgin twrfi"></div></div>'+
     (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
     '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')+
-      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button></span>'+
+      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+fmtBar()+'</span>'+
+    (!parent&&w.rodzaj==="projekt"&&w.user_id!==u.id?'<button type="button" class="twsmall twbug" data-act="bugtg" aria-pressed="false" title="Zaznacz, jeśli zgłaszasz błąd w spolszczeniu – autor oznaczy go jako naprawiony">🐞 Zgłaszam błąd</button>':'')+
     (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
     '<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'"'+dis+'>Odpowiedz</button></div></div>';
   var ta=box.querySelector("textarea"),bt=box.querySelectorAll('[data-act="wyslij"]');
@@ -802,7 +867,8 @@ function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),t
   btn.disabled=true;btn.textContent="Wysyłam…";
   // najpierw zdjęcia (funkcja „tawerna-zdjecie” → R2), potem odpowiedź z ich adresami
   im.reduce(function(pr,x,i){return pr.then(function(){if(x.url)return;btn.textContent="Wgrywam zdjęcie "+(i+1)+"/"+im.length+"…";return imgUpload(x).then(function(url){x.url=url})})},Promise.resolve()).then(function(){btn.textContent="Wysyłam…";
-  return sb.from("tawerna_odp").insert({wpis_id:S.wid,parent_id:p,tresc:v,zdjecia:im.map(function(x){return x.url})}).select().single()}).then(function(r){if(r.error)throw r.error;
+  var row={wpis_id:S.wid,parent_id:p,tresc:v,zdjecia:im.map(function(x){return x.url})};if(box.querySelector(".twbug.on"))row.typ="blad";   // (15.12) zgłoszenie błędu w temacie projektu
+  return sb.from("tawerna_odp").insert(row).select().single()}).then(function(r){if(r.error)throw r.error;
     store("tw.r."+u.id+"."+S.wid+"."+(p||0),null);S.odp.push(r.data);S.wpis.odpowiedzi=S.odp.length;var sw=S.wpis;pmWpis(sw.id,function(x){x.odpowiedzi=sw.odpowiedzi;return x});lvLoad([u.id]).then(function(){drawThread();var el=$("odp-"+r.data.id);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("hl")}})
   }).catch(function(x){btn.disabled=false;btn.textContent="Odpowiedz";
     // (2.12) odpowiedź, na którą odpowiadasz, została w międzyczasie usunięta (np. autor ją poprawił, usuwając i pisząc od nowa):
@@ -853,8 +919,8 @@ function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=
 function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id});if(!x)return;var el=document.querySelector('[data-tx="'+(kind==="w"?"w":"o"+id)+'"]');if(!el)return;
   var h=kind==="w"?document.querySelector('[data-tx="t"]'):null;
   // (5.12) przy edycji wpisu (z tytułem) można też zmienić rodzaj – np. Dyskusja → Zapowiedzi
-  var rzr=h?'<div class="twrow twedrz" role="radiogroup" aria-label="Rodzaj wpisu" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">'+Object.keys(RZ).map(function(k){return '<button type="button" class="twrb r-'+k+(x.rodzaj===k?" on":"")+'" role="radio" aria-checked="'+(x.rodzaj===k)+'" data-edrz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'';
-  el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+'<textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><p class="twerr" hidden></p><div class="twrow" style="justify-content:flex-end;margin-top:8px"><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
+  var rzr=h&&!(x.rodzaj==="projekt"&&!isMod())?'<div class="twrow twedrz" role="radiogroup" aria-label="Rodzaj wpisu" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">'+rzKeys(true).map(function(k){return '<button type="button" class="twrb r-'+k+(x.rodzaj===k?" on":"")+'" role="radio" aria-checked="'+(x.rodzaj===k)+'" data-edrz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'';
+  el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+'<div class="twfmtw">'+fmtBar()+'</div><textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><p class="twerr" hidden></p><div class="twrow" style="justify-content:flex-end;margin-top:8px"><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
   el.style.whiteSpace="normal";if(h)h.style.display="none";
   el.onclick=function(ev){var r=ev.target.closest&&ev.target.closest("[data-edrz]");if(!r)return;el.querySelectorAll("[data-edrz]").forEach(function(q){var on=q===r;q.classList.toggle("on",on);q.setAttribute("aria-checked",on)})};
   el.querySelector("textarea").focus()}
@@ -898,7 +964,7 @@ function kopiuj(u){var full=location.origin+u;function ok(){toast("Skopiowano li
 // ---------- nawigacja bez przeładowania ----------
 function go(url,push){if(push)history.pushState({tw:1},"",url);readUrl();route(true)}
 function route(scroll){shell();var szi=$("twsz");if(szi&&document.activeElement!==szi){szi.value=S.view==="feed"&&S.tryb==="szukaj"?S.q||"":"";var szx=szi.parentNode.querySelector(".twszx");if(szx)szx.hidden=!szi.value}if(S.view==="watek"){if(scroll)window.scrollTo(0,0);renderThread()}   /* (2.12) najpierw na górę, potem wątek – z pamięci rysuje się od razu i sam przewija do #odp-… z powiadomienia */else{document.title=(S.gra?graNazwa(S.gra)+" – ":"")+"Tawerna – GryPoPolsku.pl";renderFeed();if(scroll){var c=$("tw");if(c&&window.pageYOffset>c.offsetTop)window.scrollTo(0,Math.max(0,c.offsetTop-12))}}var f=$("twfab");if(f)f.style.display=S.view==="feed"?"":"none"}
-function navTo(spec){S.ptab="w";if(spec.indexOf("p:")===0){S.tryb="osoba";S.prof=spec.slice(2);S.rodzaj="";S.gra=""}else if(spec===""){S.rodzaj="";S.gra="";S.tryb=""}else if(TRYB[spec]){S.tryb=spec;S.rodzaj="";S.gra=""}else if(spec.indexOf("r:")===0){S.rodzaj=spec.slice(2);S.tryb=""}else if(spec.indexOf("g:")===0){S.gra=spec.slice(2);S.tryb="";S.rodzaj=""}
+function navTo(spec){S.ptab="w";if(spec==="pj"){S.rodzaj="projekt";S.gra="";S.tryb=""}else if(spec.indexOf("p:")===0){S.tryb="osoba";S.prof=spec.slice(2);S.rodzaj="";S.gra=""}else if(spec===""){S.rodzaj="";S.gra="";S.tryb=""}else if(TRYB[spec]){S.tryb=spec;S.rodzaj="";S.gra=""}else if(spec.indexOf("r:")===0){S.rodzaj=spec.slice(2);S.tryb=""}else if(spec.indexOf("g:")===0){S.gra=spec.slice(2);S.tryb="";S.rodzaj=""}
   S.view="feed";S.comp=false;history.pushState({tw:1},"",feedUrl());route(true)}
 
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("tw"))return;
@@ -918,6 +984,8 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   var rz=t.closest("[data-rz]");if(rz){S.rz=rz.getAttribute("data-rz");S.rzSet=true;document.querySelectorAll("[data-rz]").forEach(function(b){var on=b===rz;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});var d=store(dKey())||{};d.rz=S.rz;store(dKey(),d);var rb=document.querySelector(".twrzb");if(rb){rb.className="twic twrzb r-"+S.rz;rb.querySelector("span").textContent=RZ[S.rz]}return}
   var gko=t.closest("[data-gko]");if(gko){var kk=gko.getAttribute("data-gko");if(ME.obs.indexOf(kk)<0)toggleObs(kk);else toast(jestDz(kk)?"Już obserwujesz ten dział.":"Już obserwujesz tę grę.");return}
   var gk=t.closest("[data-gk]");if(gk){S.graSel=gk.getAttribute("data-gk");var t0=$("twt"),b0=$("twb"),y0=$("twy");var d2={t:t0.value,b:b0.value,y:y0?y0.value:"",rz:S.rz};store(dKey(),d2);renderComp();simSoon();return}
+  var fb=t.closest("[data-fmt]");if(fb&&fb.closest("#tw")){e.preventDefault();fmtDo(fb);return}   // (15.12) formatowanie
+  var pjf=t.closest("[data-pjf]");if(pjf&&S.view==="watek"){var nf=pjf.getAttribute("data-pjf");S.pjf=S.pjf===nf?"":nf;drawThread();var oa=$("odpowiedzi");if(oa&&pjf.closest(".pjc"))oa.scrollIntoView({behavior:"smooth",block:"start"});return}
   var a=t.closest("[data-act]");
   if(!t.closest(".twddm")&&!(a&&a.getAttribute("data-act")==="dd"))ddClose(null);
   if(a&&a.closest(".twddm"))ddClose(null);
@@ -947,7 +1015,9 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
       case "rozw":setSol(id);return;case "pin":pin(+(a.getAttribute("data-p")||0));return;
       case "edw":editInline("w",S.wpis.id);return;case "edo":editInline("o",id);return;case "edx":drawThread();return;case "edsave":editSave(a);return;
       case "delw":delOne("w",S.wpis.id);return;case "delo":delOne("o",id);return;
-      case "zglos":zglos(a.getAttribute("data-o"),id);return}}
+      case "zglos":zglos(a.getAttribute("data-o"),id);return;
+      case "pjbl":pjBlad(a);return;
+      case "bugtg":var on=!a.classList.contains("on");a.classList.toggle("on",on);a.setAttribute("aria-pressed",String(on));return}}
   var card=t.closest(".twp.kl");if(card&&!t.closest("a,button,input,textarea")){e.preventDefault();S.cameFromFeed=true;go(card.getAttribute("data-href"),true);return}
   var lk=t.closest("a[href^='/tawerna/']");if(lk&&lk.closest("#tw")&&!lk.target){var h=lk.getAttribute("href");if(/^\/tawerna\/\d+/.test(h)){e.preventDefault();S.cameFromFeed=S.view==="feed";go(h,true)}}
 });

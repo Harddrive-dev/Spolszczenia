@@ -1789,12 +1789,15 @@ function fLinkOwner(u){u=String(u||"").trim().replace(/\/+$/,"");if(!/^https?:\/
   for(var i=0;i<(items||[]).length;i++){var g=items[i];if(n(g.link)===u)return {g:g,a:g.author};if(n(g.dub)===u)return {g:g,a:g.dubAuthor||"dubbing"};var sp=g.spolszczenia||[];for(var j=0;j<sp.length;j++)if(n(sp[j].link)===u)return {g:g,a:sp[j].author}}return null}
 // (15.12, prośba właściciela) DEV dodaje spolszczenie SWOJEJ grupy od razu, bez akceptacji (baza sprawdza grupę – wyzwalacz opiekun_zakres); inne idą do Zgłoszeń jak u wszystkich
 function fDevOd(){var a=String(($("f_author")||{}).value||"").toLowerCase();return isDev()&&myGrp.some(function(x){return x&&a.indexOf(String(x).toLowerCase())>-1})}
-function fDevUI(){var au=$("f_author");if(!au)return;var dh=$("f_devh");
-  if(!isDev()||!myGrp.length){if(dh)dh.remove();$("send").textContent="Wyślij zgłoszenie";return}
-  if(!au.value&&!au.dataset.dv&&myGrp.length===1){au.value=myGrp[0];au.dataset.dv="1"}
-  if(!dh){au.closest("label").insertAdjacentHTML("afterend",'<p class="msg" id="f_devh" style="grid-column:1/-1;margin:0"></p>');dh=$("f_devh")}
-  var od=fDevOd();dh.className="msg"+(od?" ok":"");dh.innerHTML=od?'<i class=ik-shield></i> Jako DEV grupy <b>'+esc(myGrp.join(", "))+'</b> dodajesz to spolszczenie od razu – pojawi się na stronie bez czekania na akceptację.':'Spolszczenia Twojej grupy (<b>'+esc(myGrp.join(", "))+'</b>) dodajesz od razu. Z innym autorem zgłoszenie trafi do sprawdzenia.';
-  $("send").textContent=od?"Dodaj do katalogu":"Wyślij zgłoszenie"}
+function fDevUI(){var au=$("f_author");if(!au)return;var dh=$("f_devh"),ds=$("f_devgr");
+  if(!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";return}
+  // (15.12, prośba właściciela) DEV: autor = jego grupa, bez możliwości wpisania innego (kilka grup → wybór z listy)
+  au.dataset.dv="1";au.readOnly=true;au.style.cursor="not-allowed";au.style.opacity=".8";if(myGrp.indexOf(au.value)<0)au.value=myGrp[0];
+  if(myGrp.length>1){au.style.display="none";if(!ds){au.insertAdjacentHTML("afterend",'<select id="f_devgr">'+myGrp.map(function(x){return '<option>'+esc(x)+'</option>'}).join("")+'</select>');ds=$("f_devgr");ds.addEventListener("change",function(){au.value=ds.value;fSave()})}ds.value=au.value}
+  else{au.style.display="";au.title="Jako DEV dodajesz spolszczenia swojej grupy"}
+  if(!dh){au.closest("label").insertAdjacentHTML("afterend",'<p class="msg ok" id="f_devh" style="grid-column:1/-1;margin:0"></p>');dh=$("f_devh")}
+  dh.innerHTML='<i class=ik-shield></i> Jako DEV grupy <b>'+esc(myGrp.join(", "))+'</b> dodajesz spolszczenie od razu – pojawi się na stronie bez czekania na akceptację.';
+  $("send").textContent="Dodaj do katalogu"}
 function fUI(){fDevUI();var st=$("f_status").value;$("f_progl").style.display=isProgSt(st)?"":"none";$("f_preml").style.display=st==="Premiera"?"":"none";$("f_verl").style.display=(wymagaProc(st)||st==="Premiera")?"none":"";
   $("f_linkt").textContent=isDubT($("f_type").value)?"Link do dubbingu":"Link do spolszczenia lub artykułu";
   if($("f_lore").value||$("f_gr").value){$("f_lekw").style.display="";$("f_lekb").style.display="none"}
@@ -1839,7 +1842,7 @@ $("send").onclick=async function(){
   $("send").disabled=true;var r=await submitReport("new",data.game,data,note,devOd?"done":null);$("send").disabled=false;
   if(r.ok&&devOd){odswiezStrone();loadCatalog();$("fmsg").innerHTML='Dodano! Spolszczenie jest już w katalogu. <a href="/gra/'+esc(gk)+'/">Zobacz stronę gry ↗</a> (pełna strona przebuduje się sama w kilka minut).';$("fmsg").className="msg ok"}
   else if(r.ok)say("Dziękujemy! Zgłoszenie trafiło do moderacji.");
-  if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem"].forEach(function(i){$(i).value=""});delete $("f_author").dataset.dv;$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
+  if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
 };
 ["q","fp","fg","ft","fs","fz","sort"].forEach(function(i){$(i).addEventListener("input",function(){page=1;render()})});
 $("ps").value=String(PS);

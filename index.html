@@ -4615,9 +4615,13 @@ function renderAdd(first){
   $("form").style.display=(asMod||wait)?"none":"";
   if(!asMod&&!wait){$("f_login").style.display=me()?"none":"";if(!$("f_game").value)fLoad();else fUI()}
   if(wait){$("modadd").style.display="";$("modadd").innerHTML='<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';modAddOn=false}
-  if(first||wait)renderAdd.focus=1;
+  if((first||wait)&&!renderAdd.bezFocus)renderAdd.focus=1;
   if(renderAdd.focus&&!wait){renderAdd.focus=0;setTimeout(function(){var g=$(asMod?"a_game":"f_game");if(g&&!/Mobi|Android/i.test(navigator.userAgent))g.focus({preventScroll:window.scrollY>0})},50)}}
+// (15.12 wieczorem, nagranie właściciela) po F5 / wejściu z linku pole „Gra” NIE dostaje kursora – pomarańczowa ramka znikała przy przeładowaniu
+// i wskakiwała 50 ms później (mignięcie); kursor tylko przy przejściu do formularza w obrębie strony (klik w „Dodaj spolszczenie”)
+var RT0=false;
 function showAdd(){
+  renderAdd.bezFocus=RT0;
   enterView("add","Dodaj spolszczenie – GryPoPolsku.pl");
   renderAdd(true)}
 function showHome(){
@@ -4748,7 +4752,7 @@ document.addEventListener("click",async function(ev){
 async function loadLeader(){try{var r=await sb.rpc("vote_counts",{w:0});var nl=(!r.error&&r.data)?r.data.slice(0,3).map(function(x){return{k:x.game_key,v:+x.votes}}):leadRows;if(!r.error)weekC({lead:nl});var zm=JSON.stringify(nl)!==JSON.stringify(leadRows)||!leadReady;leadRows=nl;leadReady=true;if(zm)renderLeader()}catch(e){leadReady=true;renderLeader()}}
 if(CM){loadLeader();setTimeout(function(){leadReady=true;markWeek();renderLeader()},3000);sb.rpc("vote_counts",{w:-1}).then(function(r){if(!r.error&&r.data&&r.data.length){var nk=r.data[0].game_key;weekC({win:nk});if(nk!==winnerKey){winnerKey=nk;if(weekReady&&items.length)renderHome()}}markWeek()}).catch(function(){markWeek()})}
 // ====== KONIEC KOMENTARZY ======
-if(location.hash.indexOf(VHASH)===0||(location.hash===AHASH||location.hash===AHASH+"/dev")||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===NZHASH||location.hash===STATHASH||location.hash===OLD_STATHASH||location.hash.indexOf("#/profil")===0)route();
+if(location.hash.indexOf(VHASH)===0||(location.hash===AHASH||location.hash===AHASH+"/dev")||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===NZHASH||location.hash===STATHASH||location.hash===OLD_STATHASH||location.hash.indexOf("#/profil")===0){RT0=true;try{route()}finally{RT0=false}}
 
 var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie

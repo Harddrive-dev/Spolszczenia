@@ -26605,7 +26605,7 @@
     "prog": 100,
     "ver": "1",
     "author": "marko22",
-    "link": "https://www.nexusmods.com/powertothepeople/mods/1",
+    "link": "https://marko22.pl/pobieranie",
     "genre": "Strategia",
     "dodano": "2026-11-10",
     "img": "https://cdn.grypopolsku.pl/okladki/power-to-the-people-e1c3f83e.webp",
@@ -26617,7 +26617,11 @@
         "t": "GitHub",
         "u": "https://github.com/mariuszm22/Power-to-the-People-Spolszczenie-PL"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-15"
+    }
   },
   {
     "game": "Idol of Fear",
@@ -27285,7 +27289,7 @@
     "prog": 100,
     "ver": "1",
     "author": "marko22",
-    "link": "https://www.nexusmods.com/tropico6/mods/13",
+    "link": "https://marko22.pl/pobieranie",
     "genre": "Strategia",
     "dodano": "2026-11-07",
     "img": "https://cdn.grypopolsku.pl/okladki/tropico-6-6a169e74.webp",
@@ -27297,7 +27301,11 @@
         "t": "GitHub",
         "u": "https://github.com/mariuszm22/Tropico6-Spolszczenie-PL"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-15"
+    }
   },
   {
     "game": "HighFleet",
@@ -27536,13 +27544,17 @@
     "prog": 100,
     "ver": "1",
     "author": "marko22",
-    "link": "https://www.nexusmods.com/routine/mods/17",
+    "link": "https://marko22.pl/pobieranie",
     "genre": "Przygodowa",
     "dodano": "2026-11-07",
     "img": "https://cdn.grypopolsku.pl/okladki/routine-a40b70b3.webp",
     "opis": "ROUTINE to horror science fiction z perspektywy pierwszej osoby, stworzony przez brytyjskie studio Lunar Software i wydany przez Raw Fury. Gra ukazała się 4 grudnia 2025 roku na PC, Xboksa One i Xboksa Series X|S. To produkcja z bardzo długą historią: zapowiedziano ją już w 2012 roku, dwa lata przed premierą Alien: Isolation, z którym łączy ją wiele wspólnego. Grę zrobił mały, trzyosobowy zespół.",
     "steam": 606160,
-    "upd": "2026-11-07"
+    "upd": "2026-11-07",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-15"
+    }
   },
   {
     "game": "Battle Brothers",

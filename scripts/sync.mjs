@@ -79,6 +79,8 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
    if(f==="linki"){let a=[];try{a=JSON.parse(v||"[]")}catch{a=[]}const lk=[];for(const x of Array.isArray(a)?a:[]){const t=String(x&&x.t||"").trim().slice(0,60),u=String(x&&x.u||"").trim().slice(0,500);if(t&&/^https:\/\/\S+$/i.test(u)&&lk.length<10)lk.push({t,u})}if(lk.length)g.linki=lk;else delete g.linki;continue} // linki do autorów / forów
    if(f==="okladkaPasek"){if(v==="1")g.okladkaPasek=1;else delete g.okladkaPasek;continue} // okładka ma już pasek platformy – strona nie dokłada drugiego
    if(f==="spolszczenia"){let a=null;try{a=spNorm(JSON.parse(v||"[]"))}catch{continue}for(const s of a){const o=(g.spolszczenia||[]).find(x=>x.id===s.id);if(o&&spUpd(o,s))s.upd=day}if(a.length)g.spolszczenia=a;else delete g.spolszczenia;continue}
+   if(f==="zmiany"){if(v)g.zmiany=v.slice(0,800);else delete g.zmiany;continue} // (15.12) „Co nowego” z „Nowego wydania” (Panel twórcy) – strona gry pokazuje przy wersji zmianyV
+   if(f==="zmianyV"){if(v)g.zmianyV=v.slice(0,30);else delete g.zmianyV;continue}
    if(!["game","platform","genre","type","status","prog","ver","author","link","img","opis","upd","premiera","pl","lore","gamereader","yt","ytt","dub","dubAuthor","dubStatus"].includes(f))continue;
    if(f==="status"){if(v){const nowy=v==="W toku"?"Beta":v;const byl=String(c.from||"").trim()||g.status||"";if(nowy==="Gotowe"&&byl&&byl!=="Gotowe")g.ukonczono=day;else if(nowy!=="Gotowe")delete g.ukonczono;g.status=nowy}continue} // ukonczono = dzień przejścia na „Gotowe” (plakietka „Ukończone” w Nowościach)
    if(f==="yt"){if(YT(v))g.yt=v;else if(!v)delete g.yt;continue}

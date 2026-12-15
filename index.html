@@ -1976,8 +1976,11 @@ async function loadRole(){
   // (5.12) rola, platformy opiekuna i grupy DEV-a od razu z pamięci („ja.c”) – przyciski edycji/moderacji są od pierwszego rysowania, baza sprawdza w tle
   if(!roleLoaded){try{var jc=JSON.parse(localStorage.getItem("ja.c")||"null");if(jc&&jc.id===me().id&&("r" in jc)){myRole=jc.r||null;myPlat=Array.isArray(jc.p)?jc.p:[];myGrp=Array.isArray(jc.g)?jc.g:[];myPliki=!!jc.f;roleLoaded=true;roleUI()}}catch(e0){}}
   var przed=roleLoaded?JSON.stringify([myRole,myPlat,myGrp,myPliki]):null;
-  try{var r=await sb.rpc("my_role");if(r.error)throw r.error;myRole=r.data||null;myPlat=[];
-    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];myPliki=myRole==="admin";if(myRole==="dev"){var rg2=await Promise.all([sb.rpc("my_groups"),sb.rpc("my_pliki")]),rg=rg2[0];myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[];myPliki=rg2[1].data===true}roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole,p:myPlat,g:myGrp,f:myPliki?1:0}))}catch(e3){}}catch(e){if(przed===null)roleLoaded=false} // błąd bazy: zostaje rola z pamięci
+  // (15.12) błąd przy grupach / platformach (np. przerwane zapytanie po powrocie do karty) ≠ „brak grupy” – rzucamy błąd, zostaje rola z pamięci (zasada 7)
+  try{var r=await sb.rpc("my_role");if(r.error)throw r.error;var nRole=r.data||null,nPlat=[],nGrp=[],nPl=nRole==="admin";
+    if(nRole==="opiekun"){var rp=await sb.rpc("my_platforms");if(rp.error||!Array.isArray(rp.data))throw rp.error||new Error("my_platforms");nPlat=rp.data}
+    if(nRole==="dev"){var rg2=await Promise.all([sb.rpc("my_groups"),sb.rpc("my_pliki")]),rg=rg2[0];if(rg.error||!Array.isArray(rg.data)||rg2[1].error)throw rg.error||rg2[1].error||new Error("my_groups");nGrp=rg.data;nPl=rg2[1].data===true}
+    myRole=nRole;myPlat=nPlat;myGrp=nGrp;myPliki=nPl;roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole,p:myPlat,g:myGrp,f:myPliki?1:0}))}catch(e3){}}catch(e){if(przed===null)roleLoaded=false} // błąd bazy: zostaje rola z pamięci
   if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp,myPliki])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
   roleUI()}
 function roleUI(){

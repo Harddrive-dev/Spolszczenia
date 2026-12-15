@@ -1366,6 +1366,17 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
     <label>🎙 Link do lektora w LoreSpeak<input id="f_lore" type="url" maxlength="400" placeholder="https://…"></label>
     <label>🎙 Link do lektora w GameReader 2.0<input id="f_gr" type="url" maxlength="400" placeholder="https://…"></label>
   </div>
+  <div id="f_devx" style="display:none;margin-top:10px">
+    <button class="fmore" type="button" id="f_gryb" aria-expanded="false">＋ Opis gry, okładka i numer Steam – opcjonalnie</button>
+    <div id="f_gryw" style="display:none;margin-top:10px">
+      <label>Opis gry<textarea id="f_opis" rows="3" maxlength="1500" placeholder="Krótko: o czym jest gra (2–3 zdania)"></textarea></label>
+      <div class="fg2" style="margin-top:10px">
+        <label>Adres okładki (https://…)<input id="f_img" maxlength="500" placeholder="https://cdn2.steamgriddb.com/…"></label>
+        <label>Numer Steam albo link do sklepu Steam<input id="f_steam" maxlength="300" autocomplete="off" placeholder="np. 1030840"></label>
+      </div>
+      <small class="cvmuted" style="display:block;margin-top:6px;line-height:1.4">Okładkę weź z <a href="https://www.steamgriddb.com" target="_blank" rel="noopener">steamgriddb.com</a> (zakładka „Grids”, prawy przycisk → „Kopiuj adres obrazu”). Możesz to też uzupełnić później w „Edytuj wpis”.</small>
+    </div>
+  </div>
   <label class="fnote">Uwagi dla moderatora (opcjonalnie)<textarea id="f_note" rows="2" maxlength="400" placeholder="np. skąd wiesz o spolszczeniu, co zawiera"></textarea></label>
   <datalist id="plist"><option>PC</option><option>NES / Famicom</option><option>Nintendo SNES</option><option>Nintendo 64</option><option>Nintendo NDS</option><option>Nintendo 3DS</option><option>Nintendo Switch</option><option>Nintendo Wii</option><option>Game Boy Advance</option><option>Game Boy / GBC</option><option>Sony PSX</option><option>Sony PS2</option><option>Sony PS3</option><option>Sony PSP</option><option>Xbox</option><option>Dreamcast</option><option>Sega Mega Drive</option><option>Amiga</option></datalist>
   <p class="btns" style="justify-content:flex-start;margin-top:14px"><button class="btn on fsend" id="send">Wyślij zgłoszenie</button></p>
@@ -1782,7 +1793,7 @@ var GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","S
 function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(location.hash==="#katalog"||location.hash==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
 function say(t,err){$("fmsg").textContent=t;$("fmsg").className="msg"+(err?" err":"")}
 $("openForm").onclick=function(){$("fmsg").textContent="";openAddView()};
-var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note"];
+var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note","f_opis","f_img","f_steam"];
 function fSave(){try{var o={};FIDS.forEach(function(i){o[i]=$(i).value});localStorage.setItem(FDRAFT,JSON.stringify(o))}catch(e){}}
 function fLoad(){try{var o=JSON.parse(localStorage.getItem(FDRAFT)||"null");if(o)FIDS.forEach(function(i){if(o[i]!=null&&$(i))$(i).value=o[i]})}catch(e){}if(!$("f_platform").value)$("f_platform").value="PC";fUI()}
 function fPl(n){return n===1?"1 spolszczenie":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?n+" spolszczenia":n+" spolszczeń"}
@@ -1796,14 +1807,14 @@ function fLinkOwner(u){u=String(u||"").trim().replace(/\/+$/,"");if(!/^https?:\/
 var FDEV=false;
 function fDevOd(){var a=String(($("f_author")||{}).value||"").toLowerCase();return FDEV&&isDev()&&myGrp.some(function(x){return x&&a.indexOf(String(x).toLowerCase())>-1})}
 function fDevUI(){var au=$("f_author");if(!au)return;var dh=$("f_devh"),ds=$("f_devgr");
-  if(!FDEV||!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if($("f_plup"))$("f_plup").remove();if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.";if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";var fn0=document.querySelector("#form .fnote");if(fn0)fn0.style.display="";return}
+  if(!FDEV||!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if($("f_plup"))$("f_plup").remove();if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.";if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";var fn0=document.querySelector("#form .fnote");if(fn0)fn0.style.display="";if($("f_devx"))$("f_devx").style.display="none";return}
   // (15.12, prośba właściciela) DEV: autor = jego grupa, bez możliwości wpisania innego (kilka grup → wybór z listy)
   au.dataset.dv="1";au.readOnly=true;au.style.cursor="not-allowed";au.style.opacity=".8";if(myGrp.indexOf(au.value)<0)au.value=myGrp[0];
   if(myGrp.length>1){au.style.display="none";if(!ds){au.insertAdjacentHTML("afterend",'<select id="f_devgr">'+myGrp.map(function(x){return '<option>'+esc(x)+'</option>'}).join("")+'</select>');ds=$("f_devgr");ds.addEventListener("change",function(){au.value=ds.value;fSave()})}ds.value=au.value}
   else{au.style.display="";au.title="Jako DEV dodajesz spolszczenia swojej grupy"}
   if(!dh){au.closest("label").insertAdjacentHTML("afterend",'<p class="msg ok" id="f_devh" style="grid-column:1/-1;margin:0"></p>');dh=$("f_devh")}
   dh.innerHTML='<i class=ik-shield></i> Jako DEV grupy <b>'+esc(myGrp.join(", "))+'</b> dodajesz spolszczenie od razu – pojawi się na stronie bez czekania na akceptację.';
-  $("send").textContent="Dodaj do katalogu";var fn1=document.querySelector("#form .fnote");if(fn1)fn1.style.display="none";if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Jako DEV dodajesz od razu – bez czekania na moderatora.";
+  $("send").textContent="Dodaj do katalogu";var fn1=document.querySelector("#form .fnote");if(fn1)fn1.style.display="none";$("f_devx").style.display="";if($("f_opis").value||$("f_img").value||$("f_steam").value){$("f_gryw").style.display="";$("f_gryb").style.display="none"}if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Jako DEV dodajesz od razu – bez czekania na moderatora.";
   // (15.12, prośba właściciela) wgrywanie pliku na nasz serwer także przy dodawaniu nowego spolszczenia (DEV z uprawnieniem „Pliki”)
   var pu=$("f_plup");if(myPliki&&!pu){var fl=$("f_link").closest("label");fl.parentElement.insertAdjacentHTML("afterend",'<div class="plup" id="f_plup" style="margin:10px 0 4px"><label class="plchk" style="display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--text)"><input type="checkbox" id="f_plok" style="width:auto;margin:0;flex:none"> Mam prawo udostępnić ten plik</label><p class="btns" style="justify-content:flex-start;margin:6px 0"><button class="btn" type="button" id="f_plbtn"><i class=ik-folder></i> Wgraj plik na serwer GryPoPolsku</button></p><input type="file" id="f_plfile" style="display:none"><div class="plbar" id="f_plbar" hidden><i></i></div><small class="cvmuted" id="f_plmsg">Zamiast linku możesz wgrać plik: trafi na cdn.grypopolsku.pl (stały link), a link wpisze się sam i plik od razu sprawdzi antywirus. Pliki: .zip, .rar, .7z, .exe, .xdelta, .ppf, .ips, .bps, .apk, .pak.</small></div>')}
   else if(!myPliki&&pu)pu.remove()}
@@ -1827,6 +1838,7 @@ $("f_game").addEventListener("keydown",function(e){var bs=$("f_sugg").querySelec
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();fSugIdx=(fSugIdx+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach(function(b,i){b.classList.toggle("on",i===fSugIdx)})}
   else if(e.key==="Enter"&&fSugIdx>-1){e.preventDefault();fPick(bs[fSugIdx])}else if(e.key==="Escape"){$("f_sugg").style.display="none"}});
 FIDS.forEach(function(i){var el=$(i);if(!el)return;el.addEventListener("input",function(){fUI();fSave()});el.addEventListener("change",function(){fUI();fSave()})});
+$("f_gryb").onclick=function(){$("f_gryw").style.display="";this.style.display="none";this.setAttribute("aria-expanded","true");$("f_opis").focus()};
 $("f_lekb").onclick=function(){$("f_lekw").style.display="";this.style.display="none";this.setAttribute("aria-expanded","true");$("f_lore").focus()};
 $("f_loginb").onclick=function(){fSave();openModal(loginHtml())};
 async function submitReport(kind,game,data,note,status){
@@ -1848,10 +1860,13 @@ $("send").onclick=async function(){
   if(v("f_lore"))data.lore=v("f_lore");if(v("f_gr"))data.gamereader=v("f_gr");
   var note=v("f_note");if(data.premiera&&fFind(data.game))note=(note?note+"\n":"")+"Data premiery: "+data.premiera;
   var devOd=fDevOd(),gk=fFind(data.game);gk=gk?keyOf(gk):slug(data.game);
+  // (15.12 wieczorem, prośba właściciela) DEV z Panelu twórcy: opcjonalnie opis, okładka i numer Steam (u zwykłych zgłoszeń tych pól nie ma)
+  if(devOd){if(v("f_opis"))data.opis=v("f_opis").slice(0,1500);if(v("f_img")){if(!/^https:\/\//i.test(v("f_img")))return say("Adres okładki musi zaczynać się od https://",1);data.img=v("f_img")}
+    var fst=steamParse(v("f_steam"));if(fst===null)return say("Numer Steam: wpisz sam numer albo link do gry w sklepie Steam (store.steampowered.com/app/…).",1);if(fst.length)data.steam=fst}
   $("send").disabled=true;var r=await submitReport("new",data.game,data,note,devOd?"done":null);$("send").disabled=false;
   if(r.ok&&devOd){odswiezStrone();loadCatalog();$("fmsg").innerHTML='Dodano! Spolszczenie jest już w katalogu. <a href="/gra/'+esc(gk)+'/">Zobacz stronę gry ↗</a> (pełna strona przebuduje się sama w kilka minut).<p class="btns" style="justify-content:flex-start;margin:8px 0 0"><button class="btn on" type="button" id="f_uzup" data-g="'+esc(data.game)+'"><i class=ik-tool></i> Uzupełnij opis, okładkę i Steam ID</button></p>';$("fmsg").className="msg ok"}
   else if(r.ok)say("Dziękujemy! Zgłoszenie trafiło do moderacji.");
-  if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
+  if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem","f_opis","f_img","f_steam"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
 };
 // (15.12 wieczorem, wybór właściciela) po dodaniu przez DEV-a: „Uzupełnij opis, okładkę i Steam ID” = od razu „Edytuj wpis” tej gry
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#f_uzup");if(!b)return;var nm=b.getAttribute("data-g"),g=fFind(nm);

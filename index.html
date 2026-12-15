@@ -334,6 +334,7 @@ body:has(.overlay.open){overflow:hidden}
 .rmenu button:hover,.rmenu button:focus-visible{background:var(--line)}
 .rpf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 /* (15.12) „Edytuj wpis” w sekcjach */
+.rpf .edzab{opacity:.65;cursor:not-allowed;background:color-mix(in srgb,var(--line) 35%,transparent)}.rpf .edzab:focus{outline:none;box-shadow:none}
 .rpf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rpf>*{min-width:0}.rpf code,.rpf small{overflow-wrap:anywhere}@media (max-width:480px){.rpf{grid-template-columns:minmax(0,1fr)}}
 .rpf>.edsek{grid-column:1/-1;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
 .rpf>.edsek:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -2662,7 +2663,8 @@ function openModEdit(g){
    '<label>Podpis filmu (opcjonalnie)<input id="e_ytt" maxlength="80" value="'+v("ytt")+'"></label>'+
    '</div></details>'+
    '</div><p class="msg" id="e_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="e_go">Zapisz zmiany</button><button class="btn nob" type="button" id="e_close">Anuluj</button>'+(isAdmin()?'<button class="btn nob" type="button" id="e_del" style="margin-left:auto"><i class=ik-trash></i> Usuń z katalogu</button>':'')+'</p>');
-  if(!isMod()){var eg=$("e_game");if(eg){eg.readOnly=true;eg.title="Nazwę gry zmienia moderator"}var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator"}if(isDev()){var ea=$("e_author");if(ea){ea.readOnly=true;ea.title="Autora (grupę) zmienia moderator"}}}
+  // (15.12) pola zablokowane dla opiekuna / DEV-a widać od razu (wyszarzone, kłódka w podpowiedzi) – baza i tak odrzuci zmianę (opiekun_zakres)
+  if(!isMod()){var zab=function(el,t){if(!el)return;el.readOnly=true;el.title=t;el.classList.add("edzab");el.removeAttribute("list")};zab($("e_game"),"Nazwę gry zmienia moderator");var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator";pb.classList.add("edzab")}if(isDev())zab($("e_author"),"Autor to Twoja grupa – zmienia go tylko moderator")}
   setTimeout(function(){var f=$("e_game");if(f)f.focus();if(!steamStr(g)&&/pc/i.test(g.platform||"")&&!/emu/i.test(g.platform||""))steamFind("e")},50)}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
   if(t.id==="e_close"){closeModal();return}

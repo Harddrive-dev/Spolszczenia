@@ -753,3 +753,6 @@ button.pjp{cursor:pointer;transition:border-color .15s,transform .15s}button.pjp
   .twgh.twhg>img{width:100%}
   .twgh.twhg h2{font-size:17px}
 }
+/* (15.12) pole edycji wpisu: wysokość = cała treść (edGrow), wyraźny uchwyt do rozciągania */
+textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
+textarea.twin::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,var(--accent) 40% 50%,transparent 50% 62%,var(--accent) 62% 72%,transparent 72% 84%,var(--accent) 84%);border-radius:0 0 8px 0}

@@ -925,7 +925,9 @@ function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){retu
   el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+'<div class="twfmtw">'+fmtBar()+'</div><textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><p class="twerr" hidden></p><div class="twrow" style="justify-content:flex-end;margin-top:8px"><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
   el.style.whiteSpace="normal";if(h)h.style.display="none";
   el.onclick=function(ev){var r=ev.target.closest&&ev.target.closest("[data-edrz]");if(!r)return;el.querySelectorAll("[data-edrz]").forEach(function(q){var on=q===r;q.classList.toggle("on",on);q.setAttribute("aria-checked",on)})};
-  el.querySelector("textarea").focus()}
+  // (15.12) pole edycji od razu na całą treść (bez rozciągania), rośnie przy pisaniu; powyżej ~80% ekranu przewijane
+  var eta=el.querySelector("textarea");function edGrow(){var y=window.scrollY;eta.style.height="auto";eta.style.height=Math.min(eta.scrollHeight+2,Math.max(240,Math.round(innerHeight*.8)))+"px";if(window.scrollY!==y)window.scrollTo(0,y)}
+  eta.classList.add("twedta");eta.addEventListener("input",edGrow);edGrow();eta.focus({preventScroll:true})}
 function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-id"),el=b.closest("[data-tx]"),ta=el.querySelector("textarea"),ti=el.querySelector("input"),e=el.querySelector(".twerr");
   var upd={tresc:ta.value.trim()},rzb=el.querySelector("[data-edrz].on"),rzOld=kind==="w"&&S.wpis?S.wpis.rodzaj:null;if(rzb&&RZ[rzb.getAttribute("data-edrz")])upd.rodzaj=rzb.getAttribute("data-edrz");
   if(ti){upd.tytul=ti.value.trim();if(upd.tytul.length<3){e.textContent="Tytuł musi mieć co najmniej 3 znaki.";e.hidden=false;return}}

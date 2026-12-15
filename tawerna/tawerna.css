@@ -756,3 +756,7 @@ button.pjp{cursor:pointer;transition:border-color .15s,transform .15s}button.pjp
 /* (15.12) pole edycji wpisu: wysokość = cała treść (edGrow), wyraźny uchwyt do rozciągania */
 textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 textarea.twin::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,var(--accent) 40% 50%,transparent 50% 62%,var(--accent) 62% 72%,transparent 72% 84%,var(--accent) 84%);border-radius:0 0 8px 0}
+/* (15.12) szersza Tawerna (prośba właściciela): pasek u góry i kolumny do 1480 px, środkowa kolumna ok. 840 px zamiast 676 */
+.wrap:has(.main.tw){max-width:1480px}
+.main.tw{max-width:1448px}
+@media (min-width:1400px){.main.tw{grid-template-columns:240px minmax(0,1fr) 320px}}

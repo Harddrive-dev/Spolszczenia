@@ -760,3 +760,6 @@ textarea.twin::-webkit-resizer{background:linear-gradient(135deg,transparent 0 4
 .wrap:has(.main.tw){max-width:1480px}
 .main.tw{max-width:1448px}
 @media (min-width:1400px){.main.tw{grid-template-columns:240px minmax(0,1fr) 320px}}
+/* (15.12) „🐞 Zgłaszam błąd” zaraz za ikonkami formatowania (z lewej), nie na środku */
+.twrfx-ik:has(+.twbug){margin-right:0}
+.twrfx-ik+.twbug{margin:0 auto 0 8px}

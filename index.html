@@ -3033,13 +3033,15 @@ function steamUI(){
 /* licznik podpowiedzi „Twoje gry ze Steam” (okienko na stronie głównej; na pozostałych stronach liczy /steamtip.js): zobaczyło (raz na przeglądarkę) → kliknięć → kont; bez admina i robotów.
    (4.12: ten kawałek miał wejść 3.12, ale nie został zapisany – strona główna do 4.12 nie liczyła.) */
 function stZd(n){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||localStorage.getItem("gp.ja")==="1"||!sb)return;if(window.gpZd&&gpZd(n))return;sb.rpc("zdarzenie",{p_nazwa:n}).then(function(){},function(){})}catch(e){}}
+// (15.12 wieczorem, prośba właściciela) kliknięcie „Nowości” = kropki znikają od razu; świeżo przeczytane zostają tylko z ramką (klasa unr) do końca wizyty
+function stDot(g){return stIsUnr(g)&&!(STEAM.fresh&&STEAM.fresh.indexOf(stNewKey(g))>-1)}
 var STUNR='<span class="unrd" title="Nowość, której jeszcze nie widziałeś"></span>';
-function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ==="Aktualizacja"||(e.typ==="Nowe"&&g.ukonczono&&e.date===g.ukonczono))&&e.ver&&e.ver!=="—"?"wersja "+e.ver:"";return '<a class="ncard'+(ur?" unr":"")+'" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game)+'">'+(ur?STUNR:"")+thumb(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(e.aut?(e.type||"Napisy")+' · '+e.aut:nwMeta(g))+'</small><span class="nev"><i class="'+(e.typ==="Aktualizacja"?"u":"n")+'">'+esc(e.typ)+'</i>'+esc([v,nwDay(e.date)].filter(Boolean).join(" · "))+'</span></span></a>'}
+function steamCardHtml(g,ev){var ur=stIsUnr(g);if(ev){var e=nwEvent(g),v=(e.typ==="Aktualizacja"||(e.typ==="Nowe"&&g.ukonczono&&e.date===g.ukonczono))&&e.ver&&e.ver!=="—"?"wersja "+e.ver:"";return '<a class="ncard'+(ur?" unr":"")+'" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game)+'">'+(stDot(g)?STUNR:"")+thumb(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(e.aut?(e.type||"Napisy")+' · '+e.aut:nwMeta(g))+'</small><span class="nev"><i class="'+(e.typ==="Aktualizacja"?"u":"n")+'">'+esc(e.typ)+'</i>'+esc([v,nwDay(e.date)].filter(Boolean).join(" · "))+'</span></span></a>'}
   var t=g.pl==="of"?"Oficjalna PL":[g.type||"",g.status?stText(g):""].filter(Boolean).join(" · ");if(g.lore||g.gamereader)t+=(t?" · ":"")+"Lektor";
   // Trzecia linijka: autor spolszczenia (albo lektor przy oficjalnym PL) i autor dubbingu.
   var au=authorsOf(g),lk=[];if(g.lore)lk.push("LoreSpeak");if(g.gamereader)lk.push("GameReader");
   var a3=[au.length?"Autor: "+au.join(", "):(lk.length?"Lektor: "+lk.join(", "):""),g.dub&&g.dubAuthor?"Dubbing: "+g.dubAuthor:""].filter(Boolean).join(" · ");
-  return '<a class="ncard'+(ur?" unr":"")+'" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game+(a3?" – "+a3:""))+'">'+(ur?STUNR:"")+thumb(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(t||"Polska wersja")+'</small>'+(a3?'<small class="sta">'+esc(a3)+'</small>':'')+'</span></a>'}
+  return '<a class="ncard'+(ur?" unr":"")+'" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game+(a3?" – "+a3:""))+'">'+(stDot(g)?STUNR:"")+thumb(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(t||"Polska wersja")+'</small>'+(a3?'<small class="sta">'+esc(a3)+'</small>':'')+'</span></a>'}
 // Siatka gier w „Moich grach Steam” z filtrem wyszukiwania (po nazwie gry i autorze), odświeżana bez przerysowania całego widoku.
 // (4.12) sortowanie w „Moich grach ze Steam” (jak w ulubionych); wybór pamiętany w przeglądarce („st.sort”)
 function stSort(){var v="az";try{v=localStorage.getItem("st.sort")||"az"}catch(e){}return v==="upd"||v==="add"?v:"az"}
@@ -3056,7 +3058,7 @@ function steamGrid(list){var q=stNorm(STEAM.q),l=q?list.filter(function(g){retur
 // (4.12) karta gry w „Moich grach ze Steam” = ta sama co w „Moich ulubionych” (favCard), z serduszkiem do dodania / usunięcia z ulubionych
 function stFavCard(g){var t=favTag(g),k=keyOf(g),ur=stIsUnr(g),on=isFav(k);
   var c=nwCard(g).replace('<a class="ncard"','<a class="ncard'+(ur?' unr':'')+'"');if(t[0]!=="ok")c=c.replace(/<\/span><\/span><\/a>$/,'</span><span class="fvtag '+t[0]+'">'+t[1]+'</span></span></a>');
-  if(ur)c=c.replace(/^(<a [^>]*>)/,"$1"+STUNR);
+  if(stDot(g))c=c.replace(/^(<a [^>]*>)/,"$1"+STUNR);
   return '<div class="fvc">'+c+'<button class="fvx'+(on?'':' off')+'" type="button" data-fk="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'Usuń z ulubionych':'Dodaj do ulubionych')+'" aria-label="'+(on?'Usuń ':'Dodaj ')+esc(g.game)+(on?' z ulubionych':' do ulubionych')+'">'+HRT+'</button></div>'}
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="stq"){STEAM.q=e.target.value;var g=$("stgrid");if(g)g.innerHTML=steamGrid(STEAM.list)}});
 function renderSteam(){
@@ -3244,7 +3246,7 @@ function favCat(g){var r=steamCat(g).filter(function(x){return x!=="new"});if(g.
 function favCard(g){var t=favTag(g),k=keyOf(g),ur=favIsNew(g);
   // etykieta tylko dla gier jeszcze nie gotowych (W trakcie / Korekta / Zapowiedź…); „Można grać po polsku” nie pokazujemy (prośba właściciela 11.11)
   var c=nwCard(g).replace('<a class="ncard"','<a class="ncard'+(ur?' unr':'')+'"');if(t[0]!=="ok")c=c.replace(/<\/span><\/span><\/a>$/,'</span><span class="fvtag '+t[0]+'">'+t[1]+'</span></span></a>');
-  if(ur)c=c.replace(/^(<a [^>]*>)/,"$1"+STUNR);
+  if(favUnr(g))c=c.replace(/^(<a [^>]*>)/,"$1"+STUNR);
   return '<div class="fvc">'+c+'<button class="fvx" type="button" data-fk="'+esc(k)+'" title="Usuń z ulubionych" aria-label="Usuń '+esc(g.game)+' z ulubionych">'+HRT+'</button></div>'}
 function favPl(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c}
 function renderFavList(){var box=$("favlist");if(!box)return;htmlGuard(box);htmlGuard($("favtabs"));htmlGuard($("favnote"));

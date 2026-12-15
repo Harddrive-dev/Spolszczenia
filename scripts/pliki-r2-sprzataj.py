@@ -34,7 +34,7 @@ s3 = boto3.client(
 pliki = {}
 for strona in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix=PREFIX):
     for o in strona.get("Contents", []):
-        if o["Key"].count("/") == 2:   # tylko pliki z panelu (spolszczenia/<gra>/<plik>)
+        if o["Key"].count("/") == 2 and not o["Key"].endswith("/"):   # tylko pliki z panelu (spolszczenia/<gra>/<plik>); „spolszczenia/pc/” = znacznik folderu z panelu Cloudflare – zostaje
             pliki[o["Key"]] = o["LastModified"]
 
 stan = json.load(open(STAN_F, encoding="utf-8")) if os.path.exists(STAN_F) else {}

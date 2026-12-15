@@ -1300,7 +1300,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 </header>
 <script>/* (2.12) pasek u góry od razu w ostatnim stanie („hdr.snap”) – zanim strona połączy się z bazą; bez skakania przy odświeżaniu */
 /* (5.12) jeden czy dwa rzędy paska – jak przy ostatniej wizycie przy tej samej szerokości okna (pomiar w fit() jest dopiero po wczytaniu skryptów) */
-try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.querySelector("header.hbar");if(dw&&hb&&dw.w===innerWidth&&dw.d)hb.classList.add("dwa")}catch(e){}
+try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}catch(e){}/* (15.12) pasek zawsze w dwóch rzędach – jak w Tawernie (prośba właściciela) */
 (function(){try{var tok=false;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))tok=true;
   var s=JSON.parse(localStorage.getItem("hdr.snap")||"null");if(!s||!!s.u!==tok)return;var g=function(x){return document.getElementById(x)};
   g("uchip").style.display="";g("unm").textContent=s.nm||"";g("uav").innerHTML=s.av||"";
@@ -4999,7 +4999,7 @@ var o=window.__setTheme;window.__setTheme=function(x){o(x);sync()};
 </script>
 <script>(function(){var kol=0;function fit(){var h=document.querySelector("header.hbar");if(!h)return;var b=h.querySelector(".btns"),l=h.querySelector(".hlogo"),r=h.querySelector(".hright");if(!b)return;
   h.classList.remove("dwa");var bb=b.getBoundingClientRect(),za=b.scrollWidth>b.clientWidth+2||(l&&l.scrollWidth>l.clientWidth+2)||(l&&l.getBoundingClientRect().right>bb.left+2)||(r&&bb.right>r.getBoundingClientRect().left+2);
-  if(za)h.classList.add("dwa");try{localStorage.setItem("hdr.dwa",JSON.stringify({w:innerWidth,d:za?1:0}))}catch(e){}}
+  h.classList.add("dwa");try{localStorage.setItem("hdr.dwa",JSON.stringify({w:innerWidth,d:za?1:0}))}catch(e){}}
   function plan(){if(kol)return;kol=requestAnimationFrame(function(){kol=0;fit()})}
   window.__fitHbar=fit;addEventListener("resize",plan);
   function start(){fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var r=document.querySelector("header.hbar .hright");if(r&&window.ResizeObserver)new ResizeObserver(plan).observe(r)}

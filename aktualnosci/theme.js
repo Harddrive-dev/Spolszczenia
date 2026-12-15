@@ -23,7 +23,7 @@
 /* (10.12) jeden czy dwa rzędy paska – od pierwszej klatki jak przy ostatniej wizycie przy tej samej szerokości okna (wspólna pamięć „hdr.dwa” ze stroną główną);
    bez tego pasek zaczynał w jednym rzędzie i po chwili przeskakiwał na dwa – cała strona zjeżdżała o ~36 px (Tawerna, Aktualności, strony gier i platform) */
 // (15.12) Tawerna jest szersza (1480 px) – pasek ma tam inną szerokość, więc osobna pamięć „hdr.dwa.tw” (inaczej strona główna i Tawerna nadpisywałyby sobie wynik)
-var HDK=/^\/tawerna(\/|$)/.test(location.pathname)?"hdr.dwa.tw":"hdr.dwa",HDTW=HDK==="hdr.dwa.tw";   // (15.12) w Tawernie pasek ZAWSZE w dwóch rzędach – tak jak na stronie głównej
+var HDK=/^\/tawerna(\/|$)/.test(location.pathname)?"hdr.dwa.tw":"hdr.dwa",HDTW=true;   // (15.12 wieczorem, właściciel: „żeby było to wszędzie”) pasek ZAWSZE w dwóch rzędach na wszystkich stronach   // (15.12) w Tawernie pasek ZAWSZE w dwóch rzędach – tak jak na stronie głównej
 (function(){try{var dw=JSON.parse(localStorage.getItem(HDK)||"null");if(!HDTW&&(!dw||dw.w!==innerWidth||!dw.d))return;
   function f(){var h=document.querySelector("header.hbar");if(h){h.classList.add("dwa");return true}return false}
   if(f())return;var mo=new MutationObserver(function(){if(f())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});

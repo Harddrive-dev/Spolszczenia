@@ -25664,6 +25664,31 @@
     }
   },
   {
+    "game": "Anubis II",
+    "platform": "Sony PS2",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "ikskoks",
+    "link": "https://ikskoks.pl/download/ps2-anubis-ii-ps2-spolszczenie-v1-0/",
+    "genre": "Platformówka",
+    "dodano": "2026-12-15",
+    "img": "https://cdn.grypopolsku.pl/okladki/anubis-ii-2e86a019.webp",
+    "opis": "Anubis II to budżetowa gra platformowa 3D z 2005 roku, wydana na PC, PlayStation 2 oraz Nintendo Wii, znana głównie z niskiej jakości wykonania i statusu gry kultowej wśród fanów tzw. crapware'u.",
+    "upd": "2026-12-14",
+    "instr": "Spolszczenie pasuje do wersji SLES_535.71 (PAL).",
+    "linki": [
+      {
+        "t": "💬 Temat na forum",
+        "u": "https://grajpopolsku.pl/forum/viewtopic.php?p=50350#p50350"
+      }
+    ],
+    "instrPaczka": 1,
+    "id": "anubis-ii-ps2",
+    "osobna": true
+  },
+  {
     "game": "Terrible Lizards",
     "platform": "PC",
     "type": "Napisy",

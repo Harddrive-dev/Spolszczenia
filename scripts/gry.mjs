@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import {tarczaZ} from "./tarcza.mjs";
 const HDR_H='<script>(function(){try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var s=t&&JSON.parse(localStorage.getItem("hdr.h")||"null"),c=document.getElementById("uchip");if(s&&s.h&&c&&!c.innerHTML)c.innerHTML=s.h}catch(e){}})()</script>'; // (2.12) pasek u góry od razu w ostatnim stanie (zapisuje news.js)
 const SITE="https://grypopolsku.pl",OUT=process.env.GRY_OUT||"gra",SITEMAP=process.env.GRY_SITEMAP||"sitemap.xml",DATA=process.env.GRY_DATA||"spolszczenia.json",NEWS="aktualnosci";
 const ONLY=(process.env.GRY_ONLY?process.env.GRY_ONLY.split("|"):[]).filter(Boolean);
@@ -163,16 +164,13 @@ let SKANPC={};
 // (10.12) ręczne blokady (skan-recznie.json w tym repozytorium): plik groźny wg VirusTotal, choć ClamAV / Defender go nie widzą.
 // Klucz jak w skanerach (vet:…, bz:…, u:…). Blokada trzyma, aż wpis zostanie usunięty ręcznie; sha256 – plik, którego dotyczy. Zablokowana gra znika też ze strony /archiwum/.
 let RECZNIE={},RECZ_SHA={};try{const j=JSON.parse(fs.readFileSync("dane/skan-recznie.json","utf8"));RECZNIE=j.pliki||{};RECZ_SHA=j.sha||{}}catch(e){RECZNIE={};RECZ_SHA={}}
+// (15.12) tarcza, ręczne blokady (też po odcisku sha256) i klucz skanu – wspólny kod w scripts/tarcza.mjs (używa go też funkcja Supabase „tarcza”)
+const {tarcza,reczna,skanKlucz}=tarczaZ({SKAN,SKANPC,RECZNIE,RECZ_SHA,esc});
 // (15.12) blokada po odcisku pliku („sha” w skan-recznie.json): trzyma ten konkretny plik, pod jakimkolwiek linkiem. Liczy się ostatni znany plik pod linkiem
 // (nowszy wynik z chmury / komputera). Autor podmieni plik → skaner widzi inny odcisk → blokada sama schodzi (nowy plik sprawdzany normalnie).
-const shaZ=x=>x?[x.sha256].concat((x.pliki||[]).map(f=>f&&f.sha256)).filter(h=>/^[0-9a-f]{64}$/i.test(h||"")).map(h=>h.toLowerCase()):[];
-function reczna(k){if(!k)return null;if(RECZNIE[k])return RECZNIE[k];
-  const ost=[SKAN[k],SKANPC[k]].filter(x=>x&&shaZ(x).length).sort((a,b)=>String(b.sprawdzono||"").localeCompare(String(a.sprawdzono||"")))[0];
-  const h=shaZ(ost).find(h=>RECZ_SHA[h]);return h?{...RECZ_SHA[h],sha256:h}:null}
 // (4.12) lista archiwum z programu na PC (archiwum-pc.json): wszystkie wersje, które są w kopii – także starsze. Brak pliku = strona /archiwum/ bierze dane ze skan-pc.json (same aktualne wersje).
 let ARCHPC=null;
 if(!process.env.GRY_BEZ_SKANU){try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/archiwum-pc.json",{signal:AbortSignal.timeout(15000)});if(r.ok){const d=await r.json();if(d&&d.wpisy&&Object.keys(d.wpisy).length)ARCHPC=d.wpisy}}catch(e){ARCHPC=null}}
-const skanKlucz=u=>{const v=String(u||"").match(/vetspolszczenia\.(?:pl|pages\.dev)\/projekt\.html\?id=([^&#\s]+)/i);if(v){let id=v[1];try{id=decodeURIComponent(id)}catch(e){}return "vet:"+id}const b=String(u||"").match(/bazarowespolszczenia\.pl\/gra\/([^/?#\s]+)/i);if(b)return "bz:"+b[1].toLowerCase();return u?"u:"+crypto.createHash("sha1").update(String(u).trim()).digest("hex").slice(0,12):""};
 // 1.12: ile wpisów w Tawernie ma każda gra – przycisk „💬 Pogadaj w Tawernie” na stronie gry (klucz gry w Tawernie = adres strony gry)
 let TWN={};
 // (15.12) „📦 Temat projektu” – wpis rodzaju „projekt” prowadzony przez DEV-a; przycisk pod listą spolszczeń (TWP)
@@ -185,52 +183,6 @@ const twBtn=s=>{const n=TWN[s]||0,w=n===1?"wpis":(n%10>=2&&n%10<=4&&(n%100<10||n
   // (2.12 wieczorem, decyzja właściciela) przycisk prowadzi do działu gry w Tawernie; sekcja „Rozmowy o grze” niżej na stronie zostaje
   // (10.12) gra z wpisami ma w Tawernie stronę z ładnym adresem /tawerna/gra/<adres>/; bez wpisów – stary adres (tawerna.js sam zmienia go na ładny)
   return '<a class="twz" href="'+(n?'/tawerna/gra/'+encodeURIComponent(s)+'/':'/tawerna/?gra='+encodeURIComponent(s))+'"><span><i class=ik-chat></i> Rozmowy o grze</span><small>'+(n?n+" "+w+" o tej grze":"Zacznij pierwszą rozmowę")+'</small></a>'};
-const verNorm=v=>String(v||"").replace(",",".").replace(/^v/i,"").trim();
-// małe ikonki w okienku (zamiast emoji, które na Windows wyglądają inaczej niż reszta strony)
-const TZL={ok:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m7.8 12.3 2.7 2.7 5.6-5.8" fill="none" stroke="#1f1513" stroke-width="2.4"/>',
- info:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5M12 7.6h.01" fill="none" stroke="currentColor" stroke-width="2.4"/>',
- uw:'<path d="M12 2.8 1.8 20.5h20.4z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path d="M12 9.3v5M12 17.4h.01" fill="none" stroke="#1f1513" stroke-width="2.4"/>',
- zl:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m8.6 8.6 6.8 6.8m0-6.8-6.8 6.8" fill="none" stroke="#1f1513" stroke-width="2.4"/>',
- lupa:'<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.6"/>'};
-const tzL=k=>'<svg class="tzl '+k+'" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+TZL[k]+'</svg>';
-let tzN=0;
-const VT_PODP='<span class="tzv">'+tzL("lupa")+'<span><b>Sprawdź sam:</b> od razu po pobraniu (przed rozpakowaniem) wrzuć plik na <a href="https://www.virustotal.com" target="_blank" rel="noopener">virustotal.com</a> – ponad 60 antywirusów naraz, za darmo. 1–2 alarmy przy instalatorach spolszczeń to zwykle fałszywy alarm.</span></span>';
-// ikonka tarczy (wersja „herbowa”, 29.11): rysowana, więc wygląda tak samo na Windows, telefonie i Macu; kolor = kolor plakietki
-const TZZN={ok:"m8.6 12.2 2.4 2.4 4.5-4.8",uw:"M12 8v4.6M12 16h.01",zl:"m9.5 9.5 5 5m0-5-5 5",nn:"M10.2 9.6a2 2 0 1 1 2.6 1.9c-.5.2-.8.6-.8 1.1v.6M12 15.8h.01"};
-const tzIk=k=>'<svg class="tzi" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.5 3.5 4.8v6.4c0 5.2 3.6 9.6 8.5 11.3 4.9-1.7 8.5-6.1 8.5-11.3V4.8z" fill="currentColor"/><path d="M12 4 6 6.4v4.8c0 3.8 2.6 7 6 8.3" fill="#fff" fill-opacity=".22"/><path d="'+TZZN[k]+'" fill="none" stroke="#1f1513" stroke-width="2.6"/></svg>';
-// plakietka 🛡️ przy spolszczeniu + ukryta treść okienka; zwraca też, czy wstrzymać przycisk „Pobierz” (🔴)
-function tarcza(sp){
-  const k=skanKlucz(sp.link);
-  const akt=x=>x&&!x.blad&&x.werdykt&&x.werdykt!=="✗"&&(!x.wersja||!sp.ver||sp.ver==="—"||verNorm(x.wersja)===verNorm(sp.ver));
-  // (2.12) chmura (ClamAV + czujnik) i komputer właściciela (ClamAV + Microsoft Defender + czujnik): gorszy wynik wygrywa
-  const rc=akt(SKAN[k])?SKAN[k]:null,rp=akt(SKANPC[k])?SKANPC[k]:null,ZLE={"🔴":3,"🟡":2,"🟢":1};
-  let r=rc||rp?{...(rp||{}),...(rc||{}),werdykt:[rc&&rc.werdykt,rp&&rp.werdykt].filter(Boolean).sort((a,b)=>(ZLE[b]||0)-(ZLE[a]||0))[0],
-    clam:(rc&&rc.clam)||(rp&&rp.clam),defender:rp&&rp.defender,czujnik:(rc&&rc.czujnik)||(rp&&rp.czujnik),
-    sprawdzono:[rc&&rc.sprawdzono,rp&&rp.sprawdzono].filter(Boolean).sort().pop()}:null;
-  const rr=reczna(k);   // (10.12) ręczna blokada – trzyma, dopóki ktoś nie usunie wpisu ze skan-recznie.json (link może podawać już nowszy plik niż wersja w katalogu)
-  if(rr)r={...(r||{}),plik:rr.plik||(r&&r.plik),rozmiar:rr.rozmiar||(r&&r.rozmiar),werdykt:"🔴",reczne:rr,sprawdzono:rr.data||(r&&r.sprawdzono)};
-  const aktualny=!!r;
-  const id="tz"+(++tzN);
-  if(!aktualny){
-    return {html:'<button type="button" class="tz nn" aria-expanded="false" aria-controls="'+id+'">'+tzIk("nn")+'Nie sprawdzone automatycznie · jak sprawdzić? ›</button><div class="tzc" id="'+id+'"><h3><span class="tzh nn">'+tzIk("nn")+'</span>Bezpieczeństwo pliku</h3><p style="margin:0">Tego pliku nie sprawdzamy automatycznie (np. leży na stronie wymagającej logowania albo w folderze).</p>'+VT_PODP+'</div>',stop:false};
-  }
-  const st={"🟢":["ok","Plik czysty · zobacz szczegóły","czysto"],"🟡":["uw","Plik do sprawdzenia · zobacz szczegóły","do sprawdzenia"],"🔴":["zl","Wykryto zagrożenie · zobacz szczegóły","zagrożenie"]}[r.werdykt]||["nn","Bezpieczeństwo pliku · zobacz szczegóły","sprawdzone"];   // (2.12) wariant C – wynik + „zobacz szczegóły”
-  const czy=r.czujnik||{},zn=czy.znalezione||[],red=zn.filter(z=>z.poziom==="red"),yel=zn.filter(z=>z.poziom!=="red");
-  const li=[];
-  const c=r.clam||{};
-  li.push(c.wynik==="czysty"?tzL("ok")+"<span><b>Antywirus ClamAV</b> – brak zagrożeń</span>":c.wynik==="ZAGROŻENIE"?tzL("zl")+"<span><b>Antywirus ClamAV</b> – wykrył: "+esc(c.nazwa||"zagrożenie")+"</span>":tzL("info")+"<span><b>Antywirus ClamAV</b> – nie udało się sprawdzić</span>");
-  const df=r.defender;
-  if(df)li.push(df.wynik==="czysty"?tzL("ok")+"<span><b>Antywirus Microsoft Defender</b> – brak zagrożeń</span>":df.wynik==="ZAGROŻENIE"?(df.lagodne?tzL("uw")+"<span><b>Antywirus Microsoft Defender</b> – ostrzeżenie: "+esc(df.nazwa||"?")+" (przy łatkach gier to często fałszywy alarm)</span>":tzL("zl")+"<span><b>Antywirus Microsoft Defender</b> – wykrył: "+esc(df.nazwa||"zagrożenie")+"</span>"):tzL("info")+"<span><b>Antywirus Microsoft Defender</b> – nie udało się sprawdzić</span>");
-  if(r.reczne)li.push(tzL("zl")+"<span><b>Sprawdzenie ręczne</b> – "+esc(r.reczne.powod||"plik wstrzymany do wyjaśnienia")+"</span>");
-  if(r.mb&&r.mb.wynik==="ZNANY WIRUS")li.push(tzL("zl")+"<span><b>Baza złośliwych plików</b> – plik jest znany jako: "+esc(r.mb.nazwa||"wirus")+"</span>");
-  li.push(red.length?tzL("zl")+"<span><b>Skrypty instalacyjne</b> – "+red.map(z=>esc(z.opis)).join("; ")+"</span>":yel.length?tzL("uw")+"<span><b>Skrypty instalacyjne</b> – "+yel.map(z=>esc(z.opis)).join("; ")+"</span>":tzL("ok")+"<span><b>Skrypty instalacyjne</b> – nic podejrzanego</span>");
-  if((czy.opis||[]).length)li.push(tzL("info")+"<span><b>W paczce / co robi:</b> "+czy.opis.map(esc).join("; ")+"</span>");
-  const mb=r.rozmiar>=1048576?(r.rozmiar/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round((r.rozmiar||0)/1024))+" KB";
-  // (2.12) jedna data (nowsze z dwóch sprawdzeń: chmura / komputer), liczona po polsku – czas Warszawy
-  const kiedy=/^\d{4}-\d\d-\d\d/.test(r.sprawdzono||"")?new Date(r.sprawdzono).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"2-digit",month:"2-digit",year:"numeric"}):"";
-  const tresc='<h3><span class="tzh '+st[0]+'">'+tzIk(st[0])+'</span>Bezpieczeństwo pliku</h3><ul>'+li.map(x=>"<li>"+x+"</li>").join("")+'</ul><small>Sprawdzono '+kiedy+' · '+esc(r.plik||"plik")+', '+mb+'</small>'+(r.werdykt==="🔴"?'<p style="margin:8px 0 0"><b>Pobieranie jest wstrzymane</b>, dopóki nie sprawdzimy tego ręcznie.</p>':'')+VT_PODP;
-  return {html:'<button type="button" class="tz '+st[0]+'" aria-expanded="false" aria-controls="'+id+'">'+tzIk(st[0])+st[1]+' ›</button><div class="tzc" id="'+id+'">'+tresc+'</div>',stop:r.werdykt==="🔴"};
-}
 // okienko: na komputerze pod plakietką, na telefonie wysuwane od dołu; zamykanie ✕ / Esc / klik obok
 // (3.12) niezalogowani: po kliknięciu „Pobierz” pod spolszczeniem pojawia się ramka „Daj znać, gdy wyjdzie nowa wersja?” (raz na stronę).
 // „Powiadom mnie” → logowanie; po zalogowaniu gra trafia do ulubionych (news.js: rej.fav). „Nie, dziękuję” / ✕ → nigdy więcej (pb.nie).
@@ -269,7 +221,7 @@ for(const g of games){
   const spTxt=s=>{const p=Math.round(+s.prog);return (s.status==="W trakcie"||s.status==="Korekta"||s.status==="Testy")&&isFinite(p)&&p<100?s.status+" · "+Math.max(0,p)+"%":(s.status||"Gotowe")};
   const spList=(hasSp?[{author:g.author,link:g.link,type:g.type,status:g.status,prog:g.prog,ver:g.ver,upd:g.upd,zm:g.zmiany&&g.zmianyV&&g.zmianyV===g.ver?g.zmiany:""}]:[]).concat(exSp).sort((a,b)=>(a.status==="Gotowe"?0:1)-(b.status==="Gotowe"?0:1)||String(b.upd||"").localeCompare(String(a.upd||"")));
   const spAut=s=>s.author&&s.author!=="—"?s.author:"—",spAll=[...new Set(spList.map(spAut))].join(", ");
-  const spSec=hasSp?'<div class="spl"><h2>Dostępne spolszczenia ('+spList.length+')</h2>'+spList.map(s=>{const tz=tarcza(s);return '<div class="spr"><div class="sx"><div class="spa"><b>'+twLink(spAut(s))+'</b>'+twLinki(spAut(s))+'</div><small>'+esc([s.type||"Napisy",spTxt(s),s.ver&&s.ver!=="—"?"wersja "+s.ver:""].filter(Boolean).join(" · "))+'</small>'+ocHtml(s.id||"main",key)+tz.html+(s.zm?'<details class="spzm"><summary>Co nowego w wersji '+esc(s.ver)+'</summary><p>'+esc(s.zm).replace(/\n/g,'<br>')+'</p></details>':'')+'</div>'+(tz.stop?'<span class="tzw">Pobieranie wstrzymane<small>sprawdzamy plik</small></span>':dlBtn(s.link,"Pobierz"+(!s.id&&g.linkt?" ("+esc(g.linkt)+")":"")).replace(POB,POB+' data-sp="'+esc(s.id||"main")+'"'))+'</div>'}).join("")+pjBtn(s)+'</div>':"";
+  const spSec=hasSp?'<div class="spl"><h2>Dostępne spolszczenia ('+spList.length+')</h2>'+spList.map(s=>{const tz=tarcza(s);return '<div class="spr"><div class="sx"><div class="spa"><b>'+twLink(spAut(s))+'</b>'+twLinki(spAut(s))+'</div><small>'+esc([s.type||"Napisy",spTxt(s),s.ver&&s.ver!=="—"?"wersja "+s.ver:""].filter(Boolean).join(" · "))+'</small>'+ocHtml(s.id||"main",key)+tz.html+(s.zm?'<details class="spzm"><summary>Co nowego w wersji '+esc(s.ver)+'</summary><p>'+esc(s.zm).replace(/\n/g,'<br>')+'</p></details>':'')+'</div>'+(tz.stop?'<span class="tzw" data-sp="'+esc(s.id||"main")+'">Pobieranie wstrzymane<small>sprawdzamy plik</small></span>':dlBtn(s.link,"Pobierz"+(!s.id&&g.linkt?" ("+esc(g.linkt)+")":"")).replace(POB,POB+' data-sp="'+esc(s.id||"main")+'"'))+'</div>'}).join("")+pjBtn(s)+'</div>':"";
   const pr=Math.round(+g.prog),wip=(g.status==="W trakcie"||g.status==="Korekta"||g.status==="Testy")&&isFinite(pr)&&pr<100,stTxt=wip?g.status+" ("+Math.max(0,pr)+"% ukończone)":(g.status||"—");
   const plat1=plat.split(",")[0].trim(),naPl=String(g.game).toLowerCase().includes(plat1.toLowerCase())?"":" na "+plat1,autor1=g.author&&g.author!=="—"?g.author:"";
   const title=(hasSp?g.game+" – "+(/^Dubbing/.test(g.type||"")?"dubbing PL ("+plat1+")":"spolszczenie ("+typ+", "+plat1+")"):dub?g.game+" – dubbing PL ("+plat1+")":g.game+" – "+typ)+" | GryPoPolsku.pl";

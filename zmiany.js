@@ -113,7 +113,24 @@
       (ln?(/^https:\/\/cdn\.grypopolsku\.pl\//.test(ln)?'<a class="pb" href="'+esc(ln)+'" download>⬇ Pobierz</a>':'<a class="pb" href="'+esc(ln)+'" target="_blank" rel="noopener">Pobierz ↗ <small style="font-weight:500;opacity:.8">'+esc(host(ln))+'</small></a>'):'')+'<a class="s" href="/#katalog">Katalog gier</a></div></div>';
     czekaj("",true)}
 
+  // ---------- (15.12) wynik skanu od razu: funkcja „tarcza” liczy tarczę tym samym kodem co automat (scripts/tarcza.mjs) z najświeższych wyników ----------
+  // Podmieniamy tylko kartę, której wynik jest inny niż w HTML strony (nic nie miga); „Pobieranie wstrzymane” ⇄ „Pobierz” też od razu.
+  function skan(z){var karty=[].slice.call(document.querySelectorAll(".spl .spr"));if(!karty.length)return;
+    var b={key:K},ch=z&&z.ch||{};if(ch.link||ch.ver)b.nadpisz={link:ch.link?url(ch.link.to):undefined,ver:ch.ver?String(ch.ver.to||""):undefined};
+    fetch("https://qbozpokxgtspwdxvbevv.supabase.co/functions/v1/tarcza",{method:"POST",headers:{"Content-Type":"application/json",apikey:A},body:JSON.stringify(b)})
+      .then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!Array.isArray(j.wyniki))return;var bez=function(h){return String(h||"").replace(/tz\d+/g,"")};
+        karty.forEach(function(k){var el=k.querySelector("[data-sp]:is(a,span.tzw)");if(!el)return;var w=null,sp=el.getAttribute("data-sp");j.wyniki.forEach(function(x){if(x.sp===sp)w=x});if(!w)return;
+          var bt=k.querySelector("button.tz"),tc=k.querySelector(".tzc"),nowy=!!(bt&&bt.style.display==="none");
+          if(nowy&&w.w==="nn")return;   // nowy plik jeszcze niesprawdzony – zostaje „sprawdzimy go wkrótce”
+          var teraz=bt&&tc&&!nowy?bez(bt.outerHTML+tc.outerHTML):"";
+          var tm=document.createElement("div");tm.innerHTML=w.html;   // porównanie po przejściu przez przeglądarkę (svg, encje)
+          if(bez(tm.innerHTML)!==teraz){var kot=k.querySelector(".ocn")||k.querySelector(".sx>small");[bt,tc,k.querySelector(".gpzn")].forEach(function(e){if(e)e.remove()});if(kot)kot.insertAdjacentHTML("afterend",w.html)}
+          var a=k.querySelector("a[data-pob]"),zw=k.querySelector("span.tzw");
+          if(w.stop&&a){a.insertAdjacentHTML("afterend",'<span class="tzw" data-sp="'+esc(sp)+'">Pobieranie wstrzymane<small>sprawdzamy plik</small></span>');a.remove()}
+          else if(!w.stop&&zw&&url(w.link)){var nl=url(w.link),cdn=/^https:\/\/cdn\.grypopolsku\.pl\//.test(nl),ext=(nl.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)||[])[1],
+              s=(location.pathname.match(/^\/gra\/([^/]+)/)||[])[1]||K;
+            zw.insertAdjacentHTML("afterend",'<a data-pob="'+esc(s)+'" data-sp="'+esc(sp)+'" href="'+esc(nl)+'"'+(cdn?' download><span>⬇ Pobierz</span><small>'+(ext?"plik "+ext.toUpperCase():"plik"):' target="_blank" rel="noopener"><span>Pobierz ↗</span><small>'+esc(host(nl)))+'</small></a>');zw.remove()}})}).catch(function(){})}
   function pokaz(){document.documentElement.classList.remove("gpcz")}
-  kt().then(function(t){if(!t&&!m404)return;   // bez czasu katalogu nie wiemy, od kiedy szukać – strona zostaje jak jest
-    return zmiany(t||new Date(Date.now()-864e5).toISOString()).then(function(z){if(m404){karta(z);pokaz()}else naStronie(z,t)})}).catch(pokaz);
+  kt().then(function(t){if(!t&&!m404){skan(null);return}   // bez czasu katalogu nie wiemy, od kiedy szukać zmian – sam wynik skanu
+    return zmiany(t||new Date(Date.now()-864e5).toISOString()).then(function(z){if(m404){karta(z);pokaz()}else{naStronie(z,t);skan(z)}})}).catch(pokaz);
 })();

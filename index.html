@@ -337,6 +337,11 @@ body:has(.overlay.open){overflow:hidden}
 .rpf input,.rpf select,.rpf textarea,.rpw textarea{display:block;width:100%;margin-top:3px}
 .rpw{margin-bottom:10px}
 @media (max-width:480px){.rpf{grid-template-columns:1fr}}
+/* (15.12) wgrywanie plików na nasz serwer w „Edytuj wpis” */
+.plup{border:1px dashed var(--line,#4a3a36);border-radius:10px;padding:10px 12px}.plup .plchk{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--text)}.plup .plchk input{display:inline-block;width:auto;margin:0;flex:none}
+.plbar{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 6px}.plbar i{display:block;height:100%;width:var(--p,0%);background:var(--accent);transition:width .2s}
+.msg.ok{color:var(--ok)}
+.pudev{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.pudev h4{margin:0 0 8px;font-size:14px}.pudev ul{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;font-size:13.5px;line-height:1.5}.pudev li{padding:3px 0;border-top:1px solid rgba(255,255,255,.05);overflow-wrap:anywhere}.pudev time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}.pudev ins{color:var(--ok);text-decoration:none}.pudev del{color:var(--bad)}.pudz{display:inline-block;width:16px;text-align:center;font-weight:700}.pudz.p{color:var(--ok)}.pudz.m{color:var(--bad)}.pudz.z{color:var(--warn)}
 .rhint{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1px solid var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;color:var(--accent);font-size:14px;line-height:1.4}
 .rolling{display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 0 24px;text-align:center}
 .stage{perspective:700px;height:120px;display:flex;align-items:center;justify-content:center}
@@ -1896,7 +1901,7 @@ function refreshView(){if(!CM)return;
 function isMod(){return roleLoaded&&(myRole==="mod"||myRole==="admin")}
 // DEV – twórca spolszczeń: zielona odznaka + poprawianie tylko gier swojej grupy (grupy z funkcji my_groups)
 function isDev(){return roleLoaded&&myRole==="dev"}
-var myGrp=[];
+var myGrp=[],myPliki=false; // (15.12) myPliki = może wgrywać pliki na nasz serwer (admin albo DEV z ptaszkiem w Moderatorach)
 function wGrupie(g){if(!g||!myGrp.length)return false;var au=[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase(); // tylko główny autor i twórcy – nie dodatkowe spolszczenia innych grup
   return myGrp.some(function(x){return x&&au.indexOf(String(x).toLowerCase())>=0})}
 // Opiekun sekcji (rola „opiekun”, np. tylko PSP): poprawia wpisy i wgrywa zrzuty tylko w grach ze swojej platformy.
@@ -1919,11 +1924,11 @@ function isAdmin(){return roleLoaded&&myRole==="admin"}
 async function loadRole(){
   if(!CM||!me()){myRole=null;roleLoaded=false;return}
   // (5.12) rola, platformy opiekuna i grupy DEV-a od razu z pamięci („ja.c”) – przyciski edycji/moderacji są od pierwszego rysowania, baza sprawdza w tle
-  if(!roleLoaded){try{var jc=JSON.parse(localStorage.getItem("ja.c")||"null");if(jc&&jc.id===me().id&&("r" in jc)){myRole=jc.r||null;myPlat=Array.isArray(jc.p)?jc.p:[];myGrp=Array.isArray(jc.g)?jc.g:[];roleLoaded=true;roleUI()}}catch(e0){}}
-  var przed=roleLoaded?JSON.stringify([myRole,myPlat,myGrp]):null;
+  if(!roleLoaded){try{var jc=JSON.parse(localStorage.getItem("ja.c")||"null");if(jc&&jc.id===me().id&&("r" in jc)){myRole=jc.r||null;myPlat=Array.isArray(jc.p)?jc.p:[];myGrp=Array.isArray(jc.g)?jc.g:[];myPliki=!!jc.f;roleLoaded=true;roleUI()}}catch(e0){}}
+  var przed=roleLoaded?JSON.stringify([myRole,myPlat,myGrp,myPliki]):null;
   try{var r=await sb.rpc("my_role");if(r.error)throw r.error;myRole=r.data||null;myPlat=[];
-    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];if(myRole==="dev"){var rg=await sb.rpc("my_groups");myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[]}roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole,p:myPlat,g:myGrp}))}catch(e3){}}catch(e){if(przed===null)roleLoaded=false} // błąd bazy: zostaje rola z pamięci
-  if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
+    if(myRole==="opiekun"){var rp=await sb.rpc("my_platforms");myPlat=(!rp.error&&Array.isArray(rp.data))?rp.data:[]}myGrp=[];myPliki=myRole==="admin";if(myRole==="dev"){var rg2=await Promise.all([sb.rpc("my_groups"),sb.rpc("my_pliki")]),rg=rg2[0];myGrp=(!rg.error&&Array.isArray(rg.data))?rg.data:[];myPliki=rg2[1].data===true}roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole,p:myPlat,g:myGrp,f:myPliki?1:0}))}catch(e3){}}catch(e){if(przed===null)roleLoaded=false} // błąd bazy: zostaje rola z pamięci
+  if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp,myPliki])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
   roleUI()}
 function roleUI(){
   updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
@@ -2485,9 +2490,9 @@ document.addEventListener("input",function(e){if(e.target&&/^nw_/.test(e.target.
 // ====== ZARZĄDZANIE MODERATORAMI ======
 async function openMods(){
   if(!CM||!isAdmin()||!onMods)return;var box=$("modsview");box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
-  try{var r=await sb.from("moderators").select("email,role,added_at,platformy").order("added_at",{ascending:true});if(r.error)throw r.error;
+  try{var r=await sb.from("moderators").select("*").order("added_at",{ascending:true});if(r.error)throw r.error;
     box.innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg">Moderator widzi panel „Zgłoszenia", zatwierdza zgłoszenia i usuwa komentarze. Opiekun sekcji tylko poprawia wpisy i wgrywa zrzuty gier z wybranej platformy. Osoba musi logować się kontem z podanym adresem e-mail.</p>'+
-     r.data.map(function(m){var owner=m.role==="admin";return '<div class="sub" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(m.email)+'</b>'+(m.role==="opiekun"?'<span class="opb" style="margin:0">Opiekun '+esc((m.platformy||[]).join("/")||"sekcji")+'</span>':m.role==="dev"?'<span class="devb" style="margin:0">DEV · '+esc((m.platformy||[]).join(", ")||"bez grupy")+'</span>':'<span class="modb" style="margin:0">'+(m.role==="admin"?"Administrator":"Moderator")+'</span>')+''+(owner?'<span class="cvmuted">właściciel</span>':'<button class="mini" data-modrm="'+esc(m.email)+'">Usuń</button>')+'</div>'}).join("")+
+     r.data.map(function(m){var owner=m.role==="admin";return '<div class="sub" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(m.email)+'</b>'+(m.role==="opiekun"?'<span class="opb" style="margin:0">Opiekun '+esc((m.platformy||[]).join("/")||"sekcji")+'</span>':m.role==="dev"?'<span class="devb" style="margin:0">DEV · '+esc((m.platformy||[]).join(", ")||"bez grupy")+'</span>'+('pliki' in m?'<button class="mini'+(m.pliki?' on':'')+'" data-modpl="'+esc(m.email)+'" data-v="'+(m.pliki?1:0)+'" title="Czy ten DEV może sam wgrywać pliki spolszczeń na nasz serwer (cdn.grypopolsku.pl)">'+(m.pliki?'✔ Może wgrywać pliki':'Wgrywanie plików: wył.')+'</button>':''):'<span class="modb" style="margin:0">'+(m.role==="admin"?"Administrator":"Moderator")+'</span>')+''+(owner?'<span class="cvmuted">właściciel</span>':'<button class="mini" data-modrm="'+esc(m.email)+'">Usuń</button>')+'</div>'}).join("")+
      '<h3 style="margin:16px 0 6px;font-size:16px">Dodaj moderatora</h3><div class="rpf"><label style="grid-column:1/-1">Adres e-mail konta<input id="mod_email" type="email" maxlength="200" placeholder="Zacznij pisać e-mail lub nazwę…" autocomplete="off"><div id="mod_sug" class="usug"></div></label><label>Rola<select id="mod_role"><option value="mod">Moderator</option><option value="opiekun">Opiekun sekcji (tylko wybrana platforma)</option><option value="dev">DEV – twórca spolszczeń (tylko gry swojej grupy)</option><option value="admin">Administrator (może dodawać innych)</option></select></label><label id="mod_platl" style="display:none">Platforma (fragment nazwy, np. PSP – obejmie „Sony PSP”)<input id="mod_plat" maxlength="40" placeholder="np. PSP"></label><p class="msg" id="mod_plath" style="grid-column:1/-1;display:none;margin:0">Opiekun może tylko poprawiać wpisy i wgrywać zrzuty gier z tej platformy. Nie widzi zgłoszeń, nie dodaje i nie usuwa gier ani cudzych komentarzy. Kilka platform: wpisz po przecinku.</p></div><p class="btns" style="justify-content:flex-start"><button class="btn on" id="mod_add" type="button">Dodaj</button></p><p class="msg" id="modmsg"></p>'
   }catch(e){$("modsview").innerHTML=SBACK+'<h2>Moderatorzy</h2><p class="msg err">Nie udało się wczytać listy (czy uruchomiłeś moderatorzy.sql w Supabase?).</p>'}}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
@@ -2502,6 +2507,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
     if(rola==="dev"&&!(plat&&plat.length)){msg.textContent="Podaj grupę DEV-a – tak jak jest wpisana jako autor na stronie, np. TalesOfManiac.";msg.className="msg err";return}
     var r=await sb.from("moderators").upsert({email:em,role:rola,platformy:plat},{onConflict:"email"});
     if(r.error){msg.textContent="Nie udało się dodać: "+plMsg(r.error.message);msg.className="msg err";return}openMods();return}
+  if(t.getAttribute("data-modpl")){t.disabled=true;var pu=await sb.from("moderators").update({pliki:t.getAttribute("data-v")!=="1"}).eq("email",t.getAttribute("data-modpl"));if(pu.error)alert("Błąd: "+pu.error.message);openMods();return}
   if(t.getAttribute("data-modrm")){if(!confirm("Usunąć uprawnienia tej osoby?"))return;var d=await sb.from("moderators").delete().eq("email",t.getAttribute("data-modrm"));if(d.error)alert("Błąd: "+d.error.message);openMods()}
 });
 var sugT=null;
@@ -2548,6 +2554,7 @@ function openModEdit(g){
    '<label style="grid-column:1/-1">Autor / grupa<input id="e_author" list="al_mod" autocomplete="off" maxlength="100" value="'+v("author")+'"></label>'+
    '<label>Polska wersja<select id="e_pl"><option value=""'+(g.pl==="of"?'':' selected')+'>Fanowskie spolszczenie</option><option value="of"'+(g.pl==="of"?' selected':'')+'>Oficjalna (od twórców), bez spolszczenia</option></select></label>'+
    '<label style="grid-column:1/-1">Link do spolszczenia lub artykułu (wymagany dla fanowskiego spolszczenia, https://…)<input id="e_link" type="url" maxlength="500" value="'+v("link")+'"></label>'+
+   (myPliki?'<div class="plup" style="grid-column:1/-1"><label class="plchk" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="e_plok" style="width:auto;margin:0"> To spolszczenie albo mod (nie pełna gra) i mam prawo je udostępnić</label><p class="btns" style="justify-content:flex-start;margin:6px 0"><button class="btn" type="button" id="e_plbtn"><i class=ik-folder></i> Wgraj plik na serwer GryPoPolsku</button></p><input type="file" id="e_plfile" style="display:none"><div class="plbar" id="e_plbar" hidden><i></i></div><small class="cvmuted" id="e_plmsg">Plik trafi na cdn.grypopolsku.pl (stały link), a link powyżej wpisze się sam. Do 500 MB: .zip, .rar, .7z, .exe, .xdelta, .ppf, .ips, .bps, .apk, .pak.</small></div>':'')+
    '<label><i class=ik-mic></i> Lektor w LoreSpeak (link; puste = brak)<input id="e_lore" type="url" maxlength="500" value="'+v("lore")+'"></label>'+
    '<label><i class=ik-mic></i> Lektor w GameReader 2.0 (link; puste = brak)<input id="e_gr" type="url" maxlength="500" value="'+v("gamereader")+'"></label>'+
    '<label style="grid-column:1/-1"><i class=ik-mic></i> Fanowski dubbing (link; puste = brak). Do gier z oficjalnym PL albo spolszczeniem, które mają osobny dubbing<input id="e_dub" type="url" maxlength="500" value="'+v("dub")+'"></label>'+
@@ -2573,6 +2580,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
     var rd=await sb.from("submissions").insert({kind:"modedit",game:gd.game,data:{key:keyOf(gd),changes:[{field:"usun",from:"",to:"1"}]},status:"done",user_name:nick()||null});
     busy(t,0);if(rd.error){md.textContent="Nie udało się usunąć: "+plMsg(rd.error.message);md.className="msg err";return}
     odswiezStrone();closeModal();editG=null;await loadCatalog();return}
+  if(t.id==="e_plbtn"){var pm=$("e_plmsg");if(!$("e_plok").checked){pm.textContent="Najpierw zaznacz ptaszek powyżej.";pm.className="msg err";return}$("e_plfile").value="";$("e_plfile").click();return}
   if(t.id==="e_spadd"){$("e_sp").insertAdjacentHTML("beforeend",spRow());return}
   if(t.getAttribute("data-spdel")){t.closest(".sprow").remove();return}
   if(t.id!=="e_go"||!editG)return;
@@ -2603,6 +2611,24 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   busy(t,0);
   if(res.error)return bad("Nie udało się zapisać: "+plMsg(res.error.message)+" (czy uruchomiłeś edycja-wpisow.sql w Supabase?)");
   odswiezStrone();closeModal();editG=null;await loadCatalog()});
+// ====== (15.12) PLIKI NA NASZ SERWER (R2): admin albo DEV z ptaszkiem „może wgrywać pliki” – funkcja Supabase „pliki-dev” daje jednorazowy adres,
+// przeglądarka wysyła plik prosto na R2 (pasek postępu), funkcja sprawdza, czy doszedł w całości; link wpisuje się do pola „Link” – zapis jak zwykle („Zapisz zmiany”)
+async function plCall(body){var r=await sb.functions.invoke("pliki-dev",{body:body});if(r.error){var m=r.error.message||"Błąd";try{var j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}if(r.data&&r.data.error)throw new Error(r.data.error);return r.data||{}}
+function plMB(b){return (b/1048576).toLocaleString("pl-PL",{maximumFractionDigits:b<1048576*10?1:0})+" MB"}
+document.addEventListener("change",async function(e){if(!e.target||e.target.id!=="e_plfile"||!editG)return;var f=e.target.files&&e.target.files[0];if(!f)return;
+  var g=editG,pm=$("e_plmsg"),bar=$("e_plbar"),btn=$("e_plbtn"),err=function(x){pm.textContent=x;pm.className="msg err";bar.hidden=true;btn.disabled=false};
+  if(f.size>500*1048576)return err("Plik ma "+plMB(f.size)+" – najwyżej 500 MB.");
+  btn.disabled=true;pm.className="cvmuted";pm.textContent="Przygotowuję wysyłanie…";
+  try{var a=await plCall({action:"adres",gra:keyOf(g),nazwa:f.name,rozmiar:f.size});
+    bar.hidden=false;bar.style.setProperty("--p","0%");
+    await new Promise(function(ok,nie){var x=new XMLHttpRequest();x.open("PUT",a.put);
+      x.upload.onprogress=function(ev){if(!ev.lengthComputable)return;var p=Math.round(ev.loaded/ev.total*100);bar.style.setProperty("--p",p+"%");pm.textContent="Wysyłam "+f.name+": "+p+"% ("+plMB(ev.loaded)+" z "+plMB(ev.total)+")"};
+      x.onload=function(){x.status>=200&&x.status<300?ok():nie(new Error("Serwer plików odpowiedział "+x.status+"."))};x.onerror=function(){nie(new Error("Przerwane połączenie z serwerem plików."))};x.send(f)});
+    var d=await plCall({action:"gotowe",id:a.id});
+    $("e_link").value=d.url||a.url;bar.hidden=true;btn.disabled=false;
+    pm.className="msg ok";pm.innerHTML="✔ Wgrane: <b>"+esc(a.nazwa||f.name)+"</b> ("+plMB(f.size)+"). Link wpisany wyżej. Uzupełnij wersję i kliknij „Zapisz zmiany”.";
+    var ev2=$("e_ver");if(ev2){ev2.focus();ev2.select()}
+  }catch(x){err("Nie udało się wgrać: "+(x&&x.message||x))}});
 // ====== ZRZUTY EKRANU (moderator/admin): wgrywanie przez stronę do R2 (funkcja Supabase „zrzuty”), galerię robi automat (rusza sam po wgraniu, ok. 3 min) ======
 // ===== INFORMACJE O SPOLSZCZENIU (okno z menu ⋯): instrukcja w paczce, informacje/instrukcja, linki do autorów, twórcy =====
 // Zapis jako zwykła poprawka wpisu (modedit) – pola instrPaczka, instr, linki (JSON), tworcy. To samo czyta scripts/sync.mjs.
@@ -4009,7 +4035,21 @@ async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTra
     if(!a[0].error&&z===PUL.zakres)PUL.pob=pulPobSum(a[0].data,um&&um.pob);if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
     if(a[2]&&a[2].data)PUL.rozm=a[2].data;else if(!PUL.rozm)PUL.rozm=[]}catch(er){if(!PUL.baza)PUL.err=String(er&&er.message||er)}
   PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
-async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;pulBaza();if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
+var PULDEV_P={ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
+function pulDevWart(f,v){v=String(v==null?"":v);if(f==="spolszczenia"||f==="linki"){try{var a=JSON.parse(v||"[]");return Array.isArray(a)?a.length+" szt.":"—"}catch(e){return "—"}}return v.length>90?v.slice(0,87)+"…":(v||"—")}
+function pulDevHtml(D){var w=[];(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", ");(d.changes||[]).forEach(function(c){
+    var od=String(c.from==null?"":c.from),na=String(c.to==null?"":c.to),zn=!od&&na?"+":od&&!na?"−":"~";
+    w.push({t:r.created_at,h:'<span class="pudz '+(zn==="+"?"p":zn==="−"?"m":"z")+'">'+zn+'</span><b>'+esc(r.user_name||gr||"DEV")+'</b> · <a href="/gra/'+esc(slug(d.key||r.game||""))+'/">'+esc(r.game||d.key||"")+'</a>: '+esc(PULDEV_P[c.field]||c.field)+' '+(zn==="+"?'<ins>'+esc(pulDevWart(c.field,na))+'</ins>':zn==="−"?'<del>'+esc(pulDevWart(c.field,od))+'</del>':'<del>'+esc(pulDevWart(c.field,od))+'</del> → <ins>'+esc(pulDevWart(c.field,na))+'</ins>')})})});
+  (D.p||[]).forEach(function(r){w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.kto||"DEV")+'</b> · wgrał plik <a href="https://cdn.grypopolsku.pl/'+esc(r.klucz)+'" target="_blank" rel="noopener">'+esc(r.nazwa)+'</a> ('+plMB(+r.rozmiar||0)+')'+(r.status!=="gotowe"?' <span class="cvmuted">· '+(r.status==="blad"?"nie doszedł w całości":"w trakcie")+'</span>':'')})});
+  w.sort(function(a,b){return a.t<b.t?1:-1});
+  var dt=function(t){var x=new Date(t);return String(x.getDate()).padStart(2,"0")+"."+String(x.getMonth()+1).padStart(2,"0")+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")};
+  return '<div class="pudev"><h4><i class=ik-users></i> Zmiany DEV-ów <span class="cvmuted">(na żywo, ostatnie 30 dni)</span></h4>'+(w.length?'<ul>'+w.slice(0,60).map(function(x){return '<li><time>'+dt(x.t)+'</time> '+x.h+'</li>'}).join("")+'</ul>':'<p class="cvmuted" style="margin:0">Na razie żaden DEV nic nie zmieniał.</p>')+'</div>'}
+async function pulDevLaduj(){if(!CM||!me()||!isAdmin()||!onPul)return;
+  try{var od=new Date(Date.now()-30*864e5).toISOString(),r=await Promise.all([sb.from("submissions").select("id,game,data,user_name,created_at").eq("kind","modedit").not("data->grupy","is",null).gte("created_at",od).order("created_at",{ascending:false}).limit(60),
+    sb.from("pliki_dev").select("kto,nazwa,klucz,rozmiar,status,created_at").gte("created_at",od).order("created_at",{ascending:false}).limit(60)]);
+    if(r[0].error)return;var nowe={z:r[0].data||[],p:(r[1]&&!r[1].error&&r[1].data)||[]};if(JSON.stringify(nowe)===JSON.stringify(PUL.dev))return;PUL.dev=nowe;if(onPul)renderPul()}catch(e){}}
+setInterval(function(){if(onPul&&!document.hidden)pulDevLaduj()},30000);
+async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;pulDevLaduj();pulBaza();if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
   try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();
   if(PUL.zPam&&!PUL.sw0){sw=true;PUL.sw0=1}   // (2.12) dane z pamięci – pierwsze wczytanie odświeża wszystko
   PUL.wTrakcie=PUL.zakres;PUL.gcOst=Date.now();PUL.zal=1;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
@@ -4138,6 +4178,8 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     h+='<div class="pubar"><i class=ik-mic></i> <b>Lektor w newsach „🎧 Posłuchaj”</b> <span>(od 11 grudnia; liczone osoby – raz na wpis na dobę)</span>: otworzyło wpis z lektorem <b>'+pulN(lkP)+'</b> → kliknęło „Posłuchaj” <b class="t">'+pulN(lkK)+'</b>'+lkPr(lkK,lkP)+' → dosłuchało do końca <b>'+pulN(lkE)+'</b>'+lkPr(lkE,lkK)+' <span>· dziś: '+ZS("lk_pok",dzis)+' → '+ZS("lk_klik",dzis)+' → '+ZS("lk_kon",dzis)+'</span>'+
       // (12.12) przycisk ▶ na liście Aktualności (news.js lkGraj): lkl_klik = włączone z listy, lkl_kon = dosłuchane ≥ 80% (raz na wpis na dobę)
       '<br><span>Z listy Aktualności (od 12 grudnia):</span> kliknęło ▶ <b class="t">'+pulN(ZS("lkl_klik"))+'</b> → dosłuchało do końca <b>'+pulN(ZS("lkl_kon"))+'</b>'+lkPr(ZS("lkl_kon"),ZS("lkl_klik"))+' <span>· dziś: '+ZS("lkl_klik",dzis)+' → '+ZS("lkl_kon",dzis)+'</span></div>'}
+  // (15.12) zmiany DEV-ów na żywo: każda poprawka wpisu od DEV-a (data.grupy) i wgrane pliki – „wartość przed → po” (pulDevLaduj co 30 s, gdy Pulpit otwarty)
+  if(PUL.dev)h+=pulDevHtml(PUL.dev);
   // dziś + mapa godzin
   var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
   var T=PUL.teraz,tn=T?+T.razem||0:null,

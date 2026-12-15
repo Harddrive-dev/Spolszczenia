@@ -1,4 +1,48 @@
 {
+ "grand-theft-auto-vi": [
+  {
+   "slug": "xbox-niesluszne-blokady-kont-za-osiagniecie-z-gta-6",
+   "title": "Xbox blokował konta za osiągnięcie z GTA 6. Microsoft: to był błąd",
+   "category": "Newsy",
+   "date": "2026-12-15"
+  },
+  {
+   "slug": "gta-6-60-mln-kopii-w-trzy-tygodnie-plotka-rob-nelson-o-watku-milosnym",
+   "title": "GTA 6 sprzedało 60 mln kopii w trzy tygodnie? Plotka, a szef Rockstar North mówi o wątku miłosnym",
+   "category": "Plotka",
+   "date": "2026-12-14"
+  },
+  {
+   "slug": "gta-6-online-najwczesniej-latem-2027-kotaku-tryb-sieciowy-nie-jest-gotowy",
+   "title": "GTA 6 Online najwcześniej latem 2027? Kotaku: tryb sieciowy nie jest gotowy",
+   "category": "Plotka",
+   "date": "2026-12-10"
+  },
+  {
+   "slug": "bafta-2027-gta-6-z-12-nominacjami-polskie-gry-z-13",
+   "title": "BAFTA 2027: GTA 6 z 12 nominacjami, polskie gry z 13",
+   "category": "Newsy",
+   "date": "2026-12-09"
+  },
+  {
+   "slug": "gta-6-trzecia-aktualizacja-naprawia-zablokowane-misje",
+   "title": "GTA 6: trzecia aktualizacja naprawia zablokowane misje",
+   "category": "Newsy",
+   "date": "2026-12-09"
+  },
+  {
+   "slug": "gta-6-rockstar-wyjasnia-czemu-przechodnie-tak-szybko-sie-zloszcza",
+   "title": "GTA 6: Rockstar wyjaśnia, czemu przechodnie tak szybko się złoszczą",
+   "category": "Newsy",
+   "date": "2026-12-08"
+  },
+  {
+   "slug": "polski-lektor-do-gta-6-juz-jest-zagrasz-z-nim-nawet-na-ps5-i-xboksie",
+   "title": "Polski lektor do GTA 6 już jest! Zagrasz z nim nawet na PS5 i Xboksie",
+   "category": "Nowe spolszczenie",
+   "date": "2026-11-21"
+  }
+ ],
  "baldur-s-gate-3": [
   {
    "slug": "divinity-90-minut-rozgrywki-na-pax-east-w-kwietniu-2027",
@@ -49,44 +93,6 @@
    "title": "Halo: Campaign Evolved dostaje za darmo tryb Firefight. Startuje 15 grudnia",
    "category": "Newsy",
    "date": "2026-12-14"
-  }
- ],
- "grand-theft-auto-vi": [
-  {
-   "slug": "gta-6-60-mln-kopii-w-trzy-tygodnie-plotka-rob-nelson-o-watku-milosnym",
-   "title": "GTA 6 sprzedało 60 mln kopii w trzy tygodnie? Plotka, a szef Rockstar North mówi o wątku miłosnym",
-   "category": "Plotka",
-   "date": "2026-12-14"
-  },
-  {
-   "slug": "gta-6-online-najwczesniej-latem-2027-kotaku-tryb-sieciowy-nie-jest-gotowy",
-   "title": "GTA 6 Online najwcześniej latem 2027? Kotaku: tryb sieciowy nie jest gotowy",
-   "category": "Plotka",
-   "date": "2026-12-10"
-  },
-  {
-   "slug": "bafta-2027-gta-6-z-12-nominacjami-polskie-gry-z-13",
-   "title": "BAFTA 2027: GTA 6 z 12 nominacjami, polskie gry z 13",
-   "category": "Newsy",
-   "date": "2026-12-09"
-  },
-  {
-   "slug": "gta-6-trzecia-aktualizacja-naprawia-zablokowane-misje",
-   "title": "GTA 6: trzecia aktualizacja naprawia zablokowane misje",
-   "category": "Newsy",
-   "date": "2026-12-09"
-  },
-  {
-   "slug": "gta-6-rockstar-wyjasnia-czemu-przechodnie-tak-szybko-sie-zloszcza",
-   "title": "GTA 6: Rockstar wyjaśnia, czemu przechodnie tak szybko się złoszczą",
-   "category": "Newsy",
-   "date": "2026-12-08"
-  },
-  {
-   "slug": "polski-lektor-do-gta-6-juz-jest-zagrasz-z-nim-nawet-na-ps5-i-xboksie",
-   "title": "Polski lektor do GTA 6 już jest! Zagrasz z nim nawet na PS5 i Xboksie",
-   "category": "Nowe spolszczenie",
-   "date": "2026-11-21"
   }
  ],
  "eve-online": [

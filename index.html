@@ -1369,7 +1369,7 @@ try{var dw=JSON.parse(localStorage.getItem("hdr.dwa")||"null"),hb=document.query
   <datalist id="plist"><option>PC</option><option>NES / Famicom</option><option>Nintendo SNES</option><option>Nintendo 64</option><option>Nintendo NDS</option><option>Nintendo 3DS</option><option>Nintendo Switch</option><option>Nintendo Wii</option><option>Game Boy Advance</option><option>Game Boy / GBC</option><option>Sony PSX</option><option>Sony PS2</option><option>Sony PS3</option><option>Sony PSP</option><option>Xbox</option><option>Dreamcast</option><option>Sega Mega Drive</option><option>Amiga</option></datalist>
   <p class="btns" style="justify-content:flex-start;margin-top:14px"><button class="btn on fsend" id="send">Wyślij zgłoszenie</button></p>
   <p class="msg" id="fmsg"></p>
-  <p class="msg" style="margin-top:6px">Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.</p>
+  <p class="msg" id="f_foot" style="margin-top:6px">Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.</p>
 </div>
 </div>
 <div id="homeview">
@@ -1792,14 +1792,17 @@ function fLinkOwner(u){u=String(u||"").trim().replace(/\/+$/,"");if(!/^https?:\/
 // (15.12, prośba właściciela) DEV dodaje spolszczenie SWOJEJ grupy od razu, bez akceptacji (baza sprawdza grupę – wyzwalacz opiekun_zakres); inne idą do Zgłoszeń jak u wszystkich
 function fDevOd(){var a=String(($("f_author")||{}).value||"").toLowerCase();return isDev()&&myGrp.some(function(x){return x&&a.indexOf(String(x).toLowerCase())>-1})}
 function fDevUI(){var au=$("f_author");if(!au)return;var dh=$("f_devh"),ds=$("f_devgr");
-  if(!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";return}
+  if(!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if($("f_plup"))$("f_plup").remove();if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.";if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";return}
   // (15.12, prośba właściciela) DEV: autor = jego grupa, bez możliwości wpisania innego (kilka grup → wybór z listy)
   au.dataset.dv="1";au.readOnly=true;au.style.cursor="not-allowed";au.style.opacity=".8";if(myGrp.indexOf(au.value)<0)au.value=myGrp[0];
   if(myGrp.length>1){au.style.display="none";if(!ds){au.insertAdjacentHTML("afterend",'<select id="f_devgr">'+myGrp.map(function(x){return '<option>'+esc(x)+'</option>'}).join("")+'</select>');ds=$("f_devgr");ds.addEventListener("change",function(){au.value=ds.value;fSave()})}ds.value=au.value}
   else{au.style.display="";au.title="Jako DEV dodajesz spolszczenia swojej grupy"}
   if(!dh){au.closest("label").insertAdjacentHTML("afterend",'<p class="msg ok" id="f_devh" style="grid-column:1/-1;margin:0"></p>');dh=$("f_devh")}
   dh.innerHTML='<i class=ik-shield></i> Jako DEV grupy <b>'+esc(myGrp.join(", "))+'</b> dodajesz spolszczenie od razu – pojawi się na stronie bez czekania na akceptację.';
-  $("send").textContent="Dodaj do katalogu"}
+  $("send").textContent="Dodaj do katalogu";if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Jako DEV dodajesz od razu – bez czekania na moderatora.";
+  // (15.12, prośba właściciela) wgrywanie pliku na nasz serwer także przy dodawaniu nowego spolszczenia (DEV z uprawnieniem „Pliki”)
+  var pu=$("f_plup");if(myPliki&&!pu){var fl=$("f_link").closest("label");fl.parentElement.insertAdjacentHTML("afterend",'<div class="plup" id="f_plup" style="margin:10px 0 4px"><label class="plchk" style="display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--text)"><input type="checkbox" id="f_plok" style="width:auto;margin:0;flex:none"> Mam prawo udostępnić ten plik</label><p class="btns" style="justify-content:flex-start;margin:6px 0"><button class="btn" type="button" id="f_plbtn"><i class=ik-folder></i> Wgraj plik na serwer GryPoPolsku</button></p><input type="file" id="f_plfile" style="display:none"><div class="plbar" id="f_plbar" hidden><i></i></div><small class="cvmuted" id="f_plmsg">Zamiast linku możesz wgrać plik: trafi na cdn.grypopolsku.pl (stały link), a link wpisze się sam i plik od razu sprawdzi antywirus. Pliki: .zip, .rar, .7z, .exe, .xdelta, .ppf, .ips, .bps, .apk, .pak.</small></div>')}
+  else if(!myPliki&&pu)pu.remove()}
 function fUI(){fDevUI();var st=$("f_status").value;$("f_progl").style.display=isProgSt(st)?"":"none";$("f_preml").style.display=st==="Premiera"?"":"none";$("f_verl").style.display=(wymagaProc(st)||st==="Premiera")?"none":"";
   $("f_linkt").textContent=isDubT($("f_type").value)?"Link do dubbingu":"Link do spolszczenia lub artykułu";
   if($("f_lore").value||$("f_gr").value){$("f_lekw").style.display="";$("f_lekb").style.display="none"}
@@ -2705,9 +2708,9 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
 async function plCall(body){var r=await sb.functions.invoke("pliki-dev",{body:body});if(r.error){var m=r.error.message||"Błąd";try{var j=await r.error.context.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}if(r.data&&r.data.error)throw new Error(r.data.error);return r.data||{}}
 function plMB(b){return (b/1048576).toLocaleString("pl-PL",{maximumFractionDigits:b<1048576*10?1:0})+" MB"}
 // wysłanie pliku na R2 (wspólne dla „Edytuj wpis” i „Nowe wydanie”): pm = komunikat, bar = pasek postępu, btn = przycisk (blokowany na czas wysyłania); zwraca {url, nazwa}
-async function plWgraj(g,f,pm,bar,btn){var err=function(x){pm.textContent=x;pm.className="msg err";bar.hidden=true;btn.disabled=false};
+async function plWgraj(g,f,pm,bar,btn,dod){var err=function(x){pm.textContent=x;pm.className="msg err";bar.hidden=true;btn.disabled=false};
   btn.disabled=true;pm.className="cvmuted";pm.textContent="Przygotowuję wysyłanie…";
-  try{var a=await plCall({action:"adres",gra:keyOf(g),nazwa:f.name,rozmiar:f.size});
+  try{var a=await plCall(Object.assign({action:"adres",gra:keyOf(g),nazwa:f.name,rozmiar:f.size},dod||{}));
     bar.hidden=false;bar.style.setProperty("--p","0%");
     var wyslij=function(){return new Promise(function(ok,nie){var x=new XMLHttpRequest();x.open("PUT",a.put);
       x.upload.onprogress=function(ev){if(!ev.lengthComputable)return;var p=Math.round(ev.loaded/ev.total*100);bar.style.setProperty("--p",p+"%");pm.textContent="Wysyłam "+f.name+": "+p+"% ("+plMB(ev.loaded)+" z "+plMB(ev.total)+")"};
@@ -2715,6 +2718,15 @@ async function plWgraj(g,f,pm,bar,btn){var err=function(x){pm.textContent=x;pm.c
     for(var pr=1;;pr++){try{await wyslij();break}catch(e2){if(pr>=3||e2.st&&e2.st<500)throw e2;pm.textContent="Serwer plików nie odpowiedział – próbuję jeszcze raz ("+(pr+1)+"/3)…";bar.style.setProperty("--p","0%");await new Promise(function(r){setTimeout(r,2000*pr)})}}
     var d=await plCall({action:"gotowe",id:a.id});bar.hidden=true;btn.disabled=false;return {url:d.url||a.url,nazwa:a.nazwa||f.name}
   }catch(x){err("Nie udało się wgrać: "+(x&&x.message||x));throw x}}
+// (15.12) wgrywanie pliku w „Dodaj spolszczenie” (DEV) – gra może być jeszcze spoza katalogu (nowe:true – funkcja nie wymaga karty gry)
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#f_plbtn");if(!t)return;var pm=$("f_plmsg");
+  if(!$("f_game").value.trim()){pm.textContent="Najpierw wpisz nazwę gry.";pm.className="msg err";$("f_game").focus();return}
+  if(!$("f_plok").checked){pm.textContent="Najpierw zaznacz ptaszek powyżej.";pm.className="msg err";return}$("f_plfile").value="";$("f_plfile").click()});
+document.addEventListener("change",async function(e){if(!e.target||e.target.id!=="f_plfile")return;var f=e.target.files&&e.target.files[0];if(!f)return;
+  var nm=$("f_game").value.trim(),g=fFind(nm)||{game:nm};
+  try{var r=await plWgraj(g,f,$("f_plmsg"),$("f_plbar"),$("f_plbtn"),{nowe:true});$("f_link").value=r.url;fUI();fSave();var pm=$("f_plmsg");
+    pm.className="msg ok";pm.innerHTML="✔ Wgrane: <b>"+esc(r.nazwa)+"</b> ("+plMB(f.size)+"). Link wpisany wyżej. Uzupełnij wersję i kliknij „Dodaj do katalogu”.";
+    var fv=$("f_ver");if(fv&&fv.offsetParent){fv.focus();fv.select()}}catch(x){}});
 document.addEventListener("change",async function(e){if(!e.target||e.target.id!=="e_plfile"||!editG)return;var f=e.target.files&&e.target.files[0];if(!f)return;
   try{var r=await plWgraj(editG,f,$("e_plmsg"),$("e_plbar"),$("e_plbtn"));$("e_link").value=r.url;var pm=$("e_plmsg");
     pm.className="msg ok";pm.innerHTML="✔ Wgrane: <b>"+esc(r.nazwa)+"</b> ("+plMB(f.size)+"). Link wpisany wyżej. Uzupełnij wersję i kliknij „Zapisz zmiany”.";

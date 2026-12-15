@@ -2726,7 +2726,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(!$("f_plok").checked){pm.textContent="Najpierw zaznacz ptaszek powyżej.";pm.className="msg err";return}$("f_plfile").value="";$("f_plfile").click()});
 document.addEventListener("change",async function(e){if(!e.target||e.target.id!=="f_plfile")return;var f=e.target.files&&e.target.files[0];if(!f)return;
   var nm=$("f_game").value.trim(),g=fFind(nm)||{game:nm};
-  try{var r=await plWgraj(g,f,$("f_plmsg"),$("f_plbar"),$("f_plbtn"),{nowe:true});$("f_link").value=r.url;fUI();fSave();var pm=$("f_plmsg");
+  try{var r=await plWgraj(g,f,$("f_plmsg"),$("f_plbar"),$("f_plbtn"),{nowe:true,autor:($("f_author")||{}).value||""});$("f_link").value=r.url;fUI();fSave();var pm=$("f_plmsg");
     pm.className="msg ok";pm.innerHTML="✔ Wgrane: <b>"+esc(r.nazwa)+"</b> ("+plMB(f.size)+"). Link wpisany wyżej. Uzupełnij wersję i kliknij „Dodaj do katalogu”.";
     var fv=$("f_ver");if(fv&&fv.offsetParent){fv.focus();fv.select()}}catch(x){}});
 document.addEventListener("change",async function(e){if(!e.target||e.target.id!=="e_plfile"||!editG)return;var f=e.target.files&&e.target.files[0];if(!f)return;

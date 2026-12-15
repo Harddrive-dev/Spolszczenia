@@ -333,6 +333,13 @@ body:has(.overlay.open){overflow:hidden}
 .rmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:14px;padding:9px 12px;cursor:pointer}
 .rmenu button:hover,.rmenu button:focus-visible{background:var(--line)}
 .rpf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+/* (15.12) „Edytuj wpis” w sekcjach */
+.rpf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rpf>*{min-width:0}.rpf code,.rpf small{overflow-wrap:anywhere}@media (max-width:480px){.rpf{grid-template-columns:minmax(0,1fr)}}
+.rpf>.edsek{grid-column:1/-1;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.rpf>.edsek:first-child{margin-top:0;padding-top:0;border-top:0}
+.rpf>details.edsek{display:block}.rpf>details.edsek>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;transition:color .15s}.rpf>details.edsek>summary::-webkit-details-marker{display:none}
+.rpf>details.edsek>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .15s}.rpf>details.edsek[open]>summary::after{transform:rotate(-135deg)}
+.rpf>details.edsek>summary:hover{color:var(--accent)}.rpf>details.edsek>.rpf{margin:10px 0 0;font-weight:400}
 .rpf label,.rpw{display:block;font-size:13px;color:var(--muted)}
 .rpf input,.rpf select,.rpf textarea,.rpw textarea{display:block;width:100%;margin-top:3px}
 .rpw{margin-bottom:10px}
@@ -634,7 +641,7 @@ html{-webkit-tap-highlight-color:transparent}
 .pt-k.on{border-color:color-mix(in srgb,var(--accent) 70%,transparent)}.pt-kl{color:var(--muted);font-size:14px}.pt-k>b{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
 .pt-kc{font-size:14px;color:var(--muted)}.pt-kc.up{color:#7ccf98}.pt-kc.dn{color:#ff8a80}.pt-kc em{font-style:normal;color:var(--muted)}
 .pt-sp{display:block;width:100%;height:34px;margin-top:6px}
-.pt-mid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}.pt-lc{display:grid;gap:14px;min-width:0}.pt-lc .pt-os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.pt-lc .pt-os li:nth-last-child(2):nth-child(odd){border-bottom:0}
+.pt-mid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}.pt-mid{align-items:stretch}.pt-mid>.pt-wyk{align-self:start}.pt-rc{display:flex;flex-direction:column;gap:14px;min-width:0}.pt-rc>.pt-c{margin:0}.pt-osc{flex:1;display:flex;flex-direction:column;min-height:240px}.pt-osw{position:relative;flex:1;min-height:0}.pt-osw>.pt-os{position:absolute;inset:0;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}.pt-osw>.pt-os::-webkit-scrollbar{width:6px}.pt-osw>.pt-os::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}@media(max-width:1000px){.pt-rc{display:contents}.pt-uw{order:-2}.pt-osc{min-height:0}.pt-osw>.pt-os{position:static;max-height:360px}}.pt-lc{display:grid;gap:14px;min-width:0}.pt-lc .pt-os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.pt-lc .pt-os li:nth-last-child(2):nth-child(odd){border-bottom:0}
 .pt-c{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px 18px;min-width:0}.pt-c h3{margin:0 0 12px;font-size:18px}.pt-c .pt-h2{margin-top:18px}
 .pt-ct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pt-ct h3{margin:0}.pt-ct>small{color:var(--muted)}
 .pt-ch{padding:4px 0 0}.pt-cha{position:relative;height:300px;margin-left:34px;outline:none;touch-action:pan-y}.pt-cha:focus-visible{box-shadow:0 0 0 2px var(--accent);border-radius:6px}.pt-cha svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1596,7 +1603,7 @@ function pct(n){return Math.max(0,Math.min(100,+n||0))}
 function tworcyNorm(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.trim().slice(0,40);if(x&&o.indexOf(x)<0&&o.length<30)o.push(x)});return o}
 function isProgSt(s){return s==="W trakcie"||s==="Korekta"||s==="Testy"}
 function wymagaProc(s){return s==="W trakcie"||s==="Korekta"}
-document.addEventListener("change",function(e){var t=e.target,m=t&&t.id&&/^([fae])_status$/.exec(t.id);if(!m)return;var l=$(m[1]+"_progl"),i=$(m[1]+"_prog");if(!l||!i)return;
+document.addEventListener("change",function(e){var t=e.target,m=t&&t.id&&/^([fae])_status$/.exec(t.id);if(!m)return;if(m[1]==="e"&&$("e_preml"))$("e_preml").style.display=t.value==="Premiera"?"":"none";var l=$(m[1]+"_progl"),i=$(m[1]+"_prog");if(!l||!i)return;
   var on=isProgSt(t.value);l.style.display=on?"":"none";if(on&&+i.value>=100&&wymagaProc(t.value))i.value=0;if(!on&&t.value==="Gotowe")i.value=100;if(on)i.focus()});
 function cls(s){return s==="Gotowe"?"st-done":(s==="Beta"||s==="Testy"||s==="W toku")?"st-wip":isProgSt(s)?"st-prog":(s==="Premiera"||s==="Zapowiedź")?"st-soon":"st-stop"}
 function progPct(g){var p=Math.round(+g.prog);return isFinite(p)&&p<100?Math.max(0,p):null}
@@ -1780,7 +1787,15 @@ function fCnt(g){return (g.link?1:0)+(Array.isArray(g.spolszczenia)?g.spolszczen
 function fFind(name){var k=slug(name||"");if(!k)return null;return (items||[]).find(function(g){return keyOf(g)===k||slug(g.game||"")===k})||null}
 function fLinkOwner(u){u=String(u||"").trim().replace(/\/+$/,"");if(!/^https?:\/\//i.test(u))return null;var n=function(x){return String(x||"").trim().replace(/\/+$/,"")};
   for(var i=0;i<(items||[]).length;i++){var g=items[i];if(n(g.link)===u)return {g:g,a:g.author};if(n(g.dub)===u)return {g:g,a:g.dubAuthor||"dubbing"};var sp=g.spolszczenia||[];for(var j=0;j<sp.length;j++)if(n(sp[j].link)===u)return {g:g,a:sp[j].author}}return null}
-function fUI(){var st=$("f_status").value;$("f_progl").style.display=isProgSt(st)?"":"none";$("f_preml").style.display=st==="Premiera"?"":"none";$("f_verl").style.display=(wymagaProc(st)||st==="Premiera")?"none":"";
+// (15.12, prośba właściciela) DEV dodaje spolszczenie SWOJEJ grupy od razu, bez akceptacji (baza sprawdza grupę – wyzwalacz opiekun_zakres); inne idą do Zgłoszeń jak u wszystkich
+function fDevOd(){var a=String(($("f_author")||{}).value||"").toLowerCase();return isDev()&&myGrp.some(function(x){return x&&a.indexOf(String(x).toLowerCase())>-1})}
+function fDevUI(){var au=$("f_author");if(!au)return;var dh=$("f_devh");
+  if(!isDev()||!myGrp.length){if(dh)dh.remove();$("send").textContent="Wyślij zgłoszenie";return}
+  if(!au.value&&!au.dataset.dv&&myGrp.length===1){au.value=myGrp[0];au.dataset.dv="1"}
+  if(!dh){au.closest("label").insertAdjacentHTML("afterend",'<p class="msg" id="f_devh" style="grid-column:1/-1;margin:0"></p>');dh=$("f_devh")}
+  var od=fDevOd();dh.className="msg"+(od?" ok":"");dh.innerHTML=od?'<i class=ik-shield></i> Jako DEV grupy <b>'+esc(myGrp.join(", "))+'</b> dodajesz to spolszczenie od razu – pojawi się na stronie bez czekania na akceptację.':'Spolszczenia Twojej grupy (<b>'+esc(myGrp.join(", "))+'</b>) dodajesz od razu. Z innym autorem zgłoszenie trafi do sprawdzenia.';
+  $("send").textContent=od?"Dodaj do katalogu":"Wyślij zgłoszenie"}
+function fUI(){fDevUI();var st=$("f_status").value;$("f_progl").style.display=isProgSt(st)?"":"none";$("f_preml").style.display=st==="Premiera"?"":"none";$("f_verl").style.display=(wymagaProc(st)||st==="Premiera")?"none":"";
   $("f_linkt").textContent=isDubT($("f_type").value)?"Link do dubbingu":"Link do spolszczenia lub artykułu";
   if($("f_lore").value||$("f_gr").value){$("f_lekw").style.display="";$("f_lekb").style.display="none"}
   var g=fFind($("f_game").value),h=$("f_ghint");if(g){var n=fCnt(g);h.innerHTML="Ta gra jest już w katalogu"+(n?" (<b>"+fPl(n)+"</b>)":"")+". Twoje zgłoszenie zostanie dodane jako kolejne spolszczenie. <a href=\"/gra/"+esc(keyOf(g))+"/\" target=\"_blank\" rel=\"noopener\">Zobacz stronę gry ↗</a>";h.style.display=""}else h.style.display="none";
@@ -1802,9 +1817,9 @@ $("f_game").addEventListener("keydown",function(e){var bs=$("f_sugg").querySelec
 FIDS.forEach(function(i){var el=$(i);if(!el)return;el.addEventListener("input",function(){fUI();fSave()});el.addEventListener("change",function(){fUI();fSave()})});
 $("f_lekb").onclick=function(){$("f_lekw").style.display="";this.style.display="none";this.setAttribute("aria-expanded","true");$("f_lore").focus()};
 $("f_loginb").onclick=function(){fSave();openModal(loginHtml())};
-async function submitReport(kind,game,data,note){
+async function submitReport(kind,game,data,note,status){
   if(!me()){openModal(loginHtml());return {err:"Aby wysłać zgłoszenie, zaloguj się."}}
-  var row={kind:kind,game:game,data:data,note:note||null,user_name:nick()||null};
+  var row={kind:kind,game:game,data:data,note:note||null,user_name:nick()||null};if(status)row.status=status;
   var r=await sb.from("submissions").insert(row);
   if(r.error)return {err:/Zbyt szybko|limit/i.test(r.error.message)?r.error.message:"Nie udało się wysłać zgłoszenia: "+r.error.message};
   return {ok:true}}
@@ -1820,8 +1835,11 @@ $("send").onclick=async function(){
   if(st==="Premiera"&&v("f_prem"))data.premiera=v("f_prem");
   if(v("f_lore"))data.lore=v("f_lore");if(v("f_gr"))data.gamereader=v("f_gr");
   var note=v("f_note");if(data.premiera&&fFind(data.game))note=(note?note+"\n":"")+"Data premiery: "+data.premiera;
-  $("send").disabled=true;var r=await submitReport("new",data.game,data,note);$("send").disabled=false;
-  if(r.ok){say("Dziękujemy! Zgłoszenie trafiło do moderacji.");["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
+  var devOd=fDevOd(),gk=fFind(data.game);gk=gk?keyOf(gk):slug(data.game);
+  $("send").disabled=true;var r=await submitReport("new",data.game,data,note,devOd?"done":null);$("send").disabled=false;
+  if(r.ok&&devOd){odswiezStrone();loadCatalog();$("fmsg").innerHTML='Dodano! Spolszczenie jest już w katalogu. <a href="/gra/'+esc(gk)+'/">Zobacz stronę gry ↗</a> (pełna strona przebuduje się sama w kilka minut).';$("fmsg").className="msg ok"}
+  else if(r.ok)say("Dziękujemy! Zgłoszenie trafiło do moderacji.");
+  if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem"].forEach(function(i){$(i).value=""});delete $("f_author").dataset.dv;$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
 };
 ["q","fp","fg","ft","fs","fz","sort"].forEach(function(i){$(i).addEventListener("input",function(){page=1;render()})});
 $("ps").value=String(PS);
@@ -1985,7 +2003,7 @@ async function loadRole(){
   if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp,myPliki])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
   roleUI()}
 function roleUI(){
-  updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
+  try{if($("f_author"))fDevUI()}catch(e){}updateAuth();try{var fzv=modWidok();$("fz").style.display=fzv?"":"none";if(!fzv)$("fz").value="";if(fzv)dodajZnaczki()}catch(e){}if(typeof onSubs!=="undefined"&&onSubs){if($("subview").querySelector(".sub"))openSubs(true);else renderSubs()}if(typeof onAdd!=="undefined"&&onAdd)renderAdd();if(typeof onMods!=="undefined"&&onMods)renderMods();if(typeof onNews!=="undefined"&&onNews)renderNews();if(typeof onKonto!=="undefined"&&onKonto)renderKonto()}
 // ===== Własny nick na stronie (tabela profiles – SQL profile-nick.sql). Nick z profilu ma pierwszeństwo przed danymi z Google/Discorda. =====
 // PROF.ok: null = jeszcze nie wczytano, false = brak tabeli lub błąd (wtedy nic nie pokazujemy i działa stary podpis).
 var PROF={ok:null,row:null,u:null},NICKASKED=false,CONFIRM=false;
@@ -2600,34 +2618,41 @@ function openModEdit(g){
   if(!CM||!mozeEdytowac(g)||!g)return;editG=g;
   var opt=function(a,cur){a=a.slice();if(cur&&a.indexOf(cur)<0)a.push(cur);return a.map(function(x){return '<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(x||"— brak —")+'</option>'}).join("")};
   var v=function(k){return esc(g[k]==null?"":String(g[k]))};
-  openModal('<h2>Edytuj wpis</h2><p class="msg">Zmiany pojawią się w katalogu od razu, a na stronie gry w ciągu ok. 3 minut. Zmieniona nazwa nie psuje komentarzy ani głosów.</p>'+
+  openModal('<h2>Edytuj wpis</h2><p class="msg">Zmiany widać w katalogu i na stronie gry od razu. Pełna strona gry przebuduje się sama w ciągu kilku minut. Zmieniona nazwa nie psuje komentarzy ani głosów.</p>'+
    '<div class="rpf">'+
+   '<h3 class="edsek"><i class=ik-pad></i> Gra</h3>'+
    '<label style="grid-column:1/-1">Gra *<input id="e_game" maxlength="150" value="'+v("game")+'"></label>'+
    '<div class="rpw">Platforma'+platPicker("e_platform",g.platform||"")+'</div>'+
    '<label>Gatunek<input id="e_genre" list="gl_mod" maxlength="40" autocomplete="off" placeholder="wybierz z listy lub wpisz własny" value="'+v("genre")+'"></label>'+
+   '<label style="grid-column:1/-1">Numer Steam albo link do sklepu Steam (puste = brak)<input id="e_steam" maxlength="300" autocomplete="off" value="'+esc(steamStr(g))+'" placeholder="np. 1030840 albo https://store.steampowered.com/app/1030840/">'+STEAM_HINT+'</label>'+steamFindHtml("e")+
+   '<label style="grid-column:1/-1">Adres okładki (https://… lub img/nazwa.jpg)<input id="e_img" maxlength="500" value="'+v("img")+'"><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Obrazek znajdziesz na <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener">steamgriddb.com</a> (zakładka „Grids”, prawy przycisk myszy → „Kopiuj adres obrazu”). Puste pole usuwa okładkę.</small></label>'+
+   (pasekDla(g)?'<label style="grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input id="e_opas" type="checkbox" style="width:auto"'+(g.okladkaPasek?' checked':'')+'> Okładka ma już pasek platformy (np. PSP na górze) – nie dokładaj drugiego</label>':'')+
+   '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="e_opis" rows="2" maxlength="1500" style="width:100%;display:block">'+v("opis")+'</textarea></label>'+
+   '<h3 class="edsek"><i class=ik-clip></i> Spolszczenie</h3>'+
+   '<label>Polska wersja<select id="e_pl"><option value=""'+(g.pl==="of"?'':' selected')+'>Fanowskie spolszczenie</option><option value="of"'+(g.pl==="of"?' selected':'')+'>Oficjalna (od twórców), bez spolszczenia</option></select></label>'+
+   '<label>Autor / grupa<input id="e_author" list="al_mod" autocomplete="off" maxlength="100" value="'+v("author")+'"></label>'+
    '<label>Zakres<select id="e_type">'+opt(TYPY,g.type||"Napisy")+'</select></label>'+
    '<label>Status<select id="e_status">'+opt(["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],g.status||"Gotowe")+'</select></label>'+
-   '<label>Data premiery (dla statusu Premiera)<input id="e_premiera" type="date" value="'+v("premiera")+'"></label>'+
-   '<label id="e_progl"'+(isProgSt(g.status)?'':' style="display:none"')+'>Ukończono (%)<input id="e_prog" type="number" min="0" max="100" value="'+v("prog")+'"></label>'+
    '<label>Wersja<input id="e_ver" maxlength="40" value="'+v("ver")+'"></label>'+
-   '<label style="grid-column:1/-1">Autor / grupa<input id="e_author" list="al_mod" autocomplete="off" maxlength="100" value="'+v("author")+'"></label>'+
-   '<label>Polska wersja<select id="e_pl"><option value=""'+(g.pl==="of"?'':' selected')+'>Fanowskie spolszczenie</option><option value="of"'+(g.pl==="of"?' selected':'')+'>Oficjalna (od twórców), bez spolszczenia</option></select></label>'+
+   '<label id="e_progl"'+(isProgSt(g.status)?'':' style="display:none"')+'>Ukończono (%)<input id="e_prog" type="number" min="0" max="100" value="'+v("prog")+'"></label>'+
+   '<label id="e_preml"'+(g.status==="Premiera"?'':' style="display:none"')+'>Data premiery<input id="e_premiera" type="date" value="'+v("premiera")+'"></label>'+
    '<label style="grid-column:1/-1">Link do spolszczenia lub artykułu (wymagany dla fanowskiego spolszczenia, https://…)<input id="e_link" type="url" maxlength="500" value="'+v("link")+'"></label>'+
    (myPliki?'<div class="plup" style="grid-column:1/-1"><label class="plchk" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="e_plok" style="width:auto;margin:0"> Mam prawo udostępnić ten plik</label><p class="btns" style="justify-content:flex-start;margin:6px 0"><button class="btn" type="button" id="e_plbtn"><i class=ik-folder></i> Wgraj plik na serwer GryPoPolsku</button></p><input type="file" id="e_plfile" style="display:none"><div class="plbar" id="e_plbar" hidden><i></i></div><small class="cvmuted" id="e_plmsg">Plik trafi na cdn.grypopolsku.pl (stały link), a link powyżej wpisze się sam. Pliki: .zip, .rar, .7z, .exe, .xdelta, .ppf, .ips, .bps, .apk, .pak.</small></div>':'')+
-   '<label><i class=ik-mic></i> Lektor w LoreSpeak (link; puste = brak)<input id="e_lore" type="url" maxlength="500" value="'+v("lore")+'"></label>'+
-   '<label><i class=ik-mic></i> Lektor w GameReader 2.0 (link; puste = brak)<input id="e_gr" type="url" maxlength="500" value="'+v("gamereader")+'"></label>'+
-   '<label style="grid-column:1/-1"><i class=ik-mic></i> Fanowski dubbing (link; puste = brak). Do gier z oficjalnym PL albo spolszczeniem, które mają osobny dubbing<input id="e_dub" type="url" maxlength="500" value="'+v("dub")+'"></label>'+
+   '<label style="grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input id="e_upd" type="checkbox" style="width:auto"> Odśwież datę aktualizacji (wpis wskoczy na górę „Najnowsze”)</label>'+
+   '<p class="msg" style="grid-column:1/-1;margin:0">Instrukcję, linki do autorów i twórców spolszczenia edytujesz w menu ⋯ → „<i class=ik-clip></i> Informacje o spolszczeniu”.</p>'+
+   '<h3 class="edsek"><i class=ik-plus></i> Dodatkowe spolszczenia</h3>'+
+   '<div style="grid-column:1/-1"><p class="msg" style="margin:0 0 8px">Główne spolszczenie jest wyżej. Tutaj dodajesz inne, np. od drugiej grupy.</p><div id="e_sp">'+spNorm(spExtra(g)).map(spRow).join("")+'</div><button class="btn" type="button" id="e_spadd"><i class=ik-plus></i> Dodaj kolejne spolszczenie</button></div>'+
+   '<details class="edsek"'+(g.lore||g.gamereader||g.dub?' open':'')+'><summary><i class=ik-mic></i> Lektor i dubbing</summary><div class="rpf">'+
+   '<label>Lektor w LoreSpeak (link; puste = brak)<input id="e_lore" type="url" maxlength="500" value="'+v("lore")+'"></label>'+
+   '<label>Lektor w GameReader 2.0 (link; puste = brak)<input id="e_gr" type="url" maxlength="500" value="'+v("gamereader")+'"></label>'+
+   '<label style="grid-column:1/-1">Fanowski dubbing (link; puste = brak). Do gier z oficjalnym PL albo spolszczeniem, które mają osobny dubbing<input id="e_dub" type="url" maxlength="500" value="'+v("dub")+'"></label>'+
    '<label>Autor dubbingu<input id="e_dubauthor" maxlength="100" value="'+v("dubAuthor")+'"></label>'+
    '<label>Status dubbingu<select id="e_dubstatus">'+opt(["Gotowe","Beta","Testy"],g.dubStatus||"Gotowe")+'</select></label>'+
-   '<label><i class=ik-film></i> Film z YouTube (link; puste = brak)<input id="e_yt" type="url" maxlength="300" value="'+v("yt")+'"></label>'+
+   '</div></details>'+
+   '<details class="edsek"'+(g.yt?' open':'')+'><summary><i class=ik-film></i> Film z YouTube</summary><div class="rpf">'+
+   '<label>Link do filmu (link; puste = brak)<input id="e_yt" type="url" maxlength="300" value="'+v("yt")+'"></label>'+
    '<label>Podpis filmu (opcjonalnie)<input id="e_ytt" maxlength="80" value="'+v("ytt")+'"></label>'+
-   '<label style="grid-column:1/-1">Adres okładki (https://… lub img/nazwa.jpg)<input id="e_img" maxlength="500" value="'+v("img")+'"><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Obrazek znajdziesz na <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener">steamgriddb.com</a> (zakładka „Grids”, prawy przycisk myszy → „Kopiuj adres obrazu”). Puste pole usuwa okładkę.</small></label>'+
-   (pasekDla(g)?'<label style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input id="e_opas" type="checkbox" style="width:auto"'+(g.okladkaPasek?' checked':'')+'> Okładka ma już pasek platformy (np. PSP na górze) – nie dokładaj drugiego</label>':'')+
-   '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="e_opis" rows="2" maxlength="1500" style="width:100%;display:block">'+v("opis")+'</textarea></label>'+
-   '<p class="msg" style="grid-column:1/-1;margin:0">Instrukcję, linki do autorów i twórców spolszczenia edytujesz w menu ⋯ → „<i class=ik-clip></i> Informacje o spolszczeniu”.</p>'+
-   '<label style="grid-column:1/-1">Numer Steam albo link do sklepu Steam (puste = brak)<input id="e_steam" maxlength="300" autocomplete="off" value="'+esc(steamStr(g))+'" placeholder="np. 1030840 albo https://store.steampowered.com/app/1030840/">'+STEAM_HINT+'</label>'+steamFindHtml("e")+
-   '<div style="grid-column:1/-1"><b>Dodatkowe spolszczenia tej gry</b><p class="msg" style="margin:2px 0 8px">Główne spolszczenie jest w polach powyżej. Tutaj dodajesz inne, np. od drugiej grupy.</p><div id="e_sp">'+spNorm(spExtra(g)).map(spRow).join("")+'</div><button class="btn" type="button" id="e_spadd"><i class=ik-plus></i> Dodaj kolejne spolszczenie</button></div>'+
-   '<label style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input id="e_upd" type="checkbox" style="width:auto"> Odśwież datę aktualizacji (wpis wskoczy na górę „Najnowsze”)</label>'+
+   '</div></details>'+
    '</div><p class="msg" id="e_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="e_go">Zapisz zmiany</button><button class="btn nob" type="button" id="e_close">Anuluj</button>'+(isAdmin()?'<button class="btn nob" type="button" id="e_del" style="margin-left:auto"><i class=ik-trash></i> Usuń z katalogu</button>':'')+'</p>');
   if(!isMod()){var eg=$("e_game");if(eg){eg.readOnly=true;eg.title="Nazwę gry zmienia moderator"}var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator"}if(isDev()){var ea=$("e_author");if(ea){ea.readOnly=true;ea.title="Autora (grupę) zmienia moderator"}}}
   setTimeout(function(){var f=$("e_game");if(f)f.focus();if(!steamStr(g)&&/pc/i.test(g.platform||"")&&!/emu/i.test(g.platform||""))steamFind("e")},50)}
@@ -4099,7 +4124,10 @@ async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTra
   PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
 var PULDEV_P={zmiany:"co nowego",zmianyV:"co nowego (wersja)",ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
 function pulDevWart(f,v){v=String(v==null?"":v);if(f==="spolszczenia"||f==="linki"){try{var a=JSON.parse(v||"[]");return Array.isArray(a)?a.length+" szt.":"—"}catch(e){return "—"}}return v.length>90?v.slice(0,87)+"…":(v||"—")}
-function pulDevHtml(D){var w=[];(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", ");(d.changes||[]).forEach(function(c){
+function pulDevHtml(D){var w=[];(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", ");
+    if(r.kind==="new"){var gk=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(d.id||""))?d.id:slug(d.game||r.game||"");   // (15.12) DEV dodał spolszczenie od razu, bez akceptacji
+      w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.user_name||gr||"DEV")+'</b> · dodał spolszczenie <a href="/gra/'+esc(gk)+'/">'+esc(d.game||r.game||"")+'</a> <ins>'+esc([d.author,d.platform,d.ver&&d.ver!=="—"?"wersja "+d.ver:"",d.status].filter(Boolean).join(" · "))+'</ins>'+(d.link?' <a href="'+esc(d.link)+'" target="_blank" rel="noopener">link ↗</a>':'')});return}
+    (d.changes||[]).forEach(function(c){
     var od=String(c.from==null?"":c.from),na=String(c.to==null?"":c.to),zn=!od&&na?"+":od&&!na?"−":"~";
     w.push({t:r.created_at,h:'<span class="pudz '+(zn==="+"?"p":zn==="−"?"m":"z")+'">'+zn+'</span><b>'+esc(r.user_name||gr||"DEV")+'</b> · <a href="/gra/'+esc(slug(d.key||r.game||""))+'/">'+esc(r.game||d.key||"")+'</a>: '+esc(PULDEV_P[c.field]||c.field)+' '+(zn==="+"?'<ins>'+esc(pulDevWart(c.field,na))+'</ins>':zn==="−"?'<del>'+esc(pulDevWart(c.field,od))+'</del>':'<del>'+esc(pulDevWart(c.field,od))+'</del> → <ins>'+esc(pulDevWart(c.field,na))+'</ins>')})})});
   (D.p||[]).forEach(function(r){w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.kto||"DEV")+'</b> · wgrał plik <a href="https://cdn.grypopolsku.pl/'+esc(r.klucz)+'" target="_blank" rel="noopener">'+esc(r.nazwa)+'</a> ('+plMB(+r.rozmiar||0)+')'+(r.status!=="gotowe"?' <span class="cvmuted">· '+(r.status==="blad"?"nie doszedł w całości":"w trakcie")+'</span>':'')})});
@@ -4107,7 +4135,7 @@ function pulDevHtml(D){var w=[];(D.z||[]).forEach(function(r){var d=r.data||{},g
   var dt=function(t){var x=new Date(t);return String(x.getDate()).padStart(2,"0")+"."+String(x.getMonth()+1).padStart(2,"0")+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")};
   return '<div class="pudev"><h4><i class=ik-users></i> Zmiany DEV-ów <span class="cvmuted">(na żywo, ostatnie 30 dni)</span></h4>'+(w.length?'<ul>'+w.slice(0,60).map(function(x){return '<li><time>'+dt(x.t)+'</time> '+x.h+'</li>'}).join("")+'</ul>':'<p class="cvmuted" style="margin:0">Na razie żaden DEV nic nie zmieniał.</p>')+'</div>'}
 async function pulDevLaduj(){if(!CM||!me()||!isAdmin()||!onPul)return;
-  try{var od=new Date(Date.now()-30*864e5).toISOString(),r=await Promise.all([sb.from("submissions").select("id,game,data,user_name,created_at").eq("kind","modedit").not("data->grupy","is",null).gte("created_at",od).order("created_at",{ascending:false}).limit(60),
+  try{var od=new Date(Date.now()-30*864e5).toISOString(),r=await Promise.all([sb.from("submissions").select("id,kind,game,data,user_name,created_at").in("kind",["modedit","new"]).not("data->grupy","is",null).gte("created_at",od).order("created_at",{ascending:false}).limit(60),
     sb.from("pliki_dev").select("kto,nazwa,klucz,rozmiar,status,created_at").gte("created_at",od).order("created_at",{ascending:false}).limit(60)]);
     if(r[0].error)return;var nowe={z:r[0].data||[],p:(r[1]&&!r[1].error&&r[1].data)||[]};if(JSON.stringify(nowe)===JSON.stringify(PUL.dev))return;PUL.dev=nowe;if(onPul)renderPul()}catch(e){}}
 setInterval(function(){if(onPul&&!document.hidden)pulDevLaduj()},30000);
@@ -4450,10 +4478,10 @@ function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()];
   if(al.length>3)uw+='<p class="pt-nic">…i jeszcze '+(al.length-3)+' – oznaczone w tabeli niżej jako „⛔ Wstrzymane”.</p>';
   if(bo.length)uw+='<div class="pt-al y"><span class="pt-ai" aria-hidden="true">💬</span><div><b>'+(bo.length===1?'1 wpis':bo.length+(bo.length<5?' wpisy':' wpisów'))+' w Tawernie bez odpowiedzi</b>'+bo.map(function(b){return '<a class="pt-aw" href="/tawerna/'+(+b.id)+'/">„'+esc(b.t||"bez tytułu")+'” <span>· '+esc(b.n)+'</span></a>'}).join("")+'</div></div>';
   var os=(D.ostatnio||[]).map(function(o){return '<li><span class="pt-oi" aria-hidden="true">'+(o.typ==="ocena"?'★':'💬')+'</span><div>'+(o.typ==="ocena"?'Nowa ocena '+(+o.o||0)+'★ – <a href="/gra/'+esc(o.p)+'/">'+esc(o.n)+'</a>':'Nowy wpis <a href="/tawerna/'+(+o.id)+'/">„'+esc(o.tt||"bez tytułu")+'”</a> – '+esc(o.n))+'<small>'+esc(komAgo(o.t))+'</small></div></li>'}).join("");
-  // (15.12, uwaga właściciela) „Ostatnio” pod wykresem (2 kolumny) – ramka wykresu nie rozciąga się już do wysokości prawej kolumny
-  h+='<div class="pt-mid"><div class="pt-lc"><div class="pt-c"><div class="pt-ct"><h3>Pobrania i wejścia</h3><small>'+(DST.okres==="7d"||DST.okres==="1d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></div>'+dstWykres(dni,P,Wj)+'</div>'+
-    '<div class="pt-c"><h3>Ostatnio</h3>'+(os?'<ul class="pt-os">'+os+'</ul>':'<p class="pt-nic">W ostatnich 2 tygodniach nie było nowych ocen ani wpisów.</p>')+'</div></div>'+
-    '<div class="pt-c"><h3>Wymaga uwagi</h3>'+(uw||'<p class="pt-nic">✔ Nic nie czeka – pliki są w porządku, a wpisy w Tawernie mają odpowiedzi.</p>')+'</div></div>';
+  // (15.12, prośba właściciela) „Ostatnio” w prawej kolumnie pod „Wymaga uwagi”, z przewijaniem – lista wypełnia miejsce do wysokości wykresu (pt-osw), dalej przewija się
+  h+='<div class="pt-mid"><div class="pt-c pt-wyk"><div class="pt-ct"><h3>Pobrania i wejścia</h3><small>'+(DST.okres==="7d"||DST.okres==="1d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></div>'+dstWykres(dni,P,Wj)+'</div>'+
+    '<div class="pt-rc"><div class="pt-c pt-uw"><h3>Wymaga uwagi</h3>'+(uw||'<p class="pt-nic">✔ Nic nie czeka – pliki są w porządku, a wpisy w Tawernie mają odpowiedzi.</p>')+'</div>'+
+    '<div class="pt-c pt-osc"><h3>Ostatnio</h3>'+(os?'<div class="pt-osw"><ul class="pt-os">'+os+'</ul></div>':'<p class="pt-nic">W ostatnich 2 tygodniach nie było nowych ocen ani wpisów.</p>')+'</div></div></div>';
   // tabela „Moje spolszczenia”
   var q=DST.q.trim().toLowerCase(),L=G.filter(function(g){return !q||g.n.toLowerCase().indexOf(q)>=0}),so=DST.sort,
     wart=function(g){return so==="n"?g.n:so==="oc"?(g.oc?g.oc.s*1000+g.oc.n:-1):(+g[so]||0)};

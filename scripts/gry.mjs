@@ -162,7 +162,13 @@ let SKANPC={};
  catch(e){try{SKANPC=JSON.parse(fs.readFileSync(kopia,"utf8"))}catch(e2){SKANPC={}}}}
 // (10.12) ręczne blokady (skan-recznie.json w tym repozytorium): plik groźny wg VirusTotal, choć ClamAV / Defender go nie widzą.
 // Klucz jak w skanerach (vet:…, bz:…, u:…). Blokada trzyma, aż wpis zostanie usunięty ręcznie; sha256 – plik, którego dotyczy. Zablokowana gra znika też ze strony /archiwum/.
-let RECZNIE={};try{RECZNIE=JSON.parse(fs.readFileSync("dane/skan-recznie.json","utf8")).pliki||{}}catch(e){RECZNIE={}}
+let RECZNIE={},RECZ_SHA={};try{const j=JSON.parse(fs.readFileSync("dane/skan-recznie.json","utf8"));RECZNIE=j.pliki||{};RECZ_SHA=j.sha||{}}catch(e){RECZNIE={};RECZ_SHA={}}
+// (15.12) blokada po odcisku pliku („sha” w skan-recznie.json): trzyma ten konkretny plik, pod jakimkolwiek linkiem. Liczy się ostatni znany plik pod linkiem
+// (nowszy wynik z chmury / komputera). Autor podmieni plik → skaner widzi inny odcisk → blokada sama schodzi (nowy plik sprawdzany normalnie).
+const shaZ=x=>x?[x.sha256].concat((x.pliki||[]).map(f=>f&&f.sha256)).filter(h=>/^[0-9a-f]{64}$/i.test(h||"")).map(h=>h.toLowerCase()):[];
+function reczna(k){if(!k)return null;if(RECZNIE[k])return RECZNIE[k];
+  const ost=[SKAN[k],SKANPC[k]].filter(x=>x&&shaZ(x).length).sort((a,b)=>String(b.sprawdzono||"").localeCompare(String(a.sprawdzono||"")))[0];
+  const h=shaZ(ost).find(h=>RECZ_SHA[h]);return h?{...RECZ_SHA[h],sha256:h}:null}
 // (4.12) lista archiwum z programu na PC (archiwum-pc.json): wszystkie wersje, które są w kopii – także starsze. Brak pliku = strona /archiwum/ bierze dane ze skan-pc.json (same aktualne wersje).
 let ARCHPC=null;
 if(!process.env.GRY_BEZ_SKANU){try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/archiwum-pc.json",{signal:AbortSignal.timeout(15000)});if(r.ok){const d=await r.json();if(d&&d.wpisy&&Object.keys(d.wpisy).length)ARCHPC=d.wpisy}}catch(e){ARCHPC=null}}
@@ -201,7 +207,7 @@ function tarcza(sp){
   let r=rc||rp?{...(rp||{}),...(rc||{}),werdykt:[rc&&rc.werdykt,rp&&rp.werdykt].filter(Boolean).sort((a,b)=>(ZLE[b]||0)-(ZLE[a]||0))[0],
     clam:(rc&&rc.clam)||(rp&&rp.clam),defender:rp&&rp.defender,czujnik:(rc&&rc.czujnik)||(rp&&rp.czujnik),
     sprawdzono:[rc&&rc.sprawdzono,rp&&rp.sprawdzono].filter(Boolean).sort().pop()}:null;
-  const rr=RECZNIE[k];   // (10.12) ręczna blokada – trzyma, dopóki ktoś nie usunie wpisu ze skan-recznie.json (link może podawać już nowszy plik niż wersja w katalogu)
+  const rr=reczna(k);   // (10.12) ręczna blokada – trzyma, dopóki ktoś nie usunie wpisu ze skan-recznie.json (link może podawać już nowszy plik niż wersja w katalogu)
   if(rr)r={...(r||{}),plik:rr.plik||(r&&r.plik),rozmiar:rr.rozmiar||(r&&r.rozmiar),werdykt:"🔴",reczne:rr,sprawdzono:rr.data||(r&&r.sprawdzono)};
   const aktualny=!!r;
   const id="tz"+(++tzN);
@@ -486,9 +492,9 @@ if(!ONLY.length||process.env.GRY_AZ){
     const rozm=n=>(n>=1073741824?(n/1073741824).toFixed(1)+" GB":n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB").replace(".",",");
     const wers=v=>{v=String(v||"").trim();const m=v.match(/^(\d{4}-\d\d-\d\d)[ T]\d\d:\d\d/);return m?"z "+dateLong(m[1]):(v||"—")};
     const W=[],plikiTxt=l=>l.length===1?String(l[0].nazwa):l.length+" plików ("+l.slice(0,3).map(f=>String(f.nazwa).split(/[\\/]/).pop()).join(", ")+(l.length>3?", …":"")+")";
-    if(ARCHPC){for(const k of Object.keys(ARCHPC)){const x=ARCHPC[k],d=doGry.get(k),ws=(x.wersje||[]).filter(v=>v&&Array.isArray(v.pliki)&&v.pliki.length&&(v.werdykt==="🟢"||v.werdykt==="🟡")&&!RECZNIE[k]);
+    if(ARCHPC){for(const k of Object.keys(ARCHPC)){const x=ARCHPC[k],d=doGry.get(k),ws=(x.wersje||[]).filter(v=>v&&Array.isArray(v.pliki)&&v.pliki.length&&(v.werdykt==="🟢"||v.werdykt==="🟡")&&!reczna(k));
         ws.forEach((v,i)=>W.push({gra:d?d.o.g.game:String(x.gra||"").replace(/\s*-?\s*\[.*$/,"").trim()||"—",s:d?d.o.s:"",autor:String(x.autor||(d&&d.a)||"").trim(),wer:wers(v.wersja),plik:plikiTxt(v.pliki),roz:v.pliki.reduce((a,f)=>a+(+f.rozmiar||0),0),kiedy:String(v.data||"").slice(0,10),st:i<ws.length-1,akt:ws.length>1&&i===ws.length-1,nr:i}))}}
-    else for(const k of Object.keys(SKANPC)){const v=SKANPC[k];if(!v||!v.plik||(v.werdykt!=="🟢"&&v.werdykt!=="🟡")||RECZNIE[k])continue;const d=doGry.get(k);
+    else for(const k of Object.keys(SKANPC)){const v=SKANPC[k];if(!v||!v.plik||(v.werdykt!=="🟢"&&v.werdykt!=="🟡")||reczna(k))continue;const d=doGry.get(k);
       W.push({gra:d?d.o.g.game:String(v.gra||"").replace(/\s*-?\s*\[.*$/,"").trim()||"—",s:d?d.o.s:"",autor:String(v.autor||(d&&d.a)||"").trim(),wer:wers(v.wersja),plik:String(v.plik),roz:+v.rozmiar||0,kiedy:String(v.sprawdzono||"").slice(0,10)})}
     W.sort((x,y)=>x.gra.localeCompare(y.gra,"pl",{sensitivity:"base"})||x.autor.localeCompare(y.autor,"pl")||(y.nr||0)-(x.nr||0)||y.kiedy.localeCompare(x.kiedy));   // w obrębie spolszczenia: najnowsza wersja pierwsza
     built.arch=W.length;

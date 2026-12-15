@@ -337,6 +337,8 @@ function renderPow(){var c=$("twc"),u=me();if(!c)return;
     var grp={};km.forEach(function(x){if(/^[wo]\d/.test(String(x.kom_id||"")))return;
       if(x.typ==="okazja"){var tk=new Date(x.created_at).getTime(),lk=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lk))lk="/";   // (14.12) ulubiona gra w promocji (Super okazje)
         items.push({t:tk,h:'<a class="twpw'+(sn&&tk>sn?" nw":"")+'" href="'+esc(lk)+'">'+av(x.avatar||null,x.moj)+'<span class="twpx"><span>🏷️ <b>'+esc(x.moj)+'</b> jest w promocji: '+esc(x.tresc||"")+'</span><span class="d">♥ Ulubione · '+ago(x.created_at)+'</span></span></a>'});return}
+      if(x.typ==="skan"){var ts=new Date(x.created_at).getTime(),ls=String(x.kom_id||"/");if(!/^\/[^\/]/.test(ls))ls="/";   // (15.12) DEV: plik grupy z czerwonym wynikiem
+        items.push({t:ts,h:'<a class="twpw'+(sn&&ts>sn?" nw":"")+'" href="'+esc(ls)+'">'+av(x.avatar||null,x.moj)+'<span class="twpx"><span>⛔ <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"pobieranie wstrzymane")+'</span><span class="d">🛡️ Panel twórcy · '+ago(x.created_at)+'</span></span></a>'});return}
       if(x.typ==="zgl"){var tg=new Date(x.created_at).getTime(),lg=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lg))lg="/";   // (11.12) przyjęte zgłoszenie (+10 pkt)
         items.push({t:tg,h:'<a class="twpw'+(sn&&tg>sn?" nw":"")+'" href="'+esc(lg)+'">'+av(x.avatar||null,x.moj)+'<span class="twpx"><span>✅ <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"zgłoszenie przyjęte")+'</span><span class="d">📮 Zgłoszenia · '+ago(x.created_at)+'</span></span></a>'});return}
       if(x.typ==="premiera"||x.typ==="mamy"||x.typ==="wersja"){var tu=new Date(x.created_at).getTime(),lu=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lu))lu="/";   // (6.12) ulubione (powiad_sys)

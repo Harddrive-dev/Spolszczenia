@@ -1,15 +1,18 @@
 {
- "_opis": "Ręczne blokady plików spolszczeń (czyta scripts/gry.mjs): czerwona tarcza i wstrzymane „Pobierz”. Klucz jak w skan-pc.json / skan-wyniki.json. Blokada trzyma, dopóki wpis nie zostanie usunięty (po wyjaśnieniu z autorem).",
- "pliki": {
-  "u:e9224096b45b": {
+ "_opis": "Ręczne blokady plików spolszczeń (czyta scripts/gry.mjs i funkcja Supabase „statystyki”): czerwona tarcza i wstrzymane „Pobierz”. Blokada trzyma, dopóki wpis nie zostanie usunięty (po wyjaśnieniu z autorem).",
+ "_sha": "(15.12) ZALECANE – „sha”: blokada konkretnego PLIKU po odcisku sha256 (z programu na PC / VirusTotal). Działa pod każdym linkiem, pod którym skaner ostatnio widział ten plik; gdy autor podmieni plik, blokada sama schodzi, a nowy plik jest sprawdzany normalnie.",
+ "_pliki": "„pliki”: blokada LINKU (klucz jak w skan-pc.json / skan-wyniki.json, np. u:<sha1 linku>, vet:<id>) – trzyma bez względu na plik, do usunięcia wpisu.",
+ "sha": {
+  "f570bc51467df36287a9d71619b46e3336f8324dd3632f9ed0940cf045ed190c": {
    "gra": "Grand Theft Auto1: Definitive Retro Edition (GTA 1 + London '69 + London '61)",
    "autor": "Na100procent",
    "wersja": "1.98",
    "plik": "GTA1_DRE_1.98.rar",
    "rozmiar": 205600459,
-   "sha256": "f570bc51467df36287a9d71619b46e3336f8324dd3632f9ed0940cf045ed190c",
    "powod": "Microsoft Defender wykrywa Trojan:Win32/Pomal!rfn, VirusTotal: 22 z 62 antywirusów (najwięcej w plikach London1961.exe i London1969.exe). Czekamy na wyjaśnienie od autora.",
-   "data": "2026-12-14T20:15:00Z"
+   "data": "2026-12-14T20:15:00Z",
+   "link": "https://megawrzuta.pl/us8su9d3"
   }
- }
+ },
+ "pliki": {}
 }

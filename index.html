@@ -1502,7 +1502,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=14" defer></script><script src="/ulub.js?v=4" defer></script>
+<script src="/powiad.js?v=15" defer></script><script src="/ulub.js?v=4" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -3364,6 +3364,8 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
   // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12) → strona wpisu w Tawernie (od 3.12 też przy grach)
   (pw||[]).forEach(function(x){if(x.typ==="okazja"){var tk=new Date(x.created_at).getTime(),lk=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lk))lk="/";   // (14.12) ulubiona gra w promocji (Super okazje, powiad_sys)
       km.push({t:tk,nw:!!(sn&&tk>sn),h:item("🏷️","pp",'<b>'+esc(x.moj)+'</b> jest w promocji: '+esc(x.tresc||""),"","♥ Ulubione",tk,!!(sn&&tk>sn),lk)});return}
+    if(x.typ==="skan"){var ts=new Date(x.created_at).getTime(),ls=String(x.kom_id||"/");if(!/^\/[^\/]/.test(ls))ls="/";   // (15.12) DEV: plik grupy z czerwonym wynikiem (powiad_sys)
+      km.push({t:ts,nw:!!(sn&&ts>sn),h:item("⛔","pp",'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"pobieranie wstrzymane"),"","🛡️ Panel twórcy",ts,!!(sn&&ts>sn),ls)});return}
     if(x.typ==="zgl"){var tg=new Date(x.created_at).getTime(),lg=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lg))lg="/";   // (11.12) przyjęte zgłoszenie (+10 pkt, powiad_sys)
       km.push({t:tg,nw:!!(sn&&tg>sn),h:item("✅","pp",'<b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"zgłoszenie przyjęte"),"","📮 Zgłoszenia",tg,!!(sn&&tg>sn),lg)});return}
     if(x.typ==="premiera"||x.typ==="mamy"||x.typ==="wersja"){var tu=new Date(x.created_at).getTime(),lu=String(x.kom_id||"/");if(!/^\/[^\/]/.test(lu))lu="/";   // (6.12) ulubione (powiad_sys)

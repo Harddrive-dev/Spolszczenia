@@ -1918,13 +1918,14 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 // Zalogowani: „widziane do” zapisane też na koncie (kom_seen_at / kom_przeczytane) – przeczytane na telefonie gaśnie na komputerze i odwrotnie
 async function komSync(){if(!CM||!me())return;try{var r=await sb.rpc("kom_seen_at");if(r.error||!r.data||!me())return;var s=new Date(r.data).toISOString();if(s>(komSeen()||"")){komSeen(s);komBase=s;renderHome()}}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)komSync()});
+function twPlain(s){return String(s==null?"":s).replace(/^[ \t]*\[\/?zwijane:?[ \t]*([^\]\n]*)\][ \t]*$/gim,"$1").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1$2").replace(/\n{3,}/g,"\n\n").trim()}   // (15.12) bez znaczników formatowania Tawerny (**, ##, [zwijane]) w krótkich podglądach
 async function loadKom(){try{
   // (2.12) „Ostatnie rozmowy”: nowe wpisy i odpowiedzi z Tawerny o grach (id: „w12” wpis, „o5” odpowiedź – do linku #wpis-12 / #odp-5)
   var a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,author,tytul,tresc,bez_tytulu,created_at").not("gra","is",null).not("gra","like","news:%").not("gra","like","d:%").order("created_at",{ascending:false}).limit(30),
     sb.from("tawerna_odp").select("id,wpis_id,author,tresc,created_at,tawerna_wpisy!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").not("tawerna_wpisy.gra","like","d:%").order("created_at",{ascending:false}).limit(30)]);
   if(a[0].error||!a[0].data)return;
-  var rows=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra,author:w.author,body:w.bez_tytulu?w.tresc:w.tytul,created_at:w.created_at}})
-    .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,wp:o.wpis_id,game_key:o.tawerna_wpisy&&o.tawerna_wpisy.gra,author:o.author,body:o.tresc,created_at:o.created_at}}))
+  var rows=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra,author:w.author,body:twPlain(w.bez_tytulu?w.tresc:w.tytul),created_at:w.created_at}})
+    .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,wp:o.wpis_id,game_key:o.tawerna_wpisy&&o.tawerna_wpisy.gra,author:o.author,body:twPlain(o.tresc),created_at:o.created_at}}))
     .filter(function(x){return x.game_key}).sort(function(x,y){return x.created_at<y.created_at?1:-1}).slice(0,30);
   var r={data:rows};var zm=JSON.stringify(r.data)!==JSON.stringify(kom);kom=r.data;hC("kom",r.data);if(!komSeen()&&kom.length)komSeen(new Date().toISOString());if(zm)renderHome()}catch(e){}}
 async function loadWiesci(){try{var r=await sb.from("news").select("slug,title,category,created_at").eq("published",true).order("created_at",{ascending:false}).limit(3);if(r.error||!r.data)return;var zm=JSON.stringify(r.data)!==JSON.stringify(wiesci);wiesci=r.data;hC("wie",r.data);if(zm)renderHome()}catch(e){}}
@@ -3588,8 +3589,8 @@ async function pfKomLoad(uid,more){var K=PRF.kom&&more&&!PRF.kom.err?PRF.kom:{ro
   try{var n=K.n||20,a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,tytul,tresc,bez_tytulu,serca,odpowiedzi,created_at").eq("user_id",uid).order("created_at",{ascending:false}).range(0,n),
       sb.from("tawerna_odp").select("id,wpis_id,tresc,serca,created_at,tawerna_wpisy(gra)").eq("user_id",uid).order("created_at",{ascending:false}).range(0,n)]);
     if(a[0].error)throw a[0].error;if(t!==PRF.t)return;
-    var all=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra||"",body:w.bez_tytulu?w.tresc:w.tytul+(w.tresc?" – "+w.tresc:""),created_at:w.created_at,_w:w.id,lk:+w.serca||0,od:+w.odpowiedzi||0}})
-      .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,game_key:(o.tawerna_wpisy&&o.tawerna_wpisy.gra)||"",body:o.tresc,created_at:o.created_at,parent_id:1,_w:o.wpis_id,lk:+o.serca||0,od:0}}))
+    var all=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra||"",body:twPlain(w.bez_tytulu?w.tresc:w.tytul+(w.tresc?" – "+w.tresc:"")),created_at:w.created_at,_w:w.id,lk:+w.serca||0,od:+w.odpowiedzi||0}})
+      .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,game_key:(o.tawerna_wpisy&&o.tawerna_wpisy.gra)||"",body:twPlain(o.tresc),created_at:o.created_at,parent_id:1,_w:o.wpis_id,lk:+o.serca||0,od:0}}))
       .sort(function(x,y){return x.created_at<y.created_at?1:-1});
     K.more=all.length>n;K.rows=all.slice(0,n);K.lk={};K.od={};K.rows.forEach(function(r){K.lk[r.id]=r.lk;K.od[r.id]=r.od;delete r.lk;delete r.od});
     var zm=JSON.stringify(K)!==JSON.stringify(PRF.kom);PRF.kom=K;if(!more)pkcSet(uid,K);if(!zm&&!more)return}catch(e){if(t!==PRF.t)return;if(!PRF.kom||PRF.kom.err)PRF.kom={err:true};else return}
@@ -4249,7 +4250,7 @@ function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="p
     '<div class="puhm"><h3>Kiedy ludzie są na stronie <small>średnio osób na godzinę · ostatnie 4 tygodnie · zielona ramka = teraz</small></h3>'+(M2.mx?M2.html:'<p class="msg">Za mało danych.</p>')+'</div></div>';
   // ostatnie rozmowy | statystyki odwiedzin | miesięczne
   var R=(PUL.rozm||[]).map(function(w){var g=w.gra&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
-    return '<a class="pukm" href="'+esc(pulRozmUrl(w))+'"><b>'+esc(w.author||"Gracz")+'</b><small>'+esc(gdzie)+' · '+esc(komAgo(w.created_at))+'</small><span>'+esc(String(w.bez_tytulu?w.tresc:w.tytul||"").replace(/\s+/g," ").slice(0,110))+'</span></a>'}).join("")||'<p class="msg">Jeszcze nikt nic nie napisał.</p>';
+    return '<a class="pukm" href="'+esc(pulRozmUrl(w))+'"><b>'+esc(w.author||"Gracz")+'</b><small>'+esc(gdzie)+' · '+esc(komAgo(w.created_at))+'</small><span>'+esc(twPlain(w.bez_tytulu?w.tresc:w.tytul||"").replace(/\s+/g," ").slice(0,110))+'</span></a>'}).join("")||'<p class="msg">Jeszcze nikt nic nie napisał.</p>';
   var zs=pulDzien(pulZakres(PUL.zakres)),okres=PUL.zakres==="24h"?(function(){var s=0;pulWykres(o,D.h).forEach(function(x){s+=x[1]});return s})():pulSuma(o,zs,dzis);
   var hits=((PUL.gc.hits||{}).hits||[]).filter(function(x){return !x.event}).slice(0,8).map(function(x){return {t:pulTytul(x),n:+x.count||0,href:x.path}});
   var refs=((PUL.gc.refs||{}).stats||[]).map(function(x){var n=x.name||"";return {t:!n?"Bezpośrednio / brak źródła":/chatgpt/i.test(n)?"ChatGPT":/bing/i.test(n)?"Bing":/discord/i.test(n)?"Discord":/youtube|youtu\.be/i.test(n)?"YouTube":/facebook|fb\./i.test(n)?"Facebook":n.replace(/^www\./,""),n:+x.count||0}}).reduce(function(a,x){var j=a.filter(function(y){return y.t===x.t})[0];if(j)j.n+=x.n;else a.push(x);return a},[]).sort(function(a,b){return b.n-a.n});

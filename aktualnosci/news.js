@@ -407,7 +407,23 @@ function can(c){var u=me();return !!u&&(c.user_id===u.id||myRole==="mod"||myRole
 var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"');
 var RZM=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
 function rzKiedy(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min";if(m<1440)return Math.floor(m/60)+" godz.";if(m<2880)return "wczoraj";return d.getDate()+" "+RZM[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
-function rzTx(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){var c=u.replace(/[.,;:!?)\]]+$/,"");return '<a href="'+c+'" target="_blank" rel="nofollow ugc noopener">'+c+'</a>'+u.slice(c.length)})}
+var RZFM=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+function rzIn(h){return h.split(/(<[^>]+>)/).map(function(p,i){if(i%2)return p;return p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")}).join("")}
+function rzTx(t){t=String(t==null?"":t);if(!RZFM.test(t))return rzTx0(t);   // formatowanie jak w Tawernie (**b**, *i*, ## , - , 1. , [zwijane])
+  var out="",par=[],lst=null,zw=0;
+  function fp(){if(par.length){out+='<p>'+par.map(function(x){return rzIn(rzTx0(x))}).join("<br>")+'</p>';par=[]}}
+  function fl(){if(lst){out+='</'+lst+'>';lst=null}}
+  t.replace(/\r/g,"").split("\n").forEach(function(l){var m;
+    if((m=l.match(/^\s*\[zwijane:?\s*([^\]]*)\]\s*$/i))){fp();fl();out+='<details class="rzzw"><summary>'+rzIn(esc(m[1].trim()||"Więcej"))+'</summary>';zw++;return}
+    if(/^\s*\[\/zwijane\]\s*$/i.test(l)){fp();fl();if(zw){zw--;out+='</details>'}return}
+    if((m=l.match(/^\s*#{2,3}\s+(.+)$/))){fp();fl();out+='<h3>'+rzIn(rzTx0(m[1]))+'</h3>';return}
+    if((m=l.match(/^\s*[-*•]\s+(.+)$/))){fp();if(lst!=="ul"){fl();out+='<ul>';lst="ul"}out+='<li>'+rzIn(rzTx0(m[1]))+'</li>';return}
+    if((m=l.match(/^\s*(\d{1,2})[.)]\s+(.+)$/))){fp();if(lst!=="ol"){fl();out+='<ol'+(+m[1]>1?' start="'+(+m[1])+'"':'')+'>';lst="ol"}out+='<li>'+rzIn(rzTx0(m[2]))+'</li>';return}
+    if(!l.trim()){fp();fl();return}
+    fl();par.push(l)});
+  fp();fl();while(zw-->0)out+='</details>';
+  return '<div class="rzf">'+out+'</div>'}
+function rzTx0(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){var c=u.replace(/[.,;:!?)\]]+$/,"");return '<a href="'+c+'" target="_blank" rel="nofollow ugc noopener">'+c+'</a>'+u.slice(c.length)})}
 function rzUrl(w){var s=stSlug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}   // tak samo jak wUrl() w tawerna.js
 function rzOdpN(n){return n===1?"odpowiedź":"odpowiedzi"}
 function rzBadge(x){var r=x.rola;if(r==="admin")return '<span class="modb">Admin</span>';if(r==="mod")return '<span class="modb">Moderator</span>';if(r==="dev"||x.ranga==="DEV")return '<span class="devb">DEV</span>';if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ''}

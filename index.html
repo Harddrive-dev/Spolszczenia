@@ -1796,14 +1796,14 @@ function fLinkOwner(u){u=String(u||"").trim().replace(/\/+$/,"");if(!/^https?:\/
 var FDEV=false;
 function fDevOd(){var a=String(($("f_author")||{}).value||"").toLowerCase();return FDEV&&isDev()&&myGrp.some(function(x){return x&&a.indexOf(String(x).toLowerCase())>-1})}
 function fDevUI(){var au=$("f_author");if(!au)return;var dh=$("f_devh"),ds=$("f_devgr");
-  if(!FDEV||!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if($("f_plup"))$("f_plup").remove();if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.";if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";return}
+  if(!FDEV||!isDev()||!myGrp.length){if(dh)dh.remove();if(ds)ds.remove();if($("f_plup"))$("f_plup").remove();if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Zgłoszenie sprawdzi moderator, zanim pojawi się w katalogu.";if(au.dataset.dv){au.readOnly=false;au.style.display="";au.style.cursor="";au.style.opacity="";delete au.dataset.dv}$("send").textContent="Wyślij zgłoszenie";var fn0=document.querySelector("#form .fnote");if(fn0)fn0.style.display="";return}
   // (15.12, prośba właściciela) DEV: autor = jego grupa, bez możliwości wpisania innego (kilka grup → wybór z listy)
   au.dataset.dv="1";au.readOnly=true;au.style.cursor="not-allowed";au.style.opacity=".8";if(myGrp.indexOf(au.value)<0)au.value=myGrp[0];
   if(myGrp.length>1){au.style.display="none";if(!ds){au.insertAdjacentHTML("afterend",'<select id="f_devgr">'+myGrp.map(function(x){return '<option>'+esc(x)+'</option>'}).join("")+'</select>');ds=$("f_devgr");ds.addEventListener("change",function(){au.value=ds.value;fSave()})}ds.value=au.value}
   else{au.style.display="";au.title="Jako DEV dodajesz spolszczenia swojej grupy"}
   if(!dh){au.closest("label").insertAdjacentHTML("afterend",'<p class="msg ok" id="f_devh" style="grid-column:1/-1;margin:0"></p>');dh=$("f_devh")}
   dh.innerHTML='<i class=ik-shield></i> Jako DEV grupy <b>'+esc(myGrp.join(", "))+'</b> dodajesz spolszczenie od razu – pojawi się na stronie bez czekania na akceptację.';
-  $("send").textContent="Dodaj do katalogu";if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Jako DEV dodajesz od razu – bez czekania na moderatora.";
+  $("send").textContent="Dodaj do katalogu";var fn1=document.querySelector("#form .fnote");if(fn1)fn1.style.display="none";if($("f_foot"))$("f_foot").textContent="Pola oznaczone * są obowiązkowe. Jako DEV dodajesz od razu – bez czekania na moderatora.";
   // (15.12, prośba właściciela) wgrywanie pliku na nasz serwer także przy dodawaniu nowego spolszczenia (DEV z uprawnieniem „Pliki”)
   var pu=$("f_plup");if(myPliki&&!pu){var fl=$("f_link").closest("label");fl.parentElement.insertAdjacentHTML("afterend",'<div class="plup" id="f_plup" style="margin:10px 0 4px"><label class="plchk" style="display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--text)"><input type="checkbox" id="f_plok" style="width:auto;margin:0;flex:none"> Mam prawo udostępnić ten plik</label><p class="btns" style="justify-content:flex-start;margin:6px 0"><button class="btn" type="button" id="f_plbtn"><i class=ik-folder></i> Wgraj plik na serwer GryPoPolsku</button></p><input type="file" id="f_plfile" style="display:none"><div class="plbar" id="f_plbar" hidden><i></i></div><small class="cvmuted" id="f_plmsg">Zamiast linku możesz wgrać plik: trafi na cdn.grypopolsku.pl (stały link), a link wpisze się sam i plik od razu sprawdzi antywirus. Pliki: .zip, .rar, .7z, .exe, .xdelta, .ppf, .ips, .bps, .apk, .pak.</small></div>')}
   else if(!myPliki&&pu)pu.remove()}
@@ -1849,10 +1849,13 @@ $("send").onclick=async function(){
   var note=v("f_note");if(data.premiera&&fFind(data.game))note=(note?note+"\n":"")+"Data premiery: "+data.premiera;
   var devOd=fDevOd(),gk=fFind(data.game);gk=gk?keyOf(gk):slug(data.game);
   $("send").disabled=true;var r=await submitReport("new",data.game,data,note,devOd?"done":null);$("send").disabled=false;
-  if(r.ok&&devOd){odswiezStrone();loadCatalog();$("fmsg").innerHTML='Dodano! Spolszczenie jest już w katalogu. <a href="/gra/'+esc(gk)+'/">Zobacz stronę gry ↗</a> (pełna strona przebuduje się sama w kilka minut).';$("fmsg").className="msg ok"}
+  if(r.ok&&devOd){odswiezStrone();loadCatalog();$("fmsg").innerHTML='Dodano! Spolszczenie jest już w katalogu. <a href="/gra/'+esc(gk)+'/">Zobacz stronę gry ↗</a> (pełna strona przebuduje się sama w kilka minut).<p class="btns" style="justify-content:flex-start;margin:8px 0 0"><button class="btn on" type="button" id="f_uzup" data-g="'+esc(data.game)+'"><i class=ik-tool></i> Uzupełnij opis, okładkę i Steam ID</button></p>';$("fmsg").className="msg ok"}
   else if(r.ok)say("Dziękujemy! Zgłoszenie trafiło do moderacji.");
   if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
 };
+// (15.12 wieczorem, wybór właściciela) po dodaniu przez DEV-a: „Uzupełnij opis, okładkę i Steam ID” = od razu „Edytuj wpis” tej gry
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#f_uzup");if(!b)return;var nm=b.getAttribute("data-g"),g=fFind(nm);
+  if(g){openModEdit(g);return}b.disabled=true;b.textContent="Chwilka, wczytuję wpis…";loadCatalog();var n=0,t=setInterval(function(){var g2=fFind(nm);if(g2||++n>20){clearInterval(t);b.disabled=false;b.innerHTML="<i class=ik-tool></i> Uzupełnij opis, okładkę i Steam ID";if(g2)openModEdit(g2);else b.insertAdjacentHTML("afterend",'<small class="cvmuted" style="margin-left:8px">Wpis jeszcze się nie wczytał – spróbuj za chwilę albo z Panelu twórcy (Edytuj).</small>')}},500)});
 ["q","fp","fg","ft","fs","fz","sort"].forEach(function(i){$(i).addEventListener("input",function(){page=1;render()})});
 $("ps").value=String(PS);
 $("ps").addEventListener("input",function(){PS=+$("ps").value;page=1;try{localStorage.setItem("ps",PS)}catch(e){}render()});

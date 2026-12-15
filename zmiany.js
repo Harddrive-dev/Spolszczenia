@@ -28,7 +28,7 @@
     '.gpzm b{color:var(--accent,#e8905f)}.gpzm .spn{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-1px;animation:gpzs 1s linear infinite}@keyframes gpzs{to{transform:rotate(360deg)}}'+
     '.gpzn{display:block;color:var(--muted,#c8b3a4);font-size:13px;margin-top:6px}';
   function styl(){if(document.getElementById("gpzmcss"))return;var s=document.createElement("style");s.id="gpzmcss";s.textContent=CSS;document.head.appendChild(s)}
-  var NAZWY={ver:"wersja",link:"link do pobrania",zmiany:"„Co nowego”",zmianyV:"",status:"status",author:"autor",opis:"opis",genre:"gatunek",img:"okładka",instr:"instrukcja",prog:"postęp",type:"rodzaj",tworcy:"twórcy",linki:"linki",yt:"film",steam:"Steam",lore:"lektor",gamereader:"lektor",dub:"dubbing",premiera:"data premiery",spolszczenia:"dodatkowe spolszczenia",wazne:"ostrzeżenie"};
+  var NAZWY={ver:"wersja",link:"link do pobrania",zmiany:"„Co nowego”",zmianyV:"",status:"status",author:"autor",opis:"opis",genre:"gatunek",img:"okładka",instr:"instrukcja",prog:"postęp",type:"rodzaj",tworcy:"twórcy",linki:"linki",yt:"film",steam:"Steam",lore:"lektor",gamereader:"lektor",dub:"dubbing",premiera:"data premiery",upd:"data aktualizacji",ytt:"",spolszczenia:"dodatkowe spolszczenia",wazne:"ostrzeżenie"};
 
   // ---------- strona gry: podmiana w miejscu ----------
   function naStronie(z,t0){if(!z.ile)return;var ch=z.ch,ok={},a=document.querySelector('a[data-pob][data-sp="main"]'),spr=a&&a.closest(".spr");
@@ -50,6 +50,48 @@
       else if(op){var pn=document.querySelector(".panel");if(pn){pn.insertAdjacentHTML("afterend",'<div class="panel opis"><h2 class="ch">O grze</h2>'+ps+'</div>');ok.opis=1}}}
     var DT={ver:"Wersja",genre:"Gatunek",author:"Autor",status:"Status"};
     Object.keys(DT).forEach(function(k){if(!ch[k])return;var v=String(ch[k].to==null?"":ch[k].to).trim();if(!v)return;[].forEach.call(document.querySelectorAll("dl.gl dt"),function(dt){if(dt.textContent.trim()===DT[k]&&dt.nextElementSibling){dt.nextElementSibling.textContent=v;ok[k]=1}})});
+    // (15.12, prośba właściciela: „podmieniaj wszystko, co możliwe, obrazki też”)
+    var tv=function(k){return ch[k]?String(ch[k].to==null?"":ch[k].to).trim():null};
+    // okładka (także w tle filmu YouTube)
+    var im=tv("img");if(im){var src=/^https?:/i.test(im)?im:"/"+im.replace(/^\/+/,""),gc=document.querySelector(".gc");
+      if(gc){var ig=gc.querySelector("img:not(.pasek)");if(ig){ig.src=src;ig.removeAttribute("srcset")}else{var ph=gc.querySelector(".ph");if(ph)ph.outerHTML='<img src="'+esc(src)+'" width="267" height="400" alt="">'}ok.img=1}
+      var yb=document.querySelector(".yt[data-yt]");if(yb)yb.style.backgroundImage="url('"+src.replace(/'/g,"%27")+"')"}
+    // plakietki pod tytułem i pierwsza linijka karty spolszczenia: gatunek, rodzaj, status (+ postęp)
+    var gp=document.querySelector(".gp");
+    if(tv("genre")){var eg=gp&&gp.querySelector(".etag.c-strona");if(eg){eg.textContent=tv("genre");ok.genre=1}}
+    if(spr&&sm&&(tv("type")||tv("status")||ch.prog)){var cz=sm.textContent.split(" · ");
+      if(tv("type")){cz[0]=tv("type");var et=gp&&gp.querySelector(".etag.c-akt");if(et&&et.textContent!=="Oficjalna PL")et.textContent=tv("type");ok.type=1}
+      if(tv("status")||ch.prog){   // jak spTxt w gry.mjs: „W trakcie · 45%” przy W trakcie / Korekta / Testy poniżej 100%
+        var wr=cz.filter(function(x){return /^wersja /.test(x)}),st0=cz[1]&&!/^wersja /.test(cz[1])?cz[1]:"Gotowe",p0=(cz.filter(function(x){return /^\d+%$/.test(x)})[0]||"").replace("%",""),
+          stt=tv("status")||st0,pr=ch.prog?Math.round(+tv("prog")):(p0?+p0:NaN),nst=(stt==="W trakcie"||stt==="Korekta"||stt==="Testy")&&isFinite(pr)&&pr<100?stt+" · "+Math.max(0,pr)+"%":stt;
+        cz=[cz[0],nst].concat(wr);var en=gp&&gp.querySelector(".etag.c-nowe");if(en)en.textContent=nst;ok.status=ok.prog=1}
+      sm.textContent=cz.join(" · ")}
+    if(tv("author")&&spr){var ab=spr.querySelector(".spa>b");if(ab){ab.textContent=tv("author");var ks=spr.querySelector(".spa>.spks");if(ks)ks.style.display="none";ok.author=1}}   // ikonki starego autora chowamy
+    // data „Ostatnia aktualizacja”
+    if(tv("upd")&&/^\d{4}-\d\d-\d\d$/.test(tv("upd"))){var M=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"],dd=new Date(tv("upd")+"T12:00:00");
+      [].forEach.call(document.querySelectorAll("dl.gl dt"),function(dt){if(dt.textContent.trim()==="Ostatnia aktualizacja"&&dt.nextElementSibling){dt.nextElementSibling.textContent=dd.getDate()+" "+M[dd.getMonth()]+" "+dd.getFullYear();ok.upd=1}})}
+    // film YouTube: istniejący – nowy numer filmu; nowy – ramka z linkiem (film włącza się dopiero na YouTube, bez wysyłania danych wcześniej)
+    if(ch.yt){var yid=(String(tv("yt")||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/)||[])[1]||(/^[A-Za-z0-9_-]{11}$/.test(tv("yt")||"")?tv("yt"):"");
+      var yo=document.querySelector(".yt[data-yt]");if(yid&&yo){if(!yo.querySelector("iframe"))yo.setAttribute("data-yt",yid);ok.yt=1}
+      else if(yid){var po=document.querySelector(".panel.opis")||document.querySelector(".panel");if(po){po.insertAdjacentHTML("afterend",'<div class="panel"><h2 class="ch">Wideo: rozgrywka po polsku</h2><p><a href="https://www.youtube.com/watch?v='+yid+'" target="_blank" rel="noopener">▶ Obejrzyj film na YouTube ↗</a></p></div>');ok.yt=1}}}
+    if(ch.ytt)ok.ytt=1;
+    // lektor: nowy adres w istniejącym przycisku LoreSpeak / GameReader
+    [["lore","lorespeak"],["gamereader","gamereader"]].forEach(function(x){var u=url(tv(x[0]));if(!u)return;var b=document.querySelector('a.lg img[src*="'+x[1]+'"]');if(b){b.parentNode.setAttribute("href",u);ok[x[0]]=1}});
+    // „Informacje o spolszczeniu”: instrukcja (format jak iFmt w gry.mjs), linki, twórcy
+    var inf=document.getElementById("informacje");
+    if(ch.instr||ch.linki||ch.tworcy){if(!inf){var an=document.querySelector(".panel.opis")||document.querySelector(".panel");if(an){an.insertAdjacentHTML("afterend",'<div class="panel opis inst" id="informacje"><h2 class="ch">Informacje o spolszczeniu</h2></div>');inf=document.getElementById("informacje")}}}
+    if(inf){var iIn=function(t){var x=esc(t);x=x.replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)/g,function(m,a,u){return '<a href="'+u+'"'+(/^https?:/.test(u)?' target="_blank" rel="noopener"':'')+'>'+a+'</a>'});return x.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>")};
+      if(ch.instr){var ins=String(tv("instr")||"").replace(/\r/g,"").split(/\n{2,}/).map(function(k){k=k.trim();if(!k)return "";var ls=k.split("\n").map(function(l){return l.trim()}).filter(Boolean);
+          if(ls.length===1&&/^## /.test(ls[0]))return '<h3 class="ih">'+iIn(ls[0].slice(3))+'</h3>';
+          if(ls.every(function(l){return /^- /.test(l)}))return '<ul class="il">'+ls.map(function(l){return '<li>'+iIn(l.slice(2))+'</li>'}).join("")+'</ul>';
+          if(ls.every(function(l){return /^\d+\. /.test(l)}))return '<ol class="il" start="'+parseInt(ls[0])+'">'+ls.map(function(l){return '<li>'+iIn(l.replace(/^\d+\. /,""))+'</li>'}).join("")+'</ol>';
+          return '<p>'+ls.map(iIn).join("<br>")+'</p>'}).join("");
+        [].forEach.call(inf.querySelectorAll(":scope>h3.ih,:scope>ul.il,:scope>ol.il,:scope>p:not(.ipk)"),function(e){e.remove()});(inf.querySelector(":scope>.ipk")||inf.querySelector("h2")).insertAdjacentHTML("afterend",ins);ok.instr=1}
+      if(ch.linki){var L=[];try{L=typeof ch.linki.to==="string"?JSON.parse(ch.linki.to):ch.linki.to}catch(e){L=null}
+        if(Array.isArray(L)){var lh=L.filter(function(x){return x&&x.t&&/^https:\/\/\S+$/i.test(x.u||"")}).slice(0,10).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(""),ol=inf.querySelector(":scope>.ilk");
+          if(ol)ol.remove();if(lh){var tw0=inf.querySelector(":scope>.tw");(tw0?tw0:inf.lastElementChild).insertAdjacentHTML(tw0?"beforebegin":"afterend",'<div class="ilk">'+lh+'</div>')}ok.linki=1}}
+      if(ch.tworcy){var T=Array.isArray(ch.tworcy.to)?ch.tworcy.to:String(ch.tworcy.to||"").split(",");T=T.map(function(x){return String(x||"").trim()}).filter(Boolean).slice(0,30);var ot=inf.querySelector(":scope>.tw");if(ot)ot.remove();
+        if(T.length)inf.insertAdjacentHTML("beforeend",'<div class="tw"><h3>'+(T.length>1?"Twórcy spolszczenia":"Twórca spolszczenia")+'</h3><ul>'+T.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>');ok.tworcy=1}}
     var wsz=Object.keys(ch).every(function(k){return ok[k]}),co=Object.keys(ch).map(function(k){return NAZWY[k]===undefined?k:NAZWY[k]}).filter(function(s,i,w){return s&&w.indexOf(s)===i});
     var cel=document.querySelector(".bcr")||document.querySelector("main h1");if(!cel)return;styl();
     cel.insertAdjacentHTML("afterend",'<div class="gpzm" role="status"><span class="spn" aria-hidden="true"></span>Ten wpis zmienił się przed chwilą'+(co.length?' ('+esc(co.join(", "))+')':'')+'. '+

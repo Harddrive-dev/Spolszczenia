@@ -41,7 +41,8 @@
         var tz=spr.querySelector("button.tz"),tc=spr.querySelector(".tzc");if(tz){tz.style.display="none";if(tc)tc.style.display="none";tz.insertAdjacentHTML("afterend",'<small class="gpzn">🛡️ Nowy plik – sprawdzimy go antywirusami wkrótce.</small>')}}
       var zt=ch.zmiany?String(ch.zmiany.to||"").trim():null,zv=String((ch.zmianyV&&ch.zmianyV.to)||(ch.ver&&ch.ver.to)||"").trim();
       if(zt){var dz=spr.querySelector("details.spzm"),h='<summary>Co nowego'+(zv?' w wersji '+esc(zv):'')+'</summary><p>'+esc(zt).replace(/\n/g,"<br>")+'</p>';
-        if(dz)dz.innerHTML=h;else{var ref=spr.querySelector(".tzc")||spr.querySelector("button.tz")||sm;if(ref)ref.insertAdjacentHTML("afterend",'<details class="spzm">'+h+'</details>')}}}
+        if(dz)dz.innerHTML=h;else{var ref=spr.querySelector(".tzc")||spr.querySelector("button.tz")||sm;if(ref)ref.insertAdjacentHTML("afterend",'<details class="spzm">'+h+'</details>')}}
+      else if(ch.ver&&!(ch.zmianyV&&String(ch.zmianyV.to||"").trim()===String(ch.ver.to||"").trim())){var st=spr.querySelector("details.spzm");if(st)st.remove()}}   // nowa wersja bez opisu = stare „Co nowego” znika (jak w gry.mjs: tylko gdy zmianyV === ver)
     var co=Object.keys(ch).map(function(k){return NAZWY[k]===undefined?k:NAZWY[k]}).filter(function(s,i,w){return s&&w.indexOf(s)===i});
     var cel=document.querySelector(".spl")||document.querySelector("main h1");if(!cel)return;styl();
     cel.insertAdjacentHTML(cel.classList.contains("spl")?"beforebegin":"afterend",'<div class="gpzm" role="status"><span class="spn" aria-hidden="true"></span>Ten wpis zmienił się przed chwilą'+(co.length?' ('+esc(co.join(", "))+')':'')+'. <b>Nowa wersja i link do pobrania już działają.</b><span class="gpzn">Pełna strona gry odświeży się sama za kilka minut.</span></div>');

@@ -43,9 +43,9 @@ const badge=x=>x.rola==="admin"?'<span class="modb">Admin</span>':x.rola==="mod"
 const tx=s=>esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g,u=>'<a href="'+u+'" target="_blank" rel="noopener nofollow ugc">'+u+'</a>');
 const dataPl=iso=>new Date(iso).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long",year:"numeric"});
 const krotko=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s};
-// (16.12, właściciel) Super okazje i Darmowe gry jako osobne przyciski na pasku (za Discordem) – na ich stronach podświetlony ich przycisk, nie Tawerna
-const HX=[["/tawerna/d/okazje/","🔥 Super okazje"],["/tawerna/d/darmowe-gry/","🎁 Darmowe gry"]];
-const btns=(u)=>{const ak=HX.find(x=>String(u||"").endsWith(x[0]));return '<div class="btns"><a class="btn" href="/#katalog">Katalog gier</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn'+(ak?'':' pri on')+'" href="/tawerna/">Tawerna</a><a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+HX.map(x=>'<a class="btn hx'+(x===ak?' pri on':'')+'" href="'+x[0]+'">'+x[1]+'</a>').join("")+'</div>'};
+// (16.12, właściciel) jeden przycisk „🔥 Okazje” na pasku (za Discordem): Super okazje + Darmowe gry (zakładki na stronie) – tam podświetlony on, nie Tawerna
+const HX=[["/tawerna/d/okazje/","🔥 Okazje"]];
+const btns=(u)=>{const ak=/\/tawerna\/d\/(okazje|darmowe-gry)\/$/.test(String(u||""))?HX[0]:null;return '<div class="btns"><a class="btn" href="/#katalog">Katalog gier</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn'+(ak?'':' pri on')+'" href="/tawerna/">Tawerna</a><a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+HX.map(x=>'<a class="btn hx'+(x===ak?' pri on':'')+'" href="'+x[0]+'">'+x[1]+'</a>').join("")+'</div>'};
 
 function page({title,desc,url,main,image,ld,w,robots}){
   return '<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+

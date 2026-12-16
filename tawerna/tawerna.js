@@ -55,7 +55,7 @@ function newsUstaw(a){var m={};(a||[]).forEach(function(n){if(n&&n.slug)m["news:
 try{var nc=JSON.parse(localStorage.getItem("tw.news")||"null");if(nc)newsUstaw(nc)}catch(e){}
 function newsLoad(){if(!sb)return Promise.resolve();return sb.from("news").select("slug,title,image,cover,category,created_at").eq("published",true).order("created_at",{ascending:false}).limit(500).then(function(r){
   if(r.error||!r.data)return;newsUstaw(r.data);try{localStorage.setItem("tw.news",JSON.stringify(r.data))}catch(e){}},function(){})}
-function gryLoad(){if(GRYP)return GRYP;var np=newsLoad();GRYP=fetch("/spolszczenia.json").then(function(r){return r.json()}).then(function(a){var m={};
+function gryLoad(){if(GRYP)return GRYP;var np=newsLoad();GRYP=fetch("/spolszczenia.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(a){var m={};
   (a||[]).forEach(function(g){if(!g||!g.game)return;var k=g.osobna&&g.id?g.id:slug(g.game);if(!k||m[k])return;m[k]={k:k,n:g.game,img:g.img||"",pl:g.platform||"",ty:g.type||"",st:g.status||"",ver:g.ver&&g.ver!=="—"?g.ver:"",au:g.author||"",upd:g.upd||"",zm:g.zmiany||"",zmV:g.zmianyV||"",q:slug(g.game).replace(/-/g," ")}});GRY=m;return np.then(function(){return m})}).catch(function(){GRY={};return GRY});return GRYP}
 // (10.12) działy Tawerny jak subreddity (np. „Darmowe gry”) – klucz „d:<adres>” w polu „gra”, opis w tabeli tawerna_dzialy.
 // Lista od razu z pamięci („tw.dz”, publiczna), baza w tle; menu i nagłówek przerysowują się tylko przy zmianie.
@@ -742,7 +742,22 @@ function pjLicz(){var c={o:0,n:0,r:0};(S.odp||[]).forEach(function(x){if(x.typ==
 function pjOk(o){var f=S.pjf||"";return !f||(f==="otw"?o.typ==="blad"&&o.stan==="otwarty":f==="nap"?o.typ==="blad"&&o.stan!=="otwarty":o.typ==="wydanie")}
 function pjLab(o){if(o.typ==="wydanie")return '<span class="pjl rel">📦 Wydanie'+(o.wersja?" "+esc(o.wersja):"")+'</span>';if(o.typ!=="blad")return "";
   return o.stan==="naprawiony"?'<span class="pjl fix">✅ Naprawione'+(o.wersja?" w "+esc(o.wersja):"")+'</span>':o.stan==="nieodtw"?'<span class="pjl nie">🔁 Nie da się odtworzyć</span>':'<span class="pjl bug">🐞 Błąd · otwarty</span>'}
-function pjCard(w){var k=w.gra,g=gra(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL"):"",u="/gra/"+encodeURIComponent(k)+"/";
+// (16.12) karta projektu jak strona gry (zmiany.js): wersja / „Co nowego” / status od razu po zatwierdzeniu, zanim automat przebuduje katalog
+var PJZ={};
+function pjSwieze(k){if(!k||PJZ[k])return;PJZ[k]=1;var A="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
+  fetch("/katalog-czas.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.t)return null;
+    return Promise.all([gryLoad(),fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/approved_changes_od",{method:"POST",headers:{apikey:A,Authorization:"Bearer "+A,"Content-Type":"application/json"},body:JSON.stringify({p_od:String(j.t)})}).then(function(r){return r.ok?r.json():null})]).then(function(x){return x[1]})})
+  .then(function(rows){if(!rows||!rows.length)return;var ch={};
+    rows.forEach(function(r){var d=r&&r.data||{};if((r.kind==="modedit"||r.kind==="edit")&&d.key===k&&!d.sp)(d.changes||[]).forEach(function(c){if(c&&c.field)ch[c.field]={to:c.to,t:r.created_at}})});
+    var g=gra(k);if(!g||!Object.keys(ch).length)return;var zm=0;
+    function v(f){return ch[f]?String(ch[f].to==null?"":ch[f].to).trim():null}
+    var nv=v("ver"),ns=v("status"),nz=v("zmiany"),nzv=v("zmianyV"),ni=v("img");
+    if(nv!==null&&nv!=="—"&&nv!==g.ver){g.ver=nv;g.upd=v("upd")||ch.ver.t||g.upd;zm=1}
+    if(ns&&ns!==g.st){g.st=ns;zm=1}
+    if(nz!==null&&nz!==g.zm){g.zm=nz;g.zmV=nzv||g.ver;zm=1}else if(nzv&&nzv!==g.zmV){g.zmV=nzv;zm=1}
+    if(ni&&/^https:\/\//.test(ni)&&ni!==g.img){g.img=ni;zm=1}
+    if(!zm||!S.wpis||S.wpis.gra!==k)return;var el=document.querySelector("section.pjc");if(el)el.outerHTML=pjCard(S.wpis)}).catch(function(){})}
+function pjCard(w){var k=w.gra;pjSwieze(k);var g=gra(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL"):"",u="/gra/"+encodeURIComponent(k)+"/";
   return '<section class="pjc">'+(g.img?'<a class="pjim" href="'+u+'"><img src="'+esc(g.img)+'" alt="" loading="lazy"></a>':'')+'<div class="pjci">'+
     '<div class="pjh">📦 Temat projektu <span class="n">· prowadzi <b>'+esc(w.author||"twórca")+'</b>'+badge(w)+'</span></div>'+
     '<h2><a href="'+u+'">'+esc(g.n||graNazwa(k))+'</a></h2>'+

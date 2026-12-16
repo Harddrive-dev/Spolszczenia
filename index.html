@@ -910,6 +910,7 @@ button.pfgra0:hover,button.pfgra0:focus-visible{color:var(--accent)}
 @media(hover:none){.rkb{opacity:.55}}
 .rkpick{position:absolute;top:calc(100% + 2px);left:0;display:flex;gap:2px;padding:4px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:6;white-space:nowrap}
 .wmb.ja .rkpick,.twczm.ja .rkpick{left:auto;right:0}
+.rkpick.up{top:auto;bottom:calc(100% + 2px)}
 .rkpick button{border:0;background:none;font-size:20px;line-height:1.2;cursor:pointer;padding:2px 5px;border-radius:8px;transition:transform .12s,background .12s}
 .rkpick button:hover,.rkpick button:focus-visible{transform:scale(1.25);background:rgba(255,255,255,.08);outline:none}.rkpick button.on{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 
@@ -3901,7 +3902,10 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
     sb.rpc("wiadomosc_reakcja",{p_id:id,p_r:r}).then(function(q){if(q.error){x.m=bylo;wmRys()}},function(){x.m=bylo;wmRys()});return}
   var w=t.closest(".rkw"),mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
   var id2=t.getAttribute("data-rk"),moja=((WM.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
-  p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p)});
+  p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p);
+  // (16.12) przy ostatnich wiadomościach dymek wychodził pod dół okienka rozmowy i był ucięty – wtedy otwiera się NAD wiadomością
+  try{var sc=p.parentElement;while(sc&&sc!==document.body){var oy=getComputedStyle(sc).overflowY;if(oy==="auto"||oy==="scroll"||oy==="hidden")break;sc=sc.parentElement}
+    var pr=p.getBoundingClientRect(),dn=sc&&sc!==document.body?sc.getBoundingClientRect().bottom:innerHeight;if(pr.bottom>dn-2)p.classList.add("up")}catch(e2){}});
 function wmRys(){if(!(onProf&&PRF.sub==="wiadomosci"&&PRF.data))return;clearTimeout(PSNT);PSNT=setTimeout(profSnapSave,1500);var l=$("wmlist"),c=$("wmchat");if(!l||!c){renderProf();return}
   l.innerHTML='<h3><i class=ik-mail></i> Wiadomości</h3>'+wmZnHtml(PRF.data)+wmListHtml(PRF.data);wmZnUI();var m=$("wmmsgs"),dol=!m||m.scrollHeight-m.scrollTop-m.clientHeight<40,foc=document.activeElement&&document.activeElement.id==="wmtxt";
   if(m&&WM.z){var sc=m.scrollTop;m.innerHTML=wmMsgsHtml();m.scrollTop=dol?m.scrollHeight:sc}else c.innerHTML=wmChatHtml(PRF.data);

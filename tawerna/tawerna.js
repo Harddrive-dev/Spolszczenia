@@ -1174,7 +1174,9 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
     sb.rpc("wiadomosc_reakcja",{p_id:id,p_r:r}).then(function(q){if(q.error){x.m=bylo;czRys()}},function(){x.m=bylo;czRys()});return}
   var w=t.closest(".rkw"),mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
   var id2=t.getAttribute("data-rk"),moja=((CZ.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
-  p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p)});
+  p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p);
+  try{var sc=p.parentElement;while(sc&&sc!==document.body){var oy=getComputedStyle(sc).overflowY;if(oy==="auto"||oy==="scroll"||oy==="hidden")break;sc=sc.parentElement}/* (16.12) ostatnia wiadomość – dymek nad nią, nie ucięty */
+    var pr=p.getBoundingClientRect(),dn=sc&&sc!==document.body?sc.getBoundingClientRect().bottom:innerHeight;if(pr.bottom>dn-2)p.classList.add("up")}catch(e2){}});
 function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;if(z)rkLoad(z);   // (5.12) reakcje równolegle z rozmową
   var calls=[sb.rpc("moje_rozmowy")];if(z){calls.push(sb.rpc("rozmowa",{p_z:z,p_ile:50}));if(pelne||!CZ.st)calls.push(sb.rpc("profil",{p_klucz:z}),sb.rpc("wiadomosc_status",{p_do:z}),sb.from("awatary").select("url").eq("user_id",z).maybeSingle())}
   Promise.all(calls).then(function(a){if(tok!==CZ.tok||z!==CZ.z||!CZ.open||CZ.nowa)return;

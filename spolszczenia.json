@@ -29233,31 +29233,6 @@
     "upd": "2026-12-14"
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.9",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-10",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-10",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    },
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ]
-  },
-  {
     "game": "Evoland Legendary Edition",
     "platform": "PC",
     "type": "Napisy",
@@ -29286,6 +29261,46 @@
     "dodano": "2026-12-16",
     "img": "https://cdn.grypopolsku.pl/okladki/parasite-eve-4a8b3bc0.webp",
     "opis": "Parasite Eve to gra fabularna wydana w 1998 roku przez Square, będąca kontynuacją powieści HideakiegoSeny. Główną bohaterką jest policjantka z Nowego Jorku Aya Brea, która w ciągu sześciu dni w 1997 roku próbuje powstrzymać Eve, planującą zniszczenie ludzkości przez samoczynne spalanie się ludzi. Gracz eksploruje lokacje w Nowym Jorku, a walka odbywa się w czasie rzeczywistym z możliwością pauzy.",
+    "upd": "2026-12-16"
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.9",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-10",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-10",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
+    ]
+  },
+  {
+    "game": "SILVER PALACE",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "FeelTHEVoice",
+    "link": "https://tinyurl.com/SILVER-PALACE-SPOLSZCZENIE",
+    "genre": "RPG",
+    "dodano": "2026-12-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/silver-palace-d55f2315.webp",
+    "opis": "Silver Palace to fabularna gra akcji z otwartym światem (Open-World Action RPG) o tematyce detektywistycznej i estetyce steampunkowego fantasy, stworzona przez Silver Studio i wydana przez Elementa (Happy Elements) 14 grudnia 2026 roku w modelu free-to-play na komputery PC, konsolę PlayStation 5 oraz urządzenia mobilne z systemami Android i iOS. Zbudowana na silniku Unreal Engine 5 produkcja wyróżnia się wiktoriańską architekturą w stylistyce anime, rozbudowanym systemem śledztw oraz dynamiczną, opartą na parowaniu i przełączaniu postaci walką.",
     "upd": "2026-12-16"
   }
 ]

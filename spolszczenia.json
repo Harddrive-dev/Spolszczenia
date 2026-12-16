@@ -29298,6 +29298,22 @@
     "upd": "2026-12-16"
   },
   {
+    "game": "Sandcastle",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/sandcastle",
+    "genre": "Symulacja",
+    "dodano": "2026-12-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/sandcastle-c6a2b605.webp",
+    "opis": "Sandcastle to wirtualna piaskownica, w której na tropikalnej plaży buduje się zamki z piasku. Gracz wznosi mury, wieże i fosy, a budowle ozdabia muszlami, kamykami i wodorostami. Gra symuluje fizykę piasku i wody, a jej twórcą jest Bubblebird Studio, a wydawcą Future Friends Games.",
+    "steam": 3216520,
+    "upd": "2026-12-16"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29321,21 +29337,5 @@
       "Misstgun",
       "Vetix"
     ]
-  },
-  {
-    "game": "Sandcastle",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "kofii12345",
-    "link": "https://bazarowespolszczenia.pl/gra/sandcastle",
-    "genre": "Symulacja",
-    "dodano": "2026-12-16",
-    "img": "https://cdn.grypopolsku.pl/okladki/sandcastle-c6a2b605.webp",
-    "opis": "Sandcastle to wirtualna piaskownica, w której na tropikalnej plaży buduje się zamki z piasku. Gracz wznosi mury, wieże i fosy, a budowle ozdabia muszlami, kamykami i wodorostami. Gra symuluje fizykę piasku i wody, a jej twórcą jest Bubblebird Studio, a wydawcą Future Friends Games.",
-    "steam": 3216520,
-    "upd": "2026-12-16"
   }
 ]

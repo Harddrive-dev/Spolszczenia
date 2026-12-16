@@ -79,7 +79,12 @@ function jestDz(k){return /^d:/.test(k||"")}
 function dzUrl(k){k=String(k||"");if(POZA[k])return k==="d:darmowe-gry"?"/okazje/#za-darmo":"/okazje/";return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
 function isAdmin(){var r=role();if(!r&&!G.ready&&typeof MEC!=="undefined"&&MEC)return !!MEC.adm;return r==="admin"}   // (10.12) jak isMod – do czasu sprawdzenia roli z pamięci („+ Nowy dział” nie przesuwa menu)
 function gra(k){return GRY&&GRY[k]||(NEWS&&NEWS[k])||(DZ&&DZ[k])||null}
-function graNazwa(k){var g=gra(k);return g?g.n:/^news:/.test(k||"")?"Artykuł "+String(k).slice(5).replace(/-/g," "):jestDz(k)?String(k).slice(2).replace(/-/g," "):k}
+// (16.12) karta tematu projektu od razu z pamięci (tw.pjg), zanim wczyta się spolszczenia.json – bez skoku po F5
+var PJG=store("tw.pjg")||{};
+function pjG(k){var g=gra(k);if(g&&GRY&&GRY[k]){var s={n:g.n,img:g.img,ver:g.ver,upd:g.upd,st:g.st,zm:g.zm,zmV:g.zmV};
+    if(JSON.stringify(PJG[k])!==JSON.stringify(s)){delete PJG[k];PJG[k]=s;Object.keys(PJG).slice(0,-30).forEach(function(x){delete PJG[x]});store("tw.pjg",PJG)}return g}
+  return g||PJG[k]||null}
+function graNazwa(k){var g=gra(k)||PJG[k];return g?g.n:/^news:/.test(k||"")?"Artykuł "+String(k).slice(5).replace(/-/g," "):jestDz(k)?String(k).slice(2).replace(/-/g," "):k}
 function graTag(k){return /^news:/.test(k||"")?"📰 "+graNazwa(k):jestDz(k)?((gra(k)||{}).ik||"💬")+" "+graNazwa(k):hashtag(graNazwa(k))}   // lewy pasek, „Na czasie”: gra = #tag, artykuł = 📰 tytuł
 
 // ---------- pomocnicze ----------
@@ -769,14 +774,14 @@ function pjSwieze(k){if(!k||PJZ[k])return;PJZ[k]=1;var A="sb_publishable_0StDDiT
     if(nz!==null&&nz!==g.zm){g.zm=nz;g.zmV=nzv||g.ver;zm=1}else if(nzv&&nzv!==g.zmV){g.zmV=nzv;zm=1}
     if(ni&&/^https:\/\//.test(ni)&&ni!==g.img){g.img=ni;zm=1}
     if(!zm||!S.wpis||S.wpis.gra!==k)return;var el=document.querySelector("section.pjc");if(el)el.outerHTML=pjCard(S.wpis)}).catch(function(){})}
-function pjCard(w){var k=w.gra;pjSwieze(k);var g=gra(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL"):"",u="/gra/"+encodeURIComponent(k)+"/";
+function pjCard(w){var k=w.gra;pjSwieze(k);var g=pjG(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL"):"",u="/gra/"+encodeURIComponent(k)+"/";
   return '<section class="pjc">'+(g.img?'<a class="pjim" href="'+u+'"><img src="'+esc(g.img)+'" alt="" loading="lazy"></a>':'')+'<div class="pjci">'+
     '<div class="pjh">📦 Temat projektu <span class="n">· prowadzi <b>'+esc(w.author||"twórca")+'</b>'+badge(w)+'</span></div>'+
     '<h2><a href="'+u+'">'+esc(g.n||graNazwa(k))+'</a></h2>'+
     '<div class="pjr">'+(ver?'<span class="pjp">Wersja <b>'+esc(ver)+'</b>'+(upd?' · '+upd:'')+'</span>':'')+(g.st?'<span class="pjp">'+esc(g.st)+'</span>':'')+
       '<button type="button" class="pjp bug'+(S.pjf==="otw"?" on":"")+'" data-pjf="otw" title="Pokaż otwarte błędy">🐞 Otwarte błędy: '+c.o+'</button>'+
       '<button type="button" class="pjp ok'+(S.pjf==="nap"?" on":"")+'" data-pjf="nap" title="Pokaż naprawione">✅ Naprawione: '+c.n+'</button></div>'+
-    '<div class="pjb"><a class="pob" href="'+u+'" title="Pobieranie na stronie gry – tam jest też wynik sprawdzenia pliku">⬇ Pobierz'+(ver?" "+esc(ver):"")+'</a>'+(GRY&&gra(k)?obsBtn(k):'')+'<a class="twsmall pjall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a></div></div>'+
+    '<div class="pjb"><a class="pob" href="'+u+'" title="Pobieranie na stronie gry – tam jest też wynik sprawdzenia pliku">⬇ Pobierz'+(ver?" "+esc(ver):"")+'</a>'+(GRY&&gra(k)||PJG[k]?obsBtn(k):'')+'<a class="twsmall pjall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a></div></div>'+
     (g.zm&&g.zmV&&g.zmV===ver?'<details class="pjzm"><summary>📝 Co nowego w wersji '+esc(ver)+'</summary><p>'+esc(g.zm).replace(/\n/g,"<br>")+'</p></details>':'')+
     '</section>'}   // (15.12) bez dopisku „Wersja i Co nowego biorą się z karty gry…” (prośba właściciela)
 function pjChips(){var c=pjLicz();if(!c.o&&!c.n&&!c.r)return "";
@@ -848,9 +853,9 @@ function replyForm(box,parent){if(!box)return;var u=me();
   box.innerHTML='<textarea class="twin" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><p class="twerr" hidden></p><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+(parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+'<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'">Odpowiedz</button></div>';
   var ta=box.querySelector("textarea");ta.oninput=function(){store(k,ta.value.trim()?ta.value:null)};if(parent)ta.focus()}
 // (2.12) jak na X: jedna linijka „Napisz odpowiedź…” ze zdjęciem i przyciskiem; po kliknięciu rozwija się (do kogo, emoji, większe pole)
-function replyFormX(box,parent){var u=me(),w=S.wpis||{};
+function replyFormX(box,parent){var cp=me()?null:cpPam(),u=me()||(cp?{id:cp.u}:null),w=S.wpis||{};   // (16.12) przed sprawdzeniem sesji – pole z pamięci (tw.cp), nie „Zaloguj się”
   if(!u){box.innerHTML='<div class="twrfx-r"><span class="twrfx-zal">Zaloguj się, żeby odpowiedzieć.</span><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
-  var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"",nick=G.nick?G.nick():"",a=G.avatar?G.avatar():null,
+  var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"",nick=cp?cp.n||"":G.nick?G.nick():"",a=cp?cp.a||null:G.avatar?G.avatar():null,
     komu=parent?((S.odp||[]).find(function(o){return o.id===parent})||{}).author:w.author,dis=d.trim()?'':' disabled';
   if(parent)box.className="twrf twbox twrfx twrfx-z";
   box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k"><span>Odpowiadasz <b>'+esc(komu||"autorowi")+'</b></span></div>'+

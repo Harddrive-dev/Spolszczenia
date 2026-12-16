@@ -828,3 +828,10 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
   .okcols:not([data-t="w"]) #okczat .okml{max-height:calc(100vh - 230px);min-height:300px}}
 @media (max-width:640px){.okfr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}.okfr>*{flex:0 0 82%;scroll-snap-align:start}.okfsk{height:220px}}
 .okside .okq{box-sizing:border-box;width:100%;min-width:0}.okside .okq input{min-width:0;width:100%;flex:1}
+/* (16.12, wątek Okazje) Język polski i Sklepy w panelu = pola z ptaszkiem (jak na makiecie); nic nie zaznaczone = wszystko */
+.okcb{flex:none;width:16px;height:16px;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--muted) 70%,transparent);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.okcbx.on .okcb{background:var(--accent);border-color:var(--accent)}
+.okcbx.on .okcb::after{content:"";width:4px;height:8px;border:solid var(--onacc,#1a1208);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.okcbx:hover .okcb{border-color:var(--accent)}
+.okside .okch.okcbx.on{background:var(--surface);border-color:var(--accent);color:var(--text)}
+@media (min-width:1000px){.okside .okch.okcbx.on{background:none;border-color:transparent}.okside .okch.okcbx.on:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}}

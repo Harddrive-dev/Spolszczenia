@@ -24200,7 +24200,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/life-is-strange-remastered-5ff76f54.webp",
     "steam": 1265920,
     "upd": "2026-11-15",
-    "instr": "1. Pobierz spolszczenie (przycisk powyżej) i rozpakuj plik ZIP – w środku jest plik **pakchunk88-WindowsNoEditor.pak**.\n2. Otwórz folder gry: w Steam kliknij grę prawym przyciskiem → **Zarządzaj** → **Przeglądaj pliki lokalne**.\n3. Wejdź do folderu **LIS\\Content\\Paks** i wklej tam plik **pakchunk88-WindowsNoEditor.pak**.\n4. Uruchom grę – napisy będą po polsku.",
+    "instr": "1. Pobieramy spolszczenie\n2. Wklejamy spolszczenie do folderu \"Life is Strange Remastered\\LIS\\Content\\Paks\"\n3. Cieszymy się grą.",
     "opis": "Odświeżona wersja przygodówki Life is Strange, przygotowana przez Deck Nine w 2022 roku – z lepszą grafiką i animacjami nagranymi metodą motion capture. Studentka fotografii Max Caulfield odkrywa, że potrafi cofać czas, i razem z przyjaciółką Chloe próbuje rozwikłać tajemnice miasteczka Arcadia Bay.",
     "linki": [
       {
@@ -25515,7 +25515,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.4",
+    "ver": "1.5",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-graces",
     "yt": "https://www.youtube.com/watch?v=l3BBAXgXLSI",
@@ -25524,7 +25524,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-graces-f-remastered-switch-07ae1819.webp",
     "opis": "Tales of Graces f Remastered to wydana w styczniu 2025 roku odświeżona wersja klasycznej gry jRPG akcji (Tales of Graces z 2009 roku na Nintendo Wii oraz rozszerzonego wydania Graces f z PS3). Za wydanie odpowiada Bandai Namco Entertainment.",
     "steam": 2530980,
-    "upd": "2026-11-22",
+    "upd": "2026-12-15",
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
@@ -25540,7 +25540,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.4",
+    "ver": "1.5",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-graces",
     "yt": "https://www.youtube.com/watch?v=l3BBAXgXLSI",
@@ -25548,13 +25548,13 @@
     "dodano": "2026-11-22",
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-graces-f-remastered-switch-07ae1819.webp",
     "opis": "Tales of Graces f Remastered to wydana w styczniu 2025 roku odświeżona wersja klasycznej gry jRPG akcji (Tales of Graces z 2009 roku na Nintendo Wii oraz rozszerzonego wydania Graces f z PS3). Za wydanie odpowiada Bandai Namco Entertainment.",
-    "upd": "2026-11-22",
+    "upd": "2026-12-16",
     "id": "tales-of-graces-f-remastered-switch",
     "osobna": true,
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-11-22"
+      "dzien": "2026-12-16"
     },
     "tworcy": [
       "TalesOfManiac"

@@ -642,6 +642,14 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .okcd{font-size:12px;color:var(--muted)}.okcd.pilne{color:#ff6b6b;font-weight:700}
 .okhl{font-size:11px;font-weight:700;color:#7cd992;border:1px solid color-mix(in srgb,#7cd992 50%,transparent);border-radius:4px;padding:0 5px}
 .oklow{font-size:11.5px;color:var(--muted)}
+/* (16.12, wątek Okazje) jakość ceny na okładce (Rekord / Najtaniej od roku / od 3 mies. / Zwykła promocja) i znaczek języka polskiego */
+.okjq{position:absolute;right:8px;top:8px;font-weight:900;font-size:11px;border-radius:5px;padding:2px 7px;box-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap}
+.okjq.r{background:#3d8bff;color:#fff}.okjq.y{background:#b57cff;color:#14120f}.okjq.m{background:#d9b3ff;color:#14120f}.okjq.z{background:#4a453d;color:#f1ede6}
+.okl .okjq{right:5px;top:auto;bottom:5px;font-size:10px;padding:1px 5px}
+.okjz{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;border-radius:5px;padding:0 6px;border:1px solid transparent;white-space:nowrap}
+.okjz.d{background:#a3162b;border-color:#a3162b;color:#fff}.okjz.n{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.okjz.s{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.okjch{gap:6px}.okjch.on .okjz.n,.okjch.on .okjz.s{background:var(--surface)}
 .okkp{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}.okkp b{font-size:18px;color:var(--text)}.okkp b.f{color:#f0b232}.okkp s{font-size:12.5px;color:var(--muted)}
 .okl{grid-template-columns:1fr;gap:8px}
 .okl .okk{flex-direction:row;align-items:center}.okl .okki{width:150px}.okl .okkc{font-size:12px;left:5px;top:5px;padding:2px 6px}.okl .okkpl{right:5px;top:5px}
@@ -674,6 +682,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
   .okbar{gap:8px}.okchs{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:6px;scrollbar-width:none;padding:2px 0;margin:-2px 0}.okchs::-webkit-scrollbar{display:none}.okch{padding:5px 10px;font-size:12.5px}.okq{order:-1;width:100%;margin:0 0 2px;min-width:0}.okq input{font-size:16px}
   .okbr{margin-left:0;width:100%}.oksel{flex:1}
   .okg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okkb{padding:7px 8px 9px}.okkn{font-size:13px}.okkp b{font-size:16px}.okkc{font-size:12px;left:6px;top:6px}
+  .okjq{top:auto;bottom:6px;right:6px;font-size:10px;padding:1px 6px}.okg.okl{grid-template-columns:1fr}.okl .okjq{left:4px;right:4px;bottom:4px;font-size:9.5px;text-align:center;overflow:hidden;text-overflow:ellipsis}
   .okl .okki{width:96px}.okl .okkb{padding:6px 10px 6px 8px;gap:8px}.okl .okkm{font-size:11.5px}
   .okse{display:none}.okchat{padding:12px}.okin input{font-size:16px}}
 /* (14.12 wieczorem) Super okazje – krok 2: 🔥 przy kafelku, „Twoje ulubione w promocji”, podświetlenie okazji z powiadomienia */

@@ -1360,15 +1360,14 @@ function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);i
     '<div class="okmain"><div class="okbar okbar2"><div class="okliv" id="okods">'+okOds()+'</div><div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
       '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
     '<div id="okwyn">'+okWynHtml()+'</div>'+
-    '<div class="okft">Ceny sprawdzane co 30 minut · źródło: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener">IsThereAnyDeal</a></div></div></div>';
+    '</div></div>';
   return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul","❤️ Moje ulubione"):"")+ch("pl","🇵🇱 Po polsku")+ch("hit","⭐ Hity")+ch("free","🎁 Za darmo")+ch("hl","📉 Najniżej w historii")+'</div>'+
       '<label class="okq"><span aria-hidden="true">🔍</span><input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry w okazjach…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label></div>'+
     '<div class="okbar"><div class="okchs">'+sk.map(function(k){return '<button type="button" class="okch oksk'+(OKU.sk===k?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'</button>'}).join("")+'</div>'+
       '<div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
       '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
     '<div class="okliv" id="okods">'+okOds()+'</div>'+
-    '<div id="okwyn">'+okWynHtml()+'</div>'+
-    '<div class="okft">Tylko oficjalne sklepy – bez sklepów z kluczami · ceny w zł dla Polski, sprawdzane co 30 minut · źródło: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener">IsThereAnyDeal</a></div>'}
+    '<div id="okwyn">'+okWynHtml()+'</div>'}
 function okRys(){var b=$("okz");if(!b)return;if(OKCEL&&OKD&&!OKD.blad&&(OKDF||okWsz().some(function(x){return x.g.id===OKCEL}))&&okCel())return;var q=$("okq"),fo=q&&document.activeElement===q;put(b,okHtml());okTabsRys();if(fo){var q2=$("okq");if(q2){q2.focus();try{q2.setSelectionRange(q2.value.length,q2.value.length)}catch(e){}}}}
 // ?ok=<id> z powiadomienia: zakładka Okazje, wyszukiwarka z nazwą gry, kafelek podświetlony i przewinięty; potem adres bez ?ok
 function okCel(){var id=OKCEL,x=okWsz().filter(function(y){return y.g.id===id})[0];OKCEL=null;

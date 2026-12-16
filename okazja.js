@@ -16,8 +16,7 @@
     '.okzg .ozt{font-size:13px;font-weight:700;color:var(--muted)}.okzg .ozt.pilne{color:#e5484d}'+
     '.okzg .ozr{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:190px}'+
     '.okzg .ozb{display:block;text-align:center;padding:10px 16px;border-radius:11px;background:#4c8b2b;color:#fff;font-weight:800;text-decoration:none;transition:transform .15s,filter .15s,box-shadow .15s}.okzg .ozb:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 16px rgba(0,0,0,.25);color:#fff}'+
-    '.okzg .oza{text-align:center;font-weight:700;font-size:13.5px;color:var(--accent);text-decoration:none}.okzg .oza:hover{text-decoration:underline}'+
-    '.okzg .ozi{flex-basis:100%;font-size:11.5px;color:var(--muted)}.okzg .ozi a{color:inherit}';
+    '.okzg .oza{text-align:center;font-weight:700;font-size:13.5px;color:var(--accent);text-decoration:none}.okzg .oza:hover{text-decoration:underline}';
     document.head.appendChild(st)}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function zl(v){v=+v;return isFinite(v)?(v===0?"0":v.toFixed(2).replace(".",","))+" zł":""}
@@ -34,8 +33,7 @@
     return '<section class="okzg" aria-label="Gra w promocji"><div class="ozl"><div class="ozh">'+(f?'Gra za darmo':'Gra w promocji')+jak(g)+'</div>'+
       '<div class="ozc">'+(f?'<span class="ozp">ZA DARMO</span>':'<span class="ozp">−'+Math.round(+g.cut||0)+'%</span><span class="ozn">'+esc(zl(g.cena))+'</span>'+(+g.reg>0?'<s>'+esc(zl(g.reg))+'</s>':''))+'<span class="ozs">w sklepie '+sk+'</span></div>'+
       ile(g.do)+(!f&&!g.hl&&isFinite(low)&&g.low!=null&&low<+g.cena?'<span class="ozt">Najtaniej było '+esc(zl(low))+'</span>':'')+'</div>'+
-      '<div class="ozr"><a class="ozb" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+(f?'Odbierz':'Kup')+' w '+sk+' ↗</a><a class="oza" href="/okazje/?ok='+encodeURIComponent(g.id||"")+'">Wszystkie okazje →</a></div>'+
-      '<div class="ozi">Ceny w zł, sprawdzane co 30 minut · źródło: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener">IsThereAnyDeal</a>. Spolszczenie pobierzesz za darmo przyciskiem „Pobierz”.</div></section>'}
+      '<div class="ozr"><a class="ozb" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+(f?'Odbierz':'Kup')+' w '+sk+' ↗</a><a class="oza" href="/okazje/?ok='+encodeURIComponent(g.id||"")+'">Wszystkie okazje →</a></div>'+'</section>'}
   var ost=null;function rys(D){var h=html(znajdz(D));if(h===ost)return;ost=h;el.innerHTML=h;el.hidden=!h}
   var D=null;try{D=JSON.parse(localStorage.getItem(KL)||"null")}catch(e){}
   rys(D);

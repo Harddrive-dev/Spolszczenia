@@ -596,6 +596,8 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .oktb:hover{color:var(--text);border-bottom-color:color-mix(in srgb,var(--accent) 40%,transparent)}.oktb.on{color:var(--text);border-bottom-color:var(--accent)}
 .oktb small{font-size:11px;font-weight:800;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted)}
 .oktb small.nw{background:#e5484d;border-color:#e5484d;color:#fff}
+.okt{overflow-x:auto;scrollbar-width:none}.okt::-webkit-scrollbar{display:none}@media (max-width:480px){.oktb{padding:10px 9px;font-size:14px;gap:5px}}
+.okdr{margin-top:14px}.okdri{margin:0 0 12px;color:var(--muted);font-size:14px}   /* (16.12) zakładka „🎁 Za darmo” */
 .oklv{width:7px;height:7px;border-radius:50%;background:#ff4d4d;animation:okp 1.6s infinite}
 .okz{margin:0}
 .okbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}

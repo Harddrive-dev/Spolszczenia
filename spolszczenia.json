@@ -19954,10 +19954,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.0",
+    "ver": "2.02",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.0_PL.rar",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.02_PL.rar",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -19965,11 +19965,21 @@
       "gta-1-definitive-retro-edition-gta-1-london-69-london-61"
     ],
     "zmiana": {
-      "kto": "tanixd",
-      "dzien": "2026-12-15"
+      "kto": "Na100procent",
+      "dzien": "2026-12-16"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-15"
+    "upd": "2026-12-16",
+    "zmiany": "GTA 1, London 1969 i London 1961 w jednej paczce. Poprawka minimapy jest już w środku.\n\n• Podczas ruchu cienkie linie ulic i obrysy budynków na minimapie mniej migoczą.\n• W pierwszym rozdziale Vice City po zdobyciu 3 mln punktów GPS nadal wskazuje dostępne telefony, jeśli nie trwa misja i nie wybrano innego celu. Można też wskazać wyjście.\n• Ograniczyłem zbędne przeliczanie tras i podwójne wygładzanie obrazu w domyślnym trybie OpenGL.\n• Poprawiłem obsługę drugiego klawisza, myszy i kontrolerów oraz zgodność startera z .NET Framework.\n• Dodałem tryb okienkowy i rozdzielczości 2560 × 1440 oraz 3440 × 1440.\n\nPełny spis zmian od 2.0 jest w folderze „instrukcje”. W starterze klawisz F1 otwiera polską instrukcję.",
+    "zmianyV": "2.02",
+    "linki": [
+      {
+        "t": "💬 Pomoc i zgłaszanie błędów",
+        "u": "https://grypopolsku.pl/tawerna/57-gta-1-definitive-retro-edition-pl-instalacja-aktualizacje-i/"
+      }
+    ],
+    "instrPaczka": 1,
+    "instr": "Rozpakuj paczkę do nowego folderu. Uruchom **GTA1.exe**, wybierz grę i kliknij **Graj**. Na ekranie wyboru gry naciśnij **F1**, aby otworzyć instrukcję."
   },
   {
     "game": "Re-Volt",
@@ -26099,19 +26109,28 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.31",
+    "ver": "1.32",
     "author": "Na100procent",
-    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.31_PL.rar",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.32_PL_Full_r02_2026-12-16.zip",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
-    "opis": "GTA 2: Definitive Retro Edition to nieoficjalne, darmowe, fanowskie odświeżenie kultowej gry akcji Grand Theft Auto 2 z 1999 roku, przygotowane na PC przez polskiego moddera i opublikowane w listopadzie 2026 roku (m.in. za pośrednictwem społeczności Graj Po Polsku). Projekt powstał jako kontynuacja analogicznej inicjatywy odświeżającej pierwszą część serii (GTA 1: Definitive Retro Edition).",
-    "upd": "2026-12-15",
+    "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
+    "upd": "2026-12-16",
     "zmiana": {
-      "kto": "tanixd",
-      "dzien": "2026-12-15"
-    }
+      "kto": "Na100procent",
+      "dzien": "2026-12-16"
+    },
+    "linki": [
+      {
+        "t": "💬 Pomoc i zgłaszanie błędów",
+        "u": "https://grypopolsku.pl/tawerna/58-gta-2-definitive-retro-edition-pl-instalacja-dubbing-i/"
+      }
+    ],
+    "instr": "Rozpakuj całą paczkę do nowego folderu. Uruchom **GTA2_DRE_Starter.exe** i kliknij **Graj**.\n\nChcesz usłyszeć polskiego komentatora? Zanim klikniesz **Graj**, otwórz **Ustawienia → Dźwięk**, włącz **Polski dubbing bazarowy** i kliknij **Zapisz**.",
+    "zmiany": "Poprawiłem wczytywanie zapisów na pochyłościach i rozglądanie się na padzie. Celownik jest teraz lepiej widoczny, a napisy w starterze są wyraźniejsze. W polskim dubbingu wrócił komunikat po utracie ostatniego życia. Ze startera przejdziesz bezpośrednio na stronę gry, gdzie możesz zgłosić błąd lub podsunąć pomysł.",
+    "zmianyV": "1.32"
   },
   {
     "game": "Dino Crisis 2",
@@ -29264,6 +29283,21 @@
     "upd": "2026-12-16"
   },
   {
+    "game": "SILVER PALACE",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "FeelTHEVoice",
+    "link": "https://tinyurl.com/SILVER-PALACE-SPOLSZCZENIE",
+    "genre": "RPG",
+    "dodano": "2026-12-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/silver-palace-d55f2315.webp",
+    "opis": "Silver Palace to fabularna gra akcji z otwartym światem (Open-World Action RPG) o tematyce detektywistycznej i estetyce steampunkowego fantasy, stworzona przez Silver Studio i wydana przez Elementa (Happy Elements) 14 grudnia 2026 roku w modelu free-to-play na komputery PC, konsolę PlayStation 5 oraz urządzenia mobilne z systemami Android i iOS. Zbudowana na silniku Unreal Engine 5 produkcja wyróżnia się wiktoriańską architekturą w stylistyce anime, rozbudowanym systemem śledztw oraz dynamiczną, opartą na parowaniu i przełączaniu postaci walką.",
+    "upd": "2026-12-16"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29289,18 +29323,19 @@
     ]
   },
   {
-    "game": "SILVER PALACE",
+    "game": "Sandcastle",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "—",
-    "author": "FeelTHEVoice",
-    "link": "https://tinyurl.com/SILVER-PALACE-SPOLSZCZENIE",
-    "genre": "RPG",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/sandcastle",
+    "genre": "Symulacja",
     "dodano": "2026-12-16",
-    "img": "https://cdn.grypopolsku.pl/okladki/silver-palace-d55f2315.webp",
-    "opis": "Silver Palace to fabularna gra akcji z otwartym światem (Open-World Action RPG) o tematyce detektywistycznej i estetyce steampunkowego fantasy, stworzona przez Silver Studio i wydana przez Elementa (Happy Elements) 14 grudnia 2026 roku w modelu free-to-play na komputery PC, konsolę PlayStation 5 oraz urządzenia mobilne z systemami Android i iOS. Zbudowana na silniku Unreal Engine 5 produkcja wyróżnia się wiktoriańską architekturą w stylistyce anime, rozbudowanym systemem śledztw oraz dynamiczną, opartą na parowaniu i przełączaniu postaci walką.",
+    "img": "https://cdn.grypopolsku.pl/okladki/sandcastle-c6a2b605.webp",
+    "opis": "Sandcastle to wirtualna piaskownica, w której na tropikalnej plaży buduje się zamki z piasku. Gracz wznosi mury, wieże i fosy, a budowle ozdabia muszlami, kamykami i wodorostami. Gra symuluje fizykę piasku i wody, a jej twórcą jest Bubblebird Studio, a wydawcą Future Friends Games.",
+    "steam": 3216520,
     "upd": "2026-12-16"
   }
 ]

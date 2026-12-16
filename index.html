@@ -1624,7 +1624,7 @@ function pct(n){return Math.max(0,Math.min(100,+n||0))}
 function tworcyNorm(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.trim().slice(0,40);if(x&&o.indexOf(x)<0&&o.length<30)o.push(x)});return o}
 function isProgSt(s){return s==="W trakcie"||s==="Korekta"||s==="Testy"}
 function wymagaProc(s){return s==="W trakcie"||s==="Korekta"}
-document.addEventListener("change",function(e){var t=e.target,m=t&&t.id&&/^([fae])_status$/.exec(t.id);if(!m)return;if(m[1]==="e"&&$("e_preml"))$("e_preml").style.display=t.value==="Premiera"?"":"none";var l=$(m[1]+"_progl"),i=$(m[1]+"_prog");if(!l||!i)return;
+document.addEventListener("change",function(e){var t=e.target,m=t&&t.id&&/^([fae])_status$/.exec(t.id);if(!m)return;if((m[1]==="e"||m[1]==="a")&&$(m[1]+"_preml"))$(m[1]+"_preml").style.display=t.value==="Premiera"?"":"none";var l=$(m[1]+"_progl"),i=$(m[1]+"_prog");if(!l||!i)return;
   var on=isProgSt(t.value);l.style.display=on?"":"none";if(on&&+i.value>=100&&wymagaProc(t.value))i.value=0;if(!on&&t.value==="Gotowe")i.value=100;if(on)i.focus()});
 function cls(s){return s==="Gotowe"?"st-done":(s==="Beta"||s==="Testy"||s==="W toku")?"st-wip":isProgSt(s)?"st-prog":(s==="Premiera"||s==="Zapowiedź")?"st-soon":"st-stop"}
 function progPct(g){var p=Math.round(+g.prog);return isFinite(p)&&p<100?Math.max(0,p):null}
@@ -2465,28 +2465,34 @@ function addFormHtml(){
   var opt=function(a,sel){return a.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>'}).join("")};
   return ('<h2>Dodaj spolszczenie</h2><p class="msg">Wpis pojawi się w katalogu od razu, a na stronie gry w ciągu ok. 3 minut. Pola z * są wymagane.</p>'+
    '<div class="rpf">'+
+   '<h3 class="edsek"><i class=ik-pad></i> Gra</h3>'+
    '<label style="grid-column:1/-1">Gra *<input id="a_game" maxlength="150" autocomplete="off"></label>'+
    '<div class="rpw">Platforma'+platPicker("a_platform",addMem("platform")||"PC")+'</div>'+
    '<label>Gatunek<input id="a_genre" list="gl_mod" maxlength="40" autocomplete="off" placeholder="wybierz z listy lub wpisz własny"></label>'+
-   '<label>Zakres<select id="a_type">'+opt(TYPY,addMem("type")||"Napisy")+'</select></label>'+
-   '<label>Status<select id="a_status">'+opt(["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],addMem("status")||"Gotowe")+'</select></label>'+
-   '<label>Data premiery (dla statusu Premiera)<input id="a_premiera" type="date"></label>'+
-   '<label id="a_progl"'+(isProgSt(addMem("status"))?'':' style="display:none"')+'>Ukończono (%)<input id="a_prog" type="number" min="0" max="100" value="'+(wymagaProc(addMem("status"))?0:100)+'"></label>'+
-   '<label>Wersja<input id="a_ver" maxlength="40"></label>'+
-   '<label style="grid-column:1/-1">Autor / grupa<input id="a_author" list="al_mod" autocomplete="off" maxlength="100" value="'+esc(addMem("author"))+'"></label>'+
-   '<label>Polska wersja<select id="a_pl"><option value="">Fanowskie spolszczenie</option><option value="of">Oficjalna (od twórców), bez spolszczenia</option></select></label>'+
-   '<label style="grid-column:1/-1">Link do spolszczenia lub artykułu (wymagany dla fanowskiego spolszczenia, https://…)<input id="a_link" type="url" maxlength="500"></label>'+
-   '<label><i class=ik-mic></i> Lektor w LoreSpeak (link, opcjonalnie)<input id="a_lore" type="url" maxlength="500"></label>'+
-   '<label><i class=ik-mic></i> Lektor w GameReader 2.0 (link, opcjonalnie)<input id="a_gr" type="url" maxlength="500"></label>'+
-   '<label style="grid-column:1/-1"><i class=ik-mic></i> Fanowski dubbing (link, opcjonalnie). Do gier z oficjalnym PL albo spolszczeniem, które mają osobny dubbing<input id="a_dub" type="url" maxlength="500"></label>'+
-   '<label>Autor dubbingu<input id="a_dubauthor" maxlength="100"></label>'+
-   '<label>Status dubbingu<select id="a_dubstatus">'+opt(["Gotowe","Beta","Testy"],"Gotowe")+'</select></label>'+
-   '<label><i class=ik-film></i> Film z YouTube (link, opcjonalnie)<input id="a_yt" type="url" maxlength="300"></label>'+
-   '<label>Podpis filmu (opcjonalnie)<input id="a_ytt" maxlength="80"></label>'+
+   '<label style="grid-column:1/-1">Numer Steam albo link do sklepu Steam (opcjonalnie)<input id="a_steam" maxlength="300" autocomplete="off" placeholder="np. 1030840 albo https://store.steampowered.com/app/1030840/">'+STEAM_HINT+'</label>'+steamFindHtml("a")+
    '<label style="grid-column:1/-1">Adres okładki (opcjonalnie: https://… lub img/nazwa.jpg)<input id="a_img" maxlength="500"><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Skąd wziąć: wejdź na <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener">steamgriddb.com</a>, wyszukaj grę i otwórz zakładkę „Grids”. Kliknij wybraną okładkę prawym przyciskiem myszy i wybierz „Kopiuj adres obrazu”, a potem wklej go tutaj. Zwykle są to adresy zaczynające się od <code>https://cdn2.steamgriddb.com/…</code></small></label>'+
    '<label style="grid-column:1/-1">Opis (opcjonalnie)<textarea id="a_opis" rows="2" maxlength="1500" style="width:100%;display:block"></textarea></label>'+
+   '<h3 class="edsek"><i class=ik-clip></i> Spolszczenie</h3>'+
+   '<label>Polska wersja<select id="a_pl"><option value="">Fanowskie spolszczenie</option><option value="of">Oficjalna (od twórców), bez spolszczenia</option></select></label>'+
+   '<label>Autor / grupa<input id="a_author" list="al_mod" autocomplete="off" maxlength="100" value="'+esc(addMem("author"))+'"></label>'+
+   '<label>Zakres<select id="a_type">'+opt(TYPY,addMem("type")||"Napisy")+'</select></label>'+
+   '<label>Status<select id="a_status">'+opt(["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],addMem("status")||"Gotowe")+'</select></label>'+
+   '<label>Wersja<input id="a_ver" maxlength="40"></label>'+
+   '<label id="a_progl"'+(isProgSt(addMem("status"))?'':' style="display:none"')+'>Ukończono (%)<input id="a_prog" type="number" min="0" max="100" value="'+(wymagaProc(addMem("status"))?0:100)+'"></label>'+
+   '<label id="a_preml"'+(addMem("status")==="Premiera"?'':' style="display:none"')+'>Data premiery<input id="a_premiera" type="date"></label>'+
+   '<label style="grid-column:1/-1">Link do spolszczenia lub artykułu (wymagany dla fanowskiego spolszczenia, https://…)<input id="a_link" type="url" maxlength="500"></label>'+
    '<label style="grid-column:1/-1">Instrukcja instalacji (opcjonalnie)<textarea id="a_instr" rows="4" maxlength="3000" style="width:100%;display:block"></textarea><small class="cvmuted" style="display:block;margin-top:4px;line-height:1.4">Pokaże się na stronie gry jako sekcja „Jak zainstalować” (puste = brak sekcji). Pusty wiersz = nowy akapit, <code>## Tytuł</code> = nagłówek, <code>1. </code> = kroki, <code>- </code> = lista, <code>**pogrubienie**</code>, <code>[tekst](https://adres)</code>.</small></label>'+
-   '<label style="grid-column:1/-1">Numer Steam albo link do sklepu Steam (opcjonalnie)<input id="a_steam" maxlength="300" autocomplete="off" placeholder="np. 1030840 albo https://store.steampowered.com/app/1030840/">'+STEAM_HINT+'</label>'+steamFindHtml("a")+
+   '<details class="edsek"><summary><i class=ik-mic></i> Lektor i dubbing <small class="cvmuted" style="font-weight:400">(opcjonalnie)</small></summary><div class="rpf">'+
+   '<label>Lektor w LoreSpeak (link)<input id="a_lore" type="url" maxlength="500"></label>'+
+   '<label>Lektor w GameReader 2.0 (link)<input id="a_gr" type="url" maxlength="500"></label>'+
+   '<label style="grid-column:1/-1">Fanowski dubbing (link). Do gier z oficjalnym PL albo spolszczeniem, które mają osobny dubbing<input id="a_dub" type="url" maxlength="500"></label>'+
+   '<label>Autor dubbingu<input id="a_dubauthor" maxlength="100"></label>'+
+   '<label>Status dubbingu<select id="a_dubstatus">'+opt(["Gotowe","Beta","Testy"],"Gotowe")+'</select></label>'+
+   '</div></details>'+
+   '<details class="edsek"><summary><i class=ik-film></i> Film z YouTube <small class="cvmuted" style="font-weight:400">(opcjonalnie)</small></summary><div class="rpf">'+
+   '<label>Link do filmu<input id="a_yt" type="url" maxlength="300"></label>'+
+   '<label>Podpis filmu (opcjonalnie)<input id="a_ytt" maxlength="80"></label>'+
+   '</div></details>'+
    '</div><p class="msg" id="a_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="a_go">Dodaj do katalogu</button><button class="btn nob" type="button" id="a_close">Wróć do katalogu</button></p>')}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
   if(t.id==="uadd"){$("umenu").className="umenu";openAdd();return}

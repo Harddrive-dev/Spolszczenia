@@ -29337,5 +29337,27 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "STAR WARS: The Old Republic",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 80,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=star-wars-the-old-republic",
+    "genre": "RPG",
+    "dodano": "2026-12-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/star-wars-the-old-republic-2f36a905.webp",
+    "opis": "Star Wars: The Old Republic to darmowa gra MMORPG osadzona w uniwersum Gwiezdnych wojen, dziejąca się ponad trzy tysiące lat przed wydarzeniami z filmów. Gracz wciela się w rycerza Jedi, wojownika Sithów, łowcę nagród lub inną postać i wybiera między jasną a ciemną stroną Mocy. Gra została wydana przez Electronic Arts, a jej twórcą jest studio Broadsword.",
+    "steam": 1286830,
+    "instrPaczka": 1,
+    "upd": "2026-12-16",
+    "tworcy": [
+      "Undertaker",
+      "Misstgun",
+      "Vetix"
+    ]
   }
 ]

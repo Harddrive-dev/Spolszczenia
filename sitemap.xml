@@ -84,6 +84,7 @@
 <url><loc>https://grypopolsku.pl/tawerna/</loc><lastmod>2026-12-16</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
 <url><loc>https://grypopolsku.pl/tawerna/d/darmowe-gry/</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tawerna/d/sprzet/</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://grypopolsku.pl/tawerna/56-nie-dziala-na-wersje-windows-nie-instaluje-sie/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tawerna/55-witaj-ponownie-nie-dziala-mi-tryb-bazarowy-pomozesz/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tawerna/50-europa-universalis-v-za-darmo-do-grania-na-steamie/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tawerna/49-milo-zagrac-w-koncu-w-te-gre-chociaz-uwazam-ze-mozna-bylo/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1703,10 +1704,12 @@
 <url><loc>https://grypopolsku.pl/gra/kronville-stolen-dreams/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://grypopolsku.pl/gra/stray/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://grypopolsku.pl/gra/the-seven-deadly-sins-origin/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://grypopolsku.pl/gra/evoland-legendary-edition/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://grypopolsku.pl/gra/parasite-eve/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://grypopolsku.pl/archiwum/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-<url><loc>https://grypopolsku.pl/platforma/pc/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://grypopolsku.pl/platforma/pc/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://grypopolsku.pl/platforma/nes/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://grypopolsku.pl/platforma/psx/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://grypopolsku.pl/platforma/psx/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://grypopolsku.pl/platforma/switch/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://grypopolsku.pl/platforma/nds/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://grypopolsku.pl/platforma/gba/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -1765,7 +1768,7 @@
 <url><loc>https://grypopolsku.pl/tworca/courtroom/</loc><lastmod>2026-03-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tworca/crab/</loc><lastmod>2026-11-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tworca/criav/</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-<url><loc>https://grypopolsku.pl/tworca/cuba-z-retrofajne/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://grypopolsku.pl/tworca/cuba-z-retrofajne/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tworca/czarnobrody/</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tworca/dandrov/</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://grypopolsku.pl/tworca/daniel-obrebski/</loc><lastmod>2026-11-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>

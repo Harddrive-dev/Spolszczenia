@@ -29256,5 +29256,36 @@
       "Misstgun",
       "Vetix"
     ]
+  },
+  {
+    "game": "Evoland Legendary Edition",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Beta",
+    "prog": 100,
+    "ver": "0.99",
+    "author": "Mario spolszenia",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5071",
+    "genre": "RPG",
+    "dodano": "2026-12-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/evoland-legendary-edition-534115b7.webp",
+    "opis": "Evoland Legendary Edition zawiera dwie gry RPG o unikalnym stylu. Grafika i rozgrywka zmieniają się w miarę postępów w grze. Gra przedstawia historię gier akcji i przygodowych, od monochromatycznej grafiki po pełne 3D.",
+    "steam": 1020470,
+    "upd": "2026-12-16"
+  },
+  {
+    "game": "Parasite Eve",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/parasite-eve/",
+    "genre": "RPG",
+    "dodano": "2026-12-16",
+    "img": "https://cdn.grypopolsku.pl/okladki/parasite-eve-4a8b3bc0.webp",
+    "opis": "Parasite Eve to gra fabularna wydana w 1998 roku przez Square, będąca kontynuacją powieści HideakiegoSeny. Główną bohaterką jest policjantka z Nowego Jorku Aya Brea, która w ciągu sześciu dni w 1997 roku próbuje powstrzymać Eve, planującą zniszczenie ludzkości przez samoczynne spalanie się ludzi. Gracz eksploruje lokacje w Nowym Jorku, a walka odbywa się w czasie rzeczywistym z możliwością pauzy.",
+    "upd": "2026-12-16"
   }
 ]

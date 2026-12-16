@@ -1,0 +1,14 @@
+// (16.12) Atrapa Supabase dla testu skoków (skoki.py): opóźnienie bazy __OPOZ, dane __FROM / __CNT / __ONE (maybeSingle). Bez prawdziwych danych i kluczy.
+(function(){var iso=function(m){return new Date(Date.now()-m*60000).toISOString()};
+var S={user:{id:'u1',email:'x@x',user_metadata:{full_name:'Harddrive Test'}},access_token:'t',expires_at:9999999999};
+var D={wyslij_wiadomosc:99,rozmowa:[{id:3,ode_mnie:false,tresc:'📷 Zdjęcie',zdjecie:'http://localhost:8765/img/og-grypopolsku.png',created_at:iso(4)},{id:4,ode_mnie:true,tresc:'A to moje, z opisem',zdjecie:'http://localhost:8765/apple-touch-icon.png',created_at:iso(3)},{id:1,ode_mnie:false,tresc:'Hej, patrz jak to wygląda po spolszczeniu 👇',created_at:iso(9)},{id:2,ode_mnie:true,przeczytana:true,tresc:'O, super! Wrzuć jeszcze menu.',created_at:iso(6)}],wiadomosc_status:{moge:true},profil:{nick:'Klaudia',poziom:3},powiad_nowe:3,wiadomosci_nowe:1,my_role:'admin',powiad_przeczytane:iso(90),
+ moje_powiadomienia:[{typ:'odp',kto:'kokos324',kom_id:'o55-22',moj:'Gry PSP',tresc:'Dzięki, działa!',created_at:iso(12)}],
+ tawerna_moje_serca:[{obiekt:'w',obiekt_id:5,wpis_id:5,tytul:'Big Red One',author:'Vetix',created_at:iso(60)}],tawerna_moje_wzmianki:[],
+ moje_rozmowy:[{z_kim:'11111111-1111-1111-1111-111111111111',nick:'Klaudia',ostatnia:'Hej!',ostatnia_ode_mnie:false,kiedy:iso(5),nowe:1}]};
+window.__RPC=[];
+function chain(data,cnt,one){var sg=false;var p=new Proxy(function(){},{get:function(t,k){if(k==='then')return function(a,b){return new Promise(function(r){setTimeout(r,window.__OPOZ||0)}).then(function(){return {data:sg&&one!==undefined?one:data,error:null,count:cnt||0}}).then(a,b)};return function(){if(k==='maybeSingle'||k==='single')sg=true;return p}},apply:function(){return p}});return p}
+window.supabase={createClient:function(){return {rpc:function(n){__RPC.push(n);return chain(D[n]!==undefined?D[n]:null)},from:function(t){return chain(window.__FROM&&window.__FROM[t]!==undefined?window.__FROM[t]:[],window.__CNT&&window.__CNT[t],window.__ONE&&window.__ONE[t])},   // (8.12) __FROM / __CNT – dane i liczby dla wybranych tabel
+
+ auth:{getSession:function(){return new Promise(function(r){setTimeout(r,window.__OPOZ||0)}).then(function(){return {data:{session:S},error:null}})},getUser:function(){return Promise.resolve({data:{user:S.user},error:null})},
+  onAuthStateChange:function(cb){setTimeout(function(){cb('INITIAL_SESSION',S)},30);return {data:{subscription:{unsubscribe:function(){}}}}},signOut:function(){return Promise.resolve({})}},
+ channel:function(){return chain(null)},removeChannel:function(){},storage:{from:function(){return chain(null)}},functions:{invoke:function(n,o){window.__INV=(window.__INV||[]);__INV.push(o.body.action+':'+(o.body.cel||'')+':'+(o.body.dane||'').length);return Promise.resolve({data:{url:'http://localhost:8765/favicon-48.png'}})}}}}};})();

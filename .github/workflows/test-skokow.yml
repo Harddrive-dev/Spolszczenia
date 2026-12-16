@@ -1,0 +1,28 @@
+# (16.12) Test skoków po F5 – przy każdym wgraniu zmian w wyglądzie strony (i ręcznie: Run workflow).
+# 24 strony × komputer 1400 px i telefon 390 px, atrapa bazy (bez prawdziwych danych), opóźniona baza jak na żywo.
+# Czerwony przebieg = któraś strona skacze; lista w podsumowaniu przebiegu. Skrypt: .github/testy/skoki.py
+name: Test skoków
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "*.js", "*.css", "tawerna/*.js", "tawerna/*.css", "aktualnosci/*.js", "aktualnosci/*.css", ".github/testy/**", ".github/workflows/test-skokow.yml"]
+  workflow_dispatch:
+concurrency: { group: test-skokow, cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Playwright
+        run: |
+          pip install -q playwright
+          [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium
+      - name: Test
+        run: |
+          python3 -m http.server 8770 >/dev/null 2>&1 &
+          sleep 2
+          python3 .github/testy/skoki.py --port 8770 --szer 1400,390

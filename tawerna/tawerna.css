@@ -764,3 +764,57 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 /* (15.12) „🐞 Zgłaszam błąd” zaraz za ikonkami formatowania (z lewej), nie na środku */
 .twrfx-ik:has(+.twbug){margin-right:0}
 .twrfx-ik+.twbug{margin:0 auto 0 8px}
+
+/* (16.12) osobna strona /okazje/ (bez bocznych kolumn Tawerny) */
+.main.tw.okp{display:block;max-width:1480px}.main.tw.okp #twc{min-height:calc(100vh - 150px)}
+.okp .okph{margin:4px 0 4px}.okp .okph h1{margin:0 0 6px;font-size:30px;line-height:1.15}.okp .okph p{margin:0;color:var(--muted);font-size:15px}
+.okp #okwp .twchips,.okp #okwp .twrz-row,.okp #okwp #twszm,.okp #okwp .twszm{display:none}
+@media (max-width:640px){.okp .okph h1{font-size:24px}}
+
+/* (16.12) /okazje/ jak strony z okazjami: „Za darmo teraz” na górze, filtry z boku, czat obok na szerokim ekranie */
+.okp .okph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.okfree{margin:18px 0 6px}
+.okfh small{font-size:12px;font-weight:800;background:#2e7d4f;color:#fff;border-radius:999px;padding:1px 8px;margin-left:2px}
+.okfr{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:10px}
+.okfc{display:flex;flex-direction:column;background:var(--surface);border:1px solid color-mix(in srgb,#3fb96b 45%,var(--line));border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.okfc:hover,.okfc:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.35);outline:none}
+.okfi{position:relative;aspect-ratio:460/215;background:linear-gradient(135deg,#1f3d2b,#14241b);display:flex;align-items:center;justify-content:center}
+.okfi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.okfi>b{font-size:44px}
+.okfb{position:absolute;left:10px;top:10px;background:#2fb463;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.04em;padding:4px 9px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.okfb.chw{background:#2b7de9}
+.okfx{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
+.okfn{font-size:16.5px;line-height:1.25}
+.okfm{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:13px;align-items:center}
+.okfp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.okfp s{color:var(--muted);font-size:14px}.okfp b{color:#3fd07a;font-size:20px;font-weight:900}
+.okfa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+.okfcta{background:#2fb463;color:#fff;font-weight:800;font-size:14px;padding:8px 16px;border-radius:10px}
+.okfc:hover .okfcta{background:#36c46d}
+.okfw{color:var(--muted);font-size:13.5px;text-decoration:none;padding:6px 8px;border-radius:8px}.okfw:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.okfnone{color:var(--muted);margin:8px 0 0}.okfsk{height:250px;border-radius:16px}
+.okp .okt{margin-top:22px}
+.okcols{margin-top:4px}.okcols[data-t="w"]{display:none}
+.oklay{display:block}
+.okside .okgr h4{display:none}.okside-i{display:none}
+.okside .okq{margin:12px 0 8px;display:flex}
+.okside .okchs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.okside .okch small{margin-left:6px;font-size:11px;color:var(--muted)}
+.okbar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+@media (min-width:1000px){
+  .oklay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+  .okside{position:sticky;top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .okside .okq{margin:0 0 12px}.okside .okgr h4{display:block;margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .okside .okchs{flex-direction:column;overflow:visible;padding:0;gap:2px}
+  .okside .okch{justify-content:flex-start;width:100%;text-align:left;border-radius:10px;background:none;border-color:transparent}
+  .okside .okch:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
+  .okside .okch.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--text)}
+  .okside .okch small{margin-left:auto}
+  .okside-i{display:block;margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .okbar2{margin-top:0}}
+@media (min-width:1350px){
+  .okp .okt [data-okt="c"]{display:none}
+  .okcols:not([data-t="w"]){display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+  .okcols:not([data-t="w"]) #okz{display:block!important}
+  .okcols:not([data-t="w"]) #okczat{display:block!important;position:sticky;top:14px;margin-top:14px}
+  .okcols:not([data-t="w"]) #okczat .okml{max-height:calc(100vh - 230px);min-height:300px}}
+@media (max-width:640px){.okfr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}.okfr>*{flex:0 0 82%;scroll-snap-align:start}.okfsk{height:220px}}
+.okside .okq{box-sizing:border-box;width:100%;min-width:0}.okside .okq input{min-width:0;width:100%;flex:1}

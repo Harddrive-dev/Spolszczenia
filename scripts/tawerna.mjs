@@ -44,10 +44,10 @@ const tx=s=>esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g,u=>'<a href="'
 const dataPl=iso=>new Date(iso).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long",year:"numeric"});
 const krotko=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s};
 // (16.12, właściciel) jeden przycisk „🔥 Okazje” na pasku (za Tawerną): Super okazje + Darmowe gry (zakładki na stronie) – tam podświetlony on, nie Tawerna
-const HX=[["/tawerna/d/okazje/","🔥 Okazje"]];
-const btns=(u)=>{const ak=/\/tawerna\/d\/(okazje|darmowe-gry)\/$/.test(String(u||""))?HX[0]:null;return '<div class="btns"><a class="btn" href="/#katalog">Katalog gier</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn'+(ak?'':' pri on')+'" href="/tawerna/">Tawerna</a>'+HX.map(x=>'<a class="btn hx'+(x===ak?' pri on':'')+'" href="'+x[0]+'">'+x[1]+'</a>').join("")+'<a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+'</div>'};
+const HX=[["/okazje/","🔥 Okazje"]];   // (16.12) Okazje = osobna strona /okazje/ (stare /tawerna/d/okazje/ i /tawerna/d/darmowe-gry/ przekierowują)
+const btns=(u)=>{const ak=/\/okazje\/$/.test(String(u||""))?HX[0]:null;return '<div class="btns"><a class="btn" href="/#katalog">Katalog gier</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn'+(ak?'':' pri on')+'" href="/tawerna/">Tawerna</a>'+HX.map(x=>'<a class="btn hx'+(x===ak?' pri on':'')+'" href="'+x[0]+'">'+x[1]+'</a>').join("")+'<a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+'</div>'};
 
-function page({title,desc,url,main,image,ld,w,robots}){
+function page({title,desc,url,main,image,ld,w,robots,mcls}){
   return '<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+
   '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'+
   '<title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+esc(url)+'"><meta name="robots" content="'+(robots||"index,follow,max-image-preview:large")+'"><meta name="theme-color" content="#14120f">\n'+
@@ -57,7 +57,7 @@ function page({title,desc,url,main,image,ld,w,robots}){
   '<link rel="stylesheet" href="/aktualnosci/news.css?v='+V.css+'"><link rel="stylesheet" href="/tawerna/tawerna.css?v='+V.tcss+'"><script src="/aktualnosci/theme.js?v='+V.theme+'"></script></head>\n'+
   '<body data-page="tawerna"'+(w?' data-w="'+w+'"':'')+'>\n<div class="wrap">\n'+
   '<header class="hbar"><div class="hlogo"><div class="lh"><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></div><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>\n'+btns(url)+'<div class="hright"><div class="uchip" id="uchip"></div>'+HDR_H+THEMES_HTML+'</div></header>\n'+
-  '<main class="main tw" id="tw">'+main+'</main>\n'+
+  '<main class="main tw'+(mcls?' '+mcls:'')+'" id="tw">'+main+'</main>\n'+
   '<footer>'+FPL+'Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/gra/">Katalog gier A–Z</a> · <a href="/tworca/">Twórcy spolszczeń</a> · <a href="/archiwum/">Archiwum</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a> · <a href="https://www.youtube.com/@GryPoPolskuPL" target="_blank" rel="noopener" style="white-space:nowrap"><svg width="15" height="11" viewBox="0 0 28 20" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Nasz kanał YouTube</a></footer>\n</div>\n'+
   '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script src="/licznik.js?v='+V.licz+'" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>\n</body></html>\n'}
 
@@ -86,9 +86,18 @@ function listaStrona({dir,url,h1,opis,title,desc,wd,robots}){
 const wpisyO=k=>wpisy.filter(w=>w.gra===k).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,40);
 const sprzataj=(d,zostaw)=>{if(fs.existsSync(d))for(const e of fs.readdirSync(d,{withFileTypes:true}))if(e.isDirectory()&&!zostaw.has(e.name))fs.rmSync(path.join(d,e.name),{recursive:true,force:true})};
 const DZDIR=path.join(OUT,"d"),GRDIR=path.join(OUT,"gra"),ARDIR=path.join(OUT,"artykul");
-for(const k of Object.keys(DZ)){const d=DZ[k],url=SITE+"/tawerna/d/"+d.slug+"/";
+const OKZ={okazje:"",["darmowe-gry"]:"#za-darmo"};   // (16.12) te działy mają osobną stronę /okazje/
+const przekieruj=(dir,cel)=>{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,"index.html"),'<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><title>Okazje – GryPoPolsku.pl</title><link rel="canonical" href="'+SITE+'/okazje/"><meta name="robots" content="noindex,follow">'+
+  '<script>location.replace("/okazje/"+location.search+(location.hash||'+JSON.stringify(cel)+'))</script><meta http-equiv="refresh" content="0;url=/okazje/'+cel+'"></head><body><p><a href="/okazje/'+cel+'">Okazje – GryPoPolsku.pl</a></p></body></html>\n')};
+for(const sl of Object.keys(OKZ))przekieruj(path.join(DZDIR,sl),OKZ[sl]);
+{const OKDESC="Darmowe gry do odebrania (Epic, Steam, GOG…) i promocje na gry z naszego katalogu spolszczeń – tylko oficjalne sklepy, ceny w złotówkach, odświeżane co 30 minut.";
+  fs.mkdirSync("okazje",{recursive:true});
+  fs.writeFileSync(path.join("okazje","index.html"),page({title:"Okazje – darmowe gry i promocje – GryPoPolsku.pl",desc:OKDESC,url:SITE+"/okazje/",mcls:"okp",image:SITE+"/icon-192.png",
+    main:'<section class="twc" id="twc"><div class="okph"><h1>🔥 Okazje</h1><p>Darmowe gry do odebrania i promocje na gry z naszego katalogu – tylko oficjalne sklepy.</p></div></section>',
+    ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Okazje – darmowe gry i promocje",url:SITE+"/okazje/",inLanguage:"pl"}}))}
+for(const k of Object.keys(DZ)){const d=DZ[k],url=SITE+"/tawerna/d/"+d.slug+"/";if(d.slug in OKZ)continue;
   listaStrona({dir:path.join(DZDIR,d.slug),url,h1:d.ik+" "+d.n+" – dział Tawerny",opis:d.opis,title:d.n+" – dział Tawerny – GryPoPolsku.pl",desc:d.opis||("Dział „"+d.n+"” w Tawernie GryPoPolsku.pl – rozmowy graczy."),wd:wpisyO(k)})}
-sprzataj(DZDIR,new Set(Object.values(DZ).map(d=>d.slug)));   // schowany / usunięty dział
+sprzataj(DZDIR,new Set(Object.values(DZ).map(d=>d.slug).concat(Object.keys(OKZ))));   // schowany / usunięty dział
 const kluczeZ=[...new Set(wpisy.map(w=>w.gra).filter(Boolean))];
 const GRYZ=kluczeZ.filter(k=>GRY[k]&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(k)),ARTZ=kluczeZ.map(k=>/^news:([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(k)).filter(Boolean).map(m=>m[1]);
 for(const k of GRYZ){const g=GRY[k],url=SITE+"/tawerna/gra/"+k+"/";
@@ -128,10 +137,11 @@ for(const e of fs.readdirSync(OUT,{withFileTypes:true}))if(e.isDirectory()&&/^\d
 
 // sitemap
 let sm=fs.existsSync(SITEMAP)?fs.readFileSync(SITEMAP,"utf8"):'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';
-sm=sm.replace(/<url>\s*<loc>[^<]*\/tawerna\/[^<]*<\/loc>[\s\S]*?<\/url>\s*/g,"");
+sm=sm.replace(/<url>\s*<loc>[^<]*\/(tawerna|okazje)\/[^<]*<\/loc>[\s\S]*?<\/url>\s*/g,"");
 const lm=iso=>String(iso||new Date().toISOString()).slice(0,10);
 sm=sm.replace("</urlset>",'<url><loc>'+SITE+'/tawerna/</loc><lastmod>'+lm(wpisy.map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>\n'+
-  Object.keys(DZ).filter(k=>wpisy.some(w=>w.gra===k)).concat(GRYZ).map(k=>'<url><loc>'+SITE+'/tawerna/'+(DZ[k]?'d/'+DZ[k].slug:'gra/'+k)+'/</loc><lastmod>'+lm(wpisy.filter(w=>w.gra===k).map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n').join("")+
+  '<url><loc>'+SITE+'/okazje/</loc><lastmod>'+lm()+'</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>\n'+
+  Object.keys(DZ).filter(k=>!(DZ[k].slug in OKZ)&&wpisy.some(w=>w.gra===k)).concat(GRYZ).map(k=>'<url><loc>'+SITE+'/tawerna/'+(DZ[k]?'d/'+DZ[k].slug:'gra/'+k)+'/</loc><lastmod>'+lm(wpisy.filter(w=>w.gra===k).map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n').join("")+
   wpisy.filter(w=>(w.tresc||"").length>=20||(odpW[w.id]||[]).length).map(w=>'<url><loc>'+SITE+'/tawerna/'+wSlug(w)+'/</loc><lastmod>'+lm(w.ostatnia_akt||w.edited_at||w.created_at)+'</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n').join("")+"</urlset>");
 fs.writeFileSync(SITEMAP,sm);
 console.log("Tawerna: "+wpisy.length+" wpisów, "+odp.length+" odpowiedzi");

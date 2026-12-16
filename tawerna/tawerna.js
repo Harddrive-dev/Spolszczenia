@@ -63,8 +63,11 @@ var DZ=null,DZL=[],DZ0=false;
 function dzUstaw(a){var m={},l=[];(a||[]).forEach(function(d){if(!d||!d.slug)return;var k="d:"+d.slug;m[k]={k:k,dz:1,slug:d.slug,n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",ukryty:!!d.ukryty,img:""};if(!d.ukryty&&!POZA[k])l.push(m[k])});DZ=m;DZL=l}
 // (16.12, prośba właściciela) Super okazje i Darmowe gry = jeden przycisk „🔥 Okazje” na pasku u góry (zakładki „🎁 Za darmo” i „W promocji”) – nie ma ich w „Działach” ani na głównej liście Tawerny (adresy /tawerna/d/… bez zmian)
 var POZA={"d:okazje":1,"d:darmowe-gry":1};
-function hdrPri(){var k=S.view==="feed"&&!S.tryb&&POZA[S.gra]?"/tawerna/d/okazje/":"/tawerna/";
-  document.querySelectorAll('header a.btn[href^="/tawerna/"]').forEach(function(a){var on=a.getAttribute("href")===k;a.classList.toggle("pri",on);a.classList.toggle("on",on)})}
+// (16.12, właściciel: „osobna strona, nie w Tawernie”) Okazje mają własny adres /okazje/ (generuje scripts/tawerna.mjs) – ten sam kod, bez bocznych kolumn Tawerny; zakładki w #za-darmo, #w-promocji, #czat, #wpisy
+var OKP=/^\/okazje(\/|$)/.test(location.pathname),OKH={d:"#za-darmo",o:"#w-promocji",c:"#czat",w:"#wpisy"};
+function okHashTab(){var h=location.hash;for(var t in OKH)if(OKH[t]===h)return t;return ""}
+function hdrPri(){var k=OKP?"/okazje/":"/tawerna/";
+  document.querySelectorAll('header a.btn[href^="/tawerna/"],header a.btn[href^="/okazje/"]').forEach(function(a){var on=a.getAttribute("href")===k;a.classList.toggle("pri",on);a.classList.toggle("on",on)})}
 try{var dzc=JSON.parse(localStorage.getItem("tw.dz")||"null");if(dzc)dzUstaw(dzc)}catch(e){}
 function dzLoad(){if(!sb)return Promise.resolve();return sb.from("tawerna_dzialy").select("slug,nazwa,ikona,opis,kolejnosc,ukryty").order("kolejnosc").order("nazwa").then(function(r){
   if(r.error||!r.data)return;var j=JSON.stringify(r.data),zm=j!==localStorage.getItem("tw.dz");dzUstaw(r.data);try{localStorage.setItem("tw.dz",j)}catch(e){}
@@ -73,7 +76,7 @@ function dzLoad(){if(!sb)return Promise.resolve();return sb.from("tawerna_dzialy
 function dzChips(){return DZL.map(function(d){return '<button type="button" class="twchip'+(S.gra===d.k?" on":"")+'" data-nav="g:'+esc(d.k)+'">'+esc(d.ik)+' '+esc(d.n)+'</button>'}).join("")}
 function jestDz(k){return /^d:/.test(k||"")}
 // (10.12) ładne adresy list: dział /tawerna/d/<adres>/, artykuł /tawerna/artykul/<adres>/, gra /tawerna/gra/<adres>/ (stare „?gra=” działają i są zamieniane)
-function dzUrl(k){k=String(k||"");return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
+function dzUrl(k){k=String(k||"");if(POZA[k])return k==="d:darmowe-gry"?"/okazje/#za-darmo":"/okazje/";return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
 function isAdmin(){var r=role();if(!r&&!G.ready&&typeof MEC!=="undefined"&&MEC)return !!MEC.adm;return r==="admin"}   // (10.12) jak isMod – do czasu sprawdzenia roli z pamięci („+ Nowy dział” nie przesuwa menu)
 function gra(k){return GRY&&GRY[k]||(NEWS&&NEWS[k])||(DZ&&DZ[k])||null}
 function graNazwa(k){var g=gra(k);return g?g.n:/^news:/.test(k||"")?"Artykuł "+String(k).slice(5).replace(/-/g," "):jestDz(k)?String(k).slice(2).replace(/-/g," "):k}
@@ -190,9 +193,11 @@ function readUrl(){var p=new URLSearchParams(location.search),m=location.pathnam
   if(w&&/^\d+$/.test(w)){S.view="watek";S.wid=+w}else{S.view="feed";S.wid=null}
   var so=p.get("sort")||store("tw.sort");S.sort=SORTS.some(function(x){return x[0]===so})?so:"gorace";   // (3.12) bez wyboru w adresie – ostatnio wybrana zakładka (jak na X)
   var r=p.get("rodzaj");S.rodzaj=RZ[r]?r:"";S.gra=(p.get("gra")||"").slice(0,200);var dm=location.pathname.match(/^\/tawerna\/(d|gra|artykul)\/([^\/]+)\/?$/);if(dm&&!S.gra){var dk=decodeURIComponent(dm[2]).slice(0,195);S.gra=dm[1]==="d"?"d:"+dk:dm[1]==="artykul"?"news:"+dk:dk}
+  if(OKP){S.view="feed";S.wid=null;S.gra="d:okazje";S.okd=okHashTab()||(S.okd||0);if(S.okd==="d"||S.okd===1)S.okd="o"}
+  else if(POZA[S.gra]&&S.view==="feed"){location.replace("/okazje/"+location.search+(S.gra==="d:darmowe-gry"?"#za-darmo":location.hash));S.gra="d:okazje"}
   if(S.gra==="d:darmowe-gry"){S.gra="d:okazje";S.okd=1}   // (16.12) stary adres działu Darmowe gry (linki z Discorda) = Okazje, zakładka „🎁 Za darmo”
-  var wd=p.get("widok");S.q=szCzysc(p.get("szukaj")||"");if(S.q&&!wd)wd="szukaj";S.tryb=Object.keys(TRYB).filter(function(k){return TRYB[k]===wd})[0]||(p.get("moje")==="1"?"moje":"");var pr=p.get("profil");S.prof=null;if(pr&&/^[0-9a-f-]{36}$/i.test(pr)){S.tryb="osoba";S.prof=pr}if(S.tryb){S.gra="";S.rodzaj=""}var pt=p.get("tab");S.ptab=pt==="odpowiedzi"?"o":pt==="zapisane"?"z":"w"}
-function feedUrl(){var p=new URLSearchParams();if(S.tryb==="osoba")p.set("profil",S.prof);else if(S.tryb==="szukaj")p.set("szukaj",S.q||"");else if(S.tryb)p.set("widok",TRYB[S.tryb]);if((S.tryb==="osoba"||S.tryb==="profil")&&S.ptab!=="w")p.set("tab",S.ptab==="o"?"odpowiedzi":"zapisane");var dzb=!S.tryb&&!!S.gra;if(!S.tryb){if(S.sort!=="gorace")p.set("sort",S.sort);if(S.rodzaj)p.set("rodzaj",S.rodzaj);if(S.gra&&!dzb)p.set("gra",S.gra)}var q=p.toString();return (dzb?dzUrl(S.gra):"/tawerna/")+(q?"?"+q:"")}
+  var wd=p.get("widok");S.q=szCzysc(p.get("szukaj")||"");if(S.q&&!wd)wd="szukaj";S.tryb=Object.keys(TRYB).filter(function(k){return TRYB[k]===wd})[0]||(p.get("moje")==="1"?"moje":"");var pr=p.get("profil");S.prof=null;if(pr&&/^[0-9a-f-]{36}$/i.test(pr)){S.tryb="osoba";S.prof=pr}if(S.tryb){S.gra="";S.rodzaj=""}var pt=p.get("tab");S.ptab=pt==="odpowiedzi"?"o":pt==="zapisane"?"z":"w";if(OKP){S.tryb="";S.rodzaj="";S.gra="d:okazje"}}
+function feedUrl(){var p=new URLSearchParams();if(S.tryb==="osoba")p.set("profil",S.prof);else if(S.tryb==="szukaj")p.set("szukaj",S.q||"");else if(S.tryb)p.set("widok",TRYB[S.tryb]);if((S.tryb==="osoba"||S.tryb==="profil")&&S.ptab!=="w")p.set("tab",S.ptab==="o"?"odpowiedzi":"zapisane");var dzb=!S.tryb&&!!S.gra;if(!S.tryb){if(S.sort!=="gorace")p.set("sort",S.sort);if(S.rodzaj)p.set("rodzaj",S.rodzaj);if(S.gra&&!dzb)p.set("gra",S.gra)}var q=p.toString();return (dzb&&POZA[S.gra]?"/okazje/":dzb?dzUrl(S.gra):"/tawerna/")+(q?"?"+q:"")}
 
 var ME_ING=false;   // (9.12) trwa wczytywanie moich danych (zapisane, obserwowane) – listy „Zapisane”/„Obserwowane” czekają, zamiast pokazać „Brak”
 function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return Promise.resolve()}var uid=u.id;ME_ING=true;
@@ -246,12 +251,13 @@ function toggleObs(k){if(!me()){login();return}var i=ME.obs.indexOf(k),on=i>=0;i
 
 // ---------- układ strony ----------
 function shell(){var root=$("tw");if(!root)return;
+  if(OKP){if(!$("twc"))root.innerHTML='<section class="twc" id="twc"></section>';if(!DZ0){DZ0=true;dzLoad()}renderRight();return}   // (16.12) /okazje/ – bez bocznych kolumn, „+” i dolnego paska Tawerny
   if(!$("twc"))root.innerHTML='<aside class="twl" id="twl"></aside><section class="twc" id="twc"></section><aside class="twr" id="twra">'+szBox("twsz")+'<div class="twrc" id="twr"></div></aside>';
   if(!$("twsz")){var ra=root.querySelector("aside.twr");if(ra){ra.id="twra";ra.innerHTML=szBox("twsz")+'<div class="twrc" id="twr"></div>'}}
   if(!$("twfab")){var f=document.createElement("button");f.type="button";f.className="twfab";f.id="twfab";f.setAttribute("aria-label","Napisz wpis");f.textContent="+";document.body.appendChild(f);f.onclick=openComp}
   renderLeft();renderRight();renderBottom()}
 // telefon: pasek na dole ekranu jak w aplikacji (Katalog / Tawerna / Powiadomienia / Profil)
-function renderBottom(){var n=$("twbn");if(!n){n=document.createElement("nav");n.id="twbn";n.className="twbn";n.setAttribute("aria-label","Menu na telefonie");document.body.appendChild(n);document.body.classList.add("twbn-on")}
+function renderBottom(){if(OKP)return;var n=$("twbn");if(!n){n=document.createElement("nav");n.id="twbn";n.className="twbn";n.setAttribute("aria-label","Menu na telefonie");document.body.appendChild(n);document.body.classList.add("twbn-on")}
   var u=me(),ic=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
   n.innerHTML='<a href="/#katalog">'+ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')+'Katalog</a>'+
     '<a href="/tawerna/"'+(S.tryb==="pow"||S.tryb==="profil"?'':' class="on"')+' data-nav="">'+ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>')+'Tawerna</a>'+
@@ -506,10 +512,10 @@ function profList(){var id=S.prof,l=$("twlist");if(!l)return;
   // wpisy (albo zapisane) – zwykła lista kart
   S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}
 // ---------- lista wpisów ----------
-function renderFeed(){var c=$("twc");if(!c)return;if(S.gra&&!S.tryb&&gra(S.gra))document.title=graNazwa(S.gra)+" – Tawerna – GryPoPolsku.pl";   // (2.12) tytuł karty po wczytaniu nazwy gry / artykułu
+function renderFeed(){var c=$("twc");if(!c)return;if(OKP)document.title="Okazje – darmowe gry i promocje – GryPoPolsku.pl";else if(S.gra&&!S.tryb&&gra(S.gra))document.title=graNazwa(S.gra)+" – Tawerna – GryPoPolsku.pl";   // (2.12) tytuł karty po wczytaniu nazwy gry / artykułu
 if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.tryb==="profil"||S.tryb==="osoba")return renderProfil();if((S.gra||S.tryb==="szukaj")&&!GRY){c.innerHTML='<div class="twsk"></div><div class="twsk"></div>';gryLoad().then(function(){if(S.view==="feed"){renderRight();renderFeed()}});return}
   var zwykly=!S.tryb;
-  c.innerHTML=(S.gra?'<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(S.gra,true)+(S.gra===OKK&&!S.tryb?okSzkielet():''):'')+(S.gra===OKK&&!S.tryb?'<div id="okwp"'+(OKU.tab!=="w"?' hidden':'')+'>':'')+
+  c.innerHTML=(OKP?'<div class="okph"><h1>🔥 Okazje</h1><p>Darmowe gry do odebrania i promocje na gry z naszego katalogu – tylko oficjalne sklepy.</p></div>'+okSzkielet():S.gra?'<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(S.gra,true)+(S.gra===OKK&&!S.tryb?okSzkielet():''):'')+(S.gra===OKK&&!S.tryb?'<div id="okwp"'+(OKU.tab!=="w"?' hidden':'')+'>':'')+
     szBox("twszm")+
     (S.tryb==="szukaj"?'<div class="twgame twgh" id="twszh">'+szHead()+'</div>':S.tryb?'<div class="twgame twgh"><span class="twini">'+li(S.tryb==="moje"?"moje":S.tryb)+'</span><div class="twgt"><h2>'+TRYBN[S.tryb]+'</h2><span class="d">'+TRYBD[S.tryb]+'</span></div></div>':'')+
     (zwykly&&!S.gra&&S.rodzaj==="projekt"?'<div class="twgame twgh pjfh"><span class="twini" aria-hidden="true">📦</span><div class="twgt"><h2>Projekty twórców</h2><span class="d">Tematy prowadzone przez twórców spolszczeń: nowe wersje, znane błędy, pytania. Temat projektu zakłada DEV przy grze swojej grupy.</span></div></div>':'')+
@@ -986,10 +992,10 @@ function kopiuj(u){var full=location.origin+u;function ok(){toast("Skopiowano li
   if(navigator.clipboard)navigator.clipboard.writeText(full).then(ok,function(){toast(full)});else toast(full)}
 
 // ---------- nawigacja bez przeładowania ----------
-function go(url,push){if(push)history.pushState({tw:1},"",url);readUrl();route(true)}
+function go(url,push){if(OKP!==/^\/okazje(\/|$|\?|#)/.test(url)){location.href=url;return}if(push)history.pushState({tw:1},"",url);readUrl();route(true)}
 function route(scroll){shell();hdrPri();var szi=$("twsz");if(szi&&document.activeElement!==szi){szi.value=S.view==="feed"&&S.tryb==="szukaj"?S.q||"":"";var szx=szi.parentNode.querySelector(".twszx");if(szx)szx.hidden=!szi.value}if(S.view==="watek"){if(scroll)window.scrollTo(0,0);renderThread()}   /* (2.12) najpierw na górę, potem wątek – z pamięci rysuje się od razu i sam przewija do #odp-… z powiadomienia */else{document.title=(S.gra?graNazwa(S.gra)+" – ":"")+"Tawerna – GryPoPolsku.pl";renderFeed();if(scroll){var c=$("tw");if(c&&window.pageYOffset>c.offsetTop)window.scrollTo(0,Math.max(0,c.offsetTop-12))}}var f=$("twfab");if(f)f.style.display=S.view==="feed"?"":"none"}
 function navTo(spec){S.ptab="w";if(spec==="pj"){S.rodzaj="projekt";S.gra="";S.tryb=""}else if(spec.indexOf("p:")===0){S.tryb="osoba";S.prof=spec.slice(2);S.rodzaj="";S.gra=""}else if(spec===""){S.rodzaj="";S.gra="";S.tryb=""}else if(TRYB[spec]){S.tryb=spec;S.rodzaj="";S.gra=""}else if(spec.indexOf("r:")===0){S.rodzaj=spec.slice(2);S.tryb=""}else if(spec.indexOf("g:")===0){S.gra=spec.slice(2);S.tryb="";S.rodzaj="";if(S.gra==="d:darmowe-gry"){S.gra="d:okazje";S.okd=1}}
-  S.view="feed";S.comp=false;history.pushState({tw:1},"",feedUrl());route(true)}
+  S.view="feed";S.comp=false;var fu=feedUrl();if(OKP!==/^\/okazje\//.test(fu)){location.href=fu+(S.okd&&S.okd!==1?"":S.okd?"#za-darmo":"");return}history.pushState({tw:1},"",fu);route(true)}
 
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("tw"))return;
   var bz=t.closest("#twbn [data-act=zaloguj]");if(bz){e.preventDefault();login();return}
@@ -1252,7 +1258,32 @@ if(!/^[docw]$/.test(OKU.tab))OKU.tab="d";
 // (16.12) zakładka „🎁 Za darmo” – wpisy działu Darmowe gry (bot FreeStuff; wpis znika, gdy oferta się kończy); pamięć ok.dr
 var OKDR=null,OKDRT=0;try{OKDR=JSON.parse(localStorage.getItem("ok.dr")||"null")}catch(e){}
 function okDarmoLad(){if(!sb||Date.now()-OKDRT<60000)return;OKDRT=Date.now();sb.rpc("tawerna_lista",{p_sort:"nowe",p_gra:"d:darmowe-gry",p_rodzaj:null,p_od:0,p_ile:30}).then(function(r){if(r.error||!r.data)return;OKDR=r.data;try{localStorage.setItem("ok.dr",JSON.stringify(OKDR))}catch(e){}okDarmoRys();okTabsRys();lvLoad(OKDR.map(function(w){return w.user_id})).then(function(z){if(z)okDarmoRys()})},function(){OKDRT=0})}
-function okDarmoRys(){var el=$("okdr");if(!el)return;var a=OKDR||[];put(el,'<p class="okdri">🎁 Gry, które teraz można odebrać za darmo. Takie oferty kończą się szybko – zwykle po kilku dniach.</p>'+(a.length?a.map(card).join(""):OKDR?'<div class="twempty"><b>Teraz nie ma darmowych gier</b>Gdy jakaś się pojawi, zobaczysz ją tutaj.</div>':'<div class="twsk"></div><div class="twsk"></div>'))}
+// (16.12) kafelki „Za darmo teraz” z wpisów bota (tekst: „🎮 Gra – do 17 grudnia, godz. 19:00 · normalnie 99 zł / 👉 Zagraj: link”); obrazek z link_podglad / Aktualności
+var OKMC={stycznia:0,lutego:1,marca:2,kwietnia:3,maja:4,czerwca:5,lipca:6,sierpnia:7,wrzesnia:8,pazdziernika:9,listopada:10,grudnia:11},OKLP={};
+function okDoData(t){var m=okBez(t).match(/do (\d{1,2}) ([a-z]+)(?:,? godz\.? ?(\d{1,2})[:.](\d{2}))?/);if(!m||OKMC[m[2]]==null)return 0;var n=new Date(),d=new Date(n.getFullYear(),OKMC[m[2]],+m[1],m[3]?+m[3]:23,m[4]?+m[4]:59);if(d-n<-180*864e5)d.setFullYear(d.getFullYear()+1);return d.getTime()}
+function okDarmoSk(u,t){var x=okBez((u||"")+" "+(t||""));return /s\.team|steam/.test(x)?"Steam":/epic/.test(x)?"Epic Games":/gog/.test(x)?"GOG":/ubisoft/.test(x)?"Ubisoft":/xbox|microsoft/.test(x)?"Microsoft":/prime|amazon/.test(x)?"Prime Gaming":/itch\.io/.test(x)?"itch.io":""}
+function okDarmoLista(){var a=[];(OKDR||[]).forEach(function(w){var tr=String(w.tresc||""),chw=/do grania|przez chwil/i.test(tr+" "+w.tytul),wu=wUrl(w);
+    var bloki=tr.split(/\n(?=🎮)/).filter(function(b){return /^🎮/.test(b)});
+    if(bloki.length)bloki.forEach(function(b){var m=b.match(/^🎮\s*(.+?)\s+[–-]\s+(do [^·\n]+)(?:·\s*normalnie\s*([^\n]+))?/),u=(b.match(/https?:\/\/\S+/)||[])[0]||"";if(m)a.push({n:m[1],t:m[2],cena:(m[3]||"").trim(),u:u,chw:chw,w:w,wu:wu})});
+    else{var u=(tr.match(/👉[^\n]*?(https?:\/\/\S+)/)||tr.match(/https?:\/\/\S+/)||[])[1]||(tr.match(/https?:\/\/\S+/)||[])[0]||"",n=String(w.tytul||"").replace(/\s+[–-]\s+za darmo.*$/i,"").replace(/\s+za darmo\b.*$/i,"").trim()||w.tytul,
+      c=(tr.match(/(?:Normalna cena|normalnie)[:\s]*([\d\s.,]+zł)/i)||[])[1]||"",tt=(tr+" "+w.tytul).match(/do \d{1,2} [a-ząćęłńóśźż]+(?:,? godz\.? ?\d{1,2}[:.]\d{2})?/i);
+      a.push({n:n,t:tt?tt[0]:"",cena:c.trim(),u:u,chw:chw,w:w,wu:wu})}});
+  var teraz=Date.now();a.forEach(function(x){x.ts=okDoData(x.t);x.sk=okDarmoSk(x.u,x.w.tytul+" "+x.w.tresc);var sm=x.u.match(/(?:s\.team\/a\/|steampowered\.com\/app\/)(\d+)/);x.img=sm?"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/"+sm[1]+"/header.jpg":"";
+    var nm=x.u.match(/grypopolsku\.pl\/aktualnosci\/([^\/?#]+)/),ng=nm&&gra("news:"+nm[1]);if(ng&&ng.img)x.img=ng.img;if(OKLP[x.u]&&OKLP[x.u].img)x.img=OKLP[x.u].img});
+  return a.filter(function(x){return !x.ts||x.ts>teraz}).sort(function(p,q){return (p.chw-q.chw)||((p.ts||9e15)-(q.ts||9e15))})}
+function okDarmoLP(){var u=[];okDarmoLista().forEach(function(x){if(x.u&&!/s\.team|steampowered|grypopolsku\.pl/.test(x.u)&&!(x.u in OKLP))u.push(x.u)});if(!u.length||!sb)return;u.forEach(function(x){OKLP[x]=null});
+  sb.from("link_podglad").select("url,dane").in("url",u).then(function(r){(r.data||[]).forEach(function(z){OKLP[z.url]=z.dane||{}});okDarmoRys()},function(){})}
+function okDarmoKafel(x){var dd=x.ts?new Date(x.ts):null,dt=dd?dd.toLocaleDateString("pl-PL",{day:"numeric",month:"long"})+(x.t&&/godz/.test(x.t)?", "+dd.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):""):"",k=okSkK(x.sk);
+  return '<div class="okfc" role="link" tabindex="0" data-oku="'+esc(okUrl(x.u)||x.wu)+'" title="'+(x.chw?'Zagraj za darmo':'Odbierz za darmo')+(x.sk?' – '+esc(x.sk):'')+'">'+
+    '<div class="okfi">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'<b>🎁</b>')+'<span class="okfb'+(x.chw?' chw':'')+'">'+(x.chw?'GRAJ ZA DARMO':'ZA DARMO NA ZAWSZE')+'</span></div>'+
+    '<div class="okfx"><b class="okfn">'+esc(x.n)+'</b>'+
+      '<span class="okfm">'+(x.sk?'<span class="oksk">'+(k?okSkIk(k):'')+esc(x.sk)+'</span>':'')+(dt?'<span>'+(x.chw?'grasz do ':'odbierz do ')+esc(dt)+'</span>':'')+'</span>'+
+      '<span class="okfp">'+(x.cena?'<s>'+esc(x.cena)+'</s>':'')+'<b>0 zł</b>'+(x.ts?okIle(new Date(x.ts).toISOString()):'')+'</span>'+
+      '<span class="okfa"><span class="okfcta">'+(x.chw?'Zagraj ↗':'Odbierz ↗')+'</span><a class="okfw" href="'+esc(x.wu)+'" title="Rozmowa o tej okazji w Tawernie">💬 '+(+x.w.odpowiedzi||0)+'</a></span></div></div>'}
+function okDarmoRys(){var el=$("okdr");if(!el)return;var a=okDarmoLista();if(OKDR)okDarmoLP();
+  if(OKP){put(el,'<div class="oksec okfh">🎁 <b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span></div>'+
+    (a.length?'<div class="okfr">'+a.map(okDarmoKafel).join("")+'</div>':OKDR?'<p class="okfnone">Teraz nie ma darmowych gier. Gdy jakaś się pojawi, zobaczysz ją tutaj.</p>':'<div class="okfr"><div class="twsk okfsk"></div><div class="twsk okfsk"></div><div class="twsk okfsk"></div></div>'));return}
+var a=OKDR||[];put(el,'<p class="okdri">🎁 Gry, które teraz można odebrać za darmo. Takie oferty kończą się szybko – zwykle po kilku dniach.</p>'+(a.length?a.map(card).join(""):OKDR?'<div class="twempty"><b>Teraz nie ma darmowych gier</b>Gdy jakaś się pojawi, zobaczysz ją tutaj.</div>':'<div class="twsk"></div><div class="twsk"></div>'))}
 function okUZap(){try{localStorage.setItem("ok.u",JSON.stringify(OKU))}catch(e){}}
 var OKSK={steam:["Steam","#171a21","#66c0f4","S"],gog:["GOG","#5c2a86","#fff","G"],epic:["Epic Games","#2b2b2b","#fff","E"],microsoft:["Microsoft","#107c10","#fff","M"],ea:["EA","#ff4747","#fff","EA"],ubisoft:["Ubisoft","#0070ff","#fff","U"],battle:["Battle.net","#148eff","#fff","B"]};
 function okSkK(n){n=String(n||"").toLowerCase();return /steam/.test(n)?"steam":/gog/.test(n)?"gog":/epic/.test(n)?"epic":/microsoft|xbox/.test(n)?"microsoft":/^ea\b|origin/.test(n)?"ea":/ubisoft/.test(n)?"ubisoft":/battle|blizzard/.test(n)?"battle":""}
@@ -1310,6 +1341,15 @@ function okWynHtml(){if(!OKD)return '<div class="okg">'+'<div class="twsk okks">
 function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);if(k&&sk.indexOf(k)<0)sk.push(k)});sk.sort(function(a,b){return Object.keys(OKSK).indexOf(a)-Object.keys(OKSK).indexOf(b)});
   var ch=function(v,t){return '<button type="button" class="okch'+(OKU.f===v?' on':'')+'" data-okf="'+v+'">'+t+'</button>'};
   var ulb=okUlWsz().length||OKU.f==="ul";
+  if(OKP)return '<div class="oklay"><aside class="okside" aria-label="Filtry">'+
+      '<label class="okq"><span aria-hidden="true">🔍</span><input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label>'+
+      '<div class="okgr"><h4>Pokaż</h4><div class="okchs">'+ch("","Wszystkie promocje")+(ulb?ch("ul","❤️ Moje ulubione"):"")+ch("pl","🇵🇱 Po polsku")+ch("hit","⭐ Hity")+ch("hl","📉 Najniżej w historii")+'</div></div>'+
+      '<div class="okgr"><h4>Sklepy</h4><div class="okchs">'+sk.map(function(k){var n=okWsz().filter(function(x){return okSkK(x.g.sklep)===k}).length;return '<button type="button" class="okch oksk'+(OKU.sk===k?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'<small>'+n+'</small></button>'}).join("")+'</div></div>'+
+      '<p class="okside-i">Tylko oficjalne sklepy – bez sklepów z kluczami. Ceny w zł dla Polski.</p></aside>'+
+    '<div class="okmain"><div class="okbar okbar2"><div class="okliv" id="okods">'+okOds()+'</div><div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
+      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
+    '<div id="okwyn">'+okWynHtml()+'</div>'+
+    '<div class="okft">Ceny sprawdzane co 30 minut · źródło: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener">IsThereAnyDeal</a></div></div></div>';
   return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul","❤️ Moje ulubione"):"")+ch("pl","🇵🇱 Po polsku")+ch("hit","⭐ Hity")+ch("free","🎁 Za darmo")+ch("hl","📉 Najniżej w historii")+'</div>'+
       '<label class="okq"><span aria-hidden="true">🔍</span><input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry w okazjach…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label></div>'+
     '<div class="okbar"><div class="okchs">'+sk.map(function(k){return '<button type="button" class="okch oksk'+(OKU.sk===k?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'</button>'}).join("")+'</div>'+
@@ -1328,11 +1368,14 @@ function okCel(){var id=OKCEL,x=okWsz().filter(function(y){return y.g.id===id})[
 function okWyn(){var w=$("okwyn");if(w)put(w,okWynHtml())}
 function okTabs(){var n=okWsz().length;
   var nd=(OKDR||[]).length;
-  return [["d","🎁","Za darmo",nd?'<small>'+nd+'</small>':''],["o","🏷️","W promocji",n?'<small>'+n+'</small>':''],["c","💬","Czat",OKCN?'<small class="nw">'+(OKCN>99?"99+":OKCN)+'</small>':'<i class="oklv" aria-hidden="true"></i>'],["w","📝","Wpisy",""]].map(function(t){
+  return (OKP?[]:[["d","🎁","Za darmo",nd?'<small>'+nd+'</small>':'']]).concat([["o","🏷️",OKP?"Promocje":"W promocji",n?'<small>'+n+'</small>':''],["c","💬","Czat",OKCN?'<small class="nw">'+(OKCN>99?"99+":OKCN)+'</small>':'<i class="oklv" aria-hidden="true"></i>'],["w","📝","Wpisy",""]]).map(function(t){
     return '<button type="button" role="tab" class="oktb'+(OKU.tab===t[0]?' on':'')+'" aria-selected="'+(OKU.tab===t[0])+'" data-okt="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+t[3]+'</button>'}).join("")}
 function okTabsRys(){var t=$("okt");if(t)put(t,okTabs())}
-function okSzkielet(){if(S.okd){OKU.tab="d";S.okd=0}return '<nav class="okt" id="okt" role="tablist" aria-label="Okazje">'+okTabs()+'</nav><section class="okdr" id="okdr" aria-label="Za darmo"'+(OKU.tab!=="d"?' hidden':'')+'></section><section class="okz" id="okz" aria-label="Promocje teraz"'+(OKU.tab!=="o"?' hidden':'')+'></section><section class="okchat" id="okczat" aria-label="Czat okazji"'+(OKU.tab!=="c"?' hidden':'')+'></section>'}
-function okZakladka(t){OKU.tab=t;okUZap();var z=$("okz"),c=$("okczat"),w=$("okwp"),d=$("okdr");if(d)d.hidden=t!=="d";if(z)z.hidden=t!=="o";if(c)c.hidden=t!=="c";if(w)w.hidden=t!=="w";if(t==="c"){OKCN=0;var l=$("okml");if(l)l.scrollTop=l.scrollHeight}okTabsRys()}
+function okSzkielet(){if(S.okd){OKU.tab=S.okd===1?"d":S.okd;S.okd=0}
+  if(OKP){if(OKU.tab==="d")OKU.tab="o";if(OKU.tab==="c"&&window.innerWidth>=1350)OKU.tab="o";   // (16.12) /okazje/: „Za darmo” zawsze na górze, czat z boku na szerokim ekranie
+    return '<section class="okfree" id="okdr" aria-label="Za darmo teraz"></section><nav class="okt" id="okt" role="tablist" aria-label="Okazje">'+okTabs()+'</nav><div class="okcols" id="okcols" data-t="'+OKU.tab+'"><section class="okz" id="okz" aria-label="Promocje teraz"'+(OKU.tab!=="o"?' hidden':'')+'></section><section class="okchat" id="okczat" aria-label="Czat okazji"'+(OKU.tab!=="c"?' hidden':'')+'></section></div>'}
+  return '<nav class="okt" id="okt" role="tablist" aria-label="Okazje">'+okTabs()+'</nav><section class="okdr" id="okdr" aria-label="Za darmo"'+(OKU.tab!=="d"?' hidden':'')+'></section><section class="okz" id="okz" aria-label="Promocje teraz"'+(OKU.tab!=="o"?' hidden':'')+'></section><section class="okchat" id="okczat" aria-label="Czat okazji"'+(OKU.tab!=="c"?' hidden':'')+'></section>'}
+function okZakladka(t){OKU.tab=t;okUZap();if(OKP)try{history.replaceState(history.state,"",location.pathname+location.search+OKH[t])}catch(e){}var z=$("okz"),c=$("okczat"),w=$("okwp"),d=$("okdr"),oc=$("okcols");if(oc)oc.setAttribute("data-t",t);if(d&&!OKP)d.hidden=t!=="d";if(z)z.hidden=t!=="o";if(c)c.hidden=t!=="c";if(w)w.hidden=t!=="w";if(t==="c"){OKCN=0;var l=$("okml");if(l)l.scrollTop=l.scrollHeight}okTabsRys()}
 function okNowe(x){var u=me();if(OKU.tab!=="c"&&!(u&&x.user_id===u.id)){OKCN++;okTabsRys()}}
 
 function okPobierz(){OKT=Date.now();fetch(OKURL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){

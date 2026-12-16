@@ -792,6 +792,17 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okfi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.okfi>b{font-size:44px}
 .okfb{position:absolute;left:10px;top:10px;background:#2fb463;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.04em;padding:4px 9px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .okfb.chw{background:#2b7de9}
+/* (16.12) ręczne dodawanie darmowych gier – tylko admin */
+.okfadd{margin-left:auto;background:transparent;border:1px dashed color-mix(in srgb,#3fb96b 70%,var(--line));color:#3fd07a;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .15s,transform .15s,border-color .15s}
+.okfadd:hover,.okfadd:focus-visible{background:color-mix(in srgb,#2fb463 16%,transparent);border-color:var(--accent);transform:translateY(-1px);outline:none}
+.okfdel{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;font-weight:900;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
+.okfdel:hover,.okfdel:focus-visible{background:#d93b3b;transform:scale(1.08);outline:none}
+.okfdlg{max-width:560px;width:100%;max-height:92vh;overflow:auto}.okfdlg small{color:var(--muted);font-weight:400}
+.okfdlg .okfsel{flex:0 0 190px}.okfdlg select.twin{padding:8px 10px}
+.okfrz{display:flex;flex-direction:column;gap:6px;margin:10px 0}.okfrz label{display:flex;align-items:baseline;gap:8px;cursor:pointer;font-size:14px}
+.okfdd{margin:4px 0 8px}
+.okfpv{margin:8px 0;border-radius:10px;overflow:hidden;aspect-ratio:460/215;max-width:280px;background:var(--bg)}.okfpv img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:560px){.okfdlg .twdzr{flex-direction:column}.okfdlg .okfsel{flex:1}}
 .okfx{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1}
 .okfn{font-size:16.5px;line-height:1.25}
 .okfm{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:13px;align-items:center}

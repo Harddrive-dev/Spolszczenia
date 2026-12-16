@@ -482,7 +482,7 @@ async function loadComments(){
     lvFetch(W.map(function(x){return x.user_id}).concat(O.map(function(x){return x.user_id}))).then(function(ok){if(ok)renderList()})}
   catch(e){if(!(kc&&kc.w&&kc.w.length))$("clist").innerHTML='<p class="msg err">Nie udało się wczytać rozmów.</p>'}}
 function renderForm(){var f=$("cform"),nw=/^news:/.test(KEY);
-  f.innerHTML='<p class="rzsub">'+(nw?'Co sądzisz o tym wpisie?':'Pytania, wrażenia i pomoc z instalacją.')+' Każdy wpis widać też w <a href="/tawerna/">🍺 Tawernie</a>.</p>'+
+  f.innerHTML=/* (16.12, właściciel) bez podpisu „Pytania, wrażenia… Każdy wpis widać też w Tawernie” */
    (me()?'<div class="cform">'+av(myAvatar(),nick())+'<div class="cin"><div class="cwho">Piszesz jako <b>'+esc(nick())+'</b></div><textarea class="t" id="cbody" maxlength="3000" placeholder="'+(nw?'Napisz, co o tym myślisz…':'Jak działa spolszczenie? Masz pytanie albo problem z instalacją?')+'"></textarea>'+cnarz("c",'<button class="btn pri" id="csend" type="button">Wyślij</button>')+'<p class="msg" id="cfmsg"></p></div></div>'
    :'<p class="msg">Aby pisać, musisz się zalogować.</p><button class="btn pri" id="cgologin" type="button">Zaloguj się</button>')}
 async function send(body,wpis,msgEl,btn){

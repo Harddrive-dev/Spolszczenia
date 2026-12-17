@@ -17765,7 +17765,7 @@
     "link": "https://vetspolszczenia.pl/projekt.html?id=indiana-jones-and-the-infernal-machine",
     "dodano": "2026-08-01",
     "upd": "2026-08-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/indiana-jones-and-the-infernal-machine-ec71849f.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/indiana-jones-and-the-infernal-machine-be1a54ea.webp",
     "steam": 904540,
     "opis": "Indiana Jones and the Infernal Machine to przygodowa gra akcji LucasArts z 1999 roku. Jest rok 1947, a sowieccy agenci badają ruiny legendarnej Wieży Babel. CIA prosi Indianę Jonesa, aby sprawdził, czego szukają. Gra łączy wspinaczkę, eksplorację i zagadki z walką w trójwymiarowym świecie.",
     "instrPaczka": 1,
@@ -17784,7 +17784,11 @@
         "upd": "2026-12-17",
         "dodano": "2026-12-17"
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Kingdoms of Amalur: Re-Reckoning",

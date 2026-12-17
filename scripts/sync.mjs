@@ -29,6 +29,11 @@ const find=k=>list.find(g=>keyOf(g)===k);
 const wZakresie=(g,d)=>(!Array.isArray(d.zakres)||d.zakres.some(p=>p&&String(g.platform||"").toLowerCase().includes(String(p).toLowerCase())))
   // DEV (25.11): tylko gry swojej grupy – grupa jako główny autor albo w twórcach (dodatkowe spolszczenia innych grup się nie liczą)
   &&(!Array.isArray(d.grupy)||d.grupy.some(x=>x&&[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase().includes(String(x).toLowerCase())));
+// (17.12, prośba właściciela) DEV może zmienić SWOJE dodatkowe spolszczenie w grze, w której głównym autorem jest ktoś inny
+// („⬆ Nowe wydanie” w Panelu twórcy, np. Na100procent przy System Shock 2): poprawka z samym polem „spolszczenia”;
+// automat bierze z niej tylko wpisy grupy DEV-a (plik i wersja) – reszty listy nie rusza.
+const grupaW=(t,d)=>Array.isArray(d.grupy)&&d.grupy.some(x=>x&&String(t||"").toLowerCase().includes(String(x).toLowerCase()));
+const devSwojeSp=(g,d)=>Array.isArray(d.grupy)&&!wZakresie(g,d)&&(d.changes||[]).length>0&&(d.changes||[]).every(c=>c.field==="spolszczenia");
 // Numer gry na Steamie: sam numer, link do sklepu albo kilka po przecinku. Zwraca listę numerów albo null, gdy coś jest nie tak.
 const steamParse=v=>{v=String(Array.isArray(v)?v.join(","):v??"").trim();if(!v)return[];const out=[];for(const x of v.split(/[\s,;]+/)){if(!x)continue;const m=/^(\d{1,8})$/.exec(x)||/steam(?:powered|community)\.com\/(?:app|agecheck\/app)\/(\d{1,8})/i.exec(x);if(!m)return null;if(!out.includes(+m[1]))out.push(+m[1])}return out};
 const steamSet=(g,ids)=>{if(ids&&ids.length)g.steam=ids.length===1?ids[0]:ids;else delete g.steam};
@@ -42,7 +47,7 @@ const spAdd=(g,d,link,day)=>{const a=Array.isArray(g.spolszczenia)?g.spolszczeni
 const ZASTAPIONE=new Set();
 for(const r of rows){if(r.kind!=="modedit")continue;const d=r.data||{};for(const c of d.changes||[]){
  if(c.field==="link"&&c.from&&String(c.to||"").trim()!==String(c.from).trim())ZASTAPIONE.add(String(c.from).trim());
- if(c.field==="spolszczenia"){let a=[],b=[];try{a=JSON.parse(c.from||"[]");b=JSON.parse(c.to||"[]")}catch{}const nowe=new Set((b||[]).map(s=>String(s.link||"").trim()));for(const s of a||[]){const l=String(s.link||"").trim();if(l&&!nowe.has(l))ZASTAPIONE.add(l)}}}}
+ if(c.field==="spolszczenia"){let a=[],b=[];try{a=JSON.parse(c.from||"[]");b=JSON.parse(c.to||"[]")}catch{}const nowe=new Set((b||[]).map(s=>String(s.link||"").trim()));const gg=Array.isArray(d.grupy)?find(d.key):null,obca=gg&&!wZakresie(gg,d);for(const s of a||[]){const l=String(s.link||"").trim();if(obca&&!grupaW(s.author,d))continue;if(l&&!nowe.has(l))ZASTAPIONE.add(l)}}}}
 const renames=[];// [stary adres, nowy adres] z każdej zmiany nazwy gry – do przekierowań starych adresów stron gier
 for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10);
  if(r.kind==="modedit")for(const c of d.changes||[])if(c.field==="game"&&c.from&&c.to){const a=slug(c.from),b=slug(String(c.to).trim());if(a&&b&&a!==b)renames.push([a,b])}
@@ -68,7 +73,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
   for(const c of d.changes||[]){if(c.field==="upd"){const v=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)updR=v;continue}const v=String(c.to==null?"":c.to).trim();if(c.field==="lore"||c.field==="gamereader"){if(/^https:\/\//i.test(v))g[c.field]=v;continue}/* (10.12) lektor od bota */if(!EDIT.includes(c.field))continue;
    if(c.field==="link"&&!/^https?:\/\//i.test(v))continue;if(c.field==="prog"){if(/^\d{1,3}$/.test(v))g.prog=Math.min(100,+v);continue}/* postęp jako liczba (zmiany od bota, 26.11) */if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre}
   if(day&&spUpd(przed,g))g.upd=day;if(updR)g.upd=updR}
- else if(r.kind==="modedit"){const g=find(d.key);if(!g)continue;if(!wZakresie(g,d)){console.log("Pominięto poprawkę spoza sekcji opiekuna:",r.game,"(",(d.zakres||[]).join(", "),")");continue}const przed={ver:g.ver,status:g.status};
+ else if(r.kind==="modedit"){const g=find(d.key);if(!g)continue;const swoje=devSwojeSp(g,d);if(!wZakresie(g,d)&&!swoje){console.log("Pominięto poprawkę spoza sekcji opiekuna:",r.game,"(",(d.zakres||[]).join(", "),")");continue}const przed={ver:g.ver,status:g.status};
   for(const c of d.changes||[]){const f=c.field,v=String(c.to==null?"":c.to).trim();
    if(f==="usun"){if(v==="1")g._usun=1;continue}
    if(f==="steam"){const st=steamParse(v);if(st)steamSet(g,st);continue}
@@ -78,6 +83,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
    if(f==="wazne"){if(v==="1")g.wazne=1;else delete g.wazne;continue} // (1.12) „Informacje o spolszczeniu” jako ważne ostrzeżenie: czerwona ramka + pasek nad „Dostępne spolszczenia” + ⚠️ w katalogu // „Instrukcja instalacji jest w paczce ze spolszczeniem”
    if(f==="linki"){let a=[];try{a=JSON.parse(v||"[]")}catch{a=[]}const lk=[];for(const x of Array.isArray(a)?a:[]){const t=String(x&&x.t||"").trim().slice(0,60),u=String(x&&x.u||"").trim().slice(0,500);if(t&&/^https:\/\/\S+$/i.test(u)&&lk.length<10)lk.push({t,u})}if(lk.length)g.linki=lk;else delete g.linki;continue} // linki do autorów / forów
    if(f==="okladkaPasek"){if(v==="1")g.okladkaPasek=1;else delete g.okladkaPasek;continue} // okładka ma już pasek platformy – strona nie dokłada drugiego
+   if(f==="spolszczenia"&&swoje){let a=null;try{a=spNorm(JSON.parse(v||"[]"))}catch{continue}for(const o of g.spolszczenia||[]){if(!grupaW(o.author,d))continue;const s=a.find(x=>x.id===o.id&&grupaW(x.author,d));if(!s||!/^https?:\/\//i.test(s.link))continue;if(spUpd(o,s))o.upd=day;for(const k of ["link","ver"])o[k]=s[k]}continue}
    if(f==="spolszczenia"){let a=null;try{a=spNorm(JSON.parse(v||"[]"))}catch{continue}for(const s of a){const o=(g.spolszczenia||[]).find(x=>x.id===s.id);if(o&&spUpd(o,s))s.upd=day}if(a.length)g.spolszczenia=a;else delete g.spolszczenia;continue}
    if(f==="zmiany"){if(v)g.zmiany=v.slice(0,800);else delete g.zmiany;continue} // (15.12) „Co nowego” z „Nowego wydania” (Panel twórcy) – strona gry pokazuje przy wersji zmianyV
    if(f==="zmianyV"){if(v)g.zmianyV=v.slice(0,30);else delete g.zmianyV;continue}
@@ -111,7 +117,7 @@ const jestBot=(d,nick)=>!!(d&&d.bot)||/^🤖|^bot$/i.test(String(nick||"").trim(
  for(const r of rows){const d=r.data||{},nick=String(r.user_name||"").trim().slice(0,30),dzien=String(r.created_at||"").slice(0,10);
   if(!d.key||!nick)continue;
   if(jestBot(d,nick))continue; // (13.12, właściciel) zmian zrobionych przez bota nie podpisujemy na stronie
-  if(r.kind==="modedit"){const g=find(d.key);if(g&&!wZakresie(g,d))continue;if((d.changes||[]).some(c=>c.field!=="usun"))ZM.set(d.key,{kto:nick,dzien})}
+  if(r.kind==="modedit"){const g=find(d.key);if(g&&!wZakresie(g,d)&&!devSwojeSp(g,d))continue;if((d.changes||[]).some(c=>c.field!=="usun"))ZM.set(d.key,{kto:nick,dzien})}
   else if(r.kind==="edit"||r.kind==="link")ZM.set(d.key,{kto:nick,dzien})}
  // (12.12) Stare zgłoszenia są kasowane po 30 dniach (zegar zgloszenia-sprzatanie) – podpis zostaje w pliku, zmienia go tylko nowsza zmiana.
  for(const g of list){delete g.opisOd;delete g.instrOd;if(g.zmiana&&jestBot(null,g.zmiana.kto))delete g.zmiana;const z=ZM.get(keyOf(g));if(z&&!(g.zmiana&&String(g.zmiana.dzien||"")>z.dzien))g.zmiana=z}}

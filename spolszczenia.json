@@ -26058,7 +26058,7 @@
     "game": "My Time at Sandrock",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
+    "status": "W trakcie",
     "prog": 10,
     "ver": "—",
     "author": "VetSpolszczenia",
@@ -26072,7 +26072,11 @@
     "instrPaczka": 1,
     "tworcy": [
       "Vetix"
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Shadowrun: Dragonfall - Director's Cut",

@@ -29533,7 +29533,11 @@
     "opis": "Cleared Hot to strzelanka z widokiem z góry, w której sterujemy helikopterem bojowym. Gracz prowadzi swój oddział po polu walki, transportuje żołnierzy, podnosi pojazdy i wrogów za pomocą liny i magnesu oraz niszczy przeciwników. Gra oferuje kampanię dla jednego gracza, osiem helikopterów oraz misje dzienne i nocne w pustynnych, dżunglowych i arktycznych biomach.",
     "steam": 1710820,
     "instrPaczka": 1,
-    "upd": "2026-12-17"
+    "upd": "2026-12-17",
+    "tworcy": [
+      "Misstgun",
+      "Rogal"
+    ]
   },
   {
     "game": "The Seven Deadly Sins: Origin",

@@ -1,5 +1,5 @@
 {
- "t": 1797516991172,
+ "t": 1797520997522,
  "p": {
   "1": [
    "Vetix"
@@ -82,6 +82,10 @@
   ],
   "catherine-classic": [
    "Vetix"
+  ],
+  "cleared-hot": [
+   "Misstgun",
+   "Rogal"
   ],
   "core-keeper": [
    "Vetix"
@@ -376,6 +380,9 @@
   ],
   "powerwash-simulator": [
    "Vetix"
+  ],
+  "prototype": [
+   "Druped"
   ],
   "pumpkin-jack": [
    "Misstgun"

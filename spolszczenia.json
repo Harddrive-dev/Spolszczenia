@@ -17782,11 +17782,13 @@
         "prog": 100,
         "ver": "1.4.6 (GOG)",
         "upd": "2026-12-17",
-        "dodano": "2026-12-17"
+        "dodano": "2026-12-17",
+        "instr": "**Spolszczenie 1.4.6 do wersji GOG**\nGra w wersji 1.2 (23840) • Windows 10/11 (64-bit)\n\nPrzygotowałem polskie menu, opisy i napisy do dialogów. Dodałem wybór rozdzielczości przy uruchamianiu gry i automatyczną korektę pola widzenia. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n**Instalacja**\n1. Zainstaluj grę z GOG. Jeśli masz już zapisy rozgrywki, zrób ich kopię.\n2. Rozpakuj Indiana_Jones_PL_1.4.6_GOG.rar, uruchom instalator i kliknij „Dalej”.\n3. Jeśli instalator nie wykryje gry, wskaż jej główny folder, w którym znajduje się katalog Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n**Autorstwo**\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz w instalatorze.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.6 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true
       }
     ],
     "zmiana": {
-      "kto": "Harddrive",
+      "kto": "Na100procent",
       "dzien": "2026-12-17"
     }
   },
@@ -19903,8 +19905,8 @@
     "steam": 866570,
     "upd": "2026-12-14",
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-14"
+      "kto": "Na100procent",
+      "dzien": "2026-12-17"
     },
     "spolszczenia": [
       {
@@ -19916,7 +19918,9 @@
         "prog": 100,
         "ver": "1.0 (Steam)",
         "upd": "2026-12-17",
-        "dodano": "2026-12-17"
+        "dodano": "2026-12-17",
+        "instr": "**Spolszczenie 1.0 do remastera**\nGra w wersji 1.3.4984.0 • Steam, GOG lub Epic Games Store • Windows 10/11 (64-bit)\n\nPrzygotowałem polski interfejs, teksty i napisy do gry. Przetłumaczyłem też teksty dołączonych modyfikacji.\n\n**Instalacja i aktualizacja**\n1. Pobierz tylko jedno archiwum RAR, zgodne ze sklepem, w którym masz grę.\n2. Rozpakuj archiwum, uruchom instalator i kliknij „Dalej”.\n3. Wybierz „Zainstaluj lub zaktualizuj”. Sprawdź, czy instalator wskazuje właściwą kopię gry. W razie potrzeby wskaż plik SystemShock2Remastered.exe i kliknij „Otwórz”.\n\nZachowaj kopie zapasowe utworzone przez instalator. Przydadzą się do przywrócenia oryginalnych plików.\n\n**Autorzy i wykorzystane materiały**\n- Na100procent – polskie opracowanie i instalator\n- Nightdive Studios – remaster\n- ZylonBane – SHTUP Beta 4\n- AliasConradColdwood – System Shock 2 Community Patch Beta 6 i Four Hundred\n- Społeczność systemshock.org – patch_ext\n\nW Tawernie wyszukaj System Shock 2: 25th Anniversary Remaster. Podaj „Na100procent 1.0”, nazwę sklepu i miejsce w grze, w którym wystąpił problem. Przy błędach w tekście dołącz zrzut ekranu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true
       },
       {
         "id": "system-shock-2-25th-anniversary-remaster--na100procent-2",
@@ -21355,9 +21359,15 @@
         "prog": 100,
         "ver": "1.0 (GOG, napisy dialogowe)",
         "upd": "2026-12-17",
-        "dodano": "2026-12-17"
+        "dodano": "2026-12-17",
+        "instr": "**Dodatkowe polskie napisy dialogowe 1.0**\nKlasyczny Thief Gold • polska wersja GOG z NewDark 1.27 • Windows 10 (od 1607) lub 11, 64-bit\n\nDodałem napisy do rozmów i krótkich odzywek postaci. Dodatek uzupełnia polską wersję gry. Nie obejmuje filmów.\n\n**Który tryb wybrać?**\n- „Napisy fabularne” obejmują rozmowy i wskazówki, pomijają powtarzalne reakcje postaci.\n- „Wszystkie napisy” obejmują też głosy w tle.\n\nKiedy kilka osób mówi jednocześnie, nowszy napis może zastąpić poprzedni.\n\n**Instalacja**\n1. Rozpakuj Thief_Gold_Napisy_PL_1.0_GOG.rar i uruchom instalator. Kliknij „Dalej”, a następnie „Zainstaluj lub zaktualizuj”.\n2. Jeśli kreator nie wykryje gry, kliknij „Przeglądaj…” i wskaż THIEF.EXE w folderze Thief Gold.\n3. Wybierz tryb napisów i kliknij „Zainstaluj”. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nAby zmienić tryb lub usunąć napisy, uruchom ponownie ten sam instalator.\n\n**Autorzy**\n- Na100procent – dodatkowe napisy dialogowe i instalator\n- Adobe – czcionka Source Sans 3 na licencji SIL OFL 1.1\n\nW Tawernie wyszukaj Thief Gold. Podaj „Na100procent 1.0 (GOG)”, nazwę misji, miejsce rozmowy i tryb napisów. Jeśli używasz innych dodatków, podaj ich nazwy.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true
       }
-    ]
+    ],
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Thief 2: The Metal Age",

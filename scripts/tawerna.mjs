@@ -44,7 +44,8 @@ const tx=s=>esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g,u=>'<a href="'
 const dataPl=iso=>new Date(iso).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long",year:"numeric"});
 const krotko=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s};
 // (16.12, właściciel) jeden przycisk „🔥 Okazje” na pasku (za Tawerną): Super okazje + Darmowe gry (zakładki na stronie) – tam podświetlony on, nie Tawerna
-const HX=[["/okazje/","🔥 Okazje"]];   // (16.12) Okazje = osobna strona /okazje/ (stare /tawerna/d/okazje/ i /tawerna/d/darmowe-gry/ przekierowują)
+const FLAMA='<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" style="vertical-align:-.22em;margin-right:4px;flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="#ff8a1f" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';   // (17.12) płomień rysowany (emoji 🔥 słabo widać na czerwonym przycisku)
+const HX=[["/okazje/",FLAMA+"Okazje"]];   // (16.12) Okazje = osobna strona /okazje/ (stare /tawerna/d/okazje/ i /tawerna/d/darmowe-gry/ przekierowują)
 const btns=(u)=>{const ak=/\/okazje\/$/.test(String(u||""))?HX[0]:null;return '<div class="btns"><a class="btn" href="/#katalog">Katalog gier</a><a class="btn" href="/aktualnosci/">Aktualności</a><a class="btn'+(ak?'':' pri on')+'" href="/tawerna/">Tawerna</a>'+HX.map(x=>'<a class="btn hx'+(x===ak?' pri on':'')+'" href="'+x[0]+'">'+x[1]+'</a>').join("")+'<a class="btn" href="/#/glosowanie">Głosowanie</a><a class="btn" href="/#/dodaj">Dodaj spolszczenie</a>'+DC+'</div>'};
 
 function page({title,desc,url,main,image,ld,w,robots,mcls}){
@@ -93,7 +94,7 @@ for(const sl of Object.keys(OKZ))przekieruj(path.join(DZDIR,sl),OKZ[sl]);
 {const OKDESC="Darmowe gry do odebrania (Epic, Steam, GOG…) i promocje na gry z naszego katalogu spolszczeń – tylko oficjalne sklepy, ceny w złotówkach, odświeżane co 30 minut.";
   fs.mkdirSync("okazje",{recursive:true});
   fs.writeFileSync(path.join("okazje","index.html"),page({title:"Okazje – darmowe gry i promocje – GryPoPolsku.pl",desc:OKDESC,url:SITE+"/okazje/",mcls:"okp",image:SITE+"/icon-192.png",
-    main:'<section class="twc" id="twc"><div class="okph"><h1>🔥 Okazje</h1><p>Darmowe gry do odebrania i promocje na gry z naszego katalogu – tylko oficjalne sklepy.</p></div></section>',
+    main:'<section class="twc" id="twc"><div class="okph"><h1><i class="oki oki-flamef" aria-hidden="true"></i>Okazje</h1><p>Darmowe gry do odebrania i promocje na gry z naszego katalogu – tylko oficjalne sklepy.</p></div></section>',
     ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Okazje – darmowe gry i promocje",url:SITE+"/okazje/",inLanguage:"pl"}}))}
 for(const k of Object.keys(DZ)){const d=DZ[k],url=SITE+"/tawerna/d/"+d.slug+"/";if(d.slug in OKZ)continue;
   listaStrona({dir:path.join(DZDIR,d.slug),url,h1:d.ik+" "+d.n+" – dział Tawerny",opis:d.opis,title:d.n+" – dział Tawerny – GryPoPolsku.pl",desc:d.opis||("Dział „"+d.n+"” w Tawernie GryPoPolsku.pl – rozmowy graczy."),wd:wpisyO(k)})}

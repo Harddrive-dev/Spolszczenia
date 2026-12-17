@@ -906,3 +906,11 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okwb:hover,.okwb2:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .okwb2:hover{border-color:#fff}
 @media (max-width:700px){.okwyp{padding:12px 14px;gap:10px}.okwi{font-size:28px}.okwt>b{font-size:17px}.okwbt{width:100%}.okwb,.okwb2{flex:1;text-align:center}}
+/* (17.12) Okazje – gotowe zestawy nad listą */
+.okzst{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.okzs{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.okzs small{font-size:12.5px;color:var(--muted);font-weight:800}
+.okzs:hover{border-color:var(--accent);transform:translateY(-1px)}
+.okzs.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#1a1208)}
+.okzs.on small{color:inherit;opacity:.75}
+@media (max-width:700px){.okzst{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.okzst::-webkit-scrollbar{display:none}.okzs{flex:none;font-size:14px;padding:6px 12px}}

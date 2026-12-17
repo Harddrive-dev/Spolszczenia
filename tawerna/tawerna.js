@@ -1384,7 +1384,13 @@ function okJak(g){if(g.darmo)return "";if(g.hl)return '<span class="okjq r" titl
   if(g.l1!=null&&c<=+g.l1+0.001)return '<span class="okjq y" title="Najniższa cena od roku">Najtaniej od roku</span>';
   if(g.l3!=null&&c<=+g.l3+0.001)return '<span class="okjq m" title="Najniższa cena od 3 miesięcy">Najtaniej od 3 mies.</span>';
   return g.l1!=null||g.l3!=null?'<span class="okjq z" title="Ta gra bywała już taniej">Zwykła promocja</span>':''}
-function okFiltr(){var ul={};(okUlKlucze()||[]).forEach(function(k){ul[k]=1});var q=okBez(OKQ).trim(),a=okWsz().filter(function(x){var g=x.g;return (!OKU.f||(OKU.f==="pl"&&x.pl)||(OKU.f==="hit"&&!x.pl)||(OKU.f==="ul"&&ul[x.g.fk||x.g.gra])||(OKU.f==="free"&&g.darmo)||(OKU.f==="hl"&&g.hl))&&(!OKU.j||(okJzK(x)&&OKU.j.indexOf(okJzK(x))>=0))&&(!OKU.sk||okSkOn(okSkK(g.sklep)))&&(!q||okBez(g.n).indexOf(q)>=0)});
+// (17.12) gotowe zestawy nad listą (pkt 4 analizy): jeden klik; nie zapamiętywane (świeży start przy każdym wejściu)
+var OKZS="",OKZSL=[["z20","💸 Do 20 zł"],["z50","💰 Do 50 zł"],["c75","🔥 −75% i więcej"],["rok","📉 Najtaniej od roku"],["kon","⏳ Kończą się w 48 h"]];
+function okZsOk(x,z){var g=x.g,c=+g.cena;z=z===undefined?OKZS:z;if(!z)return true;
+  if(z==="z20")return !g.darmo&&c<=20;if(z==="z50")return !g.darmo&&c<=50;if(z==="c75")return (+g.cut||0)>=75;
+  if(z==="rok")return !!g.hl||(g.l1!=null&&c<=+g.l1+0.001);if(z==="kon")return !!g.do&&Date.parse(g.do)-Date.now()<48*36e5;return true}
+function okZsHtml(){var a=okWsz();return '<div class="okzst" role="group" aria-label="Gotowe zestawy">'+OKZSL.map(function(z){var n=a.filter(function(x){return okZsOk(x,z[0])}).length;if(!n&&OKZS!==z[0])return "";return '<button type="button" class="okzs'+(OKZS===z[0]?' on':'')+'" data-okz="'+z[0]+'" aria-pressed="'+(OKZS===z[0])+'">'+z[1]+' <small>'+n+'</small></button>'}).join("")+'</div>'}
+function okFiltr(){var ul={};(okUlKlucze()||[]).forEach(function(k){ul[k]=1});var q=okBez(OKQ).trim(),a=okWsz().filter(function(x){var g=x.g;return (!OKU.f||(OKU.f==="pl"&&x.pl)||(OKU.f==="hit"&&!x.pl)||(OKU.f==="ul"&&ul[x.g.fk||x.g.gra])||(OKU.f==="free"&&g.darmo)||(OKU.f==="hl"&&g.hl))&&(!OKU.j||(okJzK(x)&&OKU.j.indexOf(okJzK(x))>=0))&&(!OKU.sk||okSkOn(okSkK(g.sklep)))&&(!q||okBez(g.n).indexOf(q)>=0)&&okZsOk(x)});
   var dd=function(x){return x.g.do?new Date(x.g.do).getTime():9e15};
   if(OKU.sort==="cut")a.sort(function(x,y){return (+y.g.cut||0)-(+x.g.cut||0)});else if(OKU.sort==="cena")a.sort(function(x,y){return (+x.g.cena||0)-(+y.g.cena||0)});else if(OKU.sort==="kon")a.sort(function(x,y){return dd(x)-dd(y)});
   else if(OKU.sort==="hot")a.sort(function(x,y){return okFire(y.g.id)[0]-okFire(x.g.id)[0]||(+y.g.cut||0)-(+x.g.cut||0)});
@@ -1402,7 +1408,7 @@ function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map
 function okWynHtml(){if(!OKD)return '<div class="okg">'+'<div class="twsk okks"></div>'.repeat(8)+'</div>';
   if(OKD.blad)return '<p class="oksub">Promocje są chwilowo niedostępne. Spróbuj za kilka minut.</p>';
   var a=okFiltr();if(!a.length)return '<p class="oksub okpusto">'+(OKQ.trim()?'Nic nie znaleziono dla „'+esc(OKQ.trim())+'”.':'Brak promocji dla tych filtrów.')+'</p>';
-  if(!OKU.f&&!OKU.j&&!OKU.sk&&OKU.sort==="pop"&&!OKQ.trim()){var p=a.filter(function(x){return x.pl}),h=a.filter(function(x){return !x.pl}),N=12,ul=okUlWsz(),uk=okUlKlucze();   // 12 = równe rzędy przy 2, 3, 4 i 6 kolumnach
+  if(!OKU.f&&!OKU.j&&!OKU.sk&&!OKZS&&OKU.sort==="pop"&&!OKQ.trim()){var p=a.filter(function(x){return x.pl}),h=a.filter(function(x){return !x.pl}),N=12,ul=okUlWsz(),uk=okUlKlucze();   // 12 = równe rzędy przy 2, 3, 4 i 6 kolumnach
     return (ul.length?'<div class="okfav"><div class="oksec">❤️ <b>Twoje ulubione w promocji</b><span class="okse">– gry z Twoich Ulubionych</span></div>'+okSiatka(ul.slice(0,N))+(ul.length>N?'<button type="button" class="okmore" data-okm="u">Pokaż wszystkie ulubione w promocji ('+ul.length+') ▸</button>':'')+'</div>':
         uk&&uk.length?'<p class="okfavi">❤️ Żadna gra z Twoich Ulubionych nie jest teraz w promocji. Gdy będzie – dostaniesz powiadomienie 🔔</p>':
         okGosc()?'<p class="okfavi"><button type="button" data-act="zaloguj">Zaloguj się</button> – pokażemy tu Twoje ulubione gry w promocji i damy znać 🔔, gdy stanieją.</p>':'')+
@@ -1419,7 +1425,7 @@ function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);i
       '<div class="okgr"><h4>Sklepy</h4><div class="okchs">'+sk.map(function(k){var n=okWsz().filter(function(x){return okSkK(x.g.sklep)===k}).length;return '<button type="button" class="okch okcbx oksk'+(okSkOn(k)?' on':'')+'" data-oks="'+k+'" role="checkbox" aria-checked="'+okSkOn(k)+'"><i class="okcb" aria-hidden="true"></i>'+okSkIk(k)+esc(OKSK[k][0])+'<small>'+n+'</small></button>'}).join("")+'</div></div>'+
       '</aside>'+
     '<div class="okmain"><div class="okbar okbar2"><div class="okliv" id="okods">'+okOds()+'</div><div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
-      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
+      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+okZsHtml()+
     '<div id="okwyn">'+okWynHtml()+'</div>'+
     '</div></div>';
   return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul","❤️ Moje ulubione"):"")+ch("pl","🇵🇱 Po polsku")+ch("hit","⭐ Hity")+ch("free","🎁 Za darmo")+ch("hl","📉 Najniżej w historii")+'</div>'+
@@ -1427,7 +1433,7 @@ function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);i
     '<div class="okbar"><div class="okchs">'+sk.map(function(k){return '<button type="button" class="okch oksk'+(okSkOn(k)?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'</button>'}).join("")+'</div>'+
       '<div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
       '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
-    '<div class="okliv" id="okods">'+okOds()+'</div>'+
+    '<div class="okliv" id="okods">'+okOds()+'</div>'+okZsHtml()+
     '<div id="okwyn">'+okWynHtml()+'</div>'}
 function okRys(){var b=$("okz");if(!b)return;if(OKCEL&&OKD&&!OKD.blad&&(OKDF||okWsz().some(function(x){return x.g.id===OKCEL}))&&okCel())return;var q=$("okq"),fo=q&&document.activeElement===q;put(b,okHtml());okTabsRys();if(fo){var q2=$("okq");if(q2){q2.focus();try{q2.setSelectionRange(q2.value.length,q2.value.length)}catch(e){}}}}
 // ?ok=<id> z powiadomienia: zakładka Okazje, wyszukiwarka z nazwą gry, kafelek podświetlony i przewinięty; potem adres bez ?ok
@@ -1491,6 +1497,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||
   var tb=t.closest("[data-okt]");if(tb){e.preventDefault();okZakladka(tb.getAttribute("data-okt"));return}
   var jb=t.closest("[data-okj]");if(jb){e.preventDefault();var jk=jb.getAttribute("data-okj");OKU.j=OKU.j.indexOf(jk)>=0?OKU.j.replace(jk,""):OKU.j+jk;OKO.n=0;okUZap();okRys();return}
   var fb=t.closest("[data-okf]");if(fb){e.preventDefault();OKU.f=fb.getAttribute("data-okf");OKO.n=0;okUZap();okRys();return}
+  var zsb=t.closest("[data-okz]");if(zsb){e.preventDefault();var zz=zsb.getAttribute("data-okz");OKZS=OKZS===zz?"":zz;OKO.n=0;okRys();return}
   var wyb=t.closest("[data-okwyp]");if(wyb){e.preventDefault();OKU.sk=wyb.getAttribute("data-okwyp");OKU.f="";OKO.n=0;okUZap();okZakladka("o");okRys();var nt=$("okt");if(nt)nt.scrollIntoView({behavior:"smooth",block:"start"});return}
   var sbt=t.closest("[data-oks]");if(sbt){e.preventDefault();var sk2=sbt.getAttribute("data-oks");var wsz=okSkWsz(),sl=!OKU.sk?wsz.slice():OKU.sk==="-"?[]:OKU.sk.split(","),si=sl.indexOf(sk2);if(si>=0)sl.splice(si,1);else sl.push(sk2);OKU.sk=wsz.every(function(k){return sl.indexOf(k)>=0})?"":sl.length?sl.join(","):"-";OKO.n=0;okUZap();okRys();return}
   var vb=t.closest("[data-okv]");if(vb){e.preventDefault();OKU.v=vb.getAttribute("data-okv");okUZap();okRys();return}

@@ -19971,7 +19971,12 @@
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=4951",
     "dodano": "2026-10-29",
     "img": "https://cdn.grypopolsku.pl/okladki/silent-hill-origins-0675c223.webp",
-    "opis": "Silent Hill Origins to survival horror wydany pierwotnie na PSP, a później także na PlayStation 2. Akcja rozgrywa się przed wydarzeniami z pierwszej części serii. Kierowca ciężarówki Travis Grady trafia do Silent Hill po tym, jak ratuje dziewczynkę z płonącego domu. Gra odkrywa początki kultu i historii, które poznaliśmy w oryginalnym Silent Hill."
+    "opis": "Silent Hill Origins to survival horror wydany pierwotnie na PSP, a później także na PlayStation 2. Akcja rozgrywa się przed wydarzeniami z pierwszej części serii. Kierowca ciężarówki Travis Grady trafia do Silent Hill po tym, jak ratuje dziewczynkę z płonącego domu. Gra odkrywa początki kultu i historii, które poznaliśmy w oryginalnym Silent Hill.",
+    "wazne": 1,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "PowerSlave Exhumed",

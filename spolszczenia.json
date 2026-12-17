@@ -17771,6 +17771,19 @@
     "instrPaczka": 1,
     "tworcy": [
       "Vetix"
+    ],
+    "spolszczenia": [
+      {
+        "id": "indiana-jones-and-the-infernal-machine--na100procent",
+        "author": "Na100procent",
+        "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.6_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.4.6 (GOG)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      }
     ]
   },
   {
@@ -19888,7 +19901,42 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-14"
-    }
+    },
+    "spolszczenia": [
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--na100procent",
+        "author": "Na100procent",
+        "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.0_Steam.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (Steam)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      },
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.0_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (GOG)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      },
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--na100procent-3",
+        "author": "Na100procent",
+        "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.0_Epic.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (Epic Games Store)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      }
+    ]
   },
   {
     "game": "Silent Hill Origins",
@@ -19957,7 +20005,7 @@
     "ver": "2.02",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.02_PL.rar",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.02_PL-2.rar",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -19966,7 +20014,7 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-16"
+      "dzien": "2026-12-17"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
     "upd": "2026-12-16",
@@ -26111,7 +26159,7 @@
     "prog": 100,
     "ver": "1.32",
     "author": "Na100procent",
-    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.32_PL_Full_r02_2026-12-16.zip",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.32_PL.rar",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
@@ -26120,7 +26168,7 @@
     "upd": "2026-12-16",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-16"
+      "dzien": "2026-12-17"
     },
     "linki": [
       {

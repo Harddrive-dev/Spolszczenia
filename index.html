@@ -1959,12 +1959,17 @@ var counts=Object.create(null),wiesci=[],kom=[],sideTab="w",komBase=null,KM=["st
 (function(){var c=hC("cnt");if(c)for(var k in c)counts[k]=c[k];wiesci=hC("wie")||[];kom=hC("kom")||[]})();
 // Prawa kolumna: zakładki Wieści i Komentarze. Kolejne wejście pokazuje liczbę komentarzy nowszych niż ostatnie otwarcie zakładki.
 function komSeen(v){try{if(v===undefined)return localStorage.getItem("kom.widz")||"";localStorage.setItem("kom.widz",v)}catch(e){}return ""}
+// (17.12, właściciel: „to już odczytałem gdzie indziej”) „nowe” w Ostatnich rozmowach = nowsze niż kliknięcie tutaj („Tawerna →” albo rozmowa)
+// ORAZ niż ostatnia wizyta w Tawernie (tw.byl – licznik.js, wspólne z kontem przez tawerna_bylem); własne wpisy i odpowiedzi się nie liczą
+function komByl(){try{var t=+JSON.parse(localStorage.getItem("tw.byl")||"0");return t?new Date(t).toISOString():""}catch(e){return ""}}
+function komNowe(){var b=komBase||"",t=komByl(),j=me()||jaId(),ja=j&&j.id;if(t>b)b=t;if(!b)return 0;
+  return kom.filter(function(c){return c.created_at>b&&gameByKey(c.game_key)&&!(ja&&c.uid===ja)}).length}
 function komRows(){var seen={};return kom.filter(function(c){var g=gameByKey(c.game_key);if(!g||seen[c.game_key])return false;seen[c.game_key]=1;c.g=g;return true}).slice(0,3)}
 function komAgo(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min temu";if(m<1440)return Math.floor(m/60)+" godz. temu";if(m<2880)return "wczoraj";return d.getDate()+" "+KM[d.getMonth()]}
 function renderSide(){
   var k=komRows(),w=$("wiesci"),kb=$("kombox"),ob=$("ocbox");
   if(komBase===null)komBase=komSeen();
-  var nowe=komBase?kom.filter(function(c){return c.created_at>komBase&&gameByKey(c.game_key)}).length:0;
+  var nowe=komNowe();
   w.innerHTML='<h3><svg class="hik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5M8 16h3"/></svg> Ostatnie wieści<a class="mall" href="/aktualnosci/">Wszystkie →</a></h3>'+(wiesci.length?wiesci.map(function(r){var d=new Date(r.created_at);return '<a class="mitem" href="/aktualnosci/'+esc(r.slug)+'/"><span class="dt">'+d.getDate()+'<small>'+KM[d.getMonth()]+'</small></span><span class="tx"><i>'+esc(r.category)+'</i><b>'+esc(r.title)+'</b></span></a>'}).join(""):'<p class="mnote">Nie ma jeszcze wieści.</p>')+'';
   kb.innerHTML='<h3><svg class="hik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 18.500 3 21l3.600-1.100A9 9 0 1 0 3 12c0 1.900.6 3.600 1.500 5"/></svg> Ostatnie rozmowy'+(nowe?'<span class="dot">'+(nowe>9?"9+":nowe)+'</span>':'')+'<a class="mall" href="/tawerna/" data-kseen="1">Tawerna →</a></h3>'+(k.length?k.map(function(c){var m=/^([wo])(\d+)$/.exec(String(c.id||""));/* (4.12) klik prowadzi do wpisu w Tawernie (odpowiedź: do niej); stare dane z pamięci bez numeru wpisu – jak dawniej, na stronę gry */var tw=m?(m[1]==="w"?"/tawerna/"+m[2]+"/":c.wp?"/tawerna/"+(+c.wp)+"/#odp-"+m[2]:""):"";return '<a class="mitem" href="'+(tw||'/gra/'+esc(keyOf(c.g))+'/'+(m?'#odp-'+m[2]:'#rozmowy'))+'" data-kseen="1">'+thumb(c.g)+'<span class="tx"><b>'+esc(c.g.game)+'</b><span><b class="who">'+esc(c.author||"Gracz")+':</b> '+esc(c.body)+'</span></span><span class="ago">'+esc(komAgo(c.created_at))+'</span></a>'}).join(""):'<p class="mnote">Nie ma jeszcze rozmów. Napisz pierwszy na stronie dowolnej gry!</p>');
   // Ostatnio ocenione (funkcja „oceny_ostatnie”): 3 najnowsze oceny; „Wszystkie →” otwiera widok #/oceny
@@ -1975,14 +1980,15 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 // Zalogowani: „widziane do” zapisane też na koncie (kom_seen_at / kom_przeczytane) – przeczytane na telefonie gaśnie na komputerze i odwrotnie
 async function komSync(){if(!CM||!me())return;try{var r=await sb.rpc("kom_seen_at");if(r.error||!r.data||!me())return;var s=new Date(r.data).toISOString();if(s>(komSeen()||"")){komSeen(s);komBase=s;renderHome()}}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)komSync()});
+addEventListener("gp-twbyl",function(){var kb=$("kombox"),d=kb&&kb.querySelector("h3 .dot"),n=komNowe();if(kb&&(d?d.textContent:"")!==(n?(n>9?"9+":String(n)):""))renderSide()});   // (17.12) wizyta w Tawernie na innym urządzeniu (konto) – kropka gaśnie bez F5
 function twPlain(s){return String(s==null?"":s).replace(/^[ \t]*\[\/?zwijane:?[ \t]*([^\]\n]*)\][ \t]*$/gim,"$1").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1$2").replace(/\n{3,}/g,"\n\n").trim()}   // (15.12) bez znaczników formatowania Tawerny (**, ##, [zwijane]) w krótkich podglądach
 async function loadKom(){try{
   // (2.12) „Ostatnie rozmowy”: nowe wpisy i odpowiedzi z Tawerny o grach (id: „w12” wpis, „o5” odpowiedź – do linku #wpis-12 / #odp-5)
-  var a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,author,tytul,tresc,bez_tytulu,created_at").not("gra","is",null).not("gra","like","news:%").not("gra","like","d:%").order("created_at",{ascending:false}).limit(30),
-    sb.from("tawerna_odp").select("id,wpis_id,author,tresc,created_at,tawerna_wpisy!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").not("tawerna_wpisy.gra","like","d:%").order("created_at",{ascending:false}).limit(30)]);
+  var a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,user_id,author,tytul,tresc,bez_tytulu,created_at").not("gra","is",null).not("gra","like","news:%").not("gra","like","d:%").order("created_at",{ascending:false}).limit(30),
+    sb.from("tawerna_odp").select("id,wpis_id,user_id,author,tresc,created_at,tawerna_wpisy!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").not("tawerna_wpisy.gra","like","d:%").order("created_at",{ascending:false}).limit(30)]);
   if(a[0].error||!a[0].data)return;
-  var rows=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra,author:w.author,body:twPlain(w.bez_tytulu?w.tresc:w.tytul),created_at:w.created_at}})
-    .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,wp:o.wpis_id,game_key:o.tawerna_wpisy&&o.tawerna_wpisy.gra,author:o.author,body:twPlain(o.tresc),created_at:o.created_at}}))
+  var rows=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra,uid:w.user_id,author:w.author,body:twPlain(w.bez_tytulu?w.tresc:w.tytul),created_at:w.created_at}})
+    .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,wp:o.wpis_id,game_key:o.tawerna_wpisy&&o.tawerna_wpisy.gra,uid:o.user_id,author:o.author,body:twPlain(o.tresc),created_at:o.created_at}}))
     .filter(function(x){return x.game_key}).sort(function(x,y){return x.created_at<y.created_at?1:-1}).slice(0,30);
   var r={data:rows};var zm=JSON.stringify(r.data)!==JSON.stringify(kom);kom=r.data;hC("kom",r.data);if(!komSeen()&&kom.length)komSeen(new Date().toISOString());if(zm)renderHome()}catch(e){}}
 async function loadWiesci(){try{var r=await sb.from("news").select("slug,title,category,created_at").eq("published",true).order("created_at",{ascending:false}).limit(3);if(r.error||!r.data)return;var zm=JSON.stringify(r.data)!==JSON.stringify(wiesci);wiesci=r.data;hC("wie",r.data);if(zm)renderHome()}catch(e){}}
@@ -4907,7 +4913,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=16" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
+<script src="/licznik.js?v=17" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

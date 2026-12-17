@@ -60,7 +60,7 @@
     // zalogowany – liczy serwer (od późniejszej wizyty: na koncie albo w tej przeglądarce); błąd = nic nie zmieniamy
     var zr=rpc("tawerna_nowe",{p_od:get("tw.byl")?new Date(od).toISOString():null});
     if(zr){zr.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){if(!x||x.n==null)return;var o=Math.max(Date.parse(x.od)||0,+get("tw.byl")||0)||od;
-      if(get("tw.byl")||Date.parse(x.od)>teraz-7*864e5+6e4)set("tw.byl",o);set("tw.nw",{n:+x.n||0,t:Date.now(),od:+get("tw.byl")||od});maluj(+x.n||0)}).catch(function(){});}
+      if(get("tw.byl")||Date.parse(x.od)>teraz-7*864e5+6e4){var by=+get("tw.byl")||0;set("tw.byl",o);if(o!==by)try{dispatchEvent(new Event("gp-twbyl"))}catch(e){}}/* (17.12) strona główna przelicza „nowe” w Ostatnich rozmowach */set("tw.nw",{n:+x.n||0,t:Date.now(),od:+get("tw.byl")||od});maluj(+x.n||0)}).catch(function(){});}
     else if(false){   // (6.12) goście – bez liczby (było: zapytanie HEAD o nowe wpisy)
     var ja=get("ja.c"),q="?select=id&created_at=gt."+encodeURIComponent(new Date(od).toISOString())+(ja&&/^[0-9a-f-]{36}$/.test(ja.id||"")?"&user_id=neq."+ja.id:"");
     fetch(U+q,{method:"HEAD",headers:{apikey:K,Authorization:"Bearer "+K,Prefer:"count=exact"}}).then(function(r){

@@ -29299,7 +29299,7 @@
     "game": "The Pandora Directive",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "0.9.0",
     "author": "marko22",
@@ -29309,7 +29309,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/the-pandora-directive-131df8b5.webp",
     "opis": "The Pandora Directive to czwarta część serii przygodowych gier graficznych o Texie Murphym, wydanych przez Access Software. Gra została wydana na Steamie w 2014 roku z obsługą systemów Windows, macOS i Linux.",
     "upd": "2026-12-17",
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"

@@ -231,7 +231,9 @@ for(const g of games){
   const img=g.img&&/^https:\/\//.test(g.img)?g.img:"";
   const rows=[["Platforma",plLinki(plat),1]];
   if(!hasSp&&g.ver&&g.ver!=="—")rows.push(["Wersja",g.ver]);   // spolszczenia (także pojedyncze) mają zakres, status i wersję w karcie „Dostępne spolszczenia”
-  rows.push(["Autor",twLink(g.author||"—"),1]);
+  // (17.12, prośba właściciela) kilka spolszczeń = wszyscy autorzy w jednym wierszu (najpierw autor głównego, potem dodatkowych) – nie tylko pierwszy
+  const auWsz=[...new Set([g.author&&g.author!=="—"?g.author:""].concat(exSp.map(spAut)).filter(a=>a&&a!=="—"))];
+  rows.push(multi&&auWsz.length>1?["Autorzy",auWsz.map(twLink).join(", "),1]:["Autor",twLink(g.author||"—"),1]);
   if(ofi)rows.push(["Polska wersja","Oficjalna (od twórców)"]);
   if(hasLk)rows.push(["Lektor",lkNames]);
   if(dub)rows.push(["Dubbing",(dubA||"fanowski")+(dubA?" (fanowski"+(dubS?", "+dubS:"")+")":(dubS?" ("+dubS+")":""))]);

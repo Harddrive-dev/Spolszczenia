@@ -26058,7 +26058,7 @@
     "game": "My Time at Sandrock",
     "platform": "PC",
     "type": "Napisy",
-    "status": "W trakcie",
+    "status": "Testy",
     "prog": 10,
     "ver": "—",
     "author": "VetSpolszczenia",
@@ -27625,8 +27625,8 @@
     "game": "Into The Radius 2",
     "platform": "PC",
     "type": "Dubbing + napisy",
-    "status": "W trakcie",
-    "prog": 99,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "1.0",
     "author": "Maksolmix",
     "link": "https://www.nexusmods.com/intotheradius2/mods/237",
@@ -27635,7 +27635,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/into-the-radius-2-7f3d8733.webp",
     "opis": "Into the Radius 2 to survivalowa strzelanka wyłącznie na VR, stworzona przez estońskie studio CM Games (obecnie CM Immersive). To kontynuacja cenionego Into the Radius z 2020 roku. Gra trafiła do wczesnego dostępu na Steamie w lipcu 2024 roku, a w maju 2025 roku dostała wersję na Meta Quest 3. Z wczesnego dostępu na PC VR wyszła 23 kwietnia, wraz z pełną kampanią fabularną.",
     "steam": 2307350,
-    "upd": "2026-07-31"
+    "upd": "2026-12-17",
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "The Life and Suffering of Sir Brante",
@@ -27820,8 +27825,8 @@
     "game": "MechWarrior 5: Mercenaries",
     "platform": "PC",
     "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 97,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "Beta",
     "author": "Tomek",
     "link": "https://www.nexusmods.com/mechwarrior5mercenaries/mods/967",
@@ -27830,7 +27835,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/mechwarrior-5-mercenaries-389f7826.webp",
     "opis": "MechWarrior 5: Mercenaries to symulator walk wielkich robotów bojowych (Mechów) w uniwersum BattleTech. Stworzyło go kanadyjskie studio Piranha Games. Gra wyszła w 2019 roku na PC, a później także na konsole.",
     "steam": 784080,
-    "upd": "2024-07-16"
+    "upd": "2026-12-17",
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Shadows: Awakening",

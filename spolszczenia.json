@@ -29401,6 +29401,41 @@
     ]
   },
   {
+    "game": "Carmageddon II: Carpocalypse Now",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0 (GOG, tylko menu)",
+    "author": "Na100procent",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon_II_Menu_PL_1.0_GOG.rar",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/carmageddon-ii-carpocalypse-now-60c0988b.webp",
+    "opis": "W Carmageddon II linię mety możesz zignorować. W zwykłym wyścigu do zwycięstwa wystarczy ukończyć wszystkie okrążenia, rozbić samochody rywali albo rozjechać wszystkich pieszych na trasie. Za efektowne kraksy i akrobacje dostajesz dodatkowy czas i kredyty. Między wyścigami ulepszasz samochód i kupujesz wozy pokonanych przeciwników.",
+    "steam": 282030,
+    "upd": "2026-12-17",
+    "linki": [
+      {
+        "t": "🔗 Moje spolszczenia",
+        "u": "https://grypopolsku.pl/tworca/na100procent/"
+      },
+      {
+        "t": "💬 Zgłoś problem w Tawernie",
+        "u": "https://grypopolsku.pl/tawerna/"
+      }
+    ],
+    "instrPaczka": 1,
+    "instr": "**Polskie menu 1.0 do wydania GOG 2.1.0.28.** Po polsku zobaczysz menu główne, ustawienia obrazu i sterowania oraz opcje gry sieciowej. Pakiet zawiera 258 wpisów i czcionki z polskimi znakami. Tłumaczenie obejmuje wyłącznie menu.\n\n## Instalacja\n1. Zamknij grę, rozpakuj archiwum RAR i uruchom instalator. Kliknij „Dalej”.\n2. Wskaż **CARMA2_HW.EXE** w głównym folderze gry. W tym samym folderze powinien znajdować się plik DATA.TWT.\n3. Sprawdź ścieżkę i potwierdź instalację. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nInstalator wymaga 64-bitowego systemu Windows 10 (od wersji 1607) lub Windows 11 oraz możliwości zapisu w folderze gry.\n\n## Jak przywrócić poprzednie menu?\nZachowaj w folderze gry plik **Na100_Menu_PL_1.0.bak**. Zamknij grę, ponownie uruchom instalator, wskaż ten sam plik CARMA2_HW.EXE i potwierdź przywrócenie.\n\n## Zgłaszanie błędów\nW Tawernie wyszukaj Carmageddon II. Podaj „Na100procent 1.0 GOG”, nazwę ekranu i rozdzielczość. Jeśli napis jest ucięty, dołącz zrzut ekranu.\n\n## Opracowanie\nNa100procent – redakcja menu, dopasowanie podpisów, polskie znaki w czcionkach i instalator.",
+    "tworcy": [
+      "Na100procent"
+    ],
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-17"
+    }
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29424,21 +29459,5 @@
       "Misstgun",
       "Vetix"
     ]
-  },
-  {
-    "game": "Carmageddon II: Carpocalypse Now",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0 (GOG, tylko menu)",
-    "author": "Na100procent",
-    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon_II_Menu_PL_1.0_GOG.rar",
-    "genre": "Sportowa / wyścigi",
-    "dodano": "2026-12-17",
-    "img": "https://cdn.grypopolsku.pl/okladki/carmageddon-ii-carpocalypse-now-60c0988b.webp",
-    "opis": "W Carmageddon II linię mety możesz zignorować. W zwykłym wyścigu do zwycięstwa wystarczy ukończyć wszystkie okrążenia, rozbić samochody rywali albo rozjechać wszystkich pieszych na trasie. Za efektowne kraksy i akrobacje dostajesz dodatkowy czas i kredyty. Między wyścigami ulepszasz samochód i kupujesz wozy pokonanych przeciwników.",
-    "steam": 282030,
-    "upd": "2026-12-17"
   }
 ]

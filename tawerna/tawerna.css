@@ -943,3 +943,8 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .twczm,.wmb{transition:transform .2s ease-out}
 .odpsw::before{content:"↩";position:absolute;left:-30px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);opacity:.5}
 .odpgo::before{color:var(--accent);opacity:1}
+/* (17.12) Okazje – „🆕 Nowa · 5 h temu” / „⬇ Taniej · 3 h temu” na obrazku (lewy dolny róg) */
+.oknw{position:absolute;left:8px;bottom:8px;font-weight:800;font-size:12px;border-radius:5px;padding:2px 7px;background:#2fbf71;color:#0d1a12;box-shadow:0 2px 8px rgba(0,0,0,.45);white-space:nowrap;z-index:2}
+.oknw.pd{background:#ffb02e;color:#1d1405}
+.okl .oknw{left:5px;bottom:auto;top:5px;font-size:10px;padding:1px 5px}
+@media (max-width:700px){.oknw{left:auto;right:6px;bottom:auto;top:6px;font-size:10.5px;padding:2px 6px}.oknwd{display:none}.okl .oknw{right:auto;left:4px;top:4px;font-size:9.5px}}

@@ -987,3 +987,19 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okog b{font-size:16px}
 @media (max-width:700px){.okog{padding:4px 12px 4px 8px;min-height:36px}.okog .okogf{width:21px;height:25px}.okog b{font-size:15px}}
 .twhgsk>.twini{background:rgba(255,255,255,.05)}
+
+/* (17.12) Zapisane okazje – przycisk z zakładką na karcie, „Zakończone” w widoku Zapisane */
+.oki-mark{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m19%2021-7-4-7%204V5a2%202%200%200%201%202-2h10a2%202%200%200%201%202%202v16z%22/%3E%3C/svg%3E')}
+.oki-markf{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23000%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m19%2021-7-4-7%204V5a2%202%200%200%201%202-2h10a2%202%200%200%201%202%202v16z%22/%3E%3C/svg%3E')}
+.okzp{display:inline-flex;align-items:center;justify-content:center;width:38px;min-height:38px;padding:0;border-radius:999px;background:var(--bg);border:1.5px solid color-mix(in srgb,#5aa9ff 55%,var(--line));color:#8cc4ff;cursor:pointer;flex:none;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+.okzp .oki{width:19px;height:19px;margin:0}
+.okzp:hover,.okzp:focus-visible{transform:translateY(-1px);border-color:#5aa9ff;background:color-mix(in srgb,#5aa9ff 18%,var(--bg));box-shadow:0 3px 12px rgba(60,140,255,.3);outline:none}
+.okzp.on{background:color-mix(in srgb,#5aa9ff 26%,var(--bg));border-color:#5aa9ff;color:#bfe0ff}
+.okkbt{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none}.okkbt .okog{margin:0}.okl .okkbt{margin:4px 0 0}
+.okk.kon{opacity:.62;filter:grayscale(.7)}
+.okk.kon:hover{opacity:.85}
+.okk.kon .okkp b,.okk.kon .okkc{text-decoration:line-through}
+.okkon{position:absolute;left:8px;bottom:8px;z-index:3;background:rgba(20,10,10,.85);color:#fff;font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:6px}
+.okseck{margin-top:22px}
+.okch small[data-okzn]:empty{display:none}
+@media (max-width:700px){.okzp{width:36px;min-height:36px}.okzp .oki{width:18px;height:18px}}

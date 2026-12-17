@@ -1400,6 +1400,21 @@ function okFZap(){try{localStorage.setItem("ok.f",JSON.stringify(OKF))}catch(e){
 function okFRys(){document.querySelectorAll("[data-okog]").forEach(function(b){var t=document.createElement("div");t.innerHTML=okOgBtn(b.getAttribute("data-okog"));var n=t.firstChild;if(b.outerHTML!==n.outerHTML){b.className=n.className;b.setAttribute("aria-pressed",n.getAttribute("aria-pressed"));b.title=n.title;b.innerHTML=n.innerHTML}})}
 function okFLaduj(){if(!sb||!G.ready)return;var u=me(),uid=u?u.id:"";sb.rpc("okazje_ogien_lista").then(function(r){if(r.error||!Array.isArray(r.data))return;var m={};
   r.data.forEach(function(x){if(x&&x.id)m[x.id]=[+x.ile||0,!!x.moj]});var nw={u:uid,m:m};if(JSON.stringify(nw)===JSON.stringify(OKF))return;OKF=nw;okFZap();if(okJest()){if(OKU.sort==="hot")okWyn();else okFRys()}},function(){})}
+// (17.12) zapisane okazje (przycisk z zakładką przy karcie) – tabela ulub_okazje {id, dane, dodano}; pamięć ok.zap {u, m:{id:{…dane, t}}} (prywatne) – od razu z pamięci, baza w tle
+var OKZ=null;try{var okz0=JSON.parse(localStorage.getItem("ok.zap")||"null");if(okz0&&okz0.u&&okz0.m&&typeof okz0.m==="object")OKZ=okz0}catch(e){}
+function okZapM(){return OKZ&&OKZ.u===okUid()?OKZ.m:null}
+function okZapJest(id){var m=okZapM();return !!(m&&id&&m[id])}
+function okZapIle(){var m=okZapM();return m?Object.keys(m).length:0}
+function okZapT(on){return on?"Zapisane – kliknij, aby usunąć":"Zapisz okazję na później"}
+function okZapBtn(id){var on=okZapJest(id);return '<button type="button" class="okzp'+(on?' on':'')+'" data-okzap="'+esc(id)+'" aria-pressed="'+on+'" title="'+okZapT(on)+'" aria-label="'+okZapT(on)+'">'+oki(on?"markf":"mark")+'</button>'}
+function okZapZap(){try{if(OKZ)localStorage.setItem("ok.zap",JSON.stringify(OKZ));else localStorage.removeItem("ok.zap")}catch(e){}}
+function okZapRys(){document.querySelectorAll("[data-okzap]").forEach(function(b){var on=okZapJest(b.getAttribute("data-okzap"));if(b.classList.contains("on")===on)return;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.title=okZapT(on);b.setAttribute("aria-label",okZapT(on));b.innerHTML=oki(on?"markf":"mark")});
+  var n=okZapIle();document.querySelectorAll("[data-okzn]").forEach(function(e){var t=n?String(n):"";if(e.textContent!==t)e.textContent=t})}
+function okZapDane(g){var d={};["n","img","sklep","url","cena","reg","cut","do","gra","fk","low"].forEach(function(k){if(g[k]!=null&&g[k]!=="")d[k]=g[k]});return d}
+function okZapLaduj(){var u=me();if(!sb||!G.ready)return;if(!u){if(OKZ){OKZ=null;okZapZap();if(okJest())okRys()}return}
+  sb.from("ulub_okazje").select("id,dane,dodano").order("dodano",{ascending:false}).limit(300).then(function(r){if(r.error||!Array.isArray(r.data))return;var m={};
+  r.data.forEach(function(x){if(x&&x.id)m[x.id]=Object.assign({},x.dane||{},{t:x.dodano})});var nw={u:u.id,m:m};if(JSON.stringify(nw)===JSON.stringify(OKZ))return;var by=okZapIle();OKZ=nw;okZapZap();
+  if(okJest()){if(OKU.f==="zap"||!by!==!okZapIle())okRys();else okZapRys()}},function(){})}
 function okUlKlucze(){return OKUL&&OKUL.u&&OKUL.u===okUid()?OKUL.k:null}
 function okUlLaduj(){var u=me();if(!sb||!G.ready)return;if(!u){if(OKUL){OKUL=null;try{localStorage.removeItem("ok.ul")}catch(e){}if(okJest())okRys()}return}
   sb.from("favorites").select("game_key").limit(2000).then(function(r){if(r.error||!r.data)return;var nw={u:u.id,k:r.data.map(function(x){return String(x.game_key)}).sort()};
@@ -1439,25 +1454,30 @@ function okMam(){var c=null,u=okUid();try{c=JSON.parse(localStorage.getItem("ste
   if(!c||!u||c.uid!==u||!c.row||!Array.isArray(c.row.games)||!c.row.games.length)return null;var kl=u+":"+c.row.games.length+":"+(c.row.games_at||"");if(OKMAM&&OKMAM.kl===kl)return OKMAM;
   var m={kl:kl,id:Object.create(null),n:Object.create(null),ile:c.row.games.length};c.row.games.forEach(function(x){var id=Array.isArray(x)?x[0]:(x&&x.appid),n=Array.isArray(x)?x[1]:(x&&x.name);if(id!=null)m.id[String(id)]=1;var k=okNz(n);if(k)m.n[k]=1});return OKMAM=m}
 function okJaMam(x,m){m=m||okMam();if(!m)return false;var g=x.g;return (g.sa!=null&&!!m.id[String(g.sa)])||!!m.n[okNz(g.n)]}
-function okFiltr(){var mm=OKU.mam?okMam():null,ul={};(okUlKlucze()||[]).forEach(function(k){ul[k]=1});var q=okBez(OKQ).trim(),a=okWsz().filter(function(x){var g=x.g;return (!OKU.f||(OKU.f==="pl"&&x.pl)||(OKU.f==="hit"&&!x.pl)||(OKU.f==="ul"&&ul[x.g.fk||x.g.gra])||(OKU.f==="free"&&g.darmo)||(OKU.f==="hl"&&g.hl))&&(!OKU.j||(okJzK(x)&&OKU.j.indexOf(okJzK(x))>=0))&&(!OKU.sk||okSkOn(okSkK(g.sklep)))&&(!q||okBez(g.n).indexOf(q)>=0)&&okZsOk(x)&&!(OKU.mam&&mm&&okJaMam(x,mm))});
+function okFiltr(){var mm=OKU.mam?okMam():null,ul={};(okUlKlucze()||[]).forEach(function(k){ul[k]=1});var q=okBez(OKQ).trim(),a=okWsz().filter(function(x){var g=x.g;return (!OKU.f||(OKU.f==="pl"&&x.pl)||(OKU.f==="hit"&&!x.pl)||(OKU.f==="ul"&&ul[x.g.fk||x.g.gra])||(OKU.f==="zap"&&okZapJest(x.g.id))||(OKU.f==="free"&&g.darmo)||(OKU.f==="hl"&&g.hl))&&(!OKU.j||(okJzK(x)&&OKU.j.indexOf(okJzK(x))>=0))&&(!OKU.sk||okSkOn(okSkK(g.sklep)))&&(!q||okBez(g.n).indexOf(q)>=0)&&okZsOk(x)&&!(OKU.mam&&mm&&okJaMam(x,mm))});
   var dd=function(x){return x.g.do?new Date(x.g.do).getTime():9e15};
   if(OKU.sort==="cut")a.sort(function(x,y){return (+y.g.cut||0)-(+x.g.cut||0)});else if(OKU.sort==="cena")a.sort(function(x,y){return (+x.g.cena||0)-(+y.g.cena||0)});else if(OKU.sort==="kon")a.sort(function(x,y){return dd(x)-dd(y)});
   else if(OKU.sort==="nw")a.sort(function(x,y){var p=okSw(x.g),q=okSw(y.g);return (q?q.t:0)-(p?p.t:0)||(+y.g.cut||0)-(+x.g.cut||0)});
   else if(OKU.sort==="hot")a.sort(function(x,y){return okFire(y.g.id)[0]-okFire(x.g.id)[0]||(+y.g.cut||0)-(+x.g.cut||0)});
   return a}
-function okKafel(x){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo,low=+g.low;
+function okKafel(x,kon){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo,low=+g.low;
   var ini=String(g.n||"?").replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase();
-  return '<div class="okk" role="link" tabindex="0" data-oku="'+esc(u)+'" data-okid="'+esc(g.id||"")+'" title="Otwórz ofertę w sklepie '+esc(okSkN(g))+'">'+
+  return '<div class="okk'+(kon?' kon':'')+'" role="link" tabindex="0" data-oku="'+esc(u)+'" data-okid="'+esc(g.id||"")+'" title="Otwórz ofertę w sklepie '+esc(okSkN(g))+'">'+
     '<div class="okki"><b>'+esc(ini)+'</b>'+(img?'<i style="background-image:url(&quot;'+esc(img)+'&quot;)"></i><img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'x\')">':'')+
-      '<span class="okkc'+(f?' f':'')+'">'+(f?'ZA DARMO':'−'+cut+'%')+'</span>'+okJak(g)+okSwHtml(g)+'</div>'+
+      '<span class="okkc'+(f?' f':'')+'">'+(f?'ZA DARMO':'−'+cut+'%')+'</span>'+(kon?'<span class="okkon">Promocja zakończona</span>':okJak(g)+okSwHtml(g))+'</div>'+
     '<div class="okkb"><div class="okkt"><span class="okkn">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
       (okJzK(x)?'<span class="okkm">'+okJz(x)+'</span>':'')+'<span class="okkm"><span class="oksk">'+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span>'+okIle(g.do)+'</span>'+
       '<span class="okkm">'+(g.hl&&!f?'':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">'+oki("down")+' najniżej było '+esc(okZl(low))+'</span>':''))+'</span></div>'+
-      '<div class="okkp"><b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+(g.id?okOgBtn(g.id):'')+'</div></div></div>'}
-function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map(okKafel).join("")+'</div>'}
+      '<div class="okkp"><b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+(g.id?'<span class="okkbt">'+(kon?'':okOgBtn(g.id))+okZapBtn(g.id)+'</span>':'')+'</div></div></div>'}
+function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map(function(x){return okKafel(x)}).join("")+'</div>'}
 function okWynHtml(){if(!OKD)return '<div class="okg">'+'<div class="twsk okks"></div>'.repeat(8)+'</div>';
   if(OKD.blad)return '<p class="oksub">Promocje są chwilowo niedostępne. Spróbuj za kilka minut.</p>';
-  var a=okFiltr();if(!a.length)return '<p class="oksub okpusto">'+(OKQ.trim()?'Nic nie znaleziono dla „'+esc(OKQ.trim())+'”.':'Brak promocji dla tych filtrów.')+'</p>';
+  var a=okFiltr();
+  if(OKU.f==="zap"){var zm=okZapM()||{},jest={};okWsz().forEach(function(x){jest[x.g.id]=1});var kn=Object.keys(zm).filter(function(id){return !jest[id]&&(!OKQ.trim()||okBez(zm[id].n||"").indexOf(okBez(OKQ).trim())>=0)}).sort(function(p,q){return String(zm[q].t||"").localeCompare(String(zm[p].t||""))});
+    var kh=kn.length?'<div class="oksec okseck">'+oki("hour")+'<b>Zakończone</b><span class="okse">– wrócą wyżej przy następnej promocji</span></div><div class="okg'+(OKU.v==="l"?' okl':'')+'">'+kn.map(function(id){return okKafel({g:Object.assign({id:id},zm[id]),pl:!!zm[id].gra},1)}).join("")+'</div>':'';
+    if(!a.length&&!kn.length)return '<p class="oksub okpusto">'+(okGosc()?'<button type="button" data-act="zaloguj">Zaloguj się</button>, aby zapisywać okazje na później.':'Nie masz jeszcze zapisanych okazji. Kliknij '+oki("mark")+' przy grze, a znajdziesz ją tutaj.')+'</p>';
+    return (a.length?'<div class="oksec">'+oki("markf")+'<b>'+a.length+'</b> '+(a.length===1?"zapisana okazja trwa":"zapisane okazje trwają")+'</div>'+okSiatka(a):'')+kh}
+  if(!a.length)return '<p class="oksub okpusto">'+(OKQ.trim()?'Nic nie znaleziono dla „'+esc(OKQ.trim())+'”.':'Brak promocji dla tych filtrów.')+'</p>';
   if(!OKU.f&&!OKU.j&&!OKU.sk&&!OKZS&&OKU.sort==="pop"&&!OKQ.trim()){var p=a.filter(function(x){return x.pl}),h=a.filter(function(x){return !x.pl}),N=12,ul=okUlWsz(),uk=okUlKlucze();   // 12 = równe rzędy przy 2, 3, 4 i 6 kolumnach
     return (ul.length?'<div class="okfav"><div class="oksec">'+oki("heart")+'<b>Twoje ulubione w promocji</b><span class="okse">– gry z Twoich Ulubionych</span></div>'+okSiatka(ul.slice(0,N))+(ul.length>N?'<button type="button" class="okmore" data-okm="u">Pokaż wszystkie ulubione w promocji ('+ul.length+') ▸</button>':'')+'</div>':
         uk&&uk.length?'<p class="okfavi">'+oki("heart")+' Żadna gra z Twoich Ulubionych nie jest teraz w promocji. Gdy będzie – dostaniesz powiadomienie '+oki("bell")+'</p>':
@@ -1470,7 +1490,7 @@ function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);i
   var ulb=okUlWsz().length||OKU.f==="ul";
   if(OKP)return '<div class="oklay"><aside class="okside" aria-label="Filtry">'+
       '<label class="okq">'+oki("search")+'<input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label>'+
-      '<div class="okgr"><h4>Pokaż</h4><div class="okchs">'+ch("","Wszystkie promocje")+(ulb?ch("ul",oki("heart")+"Moje ulubione"):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit",oki("star")+"Hity")+ch("hl",oki("down")+"Najniżej w historii")+'</div></div>'+
+      '<div class="okgr"><h4>Pokaż</h4><div class="okchs">'+ch("","Wszystkie promocje")+(ulb?ch("ul",oki("heart")+"Moje ulubione"):"")+(!okGosc()||okZapIle()?ch("zap",oki("mark")+'Zapisane<small data-okzn>'+(okZapIle()||"")+'</small>'):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit",oki("star")+"Hity")+ch("hl",oki("down")+"Najniżej w historii")+'</div></div>'+
       (function(){var m=okMam();if(!m)return "";var n=okWsz().filter(function(x){return okJaMam(x,m)}).length;return '<div class="okgr"><h4>Moje gry</h4><div class="okchs"><button type="button" class="okch okcbx okmam'+(OKU.mam?' on':'')+'" data-okmam="1" role="checkbox" aria-checked="'+!!OKU.mam+'" title="Chowa promocje na gry, które masz już na koncie Steam ('+m.ile+' gier)"><i class="okcb" aria-hidden="true"></i>'+oki("eyeoff")+'Ukryj moje gry<small>'+n+'</small></button></div></div>'})()+
       '<div class="okgr"><h4>Język polski</h4><div class="okchs">'+["d","n","s"].map(function(k){var n=okWsz().filter(function(x){return okJzK(x)===k}).length;return '<button type="button" class="okch okcbx okjch'+(OKU.j.indexOf(k)>=0?' on':'')+'" data-okj="'+k+'" role="checkbox" aria-checked="'+(OKU.j.indexOf(k)>=0)+'" title="'+esc(OKJZ[k][1])+'"><i class="okcb" aria-hidden="true"></i><span class="okjz '+k+'">'+OKJZ[k][0]+'</span><small>'+n+'</small></button>'}).join("")+'</div></div>'+
       '<div class="okgr"><h4>Sklepy</h4><div class="okchs">'+sk.map(function(k){var n=okWsz().filter(function(x){return okSkK(x.g.sklep)===k}).length;return '<button type="button" class="okch okcbx oksk'+(okSkOn(k)?' on':'')+'" data-oks="'+k+'" role="checkbox" aria-checked="'+okSkOn(k)+'"><i class="okcb" aria-hidden="true"></i>'+okSkIk(k)+esc(OKSK[k][0])+'<small>'+n+'</small></button>'}).join("")+'</div></div>'+
@@ -1479,7 +1499,7 @@ function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);i
       '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">'+oki("grid")+'</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">'+oki("list")+'</button></span></div></div>'+okZsHtml()+
     '<div id="okwyn">'+okWynHtml()+'</div>'+
     '</div></div>';
-  return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul",oki("heart")+"Moje ulubione"):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit",oki("star")+"Hity")+ch("free",oki("gift")+"Za darmo")+ch("hl",oki("down")+"Najniżej w historii")+'</div>'+
+  return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul",oki("heart")+"Moje ulubione"):"")+(!okGosc()||okZapIle()?ch("zap",oki("mark")+'Zapisane<small data-okzn>'+(okZapIle()||"")+'</small>'):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit",oki("star")+"Hity")+ch("free",oki("gift")+"Za darmo")+ch("hl",oki("down")+"Najniżej w historii")+'</div>'+
       '<label class="okq">'+oki("search")+'<input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry w okazjach…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label></div>'+
     '<div class="okbar"><div class="okchs">'+sk.map(function(k){return '<button type="button" class="okch oksk'+(okSkOn(k)?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'</button>'}).join("")+'</div>'+
       '<div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["nw","Najnowsze"],["hot","Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
@@ -1540,9 +1560,9 @@ function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=nu
 function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}okWypTik();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
   if(document.hidden)return;if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
 function okStart(){okDarmoRys();okDarmoLad();okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
-  if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();okFLaduj();okUlLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}
+  if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();okFLaduj();okUlLaduj();okZapLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}
 document.addEventListener("gp-auth",function(){if(!G.ready)return;var u=me();if(!u&&OKF.u){OKF.u="";OKF.m=Object.keys(OKF.m).reduce(function(z,k){z[k]=[OKF.m[k][0],false];return z},{});okFZap()}
-  if(okJest()){okFLaduj();okUlLaduj();okFRys()}});
+  if(okJest()){okFLaduj();okUlLaduj();okZapLaduj();okFRys()}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&okJest())okTik()});
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!$("okz"))return;
   var tb=t.closest("[data-okt]");if(tb){e.preventDefault();okZakladka(tb.getAttribute("data-okt"));return}
@@ -1559,6 +1579,11 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||
     var f0=okFire(oid),st=OKF.m[oid]?OKF.m[oid].slice():null;if(OKF.u!==u.id){OKF.u=u.id}OKF.m[oid]=[Math.max(0,f0[0]+(f0[1]?-1:1)),!f0[1]];OKFB[oid]=1;okFRys();
     sb.rpc("okazje_ogien_klik",{p_id:oid}).then(function(r){OKFB[oid]=0;if(r.error)throw r.error;var d=Array.isArray(r.data)?r.data[0]:r.data;if(d)OKF.m[oid]=[+d.ile||0,!!d.moj];okFZap();okFRys()})
       .catch(function(er){OKFB[oid]=0;if(st)OKF.m[oid]=st;else delete OKF.m[oid];okFRys();toast("Nie udało się: "+plErr(er),true)});return}
+  var zb=t.closest("[data-okzap]");if(zb){e.preventDefault();e.stopPropagation();var zu=me();if(!zu){login();return}var zid=zb.getAttribute("data-okzap");
+    if(!OKZ||OKZ.u!==zu.id)OKZ={u:zu.id,m:{}};var zon=!!OKZ.m[zid],zst=OKZ.m[zid],zg=null;okWsz().forEach(function(y){if(y.g.id===zid)zg=y.g});if(!zon&&!zg)return;
+    if(zon)delete OKZ.m[zid];else OKZ.m[zid]=Object.assign(okZapDane(zg),{t:new Date().toISOString()});okZapZap();if(OKU.f==="zap"&&zon)okWyn();okZapRys();
+    (zon?sb.from("ulub_okazje").delete().eq("id",zid):sb.from("ulub_okazje").insert({id:zid,dane:okZapDane(zg)})).then(function(r){if(r.error)throw r.error;toast(zon?"Usunięto z zapisanych.":"Zapisano – znajdziesz w „Zapisane” po lewej.")})
+      .catch(function(er){if(zon)OKZ.m[zid]=zst;else delete OKZ.m[zid];okZapZap();if(OKU.f==="zap")okWyn();okZapRys();toast("Nie udało się: "+plErr(er),true)});return}
   var x=t.closest("[data-okx]");if(x){e.preventDefault();var id=+x.getAttribute("data-okx");x.disabled=true;
     sb.from("okazje_czat").delete().eq("id",id).then(function(r){if(r.error)throw r.error;OKC=(OKC||[]).filter(function(w){return w.id!==id});okCzatZap();okCzatRys()}).catch(function(er){x.disabled=false;toast("Nie udało się usunąć: "+plErr(er),true)});return}
   if(t.closest("a,button,input"))return;var r=t.closest("[data-oku]");if(r){var u=okUrl(r.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")}});

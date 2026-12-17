@@ -13867,9 +13867,13 @@
     "link": "https://bazarowespolszczenia.pl/gra/unavowed",
     "dodano": "2026-07-24",
     "upd": "2026-09-30",
-    "img": "https://cdn.grypopolsku.pl/okladki/unavowed-850e8f7a.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/unavowed-876b93f6.webp",
     "steam": 336140,
-    "opis": "Unavowed to przygodówka typu „wskaż i kliknij” z elementami RPG studia Wadjet Eye Games. Rok wcześniej bohatera opętał demon i jego ciałem dokonał serii zbrodni w Nowym Jorku. Uwolniony, ale bez domu i przyjaciół, dołącza do Unavowed – starożytnego stowarzyszenia, które walczy ze złem. Na misje zabiera wybranych towarzyszy, a ich obecność zmienia sposób rozwiązywania zagadek."
+    "opis": "Unavowed to przygodówka typu „wskaż i kliknij” z elementami RPG studia Wadjet Eye Games. Rok wcześniej bohatera opętał demon i jego ciałem dokonał serii zbrodni w Nowym Jorku. Uwolniony, ale bez domu i przyjaciół, dołącza do Unavowed – starożytnego stowarzyszenia, które walczy ze złem. Na misje zabiera wybranych towarzyszy, a ich obecność zmienia sposób rozwiązywania zagadek.",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Pokémon Ultra Sun / Ultra Moon",

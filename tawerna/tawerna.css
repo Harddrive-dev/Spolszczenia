@@ -606,6 +606,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .okch{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
 .okch:hover{border-color:var(--accent);transform:translateY(-1px)}.okch.on{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
 .okski{width:16px;height:16px;border-radius:4px;flex:none;display:inline-flex;align-items:center;justify-content:center;font:900 8.5px/1 Arial,sans-serif;font-style:normal;letter-spacing:-.02em}
+.okski.svg svg{width:72%;height:72%;display:block}
 .okq{display:flex;align-items:center;gap:6px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 12px;min-width:220px;transition:border-color .15s}
 .okq:focus-within{border-color:var(--accent)}.okq span{font-size:13px;opacity:.7}
 .okq input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:13px;padding:7px 0;outline:none}

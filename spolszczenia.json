@@ -29469,6 +29469,27 @@
     }
   },
   {
+    "game": "Bless Unleashed",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=bless-unleashed",
+    "genre": "RPG",
+    "dodano": "2026-12-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/bless-unleashed-9b687b86.webp",
+    "opis": "Bless Unleashed to darmowa gra MMORPG osadzona w otwartym świecie fantasy Lumios. Gracze mogą wyruszyć na przygodę samotnie lub wspólnie z innymi, wykonując zadania, walcząc z potworami i bossami oraz eksplorując lochy. Postać wybiera jedną z pięciu klas i jedną z czterech ras, a świat zagraża Daimon.",
+    "steam": 1254120,
+    "instrPaczka": 1,
+    "upd": "2026-12-17",
+    "tworcy": [
+      "NiebieskiKot",
+      "Vetix"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29527,26 +29548,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-17"
     }
-  },
-  {
-    "game": "Bless Unleashed",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=bless-unleashed",
-    "genre": "RPG",
-    "dodano": "2026-12-17",
-    "img": "https://cdn.grypopolsku.pl/okladki/bless-unleashed-9b687b86.webp",
-    "opis": "Bless Unleashed to darmowa gra MMORPG osadzona w otwartym świecie fantasy Lumios. Gracze mogą wyruszyć na przygodę samotnie lub wspólnie z innymi, wykonując zadania, walcząc z potworami i bossami oraz eksplorując lochy. Postać wybiera jedną z pięciu klas i jedną z czterech ras, a świat zagraża Daimon.",
-    "steam": 1254120,
-    "instrPaczka": 1,
-    "upd": "2026-12-17",
-    "tworcy": [
-      "NiebieskiKot",
-      "Vetix"
-    ]
   }
 ]

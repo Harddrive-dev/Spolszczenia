@@ -28885,13 +28885,12 @@
     "tworcy": [
       "Cuba z RetroFajne"
     ],
-    "status": "Gotowe",
+    "status": "Beta",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"
     },
-    "yt": "https://www.youtube.com/watch?v=9gOVUOZDlz8",
-    "ukonczono": "2026-12-17"
+    "yt": "https://www.youtube.com/watch?v=9gOVUOZDlz8"
   },
   {
     "game": "The Lamplighters League",
@@ -28913,7 +28912,7 @@
     "game": "Alundra",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "0.9 BETA",
     "author": "Cuba z RetroFajne",
@@ -28923,7 +28922,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/alundra-c048f563.webp",
     "opis": "Alundra (wydana w Europie jako The Adventures of Alundra) to kultowa dwuwymiarowa gra z gatunku action RPG, stworzona przez japońskie studio Matrix Software i wydana w 1997 roku na konsolę PlayStation (przez Sony w Japonii i Europie oraz przez Working Designs w Ameryce Północnej). Za projektem stali byli twórcy klasycznego Landstalkera ze studia Climax Entertainment, dzięki czemu gra szybko zyskała status jednego z najlepszych klonów serii The Legend of Zelda w historii — wyróżniając się jednak znacznie mroczniejszą, dojrzałą fabułą i wyjątkowo wymagającymi łamigłówkami.",
     "upd": "2026-12-17",
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"
@@ -28933,7 +28931,7 @@
     "game": "Broken Sword 2",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "0.2 BETA",
     "author": "Cuba z RetroFajne",
@@ -28943,7 +28941,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/broken-sword-2-850d6e84.webp",
     "opis": "Broken Sword II: The Smoking Mirror (w Polsce wydana jako Broken Sword II: W cieniu templariuszy – Zwierciadło dymów lub po prostu Broken Sword II: Zwierciadło dymów) to klasyczna dwuwymiarowa gra przygodowa typu point-and-click, stworzona przez brytyjskie studio Revolution Software pod kierownictwem Charlesa Cecila i wydana pierwotnie w październiku 1997 roku na komputery PC (Windows) oraz konsolę PlayStation. Produkcja stanowi bezpośrednią kontynuację przebojowego Broken Sword: The Shadow of the Templars (1996) i była czwartą oraz ostatnią grą studia zbudowaną na autorskim silniku Virtual Theatre.",
     "upd": "2026-12-17",
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"
@@ -28953,7 +28950,7 @@
     "game": "Medal of Honor",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "0.7.3 BETA",
     "author": "Cuba z RetroFajne",
@@ -28963,7 +28960,6 @@
     "img": "https://cdn.grypopolsku.pl/okladki/medal-of-honor-dc15c0dc.webp",
     "opis": "Medal of Honor to przełomowa pierwszoosobowa strzelanka (FPS) osadzona w realiach II wojny światowej, stworzona przez studio DreamWorks Interactive i wydana przez Electronic Arts pod koniec 1999 roku wyłącznie na pierwszą konsolę Sony PlayStation (PSX). Pomysłodawcą i producentem gry był słynny reżyser Steven Spielberg, który zainspirowany pracami nad filmem Szeregowiec Ryan postanowił stworzyć interaktywną, realistyczną opowieść wojenną na konsole. Produkcja zapoczątkowała jedną z najważniejszych serii FPS w historii i udowodniła, że gatunek ten może doskonale funkcjonować na kontrolerze konsolowym.",
     "upd": "2026-12-17",
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"
@@ -29040,7 +29036,7 @@
     "game": "Resident Evil 3: Nemesis",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "0.9.2 BETA",
     "author": "Cuba z RetroFajne",
@@ -29052,7 +29048,6 @@
     "upd": "2026-12-17",
     "id": "resident-evil-3-nemesis-psx",
     "osobna": true,
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"
@@ -29062,7 +29057,7 @@
     "game": "Resident Evil 3: Nemesis",
     "platform": "Dreamcast",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "0.9 BETA",
     "author": "Cuba z RetroFajne",
@@ -29074,7 +29069,6 @@
     "upd": "2026-12-17",
     "id": "resident-evil-3-nemesis-dreamcast",
     "osobna": true,
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"

@@ -1014,3 +1014,6 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 p.okpusto .okrst{margin-top:4px}
 @media (max-width:700px){.okrst{font-size:13px;padding:5px 11px}}
 .okfree+.okwyp{margin:4px 0 18px}
+
+/* (17.12, strażnik na VPS: wpis w Tawernie – stopka wskakiwała na ekran pod „Wczytywanie…” i zjeżdżała) – Tawerna ma co najmniej wysokość ekranu */
+main.tw{min-height:100vh}

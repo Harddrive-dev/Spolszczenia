@@ -148,6 +148,8 @@ td a.g:hover{color:var(--accent)}
 section.info{margin-top:36px;color:var(--muted);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 20px 16px}
 section.info h2{color:var(--text);font-size:18px;margin:20px 0 6px}
 footer{margin-top:28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:16px 0 20px;background:var(--bg);position:relative}
+/* (17.12, strażnik na VPS: Nowości / Ranking / Oceny – stopka) widok ma co najmniej wysokość ekranu: przy 1. wizycie stopka nie stoi na ekranie pod „Wczytywanie…” i nie zjeżdża, gdy przyjdą dane */
+.wrap>[id$="view"]{min-height:100vh}
 .fpl{margin:0 0 8px;line-height:1.9}.fpl a{white-space:nowrap}
 a{color:var(--accent)}
 
@@ -1150,7 +1152,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 @media (max-width:1100px){#nwview .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){#nwview .ngrid{grid-template-columns:minmax(0,1fr)}}
 .dtabs button .tn{opacity:.7;font-weight:600;margin-left:4px}
-@media(max-width:600px){#nwview .dtabs{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#nwview .dtabs::-webkit-scrollbar{display:none}#nwview .dtabs button{flex:none;padding:6px 8px;white-space:nowrap;font-size:13px}#nwview .dtabs .tn{margin-left:3px}} /* (17.12) zakładki Nowości zawsze w 1 rzędzie na telefonie */
+@media(max-width:600px){#nwview .dtabs{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#nwview .dtabs::-webkit-scrollbar{display:none}#nwview .dtabs button{flex:none;padding:6px 8px;white-space:nowrap;font-size:13px}#nwview .dtabs .tn{margin-left:3px}#nwview .dtabs .tn{display:inline-block;min-width:3ch;font-variant-numeric:tabular-nums} /* (17.12) miejsce na liczbę od 1. klatki – przy 1. wizycie zakładki nie rozjeżdżają się w bok */} /* (17.12) zakładki Nowości zawsze w 1 rzędzie na telefonie */
 
 .mpanel h3 .mall{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}.mpanel h3 .mall:hover{text-decoration:underline}
 @media (max-width:700px){.hcnt small{display:none}}

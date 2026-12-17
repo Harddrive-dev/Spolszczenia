@@ -892,3 +892,17 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okp .okfree{margin-top:4px;margin-bottom:0}
 .okp .okfree>.okfh{margin-top:4px}
 .okp .okt{margin-top:10px}
+/* (17.12) Okazje – baner dużej wyprzedaży (Zimowa wyprzedaż Steam) */
+.okwyp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0;padding:14px 18px;border-radius:14px;background:linear-gradient(100deg,#1b2838 0%,#2a475e 60%,#1b6fa8 100%);border:1px solid #66c0f4;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.okwi{font-size:34px;line-height:1}
+.okwt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:200px}
+.okwt>b{font-size:19px;line-height:1.2}
+.okwt span{font-size:14.5px;color:#c7d5e0}
+.okwt span b{color:#fff;white-space:nowrap}
+.okwbt{display:flex;gap:8px;flex-wrap:wrap}
+.okwb,.okwb2{font:inherit;font-weight:800;font-size:14px;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,border-color .15s}
+.okwb{background:#66c0f4;color:#0b1a28;border:1px solid #66c0f4}
+.okwb2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.okwb:hover,.okwb2:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.okwb2:hover{border-color:#fff}
+@media (max-width:700px){.okwyp{padding:12px 14px;gap:10px}.okwi{font-size:28px}.okwt>b{font-size:17px}.okwbt{width:100%}.okwb,.okwb2{flex:1;text-align:center}}

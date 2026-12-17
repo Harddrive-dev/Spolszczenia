@@ -29146,7 +29146,7 @@
     "game": "Resident Evil 2",
     "platform": "Nintendo 64",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
     "ver": "1.3.2 BETA",
     "author": "Cuba z RetroFajne",
@@ -29158,7 +29158,6 @@
     "upd": "2026-12-17",
     "id": "resident-evil-2-n64",
     "osobna": true,
-    "ukonczono": "2026-12-17",
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"

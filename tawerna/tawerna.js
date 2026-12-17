@@ -1305,21 +1305,21 @@ function okDarmoLP(){var u=[];okDarmoLista().forEach(function(x){if(!x.img&&x.u&
   sb.from("link_podglad").select("url,dane").in("url",u).then(function(r){(r.data||[]).forEach(function(z){OKLP[z.url]=z.dane||{}});okDarmoRys()},function(){})}
 function okDarmoKafel(x){var dd=x.ts?new Date(x.ts):null,dt=dd?dd.toLocaleDateString("pl-PL",{day:"numeric",month:"long"})+(dd.getHours()||dd.getMinutes()?", "+dd.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):""):"",k=okSkK(x.sk);
   return '<div class="okfc" role="link" tabindex="0" data-oku="'+esc(x.u)+'" title="'+(x.chw?'Zagraj za darmo':'Odbierz za darmo')+(x.sk?' – '+esc(x.sk):'')+'">'+
-    '<div class="okfi">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'<b>🎁</b>')+'<span class="okfb'+(x.chw?' chw':'')+'">'+(x.chw?'GRAJ ZA DARMO':'ZA DARMO NA ZAWSZE')+'</span>'+(isAdmin()&&x.id?'<button type="button" class="okfdel" data-okdel="'+x.id+'" data-okdn="'+esc(x.n)+'" title="Usuń z „Za darmo teraz” (tylko admin)" aria-label="Usuń">✕</button>':'')+'</div>'+
+    '<div class="okfi">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'<b>'+oki("gift")+'</b>')+'<span class="okfb'+(x.chw?' chw':'')+'">'+(x.chw?'GRAJ ZA DARMO':'ZA DARMO NA ZAWSZE')+'</span>'+(isAdmin()&&x.id?'<button type="button" class="okfdel" data-okdel="'+x.id+'" data-okdn="'+esc(x.n)+'" title="Usuń z „Za darmo teraz” (tylko admin)" aria-label="Usuń">✕</button>':'')+'</div>'+
     '<div class="okfx"><b class="okfn">'+(x.s?'<a href="/gra/'+encodeURIComponent(x.s)+'/" title="Strona gry na GryPoPolsku.pl">'+esc(x.n)+'</a>':esc(x.n))+'</b>'+
       '<span class="okfm">'+(x.sk?'<span class="oksk">'+(k?okSkIk(k):'')+esc(x.sk)+'</span>':'')+(dt?'<span>'+(x.chw?'grasz do ':'odbierz do ')+esc(dt)+'</span>':'')+'</span>'+
       (x.s?'<span class="okfm"><span class="okjz '+(x.pl?'n':'s')+'">'+(x.pl?'Gra ma polską wersję':'Spolszczenie u nas')+'</span></span>':'')+
       '<span class="okfp">'+(x.cena?'<s>'+esc(x.cena)+'</s>':'')+'<b>0 zł</b>'+(x.ts?okIle(new Date(x.ts).toISOString()):'')+'</span>'+
       '<span class="okfa"><span class="okfcta">'+(x.chw?'Zagraj ↗':'Odbierz ↗')+'</span></span></div></div>'}
 function okDarmoRys(){var el=$("okdr");if(!el)return;var a=okDarmoLista();if(OKDR)okDarmoLP();
-  put(el,'<div class="oksec okfh">🎁 <b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span>'+(isAdmin()?'<button type="button" class="okfadd" data-okadd="1" title="Bot nie znalazł darmowej gry? Dodaj ją ręcznie (widzi tylko admin)">+ Dodaj darmową grę</button>':'')+'</div>'+
+  put(el,'<div class="oksec okfh">'+oki("gift")+'<b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span>'+(isAdmin()?'<button type="button" class="okfadd" data-okadd="1" title="Bot nie znalazł darmowej gry? Dodaj ją ręcznie (widzi tylko admin)">+ Dodaj darmową grę</button>':'')+'</div>'+
     (a.length?'<div class="okfr">'+a.map(okDarmoKafel).join("")+'</div>':OKDR?'<p class="okfnone">Teraz nie ma darmowych gier. Gdy jakaś się pojawi, zobaczysz ją tutaj.</p>':'<div class="okfr"><div class="twsk okfsk"></div><div class="twsk okfsk"></div><div class="twsk okfsk"></div></div>'))}
 // (16.12 wieczorem, prośba właściciela) admin dodaje darmową grę ręcznie, gdy bot FreeStuff jej nie znalazł (np. Skull and Bones) – funkcja darmowe-gry v6
 // {akcja:"podglad"} = nazwa i obrazek ze strony sklepu (podpowiedź), {akcja:"dodaj"} = zapis + ew. ogłoszenie na #gorące-okazje, {akcja:"usun"} = koniec daty
 var OKDSK=["Steam","Epic Games Store","GOG","Prime Gaming","Ubisoft Store","EA app","Humble Bundle","itch.io"];
 function okDarmoSkF(u){var x=okBez(u||"");return /s\.team|steampowered|steamcommunity/.test(x)?"Steam":/epicgames/.test(x)?"Epic Games Store":/gog\.com/.test(x)?"GOG":/amazon|primegaming|gaming\.amazon/.test(x)?"Prime Gaming":/ubisoft|ubi\.com/.test(x)?"Ubisoft Store":/ea\.com|origin\.com/.test(x)?"EA app":/humblebundle/.test(x)?"Humble Bundle":/itch\.io/.test(x)?"itch.io":""}
 function okDarmoForm(){if(!isAdmin()||!sb)return;var o=document.createElement("div");o.className="twov";
-  o.innerHTML='<div class="twdlg twdzdlg okfdlg" role="dialog" aria-modal="true" aria-label="Dodaj darmową grę"><h3>🎁 Dodaj darmową grę</h3>'+
+  o.innerHTML='<div class="twdlg twdzdlg okfdlg" role="dialog" aria-modal="true" aria-label="Dodaj darmową grę"><h3>'+oki("gift")+' Dodaj darmową grę</h3>'+
     '<label class="twdzf">Link do gry w sklepie<input class="twin" id="okdl" type="url" maxlength="500" placeholder="https://store.steampowered.com/app/… albo https://store.epicgames.com/…"></label>'+
     '<div class="twdzr"><label class="twdzf">Nazwa gry<input class="twin" id="okdn" maxlength="120" placeholder="np. Skull and Bones"></label>'+
     '<label class="twdzf okfsel">Sklep<select class="twin" id="okds">'+OKDSK.map(function(n){return '<option>'+esc(n)+'</option>'}).join("")+'<option value="">Inny</option></select></label></div>'+
@@ -1363,13 +1363,13 @@ function okUZap(){try{localStorage.setItem("ok.u",JSON.stringify(OKU))}catch(e){
 var OKSK={steam:["Steam","#171a21","#fff","S"],gog:["GOG","#fff","#86328a","G"],epic:["Epic Games","#2b2b2b","#fff","E"],microsoft:["Microsoft","#262626","#fff","M"],ea:["EA","#ff4747","#fff","EA"],ubisoft:["Ubisoft","#0070ff","#fff","U"],battle:["Battle.net","#148eff","#fff","B"]};
 function okSkOn(k){return !!k&&(!OKU.sk||OKU.sk.split(",").indexOf(k)>=0)}
 // (17.12) baner dużej wyprzedaży nad „Za darmo teraz”: 3 dni przed startem odliczanie do startu, w trakcie do końca, po końcu znika. Daty sprawdzone (Steam: 17.12 10:00 PT – 4.01 10:00 PT).
-var OKWYP=[{n:"Zimowa wyprzedaż Steam",k:"steam",ik:"❄️",od:"2026-12-17T18:00:00Z",do:"2027-01-04T18:00:00Z",url:"https://store.steampowered.com/"}];
+var OKWYP=[{n:"Zimowa wyprzedaż Steam",k:"steam",ik:"snow",od:"2026-12-17T18:00:00Z",do:"2027-01-04T18:00:00Z",url:"https://store.steampowered.com/"}];
 function okWypAkt(){var t=Date.now();return OKWYP.filter(function(w){return t<Date.parse(w.do)&&t>Date.parse(w.od)-3*864e5})[0]}
 function okWypCzas(ms){var m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?d+" "+(d===1?"dzień":"dni")+(h?" "+h+" godz.":""):h?h+" godz."+(mi?" "+mi+" min":""):mi+" min"}
 function okWypData(ms){var o={timeZone:"Europe/Warsaw"},d=new Date(ms),dz=function(x){return x.toLocaleDateString("pl-PL",o)};var g=d.toLocaleTimeString("pl-PL",{timeZone:"Europe/Warsaw",hour:"2-digit",minute:"2-digit"});return (dz(d)===dz(new Date())?"dziś":d.toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long"}))+" o "+g}
 function okWypTxt(w){var t=Date.now(),a=Date.parse(w.od),b=Date.parse(w.do);return t<a?"startuje "+okWypData(a)+" · za <b>"+okWypCzas(a-t)+"</b>":"trwa do "+okWypData(b)+" · zostało <b>"+okWypCzas(b-t)+"</b>"}
 function okWypHtml(){var w=okWypAkt();if(!w)return "";var st=Date.now()>=Date.parse(w.od);
-  return '<div class="okwyp" id="okwyp" data-st="'+(st?1:0)+'"><span class="okwi" aria-hidden="true">'+w.ik+'</span><div class="okwt"><b>'+esc(w.n)+'</b><span id="okwc">'+okWypTxt(w)+'</span></div><div class="okwbt">'+(st?'<button type="button" class="okwb" data-okwyp="'+w.k+'">Pokaż promocje ze Steam</button>':'')+'<a class="okwb2" href="'+w.url+'" target="_blank" rel="noopener">Otwórz Steam ↗</a></div></div>'}
+  return '<div class="okwyp" id="okwyp" data-st="'+(st?1:0)+'"><span class="okwi" aria-hidden="true">'+oki(w.ik)+'</span><div class="okwt"><b>'+esc(w.n)+'</b><span id="okwc">'+okWypTxt(w)+'</span></div><div class="okwbt">'+(st?'<button type="button" class="okwb" data-okwyp="'+w.k+'">Pokaż promocje ze Steam</button>':'')+'<a class="okwb2" href="'+w.url+'" target="_blank" rel="noopener">Otwórz Steam ↗</a></div></div>'}
 function okWypTik(){var e=$("okwyp"),w=okWypAkt();if(!e){return}if(!w){e.remove();return}var st=Date.now()>=Date.parse(w.od)?"1":"0";if(e.getAttribute("data-st")!==st){e.outerHTML=okWypHtml();return}var c=$("okwc"),h=okWypTxt(w);if(c&&c.innerHTML!==h)c.innerHTML=h}
 function okSkWsz(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);if(k&&sk.indexOf(k)<0)sk.push(k)});return sk}   // (16.12) kilka sklepów naraz – OKU.sk = "steam,gog"
 function okSkK(n){n=String(n||"").toLowerCase();return /steam/.test(n)?"steam":/gog/.test(n)?"gog":/epic/.test(n)?"epic":/microsoft|xbox/.test(n)?"microsoft":/^ea\b|origin/.test(n)?"ea":/ubisoft/.test(n)?"ubisoft":/battle|blizzard/.test(n)?"battle":""}
@@ -1388,7 +1388,7 @@ try{var okf=JSON.parse(localStorage.getItem("ok.f")||"null");if(okf&&okf.m&&type
 try{var oul=JSON.parse(localStorage.getItem("ok.ul")||"null"),ou0=okUid();if(oul&&ou0&&oul.u===ou0&&Array.isArray(oul.k))OKUL=oul;else if(ou0){var ofk=JSON.parse(localStorage.getItem("fav.k")||"null");if(ofk&&ofk.u===ou0&&ofk.m)OKUL={u:ou0,k:Object.keys(ofk.m)}}}catch(e){}
 try{OKCEL=new URLSearchParams(location.search).get("ok")||null;if(OKCEL&&!/^[\w-]{1,80}$/.test(OKCEL))OKCEL=null}catch(e){}   // link z powiadomienia 🔔: ?ok=<id> = pokaż tę okazję
 function okFire(id){var f=OKF.m[id];return [f?+f[0]||0:0,!!(f&&f[1]&&OKF.u&&OKF.u===okUid())]}
-function okOgBtn(id){var f=okFire(id);return '<button type="button" class="okog'+(f[1]?' on':'')+'" data-okog="'+esc(id)+'" aria-pressed="'+f[1]+'" title="'+(f[1]?'Cofnij 🔥':'Dobra okazja? Daj 🔥')+'"><span aria-hidden="true">🔥</span>'+(f[0]?'<b>'+f[0]+'</b>':'')+'</button>'}
+function okOgBtn(id){var f=okFire(id);return '<button type="button" class="okog'+(f[1]?' on':'')+'" data-okog="'+esc(id)+'" aria-pressed="'+f[1]+'" title="'+(f[1]?'Cofnij 🔥':'Dobra okazja? Daj 🔥')+'">'+oki("flame")+(f[0]?'<b>'+f[0]+'</b>':'')+'</button>'}
 function okFZap(){try{localStorage.setItem("ok.f",JSON.stringify(OKF))}catch(e){}}
 function okFRys(){document.querySelectorAll("[data-okog]").forEach(function(b){var t=document.createElement("div");t.innerHTML=okOgBtn(b.getAttribute("data-okog"));var n=t.firstChild;if(b.outerHTML!==n.outerHTML){b.className=n.className;b.setAttribute("aria-pressed",n.getAttribute("aria-pressed"));b.title=n.title;b.innerHTML=n.innerHTML}})}
 function okFLaduj(){if(!sb||!G.ready)return;var u=me(),uid=u?u.id:"";sb.rpc("okazje_ogien_lista").then(function(r){if(r.error||!Array.isArray(r.data))return;var m={};
@@ -1398,8 +1398,8 @@ function okUlLaduj(){var u=me();if(!sb||!G.ready)return;if(!u){if(OKUL){OKUL=nul
   sb.from("favorites").select("game_key").limit(2000).then(function(r){if(r.error||!r.data)return;var nw={u:u.id,k:r.data.map(function(x){return String(x.game_key)}).sort()};
     if(JSON.stringify(nw)===JSON.stringify(OKUL))return;OKUL=nw;try{localStorage.setItem("ok.ul",JSON.stringify(nw))}catch(e){}if(okJest())okRys()},function(){})}
 function okUlWsz(){var k=okUlKlucze();if(!k||!k.length)return [];var z={};k.forEach(function(x){z[x]=1});return okWsz().filter(function(x){return x.pl&&z[x.g.fk||x.g.gra]})}
-function okIle(s){if(!s)return "";var h=(new Date(s)-Date.now())/36e5;if(!(h>0))return "";if(h<24)return '<span class="okcd pilne" title="'+esc(okDo(s))+'">⏳ kończy się za '+Math.max(1,Math.round(h))+' godz.</span>';
-  var d=Math.round(h/24),dw=d%10>=2&&d%10<=4&&(d%100<10||d%100>=20);return '<span class="okcd" title="'+esc(okDo(s))+'">⏳ '+(d===1?"został 1 dzień":(dw?"zostały ":"zostało ")+d+" dni")+'</span>'}
+function okIle(s){if(!s)return "";var h=(new Date(s)-Date.now())/36e5;if(!(h>0))return "";if(h<24)return '<span class="okcd pilne" title="'+esc(okDo(s))+'">'+oki("hour")+' kończy się za '+Math.max(1,Math.round(h))+' godz.</span>';
+  var d=Math.round(h/24),dw=d%10>=2&&d%10<=4&&(d%100<10||d%100>=20);return '<span class="okcd" title="'+esc(okDo(s))+'">'+oki("hour")+' '+(d===1?"został 1 dzień":(dw?"zostały ":"zostało ")+d+" dni")+'</span>'}
 function okBez(s){return String(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function okWsz(){if(!OKD||OKD.blad)return [];return (OKD.nasze||[]).map(function(g){return {g:g,pl:true}}).concat((OKD.hity||[]).map(function(g){return {g:g,pl:false}}))}
 // (16.12, wątek Okazje) język polski i jakość ceny. jz ze Steama (VPS): „d” = polski dźwięk, „n” = polskie napisy/menu; sp = mamy fanowskie spolszczenie.
@@ -1412,13 +1412,14 @@ function okJak(g){if(g.darmo)return "";if(g.hl)return '<span class="okjq r" titl
   if(g.l3!=null&&c<=+g.l3+0.001)return '<span class="okjq m" title="Najniższa cena od 3 miesięcy">Najtaniej od 3 mies.</span>';
   return g.l1!=null||g.l3!=null?'<span class="okjq z" title="Ta gra bywała już taniej">Zwykła promocja</span>':''}
 // (17.12) gotowe zestawy nad listą (pkt 4 analizy): jeden klik; nie zapamiętywane (świeży start przy każdym wejściu)
+function oki(n){return '<i class="oki oki-'+n+'" aria-hidden="true"></i>'}   // (17.12) ikonki liniowe zamiast emoji (tawerna.css .oki-*)
 // (17.12) „Nowa od N h” / „Cena spadła”: g.nw = kiedy promocja się zaczęła, g.pdt = kiedy cena spadła (g.pd = cena wcześniej) – pola z okazje.mjs (VPS)
 function okSw(g){var n=Date.now(),t=function(s){var x=Date.parse(s||"");return isFinite(x)&&x<=n+6e5?x:NaN},d=t(g.pdt),w=t(g.nw);
   if(!g.darmo&&n-d<24*36e5)return {k:"pd",t:d,h:Math.max(0,Math.floor((n-d)/36e5))};if(n-w<48*36e5)return {k:"nw",t:w,h:Math.max(0,Math.floor((n-w)/36e5))};return null}
 function okSwTxt(o){return o.h<1?'<span class="oknwd"> · przed chwilą</span>':' · '+o.h+' h<span class="oknwd"> temu</span>'}
-function okSwHtml(g){var o=okSw(g);if(!o)return "";if(o.k==="pd")return '<span class="oknw pd" title="Cena spadła '+(o.h<1?'przed chwilą':o.h+' godz. temu')+(+g.pd>0?' (wcześniej w promocji '+esc(okZl(g.pd))+')':'')+'">⬇ Taniej'+okSwTxt(o)+'</span>';
-  return '<span class="oknw" title="Promocja zaczęła się '+(o.h<1?'przed chwilą':o.h+' godz. temu')+'">🆕 Nowa'+okSwTxt(o)+'</span>'}
-var OKZS="",OKZSL=[["nw","🆕 Nowe i tańsze (24 h)"],["z20","💸 Do 20 zł"],["z50","💰 Do 50 zł"],["c75","🔥 −75% i więcej"],["rok","📉 Najtaniej od roku"],["kon","⏳ Kończą się w 48 h"]];
+function okSwHtml(g){var o=okSw(g);if(!o)return "";if(o.k==="pd")return '<span class="oknw pd" title="Cena spadła '+(o.h<1?'przed chwilą':o.h+' godz. temu')+(+g.pd>0?' (wcześniej w promocji '+esc(okZl(g.pd))+')':'')+'">'+oki("arrow")+'Taniej'+okSwTxt(o)+'</span>';
+  return '<span class="oknw" title="Promocja zaczęła się '+(o.h<1?'przed chwilą':o.h+' godz. temu')+'">'+oki("spark")+'Nowa'+okSwTxt(o)+'</span>'}
+var OKZS="",OKZSL=[["nw",oki("spark")+"Nowe i tańsze (24 h)"],["z20",oki("coins")+"Do 20 zł"],["z50",oki("wallet")+"Do 50 zł"],["c75",oki("pct")+"−75% i więcej"],["rok",oki("down")+"Najtaniej od roku"],["kon",oki("hour")+"Kończą się w 48 h"]];
 function okZsOk(x,z){var g=x.g,c=+g.cena;z=z===undefined?OKZS:z;if(!z)return true;
   if(z==="z20")return !g.darmo&&c<=20;if(z==="z50")return !g.darmo&&c<=50;if(z==="c75")return (+g.cut||0)>=75;
   if(z==="rok")return !!g.hl||(g.l1!=null&&c<=+g.l1+0.001);if(z==="kon")return !!g.do&&Date.parse(g.do)-Date.now()<48*36e5;if(z==="nw"){var o=okSw(g);return !!o&&Date.now()-o.t<24*36e5}return true}
@@ -1444,38 +1445,38 @@ function okKafel(x){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0
       '<span class="okkc'+(f?' f':'')+'">'+(f?'ZA DARMO':'−'+cut+'%')+'</span>'+okJak(g)+okSwHtml(g)+'</div>'+
     '<div class="okkb"><div class="okkt"><span class="okkn">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
       (okJzK(x)?'<span class="okkm">'+okJz(x)+'</span>':'')+'<span class="okkm"><span class="oksk">'+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span>'+okIle(g.do)+'</span>'+
-      '<span class="okkm">'+(g.hl&&!f?'':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">📉 najniżej było '+esc(okZl(low))+'</span>':''))+'</span></div>'+
+      '<span class="okkm">'+(g.hl&&!f?'':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">'+oki("down")+' najniżej było '+esc(okZl(low))+'</span>':''))+'</span></div>'+
       '<div class="okkp"><b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+(g.id?okOgBtn(g.id):'')+'</div></div></div>'}
 function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map(okKafel).join("")+'</div>'}
 function okWynHtml(){if(!OKD)return '<div class="okg">'+'<div class="twsk okks"></div>'.repeat(8)+'</div>';
   if(OKD.blad)return '<p class="oksub">Promocje są chwilowo niedostępne. Spróbuj za kilka minut.</p>';
   var a=okFiltr();if(!a.length)return '<p class="oksub okpusto">'+(OKQ.trim()?'Nic nie znaleziono dla „'+esc(OKQ.trim())+'”.':'Brak promocji dla tych filtrów.')+'</p>';
   if(!OKU.f&&!OKU.j&&!OKU.sk&&!OKZS&&OKU.sort==="pop"&&!OKQ.trim()){var p=a.filter(function(x){return x.pl}),h=a.filter(function(x){return !x.pl}),N=12,ul=okUlWsz(),uk=okUlKlucze();   // 12 = równe rzędy przy 2, 3, 4 i 6 kolumnach
-    return (ul.length?'<div class="okfav"><div class="oksec">❤️ <b>Twoje ulubione w promocji</b><span class="okse">– gry z Twoich Ulubionych</span></div>'+okSiatka(ul.slice(0,N))+(ul.length>N?'<button type="button" class="okmore" data-okm="u">Pokaż wszystkie ulubione w promocji ('+ul.length+') ▸</button>':'')+'</div>':
-        uk&&uk.length?'<p class="okfavi">❤️ Żadna gra z Twoich Ulubionych nie jest teraz w promocji. Gdy będzie – dostaniesz powiadomienie 🔔</p>':
-        okGosc()?'<p class="okfavi"><button type="button" data-act="zaloguj">Zaloguj się</button> – pokażemy tu Twoje ulubione gry w promocji i damy znać 🔔, gdy stanieją.</p>':'')+
+    return (ul.length?'<div class="okfav"><div class="oksec">'+oki("heart")+'<b>Twoje ulubione w promocji</b><span class="okse">– gry z Twoich Ulubionych</span></div>'+okSiatka(ul.slice(0,N))+(ul.length>N?'<button type="button" class="okmore" data-okm="u">Pokaż wszystkie ulubione w promocji ('+ul.length+') ▸</button>':'')+'</div>':
+        uk&&uk.length?'<p class="okfavi">'+oki("heart")+' Żadna gra z Twoich Ulubionych nie jest teraz w promocji. Gdy będzie – dostaniesz powiadomienie '+oki("bell")+'</p>':
+        okGosc()?'<p class="okfavi"><button type="button" data-act="zaloguj">Zaloguj się</button> – pokażemy tu Twoje ulubione gry w promocji i damy znać '+oki("bell")+', gdy stanieją.</p>':'')+
       (p.length?'<div class="oksec"><i class="okfl" aria-hidden="true"></i><b>Po polsku</b><span class="okse">– mamy spolszczenie albo polską wersję</span></div>'+okSiatka(p.slice(0,N))+(p.length>N?'<button type="button" class="okmore" data-okm="p">Pokaż wszystkie po polsku ('+p.length+') ▸</button>':''):'<p class="oksub">Teraz żadna gra z naszego katalogu nie ma dużej promocji.</p>')+
-      (h.length?'<div class="oksec">⭐ <b>Hity</b><span class="okse">– największe przeceny</span></div>'+okSiatka(h.slice(0,N))+(h.length>N?'<button type="button" class="okmore" data-okm="h">Pokaż wszystkie hity ('+h.length+') ▸</button>':''):'')}
+      (h.length?'<div class="oksec">'+oki("star")+'<b>Hity</b><span class="okse">– największe przeceny</span></div>'+okSiatka(h.slice(0,N))+(h.length>N?'<button type="button" class="okmore" data-okm="h">Pokaż wszystkie hity ('+h.length+') ▸</button>':''):'')}
   var ile=OKO.n||24;return '<div class="oksec"><b>'+a.length+'</b> '+(a.length===1?"promocja":a.length%10>=2&&a.length%10<=4&&(a.length%100<10||a.length%100>=20)?"promocje":"promocji")+'</div>'+okSiatka(a.slice(0,ile))+(a.length>ile?'<button type="button" class="okmore" data-okm="n">Pokaż więcej ('+(a.length-ile)+') ▾</button>':'')}
 function okHtml(){var sk=[];okWsz().forEach(function(x){var k=okSkK(x.g.sklep);if(k&&sk.indexOf(k)<0)sk.push(k)});sk.sort(function(a,b){return Object.keys(OKSK).indexOf(a)-Object.keys(OKSK).indexOf(b)});
   var ch=function(v,t){return '<button type="button" class="okch'+(OKU.f===v?' on':'')+'" data-okf="'+v+'">'+t+'</button>'};
   var ulb=okUlWsz().length||OKU.f==="ul";
   if(OKP)return '<div class="oklay"><aside class="okside" aria-label="Filtry">'+
-      '<label class="okq"><span aria-hidden="true">🔍</span><input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label>'+
-      '<div class="okgr"><h4>Pokaż</h4><div class="okchs">'+ch("","Wszystkie promocje")+(ulb?ch("ul","❤️ Moje ulubione"):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit","⭐ Hity")+ch("hl","📉 Najniżej w historii")+'</div></div>'+
-      (function(){var m=okMam();if(!m)return "";var n=okWsz().filter(function(x){return okJaMam(x,m)}).length;return '<div class="okgr"><h4>Moje gry</h4><div class="okchs"><button type="button" class="okch okcbx okmam'+(OKU.mam?' on':'')+'" data-okmam="1" role="checkbox" aria-checked="'+!!OKU.mam+'" title="Chowa promocje na gry, które masz już na koncie Steam ('+m.ile+' gier)"><i class="okcb" aria-hidden="true"></i>🙈 Ukryj moje gry<small>'+n+'</small></button></div></div>'})()+
+      '<label class="okq">'+oki("search")+'<input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label>'+
+      '<div class="okgr"><h4>Pokaż</h4><div class="okchs">'+ch("","Wszystkie promocje")+(ulb?ch("ul",oki("heart")+"Moje ulubione"):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit",oki("star")+"Hity")+ch("hl",oki("down")+"Najniżej w historii")+'</div></div>'+
+      (function(){var m=okMam();if(!m)return "";var n=okWsz().filter(function(x){return okJaMam(x,m)}).length;return '<div class="okgr"><h4>Moje gry</h4><div class="okchs"><button type="button" class="okch okcbx okmam'+(OKU.mam?' on':'')+'" data-okmam="1" role="checkbox" aria-checked="'+!!OKU.mam+'" title="Chowa promocje na gry, które masz już na koncie Steam ('+m.ile+' gier)"><i class="okcb" aria-hidden="true"></i>'+oki("eyeoff")+'Ukryj moje gry<small>'+n+'</small></button></div></div>'})()+
       '<div class="okgr"><h4>Język polski</h4><div class="okchs">'+["d","n","s"].map(function(k){var n=okWsz().filter(function(x){return okJzK(x)===k}).length;return '<button type="button" class="okch okcbx okjch'+(OKU.j.indexOf(k)>=0?' on':'')+'" data-okj="'+k+'" role="checkbox" aria-checked="'+(OKU.j.indexOf(k)>=0)+'" title="'+esc(OKJZ[k][1])+'"><i class="okcb" aria-hidden="true"></i><span class="okjz '+k+'">'+OKJZ[k][0]+'</span><small>'+n+'</small></button>'}).join("")+'</div></div>'+
       '<div class="okgr"><h4>Sklepy</h4><div class="okchs">'+sk.map(function(k){var n=okWsz().filter(function(x){return okSkK(x.g.sklep)===k}).length;return '<button type="button" class="okch okcbx oksk'+(okSkOn(k)?' on':'')+'" data-oks="'+k+'" role="checkbox" aria-checked="'+okSkOn(k)+'"><i class="okcb" aria-hidden="true"></i>'+okSkIk(k)+esc(OKSK[k][0])+'<small>'+n+'</small></button>'}).join("")+'</div></div>'+
       '</aside>'+
-    '<div class="okmain"><div class="okbar okbar2"><div class="okliv" id="okods">'+okOds()+'</div><div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["nw","🆕 Najnowsze"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
-      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+okZsHtml()+
+    '<div class="okmain"><div class="okbar okbar2"><div class="okliv" id="okods">'+okOds()+'</div><div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["nw","Najnowsze"],["hot","Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
+      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">'+oki("grid")+'</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">'+oki("list")+'</button></span></div></div>'+okZsHtml()+
     '<div id="okwyn">'+okWynHtml()+'</div>'+
     '</div></div>';
-  return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul","❤️ Moje ulubione"):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit","⭐ Hity")+ch("free","🎁 Za darmo")+ch("hl","📉 Najniżej w historii")+'</div>'+
-      '<label class="okq"><span aria-hidden="true">🔍</span><input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry w okazjach…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label></div>'+
+  return '<div class="okbar"><div class="okchs">'+ch("","Wszystkie")+(ulb?ch("ul",oki("heart")+"Moje ulubione"):"")+ch("pl",'<i class="okfl" aria-hidden="true"></i>Po polsku')+ch("hit",oki("star")+"Hity")+ch("free",oki("gift")+"Za darmo")+ch("hl",oki("down")+"Najniżej w historii")+'</div>'+
+      '<label class="okq">'+oki("search")+'<input id="okq" type="search" autocomplete="off" placeholder="Szukaj gry w okazjach…" aria-label="Szukaj gry w okazjach" value="'+esc(OKQ)+'"></label></div>'+
     '<div class="okbar"><div class="okchs">'+sk.map(function(k){return '<button type="button" class="okch oksk'+(okSkOn(k)?' on':'')+'" data-oks="'+k+'">'+okSkIk(k)+esc(OKSK[k][0])+'</button>'}).join("")+'</div>'+
-      '<div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["nw","🆕 Najnowsze"],["hot","🔥 Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
-      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">▦</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">☰</button></span></div></div>'+
+      '<div class="okbr"><select id="okso" class="oksel" aria-label="Sortowanie">'+[["pop","Polecane"],["nw","Najnowsze"],["hot","Najgorętsze"],["cut","Największa zniżka"],["cena","Najtańsze"],["kon","Kończą się wkrótce"]].map(function(o){return '<option value="'+o[0]+'"'+(OKU.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'+
+      '<span class="okvt"><button type="button" class="'+(OKU.v!=="l"?'on':'')+'" data-okv="k" title="Kafelki" aria-label="Kafelki">'+oki("grid")+'</button><button type="button" class="'+(OKU.v==="l"?'on':'')+'" data-okv="l" title="Lista" aria-label="Lista">'+oki("list")+'</button></span></div></div>'+
     '<div class="okliv" id="okods">'+okOds()+'</div>'+okZsHtml()+
     '<div id="okwyn">'+okWynHtml()+'</div>'}
 function okRys(){var b=$("okz");if(!b)return;if(OKCEL&&OKD&&!OKD.blad&&(OKDF||okWsz().some(function(x){return x.g.id===OKCEL}))&&okCel())return;var q=$("okq"),fo=q&&document.activeElement===q;put(b,okHtml());okTabsRys();if(fo){var q2=$("okq");if(q2){q2.focus();try{q2.setSelectionRange(q2.value.length,q2.value.length)}catch(e){}}}}
@@ -1488,8 +1489,8 @@ function okCel(){var id=OKCEL,x=okWsz().filter(function(y){return y.g.id===id})[
 function okWyn(){var w=$("okwyn");if(w)put(w,okWynHtml())}
 function okTabs(){var n=okWsz().length;
   var nd=okDarmoLista().length;
-  return (OKP?[]:[["d","🎁","Za darmo",nd?'<small>'+nd+'</small>':'']]).concat([["o","🏷️",OKP?"Promocje":"W promocji",n?'<small>'+n+'</small>':''],["c","💬","Czat",OKCN?'<small class="nw">'+(OKCN>99?"99+":OKCN)+'</small>':'<i class="oklv" aria-hidden="true"></i>'],].concat(OKP?[]:[["w","📝","Wpisy",""]])).map(function(t){
-    return '<button type="button" role="tab" class="oktb'+(OKU.tab===t[0]?' on':'')+'" aria-selected="'+(OKU.tab===t[0])+'" data-okt="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+t[3]+'</button>'}).join("")}
+  return (OKP?[]:[["d","gift","Za darmo",nd?'<small>'+nd+'</small>':'']]).concat([["o","tag",OKP?"Promocje":"W promocji",n?'<small>'+n+'</small>':''],["c","chat","Czat",OKCN?'<small class="nw">'+(OKCN>99?"99+":OKCN)+'</small>':'<i class="oklv" aria-hidden="true"></i>'],].concat(OKP?[]:[["w","edit","Wpisy",""]])).map(function(t){
+    return '<button type="button" role="tab" class="oktb'+(OKU.tab===t[0]?' on':'')+'" aria-selected="'+(OKU.tab===t[0])+'" data-okt="'+t[0]+'">'+oki(t[1])+t[2]+t[3]+'</button>'}).join("")}
 function okTabsRys(){var t=$("okt");if(t)put(t,okTabs())}
 function okSzkielet(){if(S.okd){OKU.tab=S.okd===1?"d":S.okd;S.okd=0}
   if(OKP){if(OKU.tab==="d"||OKU.tab==="w")OKU.tab="o";if(OKU.tab==="c"&&window.innerWidth>=1350)OKU.tab="o";   // (16.12) /okazje/: „Za darmo” zawsze na górze, czat z boku na szerokim ekranie
@@ -1508,7 +1509,7 @@ function okMsg(x){var u=me(),moje=u&&x.user_id===u.id;
     (x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)+' · '+esc(ago(x.created_at))+'</small>'+esc(x.tresc)+'</div>'+
     (moje||isMod()?'<button type="button" class="okx" data-okx="'+(+x.id)+'" title="Usuń wiadomość" aria-label="Usuń wiadomość">✕</button>':'')+'</div>'}
 function okCzatHtml(){var u=me(),l=OKC||[];
-  return '<h3>💬 Czat okazji <span class="oklive"><i></i>na żywo</span></h3>'+
+  return '<h3>'+oki("chat")+' Czat okazji <span class="oklive"><i></i>na żywo</span></h3>'+
     '<div class="okml" id="okml">'+(OKC?(l.length?l.map(okMsg).join(""):'<p class="oksub okpusty">Tu jeszcze cisza. Znalazłeś dobrą promocję? Napisz pierwszy!</p>'):'<div class="twsk" style="height:60px"></div>')+'</div>'+
     (u?'<form class="okin" id="okcf" autocomplete="off"><input id="okci" maxlength="300" placeholder="Napisz na czacie okazji…" aria-label="Wiadomość na czacie okazji"><button type="submit">Wyślij</button></form>':
        '<button type="button" class="okzal" data-act="zaloguj">Zaloguj się, żeby pisać na czacie</button>')}

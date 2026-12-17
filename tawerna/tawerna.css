@@ -1003,3 +1003,13 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okseck{margin-top:22px}
 .okch small[data-okzn]:empty{display:none}
 @media (max-width:700px){.okzp{width:36px;min-height:36px}.okzp .oki{width:18px;height:18px}}
+
+/* (17.12) Wyczyść filtry – przy liczbie promocji, widać tylko przy włączonych filtrach */
+.oki-reset{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%2012a9%209%200%201%200%209-9%209.75%209.75%200%200%200-6.74%202.74L3%208%22/%3E%3Cpath%20d=%22M3%203v5h5%22/%3E%3C/svg%3E')}
+.oksec .okrst{margin-left:auto}
+.okrst{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--accent) 60%,var(--line));color:var(--text);font:inherit;font-size:14px;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+.okrst .oki{width:16px;height:16px;margin:0;color:var(--accent)}
+.okrst small{font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#1a0d0d;display:inline-flex;align-items:center;justify-content:center}
+.okrst:hover,.okrst:focus-visible{transform:translateY(-1px);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg));box-shadow:0 3px 12px rgba(0,0,0,.3);outline:none}
+p.okpusto .okrst{margin-top:4px}
+@media (max-width:700px){.okrst{font-size:13px;padding:5px 11px}}

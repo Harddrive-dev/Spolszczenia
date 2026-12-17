@@ -948,3 +948,6 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .oknw.pd{background:#ffb02e;color:#1d1405}
 .okl .oknw{left:5px;bottom:auto;top:5px;font-size:10px;padding:1px 5px}
 @media (max-width:700px){.oknw{left:auto;right:6px;bottom:auto;top:6px;font-size:10.5px;padding:2px 6px}.oknwd{display:none}.okl .oknw{right:auto;left:4px;top:4px;font-size:9.5px}}
+/* (17.12) Okazje – flaga Polski rysowana CSS-em (Windows zamiast emoji 🇵🇱 pokazuje litery „PL”) */
+.okfl{display:inline-block;width:20px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:linear-gradient(#fff 0 50%,#dc143c 50% 100%);box-shadow:0 0 0 1px rgba(0,0,0,.35);flex:none}
+.oksec .okfl{width:22px;height:14px;vertical-align:-2px}

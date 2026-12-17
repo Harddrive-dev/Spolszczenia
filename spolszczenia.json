@@ -29490,6 +29490,39 @@
     ]
   },
   {
+    "game": "METRO Last Light Redux",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/metro-last-light-redux",
+    "genre": "Akcja",
+    "dodano": "2026-12-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/metro-last-light-redux-f200c74e.webp",
+    "opis": "Akcja gry toczy się w 2034 roku, głęboko pod ruinami postapokaliptycznej Moskwy, w tunelach Metra. Główny bohater, Artem, walczy o przetrwanie wśród mutantów oraz skłóconych frakcji mieszkańców metra. Gra studia 4A Games ukazała się w 2014 roku.",
+    "steam": 287390,
+    "upd": "2026-12-17"
+  },
+  {
+    "game": "Cleared Hot",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=cleared-hot",
+    "genre": "Akcja",
+    "dodano": "2026-12-17",
+    "img": "https://cdn.grypopolsku.pl/okladki/cleared-hot-428d0cca.webp",
+    "opis": "Cleared Hot to strzelanka z widokiem z góry, w której sterujemy helikopterem bojowym. Gracz prowadzi swój oddział po polu walki, transportuje żołnierzy, podnosi pojazdy i wrogów za pomocą liny i magnesu oraz niszczy przeciwników. Gra oferuje kampanię dla jednego gracza, osiem helikopterów oraz misje dzienne i nocne w pustynnych, dżunglowych i arktycznych biomach.",
+    "steam": 1710820,
+    "instrPaczka": 1,
+    "upd": "2026-12-17"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29548,38 +29581,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-17"
     }
-  },
-  {
-    "game": "METRO Last Light Redux",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/metro-last-light-redux",
-    "genre": "Akcja",
-    "dodano": "2026-12-17",
-    "img": "https://cdn.grypopolsku.pl/okladki/metro-last-light-redux-f200c74e.webp",
-    "opis": "Akcja gry toczy się w 2034 roku, głęboko pod ruinami postapokaliptycznej Moskwy, w tunelach Metra. Główny bohater, Artem, walczy o przetrwanie wśród mutantów oraz skłóconych frakcji mieszkańców metra. Gra studia 4A Games ukazała się w 2014 roku.",
-    "steam": 287390,
-    "upd": "2026-12-17"
-  },
-  {
-    "game": "Cleared Hot",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=cleared-hot",
-    "genre": "Akcja",
-    "dodano": "2026-12-17",
-    "img": "https://cdn.grypopolsku.pl/okladki/cleared-hot-428d0cca.webp",
-    "opis": "Cleared Hot to strzelanka z widokiem z góry, w której sterujemy helikopterem bojowym. Gracz prowadzi swój oddział po polu walki, transportuje żołnierzy, podnosi pojazdy i wrogów za pomocą liny i magnesu oraz niszczy przeciwników. Gra oferuje kampanię dla jednego gracza, osiem helikopterów oraz misje dzienne i nocne w pustynnych, dżunglowych i arktycznych biomach.",
-    "steam": 1710820,
-    "instrPaczka": 1,
-    "upd": "2026-12-17"
   }
 ]

@@ -888,3 +888,7 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okski.steam svg{width:100%;height:100%}
 .okski.gog svg{width:100%;height:100%}
 .okkm .okski{width:22px;height:22px}
+/* (17.12) Okazje – mniejsze odstępy nad i pod „Za darmo teraz” (prośba właściciela) */
+.okp .okfree{margin-top:4px;margin-bottom:0}
+.okp .okfree>.okfh{margin-top:4px}
+.okp .okt{margin-top:10px}

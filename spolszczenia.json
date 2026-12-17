@@ -29436,6 +29436,29 @@
     }
   },
   {
+    "game": "Watchmen The End Is Nigh Part 1",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Druped",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=watchmen-the-end-is-nigh-part-1",
+    "genre": "Bijatyka",
+    "dodano": "2026-12-17",
+    "opis": "Watchmen The End Is Nigh Part 1 to epizodyczna gra akcji z widokiem zza pleców, wydana w marcu 2009 roku. Jest prequelem komiksu Alana Moore'a i filmu Zacka Snydera Strażnicy. Fabuła pokazuje Rorschacha i Nite Owla II podczas ich wcześniejszej współpracy, przed wydarzeniami z głównej historii Watchmen. Grę wyprodukowało Deadline Games, a wydawcą był Warner Bros. Interactive Entertainment.",
+    "steam": 21010,
+    "upd": "2026-12-17",
+    "tworcy": [
+      "Druped"
+    ],
+    "img": "https://cdn.grypopolsku.pl/okladki/watchmen-the-end-is-nigh-part-1-61683a6b.webp",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29461,21 +29484,38 @@
     ]
   },
   {
-    "game": "Watchmen The End Is Nigh Part 1",
+    "game": "Kult: Heretic Kingdoms",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Beta",
     "prog": 100,
-    "ver": "1.0",
-    "author": "Druped",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=watchmen-the-end-is-nigh-part-1",
-    "genre": "Bijatyka",
+    "ver": "1.0 RC4 (GOG 1.5)",
+    "author": "Na100procent",
+    "link": "https://cdn.grypopolsku.pl/spolszczenia/tworcy/na100procent/kult-heretic-kingdoms/Kult_PL_1.0_GOG.rar",
+    "genre": "RPG",
     "dodano": "2026-12-17",
-    "opis": "Watchmen The End Is Nigh Part 1 to epizodyczna gra akcji z widokiem zza pleców, wydana w marcu 2009 roku. Jest prequelem komiksu Alana Moore'a i filmu Zacka Snydera Strażnicy. Fabuła pokazuje Rorschacha i Nite Owla II podczas ich wcześniejszej współpracy, przed wydarzeniami z głównej historii Watchmen. Grę wyprodukowało Deadline Games, a wydawcą był Warner Bros. Interactive Entertainment.",
-    "steam": 21010,
+    "img": "https://cdn.grypopolsku.pl/okladki/kult-heretic-kingdoms-02bc02e2.webp",
+    "opis": "W świecie, w którym Bóg nie żyje, a wiara jest herezją, młoda inkwizytorka ma zniszczyć niebezpieczną relikwię. Trop prowadzi ją do dwóch tajnych stowarzyszeń. Magowie walczą o władzę, a wyznawcy dawnego kultu próbują wskrzesić martwego boga. To ty zdecydujesz, komu zaufać i czy dochować wierności Inkwizycji.\n\nNa GOG grę znajdziesz pod tytułem Heretic Kingdoms: The Inquisition.",
+    "steam": 277650,
     "upd": "2026-12-17",
+    "linki": [
+      {
+        "t": "🔗 Moje spolszczenia",
+        "u": "https://grypopolsku.pl/tworca/na100procent/"
+      },
+      {
+        "t": "💬 Zgłoś problem w Tawernie",
+        "u": "https://grypopolsku.pl/tawerna/"
+      }
+    ],
+    "instrPaczka": 1,
+    "instr": "**Spolszczenie 1.0 RC4 do wersji GOG 1.5**\nPrzygotowałem polskie menu, teksty dialogów i narracji, komunikaty, podpisy na mapie oraz opisy zadań i przedmiotów. Głosy pozostają po angielsku. Numer 1.0 w nazwie archiwum oznacza wersję instalatora.\n\n**Instalacja**\n1. Zamknij grę i rozpakuj archiwum **Kult_PL_1.0_GOG.rar**.\n2. Uruchom **Kult_PL_1.0_GOG.exe** i kliknij „Dalej”.\n3. Sprawdź folder gry. Jeśli instalator go nie znalazł, kliknij „Przeglądaj…” i wskaż **kult.exe**.\n4. Wybierz „Zainstaluj / napraw”.\n\n**Jak uruchomić grę po polsku?**\nOtwórz **Kult_Starter.exe** w folderze gry. W starterze ustawisz rozdzielczość, skalę interfejsu i widok kamery.\n\n**Naprawa i usuwanie**\nPonownie uruchom instalator. Wybierz „Zainstaluj / napraw”, aby naprawić instalację, lub „Odinstaluj”, aby przywrócić poprzednie pliki.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Kult: Heretic Kingdoms. W zgłoszeniu podaj „Na100procent · 1.0 RC4 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
     "tworcy": [
-      "Druped"
-    ]
+      "Na100procent"
+    ],
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-17"
+    }
   }
 ]

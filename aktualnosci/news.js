@@ -542,7 +542,7 @@ document.addEventListener("paste",function(e){var t=e.target;if(!t||!t.closest||
   if(!pl.length)return;e.preventDefault();var k=t.id==="cbody"?"c":+String(t.id).replace(/^rb/,"");if(!k&&k!=="c")return;
   cDodaj(k,pl.map(function(f,i){return new File([f],"zrzut-"+(i+1)+"."+((f.type.split("/")[1])||"png"),{type:f.type})}))});
 function initPost(){
-  KEY=document.body.getAttribute("data-key")||"";
+  KEY=document.body.getAttribute("data-tw")||document.body.getAttribute("data-key")||"";   // (17.12) rozmowy = klucz gry w Tawernie (data-tw, gdy id gry ≠ adres strony – np. GTA 1 DRE)
   if(!sb){$("clist").innerHTML='<p class="msg">Rozmowy są chwilowo niedostępne.</p>';return}
   renderForm();loadComments();
   document.addEventListener("click",async function(ev){

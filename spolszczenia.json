@@ -18767,11 +18767,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
+    "ver": "1.8",
     "author": "DykuGierkuje",
     "link": "https://dykugierkuje.pl/spolszczenie/incursion-red-river",
     "dodano": "2026-09-06",
-    "upd": "2026-12-02",
+    "upd": "2026-12-17",
     "img": "https://cdn.grypopolsku.pl/okladki/incursion-red-river-27953a15.webp",
     "steam": 2116120,
     "zmiana": {
@@ -29458,6 +29458,24 @@
     "tworcy": [
       "Misstgun",
       "Vetix"
+    ]
+  },
+  {
+    "game": "Watchmen The End Is Nigh Part 1",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Druped",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=watchmen-the-end-is-nigh-part-1",
+    "genre": "Bijatyka",
+    "dodano": "2026-12-17",
+    "opis": "Watchmen The End Is Nigh Part 1 to epizodyczna gra akcji z widokiem zza pleców, wydana w marcu 2009 roku. Jest prequelem komiksu Alana Moore'a i filmu Zacka Snydera Strażnicy. Fabuła pokazuje Rorschacha i Nite Owla II podczas ich wcześniejszej współpracy, przed wydarzeniami z głównej historii Watchmen. Grę wyprodukowało Deadline Games, a wydawcą był Warner Bros. Interactive Entertainment.",
+    "steam": 21010,
+    "upd": "2026-12-17",
+    "tworcy": [
+      "Druped"
     ]
   }
 ]

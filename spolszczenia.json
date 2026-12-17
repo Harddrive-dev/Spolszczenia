@@ -28853,7 +28853,7 @@
     "game": "Dino Crisis",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "prog": 0,
+    "prog": 100,
     "ver": "0.9.0 BETA 1",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/2026/11/21/dino-crisis-ps1-spolszczenie-polska-wersja-beta/",
@@ -28863,17 +28863,17 @@
     "img": "https://cdn.grypopolsku.pl/okladki/dino-crisis-e43f8ff8.webp",
     "opis": "Dino Crisis to kultowa gra z gatunku survival horror, stworzona i wydana przez japońską firmę Capcom w lipcu 1999 roku na konsolę PlayStation (a później przeniesiona na PC, Segę Dreamcast oraz cyfrowo m.in. na PS4, PS5 i GOG). Za produkcję odpowiadał Shinji Mikami — twórca serii Resident Evil — dzięki czemu gra szybko zyskała miano „Resident Evil z dinozaurami”, choć w rzeczywistości wyróżniała się pełnym trójwymiarowym środowiskiem w czasie rzeczywistym, szybszą akcją oraz znacznie bardziej agresywnymi przeciwnikami.",
     "steam": 4249130,
-    "upd": "2026-12-13",
+    "upd": "2026-12-17",
     "tworcy": [
       "Cuba z RetroFajne"
     ],
-    "status": "Testy",
+    "status": "Gotowe",
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-13"
+      "dzien": "2026-12-17"
     },
     "yt": "https://www.youtube.com/watch?v=9gOVUOZDlz8",
-    "ukonczono": "2026-12-13"
+    "ukonczono": "2026-12-17"
   },
   {
     "game": "The Lamplighters League",
@@ -28895,8 +28895,8 @@
     "game": "Alundra",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "0.9 BETA",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/spolszczenia/playstation-1/alundra/",
@@ -28904,14 +28904,19 @@
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/alundra-c048f563.webp",
     "opis": "Alundra (wydana w Europie jako The Adventures of Alundra) to kultowa dwuwymiarowa gra z gatunku action RPG, stworzona przez japońskie studio Matrix Software i wydana w 1997 roku na konsolę PlayStation (przez Sony w Japonii i Europie oraz przez Working Designs w Ameryce Północnej). Za projektem stali byli twórcy klasycznego Landstalkera ze studia Climax Entertainment, dzięki czemu gra szybko zyskała status jednego z najlepszych klonów serii The Legend of Zelda w historii — wyróżniając się jednak znacznie mroczniejszą, dojrzałą fabułą i wyjątkowo wymagającymi łamigłówkami.",
-    "upd": "2026-12-13"
+    "upd": "2026-12-17",
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Broken Sword 2",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "0.2 BETA",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/spolszczenia/playstation-1/broken-sword-2/",
@@ -28919,14 +28924,19 @@
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/broken-sword-2-850d6e84.webp",
     "opis": "Broken Sword II: The Smoking Mirror (w Polsce wydana jako Broken Sword II: W cieniu templariuszy – Zwierciadło dymów lub po prostu Broken Sword II: Zwierciadło dymów) to klasyczna dwuwymiarowa gra przygodowa typu point-and-click, stworzona przez brytyjskie studio Revolution Software pod kierownictwem Charlesa Cecila i wydana pierwotnie w październiku 1997 roku na komputery PC (Windows) oraz konsolę PlayStation. Produkcja stanowi bezpośrednią kontynuację przebojowego Broken Sword: The Shadow of the Templars (1996) i była czwartą oraz ostatnią grą studia zbudowaną na autorskim silniku Virtual Theatre.",
-    "upd": "2026-12-13"
+    "upd": "2026-12-17",
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Medal of Honor",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "0.7.3 BETA",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/spolszczenia/playstation-1/medal-of-honor/",
@@ -28934,7 +28944,12 @@
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/medal-of-honor-dc15c0dc.webp",
     "opis": "Medal of Honor to przełomowa pierwszoosobowa strzelanka (FPS) osadzona w realiach II wojny światowej, stworzona przez studio DreamWorks Interactive i wydana przez Electronic Arts pod koniec 1999 roku wyłącznie na pierwszą konsolę Sony PlayStation (PSX). Pomysłodawcą i producentem gry był słynny reżyser Steven Spielberg, który zainspirowany pracami nad filmem Szeregowiec Ryan postanowił stworzyć interaktywną, realistyczną opowieść wojenną na konsole. Produkcja zapoczątkowała jedną z najważniejszych serii FPS w historii i udowodniła, że gatunek ten może doskonale funkcjonować na kontrolerze konsolowym.",
-    "upd": "2026-12-13"
+    "upd": "2026-12-17",
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Sniper Elite 3",
@@ -29007,8 +29022,8 @@
     "game": "Resident Evil 3: Nemesis",
     "platform": "Sony PSX",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "0.9.2 BETA",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/spolszczenia/playstation-1/resident-evil-3-nemesis/",
@@ -29016,16 +29031,21 @@
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-3-nemesis-dreamcast-b063a097.webp",
     "opis": "Resident Evil 3: Nemesis (w Japonii wydana jako Biohazard 3: Last Escape) to trzecia główna odsłona kultowej serii survival horror, stworzona i wydana przez firmę Capcom we wrześniu 1999 roku na konsolę Sony PlayStation (PSX), a następnie przeniesiona na komputery PC, Segę Dreamcast oraz Nintendo GameCube. Pierwotnie gra była projektowana jako poboczna odsłona cyklu (spin-off), podczas gdy główny zespół pracował nad Resident Evil Code: Veronica, jednak w trakcie produkcji Capcom awansował ją do pełnoprawnej trzeciej części numerowanej.",
-    "upd": "2026-12-13",
+    "upd": "2026-12-17",
     "id": "resident-evil-3-nemesis-psx",
-    "osobna": true
+    "osobna": true,
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Resident Evil 3: Nemesis",
     "platform": "Dreamcast",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "0.9 BETA",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/spolszczenia/sega-dreamcast/resident-evil-3-nemesis/",
@@ -29033,9 +29053,14 @@
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-3-nemesis-dreamcast-b063a097.webp",
     "opis": "Resident Evil 3: Nemesis (w Japonii wydana jako Biohazard 3: Last Escape) to trzecia główna odsłona kultowej serii survival horror, stworzona i wydana przez firmę Capcom we wrześniu 1999 roku na konsolę Sony PlayStation (PSX), a następnie przeniesiona na komputery PC, Segę Dreamcast oraz Nintendo GameCube. Pierwotnie gra była projektowana jako poboczna odsłona cyklu (spin-off), podczas gdy główny zespół pracował nad Resident Evil Code: Veronica, jednak w trakcie produkcji Capcom awansował ją do pełnoprawnej trzeciej części numerowanej.",
-    "upd": "2026-12-13",
+    "upd": "2026-12-17",
     "id": "resident-evil-3-nemesis-dreamcast",
-    "osobna": true
+    "osobna": true,
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Sniper Elite V2",
@@ -29109,8 +29134,8 @@
     "game": "Resident Evil 2",
     "platform": "Nintendo 64",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "1.3.2 BETA",
     "author": "Cuba z RetroFajne",
     "link": "https://retrofajne.pl/2026/11/14/resident-evil-2-na-nintendo-64-polskie-napisy-retrofajne-pl-1-3-2-beta/",
@@ -29118,9 +29143,14 @@
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-2-n64-b526813b.webp",
     "opis": "Resident Evil 2 w wersji na konsolę Nintendo 64 (w Japonii wydane jako Biohazard 2) to jeden z najbardziej imponujących technicznie portów w historii gier wideo. Przeniesieniem przebojowego survival horroru firmy Capcom z dwóch płyt CD-ROM (około 1,2 GB danych) na pojedynczy kartridż N64 o pojemności zaledwie 64 MB (512 megabitów) zajęło się amerykańskie studio Angel Studios (późniejsze Rockstar San Diego), wydając grę pod koniec 1999 roku (w Europie i Japonii na początku 2000 roku). Mimo drastycznych ograniczeń nośnika produkcja zachowała całą zawartość oryginału z PlayStation, a dodatkowo wzbogaciła ją o unikalne usprawnienia techniczne i ekskluzywne funkcje.",
-    "upd": "2026-12-13",
+    "upd": "2026-12-17",
     "id": "resident-evil-2-n64",
-    "osobna": true
+    "osobna": true,
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Dink Smallwood (GNU FreeDink)",
@@ -29259,8 +29289,8 @@
     "game": "The Pandora Directive",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 0,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "0.9.0",
     "author": "marko22",
     "link": "https://marko22.pl/pandora",
@@ -29268,7 +29298,12 @@
     "dodano": "2026-12-14",
     "img": "https://cdn.grypopolsku.pl/okladki/the-pandora-directive-131df8b5.webp",
     "opis": "The Pandora Directive to czwarta część serii przygodowych gier graficznych o Texie Murphym, wydanych przez Access Software. Gra została wydana na Steamie w 2014 roku z obsługą systemów Windows, macOS i Linux.",
-    "upd": "2026-12-14"
+    "upd": "2026-12-17",
+    "ukonczono": "2026-12-17",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-17"
+    }
   },
   {
     "game": "Ashes of the Singularity: Escalation",

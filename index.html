@@ -217,6 +217,11 @@ textarea{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--lin
 .hql .hqn{padding:14px 12px;color:var(--muted);font-size:14px;text-align:center}.hql .hqn b{color:var(--text)}.hql .hqn button{margin-top:8px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}.hql .hqn button:hover{background:var(--accent);color:#1f1513}
 @media(max-width:600px){.hero{padding:12px 14px}.hero h2{font-size:21px}.hero p{font-size:14px}.hero .hb{padding:0 14px}.hero .hs{position:relative}.hero .hsw{position:static}}
 .featrow .feat{margin-bottom:0}
+/* (17.12) szkielet „Gry tygodnia” i panelu głosowania przy pierwszej wizycie – ta sama wielkość co gotowe (bez skoku) */
+.skb{display:inline-block;background:var(--line);color:transparent!important;border-radius:6px;border-color:transparent!important;animation:skpl 1.4s ease-in-out infinite}
+.fsk .fcover{animation:skpl 1.4s ease-in-out infinite}.fsk .fbtn.skb{pointer-events:none;background:var(--line)!important;box-shadow:none!important}a.votebtn{text-decoration:none}.vrow.vsk .vt{flex:1}.vrow.vsk .vt b{width:65%}
+@keyframes skpl{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.skb,.fsk .fcover{animation:none}}
+html.hwait #stats,html.hwait #fbar,html.hwait #cline,html.hwait #out,html.hwait #pager,html.hwait section.info{visibility:hidden}
 .featrow.two .feat{padding:18px;gap:18px}
 .featrow.two .fcover{flex:0 0 140px;width:140px;height:196px;font-size:52px}
 .featrow.two .ftitle{font-size:clamp(22px,2.4vw,30px)}
@@ -1505,7 +1510,9 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}})}catch(x){}});
   try{if(location.hash&&location.hash!=="#/")return;var sn=JSON.parse(localStorage.getItem("home.snap")||"null"),tok=false;
     for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
-    if(!sn||sn.v!==1||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5)return;
+    // (17.12) brak migawki (pierwsza wizyta): katalog pod „Nowościami” niewidoczny (miejsce zostaje), aż strona główna narysuje się z danymi –
+    // inaczej katalog stał wyżej i zjeżdżał w dół, gdy pojawiały się „Nowości” (renderHome zdejmuje klasę; na wszelki wypadek po 10 s)
+    if(!sn||sn.v!==1||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5){var R=document.documentElement;R.classList.add("hwait");setTimeout(function(){R.classList.remove("hwait")},10000);return}
     HSNAP.forEach(function(id){var e=document.getElementById(id),x=sn.s[id];if(e&&x&&typeof x.h==="string"){e.innerHTML=x.h;e.style.display=x.d||"";if(typeof x.r==="string")e.__h=x.r}});
     var fr=document.getElementById("featrow"),hn=document.getElementById("heron"),ho=document.getElementById("home");if(fr&&sn.fr)fr.className=sn.fr;if(hn&&sn.hn)hn.textContent=sn.hn;
     if(ho&&sn.s.news)ho.style.display=typeof sn.ho==="string"?sn.ho:""; /* ramka z Nowościami i trzema ramkami jest w kodzie strony ukryta do pierwszego rysowania – bez tego znikały na 3 klatki */
@@ -1796,8 +1803,12 @@ function featMeta(f){var h="",au=authorsOf(f);
   if(hasLk(f))h+='<div class="flk"><span>Polski lektor:</span>'+lkHtml(f).replace(/^<span class="lkw">|<\/span>$/g,"")+'</div>';
   if(/^https?:\/\//i.test(f.dub||"")&&!(hasSp(f)&&isDubT(f.type)))h+='<p class="fmeta">Dubbing: <a href="'+esc(safe(f.dub))+'" target="_blank" rel="noopener">'+esc(f.dubAuthor||"fanowski")+'</a></p>';
   return h}
+function weekSk(el){el.classList.add("fsk");
+  el.innerHTML='<div class="fcover"></div><div class="fbody"><div class="fhead"><span class="fbadge">Gra tygodnia</span><span class="fwhen">'+esc(weekRange())+'</span></div><h2 class="ftitle"><span class="skb" style="width:70%">&nbsp;</span></h2><div class="fpills"><span class="pill skb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pill skb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pill skb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div><p class="fmeta"><span class="skb" style="width:40%">&nbsp;</span></p><div class="fbtns"><span class="fbtn skb">Zobacz spolszczenie</span></div></div>';
+  el.style.display=""}
 function renderHome(){
   function feat(el,f,badge,when){
+    el.classList.remove("fsk");
     if(!f){el.style.display="none";el.innerHTML="";return}
     var n=counts[keyOf(f)]||0,lt=esc((f.game||"?").charAt(0).toUpperCase());
     var cover=imgOk(f.img)?zPaskiem(f,'<img class="fcover fimg" alt="" data-l="'+lt+'" src="'+esc(f.img)+'">',"fpas"):'<div class="fcover">'+lt+'</div>';
@@ -1806,9 +1817,11 @@ function renderHome(){
   var fw=(winnerKey&&gameByKey(winnerKey))||items.filter(function(g){return g.tygodnia})[0],fm=items.filter(function(g){return g.miesiaca})[0];
   if(!weekReady){fw=null;fm=null}
   var MN=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"],now=new Date();
-  feat($("week"),fw,"Gra tygodnia",weekRange());
+  // (17.12) pierwsza wizyta (brak week.c): zanim przyjdzie zwycięzca tygodnia, „Gra tygodnia” stoi jako szkielet tej samej wielkości –
+  // wcześniej panel głosowania stał sam na całą szerokość (91 px), a po ~1 s robiły się dwie kolumny po ~300 px i cała strona zjeżdżała (strażnik na VPS: CLS 0,17)
+  var wsk=CM&&!weekReady;if(wsk)weekSk($("week"));else feat($("week"),fw,"Gra tygodnia",weekRange());
   renderLeader();
-  $("featrow").className="featrow"+(fw&&$("leader").style.display!=="none"?" two":"");
+  $("featrow").className="featrow"+((fw||wsk)&&$("leader").style.display!=="none"?" two":"");
   var nw=nwAll().slice(0,8);
   $("news").innerHTML=nw.length?'<h2 class="nwh">Nowości i aktualizacje<a class="mall" href="#/nowosci">Wszystkie →</a></h2><div class="ngrid">'+nw.map(nwCardFav).join("")+'</div>':"";
   if(typeof onNw!=="undefined"&&onNw)renderNwList();
@@ -1820,6 +1833,7 @@ function renderHome(){
   var WN=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
   renderSide();
   $("home").style.display=(nw.length||tp.length||wiesci.length||komRows().length||CM)?"":"none";
+  if(items.length)document.documentElement.classList.remove("hwait");
 }
 // „Katalog gier” i widok /#/lektor: czyszczą wyszukiwarkę i filtry, ustawiają widok (wszystkie / z lektorem)
 // „Katalog gier” zostaje na górze strony, a „Polski Lektor” przewija tak, żeby liczniki były na górze ekranu. Z podstron: /#katalog i /#/lektor.
@@ -2993,7 +3007,9 @@ function renderLeader(){var el=$("leader");if(!el)return;
   // Zanim przyjdą głosy, panel stoi już na swoim miejscu (z „Wczytywanie…”) – inaczej „Gra tygodnia” najpierw rysowała się szeroko
   // z dużą okładką, a po chwili kurczyła (okładka zmieniała wielkość przy odświeżaniu).
   if(!CM){el.style.display="none";el.innerHTML="";var fr0=$("featrow");if(fr0)fr0.className="featrow";return}
-  if(!leadReady){el.style.display="";el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3></div></div><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
+  if(!leadReady){el.style.display="";el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3><span class="cd">&nbsp;</span></div><a class="votebtn" href="#/glosowanie">Oddaj głos</a></div>'+
+      [0,1,2].map(function(i){return '<div class="vrow vsk"><span class="md">'+vMed(i)+'</span><span class="vt"><b class="skb">&nbsp;</b><span class="bar" style="width:0"></span></span><span class="vv">&nbsp;</span></div>'}).join("")+
+      '<div class="vfoot"><span class="vfi">'+VIK.puchar+'</span><span class="vft">Zwycięzca zostanie <b>Grą tygodnia '+esc(nextWeekRange())+'</b> i trafi na stronę główną.</span><a class="vfl" href="#/glosowanie">Pełny ranking →</a></div>';
     var fr1=$("featrow"),w1=$("week");if(fr1)fr1.className="featrow"+(w1&&w1.style.display!=="none"?" two":"");return}
   el.style.display="";
   el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3><span class="cd" id="lcd">'+VIK.czas+' koniec za <b id="cdv"></b></span></div><button class="votebtn" id="leadgo" type="button">Oddaj głos</button></div>'+

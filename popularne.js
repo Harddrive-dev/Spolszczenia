@@ -35,22 +35,35 @@
       return '<a href="/gra/'+x.gra+'/"><i>'+(i+1)+'</i><img loading="lazy" alt="" src="'+esc(x.img)+'"><span><b>'+esc(x.n)+'</b><small>'+(x.pob>0?"⬇ "+x.pob+" "+pobr(x.pob)+(o==="d1"?" dziś":" w 7 dni"):"👁 "+(x.wej||0)+" osób na stronie")+'</small></span></a>'}).join("")+'</div>'}
   // szkielet na pierwszą wizytę (bez pamięci) – miejsce zajęte od początku, żeby strona nie skakała, gdy dojdą dane
   function szkielet(){var h='<div class="poph"><h2>🔥 Popularne teraz</h2><small>najczęściej pobierane i oglądane</small><span class="popt" style="visibility:hidden"><button type="button" tabindex="-1">Dziś</button><button type="button" tabindex="-1">7 dni</button></span></div><div class="popr" aria-hidden="true">';for(var i=0;i<10;i++)h+='<span class="popc sz"><span class="pci"></span><b></b><small>&nbsp;</small></span>';return h+'</div>'}
-  function rysuj(el,d){var h=d?(el.dataset.pop==="c"?htmlC(d,el.dataset.bez||""):htmlA(d)):"";
+  // (17.12, prośba właściciela) zmiana listy z animacją: okładki płynnie przesuwają się na nowe miejsca, nowe gry wjeżdżają,
+  // zmieniony numer / liczba pobrań „podskakuje”. Tylko pasek na stronie głównej (data-pop="a"); pierwsze rysowanie z pamięci – bez animacji.
+  var RUCH=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&!!Element.prototype.animate;
+  function przed(el){var m={},r=el.querySelector(".popr");if(r)[].forEach.call(r.querySelectorAll("a.popc"),function(a){var k=a.getAttribute("href"),n=a.querySelector(".pcn"),f=a.querySelector(".pcf em");m[k]={r:a.getBoundingClientRect(),n:n&&n.textContent,f:f&&f.textContent}});return {m:m,sl:r?r.scrollLeft:0,sz:!!(r&&r.querySelector(".sz"))}}
+  function animuj(el,S){var r=el.querySelector(".popr");if(!r)return;if(S.sl)r.scrollLeft=S.sl;var w=r.getBoundingClientRect(),i=0;
+    [].forEach.call(r.querySelectorAll("a.popc"),function(a){var k=a.getAttribute("href"),o=S.m[k],n=a.getBoundingClientRect();
+      if(n.right<w.left-20||n.left>w.right+20)return; // poza widokiem (telefon) – bez animacji
+      if(o){var dx=o.r.left-n.left,dy=o.r.top-n.top;if(Math.abs(dx)>1||Math.abs(dy)>1)a.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+        var nn=a.querySelector(".pcn"),ff=a.querySelector(".pcf em");
+        if(nn&&nn.textContent!==o.n)nn.animate([{transform:"scale(1)"},{transform:"scale(1.35)"},{transform:"scale(1)"}],{duration:420,delay:300,easing:"ease-out"});
+        if(ff&&ff.textContent!==o.f)ff.animate([{transform:"scale(1)"},{transform:"scale(1.3)"},{transform:"scale(1)"}],{duration:420,delay:300,easing:"ease-out"})}
+      else a.animate([{opacity:0,transform:"translateY(14px) scale(.94)"},{opacity:1,transform:"none"}],{duration:420,delay:(S.sz?0:120)+30*i++,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
+  function rysuj(el,d,anim){var h=d?(el.dataset.pop==="c"?htmlC(d,el.dataset.bez||""):htmlA(d)):"";
     if(h===el.__h)return;el.__h=h;
     if(!h){el.style.display="none";el.innerHTML="";return}
-    el.innerHTML=h;el.style.display=""}
+    var S=anim&&RUCH&&el.dataset.pop==="a"&&el.style.display!=="none"?przed(el):null;
+    el.innerHTML=h;el.style.display="";if(S)animuj(el,S)}
   var E=document.querySelectorAll("[data-pop]"),el=E[E.length-1];if(!el||el.__pop)return;el.__pop=1;
   el.classList.add(el.dataset.pop==="c"?"popc2":"popa");
   var c=pam();
   if(c)rysuj(el,c.d);else if(el.dataset.pop!=="c"){el.innerHTML=szkielet();el.style.display=""}
-  el.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-popo]");if(!b)return;try{localStorage.setItem(KO,b.dataset.popo)}catch(x){}var cc=pam();if(cc)rysuj(el,cc.d)});
+  el.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-popo]");if(!b)return;try{localStorage.setItem(KO,b.dataset.popo)}catch(x){}var cc=pam();if(cc)rysuj(el,cc.d,1)});
   // serwer w tle; błąd ≠ „pusto” – zostaje to, co w pamięci (chyba że jej nie ma)
   var tm=0,tPop=0,czeka=0;
   function pobierz(){fetch(URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
       if(!d||!Array.isArray(d.d1)||!Array.isArray(d.d7))throw new Error("format");
       var stary=pam(),nowy=JSON.stringify(d);
       try{localStorage.setItem(KL,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
-      if(!stary||JSON.stringify(stary.d)!==nowy)rysuj(el,d)})
+      if(!stary||JSON.stringify(stary.d)!==nowy)rysuj(el,d,1)})
     .catch(function(){if(!pam())rysuj(el,null)}).then(zaplanuj)}
   pobierz();
   // (14.12) odświeżanie razem z serwerem: serwer liczy listę co 15 min (pole t = kiedy policzył),

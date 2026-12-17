@@ -1075,7 +1075,7 @@ document.addEventListener("gp-auth",onAuth);
 // ↗ otwiera pełną stronę wiadomości, okienko pamięta, czy było otwarte (w tej karcie). Na telefonie – cały ekran.
 // Te same funkcje co zakładka WIADOMOŚCI: moje_rozmowy, rozmowa, wyslij_wiadomosc, wiadomosc_status, przeczytaj_rozmowe, wiadomosci_nowe.
 // Pamięć „wm.c” wspólna ze stroną główną (kasowana po wylogowaniu). Blokowanie i usuwanie rozmów – na pełnej stronie wiadomości.
-function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,avz:undefined,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null,img:null,menu:false}}
+function czPusty(){return {open:false,z:null,list:null,msgs:null,p:null,avz:undefined,st:null,n:0,busy:false,err:"",draft:{},t:null,tok:0,q:"",nowa:false,nq:"",nl:null,img:null,menu:false,odp:null}}
 var CZ=czPusty();
 function czC(v){var u=me();if(!u)return null;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(!c||c.uid!==u.id)c={uid:u.id,list:null,conv:{}};if(v===undefined)return c;
   if(v.list)c.list=v.list;if(v.z){var rk0=c.conv[v.z]&&c.conv[v.z].rk;c.conv[v.z]={t:Date.now(),msgs:(v.msgs||[]).slice(-50),p:v.p,st:v.st,rk:v.rk||rk0};var ks=Object.keys(c.conv).sort(function(a,b){return c.conv[b].t-c.conv[a].t});ks.slice(10).forEach(function(x){delete c.conv[x]})}
@@ -1132,20 +1132,45 @@ function czWiad(){var M=CZ.msgs;if(!M)return '<p class="twczinf">Wczytywanie roz
   var out="",pt=0,pk=null,ostJa=-1;M.forEach(function(m,i){if(m.ode_mnie)ostJa=i});
   M.forEach(function(m,i){var t=new Date(m.created_at).getTime(),nowyBlok=!pt||t-pt>30*60000;if(nowyBlok)out+='<div class="twczdz">'+esc(czSep(m.created_at))+'</div>';
     var ciag=!nowyBlok&&pk===m.ode_mnie,dalej=M[i+1]&&M[i+1].ode_mnie===m.ode_mnie&&new Date(M[i+1].created_at).getTime()-t<=30*60000;
-    out+='<div class="twczm'+(m.ode_mnie?' ja':'')+(ciag?' ciag':'')+(dalej?' dalej':'')+'" title="'+esc(new Date(m.created_at).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}))+'">'+(m.zdjecie?'<a class="twczmi" href="'+esc(m.zdjecie)+'" target="_blank" rel="noopener"><img src="'+esc(m.zdjecie)+'" alt="Zdjęcie" loading="lazy" referrerpolicy="no-referrer"></a>':'')+(m.zdjecie&&m.tresc==="📷 Zdjęcie"?'':'<div class="twczmt">'+esc(m.tresc)+'</div>')+rkHtml(m.id)+
+    var sam=m.zdjecie&&m.tresc==="📷 Zdjęcie",oq=odpQ(m,CZ.p&&CZ.p.nick);
+    out+='<div class="twczm'+(m.ode_mnie?' ja':'')+(ciag?' ciag':'')+(dalej?' dalej':'')+'" data-mid="'+m.id+'" title="'+esc(new Date(m.created_at).toLocaleString("pl-PL",{dateStyle:"medium",timeStyle:"short"}))+'">'+(sam&&oq?'<div class="twczmt odpsam">'+oq+'</div>':'')+(m.zdjecie?'<a class="twczmi" href="'+esc(m.zdjecie)+'" target="_blank" rel="noopener"><img src="'+esc(m.zdjecie)+'" alt="Zdjęcie" loading="lazy" referrerpolicy="no-referrer"></a>':'')+(sam?'':'<div class="twczmt">'+oq+esc(m.tresc)+'</div>')+rkHtml(m.id)+
       (i===ostJa?'<small>'+(m.przeczytana?'Przeczytane':'Wysłane')+'</small>':'')+'</div>';pt=t;pk=m.ode_mnie});return out}
 function czForm(){var st=CZ.st,p=CZ.p||{};if(!st)return '<div class="twczf"></div>';
   var info={zablokowany:"Zablokowałeś tę osobę. Odblokujesz ją na pełnej stronie wiadomości (↗).",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",poziom:"Wiadomości możesz wysyłać od 2 poziomu konta. Zdobywaj punkty: głosuj na grę tygodnia, oceniaj spolszczenia, pisz w Tawernie!",limit:"Wysłałeś dziś już 50 wiadomości. Wróć jutro!",ja:"To Ty 🙂"}[st.powod];
   if(!st.moge)return '<div class="twczf"><p class="twczinf">'+esc(info||"Nie możesz teraz pisać do tej osoby.")+'</p></div>';
   var d=CZ.draft[CZ.z]||"";
   // (3.12) „+” obok pola: menu „Zdjęcie” / „Emoji”; wybrane zdjęcie czeka nad polem, idzie razem z wiadomością (tekst nie jest wtedy wymagany)
-  var img=CZ.img;
-  return '<div class="twczf">'+(img?'<div class="twczprev"><img src="'+img.src+'" alt="Zdjęcie do wysłania"><button type="button" data-cz="imgx" aria-label="Usuń zdjęcie">✕</button>'+(CZ.busy?'<span>Wysyłam…</span>':'')+'</div>':'')+
+  var img=CZ.img,od=CZ.odp&&CZ.odp.z===CZ.z?CZ.odp:null;
+  return '<div class="twczf">'+(od?odpBar(od,p.nick):'')+(img?'<div class="twczprev"><img src="'+img.src+'" alt="Zdjęcie do wysłania"><button type="button" data-cz="imgx" aria-label="Usuń zdjęcie">✕</button>'+(CZ.busy?'<span>Wysyłam…</span>':'')+'</div>':'')+
     (CZ.menu?'<div class="twczmenu" role="menu"><button type="button" role="menuitem" data-cz="foto">'+CI.img+' Zdjęcie</button>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" role="menuitem" data-cz="aparat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Aparat</button>':'')+'<button type="button" role="menuitem" data-cz="emoji">'+CI.emo+' Emoji</button></div>':'')+
     '<div class="twczrow"><button type="button" class="twczplus'+(CZ.menu?' on':'')+'" data-cz="plus" aria-label="Dodaj zdjęcie albo emoji" aria-haspopup="true" aria-expanded="'+(CZ.menu?"true":"false")+'">+</button>'+
     '<div class="twczin"><textarea id="twczt" class="twczt" rows="1" maxlength="2000" placeholder="Napisz wiadomość" aria-label="Wiadomość do '+esc(p.nick||"tej osoby")+'">'+esc(d)+'</textarea>'+
     '<button type="button" class="twczw" data-cz="wyslij" aria-label="Wyślij"'+(d.trim()||img?'':' hidden')+(CZ.busy?' disabled':'')+'><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></div></div>'+
     '<input type="file" id="twczfile" accept="image/jpeg,image/png,image/webp" hidden>'+(CZ.err?'<p class="twczerr">'+esc(CZ.err)+'</p>':'')+'</div>'}
+// (17.12) Odpowiadanie na konkretną wiadomość (jak w WhatsAppie): ↩ obok reakcji albo przesunięcie wiadomości w prawo na telefonie.
+// Nad polem pasek „Odpowiadasz …” (✕ / Esc = anuluj), w wiadomości cytat – klik przewija do oryginału. Baza: wyslij_wiadomosc(p_odp), rozmowa (odp, odp_tresc, odp_ode_mnie, odp_zdjecie).
+// Ten sam kod jest w index.html (Wiadomości na profilu) – zmiany robić w obu miejscach.
+var ODP_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+function ODP_B(id){return '<button type="button" class="rkb odpb" data-odp="'+id+'" title="Odpowiedz" aria-label="Odpowiedz na tę wiadomość">'+ODP_IK+'</button>'}
+function odpKto(ja,nick){return ja?"Ty":(nick||"Gracz")}
+function odpQ(m,nick){if(!m.odp)return "";if(m.odp_tresc==null)return '<span class="odpq brak">Wiadomość niedostępna</span>';
+  var zd=m.odp_zdjecie&&/^https:\/\//i.test(m.odp_zdjecie),tt=zd&&m.odp_tresc==="📷 Zdjęcie"?"📷 Zdjęcie":m.odp_tresc;
+  return '<a class="odpq'+(m.odp_ode_mnie?' ja':'')+'" href="#" data-odpq="'+m.odp+'" title="Pokaż wiadomość">'+(zd?'<img src="'+esc(m.odp_zdjecie)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<span><b>'+esc(odpKto(m.odp_ode_mnie,nick))+'</b><span>'+esc(tt)+'</span></span></a>'}
+function odpBar(od,nick){return '<div class="odpbar">'+(od.img?'<img src="'+esc(od.img)+'" alt="">':'')+'<span><b>Odpowiadasz'+(od.ja?' sobie':' '+esc(nick||"Gracz"))+'</b><span>'+esc(od.img&&od.t==="📷 Zdjęcie"?"📷 Zdjęcie":od.t)+'</span></span><button type="button" data-odpx="1" title="Anuluj odpowiedź (Esc)" aria-label="Anuluj odpowiedź">✕</button></div>'}
+function odpUstaw(id){var m=(CZ.msgs||[]).filter(function(x){return x.id==id})[0];if(!m||!CZ.st||!CZ.st.moge)return;
+  CZ.odp={z:CZ.z,id:m.id,ja:!!m.ode_mnie,t:String(m.tresc||"").slice(0,200),img:m.zdjecie||null};czRys();var t=$("twczt");if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function odpPokaz(id,box){var el=box&&box.querySelector('[data-mid="'+id+'"]');if(!el){toast("Ta wiadomość jest starsza – nie ma jej na liście.",1);return}
+  el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("odpmig");void el.offsetWidth;el.classList.add("odpmig");setTimeout(function(){el.classList.remove("odpmig")},1600)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#twczp [data-odp],#twczp [data-odpx],#twczp [data-odpq]");if(!t)return;e.preventDefault();
+  if(t.hasAttribute("data-odp"))odpUstaw(t.getAttribute("data-odp"));else if(t.hasAttribute("data-odpx")){CZ.odp=null;czRys();var x=$("twczt");if(x)x.focus()}else odpPokaz(t.getAttribute("data-odpq"),$("twczmsg"))});
+// przesunięcie palcem w prawo = Odpowiedz (telefon)
+(function(){var S=null;
+  document.addEventListener("touchstart",function(e){var m=e.target.closest&&e.target.closest("#twczmsg .twczm");S=m&&e.touches.length===1&&!e.target.closest(".rkw,.odpq")?{m:m,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false}:null},{passive:true});
+  document.addEventListener("touchmove",function(e){if(!S)return;var dx=e.touches[0].clientX-S.x,dy=e.touches[0].clientY-S.y;
+    if(!S.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){S=null;return}if(dx>12&&dx>Math.abs(dy)*1.5){S.on=true;S.m.classList.add("odpsw")}else return}
+    S.dx=Math.max(0,Math.min(dx-12,80));S.m.style.transform="translateX("+S.dx+"px)";S.m.classList.toggle("odpgo",S.dx>=60)},{passive:true});
+  function koniec(){if(!S)return;var s=S;S=null;if(!s.on)return;s.m.style.transform="";s.m.classList.remove("odpsw","odpgo");if(s.dx>=60)odpUstaw(s.m.getAttribute("data-mid"))}
+  document.addEventListener("touchend",koniec,{passive:true});document.addEventListener("touchcancel",koniec,{passive:true})})();
 function czFoto(f){if(!f)return;CZ.err="";imgPrep(f).then(function(x){CZ.img=x;czRys();var t=$("twczt");if(t)t.focus()},function(er){CZ.err=er.message;czRys()})}
 function czRys(start){var pn=$("twczp");if(!pn)return;var z=CZ.z,p=CZ.p||{},la=(CZ.list||[]).filter(function(r){return r.z_kim===z})[0]||null;
   var fq=document.activeElement&&(document.activeElement.id==="twczq"||document.activeElement.id==="twczq2")?document.activeElement.id:null;
@@ -1166,7 +1191,7 @@ function czWys(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,1
 // (4.12) Reakcje w czacie (👍 ❤️ 😂 😮 🙏): jedna od osoby na wiadomość; klik w tę samą = zabierz. Baza: wiadomosc_reakcja / rozmowa_reakcje.
 var RK_E=["👍","❤️","😂","😮","🙏"],RK_IK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';
 function rkHtml(id){var x=(CZ.rk&&CZ.rk[id])||{},t=x.i&&x.m&&x.i===x.m?x.i+" 2":(x.i||"")+(x.m||"");
-  return '<span class="rkw">'+(t?'<button type="button" class="rkp'+(x.m?' moja':'')+'" data-rk="'+id+'" title="'+(x.m?'Zmień albo zabierz swoją reakcję':'Dodaj reakcję')+'">'+esc(t)+'</button>':'')+'<button type="button" class="rkb" data-rk="'+id+'" title="Dodaj reakcję" aria-label="Dodaj reakcję">'+RK_IK+'</button></span>'}
+  return '<span class="rkw">'+(t?'<button type="button" class="rkp'+(x.m?' moja':'')+'" data-rk="'+id+'" title="'+(x.m?'Zmień albo zabierz swoją reakcję':'Dodaj reakcję')+'">'+esc(t)+'</button>':'')+'<button type="button" class="rkb" data-rk="'+id+'" title="Dodaj reakcję" aria-label="Dodaj reakcję">'+RK_IK+'</button>'+ODP_B(id)+'</span>'}
 // (5.12) reakcje z pamięci od razu (razem z rozmową), w tle sprawdzane w bazie
 function rkPam(z){var c=czC();return (c&&c.conv&&c.conv[z]&&c.conv[z].rk)||null}
 function rkZapisz(z,o){var u=me();if(!u)return;try{var c=JSON.parse(localStorage.getItem("wm.c")||"null");if(c&&c.uid===u.id&&c.conv&&c.conv[z]){c.conv[z].rk=o;localStorage.setItem("wm.c",JSON.stringify(c))}}catch(e){}}
@@ -1193,13 +1218,14 @@ function czLaduj(pelne){if(!sb||!me()||CZ.nowa)return;var z=CZ.z,tok=++CZ.tok;if
       czC({z:z,msgs:CZ.msgs,p:CZ.p,st:CZ.st,rk:CZ.rkz===z?CZ.rk:undefined})}
     czC({list:CZ.list});if(JSON.stringify([CZ.list,CZ.msgs,CZ.p,CZ.st,CZ.avz])!==zm)czRys()},function(){})}   // przerysowanie tylko przy zmianie
 function czWyslij(){var t=$("twczt");if(!t||CZ.busy)return;var tx=t.value.trim(),z=CZ.z,img=CZ.img;if(!tx&&!img)return;
+  var od=CZ.odp&&CZ.odp.z===z?CZ.odp:null;
   CZ.busy=true;CZ.err="";CZ.menu=false;CZ.draft[z]=t.value;if(img)czRys();
   (img?sb.functions.invoke("tawerna-zdjecie",{body:{action:"wgraj",cel:"czat",typ:img.typ,dane:img.dane}}).then(function(r){
       if(r.error)return(r.error.context&&r.error.context.json?r.error.context.json().catch(function(){return{}}):Promise.resolve({})).then(function(j){throw new Error(j&&j.error||r.error.message||"Nie udało się wysłać zdjęcia.")});
       if(!r.data||!r.data.url)throw new Error(r.data&&r.data.error||"Nie udało się wysłać zdjęcia.");return r.data.url}):Promise.resolve(null))
-  .then(function(url){return sb.rpc("wyslij_wiadomosc",url?{p_do:z,p_tresc:tx,p_zdjecie:url}:{p_do:z,p_tresc:tx}).then(function(r){if(r.error)throw r.error;
-    CZ.busy=false;CZ.draft[z]="";CZ.img=null;if(CZ.st&&CZ.st.zostalo!=null)CZ.st.zostalo=Math.max(0,CZ.st.zostalo-1);
-    CZ.msgs=(CZ.msgs||[]).concat([{id:r.data,ode_mnie:true,tresc:tx||"📷 Zdjęcie",zdjecie:url,created_at:new Date().toISOString(),przeczytana:false}]);czRys(true);czLaduj(false)})})
+  .then(function(url){var pa={p_do:z,p_tresc:tx};if(url)pa.p_zdjecie=url;if(od)pa.p_odp=od.id;return sb.rpc("wyslij_wiadomosc",pa).then(function(r){if(r.error)throw r.error;
+    CZ.busy=false;CZ.draft[z]="";CZ.img=null;if(od&&CZ.odp===od)CZ.odp=null;if(CZ.st&&CZ.st.zostalo!=null)CZ.st.zostalo=Math.max(0,CZ.st.zostalo-1);
+    CZ.msgs=(CZ.msgs||[]).concat([{id:r.data,ode_mnie:true,tresc:tx||"📷 Zdjęcie",zdjecie:url,created_at:new Date().toISOString(),przeczytana:false,odp:od?od.id:null,odp_tresc:od?od.t:null,odp_ode_mnie:od?od.ja:null,odp_zdjecie:od?od.img:null}]);czRys(true);czLaduj(false)})})
   .then(null,function(e){CZ.busy=false;CZ.err=e&&e.code?plErr(e):(e&&e.message)||plErr(e);czRys()})}
 var czNT=null;
 function czSzukajNick(q){CZ.nq=q;CZ.nl=null;clearTimeout(czNT);if(!q.trim()){czRys();return}czRys();
@@ -1232,6 +1258,7 @@ document.addEventListener("input",function(e){var t=e.target;if(!t)return;
   else if(t.id==="twczq"){CZ.q=t.value;var l=document.querySelector("#twczp .twczl");if(l)l.innerHTML=czLista()}
   else if(t.id==="twczq2")czSzukajNick(t.value)});
 document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="twczt"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();czWyslij()}
+  else if(e.key==="Escape"&&CZ.open&&CZ.odp&&e.target&&e.target.closest&&e.target.closest("#twczp")){CZ.odp=null;czRys()}
   else if(e.key==="Escape"&&CZ.open&&e.target&&e.target.closest&&e.target.closest("#twczp")){czOtworz(false);var b=$("twcz");if(b)b.focus()}});
 document.addEventListener("gp-auth",function(){var u=me();if(!u){CZ=czPusty();try{sessionStorage.removeItem("cz.s")}catch(e){}}czBtn();czNowe();
   // (3.12) ✉️ z paska u góry na innych stronach: /tawerna/?czat=1 (lista), ?czat=nowa (nowa rozmowa), ?czat=<id osoby> (rozmowa z nią)

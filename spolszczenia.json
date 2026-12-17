@@ -10962,7 +10962,20 @@
     "author": "Manuel Czaszka",
     "img": "https://cdn.grypopolsku.pl/okladki/prototype-a1eeaa34.webp",
     "opis": "Alex Mercer, pozbawiony pamięci, wykorzystuje nadludzkie moce, by przetrwać w Nowym Jorku. Gra akcji z otwartym światem.",
-    "steam": 10150
+    "steam": 10150,
+    "spolszczenia": [
+      {
+        "id": "prototype--druped",
+        "author": "Druped",
+        "link": "https://vetspolszczenia.pl/projekt.html?id=prototype",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      }
+    ]
   },
   {
     "game": "Just Cause 4 Complete Edition",

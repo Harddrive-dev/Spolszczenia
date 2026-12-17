@@ -10315,13 +10315,13 @@
     "platform": "PC",
     "genre": "Akcja",
     "dodano": "2026-10-30",
-    "upd": "2026-10-30",
+    "upd": "2026-12-17",
     "lore": "https://lorespeak.pl/games/nioh-3",
     "link": "https://vetspolszczenia.pl/projekt.html?id=nioh-3",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.4",
+    "ver": "1.5",
     "author": "VetSpolszczenia",
     "img": "https://cdn.grypopolsku.pl/okladki/nioh-3-06694508.webp",
     "spolszczenia": [
@@ -17433,11 +17433,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.5",
+    "ver": "1.6",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=eve-online",
     "dodano": "2026-10-26",
-    "upd": "2026-12-03",
+    "upd": "2026-12-17",
     "img": "https://cdn.grypopolsku.pl/okladki/eve-online-451c9b22.webp",
     "opis": "Kosmiczne MMO z jednym wspólnym wszechświatem, w którym gospodarkę i wojny tworzą sami gracze. Pilotujesz statki, handlujesz i dołączasz do wielkich korporacji.",
     "steam": 8500,
@@ -26066,8 +26066,8 @@
     "game": "My Time at Sandrock",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 10,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "—",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=my-time-at-sandrock",
@@ -26076,7 +26076,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/my-time-at-sandrock-4371e6a2.webp",
     "opis": "My Time at Sandrock to wydana w listopadzie 2023 roku przygodowa gra symulacyjna z elementami RPG (life sim / crafting RPG), stworzona przez chińskie studio Pathea Games i wydana przez PM Studios oraz Focus Entertainment. Produkcja stanowi bezpośrednią kontynuację ciepło przyjętego My Time at Portia, rozgrywającą się w tym samym uniwersum.",
     "steam": 1084600,
-    "upd": "2026-11-25",
+    "upd": "2026-12-17",
     "instrPaczka": 1,
     "tworcy": [
       "Vetix"
@@ -26084,7 +26084,8 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-17"
-    }
+    },
+    "ukonczono": "2026-12-17"
   },
   {
     "game": "Shadowrun: Dragonfall - Director's Cut",

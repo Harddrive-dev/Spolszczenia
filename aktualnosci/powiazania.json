@@ -1,4 +1,18 @@
 {
+ "crimson-desert": [
+  {
+   "slug": "dokev-wraca-premiera-w-2028",
+   "title": "DokeV wraca po latach. „Koreańskie Pokémony” od twórców Crimson Desert w 2028",
+   "category": "Zapowiedź",
+   "date": "2026-12-17"
+  },
+  {
+   "slug": "crimson-desert-aktualizacja-2-07-100-greymaneow-i-goscie-na-slubie",
+   "title": "Crimson Desert: aktualizacja 2.07 – 100 Greymane'ów, goście na ślubie i zmiany w zamkach",
+   "category": "Newsy",
+   "date": "2026-12-13"
+  }
+ ],
  "watch-dogs": [
   {
    "slug": "watch-dogs-legion-directors-cut-w-2027",
@@ -140,14 +154,6 @@
    "slug": "nowy-batman-arkham-unreal-engine-5-roger-craig-smith-koniec-2028",
    "title": "Nowy Batman: Arkham pod koniec 2028? Przeciek o Unreal Engine 5 i nowym głosie Batmana",
    "category": "Plotka",
-   "date": "2026-12-13"
-  }
- ],
- "crimson-desert": [
-  {
-   "slug": "crimson-desert-aktualizacja-2-07-100-greymaneow-i-goscie-na-slubie",
-   "title": "Crimson Desert: aktualizacja 2.07 – 100 Greymane'ów, goście na ślubie i zmiany w zamkach",
-   "category": "Newsy",
    "date": "2026-12-13"
   }
  ],

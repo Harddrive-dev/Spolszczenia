@@ -867,7 +867,10 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okside .okch{font-size:15px;padding:7px 12px}
 .okside .okgr h4{font-size:13.5px}
 .okq input,.oksel{font-size:14.5px}
-.okski{width:18px;height:18px}
+.okski{width:20px;height:20px;border-radius:5px}
+.okside .okski{width:22px;height:22px}
+.okski.svg svg{width:74%;height:74%}
+.okski.gog{border-radius:4px}.okski.gog svg{width:100%;height:100%}
 .okl .okkn{font-size:15px}
 .okl .okkm{font-size:13px}
 .okl .okkc{font-size:13.5px}

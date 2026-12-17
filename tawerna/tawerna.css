@@ -847,3 +847,37 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okcbx:hover .okcb{border-color:var(--accent)}
 .okside .okch.okcbx.on{background:var(--surface);border-color:var(--accent);color:var(--text)}
 @media (min-width:1000px){.okside .okch.okcbx.on{background:none;border-color:transparent}.okside .okch.okcbx.on:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}}
+/* Okazje – większe litery (17.12, prośba właściciela: drobny tekst źle się czyta) */
+.okkn{font-size:16px}
+.okkm{font-size:13.5px;gap:5px 10px}
+.okcd{font-size:13.5px}
+.oklow{font-size:13px}
+.okhl{font-size:12.5px}
+.okjz{font-size:12.5px;padding:1px 7px}
+.okkp b{font-size:21px}
+.okkp s{font-size:14px}
+.okkc{font-size:15px}
+.okkpl,.okjq{font-size:12px}
+@media (min-width:701px){.okk .okjq{max-width:calc(100% - 84px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.okl .okjq{max-width:none}}
+.oksec{font-size:13.5px}
+.oklive{font-size:13.5px}
+.okods .ods,.okliv .ods{font-size:14px}
+.okch{font-size:14px}
+.okch small,.okside .okch small{font-size:13px}
+.okside .okch{font-size:15px;padding:7px 12px}
+.okside .okgr h4{font-size:13.5px}
+.okq input,.oksel{font-size:14.5px}
+.okski{width:18px;height:18px}
+.okl .okkn{font-size:15px}
+.okl .okkm{font-size:13px}
+.okl .okkc{font-size:13.5px}
+@media (max-width:700px){
+  .okkn{font-size:15px}
+  .okkm,.okcd{font-size:13px}
+  .okkp b{font-size:19px}
+  .okkp s{font-size:13px}
+  .okkc{font-size:14px}
+  .okch{font-size:13.5px}
+  .okl .okkm{font-size:12.5px}
+  .okq input{font-size:16px}
+}

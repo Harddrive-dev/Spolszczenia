@@ -269,8 +269,11 @@ for(const g of games){
   let sim=ALLG.filter(o=>o.s!==s).map(o=>({o,sc:score(o),h:hash(key+o.s)})).filter(x=>x.sc>0).sort((x,y)=>y.sc-x.sc||((y.o.g.img?1:0)-(x.o.g.img?1:0))||x.h-y.h).slice(0,6).map(x=>x.o);
   if(sim.length<6){const have=new Set(sim.map(o=>o.s));have.add(s);const rest=ALLG.filter(o=>!have.has(o.s)&&o.g.img).map(o=>({o,h:hash(key+o.s)+(((!!o.g.lore||!!o.g.gamereader)===hasLk)?0:1e9)+((o.g.pl==="of")===ofi?0:5e8)})).sort((x,y)=>x.h-y.h).slice(0,6-sim.length).map(x=>x.o);sim=sim.concat(rest)}
   // inne spolszczenia tego samego autora
-  const byAut=autor1?ALLG.filter(o=>o.s!==s&&o.g.author===autor1&&o.g.pl!=="of").slice(0,8):[];
-  const autSec=byAut.length?'<div class="panel opis"><h2 class="ch">Inne projekty: '+esc(autor1)+'</h2><ul class="aul">'+byAut.map(o=>'<li><a href="/gra/'+o.s+'/">'+esc(o.g.game)+'</a></li>').join("")+'</ul></div>':"";
+  // (17.12, prośba właściciela) gra z kilkoma autorami (dodatkowe spolszczenia) = osobna ramka „Inne projekty” dla każdego z nich;
+  // projekt autora = gra, w której jest głównym autorem albo ma dodatkowe spolszczenie
+  const auList=multi&&auWsz.length>1?auWsz:(autor1?[autor1]:[]);
+  const autSec=auList.map(a=>{const byAut=ALLG.filter(o=>o.s!==s&&o.g.pl!=="of"&&(o.g.author===a||(Array.isArray(o.g.spolszczenia)&&o.g.spolszczenia.some(x=>x&&x.author===a)))).slice(0,8);
+    return byAut.length?'<div class="panel opis"><h2 class="ch">Inne projekty: '+esc(a)+'</h2><ul class="aul">'+byAut.map(o=>'<li><a href="/gra/'+o.s+'/">'+esc(o.g.game)+'</a></li>').join("")+'</ul></div>':""}).join("");
   // (16.12, właściciel) bez sekcji „Najczęstsze pytania” – powtarzała dane z karty gry
   const nw=(Object.hasOwn(POW,s)&&Array.isArray(POW[s])?POW[s]:[]).slice(0,5);
   const newsSec=nw.length?'<div class="panel opis"><h2 class="ch">Wiadomości o tej grze</h2><ul class="nwl">'+nw.map(n=>'<li><a href="/aktualnosci/'+esc(n.slug)+'/"><span class="nwd">'+esc(dateLong(n.date))+'</span>'+(n.category?'<span class="etag '+(NCATS[n.category]||"c-ogl")+'">'+esc(n.category)+'</span>':'')+'<b>'+esc(n.title)+'</b></a></li>').join("")+'</ul></div>':"";

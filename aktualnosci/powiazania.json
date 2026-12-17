@@ -1,4 +1,18 @@
 {
+ "pragmata": [
+  {
+   "slug": "pragmata-ponad-3-miliony-sprzedanych-egzemplarzy",
+   "title": "Pragmata sprzedała się w ponad 3 milionach egzemplarzy",
+   "category": "Newsy",
+   "date": "2026-12-17"
+  },
+  {
+   "slug": "pragmata-testerzy-capcomu-chcieli-oddania-czasu-produkcji",
+   "title": "Pragmata mogła zostać skasowana. Testerzy Capcomu chcieli „oddania czasu produkcji”",
+   "category": "Newsy",
+   "date": "2026-12-14"
+  }
+ ],
  "path-of-exile-2": [
   {
    "slug": "path-of-exile-2-duza-latka-po-premierze-1-0",
@@ -95,14 +109,6 @@
    "title": "The Simpsons: Hit & Run wraca. Remake latem 2027 roku",
    "category": "Zapowiedź",
    "date": "2026-12-11"
-  }
- ],
- "pragmata": [
-  {
-   "slug": "pragmata-testerzy-capcomu-chcieli-oddania-czasu-produkcji",
-   "title": "Pragmata mogła zostać skasowana. Testerzy Capcomu chcieli „oddania czasu produkcji”",
-   "category": "Newsy",
-   "date": "2026-12-14"
   }
  ],
  "halo-campaign-evolved": [

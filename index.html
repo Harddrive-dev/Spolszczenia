@@ -1114,6 +1114,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 @media (max-width:1100px){#nwview .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){#nwview .ngrid{grid-template-columns:minmax(0,1fr)}}
 .dtabs button .tn{opacity:.7;font-weight:600;margin-left:4px}
+@media(max-width:600px){#nwview .dtabs{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#nwview .dtabs::-webkit-scrollbar{display:none}#nwview .dtabs button{flex:none;padding:6px 8px;white-space:nowrap;font-size:13px}#nwview .dtabs .tn{margin-left:3px}} /* (17.12) zakładki Nowości zawsze w 1 rzędzie na telefonie */
 
 .mpanel h3 .mall{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}.mpanel h3 .mall:hover{text-decoration:underline}
 @media (max-width:700px){.hcnt small{display:none}}
@@ -3395,6 +3396,7 @@ function renderNwList(){var box=$("nwlist");if(!box)return;htmlGuard(box);if(!it
   var since=nwSince(),w=srchWords(NWV.q),c={all:0,"new":0,upd:0},L=[];
   nwAll().forEach(function(g){var k=nk(g);if(NWV.d?k!==NWV.d:NWV.m?k.slice(0,7)!==NWV.m:k<since)return;if(w.length&&!srchHit(g,w))return;var t=nwKind(g);c.all++;c[t]++;if(NWV.tab==="all"||NWV.tab===t)L.push(g)});
   ["all","new","upd"].forEach(function(t){var b=document.querySelector('[data-nwtab="'+t+'"]');if(b){b.classList.toggle("on",NWV.tab===t);b.querySelector(".tn").textContent=c[t]}});
+  if(items.length&&KAT_PEL&&!w.length&&!NWV.d&&!NWV.m)try{localStorage.setItem("nw.tn",JSON.stringify(c))}catch(e){} // (17.12) liczby w zakładkach z pamięci przy następnym wejściu – bez skoku
   renderNwCal(w);
   var lab=NWV.d?(+NWV.d.slice(8,10))+" "+NWMD[+NWV.d.slice(5,7)-1]+" "+NWV.d.slice(0,4):NWV.m?nwMonName(NWV.m):"",h="";
   if(lab)h+='<div class="nwsel"><i class=ik-cal></i> <b>'+esc(lab)+'</b><button type="button" class="lnk" id="nwreset">← Wróć do najnowszych</button></div>';
@@ -3416,6 +3418,7 @@ function renderNw(){var v=$("nwview");
   if(!NWV.built){NWV.built=true;var nwOld=$("nwlist"); // (4.12) lista z migawki zostaje na ekranie, dopóki nie przyjdą dane
     v.innerHTML='<div class="nwhead"><div class="nwl">'+VBACK+'<h2>Nowości i aktualizacje</h2><p class="msg dsub">Nowe spolszczenia i aktualizacje w katalogu – od najnowszych. W kalendarzyku cofniesz się do starszych miesięcy.</p>'+
      '<input id="nwq" class="stq" type="search" placeholder="Szukaj gry lub autora…" autocomplete="off" aria-label="Szukaj w nowościach"><div class="dtabs"><button type="button" data-nwtab="all">Wszystkie<span class="tn"></span></button><button type="button" data-nwtab="new">Nowe<span class="tn"></span></button><button type="button" data-nwtab="upd">Aktualizacje<span class="tn"></span></button></div></div><div class="nwcal" id="nwcal"></div></div><div id="nwlist"></div>';
+    try{var tn=JSON.parse(localStorage.getItem("nw.tn")||"null");if(tn)["all","new","upd"].forEach(function(t){var e=document.querySelector('[data-nwtab="'+t+'"] .tn');if(e&&tn[t]!=null)e.textContent=tn[t]})}catch(e){} // (17.12) liczby od pierwszej klatki – na telefonie zakładki nie przeskakują do 2. rzędu
     if(nwOld&&nwOld.children.length&&$("nwlist"))$("nwlist").replaceWith(nwOld);
     $("nwq").addEventListener("input",function(){NWV.q=this.value;NWV.n=60;renderNwList()})}
   renderNwList()}

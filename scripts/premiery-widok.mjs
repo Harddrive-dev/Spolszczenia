@@ -41,7 +41,7 @@ export function premieryHtml(dir,katalogPlik){
   const hp=g=>'<span class="ulh" role="button" tabindex="0" aria-pressed="false" aria-label="Dodaj do ulubionych" title="Dodaj do Ulubionych" data-ul="p" data-j="'+esc(JSON.stringify({igdb:g.id,n:g.n,d:g.d,p:g.p||"",pl:g.pl||"?",img:g.img||""}))+'">'+HS+'</span>';
   const hz=z=>'<span class="ulh" role="button" tabindex="0" aria-pressed="false" aria-label="Dodaj do ulubionych" title="Dodaj do Ulubionych" data-ul="z" data-j="'+esc(JSON.stringify({yt:z.id,t:z.t,g:z.g,k:z.k}))+'">'+HS+'</span>';
   const IGDB='';   // (16.12, właściciel) bez napisu „Daty premier: IGDB.com” (panel boczny i kalendarz)
-  const NW='<span class="aknew" aria-hidden="true">NOWE</span>';   // (6.12) pulsujące „NOWE” przy nagłówkach w bocznej ramce
+  const NW='';   // (17.12, właściciel) bez pulsującego „NOWE” przy nagłówkach – było: <span class="aknew">NOWE</span>   // (6.12) pulsujące „NOWE” przy nagłówkach w bocznej ramce
   const P=najb.length?'<h2><span><i class=ik-cal></i> '+tyt+'</span>'+NW+'</h2>'+najb.map(g=>link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small>'+plb(g.pl)+'</span>'+dzien(g)+hp(g),"prr")).join("")+'<a class="prm-more" href="#premiery">Pełny kalendarz premier →</a>':'';
   const Z=zw.length?'<h2><span><i class=ik-film></i> Nowe zwiastuny</span>'+NW+'</h2>'+zw.slice(0,5).map((z,i)=>zwk(z,"zwk zwm"+(i>2?" zwx5":""))).join("")+'<a class="prm-more" href="#zwiastuny">Wszystkie zwiastuny ('+zw.length+') →</a>':'';
   const aside='<aside class="akside" aria-label="Premiery i zwiastuny">'+P+Z+(P?IGDB:'')+'</aside>';

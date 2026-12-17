@@ -16,17 +16,8 @@
 })();
 // 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął
 (function(){try{if(localStorage.getItem("steam.tip")||location.pathname==="/"||location.pathname==="/index.html")return;var s=document.createElement("script");s.src="/steamtip.js?v=4";s.defer=true;document.head.appendChild(s)}catch(e){}})();
-// 3b) (6.12) pulsujący napis „NOWOŚCI” nad przyciskiem Aktualności – na każdej stronie
-(function(){try{
-  var st=document.createElement("style");
-  st.textContent='.btn.aknav{position:relative;overflow:visible}.hbar .btns{padding-top:11px!important;margin-top:-7px}'+
-    '.aknw{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:999px;background:#ff3b30;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:13px;border:2px solid var(--bg);pointer-events:none;white-space:nowrap;animation:aknw 1.6s ease-in-out infinite}'+
-    '@keyframes aknw{0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{transform:translateX(-50%) scale(1.1);box-shadow:0 0 0 4px rgba(255,59,48,0)}}'+
-    '@media (prefers-reduced-motion:reduce){.aknw{animation:none}}';
-  document.head.appendChild(st);
-  function maluj(){[].forEach.call(document.querySelectorAll('.btns a.btn[href="/aktualnosci/"]'),function(a){if(a.querySelector(".aknw"))return;a.classList.add("aknav");var b=document.createElement("span");b.className="aknw";b.textContent="NOWOŚCI";b.setAttribute("aria-hidden","true");a.appendChild(b)})}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",maluj);else maluj();
-}catch(e){}})();
+// 3b) (6.12) pulsujący napis „NOWOŚCI” nad przyciskiem Aktualności – (17.12) usunięty na prośbę właściciela; zostaje tylko miejsce nad paskiem (bez skoku układu)
+(function(){try{var st=document.createElement("style");st.textContent='.hbar .btns{padding-top:11px!important;margin-top:-7px}';document.head.appendChild(st)}catch(e){}})();
 // 4) (5.12) Tawerna w pasku u góry: liczba nowych wpisów od ostatniej wizyty w Tawernie („Tawerna 3”) + jeden błysk przycisku na wizytę.
 //    Najpierw liczba z pamięci (tw.nw), baza w tle najwyżej co 3 min (samo „ile”, zapytanie HEAD – bez treści). Błąd = nic nie zmieniamy.
 //    Kto nie był jeszcze w Tawernie – liczymy wpisy z ostatnich 7 dni. Wejście do Tawerny zeruje licznik (tw.byl).

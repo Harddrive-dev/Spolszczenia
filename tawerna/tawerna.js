@@ -1469,14 +1469,19 @@ function okFiltr(){var mm=OKU.mam?okMam():null,ul={};(okUlKlucze()||[]).forEach(
   else if(OKU.sort==="nw")a.sort(function(x,y){var p=okSw(x.g),q=okSw(y.g);return (q?q.t:0)-(p?p.t:0)||(+y.g.cut||0)-(+x.g.cut||0)});
   else if(OKU.sort==="hot")a.sort(function(x,y){return okFire(y.g.id)[0]-okFire(x.g.id)[0]||(+y.g.cut||0)-(+x.g.cut||0)});
   return a}
+// (18.12, właściciel) cena tej gry w innych oficjalnych sklepach – pole ss z okazje.json: [[sklep, cena, zniżka, link, do], …]; klik = ten sklep
+function okNajt(g){var a=Array.isArray(g.ss)?g.ss:[];return a.length>0&&a.every(function(s){return !(Array.isArray(s)&&isFinite(+s[1])&&s[1]!==null&&+s[1]<+g.cena)})}   // „Najtaniej:” tylko gdy inne sklepy są znane i żaden nie jest tańszy
+function okSsHtml(g){var a=Array.isArray(g.ss)?g.ss.filter(function(s){return Array.isArray(s)&&okUrl(s[3])&&isFinite(+s[1])&&s[1]!==null}):[];if(!a.length)return "";
+  return '<span class="okss"><span class="okssl">W innych sklepach:</span>'+a.map(function(s){var k=okSkK(s[0]),nz=k?OKSK[k][0]:String(s[0]),c=Math.round(+s[2]||0);
+    return '<a class="okssi'+(c>0?' pr':'')+'" href="'+esc(okUrl(s[3]))+'" target="_blank" rel="noopener nofollow" title="'+esc(nz+': '+okZl(s[1])+(c>0?' (−'+c+'%)':' – bez promocji'))+'">'+(k?okSkIk(k):'<span class="okssn">'+esc(nz)+'</span>')+'<b>'+esc(okZl(s[1]))+'</b>'+(c>0?'<small>−'+c+'%</small>':'')+'</a>'}).join("")+'</span>'}
 function okKafel(x,kon){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo,low=+g.low;
   var ini=String(g.n||"?").replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase();
   return '<div class="okk'+(kon?' kon':'')+'" role="link" tabindex="0" data-oku="'+esc(u)+'" data-okid="'+esc(g.id||"")+'" title="Otwórz ofertę w sklepie '+esc(okSkN(g))+'">'+
     '<div class="okki"><b>'+esc(ini)+'</b>'+(img?'<i style="background-image:url(&quot;'+esc(img)+'&quot;)"></i><img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'x\')">':'')+
       '<span class="okkc'+(f?' f':'')+'">'+(f?'ZA DARMO':'−'+cut+'%')+'</span>'+(kon?'<span class="okkon">Promocja zakończona</span>':okJak(g)+okSwHtml(g))+'</div>'+
     '<div class="okkb"><div class="okkt"><span class="okkn">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
-      (okJzK(x)?'<span class="okkm">'+okJz(x)+'</span>':'')+'<span class="okkm"><span class="oksk">'+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span>'+okIle(g.do)+'</span>'+
-      '<span class="okkm">'+(g.hl&&!f?'':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">'+oki("down")+' najniżej było '+esc(okZl(low))+'</span>':''))+'</span></div>'+
+      (okJzK(x)?'<span class="okkm">'+okJz(x)+'</span>':'')+'<span class="okkm"><span class="oksk">'+(!kon&&okNajt(g)?'<span class="oknj">Najtaniej:</span>':'')+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span>'+okIle(g.do)+'</span>'+
+      '<span class="okkm">'+(g.hl&&!f?'':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">'+oki("down")+' najniżej było '+esc(okZl(low))+'</span>':''))+'</span>'+(kon?'':okSsHtml(g))+'</div>'+
       '<div class="okkp"><b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+(g.id?'<span class="okkbt">'+(kon?'':okOgBtn(g.id))+okZapBtn(g.id)+'</span>':'')+'</div></div></div>'}
 function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map(function(x){return okKafel(x)}).join("")+'</div>'}
 // (17.12) „Wyczyść filtry” – widać tylko, gdy coś jest włączone (filtr, język, sklepy, moje gry, zestaw, szukanie, sortowanie); widok kafelki/lista zostaje

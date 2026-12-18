@@ -1017,3 +1017,16 @@ p.okpusto .okrst{margin-top:4px}
 
 /* (17.12, strażnik na VPS: wpis w Tawernie – stopka wskakiwała na ekran pod „Wczytywanie…” i zjeżdżała) – Tawerna ma co najmniej wysokość ekranu */
 main.tw{min-height:100vh}
+
+/* (18.12) Inne sklepy – cena tej gry w pozostałych oficjalnych sklepach (pole ss) */
+.okss{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
+.okssl{font-size:12.5px;color:var(--muted);flex-basis:100%}
+.okssi{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:13px;text-decoration:none;line-height:1.2;transition:transform .15s,border-color .15s,background .15s}
+.okssi:hover,.okssi:focus-visible{transform:translateY(-1px);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg));outline:none}
+.okssi .okski{width:18px;height:18px}
+.okssi b{font-weight:800}
+.okssi small{font-size:11px;font-weight:800;color:#7bd88f}
+.okssi:not(.pr) b{color:var(--muted);font-weight:700}
+.okssn{font-size:11.5px;color:var(--muted)}
+.okl .okss{margin-top:4px}
+.oknj{font-weight:800;color:#7bd88f;margin-right:2px}

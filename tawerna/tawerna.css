@@ -1042,3 +1042,11 @@ main.tw{min-height:100vh}
 .okkp .okss .okssi b{font-size:13.5px;color:var(--text)}.okkp .okss .okssi:not(.pr) b{color:var(--muted)}
 .okkp .okss .okssi s{display:none}
 @media (max-width:700px){.okkw{font-size:12px;gap:4px}.okkw .okski{width:18px;height:18px}.okkp .okss .okssi b{font-size:12.5px}.okkp .okss .okssi{padding:2px 6px 2px 3px;gap:4px}}
+
+/* (18.12) lektor AI na kartach okazji – „Lektor” + logo jak w katalogu (ciemna pastylka, fioletowa ramka) */
+.oklk{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:#14111c;border:1.5px solid #8e5cd9;flex:none}
+.oklk em{font-style:normal;font-size:12px;font-weight:800;color:#c4a0ff}
+.oklk img{height:16px;width:auto;display:block}
+@media (max-width:700px){.oklk{height:22px;padding:0 7px;gap:5px}.oklk em{font-size:11px}.oklk img{height:14px}}
+@media (max-width:700px){.oklk.dw{gap:4px;padding:0 6px;max-width:100%}.oklk.dw img{height:11.5px}}
+.okjch .oklk{height:24px;padding:0 8px;gap:5px}.okjch .oklk img{height:13px}

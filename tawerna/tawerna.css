@@ -1050,3 +1050,10 @@ main.tw{min-height:100vh}
 @media (max-width:700px){.oklk{height:22px;padding:0 7px;gap:5px}.oklk em{font-size:11px}.oklk img{height:14px}}
 @media (max-width:700px){.oklk.dw{gap:4px;padding:0 6px;max-width:100%}.oklk.dw img{height:11.5px}}
 .okjch .oklk{height:24px;padding:0 8px;gap:5px}.okjch .oklk img{height:13px}
+/* (18.12) cena tuż pod opisem (bez dziury w kafelku), przyciski 🔥 / zapisz na samym dole */
+.okkp{margin-top:8px}
+.okkb>.okkbt{margin-top:auto;margin-left:auto;padding-top:8px}
+.okl .okkb>.okkbt{margin:0;padding:0;flex-direction:column}
+/* (18.12) lista na telefonie: opis na całą szerokość, pod nim cena (lewo) i przyciski (prawo) */
+@media (max-width:700px){.okl .okkb{flex-wrap:wrap;row-gap:6px}.okl .okkt{flex-basis:100%}.okl .okkp{flex:1;align-items:flex-start}.okl .okkw{justify-content:flex-start}.okl .okkb>.okkbt{flex-direction:row;align-self:flex-end;gap:6px}}
+@media (max-width:700px){.okl .okkp{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;flex:1 1 150px}.okl .okkw{flex-basis:100%}.okl .okssT{display:none}.okl .okssP{display:block}}

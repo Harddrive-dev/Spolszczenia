@@ -29631,6 +29631,28 @@
     ]
   },
   {
+    "game": "Teeto",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=teeto",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-18",
+    "img": "https://cdn.grypopolsku.pl/okladki/teeto-94882a47.webp",
+    "opis": "Teeto to trójwymiarowa platformówka przygodowa, w której galaretowaty stworek Teeto i króliczka Nory mają powstrzymać rozprzestrzeniającą się mroczną korupcję. Teeto potrafi pochłaniać przedmioty i zamieniać je w nowe formy, co daje dostęp do nietypowych mocy wykorzystywanych w zagadkach i wyzwaniach platformowych. Gracz szuka zagubionych Michaelów i pomaga ekscentrycznym postaciom. Grę stworzyło studio Eat Pant Games, a wydali ją Super Rare Originals i CouchPlay Interactive.",
+    "steam": 2783370,
+    "instrPaczka": 1,
+    "upd": "2026-12-18",
+    "tworcy": [
+      "Vetix",
+      "Misstgun",
+      "Lisa_"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29689,27 +29711,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-17"
     }
-  },
-  {
-    "game": "Teeto",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=teeto",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-18",
-    "img": "https://cdn.grypopolsku.pl/okladki/teeto-94882a47.webp",
-    "opis": "Teeto to trójwymiarowa platformówka przygodowa, w której galaretowaty stworek Teeto i króliczka Nory mają powstrzymać rozprzestrzeniającą się mroczną korupcję. Teeto potrafi pochłaniać przedmioty i zamieniać je w nowe formy, co daje dostęp do nietypowych mocy wykorzystywanych w zagadkach i wyzwaniach platformowych. Gracz szuka zagubionych Michaelów i pomaga ekscentrycznym postaciom. Grę stworzyło studio Eat Pant Games, a wydali ją Super Rare Originals i CouchPlay Interactive.",
-    "steam": 2783370,
-    "instrPaczka": 1,
-    "upd": "2026-12-18",
-    "tworcy": [
-      "Vetix",
-      "Misstgun",
-      "Lisa_"
-    ]
   }
 ]

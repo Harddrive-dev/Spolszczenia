@@ -29595,6 +29595,42 @@
     ]
   },
   {
+    "game": "IMSCARED",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Nimbostratus",
+    "link": "https://bazaspolszczen.pl/games/imscared/nimbostratus",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-18",
+    "img": "https://cdn.grypopolsku.pl/okladki/imscared-fd0ab890.webp",
+    "opis": "Imscared to niezależna gra grozy typu meta-horror z pikselową grafiką, stworzona przez włoskiego twórcę Ivana Zanottiego. Gracz eksploruje mroczne otoczenia, rozwiązuje zagadki i jest śledzony przez istotę zwaną White Face, która potrafi manipulować komputerem gracza.",
+    "steam": 429720,
+    "upd": "2026-12-18"
+  },
+  {
+    "game": "StarFox",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=starfox",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-18",
+    "img": "https://cdn.grypopolsku.pl/okladki/starfox-f5bf4c2d.webp",
+    "opis": "Star Fox to kosmiczna strzelanka zręcznościowa, będąca remake'iem gry Star Fox 64 (w Europie znanej jako Lylat Wars). Gracz wciela się w Foxa McClouda, lidera najemnego oddziału Star Fox, i walczy z armią naukowca Androssa, wyzwalając układ Lylat planeta po planecie. Podczas misji pilotuje myśliwiec Arwing, przelatując przez pola asteroid, atmosfery obcych planet i wrogie strefy.",
+    "instrPaczka": 1,
+    "upd": "2026-12-18",
+    "tworcy": [
+      "Misstgun",
+      "Lisa_"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29653,41 +29689,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-17"
     }
-  },
-  {
-    "game": "IMSCARED",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "Nimbostratus",
-    "link": "https://bazaspolszczen.pl/games/imscared/nimbostratus",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-18",
-    "img": "https://cdn.grypopolsku.pl/okladki/imscared-fd0ab890.webp",
-    "opis": "Imscared to niezależna gra grozy typu meta-horror z pikselową grafiką, stworzona przez włoskiego twórcę Ivana Zanottiego. Gracz eksploruje mroczne otoczenia, rozwiązuje zagadki i jest śledzony przez istotę zwaną White Face, która potrafi manipulować komputerem gracza.",
-    "steam": 429720,
-    "upd": "2026-12-18"
-  },
-  {
-    "game": "StarFox",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=starfox",
-    "genre": "Strzelanka",
-    "dodano": "2026-12-18",
-    "img": "https://cdn.grypopolsku.pl/okladki/starfox-f5bf4c2d.webp",
-    "opis": "Star Fox to kosmiczna strzelanka zręcznościowa, będąca remake'iem gry Star Fox 64 (w Europie znanej jako Lylat Wars). Gracz wciela się w Foxa McClouda, lidera najemnego oddziału Star Fox, i walczy z armią naukowca Androssa, wyzwalając układ Lylat planeta po planecie. Podczas misji pilotuje myśliwiec Arwing, przelatując przez pola asteroid, atmosfery obcych planet i wrogie strefy.",
-    "instrPaczka": 1,
-    "upd": "2026-12-18",
-    "tworcy": [
-      "Misstgun",
-      "Lisa_"
-    ]
   }
 ]

@@ -9,6 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(DIR, "karta", "logo-gpp.png")).toString("base64");
+const LK = { LoreSpeak: "lorespeak.png", GameReader: "gamereader.png" };
+for (const k in LK) { try { LK[k] = "data:image/png;base64," + fs.readFileSync(path.join(DIR, "..", "img", LK[k])).toString("base64"); } catch { delete LK[k]; } }
 const CHROME = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => p && fs.existsSync(p));
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -16,7 +18,7 @@ const ETYK = { nowa: "NOWE W KATALOGU", sp: "NOWE SPOLSZCZENIE", dub: "NOWY DUBB
 const KOLOR = { nowa: "#a95dfb", sp: "#a95dfb", dub: "#e8905f", aktualizacja: "#4fb3ff", test: "#e8905f" };
 
 export function kartaHtml(g, typ, o = {}) {
-  const pola = (o.pola || []).filter(p => p.value && p.value !== "—").slice(0, 5);
+  const pola = (o.pola || []).filter(p => p.value && p.value !== "—").slice(0, 6);
   // 12.12: wszystko większe – na telefonie Discord pokazuje kartę ok. 3× mniejszą (najmniejszy tekst ≥ 22 px)
   const okl = o.okladka || "";
   const nazwa = String(g.game || "");
@@ -24,7 +26,9 @@ export function kartaHtml(g, typ, o = {}) {
   const linie = 2; // dużo kafelków = tytuł najwyżej w 2 linijkach, żeby nic na siebie nie wjechało
   const kol = KOLOR[typ] || "#a95dfb";
   const gatunek = g.genre ? `<span class=gat>${esc(g.genre)}</span>` : "";
-  const kafle = pola.map(p => `<div class=k><i>${esc(p.name)}</i><b>${esc(String(p.value).slice(0, 60))}</b></div>`).join("");
+  // kafelek „Lektor” = logo LoreSpeak / GameReader zamiast samego napisu (gdy logo się nie wczyta – napis)
+  const lkB = v => { const n = String(v).split(" + "); return n.every(x => LK[x]) ? `<b class="lk${n.length > 1 ? " dw" : ""}">${n.map(x => `<img src="${LK[x]}" alt="${esc(x)}">`).join("")}</b>` : `<b>${esc(String(v).slice(0, 60))}</b>`; };
+  const kafle = pola.map(p => `<div class="k${p.name === "Lektor" ? " kl" : ""}"><i>${esc(p.name)}</i>${p.name === "Lektor" ? lkB(p.value) : `<b>${esc(String(p.value).slice(0, 60))}</b>`}</div>`).join("");
   return `<!doctype html><html><head><meta charset=utf-8>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=block">
 <style>
@@ -50,9 +54,14 @@ h1{font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:12px;font-siz
 .k{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 16px;max-width:100%}
 .k i{display:block;font-style:normal;font-size:20px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b781ff;margin-bottom:3px}
 .k b{display:block;font-size:35px;font-weight:800;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px}
+.k.kl{border-color:#8e5cd9;background:rgba(142,92,217,.16)}
+.k b.lk{display:flex;align-items:center;gap:14px;height:42px}
+.k b.lk img{height:34px;width:auto;display:block}
+.k b.lk.dw{gap:10px}.k b.lk.dw img{height:26px}
+.kafle.du{gap:8px}.kafle.du .k{padding:6px 13px}.kafle.du .k b{font-size:30px}.kafle.du .k b.lk{height:36px}
 </style></head><body><div class=tlo></div><div class=cien></div><div class=ramka></div>
 <div class="okl${okl ? "" : " brak"}">${okl ? "" : esc(nazwa.slice(0, 1).toUpperCase())}</div>
-<div class=prawa><div class=logo></div><div class=gora><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div>${gatunek}</div><h1>${esc(nazwa)}</h1><div class=kafle>${kafle}</div></div>
+<div class=prawa><div class=logo></div><div class=gora><div class=ety>${esc(ETYK[typ] || "NOWOŚĆ")}</div>${gatunek}</div><h1>${esc(nazwa)}</h1><div class="kafle${pola.length > 4 ? " du" : ""}">${kafle}</div></div>
 <script>
 // 14.12: nazwa w 2 linijkach + 2 rzędy kafelków nie mieściły się (Wuthering Waves – etykieta wjechała na logo) → zmniejszamy nazwę, aż wszystko się zmieści
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {

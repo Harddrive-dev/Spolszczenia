@@ -32,6 +32,9 @@ function gameEmbed(g, typ, extra) {
   const au = authors(g);
   if (au.length) fields.push({ name: "Autor", value: au.join(", ").slice(0, 200), inline: true });
   fields.push({ name: "Zakres", value: kind(g), inline: true });
+  // 18.12: lektor AI (LoreSpeak / GameReader) – osobny kafelek, na karcie z logo (prośba właściciela: Talos Principle 2 bez informacji o lektorze)
+  const lk = [/^https?:\/\//.test(g.lore || "") ? "LoreSpeak" : "", /^https?:\/\//.test(g.gamereader || "") ? "GameReader" : ""].filter(Boolean);
+  if (lk.length) fields.push({ name: "Lektor", value: lk.join(" + "), inline: true });
   if (g.status && g.pl !== "of") fields.push({ name: "Status", value: g.status + ((g.status === "W trakcie" || g.status === "Korekta") && g.prog ? ` (${g.prog}%)` : ""), inline: true });
   if (g.ver && g.ver !== "—") fields.push({ name: "Wersja", value: String(g.ver).slice(0, 40), inline: true });
   if (g.platform) fields.push({ name: "Platforma", value: String(g.platform).slice(0, 80), inline: true });

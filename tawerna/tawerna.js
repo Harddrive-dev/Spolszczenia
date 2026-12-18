@@ -1293,6 +1293,17 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)czNo
 // Najpierw z pamięci („ok.c” promocje, „ok.cz” czat – dane publiczne), plik i baza w tle; przerysowanie tylko przy zmianie (put).
 var OKK="d:okazje",OKURL="https://statystyki.grypopolsku.pl/okazje.json",OKD=null,OKO={p:false,h:false},OKT=0,OKTM=null,OKC=null,OKCT=0,OKCP=0,OKSEND=false;
 try{OKD=JSON.parse(localStorage.getItem("ok.c")||"null")}catch(e){OKD=null}
+// (18.12, właściciel) powrót ze strony gry (Wstecz) = to samo miejsce na liście: przed wyjściem zapisujemy kliknięty kafelek (ok.p, sessionStorage),
+// po powrocie ustawiamy go w tym samym miejscu ekranu (kilka razy przez ~3 s, bo wyżej mogą dochodzić darmowe gry / ulubione); przewinięcie przez osobę przerywa
+var OKPOW=null;
+function okPozZap(r){try{var id=r&&r.getAttribute("data-okid")||"",ks=id?[].slice.call(document.querySelectorAll('.okk[data-okid="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]')):[];sessionStorage.setItem("ok.p",JSON.stringify({id:id,i:ks.indexOf(r),top:r?Math.round(r.getBoundingClientRect().top):0,y:Math.round(window.scrollY),n:OKO.n||0,t:Date.now()}))}catch(e){}}
+if(OKP){try{var okNav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type,okPz=JSON.parse(sessionStorage.getItem("ok.p")||"null");
+  if(okNav==="back_forward"&&okPz&&Date.now()-okPz.t<36e5){OKPOW=okPz;OKO.n=okPz.n||0;if("scrollRestoration" in history)history.scrollRestoration="manual"}}catch(e){}
+  window.addEventListener("pagehide",function(){try{var o=JSON.parse(sessionStorage.getItem("ok.p")||"null");if(!o||Date.now()-o.t>5000)okPozZap(null)}catch(e){}});
+  if(OKPOW){var okPozStop=function(){OKPOW=null};["wheel","touchstart","keydown","mousedown"].forEach(function(n){window.addEventListener(n,okPozStop,{once:true,passive:true})});
+    var okPoz=function(){var p=OKPOW;if(!p)return;var el=null;if(p.id){var ks=document.querySelectorAll('.okk[data-okid="'+(window.CSS&&CSS.escape?CSS.escape(p.id):p.id)+'"]');el=ks[p.i]||ks[0]||null}
+      if(el)window.scrollTo(0,Math.max(0,Math.round(window.scrollY+el.getBoundingClientRect().top-p.top)));else if(!p.id&&document.documentElement.scrollHeight>p.y+innerHeight/2)window.scrollTo(0,p.y)};
+    [0,150,400,800,1300,2000,3000].forEach(function(ms){setTimeout(function(){requestAnimationFrame(okPoz)},ms)});setTimeout(function(){OKPOW=null},3200)}}
 try{OKC=JSON.parse(localStorage.getItem("ok.cz")||"null")}catch(e){OKC=null}
 function okJest(){return S.view==="feed"&&S.gra===OKK&&!S.tryb&&!!$("okz")}
 function okZl(v){v=+v;if(!isFinite(v))return "";return (v===0?"0":v.toFixed(2).replace(".",","))+" zł"}
@@ -1621,7 +1632,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||
     sb.from("okazje_czat").delete().eq("id",id).then(function(r){if(r.error)throw r.error;OKC=(OKC||[]).filter(function(w){return w.id!==id});okCzatZap();okCzatRys()}).catch(function(er){x.disabled=false;toast("Nie udało się usunąć: "+plErr(er),true)});return}
   if(t.closest("a,button,input"))return;var r=t.closest("[data-oku]");if(r){if(okDoGry(r,e))return;var u=okUrl(r.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")}});
 // (18.12, właściciel) kafelek gry z naszego katalogu → strona gry u nas (tam ramka „Gra w promocji” z linkiem do sklepu); gry spoza katalogu (Hity) – dalej sklep
-function okDoGry(r,e){var g=r.getAttribute("data-okg");if(!g||!/^\/gra\/[a-z0-9-]+\/$/.test(g))return false;if(e&&(e.ctrlKey||e.metaKey||e.shiftKey))window.open(g,"_blank");else location.href=g;return true}
+function okDoGry(r,e){var g=r.getAttribute("data-okg");if(!g||!/^\/gra\/[a-z0-9-]+\/$/.test(g))return false;if(e&&(e.ctrlKey||e.metaKey||e.shiftKey))window.open(g,"_blank");else{okPozZap(r);location.href=g}return true}
 document.addEventListener("auxclick",function(e){if(e.button!==1||!e.target||!e.target.closest||e.target.closest("a,button,input"))return;var r=e.target.closest(".okk[data-okg]");if(r){e.preventDefault();window.open(r.getAttribute("data-okg"),"_blank")}});
 document.addEventListener("keydown",function(e){if(e.key!=="Enter"||!e.target||!e.target.matches||!e.target.matches(".okk[data-oku]"))return;if(okDoGry(e.target,e))return;var u=okUrl(e.target.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")});
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="okso"){OKU.sort=e.target.value;OKO.n=0;okUZap();okWyn()}});

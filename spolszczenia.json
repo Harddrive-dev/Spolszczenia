@@ -17804,13 +17804,13 @@
         "ver": "1.4.6 (GOG)",
         "upd": "2026-12-17",
         "dodano": "2026-12-17",
-        "instr": "**Spolszczenie 1.4.6 do wersji GOG**\nGra w wersji 1.2 (23840) • Windows 10/11 (64-bit)\n\nPrzygotowałem polskie menu, opisy i napisy do dialogów. Dodałem wybór rozdzielczości przy uruchamianiu gry i automatyczną korektę pola widzenia. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n**Instalacja**\n1. Zainstaluj grę z GOG. Jeśli masz już zapisy rozgrywki, zrób ich kopię.\n2. Rozpakuj Indiana_Jones_PL_1.4.6_GOG.rar, uruchom instalator i kliknij „Dalej”.\n3. Jeśli instalator nie wykryje gry, wskaż jej główny folder, w którym znajduje się katalog Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n**Autorstwo**\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz w instalatorze.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.6 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "instr": "**Spolszczenie 1.4.6 do wersji GOG**\nWymagana wersja gry z GOG – 1.2 (23840) • Windows 10/11 (64-bit)\n\nGra na GOG\nhttps://www.gog.com/pl/game/indiana_jones_and_the_infernal_machine\n\nPrzygotowałem polskie menu, opisy i napisy do dialogów. Dodałem wybór rozdzielczości przy uruchamianiu gry i automatyczną korektę pola widzenia. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n**Instalacja**\n1. Zainstaluj grę z GOG. Jeśli masz już zapisy rozgrywki, zrób ich kopię.\n2. Rozpakuj Indiana_Jones_PL_1.4.6_GOG.rar, uruchom instalator i kliknij „Dalej”.\n3. Jeśli instalator nie wykryje gry, wskaż jej główny folder, w którym znajduje się katalog Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n**Autorstwo**\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz w instalatorze.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.6 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
         "paczka": true
       }
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-17"
+      "dzien": "2026-12-18"
     }
   },
   {
@@ -29502,16 +29502,20 @@
       {
         "t": "💬 Zgłoś problem w Tawernie",
         "u": "https://grypopolsku.pl/tawerna/"
+      },
+      {
+        "t": "🎮 Carmageddon 2: Carpocalypse Now na GOG",
+        "u": "https://www.gog.com/en/game/carmageddon_2_carpocalypse_now"
       }
     ],
     "instrPaczka": 1,
-    "instr": "**Polskie menu 1.0 do wydania GOG 2.1.0.28.** Po polsku zobaczysz menu główne, ustawienia obrazu i sterowania oraz opcje gry sieciowej. Pakiet zawiera 258 wpisów i czcionki z polskimi znakami. Tłumaczenie obejmuje wyłącznie menu.\n\n**Instalacja**\n1. Zamknij grę, rozpakuj archiwum RAR i uruchom instalator. Kliknij „Dalej”.\n2. Wskaż **CARMA2_HW.EXE** w głównym folderze gry. W tym samym folderze powinien znajdować się plik DATA.TWT.\n3. Sprawdź ścieżkę i potwierdź instalację. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nInstalator wymaga 64-bitowego systemu Windows 10 (od wersji 1607) lub Windows 11 oraz możliwości zapisu w folderze gry.\n\n**Jak przywrócić poprzednie menu?**\nZachowaj w folderze gry plik **Na100_Menu_PL_1.0.bak**. Zamknij grę, ponownie uruchom instalator, wskaż ten sam plik CARMA2_HW.EXE i potwierdź przywrócenie.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Carmageddon II. Podaj „Na100procent 1.0 GOG”, nazwę ekranu i rozdzielczość. Jeśli napis jest ucięty, dołącz zrzut ekranu.\n\n**Opracowanie**\nNa100procent – redakcja menu, dopasowanie podpisów, polskie znaki w czcionkach i instalator.",
+    "instr": "**Polskie menu 1.0**\nWymagana jest wersja 2.1.0.28 gry Carmageddon II: Carpocalypse Now z GOG.\n\nPo polsku zobaczysz menu główne, ustawienia obrazu i sterowania oraz opcje gry sieciowej. Pakiet zawiera 258 wpisów i czcionki z polskimi znakami. Tłumaczenie obejmuje wyłącznie menu.\n\n\n**Instalacja**\n1. Zamknij grę, rozpakuj archiwum RAR i uruchom instalator. Kliknij „Dalej”.\n2. Wskaż **CARMA2_HW.EXE** w głównym folderze gry. W tym samym folderze powinien znajdować się plik DATA.TWT.\n3. Sprawdź ścieżkę i potwierdź instalację. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nInstalator wymaga 64-bitowego systemu Windows 10 (od wersji 1607) lub Windows 11 oraz możliwości zapisu w folderze gry.\n\n**Jak przywrócić poprzednie menu?**\nZachowaj w folderze gry plik **Na100_Menu_PL_1.0.bak**. Zamknij grę, ponownie uruchom instalator, wskaż ten sam plik CARMA2_HW.EXE i potwierdź przywrócenie.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Carmageddon II. Podaj „Na100procent 1.0 GOG”, nazwę ekranu i rozdzielczość. Jeśli napis jest ucięty, dołącz zrzut ekranu.\n\n**Opracowanie**\nNa100procent – redakcja menu, dopasowanie podpisów, polskie znaki w czcionkach i instalator.",
     "tworcy": [
       "Na100procent"
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-17"
+      "dzien": "2026-12-18"
     }
   },
   {
@@ -29701,16 +29705,20 @@
       {
         "t": "💬 Zgłoś problem w Tawernie",
         "u": "https://grypopolsku.pl/tawerna/"
+      },
+      {
+        "t": "🎮 Heretic Kingdoms: The Inquisition na GOG",
+        "u": "https://www.gog.com/en/game/heretic_kingdoms_the_inquisition"
       }
     ],
     "instrPaczka": 1,
-    "instr": "**Spolszczenie 1.0 RC4 do wersji GOG 1.5**\nPrzygotowałem polskie menu, teksty dialogów i narracji, komunikaty, podpisy na mapie oraz opisy zadań i przedmiotów. Głosy pozostają po angielsku. Numer 1.0 w nazwie archiwum oznacza wersję instalatora.\n\n**Instalacja**\n1. Zamknij grę i rozpakuj archiwum **Kult_PL_1.0_GOG.rar**.\n2. Uruchom **Kult_PL_1.0_GOG.exe** i kliknij „Dalej”.\n3. Sprawdź folder gry. Jeśli instalator go nie znalazł, kliknij „Przeglądaj…” i wskaż **kult.exe**.\n4. Wybierz „Zainstaluj / napraw”.\n\n**Jak uruchomić grę po polsku?**\nOtwórz **Kult_Starter.exe** w folderze gry. W starterze ustawisz rozdzielczość, skalę interfejsu i widok kamery.\n\n**Naprawa i usuwanie**\nPonownie uruchom instalator. Wybierz „Zainstaluj / napraw”, aby naprawić instalację, lub „Odinstaluj”, aby przywrócić poprzednie pliki.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Kult: Heretic Kingdoms. W zgłoszeniu podaj „Na100procent · 1.0 RC4 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
+    "instr": "**Spolszczenie 1.0 RC4**\nWymagana jest wersja 1.5 z GOG. W sklepie gra nosi tytuł **Heretic Kingdoms: The Inquisition**.\n\nPrzygotowałem polskie menu, teksty dialogów i narracji, komunikaty, podpisy na mapie oraz opisy zadań i przedmiotów. Głosy pozostają po angielsku. Numer 1.0 w nazwie archiwum oznacza wersję instalatora.\n\n**Instalacja**\n1. Zamknij grę i rozpakuj archiwum **Kult_PL_1.0_GOG.rar**.\n2. Uruchom **Kult_PL_1.0_GOG.exe** i kliknij „Dalej”.\n3. Sprawdź folder gry. Jeśli instalator go nie znalazł, kliknij „Przeglądaj…” i wskaż **kult.exe**.\n4. Wybierz „Zainstaluj / napraw”.\n\n**Jak uruchomić grę po polsku?**\nOtwórz **Kult_Starter.exe** w folderze gry. W starterze ustawisz rozdzielczość, skalę interfejsu i widok kamery.\n\n**Naprawa i usuwanie**\nPonownie uruchom instalator. Wybierz „Zainstaluj / napraw”, aby naprawić instalację, lub „Odinstaluj”, aby przywrócić poprzednie pliki.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Kult: Heretic Kingdoms. W zgłoszeniu podaj „Na100procent · 1.0 RC4 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
     "tworcy": [
       "Na100procent"
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-17"
+      "dzien": "2026-12-18"
     }
   }
 ]

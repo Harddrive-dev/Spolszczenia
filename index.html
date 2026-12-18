@@ -3045,10 +3045,12 @@ var STEAM={st:null,row:null,loading:false,msg:null,tab:"all",more:false,armed:fa
 var STEAM_CB=(function(){try{var u=new URLSearchParams(location.search);if(u.get("steam")!=="cb")return null;var p={};u.forEach(function(v,k){if(k.indexOf("openid.")===0)p[k]=v});history.replaceState(null,"",location.pathname+STHASH);return{n:u.get("n")||"",p:p}}catch(e){return null}})();
 function stNorm(t){return String(t||"").toLowerCase().replace(/[™®©]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
 function stNorm2(t){return stNorm(t).replace(/ (game of the year|goty|definitive|complete|enhanced|deluxe|ultimate|gold|premium|standard)( edition)?$/,"").trim()}
+// (18.12, gracz AnonPL) spolszczenie tylko do wersji GOG (w nazwie albo wersji „GOG” bez „Steam”) – na Steamie nie zadziała, więc nie trafia do „Moich gier Steam”
+function stTylkoGog(g){var t=String(g.game||"")+" "+String(g.ver||"");return /\bGOG\b/.test(t)&&!/steam/i.test(t)}
 function steamMatches(){var row=STEAM.row;if(!row||!Array.isArray(row.games))return[];
   // Najpierw po numerze gry na Steamie (pole „steam” w katalogu), a gry bez numeru po nazwie.
   // Gry tylko „Zapowiedź” (bez gotowego spolszczenia) nie trafiają do „Moich gier Steam” – tak samo jak w Nowościach na stronie głównej.
-  var byId=Object.create(null),idx=Object.create(null);items.forEach(function(g){if(!/pc/i.test(g.platform||"PC"))return;if(g.status==="Zapowiedź"&&!(g.spolszczenia||[]).some(function(x){return x&&x.status&&x.status!=="Zapowiedź"}))return;var sid=g.steam;sid=Array.isArray(sid)?sid:(sid?[sid]:[]);
+  var byId=Object.create(null),idx=Object.create(null);items.forEach(function(g){if(!/pc/i.test(g.platform||"PC"))return;if(stTylkoGog(g))return;if(g.status==="Zapowiedź"&&!(g.spolszczenia||[]).some(function(x){return x&&x.status&&x.status!=="Zapowiedź"}))return;var sid=g.steam;sid=Array.isArray(sid)?sid:(sid?[sid]:[]);
     if(sid.length){sid.forEach(function(i){(byId[i]=byId[i]||[]).push(g)});return}
     var a=stNorm(g.game),b=stNorm2(g.game);if(a&&!idx[a])idx[a]=g;if(b&&!idx[b])idx[b]=g});
   var seen=Object.create(null),out=[];function add(g){if(g&&!seen[keyOf(g)]){seen[keyOf(g)]=1;out.push(g)}}

@@ -52,11 +52,13 @@ function stEvDate(g){var d=String(g.dodano||""),u=String(g.upd||""),e=u>d?u:d;(A
 function stSince(){var d=new Date(Date.now()-30*864e5),x=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return x>"2026-10-31"?x:"2026-10-31"}
 function stN(t){return String(t||"").toLowerCase().replace(/[™®©]/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
 function stN2(t){return stN(t).replace(/ (game of the year|goty|definitive|complete|enhanced|deluxe|ultimate|gold|premium|standard)( edition)?$/,"").trim()}
+// (18.12, gracz AnonPL) spolszczenie tylko do wersji GOG (w nazwie albo wersji „GOG” bez „Steam”) – na Steamie nie zadziała, więc nie trafia do „Moich gier Steam”
+function stTylkoGog(g){var t=String(g.game||"")+" "+String(g.ver||"");return /\bGOG\b/.test(t)&&!/steam/i.test(t)}
 async function steamCount(){var u=me();if(!u)return;try{var r=await sb.from("steam_links").select("games").maybeSingle();if(r.error||!r.data||!Array.isArray(r.data.games))return;
   // katalog z pamięci przeglądarki (zapisuje go strona główna, Cache Storage „gp-katalog-v1”), a gdy go nie ma – z serwera
   var items=null;try{if(window.caches){var cr=await caches.open("gp-katalog-v1").then(function(c){return c.match("/spolszczenia.json")});if(cr)items=await cr.json()}}catch(e){}
   if(!Array.isArray(items))items=await fetch("/spolszczenia.json").then(function(x){return x.json()});if(!Array.isArray(items)||!me()||me().id!==u.id)return;
-  var byId=Object.create(null),idx=Object.create(null);items.forEach(function(g){if(!g||!/pc/i.test(g.platform||"PC"))return;if(g.status==="Zapowiedź"&&!(g.spolszczenia||[]).some(function(x){return x&&x.status&&x.status!=="Zapowiedź"}))return;
+  var byId=Object.create(null),idx=Object.create(null);items.forEach(function(g){if(!g||!/pc/i.test(g.platform||"PC"))return;if(stTylkoGog(g))return;if(g.status==="Zapowiedź"&&!(g.spolszczenia||[]).some(function(x){return x&&x.status&&x.status!=="Zapowiedź"}))return;
     var sid=g.steam;sid=Array.isArray(sid)?sid:(sid?[sid]:[]);if(sid.length){sid.forEach(function(i){(byId[i]=byId[i]||[]).push(g)});return}
     var a=stN(g.game),b=stN2(g.game);if(a&&!idx[a])idx[a]=g;if(b&&!idx[b])idx[b]=g});
   var seen=new Set();r.data.games.forEach(function(x){var id=Array.isArray(x)?x[0]:(x&&x.appid),n=Array.isArray(x)?x[1]:(x&&x.name);if(byId[id]){byId[id].forEach(function(g){seen.add(g)});return}var g=idx[stN(n)]||idx[stN2(n)];if(g)seen.add(g)});

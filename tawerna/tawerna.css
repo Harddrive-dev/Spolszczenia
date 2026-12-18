@@ -1081,3 +1081,5 @@ main.tw{min-height:100vh}
 @media (max-width:700px){.okrw{font-size:12px;gap:3px 8px}.okrw .okski{width:16px;height:16px}.okl .okrw{justify-content:flex-start}}
 @media (min-width:1350px){.okcols2:not([data-t="w"])>#okczat{margin-top:-66px}}
 @media (min-width:1350px){.okcols2:not([data-t="w"])>#okczat .okml{flex:1 1 0;max-height:none;min-height:150px;overflow-y:auto}}
+/* (18.12, właściciel) długa wiadomość na czacie okazji – dymek do samego końca; ✕ (usuń) nie zajmuje miejsca, pokazuje się w rogu dymka */
+.okmsg .okx{position:absolute;right:4px;top:3px;background:var(--bg);line-height:1}

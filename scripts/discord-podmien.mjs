@@ -27,6 +27,8 @@ function pola(g) {
   const au = authors(g);
   if (au.length) f.push({ name: "Autor", value: au.join(", ").slice(0, 200) });
   f.push({ name: "Zakres", value: kind(g) });
+  const lk = [/^https?:\/\//.test(g.lore || "") ? "LoreSpeak" : "", /^https?:\/\//.test(g.gamereader || "") ? "GameReader" : ""].filter(Boolean);
+  if (lk.length) f.push({ name: "Lektor", value: lk.join(" + ") });
   if (g.status && g.pl !== "of") f.push({ name: "Status", value: g.status + ((g.status === "W trakcie" || g.status === "Korekta") && g.prog ? ` (${g.prog}%)` : "") });
   if (g.ver && g.ver !== "—") f.push({ name: "Wersja", value: String(g.ver).slice(0, 40) });
   if (g.platform) f.push({ name: "Platforma", value: String(g.platform).slice(0, 80) });
@@ -74,7 +76,10 @@ for (const m of wiad) {
 }
 const WERSJA = "k5";   // zmienić przy następnej zmianie wyglądu karty
 const juzNowa = e => e.image && new RegExp(WERSJA + "-karta\\d+\\.png").test(e.image.url || "");
-const doPodmiany = wiad.filter(m => m.webhook_id === wh.id && (m.embeds || []).some(e => TYPY.some(([p]) => (e.title || "").startsWith(p)) && !juzNowa(e)));
+// GRY="adres1,adres2" (adresy z /gra/<adres>/) = podmień tylko ogłoszenia tych gier (18.12: Talos Principle 2 – kafelek Lektor)
+const TYLKO = new Set(String(process.env.GRY || "").split(",").map(x => x.trim()).filter(Boolean));
+const adrE = e => (/\/gra\/([^/]+)\//.exec(e.url || "") || [])[1];
+const doPodmiany = wiad.filter(m => m.webhook_id === wh.id && (m.embeds || []).some(e => TYPY.some(([p]) => (e.title || "").startsWith(p)) && !juzNowa(e) && (!TYLKO.size || TYLKO.has(adrE(e)))));
 console.log(`Ogłoszeń do podmiany: ${doPodmiany.length}`);
 
 let ok = 0, bez = 0, bl = 0, rys = 0, brakGry = 0;

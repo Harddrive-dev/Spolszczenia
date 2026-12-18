@@ -8,6 +8,10 @@ on:
         description: "Próba – nic nie zmieniaj, tylko policz"
         type: boolean
         default: true
+      gry:
+        description: "Tylko te gry (adresy z /gra/<adres>/, po przecinku) – puste = wszystkie"
+        type: string
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -25,6 +29,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DRY: ${{ inputs.proba && '1' || '0' }}
+          GRY: ${{ inputs.gry }}
           KARTY_DIR: /tmp/karty
         run: mkdir -p /tmp/karty && node scripts/discord-podmien.mjs
       - uses: actions/upload-artifact@v4

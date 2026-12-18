@@ -3691,8 +3691,11 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   if(n.style.display==="none")n.style.display=""; // (5.12) panel ukryty na innej stronie (np. głównej) – wcześniej pokazywało go dopiero czyszczenie stylu, którego już nie robimy
   var r=v.getBoundingClientRect();
   if(r.left>=236){if(n.className!=="pfside wide"){n.style.cssText="";n.className="pfside wide"}var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
-    if(mb&&mb.offsetParent&&(onPul||onNz||onSubs||onMods||onNews))tp=Math.min(tp,mb.getBoundingClientRect().top);
-    n.style.left=Math.round(r.left-226-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
+    var lx=r.left;
+    // (18.12, zrzut właściciela) pasek Moderacji jest szerszy niż widok Zgłoszeń – panel stał na nim i zasłaniał „Dodaj spolszczenie”.
+    // Jest miejsce z lewej paska → panel obok paska; nie ma → panel pod paskiem (obok widoku)
+    if(mb&&mb.offsetParent&&(onPul||onNz||onSubs||onMods||onNews)){var mr=mb.getBoundingClientRect();if(mr.left<r.left){if(mr.left>=236){lx=mr.left;tp=mr.top}else tp=Math.max(tp,mr.bottom+10)}else tp=Math.min(tp,mr.top)}
+    n.style.left=Math.round(lx-226-pr.left)+"px";n.style.top=Math.round(tp-pr.top)+"px"}
   else{if(n.className!=="pfside"){n.style.cssText="";n.className="pfside"}var mw=getComputedStyle(v).maxWidth;if(n.style.maxWidth!==mw)n.style.maxWidth=mw;if(n.style.marginLeft!=="auto"){n.style.marginLeft="auto";n.style.marginRight="auto"}
     var ak=n.querySelector(".pfsb.on");if(ak&&(ak.offsetLeft<n.scrollLeft||ak.offsetLeft+ak.offsetWidth>n.scrollLeft+n.clientWidth))n.scrollLeft=Math.max(0,ak.offsetLeft-12)}}   // (5.12) na telefonie podświetlona pozycja zawsze widoczna w rządku
 window.addEventListener("resize",function(){sideUI()});

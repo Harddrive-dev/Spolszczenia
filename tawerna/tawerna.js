@@ -719,7 +719,13 @@ function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=
   }).catch(function(x){btn.disabled=false;btn.textContent="Opublikuj";err("Nie udało się opublikować: "+plErr(x))})}
 // galeria we wpisie: 1 zdjęcie – duże, 2–4 – siatka; kliknięcie – powiększenie (strzałki, Esc)
 function galHtml(z){z=(z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);if(!z.length)return "";
-  return '<div class="twgal n'+z.length+'">'+z.map(function(u,i){return '<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>'}).join("")+'</div>'}
+  return '<div class="twgal n'+z.length+'">'+z.map(function(u,i){return '<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"'+(z.length===1&&GI&&GI[u]?' style="aspect-ratio:'+GI[u]+'"':'')+'></button>'}).join("")+'</div>'}
+// (18.12, strażnik na VPS: Tawerna CLS 0,14 po przewinięciu i F5) pojedyncze zdjęcie we wpisie nie miało wysokości, dopóki się nie wczytało –
+// wpisy pod nim zjeżdżały o ~350 px. Proporcje zdjęcia zapamiętujemy („tw.gi”, 300 ostatnich) i przy następnym rysowaniu miejsce jest od razu.
+var GI={};try{GI=JSON.parse(localStorage.getItem("tw.gi")||"{}")||{}}catch(e){}
+document.addEventListener("load",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!i.naturalWidth||!i.naturalHeight||!i.closest||!i.closest(".twgal.n1"))return;
+  var u=i.getAttribute("src"),r=+(i.naturalWidth/i.naturalHeight).toFixed(3);if(!u||!r||GI[u]===r)return;i.style.aspectRatio=String(r);delete GI[u];GI[u]=r;
+  try{var k=Object.keys(GI);k.slice(0,Math.max(0,k.length-300)).forEach(function(x){delete GI[x]});localStorage.setItem("tw.gi",JSON.stringify(GI))}catch(x){}},true);
 // (4.12) zdjęcie w rozmowie doczytuje się po narysowaniu czatu i wydłuża listę – wtedy czat zostawał „w połowie”; po wczytaniu zdjęcia dosuwamy na koniec (chyba że ktoś sam przewinął wyżej)
 document.addEventListener("load",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!i.closest)return;var m=i.closest("#twczmsg");if(!m)return;if(m.scrollHeight-m.scrollTop-m.clientHeight<=i.offsetHeight+120)m.scrollTop=m.scrollHeight},true);
 function galOpen(btn){var g=btn.closest(".twgal");lbOpen([].slice.call(g.querySelectorAll("img")).map(function(i){return i.src}),+btn.getAttribute("data-gal"))}

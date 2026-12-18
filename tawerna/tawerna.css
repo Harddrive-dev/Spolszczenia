@@ -1079,3 +1079,4 @@ main.tw{min-height:100vh}
 .okrw .okski{width:18px;height:18px}
 .okl .okrw{justify-content:flex-end}
 @media (max-width:700px){.okrw{font-size:12px;gap:3px 8px}.okrw .okski{width:16px;height:16px}.okl .okrw{justify-content:flex-start}}
+@media (min-width:1350px){.okcols2:not([data-t="w"])>#okczat{margin-top:-66px}}

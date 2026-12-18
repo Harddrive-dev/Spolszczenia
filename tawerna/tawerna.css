@@ -1030,3 +1030,15 @@ main.tw{min-height:100vh}
 .okssn{font-size:11.5px;color:var(--muted)}
 .okl .okss{margin-top:4px}
 .oknj{font-weight:800;color:#7bd88f;margin-right:2px}
+
+/* (18.12) sklep i „Najtaniej w” tuż nad ceną; „W innych sklepach” pod ceną (kafelki) albo w opisie (lista) */
+.okkw{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:13.5px;color:var(--muted)}
+.okkw .oknj{margin:0}.okkw .oksk{color:var(--text);font-weight:700}
+.okssP{flex-basis:100%;order:5}.okkp .okkbt{order:6}
+.okssP .okss{margin:4px 0 2px}
+.okssT{display:none}
+.okl .okssT{display:block}.okl .okssP{display:none}
+.okl .okkw{justify-content:flex-end;font-size:12.5px}
+.okkp .okss .okssi b{font-size:13.5px;color:var(--text)}.okkp .okss .okssi:not(.pr) b{color:var(--muted)}
+.okkp .okss .okssi s{display:none}
+@media (max-width:700px){.okkw{font-size:12px;gap:4px}.okkw .okski{width:18px;height:18px}.okkp .okss .okssi b{font-size:12.5px}.okkp .okss .okssi{padding:2px 6px 2px 3px;gap:4px}}

@@ -1,4 +1,18 @@
 {
+ "007-first-light": [
+  {
+   "slug": "007-first-light-dostanie-kontynuacje-io-interactive-potwierdza",
+   "title": "007 First Light dostanie kontynuację. IO Interactive potwierdza drugą część",
+   "category": "Zapowiedź",
+   "date": "2026-12-18"
+  },
+  {
+   "slug": "007-first-light-ponad-5-mln-sprzedanych-egzemplarzy",
+   "title": "007 First Light sprzedało się w ponad 5 mln egzemplarzy. Jest też darmowy dodatek",
+   "category": "Newsy",
+   "date": "2026-12-12"
+  }
+ ],
  "the-long-dark": [
   {
    "slug": "the-long-dark-2-pierwszy-gameplay-wczesny-dostep-w-2027",
@@ -169,14 +183,6 @@
    "title": "Nowy Batman: Arkham pod koniec 2028? Przeciek o Unreal Engine 5 i nowym głosie Batmana",
    "category": "Plotka",
    "date": "2026-12-13"
-  }
- ],
- "007-first-light": [
-  {
-   "slug": "007-first-light-ponad-5-mln-sprzedanych-egzemplarzy",
-   "title": "007 First Light sprzedało się w ponad 5 mln egzemplarzy. Jest też darmowy dodatek",
-   "category": "Newsy",
-   "date": "2026-12-12"
   }
  ],
  "hollow-knight-silksong": [

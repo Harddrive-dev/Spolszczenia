@@ -1484,7 +1484,7 @@ function okSsHtml(g){var a=okSsW(g).filter(function(s){return +s[1]!==+g.cena});
     return '<a class="okssi'+(c>0?' pr':'')+'" href="'+esc(okUrl(s[3]))+'" target="_blank" rel="noopener nofollow" title="'+esc(nz+': '+okZl(s[1])+(c>0?' (−'+c+'%)':' – bez promocji'))+'">'+(k?okSkIk(k):'<span class="okssn">'+esc(nz)+'</span>')+'<b>'+esc(okZl(s[1]))+'</b>'+(c>0?'<small>−'+c+'%</small>':'')+'</a>'}).join("")+'</span>'}
 function okKafel(x,kon){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo,low=+g.low;
   var ini=String(g.n||"?").replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase();
-  return '<div class="okk'+(kon?' kon':'')+'" role="link" tabindex="0" data-oku="'+esc(u)+'" data-okid="'+esc(g.id||"")+'" title="Otwórz ofertę w sklepie '+esc(okSkN(g))+'">'+
+  return '<div class="okk'+(kon?' kon':'')+'" role="link" tabindex="0" data-oku="'+esc(u)+'"'+(slug?' data-okg="/gra/'+encodeURIComponent(slug)+'/"':'')+' data-okid="'+esc(g.id||"")+'" title="'+(slug?'Strona gry, spolszczenie i sklepy z promocją':'Otwórz ofertę w sklepie '+esc(okSkN(g)))+'">'+
     '<div class="okki"><b>'+esc(ini)+'</b>'+(img?'<i style="background-image:url(&quot;'+esc(img)+'&quot;)"></i><img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'x\')">':'')+
       '<span class="okkc'+(f?' f':'')+'">'+(f?'ZA DARMO':'−'+cut+'%')+'</span>'+(kon?'<span class="okkon">Promocja zakończona</span>':okJak(g)+okSwHtml(g))+'</div>'+
     '<div class="okkb"><div class="okkt"><span class="okkn">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
@@ -1616,8 +1616,11 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||
       .catch(function(er){if(zon)OKZ.m[zid]=zst;else delete OKZ.m[zid];okZapZap();if(OKU.f==="zap")okWyn();okZapRys();toast("Nie udało się: "+plErr(er),true)});return}
   var x=t.closest("[data-okx]");if(x){e.preventDefault();var id=+x.getAttribute("data-okx");x.disabled=true;
     sb.from("okazje_czat").delete().eq("id",id).then(function(r){if(r.error)throw r.error;OKC=(OKC||[]).filter(function(w){return w.id!==id});okCzatZap();okCzatRys()}).catch(function(er){x.disabled=false;toast("Nie udało się usunąć: "+plErr(er),true)});return}
-  if(t.closest("a,button,input"))return;var r=t.closest("[data-oku]");if(r){var u=okUrl(r.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")}});
-document.addEventListener("keydown",function(e){if(e.key!=="Enter"||!e.target||!e.target.matches||!e.target.matches(".okk[data-oku]"))return;var u=okUrl(e.target.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")});
+  if(t.closest("a,button,input"))return;var r=t.closest("[data-oku]");if(r){if(okDoGry(r,e))return;var u=okUrl(r.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")}});
+// (18.12, właściciel) kafelek gry z naszego katalogu → strona gry u nas (tam ramka „Gra w promocji” z linkiem do sklepu); gry spoza katalogu (Hity) – dalej sklep
+function okDoGry(r,e){var g=r.getAttribute("data-okg");if(!g||!/^\/gra\/[a-z0-9-]+\/$/.test(g))return false;if(e&&(e.ctrlKey||e.metaKey||e.shiftKey))window.open(g,"_blank");else location.href=g;return true}
+document.addEventListener("auxclick",function(e){if(e.button!==1||!e.target||!e.target.closest||e.target.closest("a,button,input"))return;var r=e.target.closest(".okk[data-okg]");if(r){e.preventDefault();window.open(r.getAttribute("data-okg"),"_blank")}});
+document.addEventListener("keydown",function(e){if(e.key!=="Enter"||!e.target||!e.target.matches||!e.target.matches(".okk[data-oku]"))return;if(okDoGry(e.target,e))return;var u=okUrl(e.target.getAttribute("data-oku"));if(u)window.open(u,"_blank","noopener")});
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="okso"){OKU.sort=e.target.value;OKO.n=0;okUZap();okWyn()}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="okq"){OKQ=e.target.value.slice(0,60);OKO.n=0;okWyn()}});
 document.addEventListener("submit",function(e){if(!e.target||e.target.id!=="okcf")return;e.preventDefault();var i=$("okci"),v=i?i.value.trim():"";if(!v||OKSEND||!sb)return;if(!me()){login();return}

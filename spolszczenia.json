@@ -29658,6 +29658,22 @@
     ]
   },
   {
+    "game": "The Talos Principle 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/the-talos-principle-2",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-18",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-talos-principle-2-55fa6c84.webp",
+    "opis": "The Talos Principle 2 to gra przygodowa typu puzzle, w której świat obserwujemy z perspektywy pierwszej osoby. Akcja toczy się w świecie, w którym ludzie wyginęli, a ich kultura przetrwała w mieście robotów. Gracz odkrywa tajemniczą megabudowlę i rozwiązuje liczne zagadki, a fabuła porusza pytania filozoficzne.",
+    "steam": 835960,
+    "upd": "2026-12-18"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29720,21 +29736,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "The Talos Principle 2",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/the-talos-principle-2",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-18",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-talos-principle-2-55fa6c84.webp",
-    "opis": "The Talos Principle 2 to gra przygodowa typu puzzle, w której świat obserwujemy z perspektywy pierwszej osoby. Akcja toczy się w świecie, w którym ludzie wyginęli, a ich kultura przetrwała w mieście robotów. Gracz odkrywa tajemniczą megabudowlę i rozwiązuje liczne zagadki, a fabuła porusza pytania filozoficzne.",
-    "steam": 835960,
-    "upd": "2026-12-18"
   }
 ]

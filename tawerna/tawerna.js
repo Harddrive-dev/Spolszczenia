@@ -1475,7 +1475,11 @@ function okFiltr(){var mm=OKU.mam?okMam():null,ul={};(okUlKlucze()||[]).forEach(
   return a}
 // (18.12, właściciel) cena tej gry w innych oficjalnych sklepach – pole ss z okazje.json: [[sklep, cena, zniżka, link, do], …]; klik = ten sklep
 function okNajt(g){var a=Array.isArray(g.ss)?g.ss:[];return a.length>0&&a.every(function(s){return !(Array.isArray(s)&&isFinite(+s[1])&&s[1]!==null&&+s[1]<+g.cena)})}   // „Najtaniej:” tylko gdy inne sklepy są znane i żaden nie jest tańszy
-function okSsHtml(g){var a=Array.isArray(g.ss)?g.ss.filter(function(s){return Array.isArray(s)&&okUrl(s[3])&&isFinite(+s[1])&&s[1]!==null}):[];if(!a.length)return "";
+function okSsW(g){return Array.isArray(g.ss)?g.ss.filter(function(s){return Array.isArray(s)&&okUrl(s[3])&&isFinite(+s[1])&&s[1]!==null}):[]}
+// (18.12) sklepy z tą samą ceną – linijka „Ta sama cena też w:” pod sklepem przy cenie; w „W innych sklepach” tylko inne ceny
+function okRwHtml(g){var a=okSsW(g).filter(function(s){return +s[1]===+g.cena});if(!a.length)return "";
+  return '<span class="okrw"><span class="oknj">Ta sama cena też w:</span>'+a.map(function(s){var k=okSkK(s[0]),nz=k?OKSK[k][0]:String(s[0]);return '<a href="'+esc(okUrl(s[3]))+'" target="_blank" rel="noopener nofollow" title="'+esc(nz+': '+okZl(s[1]))+'">'+(k?okSkIk(k):'')+esc(nz)+'</a>'}).join("")+'</span>'}
+function okSsHtml(g){var a=okSsW(g).filter(function(s){return +s[1]!==+g.cena});if(!a.length)return "";
   return '<span class="okss"><span class="okssl">W innych sklepach:</span>'+a.map(function(s){var k=okSkK(s[0]),nz=k?OKSK[k][0]:String(s[0]),c=Math.round(+s[2]||0);
     return '<a class="okssi'+(c>0?' pr':'')+'" href="'+esc(okUrl(s[3]))+'" target="_blank" rel="noopener nofollow" title="'+esc(nz+': '+okZl(s[1])+(c>0?' (−'+c+'%)':' – bez promocji'))+'">'+(k?okSkIk(k):'<span class="okssn">'+esc(nz)+'</span>')+'<b>'+esc(okZl(s[1]))+'</b>'+(c>0?'<small>−'+c+'%</small>':'')+'</a>'}).join("")+'</span>'}
 function okKafel(x,kon){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.gra||"")?g.gra:"",cut=Math.round(+g.cut||0),f=!!g.darmo,low=+g.low;
@@ -1486,7 +1490,7 @@ function okKafel(x,kon){var g=x.g,u=okUrl(g.url),img=okUrl(g.img),slug=x.pl&&/^[
     '<div class="okkb"><div class="okkt"><span class="okkn">'+(slug?'<a href="/gra/'+encodeURIComponent(slug)+'/" title="Strona gry i spolszczenie">'+esc(g.n)+'</a>':esc(g.n))+'</span>'+
       (okJzK(x)||okLk(x)?'<span class="okkm">'+okJz(x)+okLk(x)+'</span>':'')+(okIle(g.do)?'<span class="okkm">'+okIle(g.do)+'</span>':'')+
       '<span class="okkm">'+(g.hl&&!f?'':(isFinite(low)&&g.low!=null&&!f&&low<+g.cena?'<span class="oklow">'+oki("down")+' najniżej było '+esc(okZl(low))+'</span>':''))+'</span>'+(kon?'':'<span class="okssT">'+okSsHtml(g)+'</span>')+'</div>'+
-      '<div class="okkp"><span class="okkw">'+(!kon&&okNajt(g)?'<span class="oknj">Najtaniej w</span>':'Cena w')+'<span class="oksk">'+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span></span><b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+(kon?'':'<span class="okssP">'+okSsHtml(g)+'</span>')+'</div>'+(g.id?'<span class="okkbt">'+(kon?'':okOgBtn(g.id))+okZapBtn(g.id)+'</span>':'')+'</div></div>'}
+      '<div class="okkp"><span class="okkw">'+(!kon&&okNajt(g)?'<span class="oknj">Najtaniej w</span>':'Cena w')+'<span class="oksk">'+okSkIk(okSkK(g.sklep))+esc(okSkN(g))+'</span></span>'+(kon?'':okRwHtml(g))+'<b'+(f?' class="f"':'')+'>'+(f?'0 zł':esc(okZl(g.cena)))+'</b>'+(+g.reg>0?'<s>'+esc(okZl(g.reg))+'</s>':'')+(kon?'':'<span class="okssP">'+okSsHtml(g)+'</span>')+'</div>'+(g.id?'<span class="okkbt">'+(kon?'':okOgBtn(g.id))+okZapBtn(g.id)+'</span>':'')+'</div></div>'}
 function okSiatka(a){return '<div class="okg'+(OKU.v==="l"?' okl':'')+'">'+a.map(function(x){return okKafel(x)}).join("")+'</div>'}
 // (17.12) „Wyczyść filtry” – widać tylko, gdy coś jest włączone (filtr, język, sklepy, moje gry, zestaw, szukanie, sortowanie); widok kafelki/lista zostaje
 function okRstIle(){return (OKU.f?1:0)+(OKU.j?1:0)+(OKU.sk?1:0)+(OKU.mam?1:0)+(OKZS?1:0)+(OKQ.trim()?1:0)+(OKU.sort!=="pop"?1:0)}

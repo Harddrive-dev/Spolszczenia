@@ -1071,3 +1071,11 @@ main.tw{min-height:100vh}
   .okcols2 .okg{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 .okcols2>.okwyp{margin-top:16px}
+/* (18.12) „Ta sama cena też w:” – nad ceną, pod „Najtaniej w” */
+.okrw{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:13px}
+.okrw .oknj{margin:0}
+.okrw a{display:inline-flex;align-items:center;gap:4px;color:var(--text);font-weight:700;text-decoration:none;border-radius:6px;padding:1px 3px;margin:0 -3px;transition:background .15s}
+.okrw a:hover,.okrw a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+.okrw .okski{width:18px;height:18px}
+.okl .okrw{justify-content:flex-end}
+@media (max-width:700px){.okrw{font-size:12px;gap:3px 8px}.okrw .okski{width:16px;height:16px}.okl .okrw{justify-content:flex-start}}

@@ -1057,3 +1057,17 @@ main.tw{min-height:100vh}
 /* (18.12) lista na telefonie: opis na całą szerokość, pod nim cena (lewo) i przyciski (prawo) */
 @media (max-width:700px){.okl .okkb{flex-wrap:wrap;row-gap:6px}.okl .okkt{flex-basis:100%}.okl .okkp{flex:1;align-items:flex-start}.okl .okkw{justify-content:flex-start}.okl .okkb>.okkbt{flex-direction:row;align-self:flex-end;gap:6px}}
 @media (max-width:700px){.okl .okkp{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;flex:1 1 150px}.okl .okkw{flex-basis:100%}.okl .okssT{display:none}.okl .okssP{display:block}}
+/* (18.12) /okazje/ na szerokim ekranie: czat u góry obok „Za darmo teraz”, promocje pod spodem na całą szerokość – 4 gry w rzędzie */
+.okcols2{margin-top:0}
+@media (max-width:1349px){.okcols.okcols2{display:block}}
+@media (min-width:1350px){
+  .okcols.okcols2:not([data-t="w"]){grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"free chat" "wyp wyp" "nav nav" "z z";gap:0 22px;align-items:stretch}
+  .okcols2>.okfree{grid-area:free;min-width:0}
+  .okcols2>.okwyp{grid-area:wyp}
+  .okcols2>.okt{grid-area:nav}
+  .okcols2>#okz{grid-area:z;min-width:0}
+  .okcols2:not([data-t="w"])>#okczat{grid-area:chat;position:static;margin:18px 0 6px;display:flex!important;flex-direction:column;min-height:300px}
+  .okcols2:not([data-t="w"])>#okczat .okml{flex:1;min-height:150px;max-height:260px}
+  .okcols2 .okg{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.okcols2>.okwyp{margin-top:16px}

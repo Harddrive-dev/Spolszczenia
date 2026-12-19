@@ -9,7 +9,8 @@ const R2MAP=fs.existsSync("scripts/okladki-r2-mapa.json")?JSON.parse(fs.readFile
 const r2img=v=>R2MAP[v]||v;
 const res=await fetch(URL_+"/rest/v1/rpc/approved_changes",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"});
 if(!res.ok){console.error("Błąd Supabase",res.status,await res.text());process.exit(1)}
-const rows=await res.json();
+// (19.12) pliki spolszczeń są teraz na pliki.grypopolsku.pl – stare adresy cdn w zmianach z bazy zamieniamy od razu (inaczej ta sama paczka liczyła się jako drugie spolszczenie, np. Carmageddon II)
+const rows=JSON.parse(JSON.stringify(await res.json()).split("https://cdn.grypopolsku.pl/spolszczenia/").join("https://pliki.grypopolsku.pl/spolszczenia/"));
 const CZAS=new Date().toISOString(); // do tej chwili zmiany z bazy są przerobione – strona (index.html) pokazuje od razu tylko nowsze zmiany okładek
 // opis gry: najwyżej 1500 znaków; dłuższy kończymy na ostatnim pełnym zdaniu (wcześniej ucinało w pół słowa na 500 znakach)
 // + stare opisy ucięte na dokładnie ~500 znakach (w pół słowa, także te nanoszone co przebieg ze starych edycji) kończymy na ostatnim pełnym zdaniu
@@ -195,6 +196,8 @@ for(let i=0;i<list.length;i++){const g=list[i];if(!g.osobna||!g.id)continue;
  if((!m.ver||m.ver==="—")&&g.ver&&g.ver!=="—")m.ver=g.ver;
  const al=new Set(m.aliasy||[]);al.add(g.id);m.aliasy=[...al].sort();
  console.log("Połączono osobną kartę:",g.game,"(",g.id,"→",keyOf(m),")");list.splice(i--,1)}
+// (19.12) dodatkowe spolszczenie z TYM SAMYM plikiem i autorem co główne albo co wcześniejsze dodatkowe = dubel (po przeniesieniu plików na pliki.*) – zostaje pierwsze (stare id: oceny, informacje)
+for(const g of list){if(!Array.isArray(g.spolszczenia))continue;const byl=new Set(g.link?[g.link+"|"+String(g.author||"").toLowerCase()]:[]);const n=g.spolszczenia.filter(s=>{if(!s||!s.link)return true;const k=s.link+"|"+String(s.author||"").toLowerCase();if(byl.has(k))return false;byl.add(k);return true});if(n.length!==g.spolszczenia.length){console.log("Usunięto dubel spolszczenia:",g.game);if(n.length)g.spolszczenia=n;else delete g.spolszczenia}}
 // (19.12) pliki spolszczeń przeniesione z cdn.grypopolsku.pl do osobnego bucketu pliki.grypopolsku.pl (Norton zablokował cdn = okładki też nie działały);
 // stare adresy z bazy (zatwierdzone zmiany) zamieniamy przy każdym przebiegu – ścieżka w buckecie ta sama
 const after=JSON.stringify(list,null,2).split("https://cdn.grypopolsku.pl/spolszczenia/").join("https://pliki.grypopolsku.pl/spolszczenia/");

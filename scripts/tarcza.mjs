@@ -8,7 +8,8 @@ const shaZ=x=>x?[x.sha256].concat((x.pliki||[]).map(f=>f&&f.sha256)).filter(h=>/
 function reczna(k){if(!k)return null;if(RECZNIE[k])return RECZNIE[k];
   const ost=[SKAN[k],SKANPC[k]].filter(x=>x&&shaZ(x).length).sort((a,b)=>String(b.sprawdzono||"").localeCompare(String(a.sprawdzono||"")))[0];
   const h=shaZ(ost).find(h=>RECZ_SHA[h]);return h?{...RECZ_SHA[h],sha256:h}:null}
-const skanKlucz=u=>{const v=String(u||"").match(/vetspolszczenia\.(?:pl|pages\.dev)\/projekt\.html\?id=([^&#\s]+)/i);if(v){let id=v[1];try{id=decodeURIComponent(id)}catch(e){}return "vet:"+id}const b=String(u||"").match(/bazarowespolszczenia\.pl\/gra\/([^/?#\s]+)/i);if(b)return "bz:"+b[1].toLowerCase();return u?"u:"+crypto.createHash("sha1").update(String(u).trim()).digest("hex").slice(0,12):""};
+// (19.12) pliki.grypopolsku.pl = ten sam plik co dawniej na cdn.grypopolsku.pl (osobny bucket) – klucz skanu się nie zmienia
+const skanKlucz=u=>{const v=String(u||"").match(/vetspolszczenia\.(?:pl|pages\.dev)\/projekt\.html\?id=([^&#\s]+)/i);if(v){let id=v[1];try{id=decodeURIComponent(id)}catch(e){}return "vet:"+id}const b=String(u||"").match(/bazarowespolszczenia\.pl\/gra\/([^/?#\s]+)/i);if(b)return "bz:"+b[1].toLowerCase();return u?"u:"+crypto.createHash("sha1").update(String(u).trim().replace(/^https:\/\/pliki\.grypopolsku\.pl\//,"https://cdn.grypopolsku.pl/")).digest("hex").slice(0,12):""};
 const verNorm=v=>String(v||"").replace(",",".").replace(/^v/i,"").trim();
 // małe ikonki w okienku (zamiast emoji, które na Windows wyglądają inaczej niż reszta strony)
 const TZL={ok:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m7.8 12.3 2.7 2.7 5.6-5.8" fill="none" stroke="#1f1513" stroke-width="2.4"/>',

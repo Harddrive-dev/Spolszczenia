@@ -4319,7 +4319,7 @@ function pulDevHtml(D){var w=[];(D.z||[]).forEach(function(r){var d=r.data||{},g
     (d.changes||[]).forEach(function(c){
     var od=String(c.from==null?"":c.from),na=String(c.to==null?"":c.to),zn=!od&&na?"+":od&&!na?"−":"~";
     w.push({t:r.created_at,h:'<span class="pudz '+(zn==="+"?"p":zn==="−"?"m":"z")+'">'+zn+'</span><b>'+esc(r.user_name||gr||"DEV")+'</b> · <a href="/gra/'+esc(slug(d.key||r.game||""))+'/">'+esc(r.game||d.key||"")+'</a>: '+esc(PULDEV_P[c.field]||c.field)+' '+(zn==="+"?'<ins>'+esc(pulDevWart(c.field,na))+'</ins>':zn==="−"?'<del>'+esc(pulDevWart(c.field,od))+'</del>':'<del>'+esc(pulDevWart(c.field,od))+'</del> → <ins>'+esc(pulDevWart(c.field,na))+'</ins>')})})});
-  (D.p||[]).forEach(function(r){w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.kto||"DEV")+'</b> · wgrał plik <a href="https://cdn.grypopolsku.pl/'+esc(r.klucz)+'" target="_blank" rel="noopener">'+esc(r.nazwa)+'</a> ('+plMB(+r.rozmiar||0)+')'+(r.status!=="gotowe"?' <span class="cvmuted">· '+(r.status==="blad"?"nie doszedł w całości":"w trakcie")+'</span>':'')})});
+  (D.p||[]).forEach(function(r){w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.kto||"DEV")+'</b> · wgrał plik <a href="https://pliki.grypopolsku.pl/'+esc(r.klucz)+'" target="_blank" rel="noopener">'+esc(r.nazwa)+'</a> ('+plMB(+r.rozmiar||0)+')'+(r.status!=="gotowe"?' <span class="cvmuted">· '+(r.status==="blad"?"nie doszedł w całości":"w trakcie")+'</span>':'')})});
   w.sort(function(a,b){return a.t<b.t?1:-1});
   var dt=function(t){var x=new Date(t);return String(x.getDate()).padStart(2,"0")+"."+String(x.getMonth()+1).padStart(2,"0")+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")};
   return '<div class="pudev"><h4><i class=ik-users></i> Zmiany DEV-ów <span class="cvmuted">(na żywo, ostatnie 30 dni)</span></h4>'+(w.length?'<ul>'+w.slice(0,60).map(function(x){return '<li><time>'+dt(x.t)+'</time> '+x.h+'</li>'}).join("")+'</ul>':'<p class="cvmuted" style="margin:0">Na razie żaden DEV nic nie zmieniał.</p>')+'</div>'}
@@ -4636,7 +4636,7 @@ function dstWykres(dni,P,Wj){var mx=1,n=dni.length;P.concat(Wj).forEach(function
   document.addEventListener("pointerleave",function(e){var a=e.target.closest&&e.target.closest("#dstview .pt-cha");if(a)ukryj(a)},true);
   document.addEventListener("keydown",function(e){var a=e.target.closest&&e.target.closest("#dstview .pt-cha");if(!a||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;var C=DST._ch;if(!C)return;e.preventDefault();
     var n=C.dni.length;a._i=Math.max(0,Math.min(n-1,(a._i==null?n-1:a._i)+(e.key==="ArrowLeft"?-1:1)));var r=a.getBoundingClientRect();pokaz(a,r.left+(n>1?a._i/(n-1):.5)*r.width)})})();
-function dstHost(u){try{var h=new URL(u).hostname.replace(/^www\./,"");return h==="cdn.grypopolsku.pl"?"":h}catch(e){return ""}}
+function dstHost(u){try{var h=new URL(u).hostname.replace(/^www\./,"");return h==="cdn.grypopolsku.pl"||h==="pliki.grypopolsku.pl"?"":h}catch(e){return ""}}
 function dstOkl(x,n){var s=x&&x.img?String(x.img):"";if(s&&!/^https?:/i.test(s))s="/"+s.replace(/^\/+/,"");var l=esc(String(n||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0).toUpperCase()||"?");
   return '<span class="pt-cv"'+(s?'':' data-l="'+l+'"')+'>'+(s?'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async" onerror="this.parentNode.setAttribute(\'data-l\',\''+l+'\');this.remove()">':'')+'</span>'}
 function renderDst(){var v=$("dstview");if(!v)return;var D=DST.d[dstKl()];
@@ -5003,6 +5003,8 @@ if(location.hash.indexOf(VHASH)===0||(location.hash===AHASH||location.hash===AHA
 var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie
 function mergeApproved(rows){
+  // (19.12) pliki spolszczeń: cdn.grypopolsku.pl → pliki.grypopolsku.pl (osobny bucket; jak w sync.mjs)
+  try{var rj=JSON.stringify(rows);if(rj.indexOf("cdn.grypopolsku.pl/spolszczenia/")>=0)rows=JSON.parse(rj.split("https://cdn.grypopolsku.pl/spolszczenia/").join("https://pliki.grypopolsku.pl/spolszczenia/"))}catch(e){}
   var list=baseItems.map(function(g){return Object.assign({},g)}),TYPES=TYPY,EDIT=["status","ver","author","genre","link"],DUBST=["Gotowe","Beta","Testy"];
   // (9.12) spis gier po kluczu liczony raz – wcześniej każde z ok. 800 zatwierdzonych zgłoszeń przeszukiwało cały katalog (1500 gier) od nowa: ok. 0,45 s pracy po każdym wczytaniu = strona „zacinała się” (zmierzone na żywo 9.12: 450 ms → 5 ms, wynik identyczny)
   var KI=null,BI=null;function kIdx(a){var m=new Map();for(var i=0;i<a.length;i++){var k=keyOf(a[i]);if(!m.has(k))m.set(k,a[i])}return m}

@@ -195,6 +195,8 @@ for(let i=0;i<list.length;i++){const g=list[i];if(!g.osobna||!g.id)continue;
  if((!m.ver||m.ver==="—")&&g.ver&&g.ver!=="—")m.ver=g.ver;
  const al=new Set(m.aliasy||[]);al.add(g.id);m.aliasy=[...al].sort();
  console.log("Połączono osobną kartę:",g.game,"(",g.id,"→",keyOf(m),")");list.splice(i--,1)}
-const after=JSON.stringify(list,null,2);
+// (19.12) pliki spolszczeń przeniesione z cdn.grypopolsku.pl do osobnego bucketu pliki.grypopolsku.pl (Norton zablokował cdn = okładki też nie działały);
+// stare adresy z bazy (zatwierdzone zmiany) zamieniamy przy każdym przebiegu – ścieżka w buckecie ta sama
+const after=JSON.stringify(list,null,2).split("https://cdn.grypopolsku.pl/spolszczenia/").join("https://pliki.grypopolsku.pl/spolszczenia/");
 if(after===before){console.log("Brak zmian");process.exit(0)}
 fs.writeFileSync("spolszczenia.json",after+"\n");fs.writeFileSync("katalog-czas.json",JSON.stringify({t:CZAS})+"\n");console.log("Zaktualizowano spolszczenia.json, wpisów:",list.length);

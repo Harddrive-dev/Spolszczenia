@@ -35,7 +35,7 @@
     if(!spr){var x=document.querySelector('.spr');spr=x}
     if(spr){var sm=spr.querySelector(".sx>small");
       if(ch.ver&&sm){var v=String(ch.ver.to||"").trim(),p=sm.textContent.split(" · ").filter(function(s){return !/^wersja /.test(s)});if(v&&v!=="—")p.push("wersja "+v);sm.textContent=p.join(" · ");ok.ver=1}
-      if(ch.link&&a&&url(ch.link.to)&&url(ch.link.to)!==a.getAttribute("href")){var nl=url(ch.link.to),cdn=/^https:\/\/cdn\.grypopolsku\.pl\//.test(nl),ext=(nl.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)||[])[1];
+      if(ch.link&&a&&url(ch.link.to)&&url(ch.link.to)!==a.getAttribute("href")){var nl=url(ch.link.to),cdn=/^https:\/\/(cdn|pliki)\.grypopolsku\.pl\//.test(nl),ext=(nl.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)||[])[1];
         a.setAttribute("href",nl);if(cdn){a.removeAttribute("target");a.setAttribute("download","")}else{a.removeAttribute("download");a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}   // jak dlBtn w scripts/gry.mjs
         var sp=a.querySelector("span");if(sp)sp.textContent=cdn?"⬇ Pobierz":"Pobierz ↗";var hs=a.querySelector("small");if(!hs){hs=document.createElement("small");a.appendChild(hs)}hs.textContent=cdn?(ext?"plik "+ext.toUpperCase():"plik"):host(nl);ok.link=1;
         var tz=spr.querySelector("button.tz"),tc=spr.querySelector(".tzc");if(tz){tz.style.display="none";if(tc)tc.style.display="none";tz.insertAdjacentHTML("afterend",'<small class="gpzn">🛡️ Nowy plik – sprawdzimy go antywirusami wkrótce.</small>')}}
@@ -110,7 +110,7 @@
       '<div class="gpzm" style="max-width:560px;margin:0 auto 16px"><span class="spn" aria-hidden="true"></span><b>Ta gra właśnie trafiła do katalogu.</b> Pełna strona gry tworzy się w tle i pojawi się tu sama za kilka minut.</div>'+
       '<div class="gpk">'+(img?'<img src="'+esc(img)+'" alt="">':'<span class="ph" aria-hidden="true">'+esc(String(d.game||"?").charAt(0).toUpperCase())+'</span>')+
       '<div><h1>'+esc(d.game)+'</h1><p>'+esc(info)+'</p>'+(d.author&&d.author!=="—"?'<p>Autor: <span class="au">'+esc(d.author)+'</span></p>':'')+(d.opis?'<p class="op">'+esc(String(d.opis).slice(0,400))+'</p>':'')+
-      (ln?(/^https:\/\/cdn\.grypopolsku\.pl\//.test(ln)?'<a class="pb" href="'+esc(ln)+'" download>⬇ Pobierz</a>':'<a class="pb" href="'+esc(ln)+'" target="_blank" rel="noopener">Pobierz ↗ <small style="font-weight:500;opacity:.8">'+esc(host(ln))+'</small></a>'):'')+'<a class="s" href="/#katalog">Katalog gier</a></div></div>';
+      (ln?(/^https:\/\/(cdn|pliki)\.grypopolsku\.pl\//.test(ln)?'<a class="pb" href="'+esc(ln)+'" download>⬇ Pobierz</a>':'<a class="pb" href="'+esc(ln)+'" target="_blank" rel="noopener">Pobierz ↗ <small style="font-weight:500;opacity:.8">'+esc(host(ln))+'</small></a>'):'')+'<a class="s" href="/#katalog">Katalog gier</a></div></div>';
     czekaj("",true)}
 
   // ---------- (15.12) wynik skanu od razu: funkcja „tarcza” liczy tarczę tym samym kodem co automat (scripts/tarcza.mjs) z najświeższych wyników ----------
@@ -129,7 +129,7 @@
           if(bez(tm.innerHTML)!==teraz){var kot=k.querySelector(".ocn")||k.querySelector(".sx>small");[bt,tc,k.querySelector(".gpzn")].forEach(function(e){if(e)e.remove()});if(kot)kot.insertAdjacentHTML("afterend",w.html)}
           var a=k.querySelector("a[data-pob]"),zw=k.querySelector("span.tzw");
           if(w.stop&&a){a.insertAdjacentHTML("afterend",'<span class="tzw" data-sp="'+esc(sp)+'">Pobieranie wstrzymane<small>sprawdzamy plik</small></span>');a.remove()}
-          else if(!w.stop&&zw&&url(w.link)){var nl=url(w.link),cdn=/^https:\/\/cdn\.grypopolsku\.pl\//.test(nl),ext=(nl.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)||[])[1],
+          else if(!w.stop&&zw&&url(w.link)){var nl=url(w.link),cdn=/^https:\/\/(cdn|pliki)\.grypopolsku\.pl\//.test(nl),ext=(nl.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)||[])[1],
               s=(location.pathname.match(/^\/gra\/([^/]+)/)||[])[1]||K;
             zw.insertAdjacentHTML("afterend",'<a data-pob="'+esc(s)+'" data-sp="'+esc(sp)+'" href="'+esc(nl)+'"'+(cdn?' download><span>⬇ Pobierz</span><small>'+(ext?"plik "+ext.toUpperCase():"plik"):' target="_blank" rel="noopener"><span>Pobierz ↗</span><small>'+esc(host(nl)))+'</small></a>');zw.remove()}});if(czeka&&++skanN<23)setTimeout(function(){skan(z)},40000)}).catch(function(){})}
   function pokaz(){document.documentElement.classList.remove("gpcz")}

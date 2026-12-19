@@ -12,8 +12,9 @@ import os, re, json, datetime, urllib.parse
 import boto3
 from botocore.config import Config
 
-CDN = "https://cdn.grypopolsku.pl/"
-BUCKET = "grypopolsku"
+# (19.12) pliki spolszczeń są w osobnym buckecie (pliki.grypopolsku.pl) – na cdn zostały tylko obrazki
+CDN = "https://pliki.grypopolsku.pl/"
+BUCKET = "grypopolsku-pliki"
 PREFIX = "spolszczenia/"
 GODZ = float(os.environ.get("GODZ") or 2)
 LIMIT = int(os.environ.get("LIMIT") or 30)
@@ -23,7 +24,7 @@ teraz = datetime.datetime.now(datetime.timezone.utc)
 txt = open("spolszczenia.json", encoding="utf-8").read()
 if len(json.loads(txt)) < 1000:
     raise SystemExit("Katalog ma za mało gier – przerywam, nic nie usuwam.")
-uzywane = {urllib.parse.unquote(u.split("?")[0].split("#")[0]) for u in re.findall(r'https://cdn\.grypopolsku\.pl/(spolszczenia/[^"\s\\]+)', txt)}
+uzywane = {urllib.parse.unquote(u.split("?")[0].split("#")[0]) for u in re.findall(r'https://pliki\.grypopolsku\.pl/(spolszczenia/[^"\s\\]+)', txt)}
 
 s3 = boto3.client(
     "s3",

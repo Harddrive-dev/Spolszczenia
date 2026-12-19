@@ -29804,6 +29804,40 @@
     "upd": "2026-12-19"
   },
   {
+    "game": "Piraci z Karaibów: Na krańcu świata",
+    "platform": "Sony PSP",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kokos324",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/kokos324/piraci-z-karaibow-na-krancu-swiata/PSP_Piraci_z_Karaibow_-_Na_krancu_swiata_(PL_by_kokos324).zip",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/piraci-z-karaibow-na-krancu-swiata-b60189bd.webp",
+    "opis": "Piraci z Karaibów: Na krańcu świata (Pirates of the Caribbean: At World's End) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji typu hack and slash, stworzona przez brytyjskie studio Eurocom i wydana przez Disney Interactive Studios w maju 2007 roku. Wydanie na przenośną konsolę Sony bazuje na tej samej wersji gry, która trafiła na PlayStation 2 i Nintendo Wii, łącząc wydarzenia z drugiego (Skrzynia umarlaka) oraz trzeciego (Na krańcu świata) filmu z kultowej serii Disneya.",
+    "upd": "2026-12-19",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-19"
+    }
+  },
+  {
+    "game": "Harry Potter i Czara Ognia",
+    "platform": "Sony PSP",
+    "type": "Dubbing + napisy",
+    "status": "W trakcie",
+    "prog": 90,
+    "ver": "—",
+    "author": "kokos324",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5069",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/harry-potter-i-czara-ognia-b3c6b1f7.webp",
+    "opis": "Harry Potter i Czara Ognia (Harry Potter and the Goblet of Fire) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji z elementami zręcznościowymi i RPG, stworzona przez studio EA UK i wydana przez Electronic Arts w listopadzie 2005 roku równolegle z kinową premierą czwartej części filmowej serii. W przeciwieństwie do poprzednich odsłon cyklu, czwarta część całkowicie zrezygnowała ze swobodnej eksploracji otwartego zamku Hogwart, stawiając na liniowe, nastawione na dynamiczną walkę i współpracę etapy wybierane z menu Myślodsiewni.",
+    "upd": "2026-12-19"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29866,35 +29900,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "Piraci z Karaibów: Na krańcu świata",
-    "platform": "Sony PSP",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "kokos324",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5075",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-19",
-    "img": "https://cdn.grypopolsku.pl/okladki/piraci-z-karaibow-na-krancu-swiata-b60189bd.webp",
-    "opis": "Piraci z Karaibów: Na krańcu świata (Pirates of the Caribbean: At World's End) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji typu hack and slash, stworzona przez brytyjskie studio Eurocom i wydana przez Disney Interactive Studios w maju 2007 roku. Wydanie na przenośną konsolę Sony bazuje na tej samej wersji gry, która trafiła na PlayStation 2 i Nintendo Wii, łącząc wydarzenia z drugiego (Skrzynia umarlaka) oraz trzeciego (Na krańcu świata) filmu z kultowej serii Disneya.",
-    "upd": "2026-12-19"
-  },
-  {
-    "game": "Harry Potter i Czara Ognia",
-    "platform": "Sony PSP",
-    "type": "Dubbing + napisy",
-    "status": "W trakcie",
-    "prog": 90,
-    "ver": "—",
-    "author": "kokos324",
-    "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5069",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-19",
-    "img": "https://cdn.grypopolsku.pl/okladki/harry-potter-i-czara-ognia-b3c6b1f7.webp",
-    "opis": "Harry Potter i Czara Ognia (Harry Potter and the Goblet of Fire) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji z elementami zręcznościowymi i RPG, stworzona przez studio EA UK i wydana przez Electronic Arts w listopadzie 2005 roku równolegle z kinową premierą czwartej części filmowej serii. W przeciwieństwie do poprzednich odsłon cyklu, czwarta część całkowicie zrezygnowała ze swobodnej eksploracji otwartego zamku Hogwart, stawiając na liniowe, nastawione na dynamiczną walkę i współpracę etapy wybierane z menu Myślodsiewni.",
-    "upd": "2026-12-19"
   }
 ]

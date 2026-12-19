@@ -29820,7 +29820,48 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-12-19"
-    }
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/1.webp?v=0315b785",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/1-miniatura.webp?v=9704d4f2"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/2.webp?v=3e41b395",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/2-miniatura.webp?v=83e63855"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/3.webp?v=33ed610b",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/3-miniatura.webp?v=001e9ba9"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/4.webp?v=1c85eb56",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/4-miniatura.webp?v=08ee681c"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/5.webp?v=a4478f24",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/5-miniatura.webp?v=400bb8ef"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/6.webp?v=af5f725f",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/6-miniatura.webp?v=1b92fae1"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/7.webp?v=49faf0d4",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/7-miniatura.webp?v=c57630b5"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/8.webp?v=637c836c",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/8-miniatura.webp?v=1c12de1f"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/9.webp?v=c7ae5407",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/piraci-z-karaibow-na-krancu-swiata/9-miniatura.webp?v=2310d1d6"
+      }
+    ],
+    "zrzutyOd": [
+      "kokos324"
+    ]
   },
   {
     "game": "Harry Potter i Czara Ognia",

@@ -16524,7 +16524,8 @@
     "upd": "2026-02-14",
     "img": "https://cdn.grypopolsku.pl/okladki/high-on-life-2-be8169dd.webp",
     "steam": 2069250,
-    "opis": "High On Life 2 to strzelanka pierwszoosobowa studia Squanch Games, kontynuacja humorystycznego High On Life. Bohater pokonał już międzygalaktyczny kartel, ale tajemnicza postać z przeszłości wyznacza nagrodę za głowę jego siostry. Do walki znów służą gadające kosmiczne pistolety, z których każdy ma własny charakter. Gra pełna jest absurdalnego humoru i dziwacznych zakątków kosmosu."
+    "opis": "High On Life 2 to strzelanka pierwszoosobowa studia Squanch Games, kontynuacja humorystycznego High On Life. Bohater pokonał już międzygalaktyczny kartel, ale tajemnicza postać z przeszłości wyznacza nagrodę za głowę jego siostry. Do walki znów służą gadające kosmiczne pistolety, z których każdy ma własny charakter. Gra pełna jest absurdalnego humoru i dziwacznych zakątków kosmosu.",
+    "lore": "https://lorespeak.pl/games/high-on-life-2"
   },
   {
     "game": "Crisol: Theater of Idols",
@@ -29813,5 +29814,57 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
+  },
+  {
+    "game": "Big Dig",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=big-dig",
+    "genre": "Symulacja",
+    "dodano": "2026-12-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/big-dig-28039eb6.webp",
+    "opis": "Big Dig to humorystyczna gra incremental z elementami symulacji, zarządzania i fabuły. Burmistrz Dog chce zbudować autostradę przez Republikę Zwierząt, więc gracz wykopuje historyczne artefakty, od piłek tenisowych po szczątki dinozaurów. Znaleziska trafiają do muzeum, które można rozbudowywać i dekorować.",
+    "steam": 4304900,
+    "instrPaczka": 1,
+    "upd": "2026-12-19",
+    "tworcy": [
+      "Misstgun",
+      "Rogal"
+    ]
+  },
+  {
+    "game": "Parasite Eve II",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/parasite-eve-ii/",
+    "genre": "RPG",
+    "dodano": "2026-12-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/parasite-eve-ii-661024a4.webp",
+    "opis": "Parasite Eve II to gra akcji RPG z 1999 roku wydana na PlayStation, będąca kontynuacją Parasite Eve. Główną bohaterką jest Aya Brea, która trzy lata po wydarzeniach z pierwszej części ponownie mierzy się z istotami Neo-Mitochondrial. Walki toczą się w czasie rzeczywistym, a gra zbliża się do survival horroru, zachowując elementy RPG.",
+    "upd": "2026-12-19"
+  },
+  {
+    "game": "The Mermaid Mask",
+    "platform": "PC",
+    "type": "Dubbing",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/the_mermaid_mask",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-mermaid-mask-e3b3ece2.webp",
+    "opis": "Akcja gry rozgrywa się w mrocznych wodach za opuszczonym miasteczkiem rybackim. Detektyw Grimoire i Sally muszą rozwikłać zagadkę zamkniętego pokoju, w którym znaleziono martwego kapitana okrętu podwodnego, obok starożytnego kamiennego kotła. Jest to przygodowa gra typu point-and-click z zagadkami logicznymi, w której każdy dowód jest trójwymiarowym obiektem do zbadania.",
+    "steam": 1696770,
+    "upd": "2026-12-19"
   }
 ]

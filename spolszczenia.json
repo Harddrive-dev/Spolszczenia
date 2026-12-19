@@ -29735,6 +29735,22 @@
     ]
   },
   {
+    "game": "Final Fantasy III (3D REMAKE)",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1.1",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/final_fantasy_iii_3d_remake",
+    "genre": "RPG",
+    "dodano": "2026-12-19",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iii-3d-remake-f53cf069.webp",
+    "opis": "Final Fantasy III to gra RPG z serii Final Fantasy, w której czworo młodych bohaterów wybranych przez kryształy wyrusza w podróż, by ocalić świat pogrążony w ciemności. Gra ma trójwymiarową grafikę i sekwencje fabularne oraz zawiera bestiariusz i zaktualizowane karty profesji.",
+    "steam": 239120,
+    "upd": "2026-12-19"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29797,21 +29813,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "Final Fantasy III (3D REMAKE)",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.1.1",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/final_fantasy_iii_3d_remake",
-    "genre": "RPG",
-    "dodano": "2026-12-19",
-    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iii-3d-remake-f53cf069.webp",
-    "opis": "Final Fantasy III to gra RPG z serii Final Fantasy, w której czworo młodych bohaterów wybranych przez kryształy wyrusza w podróż, by ocalić świat pogrążony w ciemności. Gra ma trójwymiarową grafikę i sekwencje fabularne oraz zawiera bestiariusz i zaktualizowane karty profesji.",
-    "steam": 239120,
-    "upd": "2026-12-19"
   }
 ]

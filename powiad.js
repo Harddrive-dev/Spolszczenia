@@ -42,6 +42,18 @@
   // (4.12) pasek u góry bywa rysowany od nowa (np. po otwarciu dzwonka znika licznik) – nowa ikonka nie miała podświetlenia, choć okienko było otwarte
   function zaznacz(){if(!OPEN||!document.getElementById("hdd"))return;var b=document.querySelector('.hic[data-pd="'+OPEN+'"]');if(b&&!b.classList.contains("on"))b.classList.add("on")}
   try{new MutationObserver(zaznacz).observe(document.documentElement,{subtree:true,childList:true})}catch(e){}
+  // (19.12) powrót przyciskiem Wstecz (strona z pamięci przeglądarki): dzwonek / koperta zostawały podświetlone – zamykamy przy wyjściu i przy powrocie
+  // To samo dla innych rozwijanych rzeczy na wszystkich stronach: menu konta, Moderacja, motywy, podpowiedzi wyszukiwarki, „Więcej” w Aktualnościach, emoji i podpowiedzi gier w Tawernie
+  function zamknijWszystko(){zamknij();try{kmZamknij()}catch(e){}
+    try{var q=function(s){return document.querySelectorAll(s)},i,x;
+      x=q("#umenu.open,#umgrp.open,#umodt.open,.hbar .themes.open,#akpop.open");for(i=0;i<x.length;i++)x[i].classList.remove("open");
+      x=q(":popover-open");for(i=0;i<x.length;i++)try{x[i].hidePopover()}catch(e){}
+      x=q(".akmore.otw,[popovertarget].otw");for(i=0;i<x.length;i++){x[i].classList.remove("otw");x[i].setAttribute("aria-expanded","false")}
+      var hl=document.getElementById("hql");if(hl&&hl.style.display!=="none"){hl.style.display="none";hl.innerHTML="";var hq=document.getElementById("hq");if(hq)hq.setAttribute("aria-expanded","false")}
+      x=q(".twemop");for(i=0;i<x.length;i++)x[i].remove();x=q(".twemo.on");for(i=0;i<x.length;i++){x[i].classList.remove("on");x[i].setAttribute("aria-expanded","false")}
+      ["twgl","twogl"].forEach(function(id){var l=document.getElementById(id);if(l)l.hidden=true})}catch(e){}}
+  window.addEventListener("pagehide",zamknijWszystko);
+  window.addEventListener("pageshow",function(e){if(e.persisted)zamknijWszystko()});
   // okienko wisi w <body> (pasek u góry bywa rysowany od nowa – wtedy okienko zostaje), ustawione pod przyciskami
   function poloz(){var p=document.getElementById("hdd");if(!p)return;var ik=document.querySelectorAll(".hic[data-pd]"),b=ik[ik.length-1];if(!b){zamknij();return}
     var r=b.getBoundingClientRect(),top=r.bottom+window.scrollY+8;p.style.top=top+"px";

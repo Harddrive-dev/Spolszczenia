@@ -85,18 +85,29 @@
     (a.wzm||[]).forEach(function(x){if(x.odp_id&&odp[x.odp_id])return;var t=new Date(x.created_at).getTime();
       items.push({t:t,h:'<a class="hdi" href="'+wpisUrl(x.wpis_id,x.odp_id)+'">'+av(x.avatar_url,x.author)+'<span class="hdx"><b>'+esc(x.author||"Gracz")+'</b> wspomina o Tobie '+(x.odp_id?"w odpowiedzi we wpisie":"we wpisie")+' <b>„'+esc(cut(x.tytul||"wpis",60))+'”</b>'+(x.tresc?'<span class="hdq">„'+esc(cut(x.tresc,120))+'”</span>':'')+'<span class="hdt">@ Tawerna · '+ile(x.created_at)+'</span></span></a>'})});
     // ▲ podbicia i awanse (tabela „punkty”)
-    var sum=0;(a.pkt||[]).forEach(function(x){var przed=lv(sum);sum+=+x.pkt||0;var t=new Date(x.created_at).getTime();
-      if(x.typ==="podbicie")items.push({t:t,h:'<a class="hdi" href="/tawerna/?widok=moje">'+av(null,"",'+'+(+x.pkt||0),"#3a8a3a")+'<span class="hdx">▲ Ktoś podbił Twój wpis<span class="hdt">'+ile(x.created_at)+'</span></span></a>'});
+    var sum=0,pg={};(a.pkt||[]).forEach(function(x){var przed=lv(sum);sum+=+x.pkt||0;var t=new Date(x.created_at).getTime();
+      if(x.typ==="podbicie"){var m=/^podbicie:(w|o):(\d+):/.exec(x.ref||""),k=m?m[1]+m[2]:"x"+t,o=pg[k];if(o){o.n++;o.p+=+x.pkt||0;if(t>o.t){o.t=t;o.x=x}}else pg[k]={t:t,n:1,p:+x.pkt||0,x:x,ob:m?m[1]:"w",id:m?+m[2]:0}}
       var po=lv(sum);if(po>przed)items.push({t:t+1,h:'<a class="hdi" href="/#/profil">'+av(null,"","Lv","#c9a000")+'<span class="hdx"><b>Awans na '+po+' poziom!</b><span class="hdt">'+ile(x.created_at)+'</span></span></a>'})});
+    // (19.12) ▲ podbicia: jedno powiadomienie na wpis/odpowiedź, z tytułem i linkiem prosto do niego (kto podbił – nie pokazujemy)
+    var inf=a.inf||{};Object.keys(pg).forEach(function(k){var o=pg[k],i=o.id?inf[o.ob+o.id]:null,w=i?i.w:0,tt=i&&i.t?' <b>„'+esc(cut(i.t,60))+'”</b>':'',kto=o.n>1?'<b>'+o.n+' '+(o.n%10>=2&&o.n%10<=4&&(o.n%100<10||o.n%100>=20)?"osoby":"osób")+'</b> podbiły':"Ktoś podbił";
+      if(o.n>1&&kto.indexOf("osób")>0)kto=kto.replace("podbiły","podbiło");
+      items.push({t:o.t,h:'<a class="hdi" href="'+(w?wpisUrl(w,o.ob==="o"?o.id:0):"/tawerna/?widok=moje")+'">'+av(null,"",'+'+o.p,"#3a8a3a")+'<span class="hdx">▲ '+kto+' '+(o.ob==="o"?(tt?"Twoją odpowiedź we wpisie":"Twoją odpowiedź"):"Twój wpis")+tt+'<span class="hdt">▲ Tawerna · '+ile(new Date(o.t).toISOString())+'</span></span></a>'})});
     items.sort(function(a,b){return b.t-a.t});return items.slice(0,8)}
+  // tytuły wpisów do podbić (ostatnie 40 obiektów) – 1–2 małe zapytania
+  function podbInfo(c,pkt){var w={},o={};(pkt||[]).slice(-200).forEach(function(x){var m=x.typ==="podbicie"&&/^podbicie:(w|o):(\d+):/.exec(x.ref||"");if(m)(m[1]==="w"?w:o)[m[2]]=1});
+    var wi=Object.keys(w).slice(-40).map(Number),oi=Object.keys(o).slice(-40).map(Number),inf={};
+    var po=oi.length?c.from("tawerna_odp").select("id,wpis_id").in("id",oi).then(function(r){var m={};(r.data||[]).forEach(function(x){m[x.id]=x.wpis_id});return m},function(){return {}}):Promise.resolve({});
+    return po.then(function(om){var ids=wi.slice();Object.keys(om).forEach(function(k){if(ids.indexOf(om[k])<0)ids.push(om[k])});
+      return (ids.length?c.from("tawerna_wpisy").select("id,tytul").in("id",ids).then(function(r){return r.data||[]},function(){return []}):Promise.resolve([])).then(function(rows){var t={};rows.forEach(function(x){t[x.id]=x.tytul});
+        wi.forEach(function(id){if(t[id]!==undefined)inf["w"+id]={w:id,t:t[id]}});Object.keys(om).forEach(function(k){inf["o"+k]={w:om[k],t:t[om[k]]||""}});return inf})})}
   function otworzPow(btn){var u=uid(),c=db();if(!u||!c)return;var tok=++TOK,mem=pam("pd.p");
     var p=panel(btn,"pow",powHtml(mem?mem.h.items:null,mem?mem.h.seen:0));
     var q=function(pr){return pr.then(function(r){return r.error?[]:(r.data||[])},function(){return []})};
     Promise.all([c.rpc("powiad_przeczytane").then(function(r){return r.error?null:r.data},function(){return null}),
       q(c.rpc("moje_powiadomienia",{p_ile:30})),q(c.rpc("tawerna_moje_serca",{p_ile:30})),q(c.rpc("tawerna_moje_wzmianki",{p_ile:15})),
-      q(c.from("punkty").select("pkt,typ,created_at").order("created_at",{ascending:true}).limit(3000))]).then(function(a){
+      q(c.from("punkty").select("pkt,typ,ref,created_at").order("created_at",{ascending:true}).limit(3000))]).then(function(a){return podbInfo(c,a[4]).then(function(inf){a[5]=inf;return a})}).then(function(a){
       if(tok!==TOK||OPEN!=="pow"||uid()!==u)return;
-      var seen=a[0]?new Date(a[0]).getTime():0,items=zbierz({pw:a[1],serca:a[2],wzm:a[3],pkt:a[4]});
+      var seen=a[0]?new Date(a[0]).getTime():0,items=zbierz({pw:a[1],serca:a[2],wzm:a[3],pkt:a[4],inf:a[5]});
       pam("pd.p",{items:items,seen:seen});p.innerHTML=powHtml(items,seen);
       c.rpc("tawerna_przeczytane").then(function(){},function(){});try{localStorage.setItem("tw.pw."+u,String(Date.now()))}catch(e){}
       if(window.GPPD.przeczytane)window.GPPD.przeczytane("pow");

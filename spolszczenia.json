@@ -5895,6 +5895,17 @@
         "dodano": "2026-12-18",
         "instr": "## Profesjonalne spolszczenie do RealRTCW\n\nPo polsku przeczytasz m.in. dialogi, odprawy, wpisy w dzienniku i dokumenty znalezione podczas misji. W paczce znajdziesz też poprawkę HUD 200 dla stylu „Wolfenstein 2009”.\n\n## Wymagania\n\n**RealRTCW 5.44c na Steam** i 64-bitowy system Windows.\nhttps://store.steampowered.com/app/1379630/RealRTCW/\n\nDo uruchomienia moda potrzebna jest również zainstalowana gra **Return to Castle Wolfenstein** ze Steam.\nhttps://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/\n\n## Instalacja\n\n1. Zamknij grę. W Steam ustaw język RealRTCW na angielski i poczekaj na pobranie plików.\n2. Rozpakuj archiwum RAR do osobnego folderu i uruchom **RealRTCW_PL_Steam.exe**.\n3. Kliknij **„Zainstaluj spolszczenie”**. Instalator sam znajdzie grę i utworzy kopię plików.\n4. Uruchom grę przez Steam. Aby skorzystać z poprawki HUD 200, w ustawieniach gry wybierz styl „Wolfenstein 2009”.\n\nZachowaj folder **Na100_RealRTCW**. Aby cofnąć zmiany, uruchom instalator ponownie i wybierz **„Przywróć poprzednie pliki”**.\n\n## Autorzy\n\nPolska wersja językowa i integracja — Na100procent. Oryginalny mod i kod bibliotek — twórcy RealRTCW. Licencję bibliotek i informacje o zmianach znajdziesz po instalacji w folderze Na100_RealRTCW.\n\n**Zgłoś problem** — https://grypopolsku.pl/tawerna/\nWyszukaj RealRTCW i podaj autora spolszczenia, wersję oraz platformę. Opisz, w którym miejscu gry występuje problem.\n\n**Moje spolszczenia** — https://grypopolsku.pl/tworca/na100procent/",
         "paczka": true
+      },
+      {
+        "id": "realrtcw--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_PL_Steam.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-18",
+        "dodano": "2026-12-18"
       }
     ]
   },
@@ -17821,6 +17832,17 @@
         "dodano": "2026-12-17",
         "instr": "**Profesjonalne spolszczenie 1.4.6**\nWymagana wersja gry z GOG – 1.2 (23840) • Windows 10/11 (64-bit)\n\nGra na GOG\nhttps://www.gog.com/pl/game/indiana_jones_and_the_infernal_machine\n\nPrzy uruchamianiu gry możesz wybrać rozdzielczość. Pole widzenia dopasuje się automatycznie. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n**Instalacja**\n1. Zainstaluj grę z GOG. Jeśli masz już zapisy rozgrywki, zrób ich kopię.\n2. Rozpakuj Indiana_Jones_PL_1.4.6_GOG.rar, uruchom instalator i kliknij „Dalej”.\n3. Jeśli instalator nie wykryje gry, wskaż jej główny folder, w którym znajduje się katalog Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n**Autorstwo**\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz w instalatorze.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.6 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
         "paczka": true
+      },
+      {
+        "id": "indiana-jones-and-the-infernal-machine--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.6_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.4.6 (GOG)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
       }
     ],
     "zmiana": {
@@ -21405,6 +21427,17 @@
         "dodano": "2026-12-17",
         "instr": "**Profesjonalne spolszczenie 1.0**\nWymagana jest klasyczna polska wersja Thief Gold z GOG oraz NewDark 1.27.\nObsługiwane systemy – 64-bitowe wydania Windows 10 (od wersji 1607) i Windows 11.\n\nThief Gold na GOG\nhttps://www.gog.com/pl/game/thief_gold\n\nDo wyboru masz dwa tryby wyświetlania napisów. Filmy pozostają bez zmian.\n\n**Który tryb wybrać?**\n- „Napisy fabularne” obejmują rozmowy i wskazówki, pomijają powtarzalne reakcje postaci.\n- „Wszystkie napisy” obejmują też głosy w tle.\n\nKiedy kilka osób mówi jednocześnie, nowszy napis może zastąpić poprzedni.\n\n**Instalacja**\n1. Rozpakuj Thief_Gold_Napisy_PL_1.0_GOG.rar i uruchom instalator. Kliknij „Dalej”, a następnie „Zainstaluj lub zaktualizuj”.\n2. Jeśli kreator nie wykryje gry, kliknij „Przeglądaj…” i wskaż THIEF.EXE w folderze Thief Gold.\n3. Wybierz tryb napisów i kliknij „Zainstaluj”. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nAby zmienić tryb lub usunąć napisy, uruchom ponownie ten sam instalator.\n\n**Autorzy**\n- Na100procent – dodatkowe napisy dialogowe i instalator\n- Adobe – czcionka Source Sans 3 na licencji SIL OFL 1.1\n\nW Tawernie wyszukaj Thief Gold. Podaj „Na100procent 1.0 (GOG)”, nazwę misji, miejsce rozmowy i tryb napisów. Jeśli używasz innych dodatków, podaj ich nazwy.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
         "paczka": true
+      },
+      {
+        "id": "thief-gold--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.0_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (GOG, napisy dialogowe)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
       }
     ],
     "zmiana": {
@@ -29531,7 +29564,20 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-18"
-    }
+    },
+    "spolszczenia": [
+      {
+        "id": "carmageddon-ii-carpocalypse-now--na100procent",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon_II_Menu_PL_1.0_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (GOG, tylko menu)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      }
+    ]
   },
   {
     "game": "Watchmen The End Is Nigh Part 1",

@@ -472,7 +472,7 @@ body:has(.overlay.open){overflow:hidden}
 .tb[data-t="dark"]{background:#1e1b17}
 .tb[data-t="halloween"]{background:#150f1c;display:none}
 .hwev .tb[data-t="halloween"]{display:inline-flex}
-.tb:hover{border-color:var(--accent)}
+@media (hover:hover){.tb:hover{border-color:var(--accent)}}
 .tb.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .tb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 html:not(.hw) .hwd,html:not(.hw) .hwe,html:not(.hw) .hwrow{display:none}
@@ -1191,6 +1191,8 @@ header.hbar,.jes header.hbar,.hw header.hbar{display:grid;grid-template-columns:
 .hbar .themes:not(.open) .tb:not(.cur){display:none!important}
 @media (hover:hover){.hbar .themes:hover .tb:not(.cur):not([data-t="halloween"]):not([data-t="autumn"]):not([data-t="xmas"]),.hwev .hbar .themes:hover .tb[data-t="halloween"]:not(.cur),.auev .hbar .themes:hover .tb[data-t="autumn"]:not(.cur),.swev .hbar .themes:hover .tb[data-t="xmas"]:not(.cur){display:inline-flex!important}}
 .hbar .themes .tb:not(.cur){box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* (19.12) zwinięta ikonka motywu bez czerwonej obwódki po wyborze; :hover tylko z myszką (na telefonie „przyklejał się”) */
+.hbar .themes:not(.open) .tb.on{border-color:var(--line);box-shadow:none}@media (hover:hover){.hbar .themes .tb:hover{border-color:var(--accent)}}
 /* węższy ekran: menu w drugim rzędzie, przesuwane palcem */
 /* dwa rzędy, gdy menu się nie mieści – klasę „dwa” dodaje skrypt (mierzy prawdziwą szerokość, czcionki i powiększenie), a na wąskich ekranach zawsze */
 header.hbar.dwa,.jes header.hbar.dwa,.hw header.hbar.dwa{grid-template-columns:1fr auto;row-gap:10px}.hbar.dwa .btns{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0}.hbar.dwa .btns::-webkit-scrollbar{display:none}

@@ -29818,7 +29818,7 @@
     "opis": "Piraci z Karaibów: Na krańcu świata (Pirates of the Caribbean: At World's End) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji typu hack and slash, stworzona przez brytyjskie studio Eurocom i wydana przez Disney Interactive Studios w maju 2007 roku. Wydanie na przenośną konsolę Sony bazuje na tej samej wersji gry, która trafiła na PlayStation 2 i Nintendo Wii, łącząc wydarzenia z drugiego (Skrzynia umarlaka) oraz trzeciego (Na krańcu świata) filmu z kultowej serii Disneya.",
     "upd": "2026-12-19",
     "zmiana": {
-      "kto": "Harddrive",
+      "kto": "kokos324",
       "dzien": "2026-12-19"
     },
     "zrzuty": [
@@ -29860,6 +29860,17 @@
       }
     ],
     "zrzutyOd": [
+      "kokos324"
+    ],
+    "linki": [
+      {
+        "t": "💬 Temat na forum",
+        "u": "https://grajpopolsku.pl/forum/viewtopic.php?t=5075#p50409"
+      }
+    ],
+    "instrPaczka": 1,
+    "instr": "Napisy w pełni przetłumaczone - z polskimi znakami.\nJest to port oficjalnego tłumaczenia.",
+    "tworcy": [
       "kokos324"
     ]
   },

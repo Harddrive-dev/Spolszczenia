@@ -2070,7 +2070,7 @@ function wGrupie(g){if(!g||!myGrp.length)return false;var au=[String(g.author||"
   return myGrp.some(function(x){return x&&au.indexOf(String(x).toLowerCase())>=0})}
 // Opiekun sekcji (rola „opiekun”, np. tylko PSP): poprawia wpisy i wgrywa zrzuty tylko w grach ze swojej platformy.
 // To tylko wygoda w przeglądarce – naprawdę pilnują tego baza, funkcja „zrzuty” i automat (scripts/sync.mjs).
-function isOpiekun(){return roleLoaded&&myRole==="opiekun"}
+function isOpiekun(){return roleLoaded&&(myRole==="opiekun"||(myRole==="dev"&&myPlat.length>0))} // (19.12) DEV może być też opiekunem platformy (kokos324: DEV + opiekun PSP)
 function wSekcji(g){return !!g&&myPlat.some(function(p){return p&&String(g.platform||"").toLowerCase().indexOf(String(p).toLowerCase())>=0})}
 function mozeEdytowac(g){return isMod()||(isOpiekun()&&wSekcji(g))||(isDev()&&wGrupie(g))}
 // Znaczki „📷 zrzuty / 📋 info” pod nazwą gry w tabeli i filtr „Uzupełnienie” – tylko admin, moderator i opiekun (u opiekuna: gry z jego sekcji)
@@ -2097,7 +2097,7 @@ async function loadRole(){
   // (15.12) błąd przy grupach / platformach (np. przerwane zapytanie po powrocie do karty) ≠ „brak grupy” – rzucamy błąd, zostaje rola z pamięci (zasada 7)
   try{var r=await sb.rpc("my_role");if(r.error)throw r.error;var nRole=r.data||null,nPlat=[],nGrp=[],nPl=nRole==="admin";
     if(nRole==="opiekun"){var rp=await sb.rpc("my_platforms");if(rp.error||!Array.isArray(rp.data))throw rp.error||new Error("my_platforms");nPlat=rp.data}
-    if(nRole==="dev"){var rg2=await Promise.all([sb.rpc("my_groups"),sb.rpc("my_pliki")]),rg=rg2[0];if(rg.error||!Array.isArray(rg.data)||rg2[1].error)throw rg.error||rg2[1].error||new Error("my_groups");nGrp=rg.data;nPl=rg2[1].data===true}
+    if(nRole==="dev"){var rg2=await Promise.all([sb.rpc("my_groups"),sb.rpc("my_pliki"),sb.rpc("my_platforms")]),rg=rg2[0];if(rg.error||!Array.isArray(rg.data)||rg2[1].error||rg2[2].error)throw rg.error||rg2[1].error||rg2[2].error||new Error("my_groups");nGrp=rg.data;nPl=rg2[1].data===true;nPlat=Array.isArray(rg2[2].data)?rg2[2].data:[]}
     myRole=nRole;myPlat=nPlat;myGrp=nGrp;myPliki=nPl;roleLoaded=true;try{localStorage.setItem("ja.c",JSON.stringify({id:me().id,r:myRole,p:myPlat,g:myGrp,f:myPliki?1:0}))}catch(e3){}}catch(e){if(przed===null)roleLoaded=false} // błąd bazy: zostaje rola z pamięci
   if(przed!==null&&przed===JSON.stringify([myRole,myPlat,myGrp,myPliki])){updateAuth();return} // rola bez zmian – nie czyścimy otwartych formularzy
   roleUI()}
@@ -2760,7 +2760,7 @@ function openModEdit(g){
    '</div></details>'+
    '</div><p class="msg" id="e_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="e_go">Zapisz zmiany</button><button class="btn nob" type="button" id="e_close">Anuluj</button>'+(isAdmin()?'<button class="btn nob" type="button" id="e_del" style="margin-left:auto"><i class=ik-trash></i> Usuń z katalogu</button>':'')+'</p>');
   // (15.12) pola zablokowane dla opiekuna / DEV-a widać od razu (wyszarzone, kłódka w podpowiedzi) – baza i tak odrzuci zmianę (opiekun_zakres)
-  if(!isMod()){var zab=function(el,t){if(!el)return;el.readOnly=true;el.title=t;el.classList.add("edzab");el.removeAttribute("list")};zab($("e_game"),"Nazwę gry zmienia moderator");var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator";pb.classList.add("edzab")}if(isDev())zab($("e_author"),"Autor to Twoja grupa – zmienia go tylko moderator")}
+  if(!isMod()){var zab=function(el,t){if(!el)return;el.readOnly=true;el.title=t;el.classList.add("edzab");el.removeAttribute("list")};zab($("e_game"),"Nazwę gry zmienia moderator");var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator";pb.classList.add("edzab")}if(isDev()&&!(isOpiekun()&&wSekcji(editG)))zab($("e_author"),"Autor to Twoja grupa – zmienia go tylko moderator")}
   setTimeout(function(){var f=$("e_game");if(f)f.focus();if(!steamStr(g)&&/pc/i.test(g.platform||"")&&!/emu/i.test(g.platform||""))steamFind("e")},50)}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
   if(t.id==="e_close"){closeModal();return}
@@ -2776,7 +2776,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(t.id!=="e_go"||!editG)return;
   var g=editG,val=function(i){return $(i).value.trim()},m=$("e_msg"),bad=function(x){m.textContent=x;m.className="msg err"};
   var nv={game:val("e_game"),platform:platGet("e_platform"),genre:genreNorm(val("e_genre")),type:val("e_type"),status:val("e_status"),prog:String(Math.max(0,Math.min(100,+val("e_prog")||0))),ver:val("e_ver"),author:val("e_author"),link:val("e_link"),img:val("e_img"),opis:val("e_opis"),premiera:val("e_premiera"),pl:val("e_pl"),lore:val("e_lore"),gamereader:val("e_gr"),yt:val("e_yt"),ytt:val("e_ytt"),dub:val("e_dub")};nv.dubAuthor=nv.dub?val("e_dubauthor"):"";nv.dubStatus=nv.dub?val("e_dubstatus"):"";
-  if(!isMod()){nv.game=g.game;nv.platform=g.platform||nv.platform;if(isDev())nv.author=g.author||nv.author} // opiekun / DEV nie zmienia nazwy ani platformy (DEV też autora)
+  if(!isMod()){nv.game=g.game;nv.platform=g.platform||nv.platform;if(isDev()&&!(isOpiekun()&&wSekcji(g)))nv.author=g.author||nv.author} // opiekun / DEV nie zmienia nazwy ani platformy (DEV też autora)
   if(!nv.game)return bad("Podaj nazwę gry.");
   if(wymagaProc(nv.status)&&!(+nv.prog<100))return bad("Przy statusie „"+nv.status+"” podaj, ile procent jest ukończone (0–99).");
   if(nv.pl!=="of"&&!/^https?:\/\//i.test(nv.link))return bad("Link musi zaczynać się od https://");

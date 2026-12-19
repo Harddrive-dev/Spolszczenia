@@ -27,9 +27,10 @@ const YT=u=>/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|
 const find=k=>list.find(g=>keyOf(g)===k);
 // Opiekun sekcji (rola „opiekun”, np. tylko PSP): przy jego poprawkach baza wpisuje data.zakres = lista platform.
 // Poprawkę przyjmujemy tylko w grze, której platforma zawiera jedną z nich (np. „PSP” → „Sony PSP”).
-const wZakresie=(g,d)=>(!Array.isArray(d.zakres)||d.zakres.some(p=>p&&String(g.platform||"").toLowerCase().includes(String(p).toLowerCase())))
-  // DEV (25.11): tylko gry swojej grupy – grupa jako główny autor albo w twórcach (dodatkowe spolszczenia innych grup się nie liczą)
-  &&(!Array.isArray(d.grupy)||d.grupy.some(x=>x&&[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase().includes(String(x).toLowerCase())));
+// (19.12) DEV, który jest też opiekunem platformy (kokos324: DEV + opiekun PSP) – baza wpisuje oba: wystarczy jedno (platforma ALBO grupa)
+const wSekcjiOp=(g,d)=>Array.isArray(d.zakres)&&d.zakres.some(p=>p&&String(g.platform||"").toLowerCase().includes(String(p).toLowerCase()));
+const wGrupieDev=(g,d)=>Array.isArray(d.grupy)&&d.grupy.some(x=>x&&[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase().includes(String(x).toLowerCase()));
+const wZakresie=(g,d)=>{const z=Array.isArray(d.zakres),gr=Array.isArray(d.grupy);if(!z&&!gr)return true;if(z&&gr)return wSekcjiOp(g,d)||wGrupieDev(g,d);return z?wSekcjiOp(g,d):wGrupieDev(g,d)};
 // (17.12, prośba właściciela) DEV może zmienić SWOJE dodatkowe spolszczenie w grze, w której głównym autorem jest ktoś inny
 // („⬆ Nowe wydanie” w Panelu twórcy, np. Na100procent przy System Shock 2): poprawka z samym polem „spolszczenia”;
 // automat bierze z niej tylko wpisy grupy DEV-a (plik, wersja i „Co nowego” tego pliku) – reszty listy nie rusza.
@@ -74,7 +75,7 @@ for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10)
   for(const c of d.changes||[]){if(c.field==="upd"){const v=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=day)updR=v;continue}const v=String(c.to==null?"":c.to).trim();if(c.field==="lore"||c.field==="gamereader"){if(/^https:\/\//i.test(v))g[c.field]=v;continue}/* (10.12) lektor od bota */if(!EDIT.includes(c.field))continue;
    if(c.field==="link"&&!/^https?:\/\//i.test(v))continue;if(c.field==="prog"){if(/^\d{1,3}$/.test(v))g.prog=Math.min(100,+v);continue}/* postęp jako liczba (zmiany od bota, 26.11) */if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre}
   if(day&&spUpd(przed,g))g.upd=day;if(updR)g.upd=updR}
- else if(r.kind==="modedit"){const g=find(d.key);if(!g)continue;const swoje=devSwojeSp(g,d);if(!wZakresie(g,d)&&!swoje){console.log("Pominięto poprawkę spoza sekcji opiekuna:",r.game,"(",(d.zakres||[]).join(", "),")");continue}const przed={ver:g.ver,status:g.status};
+ else if(r.kind==="modedit"){const g=find(d.key);if(!g)continue;if(Array.isArray(d.zakres)&&Array.isArray(d.grupy)&&!wSekcjiOp(g,d)&&Array.isArray(d.changes))d.changes=d.changes.filter(c=>c.field!=="author");/* (19.12) DEV+opiekun: autora zmienia tylko w grach swojej platformy */const swoje=devSwojeSp(g,d);if(!wZakresie(g,d)&&!swoje){console.log("Pominięto poprawkę spoza sekcji opiekuna:",r.game,"(",(d.zakres||[]).join(", "),")");continue}const przed={ver:g.ver,status:g.status};
   for(const c of d.changes||[]){const f=c.field,v=String(c.to==null?"":c.to).trim();
    if(f==="usun"){if(v==="1")g._usun=1;continue}
    if(f==="steam"){const st=steamParse(v);if(st)steamSet(g,st);continue}

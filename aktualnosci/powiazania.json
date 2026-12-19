@@ -1,35 +1,11 @@
 {
- "alundra": [
+ "grand-theft-auto-vi": [
   {
-   "slug": "alundra-na-steamie-gracze-podejrzewaja-nielegalny-port-z-ai",
-   "title": "Alundra pojawiła się na Steamie. Gracze podejrzewają nielegalny port zrobiony z AI",
+   "slug": "gta-6-sposob-na-rejestracje-czolgu",
+   "title": "GTA 6: gracze znaleźli sposób, żeby zarejestrować czołg na stałe",
    "category": "Newsy",
    "date": "2026-12-19"
-  }
- ],
- "007-first-light": [
-  {
-   "slug": "007-first-light-dostanie-kontynuacje-io-interactive-potwierdza",
-   "title": "007 First Light dostanie kontynuację. IO Interactive potwierdza drugą część",
-   "category": "Zapowiedź",
-   "date": "2026-12-18"
   },
-  {
-   "slug": "007-first-light-ponad-5-mln-sprzedanych-egzemplarzy",
-   "title": "007 First Light sprzedało się w ponad 5 mln egzemplarzy. Jest też darmowy dodatek",
-   "category": "Newsy",
-   "date": "2026-12-12"
-  }
- ],
- "the-long-dark": [
-  {
-   "slug": "the-long-dark-2-pierwszy-gameplay-wczesny-dostep-w-2027",
-   "title": "The Long Dark 2 na pierwszym gameplayu. Wczesny dostęp w 2027 roku",
-   "category": "Zapowiedź",
-   "date": "2026-12-18"
-  }
- ],
- "grand-theft-auto-vi": [
   {
    "slug": "gta-6-najwieksza-premiera-w-historii-usa-rekordowy-listopad",
    "title": "GTA 6 z największą premierą w historii USA. Rekordowy listopad dla całej branży",
@@ -89,6 +65,36 @@
    "title": "Polski lektor do GTA 6 już jest! Zagrasz z nim nawet na PS5 i Xboksie",
    "category": "Nowe spolszczenie",
    "date": "2026-11-21"
+  }
+ ],
+ "alundra": [
+  {
+   "slug": "alundra-na-steamie-gracze-podejrzewaja-nielegalny-port-z-ai",
+   "title": "Alundra pojawiła się na Steamie. Gracze podejrzewają nielegalny port zrobiony z AI",
+   "category": "Newsy",
+   "date": "2026-12-19"
+  }
+ ],
+ "007-first-light": [
+  {
+   "slug": "007-first-light-dostanie-kontynuacje-io-interactive-potwierdza",
+   "title": "007 First Light dostanie kontynuację. IO Interactive potwierdza drugą część",
+   "category": "Zapowiedź",
+   "date": "2026-12-18"
+  },
+  {
+   "slug": "007-first-light-ponad-5-mln-sprzedanych-egzemplarzy",
+   "title": "007 First Light sprzedało się w ponad 5 mln egzemplarzy. Jest też darmowy dodatek",
+   "category": "Newsy",
+   "date": "2026-12-12"
+  }
+ ],
+ "the-long-dark": [
+  {
+   "slug": "the-long-dark-2-pierwszy-gameplay-wczesny-dostep-w-2027",
+   "title": "The Long Dark 2 na pierwszym gameplayu. Wczesny dostęp w 2027 roku",
+   "category": "Zapowiedź",
+   "date": "2026-12-18"
   }
  ],
  "crimson-desert": [

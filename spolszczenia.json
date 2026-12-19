@@ -29721,8 +29721,18 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-18"
-    }
+      "dzien": "2026-12-19"
+    },
+    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1.webp",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1.webp?v=90157da7",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1-miniatura.webp?v=a9402a60"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "The Seven Deadly Sins: Origin",

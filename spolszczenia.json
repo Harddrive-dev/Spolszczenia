@@ -12630,16 +12630,20 @@
     "opis": "Jeanne d'Arc to taktyczna gra RPG studia Level-5, wydana w 2006 roku na PSP. Historia jest luźno oparta na losach Joanny d'Arc w czasie wojny stuletniej, ale dodaje elementy fantasy i magię. Joanna otrzymuje tajemniczą bransoletę, która daje jej moc walki z demonami wspierającymi armię wroga. Walki toczą się na planszy z polami, a ustawienie postaci ma duży wpływ na wynik starcia.",
     "zmiana": {
       "kto": "kokos324",
-      "dzien": "2026-11-24"
+      "dzien": "2026-12-19"
     },
     "linki": [
       {
         "t": "🔗 Strona autora",
         "u": "https://bazarowespolszczenia.pl/gra/jeanne_d_arc"
+      },
+      {
+        "t": "💬 Temat na forum",
+        "u": "https://grajpopolsku.pl/forum/viewtopic.php?t=5046#p50129"
       }
     ],
     "instrPaczka": 1,
-    "instr": "Spolszczenie maszynowe (AI), zawierające braki w tłumaczeniu. Przetłumaczone zostały głównie dialogi oraz niektóre opisy funkcji.",
+    "instr": "Spolszczenie maszynowe (AI), zawierające braki w tłumaczeniu. Przetłumaczone zostały głównie dialogi oraz niektóre opisy funkcji.\n\nNa forum GrajPoPolsku dostępna jest poprawiona wersja spolszczenia, opracowana również przy wsparciu AI. Zawiera dodatkowe przetłumaczone teksty i grafiki, jednak nadal może zawierać niedoskonałości językowe.",
     "tworcy": [
       "kofii12345"
     ],

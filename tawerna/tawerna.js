@@ -983,7 +983,8 @@ function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-
   b.disabled=true;b.textContent="Zapisuję…";
   sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").update(upd).eq("id",id).select().single().then(function(r){if(r.error)throw r.error;
     if(kind==="w"){pmWpis(id,function(x){var y=wPam(r.data);y.moj_glos=x.moj_glos;y.moje_serce=x.moje_serce;return y});S.wpis=r.data;document.title=r.data.tytul+" – Tawerna – GryPoPolsku.pl";history.replaceState({tw:1},"",wUrl(r.data));
-      if(upd.rodzaj&&upd.rodzaj!==rzOld)try{sb.functions.invoke("tawerna-discord",{body:{popraw:id}}).catch(function(){})}catch(z){}}   // nowy rodzaj także na Discordzieelse{var i=S.odp.findIndex(function(o){return o.id===id});if(i>=0)S.odp[i]=r.data}
+      if(upd.rodzaj&&upd.rodzaj!==rzOld)try{sb.functions.invoke("tawerna-discord",{body:{popraw:id}}).catch(function(){})}catch(z){}}   // nowy rodzaj także na Discordzie
+    else{var i=S.odp.findIndex(function(o){return o.id===id});if(i>=0)S.odp[i]=r.data}
     drawThread();toast("Zapisano zmiany.")}).catch(function(x){b.disabled=false;b.textContent="Zapisz";e.textContent="Nie udało się zapisać: "+plErr(x);e.hidden=false})}
 function delOne(kind,id){dialog(kind==="w"?"Usunąć ten wpis?":"Usunąć tę odpowiedź?",kind==="w"?"Razem z wpisem znikną wszystkie odpowiedzi. Tego nie da się cofnąć.":"Tego nie da się cofnąć.",{ok:"Usuń"}).then(function(ok){if(!ok)return;
   sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").delete().eq("id",id).then(function(r){if(r.error)throw r.error;

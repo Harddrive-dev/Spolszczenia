@@ -1,7 +1,7 @@
 # (16.12) Test skoków po F5 – przy każdym wgraniu zmian w wyglądzie strony (i ręcznie: Run workflow).
 # 24 strony × komputer 1400 px i telefon 390 px, atrapa bazy (bez prawdziwych danych), opóźniona baza jak na żywo.
 # Czerwony przebieg = któraś strona skacze; lista w podsumowaniu przebiegu. Skrypt: .github/testy/skoki.py
-name: Test skoków
+name: Test skoków i telefonu
 on:
   push:
     branches: [main]
@@ -26,3 +26,20 @@ jobs:
           python3 -m http.server 8770 >/dev/null 2>&1 &
           sleep 2
           python3 .github/testy/skoki.py --port 8770 --szer 1400,390
+  telefon:
+    # (19.12) Test telefonu: strony na 360 i 412 px – nic nie wychodzi za ekran ani poza ramkę, napisy nie nachodzą na siebie (.github/testy/telefon.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Playwright
+        run: |
+          pip install -q playwright
+          [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium
+      - name: Test telefonu
+        run: |
+          python3 -m http.server 8771 >/dev/null 2>&1 &
+          sleep 2
+          python3 .github/testy/telefon.py --port 8771 --szer 360,412

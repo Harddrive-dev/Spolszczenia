@@ -5873,8 +5873,8 @@
     "opis": "Strzelanka z czasów II wojny światowej, rozwinięcie klasycznego Return to Castle Wolfenstein.",
     "steam": 1379630,
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-11-13"
+      "kto": "Na100procent",
+      "dzien": "2026-12-18"
     },
     "yt": "https://www.youtube.com/watch?v=rl65maz7QBU",
     "upd": "2023-10-16",
@@ -5892,7 +5892,9 @@
         "prog": 100,
         "ver": "1.0",
         "upd": "2026-12-18",
-        "dodano": "2026-12-18"
+        "dodano": "2026-12-18",
+        "instr": "## Profesjonalne spolszczenie do RealRTCW\n\nPo polsku przeczytasz m.in. dialogi, odprawy, wpisy w dzienniku i dokumenty znalezione podczas misji. W paczce znajdziesz też poprawkę HUD 200 dla stylu „Wolfenstein 2009”.\n\n## Wymagania\n\n**RealRTCW 5.44c na Steam** i 64-bitowy system Windows.\nhttps://store.steampowered.com/app/1379630/RealRTCW/\n\nDo uruchomienia moda potrzebna jest również zainstalowana gra **Return to Castle Wolfenstein** ze Steam.\nhttps://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/\n\n## Instalacja\n\n1. Zamknij grę. W Steam ustaw język RealRTCW na angielski i poczekaj na pobranie plików.\n2. Rozpakuj archiwum RAR do osobnego folderu i uruchom **RealRTCW_PL_Steam.exe**.\n3. Kliknij **„Zainstaluj spolszczenie”**. Instalator sam znajdzie grę i utworzy kopię plików.\n4. Uruchom grę przez Steam. Aby skorzystać z poprawki HUD 200, w ustawieniach gry wybierz styl „Wolfenstein 2009”.\n\nZachowaj folder **Na100_RealRTCW**. Aby cofnąć zmiany, uruchom instalator ponownie i wybierz **„Przywróć poprzednie pliki”**.\n\n## Autorzy\n\nPolska wersja językowa i integracja — Na100procent. Oryginalny mod i kod bibliotek — twórcy RealRTCW. Licencję bibliotek i informacje o zmianach znajdziesz po instalacji w folderze Na100_RealRTCW.\n\n**Zgłoś problem** — https://grypopolsku.pl/tawerna/\nWyszukaj RealRTCW i podaj autora spolszczenia, wersję oraz platformę. Opisz, w którym miejscu gry występuje problem.\n\n**Moje spolszczenia** — https://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true
       }
     ]
   },
@@ -18413,11 +18415,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=starsector",
     "dodano": "2026-10-09",
-    "upd": "2026-11-16",
+    "upd": "2026-12-18",
     "img": "https://cdn.grypopolsku.pl/okladki/starsector-be49f986.webp",
     "zmiana": {
       "kto": "Harddrive",
@@ -29742,6 +29744,42 @@
     ],
     "instrPaczka": 1,
     "instr": "**Profesjonalne spolszczenie 1.0 RC4**\nWymagana jest wersja 1.5 z GOG. W sklepie gra nosi tytuł **Heretic Kingdoms: The Inquisition**.\n\nW grze przeczytasz teksty po polsku i usłyszysz oryginalne angielskie głosy. Numer 1.0 w nazwie archiwum oznacza wersję instalatora.\n\n**Instalacja**\n1. Zamknij grę i rozpakuj archiwum **Kult_PL_1.0_GOG.rar**.\n2. Uruchom **Kult_PL_1.0_GOG.exe** i kliknij „Dalej”.\n3. Sprawdź folder gry. Jeśli instalator go nie znalazł, kliknij „Przeglądaj…” i wskaż **kult.exe**.\n4. Wybierz „Zainstaluj / napraw”.\n\n**Jak uruchomić grę po polsku?**\nOtwórz **Kult_Starter.exe** w folderze gry. W starterze ustawisz rozdzielczość, skalę interfejsu i widok kamery.\n\n**Naprawa i usuwanie**\nPonownie uruchom instalator. Wybierz „Zainstaluj / napraw”, aby naprawić instalację, lub „Odinstaluj”, aby przywrócić poprzednie pliki.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Kult: Heretic Kingdoms. W zgłoszeniu podaj „Na100procent · 1.0 RC4 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
+    "tworcy": [
+      "Na100procent"
+    ],
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-18"
+    }
+  },
+  {
+    "game": "Need for Speed — Klasyczna trylogia",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.02",
+    "author": "Na100procent",
+    "link": "https://megawrzuta.pl/9ubvljbq",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-18",
+    "opis": "Wróć na nadmorskie trasy w The Need for Speed SE, zasiądź za kierownicą supersamochodów w Need for Speed II SE i zmierz się z policją w Need for Speed III – Hot Pursuit. W polskim wydaniu Na100procent wszystkie trzy gry uruchomisz z jednego startera, w którym dostosujesz rozdzielczość, grafikę i sterowanie.",
+    "upd": "2026-12-18",
+    "linki": [
+      {
+        "t": "Pobierz z OneDrive",
+        "u": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA6fHr9DantSKaIT2wg16_1AeIKwL_u5CtdC8-oRhr6nyA?e=7cOnWi"
+      },
+      {
+        "t": "Zgłoś problem",
+        "u": "https://grypopolsku.pl/tawerna/"
+      },
+      {
+        "t": "Moje spolszczenia",
+        "u": "https://grypopolsku.pl/tworca/na100procent/"
+      }
+    ],
+    "instr": "## Profesjonalne spolszczenie do klasycznej trylogii Need for Speed\n\nWszystkie trzy gry mają wspólny starter. Wybierzesz w nim język, ustawisz rozdzielczość i dopasujesz sterowanie.\n\n- **The Need for Speed – Special Edition** (1996)\n- **Need for Speed II – Special Edition** (1997)\n- **Need for Speed III – Hot Pursuit** (1998)\n\n## Pobieranie\n\nPrzycisk **Pobierz** prowadzi do Megawrzuty. Jeśli pobieranie się nie uda, wybierz **Pobierz z OneDrive**. Archiwum **Need for Speed_Trylogia.rar** zawiera wszystkie trzy gry. Wystarczy pobrać je raz.\n\n## Pierwsze uruchomienie\n\n1. Rozpakuj całe archiwum RAR do nowego, pustego folderu o krótkiej ścieżce, np. **C:\\Gry\\NFS**. Jeśli masz starsze wydanie, zachowaj je osobno razem z zapisami gry.\n2. Uruchom **Starter.exe**. Plik ten znajdziesz obok folderu **Dane**.\n3. W prawym górnym rogu wybierz **Język / Language** i ustaw **Polski**. Menu języka otworzysz też klawiszem **L**.\n4. Kliknij okładkę wybranej gry. W **Ustawieniach** możesz zmienić rozdzielczość, grafikę i sterowanie. Zapisz zmiany i kliknij **Graj**.\n\n## Zapisy gry\n\nW pierwszej i trzeciej części każdy język ma osobne zapisy. Jeśli po zmianie języka nie widzisz swoich postępów, wybierz ponownie język używany przy zapisie. W drugiej części obie wersje językowe korzystają ze wspólnego profilu.\n\n## Autorzy\n\nPolskie wydanie i integracja trylogii — Na100procent. Oryginalne gry — Electronic Arts i zespoły wymienione w napisach końcowych. Pełną listę autorów i licencje znajdziesz w starterze w sekcji **Autorzy i podziękowania**.\n\n## Pomoc\n\nJeśli gra nie działa, wybierz **Zgłoś problem**. W Tawernie podaj, o którą część trylogii chodzi, numer wersji z prawego dolnego rogu startera i wersję systemu Windows. Opisz, co się stało, i dołącz treść ewentualnego komunikatu o błędzie.",
     "tworcy": [
       "Na100procent"
     ],

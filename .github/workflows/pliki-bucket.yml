@@ -1,0 +1,27 @@
+name: Pliki spolszczeń – przeniesienie do osobnego bucketu
+# (19.12.2026) Jednorazowo: pliki spolszczeń z cdn.grypopolsku.pl (bucket grypopolsku) → pliki.grypopolsku.pl (bucket grypopolsku-pliki).
+# Kolejność: sprawdz → kopiuj → (strona przełączona na nowe adresy, pobieranie sprawdzone) → usun. Opis: scripts/pliki-bucket-przenies.py
+on:
+  workflow_dispatch:
+    inputs:
+      tryb:
+        description: "sprawdz / kopiuj / usun"
+        type: choice
+        options: [sprawdz, kopiuj, usun]
+        default: sprawdz
+permissions:
+  contents: read
+jobs:
+  przenies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Przeniesienie
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          TRYB: ${{ inputs.tryb }}
+        run: |
+          python3 -m pip install -q boto3
+          python3 scripts/pliki-bucket-przenies.py

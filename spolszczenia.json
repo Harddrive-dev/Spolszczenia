@@ -5906,6 +5906,17 @@
         "ver": "1.0",
         "upd": "2026-12-18",
         "dodano": "2026-12-18"
+      },
+      {
+        "id": "realrtcw--na100procent-3",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_PL_Steam.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-18",
+        "dodano": "2026-12-18"
       }
     ]
   },
@@ -17843,6 +17854,17 @@
         "ver": "1.4.6 (GOG)",
         "upd": "2026-12-17",
         "dodano": "2026-12-17"
+      },
+      {
+        "id": "indiana-jones-and-the-infernal-machine--na100procent-3",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.6_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.4.6 (GOG)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
       }
     ],
     "zmiana": {
@@ -21430,6 +21452,17 @@
       },
       {
         "id": "thief-gold--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.0_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (GOG, napisy dialogowe)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      },
+      {
+        "id": "thief-gold--na100procent-3",
         "author": "Na100procent",
         "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.0_GOG.rar",
         "type": "Napisy",
@@ -29568,6 +29601,17 @@
     "spolszczenia": [
       {
         "id": "carmageddon-ii-carpocalypse-now--na100procent",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon_II_Menu_PL_1.0_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (GOG, tylko menu)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
+      },
+      {
+        "id": "carmageddon-ii-carpocalypse-now--na100procent-2",
         "author": "Na100procent",
         "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon_II_Menu_PL_1.0_GOG.rar",
         "type": "Napisy",

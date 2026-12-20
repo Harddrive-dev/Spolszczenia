@@ -17157,11 +17157,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=bloodstained-ritual-of-the-night",
     "dodano": "2026-10-02",
-    "upd": "2026-12-12",
+    "upd": "2026-12-20",
     "img": "https://cdn.grypopolsku.pl/okladki/bloodstained-ritual-of-the-night-9a6d5e7d.webp",
     "opis": "Duchowy spadkobierca Castlevanii od Kojiego Igarashiego. Miriam, naznaczona klątwą kryształów, przemierza zamek pełen demonów w stylu metroidvanii.",
     "steam": 692850,
@@ -17809,7 +17809,20 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-20"
-    }
+    },
+    "spolszczenia": [
+      {
+        "id": "indiana-jones-and-the-infernal-machine--na100procent",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.7_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.4.7",
+        "upd": "2026-12-20",
+        "dodano": "2026-12-20"
+      }
+    ]
   },
   {
     "game": "Kingdoms of Amalur: Re-Reckoning",

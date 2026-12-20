@@ -29887,16 +29887,72 @@
     "game": "Harry Potter i Czara Ognia",
     "platform": "Sony PSP",
     "type": "Dubbing + napisy",
-    "status": "W trakcie",
-    "prog": 90,
-    "ver": "—",
+    "status": "Testy",
+    "prog": 0,
+    "ver": "v1.0",
     "author": "kokos324",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5069",
     "genre": "Przygodowa",
     "dodano": "2026-12-19",
     "img": "https://cdn.grypopolsku.pl/okladki/harry-potter-i-czara-ognia-b3c6b1f7.webp",
     "opis": "Harry Potter i Czara Ognia (Harry Potter and the Goblet of Fire) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji z elementami zręcznościowymi i RPG, stworzona przez studio EA UK i wydana przez Electronic Arts w listopadzie 2005 roku równolegle z kinową premierą czwartej części filmowej serii. W przeciwieństwie do poprzednich odsłon cyklu, czwarta część całkowicie zrezygnowała ze swobodnej eksploracji otwartego zamku Hogwart, stawiając na liniowe, nastawione na dynamiczną walkę i współpracę etapy wybierane z menu Myślodsiewni.",
-    "upd": "2026-12-19"
+    "upd": "2026-12-19",
+    "linki": [
+      {
+        "t": "💬 Temat na forum",
+        "u": "https://grajpopolsku.pl/forum/viewtopic.php?p=50368#p50368"
+      }
+    ],
+    "instrPaczka": 1,
+    "instr": "Napisy w pełni przetłumaczone – z polskimi znakami.",
+    "tworcy": [
+      "kokos324"
+    ],
+    "zmiana": {
+      "kto": "kokos324",
+      "dzien": "2026-12-20"
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/1.webp?v=d815817c",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/1-miniatura.webp?v=b838e654"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/2.webp?v=9fb0e08e",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/2-miniatura.webp?v=aa67ac95"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/3.webp?v=1d0108e5",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/3-miniatura.webp?v=8e2b3f80"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/4.webp?v=4ea543cd",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/4-miniatura.webp?v=d0ecfdbf"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/5.webp?v=7a4b169a",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/5-miniatura.webp?v=f1e9a86c"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/6.webp?v=38d78974",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/6-miniatura.webp?v=a44d6073"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/7.webp?v=f6baeb1d",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/7-miniatura.webp?v=3d6c1384"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/8.webp?v=e19453d1",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/8-miniatura.webp?v=2d86d6c1"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/9.webp?v=2d23a8c9",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/harry-potter-i-czara-ognia/9-miniatura.webp?v=3bd477fe"
+      }
+    ],
+    "zrzutyOd": [
+      "kokos324"
+    ]
   },
   {
     "game": "The Plucky Squire",

@@ -17820,7 +17820,11 @@
         "prog": 100,
         "ver": "1.4.7",
         "upd": "2026-12-20",
-        "dodano": "2026-12-20"
+        "dodano": "2026-12-20",
+        "instr": "## Profesjonalne spolszczenie 1.4.7\nWymagana wersja gry z GOG – 1.2 (23840) • Windows 10/11 (64-bit)\n\nGra na GOG\nhttps://www.gog.com/pl/game/indiana_jones_and_the_infernal_machine\n\nWersja 1.4.7 zawiera polskie menu, opisy przedmiotów i napisy do dialogów. Po porównaniu tekstów z angielskim wydaniem GOG poprawiłem 47 kwestii dialogowych i 12 tekstów interfejsu.\n\nPrzy uruchamianiu gry możesz wybrać rozdzielczość. Pole widzenia dopasuje się automatycznie. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n## Instalacja i aktualizacja\nJeśli masz już spolszczenie Na100procent 1.4.6, możesz je zaktualizować bez odinstalowywania. Wskaż ten sam folder gry.\n\n1. Zainstaluj grę z GOG, jeśli jeszcze jej nie masz. Zamknij grę i program startowy. Zrób kopię zapisów rozgrywki.\n2. Rozpakuj Indiana_Jones_PL_1.4.7_GOG.rar i uruchom Indiana_Jones_PL_1.4.7_GOG.exe. Instalator korzysta z systemowego programu Windows PowerShell.\n3. Kliknij „Dalej” i wybierz „Zainstaluj spolszczenie”. Jeśli instalator nie wykryje gry, kliknij „Przeglądaj” i wskaż plik Indy3D.exe w podfolderze Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n## Autorstwo\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz po instalacji w pliku Spolszczenie_PL\\DejaVu-license.txt.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.7 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true,
+        "zmiany": "Po porównaniu wszystkich 1650 wpisów z angielskim wydaniem GOG poprawiłem 47 kwestii dialogowych i 12 tekstów interfejsu. Doprecyzowałem m.in. wskazówki w dialogach, nazwę strzelby i opis obsługi kontrolera. Wersję 1.4.7 można zainstalować bezpośrednio na 1.4.6. Przycisk GryPoPolsku.pl w instalatorze prowadzi teraz do karty gry.",
+        "zmianyV": "1.4.7"
       }
     ]
   },

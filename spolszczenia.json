@@ -26234,9 +26234,9 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.33",
+    "ver": "1.34",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.33_PL.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.34_PL_GryPoPolsku.zip",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
@@ -26254,8 +26254,8 @@
       }
     ],
     "instr": "Rozpakuj całą paczkę do nowego folderu. Uruchom **GTA2_DRE_Starter.exe** i kliknij **Graj**.\n\nChcesz usłyszeć polskiego komentatora? Zanim klikniesz **Graj**, otwórz **Ustawienia → Dźwięk**, włącz **Polski dubbing bazarowy** i kliknij **Zapisz**.",
-    "zmiany": "Poprawiłem obsługę końca misji i powrotu do gry po nieudanym szale. W ustawieniach sterowania B/kółko anuluje przypisanie w kolumnie klawiatury, a Back/Share w kolumnie pada. Esc działa w obu kolumnach. Długie tytuły lepiej mieszczą się obok minimapy. W starterze przycisk GryPoPolsku.pl otwiera kartę gry, a F1 wyświetla instrukcję zgłaszania uwag. Zachowaj kopię zapisów i rozpakuj grę do nowego folderu.",
-    "zmianyV": "1.33"
+    "zmiany": "• Poprawiliśmy 301 polskich tekstów, w tym dialogi, wskazówki i nazwy misji. Doprecyzowaliśmy też opisy sterowania, statystyk i radia.\n• Na mapie otwieranej klawiszem M jest teraz miejsce na nazwę okolicy, wiadomość i portret rozmówcy.\n• Podczas zabójczego szału obok ikony broni pojawia się skrót Z.S.\n• Na łatwym poziomie etapu premiowego gra prawidłowo wyświetla drugie miejsce za 11 furgonetek z lodami. Punktacja pozostała bez zmian.",
+    "zmianyV": "1.34"
   },
   {
     "game": "Dino Crisis 2",

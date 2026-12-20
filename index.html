@@ -3886,7 +3886,7 @@ function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PR
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(6).forEach(function(k){delete c[k]});localStorage.setItem("prof.snap",JSON.stringify(c))}catch(e){}}
-async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=pfAktC();PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
+async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil – GryPoPolsku.pl");var t=++PRF.t;PRF.key=key||"";PRF.sub=sub||"";if(sub==="wiadomosci")WM.jedz=1;PRF.zn=null;PRF.znErr="";if(sub==="znajomi"||sub==="wiadomosci"){ZN.d=znC();ZN.err=false}PRF.kom=null;PRF.akt=pfAktC();PRF.ws=null;PRF.tab=null;PRF.lim=5;PRF.data=null;PRF.hist=null;PRF.pow=null;PRF.seen=null;PRF.err=false;
   var pc=me()?pfCache():(authTok()?pfCacheRaw():null);if(pc&&(!key||key===(me()?me().id:pc.uid)||String(key).toLowerCase()===pc.nick)){PRF.data=pc.data;PRF.hist=pc.hist;PRF.pow=pc.pow;PRF.seen=pc.seen}
   else if(key){var po=pfoGet(key);if(po){PRF.data=po;PRF.zn=znS(po.id)}}
   // zakładki z pamięci od razu (nie czekamy na odpowiedź bazy o profilu)
@@ -4062,7 +4062,12 @@ function wmZnUI(){var a=$("wmzn"),v=$("profview"),box=v&&v.querySelector(".wmbox
   if(a.__h!==h){a.innerHTML=h;a.__h=h}
   var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),br=box.getBoundingClientRect();a.style.left=n.style.left;a.style.top=Math.round(br.top-pr.top)+"px"}
 window.addEventListener("resize",function(){if(onProf&&PRF.sub==="wiadomosci")wmZnUI()});
-function wmPo(){wmZnUI();var m=$("wmmsgs");if(m&&!WM.trzymaj)m.scrollTop=m.scrollHeight;WM.trzymaj=false;var t=$("wmtxt");if(t){t.oninput=function(){WM.draft=t.value;var c=$("wmcnt");if(c)c.textContent=t.value.length+" / 2000"+(WM.st&&WM.st.zostalo!=null?" · zostało dziś: "+WM.st.zostalo:"")};
+// (20.12, prośba właściciela) telefon: wejście w Wiadomości (koperta, rozmowa z listy, „Wszystkie wiadomości”) przewija od razu do ramki wiadomości – wcześniej była pod kartą profilu i kafelkami punktów
+function wmJedz(){if(!window.matchMedia||!matchMedia("(max-width:760px)").matches)return;var go=function(){var b=document.querySelector("#profview .wmbox");if(!b)return null;var y=Math.max(0,Math.round(b.getBoundingClientRect().top+window.pageYOffset-8));if(Math.abs(window.pageYOffset-y)>2)window.scrollTo(0,y);return y};
+  // przez 2,5 s pilnujemy pozycji (nad ramką mogą jeszcze dojść dane profilu), chyba że ktoś sam przewinie / dotknie ekranu
+  if(go()==null)return;var stop=false,q=function(){stop=true},ev=["wheel","touchstart","keydown"];ev.forEach(function(e){window.addEventListener(e,q,{capture:true,passive:true,once:true})});
+  var n=0,iv=setInterval(function(){if(stop||++n>16||!(onProf&&PRF.sub==="wiadomosci")){clearInterval(iv);ev.forEach(function(e){window.removeEventListener(e,q,true)});return}go()},150)}
+function wmPo(){if(WM.jedz){WM.jedz=0;wmJedz()}wmZnUI();var m=$("wmmsgs");if(m&&!WM.trzymaj)m.scrollTop=m.scrollHeight;WM.trzymaj=false;var t=$("wmtxt");if(t){t.oninput=function(){WM.draft=t.value;var c=$("wmcnt");if(c)c.textContent=t.value.length+" / 2000"+(WM.st&&WM.st.zostalo!=null?" · zostało dziś: "+WM.st.zostalo:"")};
   t.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();wmWyslij()}else if(e.key==="Escape"&&WM.odp){WM.odp=null;renderProf();var n=$("wmtxt");if(n)n.focus()}}}}
 // (17.12) Odpowiadanie na konkretną wiadomość (jak w WhatsAppie): ↩ obok reakcji albo przesunięcie wiadomości w prawo na telefonie.
 // Nad polem pasek „Odpowiadasz …” (✕ / Esc = anuluj), w wiadomości cytat – klik przewija do oryginału. Baza: wyslij_wiadomosc(p_odp), rozmowa (odp, odp_tresc, odp_ode_mnie, odp_zdjecie).

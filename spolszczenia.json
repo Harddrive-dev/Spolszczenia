@@ -12660,6 +12660,31 @@
         "upd": "2026-12-19",
         "dodano": "2026-12-19"
       }
+    ],
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/1.webp?v=bf27abd6",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/1-miniatura.webp?v=412bbfac"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/2.webp?v=583657d5",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/2-miniatura.webp?v=22b5a7f1"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/3.webp?v=4f800c58",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/3-miniatura.webp?v=3d04544a"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/4.webp?v=c23d3946",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/4-miniatura.webp?v=8de9f641"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5.webp?v=aecc69e2",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5-miniatura.webp?v=0e528c31"
+      }
+    ],
+    "zrzutyOd": [
+      "kokos324"
     ]
   },
   {

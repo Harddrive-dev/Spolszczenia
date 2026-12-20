@@ -29931,6 +29931,26 @@
     ]
   },
   {
+    "game": "NARUTO: Ultimate Ninja STORM",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=naruto-ultimate-ninja-storm",
+    "genre": "Akcja",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/naruto-ultimate-ninja-storm-a8c92d79.webp",
+    "opis": "NARUTO: Ultimate Ninja STORM to trójwymiarowa gra akcji i bijatyka oparta na mandze i anime Naruto. Gracz wciela się w młodego Naruto Uzumakiego i przeżywa wydarzenia z początkowych etapów jego historii. Walki toczą się w pełnym 3D, a gra pozwala wykorzystywać techniki ninjutsu, ataki specjalne i uniki.",
+    "steam": 495140,
+    "instrPaczka": 1,
+    "upd": "2026-12-20",
+    "tworcy": [
+      "Misstgun"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29993,25 +30013,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "NARUTO: Ultimate Ninja STORM",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=naruto-ultimate-ninja-storm",
-    "genre": "Akcja",
-    "dodano": "2026-12-20",
-    "img": "https://cdn.grypopolsku.pl/okladki/naruto-ultimate-ninja-storm-a8c92d79.webp",
-    "opis": "NARUTO: Ultimate Ninja STORM to trójwymiarowa gra akcji i bijatyka oparta na mandze i anime Naruto. Gracz wciela się w młodego Naruto Uzumakiego i przeżywa wydarzenia z początkowych etapów jego historii. Walki toczą się w pełnym 3D, a gra pozwala wykorzystywać techniki ninjutsu, ataki specjalne i uniki.",
-    "steam": 495140,
-    "instrPaczka": 1,
-    "upd": "2026-12-20",
-    "tworcy": [
-      "Misstgun"
-    ]
   }
 ]

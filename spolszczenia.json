@@ -17806,24 +17806,9 @@
     "tworcy": [
       "Vetix"
     ],
-    "spolszczenia": [
-      {
-        "id": "indiana-jones-and-the-infernal-machine--na100procent",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.6_GOG.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.4.6 (GOG)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17",
-        "instr": "**Profesjonalne spolszczenie 1.4.6**\nWymagana wersja gry z GOG – 1.2 (23840) • Windows 10/11 (64-bit)\n\nGra na GOG\nhttps://www.gog.com/pl/game/indiana_jones_and_the_infernal_machine\n\nPrzy uruchamianiu gry możesz wybrać rozdzielczość. Pole widzenia dopasuje się automatycznie. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n**Instalacja**\n1. Zainstaluj grę z GOG. Jeśli masz już zapisy rozgrywki, zrób ich kopię.\n2. Rozpakuj Indiana_Jones_PL_1.4.6_GOG.rar, uruchom instalator i kliknij „Dalej”.\n3. Jeśli instalator nie wykryje gry, wskaż jej główny folder, w którym znajduje się katalog Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n**Autorstwo**\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz w instalatorze.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.6 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true
-      }
-    ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-18"
+      "dzien": "2026-12-20"
     }
   },
   {

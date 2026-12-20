@@ -12681,6 +12681,10 @@
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5.webp?v=aecc69e2",
         "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5-miniatura.webp?v=0e528c31"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/6.webp?v=db65f1dc",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/6-miniatura.webp?v=9dcb5bfa"
       }
     ],
     "zrzutyOd": [
@@ -29966,5 +29970,28 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
+  },
+  {
+    "game": "The Plucky Squire",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-plucky-squire",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-plucky-squire-62a73980.webp",
+    "opis": "The Plucky Squire to przygodowa gra akcji łącząca platformówkę, walkę i zagadki. Bohaterem jest Piórek, postać z bajki, która wraz z przyjaciółmi odkrywa trójwymiarowy świat poza stronicami swojej książki.",
+    "steam": 1627570,
+    "instrPaczka": 1,
+    "upd": "2026-12-20",
+    "tworcy": [
+      "Misstgun",
+      "Rogal",
+      "Lisa_",
+      "Vetix"
+    ]
   }
 ]

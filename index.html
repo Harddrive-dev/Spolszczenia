@@ -227,7 +227,7 @@ html.hwait #stats,html.hwait #fbar,html.hwait #cline,html.hwait #out,html.hwait 
 .featrow.two .feat{padding:18px;gap:18px}
 .featrow.two .fcover{flex:0 0 140px;width:140px;height:196px;font-size:52px}
 .featrow.two .ftitle{font-size:clamp(22px,2.4vw,30px)}
-@media (max-width:900px){.featrow.two{grid-template-columns:1fr}}
+@media (max-width:760px){.featrow.two{grid-template-columns:1fr}}
 #month{--accent:#7c3aed;--bg:#fff}
 :root[data-theme="dark"] #month,:root.hw #month{--accent:#b57cff;--bg:#150f1c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #month{--accent:#b57cff;--bg:#150f1c}}
@@ -516,11 +516,30 @@ header{padding-top:56px}
 /* Strona główna – wariant B (7.11.2026): Gra tygodnia + głosowanie, Nowości 4×2, trzy kolumny */
 .featrow{margin-bottom:14px}
 .featrow.two{grid-template-columns:1fr 1fr}
-@media (max-width:900px){.featrow.two{grid-template-columns:1fr}}
+@media (max-width:760px){.featrow.two{grid-template-columns:1fr}}
 .featrow.two .feat{padding:14px 16px;gap:16px}
 .featrow.two .fcover{flex:0 0 150px;width:150px;height:225px;font-size:44px}
 .featrow.two .ftitle{font-size:clamp(20px,2.1vw,27px)}
 .featrow.two .fbody{gap:9px}
+/* (20.12) Gra tygodnia + Głosowanie = dwa niskie kafelki */
+.featrow{gap:12px}
+.gtb{display:flex;align-items:center;gap:12px;min-width:0;min-height:68px;box-sizing:border-box;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);transition:transform .15s,border-color .15s,box-shadow .15s}
+.gtb:hover{transform:translateY(-1px);border-color:var(--accent);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.gtb a{color:inherit;text-decoration:none}
+.gtb .cv{flex:none;width:36px;height:48px;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:var(--line);font-weight:800;color:var(--muted);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.gtb .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.gtb .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.gtb .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.gtb .tx small{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtb .tx small b{font-weight:800}
+.gtb .tx>b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtb .tx i{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtb .go{flex:none;font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--accent);background:none;color:var(--accent);white-space:nowrap;cursor:pointer;transition:filter .15s,background-color .15s}
+.gtb .go:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.gtb.gv .go{background:var(--accent);color:#1f1513}.gtb.gv .go:hover{filter:brightness(1.08)}
+.gtb .skb{display:inline-block}
+#lcd.urgent{color:#ff6b5a}
+@media(max-width:760px){.featrow.two{grid-template-columns:1fr;gap:8px}.gtb{padding:9px 12px;gap:10px}.gtb .go{padding:7px 11px}.gtb .lg{display:none}.gtb.gw .dt{display:none}}
 .mpanel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .mpanel h3{margin:0 0 1px;font-size:16px;display:flex;align-items:center;gap:8px}
 .mpanel h3 small{font-size:12px;font-weight:500;color:var(--muted)}
@@ -1452,7 +1471,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
 <!-- (13.12) „🔥 Popularne teraz” – 10 gier najczęściej pobieranych / oglądanych (popularne.json z naszego VPS); od razu z pamięci „pop.c”, serwer w tle -->
 <section id="popA" data-pop="a" aria-label="Popularne teraz" style="display:none"></section>
 <script src="/popularne.js?v=5"></script>
-<div class="featrow" id="featrow"><section class="feat" id="week" aria-label="Gra tygodnia" style="display:none"></section><section class="mpanel vbox" id="leader" aria-label="Głosuj na grę tygodnia" style="display:none"></section></div>
+<div class="featrow" id="featrow"><section class="gtb gw" id="week" aria-label="Gra tygodnia" style="display:none"></section><section class="gtb gv" id="leader" aria-label="Głosuj na grę tygodnia" style="display:none"></section></div>
 
 <div class="home" id="home" style="display:none">
   <section class="news" id="news" aria-label="Nowości" style="display:none"></section>
@@ -1520,7 +1539,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
     // (17.12) brak migawki (pierwsza wizyta): katalog pod „Nowościami” niewidoczny (miejsce zostaje), aż strona główna narysuje się z danymi –
     // inaczej katalog stał wyżej i zjeżdżał w dół, gdy pojawiały się „Nowości” (renderHome zdejmuje klasę; na wszelki wypadek po 10 s)
-    if(!sn||sn.v!==1||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5){var R=document.documentElement;R.classList.add("hwait");setTimeout(function(){R.classList.remove("hwait")},10000);return}
+    if(!sn||sn.v!==2||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5){var R=document.documentElement;R.classList.add("hwait");setTimeout(function(){R.classList.remove("hwait")},10000);return}
     HSNAP.forEach(function(id){var e=document.getElementById(id),x=sn.s[id];if(e&&x&&typeof x.h==="string"){e.innerHTML=x.h;e.style.display=x.d||"";if(typeof x.r==="string")e.__h=x.r}});
     var fr=document.getElementById("featrow"),hn=document.getElementById("heron"),ho=document.getElementById("home");if(fr&&sn.fr)fr.className=sn.fr;if(hn&&sn.hn)hn.textContent=sn.hn;
     if(ho&&sn.s.news)ho.style.display=typeof sn.ho==="string"?sn.ho:""; /* ramka z Nowościami i trzema ramkami jest w kodzie strony ukryta do pierwszego rysowania – bez tego znikały na 3 klatki */
@@ -1666,7 +1685,7 @@ function thumbPk(g){var k=platSkrot(g.platform);return k?'<span class="thw">'+th
 function opisCut(t){t=String(t||"").trim();if(t.length<=1500)return t;var c=t.slice(0,1500),i=-1,re=/[.!?…](?=\s|$)/g,m;while((m=re.exec(c)))i=m.index;return i>300?c.slice(0,i+1).trim():c.replace(/\s+\S*$/,"")+"…"}
 function thumb(g){var l=esc((g.game||"?").charAt(0).toUpperCase());
   return imgOk(g.img)?zPaskiem(g,'<img class="thumb" loading="lazy" alt="" data-l="'+l+'" src="'+esc(g.img)+'">'):'<span class="thumb ph">'+l+'</span>'}
-document.addEventListener("error",function(e){var t=e.target;if(!t||!t.classList)return;if(t.tagName==="IMG"&&t.closest&&t.closest(".pod")){var pi=document.createElement("div");pi.className="pimg";pi.textContent=(t.parentNode.querySelector("b")||{textContent:"?"}).textContent.charAt(0).toUpperCase();t.replaceWith(pi);return}if(t.tagName==="IMG"&&t.classList.contains("vth")){var vp=document.createElement("div");vp.className="vth";vp.textContent=t.getAttribute("data-l")||"?";t.replaceWith(vp);return}if(t.classList.contains("thumb")){var p=document.createElement("span");p.className="thumb ph";p.textContent=t.getAttribute("data-l")||"?";t.replaceWith(p)}else if(t.classList.contains("fimg")){var q=document.createElement("div");q.className="fcover";q.textContent=t.getAttribute("data-l")||"?";t.replaceWith(q)}},true);
+document.addEventListener("error",function(e){var t=e.target;if(!t||!t.classList)return;if(t.tagName==="IMG"&&t.closest&&t.closest(".pod")){var pi=document.createElement("div");pi.className="pimg";pi.textContent=(t.parentNode.querySelector("b")||{textContent:"?"}).textContent.charAt(0).toUpperCase();t.replaceWith(pi);return}if(t.tagName==="IMG"&&t.classList.contains("vth")){var vp=document.createElement("div");vp.className="vth";vp.textContent=t.getAttribute("data-l")||"?";t.replaceWith(vp);return}if(t.tagName==="IMG"&&t.closest&&t.closest(".gtb .cv")){t.parentNode.textContent=t.getAttribute("data-l")||"?";return}if(t.classList.contains("thumb")){var p=document.createElement("span");p.className="thumb ph";p.textContent=t.getAttribute("data-l")||"?";t.replaceWith(p)}else if(t.classList.contains("fimg")){var q=document.createElement("div");q.className="fcover";q.textContent=t.getAttribute("data-l")||"?";t.replaceWith(q)}},true);
 function pct(n){return Math.max(0,Math.min(100,+n||0))}
 // pole „Ukończono (%)” widać tylko przy statusach z licznikiem: „W trakcie”, „Korekta” i „Testy”
 // (przy „Testy” procent jest opcjonalny – 100 = bez procentu; przy dwóch pierwszych wymagany 0–99)
@@ -1813,16 +1832,16 @@ function featMeta(f){var h="",au=authorsOf(f);
   if(hasLk(f))h+='<div class="flk"><span>Polski lektor:</span>'+lkHtml(f).replace(/^<span class="lkw">|<\/span>$/g,"")+'</div>';
   if(/^https?:\/\//i.test(f.dub||"")&&!(hasSp(f)&&isDubT(f.type)))h+='<p class="fmeta">Dubbing: <a href="'+esc(safe(f.dub))+'" target="_blank" rel="noopener">'+esc(f.dubAuthor||"fanowski")+'</a></p>';
   return h}
+// (20.12, prośba właściciela) Gra tygodnia i Głosowanie na głównej jako dwa niskie kafelki (ok. 70 px zamiast ~300 px); pełne podium – strona Głosowania
 function weekSk(el){el.classList.add("fsk");
-  el.innerHTML='<div class="fcover"></div><div class="fbody"><div class="fhead"><span class="fbadge">Gra tygodnia</span><span class="fwhen">'+esc(weekRange())+'</span></div><h2 class="ftitle"><span class="skb" style="width:70%">&nbsp;</span></h2><div class="fpills"><span class="pill skb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pill skb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pill skb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div><p class="fmeta"><span class="skb" style="width:40%">&nbsp;</span></p><div class="fbtns"><span class="fbtn skb">Zobacz spolszczenie</span></div></div>';
+  el.innerHTML='<span class="cv"></span><span class="tx"><small>Gra tygodnia<span class="dt"> · '+esc(weekRange())+'</span></small><b><span class="skb" style="width:70%">&nbsp;</span></b><i><span class="skb" style="width:45%">&nbsp;</span></i></span><span class="go skb">Zobacz</span>';
   el.style.display=""}
 function renderHome(){
   function feat(el,f,badge,when){
     el.classList.remove("fsk");
     if(!f){el.style.display="none";el.innerHTML="";return}
-    var n=counts[keyOf(f)]||0,lt=esc((f.game||"?").charAt(0).toUpperCase());
-    var cover=imgOk(f.img)?zPaskiem(f,'<img class="fcover fimg" alt="" data-l="'+lt+'" src="'+esc(f.img)+'">',"fpas"):'<div class="fcover">'+lt+'</div>';
-    el.innerHTML=cover+'<div class="fbody"><div class="fhead"><span class="fbadge">'+badge+'</span><span class="fwhen">'+esc(when)+'</span></div><h2 class="ftitle"><a class="ftlink" href="/gra/'+esc(keyOf(f))+'/">'+esc(f.game)+'</a></h2><div class="fpills">'+featPills(f)+'</div>'+premLine(f)+featMeta(f)+'<div class="fbtns">'+(f.link?'<a class="fbtn" target="_blank" rel="noopener" href="'+esc(safe(f.link))+'">Zobacz spolszczenie</a>':'<a class="fbtn" href="/gra/'+esc(keyOf(f))+'/">Zobacz grę</a>')+(CM?'<button class="mini cbtn" data-k="'+esc(keyOf(f))+'">Komentarze'+(n?' ('+n+')':'')+'</button>':"")+(CM?fwSerce(f):"")+'</div></div>';
+    var lt=esc((f.game||"?").charAt(0).toUpperCase()),u="/gra/"+esc(keyOf(f))+"/";
+    el.innerHTML='<a class="cv" href="'+u+'" tabindex="-1" aria-hidden="true">'+(imgOk(f.img)?'<img alt="" data-l="'+lt+'" src="'+esc(f.img)+'">':lt)+'</a><a class="tx" href="'+u+'"><small>'+badge+'<span class="dt"> · '+esc(when)+'</span></small><b>'+esc(f.game)+'</b><i>'+esc([f.author&&f.author!=="—"?f.author:"",f.genre,f.platform].filter(Boolean).join(" · "))+'</i></a><a class="go" href="'+u+'">Zobacz</a>';
     el.style.display=""}
   var fw=(winnerKey&&gameByKey(winnerKey))||items.filter(function(g){return g.tygodnia})[0],fm=items.filter(function(g){return g.miesiaca})[0];
   if(!weekReady){fw=null;fm=null}
@@ -3024,27 +3043,18 @@ var VIK={glos:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   puchar:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg>'};
 function vMed(i){return '<span class="vmed m'+(i+1)+'" aria-label="Miejsce '+(i+1)+'">'+(i+1)+'</span>'}
 function renderLeader(){var el=$("leader");if(!el)return;
-  var top=leadRows.map(function(r){return{g:gameByKey(r.k),v:r.v}}).filter(function(x){return x.g}).slice(0,3),med=["🥇","🥈","🥉"],mx=Math.max.apply(null,top.map(function(x){return x.v}).concat([1]));
-  // Zanim przyjdą głosy, panel stoi już na swoim miejscu (z „Wczytywanie…”) – inaczej „Gra tygodnia” najpierw rysowała się szeroko
-  // z dużą okładką, a po chwili kurczyła (okładka zmieniała wielkość przy odświeżaniu).
+  var top=leadRows.map(function(r){return{g:gameByKey(r.k),v:r.v}}).filter(function(x){return x.g}).slice(0,1)[0];
   if(!CM){el.style.display="none";el.innerHTML="";var fr0=$("featrow");if(fr0)fr0.className="featrow";return}
-  if(!leadReady){el.style.display="";el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3><span class="cd">&nbsp;</span></div><a class="votebtn" href="#/glosowanie">Oddaj głos</a></div>'+
-      [0,1,2].map(function(i){return '<div class="vrow vsk"><span class="md">'+vMed(i)+'</span><span class="vt"><b class="skb">&nbsp;</b><span class="bar" style="width:0"></span></span><span class="vv">&nbsp;</span></div>'}).join("")+
-      '<div class="vfoot"><span class="vfi">'+VIK.puchar+'</span><span class="vft">Zwycięzca zostanie <b>Grą tygodnia '+esc(nextWeekRange())+'</b> i trafi na stronę główną.</span><a class="vfl" href="#/glosowanie">Pełny ranking →</a></div>';
-    var fr1=$("featrow"),w1=$("week");if(fr1)fr1.className="featrow"+(w1&&w1.style.display!=="none"?" two":"");return}
+  var ic='<span class="ic">'+VIK.glos+'</span>',hd='<small>Głosowanie<span class="dt"> · <span id="lcd"><span class="lg">koniec za </span><b id="cdv"></b></span></span></small>';
   el.style.display="";
-  el.innerHTML='<div class="vhead"><div class="vht"><h3 class="vh3">'+VIK.glos+' Głosuj na grę tygodnia</h3><span class="cd" id="lcd">'+VIK.czas+' koniec za <b id="cdv"></b></span></div><button class="votebtn" id="leadgo" type="button">Oddaj głos</button></div>'+
-    (top.length?top.map(function(x,i){return '<a class="vrow" href="/gra/'+esc(keyOf(x.g))+'/"><span class="md">'+vMed(i)+'</span><span class="vt"><b>'+esc(x.g.game)+'</b><span class="bar" style="width:'+Math.round(x.v/mx*100)+'%"></span></span><span class="vv">'+plVotes(x.v)+'</span></a>'}).join(""):'<p class="mnote vnone">Nikt jeszcze nie zagłosował w tym tygodniu. Bądź pierwszy!</p>')+
-    // puste miejsca na podium – lista zaczyna się zawsze od góry, a wolne miejsca zachęcają do głosowania
-    [0,1,2].slice(top.length).map(function(i){return '<a class="vrow vfree" href="#/glosowanie"><span class="md">'+vMed(i)+'</span><span class="vt"><b>Wolne miejsce – zagłosuj na swoją grę</b></span><span class="vv">0 głosów</span></a>'}).join("")+
-    // stopka panelu (tylko na komputerze, gdy panel stoi obok „Gry tygodnia” i ma wolne miejsce na dole)
-    '<div class="vfoot"><span class="vfi">'+VIK.puchar+'</span><span class="vft">Zwycięzca zostanie <b>Grą tygodnia '+esc(nextWeekRange())+'</b> i trafi na stronę główną.</span><a class="vfl" href="#/glosowanie">Pełny ranking →</a></div>';
+  if(!leadReady)el.innerHTML=ic+'<a class="tx" href="#/glosowanie">'+hd+'<b><span class="skb" style="width:70%">&nbsp;</span></b><i><span class="skb" style="width:45%">&nbsp;</span></i></a><button class="go" id="leadgo" type="button">Oddaj głos</button>';
+  else el.innerHTML=ic+'<a class="tx" href="#/glosowanie">'+hd+(top?'<b>Prowadzi: '+esc(top.g.game)+'</b><i>'+plVotes(top.v)+' · zagłosuj i zgarnij +5 pkt</i>':'<b>Zagłosuj na grę tygodnia</b><i>Nikt jeszcze nie głosował · +5 pkt</i>')+'</a><button class="go" id="leadgo" type="button">Oddaj głos</button>';
   var fr=$("featrow"),w=$("week");if(fr)fr.className="featrow"+(w&&w.style.display!=="none"?" two":"");cdTick()}
 function weekLeft(){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit",weekday:"short"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
   var wd={Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[o.weekday],sec=wd*86400+(+o.hour%24)*3600+(+o.minute)*60+(+o.second);return 7*86400-sec}
 function cdTick(){var v=$("cdv");if(!v)return;var r=weekLeft(),d=Math.floor(r/86400),h=Math.floor(r%86400/3600),m=Math.floor(r%3600/60),sc=r%60,t2=function(n){return n<10?"0"+n:""+n};
-  v.textContent=(d>0?d+" d ":"")+t2(h)+" godz "+t2(m)+" min "+t2(sc)+" s";
-  $("lcd").classList.toggle("urgent",r<3600);
+  v.textContent=d>0?d+" d "+h+" h":h>0?h+" h "+t2(m)+" min":m+" min "+t2(sc)+" s"; // (20.12) krótko – niski kafelek na głównej
+  var lc=$("lcd");if(lc)lc.classList.toggle("urgent",r<3600);
   if(r<=1&&!cdTick.w){cdTick.w=1;setTimeout(function(){cdTick.w=0;loadLeader()},3000)}}
 setInterval(cdTick,1000);
 var vState={rows:[],mine:null},VCONF=null,VLOGIN=null;
@@ -3303,7 +3313,7 @@ function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse
 function homeSnapSave(){try{var naGl=!curViewName()&&(!location.hash||location.hash==="#/");try{sessionStorage.setItem("home.sy",naGl?String(Math.round(window.scrollY||0)):"0")}catch(e0){}if(!items.length||!naGl)return;var u=me();if(!u&&authWait())return;
   var def=["q","fp","ft","fg","fs","fz"].every(function(i){var e=$(i);return !e||!e.value}),o={};
   HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display,r:typeof e.__h==="string"?e.__h:null}}); // r = treść, z której powstała tabela (setHtml) – identyczna nie jest rysowana ponownie
-  localStorage.setItem("home.snap",JSON.stringify({v:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:"",sel:def?{fp:$("fp").innerHTML,fs:$("fs").innerHTML,fg:$("fg").innerHTML,ft:$("ft").innerHTML}:null}))}catch(e){}}
+  localStorage.setItem("home.snap",JSON.stringify({v:2,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:"",sel:def?{fp:$("fp").innerHTML,fs:$("fs").innerHTML,fg:$("fg").innerHTML,ft:$("ft").innerHTML}:null}))}catch(e){}}
 setTimeout(homeSnapSave,3500);window.addEventListener("pagehide",homeSnapSave);
 function nwSnapSave(){try{if(!items.length||typeof onNw==="undefined"||!onNw||NWV.q||NWV.tab!=="all"||NWV.m||NWV.d)return;var u=me();if(!u&&authWait())return;var l=$("nwlist");if(!l||!l.children.length)return;
   localStorage.setItem("snap.nwv",JSON.stringify({v:1,u:u?1:0,t:Date.now(),h:snapCzysc(l.innerHTML)}))}catch(e){}}

@@ -27431,7 +27431,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1",
+    "ver": "1.0.1",
     "author": "marko22",
     "link": "https://marko22.pl/pobieranie",
     "genre": "Strategia",
@@ -27439,7 +27439,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tropico-6-6a169e74.webp",
     "opis": "Tropico 6 to symulator budowy miasta i zarządzania państwem. Stworzyło go niemieckie studio Limbic Entertainment, które przejęło serię od Haemimont Games, a wydał Kalypso Media w 2019 roku na PC. Później gra trafiła też na konsole.",
     "steam": 492720,
-    "upd": "2026-11-07",
+    "upd": "2026-12-20",
     "linki": [
       {
         "t": "GitHub",

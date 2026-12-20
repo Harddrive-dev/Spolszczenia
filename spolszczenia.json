@@ -29250,7 +29250,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=adventure-time-the-secret-of-the-nameless-kingdom",
     "genre": "RPG",
@@ -29258,7 +29258,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/adventure-time-the-secret-of-the-nameless-kingdom-da08f99a.webp",
     "opis": "Adventure Time: The Secret of the Nameless Kingdom to przygodowa gra akcji z elementami RPG, osadzona w świecie serialu Pora na przygodę. Gracz steruje Finnem i jego psem Jakiem, którzy odkrywają tajemnice w nieznanych rejonach Krainy Ooo.",
     "instrPaczka": 1,
-    "upd": "2026-12-14",
+    "upd": "2026-12-20",
     "tworcy": [
       "Misstgun"
     ]

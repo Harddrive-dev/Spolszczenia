@@ -43,6 +43,7 @@ const opis=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className=='s
 const sc=e=>{let p=[],n=e;for(let i=0;n&&n!==document.body&&i<3;i++,n=n.parentElement)p.unshift(opis(n));return p.join(' > ')};
 const tx=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim().slice(0,45);
 const POMIN='#twtk,.twtk,[aria-hidden="true"],.sr-only,.vh,template,script,style,noscript';
+const OVL='[role="dialog"],.stip,.stipx';   // okienka nad treścią (np. „Nowość: Twoje gry ze Steam”) mogą zasłaniać napisy, ale nie mogą wystawać za ekran
 const vis=e=>e.checkVisibility?e.checkVisibility({opacityProperty:true,visibilityProperty:true}):!!e.getClientRects().length;
 function klip(e,wl){let r={l:-1e9,t:-1e9,r:1e9,b:1e9},fx=false;for(let n=wl?e:e.parentElement;n&&n!==document.documentElement;n=n.parentElement){const c=cs(n);
   if(c.position==='fixed'||c.position==='sticky')fx=true;
@@ -60,7 +61,7 @@ while((t=wk.nextNode())&&T.length<6000){if(!t.nodeValue.trim())continue;const p=
   // ramka napisu = najbliższy element z obramowaniem albo tłem
   let box=null;for(let q=p;q&&q!==document.body;q=q.parentElement){const c=cs(q);if((parseFloat(c.borderRightWidth)>0&&c.borderRightStyle!=='none')||(c.backgroundColor&&!/rgba\(.*,\s*0\)$|transparent/.test(c.backgroundColor))||c.backgroundImage!=='none'){box=q;break}}
   for(const a of rg.getClientRects()){const v=tnij(a,k.r);if(v.r-v.l<2||v.b-v.t<2)continue;
-    T.push({p:p,v:v,s:t.nodeValue.trim().slice(0,30)});
+    if(!p.closest(OVL))T.push({p:p,v:v,s:t.nodeValue.trim().slice(0,30)});
     if(box&&box!==p){const q=box.getBoundingClientRect();if(v.r>q.right+2||v.l<q.left-2){out.wylewa.push({gdzie:sc(p),tekst:t.nodeValue.trim().slice(0,40),ramka:opis(box),o:Math.round(Math.max(v.r-q.right,q.left-v.l))})}}}}
 T.sort((a,b)=>a.v.t-b.v.t);
 for(let i=0;i<T.length;i++){const a=T[i];for(let j=i+1;j<T.length;j++){const b=T[j];if(b.v.t>=a.v.b)break;if(a.p===b.p||a.p.contains(b.p)||b.p.contains(a.p))continue;

@@ -318,7 +318,7 @@ function renderRight(){var r=$("twr");if(!r)return;
     r.innerHTML=(g?'<div class="twbox"><h3>O spolszczeniu</h3><p style="color:var(--text)">'+[g.ty,g.pl,g.st,g.ver?"wersja "+esc(g.ver):""].filter(Boolean).map(esc).join(" · ")+'</p>'+(g.au?'<p>Autor: '+esc(g.au)+'</p>':'')+'<a class="twnew" style="margin-top:10px;text-decoration:none" href="/gra/'+encodeURIComponent(S.gra)+'/">Pobierz spolszczenie</a></div>':'')+
       '<div class="twbox"><h3>Zanim napiszesz</h3><ul class="twrules"><li>Zajrzyj do instrukcji w paczce i do opisu na stronie gry.</li><li>Podaj wersję gry i spolszczenia oraz skąd masz grę (Steam, GOG…).</li><li>Zgłaszasz problem? Napisz, w którym miejscu gry go widać.</li></ul></div>';
     if(!g)gryLoad().then(function(){if(gra(S.gra))renderRight()});return}
-  r.innerHTML='<div class="twbox"><h3>🍺 Witaj w Tawernie!</h3><p>Pytaj o instalację i problemy, zgłaszaj błędy w tłumaczeniach, pokazuj zrzuty i dziel się poradnikami.</p><p>Dobre wpisy i odpowiedzi podbijaj strzałką ▲, a te, które Ci się podobają – serduszkiem ♥. Autor pytania oznacza odpowiedź, która pomogła, jako <b style="color:var(--ok)">✓ Rozwiązane</b>.</p></div>'+
+  r.innerHTML='<div class="twbox"><h3>🍺 Witaj w Tawernie!</h3><p>Pytaj o instalację, zgłaszaj problemy ze spolszczeniami, pokazuj zrzuty i dziel się poradnikami.</p><p>Dobre wpisy i odpowiedzi podbijaj strzałką ▲, a te, które Ci się podobają – serduszkiem ♥. Autor pytania oznacza odpowiedź, która pomogła, jako <b style="color:var(--ok)">✓ Rozwiązane</b>.</p></div>'+
     (S.tryb==="czas"?'':'<div class="twbox" id="twtop"><h3>Na czasie</h3>'+(GRYTOP?topHtml():'<p>Wczytywanie…</p>')+'</div>')+
     '<div class="twbox"><h3>Zasady Tawerny</h3><ul class="twrules"><li>Tylko spolszczenia – bez linków do pirackich gier i plików ISO.</li><li>Szanujemy tłumaczy – błędy zgłaszamy rzeczowo.</li><li>Porządku pilnują ADMIN i moderatorzy. Coś nie tak? Kliknij „Zgłoś”.</li></ul></div>';
   if(!GRYTOP||!TOPSW)topLoad()}
@@ -833,6 +833,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   S.odp.forEach(function(o){var p=o.parent_id,guard=0;while(p&&byId[p]&&byId[p].parent_id&&guard++<20)p=byId[p].parent_id;if(p&&byId[p])(kids[p]=kids[p]||[]).push(o);else top.push(o)});
   var solO=w.rozwiazanie_id&&byId[w.rozwiazanie_id];if(solO)top=top.filter(function(o){return o!==solO});
   var topW=pj&&S.pjf?top.filter(pjOk):top;   // (15.12) filtr w temacie projektu (błędy / wydania)
+  if(pj&&S.pjf==="wyd")topW=topW.slice().reverse();   // (20.12, właściciel) zakładka „Wydania” od najnowszej wersji (reszta rozmowy – po kolei)
   function one(o,rep){var sol=o.id===w.rozwiazanie_id;
     return '<div class="twa'+(rep?" rep":"")+(o.typ==="wydanie"?" pjrel":o.typ==="blad"&&o.stan!=="otwarty"?" pjfx":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
       '<div class="twau">'+autor(o)+pjLab(o)+(o.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne</span>':'')+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+

@@ -28050,12 +28050,13 @@
         "prog": 100,
         "ver": "1.0",
         "upd": "2026-12-20",
-        "dodano": "2026-12-20"
+        "dodano": "2026-12-20",
+        "instr": "## Spolszczenie do obu kampanii\n\nW **Mrocznym projekcie** i **Zaśniedziałym zwierciadle** po polsku przeczytasz dialogi, napisy filmowe, cele misji, księgi i zapiski. Spolszczenie obejmuje też interfejs, mapy, Skarbiec i wybrane napisy w świecie gry. Napisy dialogowe zachowują krój pisma z gry i mają rozmiar **24**. Nazwy rozmówców wyróżnia złoty kolor.\n\n## Wymagania\n\nWindows 64-bit z Windows PowerShell 5.1 oraz zgodny plik **Thief1Remastered.exe** w wersji **1.1.7314.0**. Instalator sprawdza sumę kontrolną pliku gry. Jeśli plik jest zgodny, tworzy kopię i modyfikuje EXE, by wyróżnić nazwy rozmówców. W razie niezgodności przerywa instalację.\n\n## Instalacja\n\n1. Zamknij grę, rozpakuj archiwum RAR i uruchom **Thief_Remastered_PL_Na100_1.0.exe**.\n2. Kliknij **Dalej** i wskaż folder z plikiem **Thief1Remastered.exe**.\n3. Po instalacji wybierz w ustawieniach gry **język polski**, zamknij grę i uruchom ją ponownie.\n4. W menu **Dodatki → Mody** włącz „Na100% — polskie szyldy i napisy w świecie gry”. Mapy instaluje kreator. W trybie klasycznym niektóre strony map mogą pozostać po angielsku.\n\nJeśli instalator nie rozpozna kroju pisma, może zapytać o użycie czcionki Podkova Regular z gry. Odmowa zatrzyma instalację bez zmian.\n\n## Odinstalowanie\n\nW ustawieniach aplikacji Windows wybierz „Thief Remastered — spolszczenie Na100%” lub uruchom plik **na100_pl_instalator\\Odinstaluj.exe** z folderu gry. Do tego czasu zachowaj folder **na100_spolszczenie_kopie**.\n\n## Autorzy i źródła\n\n- **Na100%** — adaptacja dialogów z Thief Gold, redakcja obu kampanii, integracja i instalator.\n- **raven4444** — obsługa języka, czcionki, grafiki, mapy klasycznej kampanii i baza tekstów.\n- **dunjeon** — mapy Zaśniedziałego zwierciadła i materiały pomocnicze.\n\nWykorzystano również dorobek polskiego wydania **Thief Antologia** i społeczności **thief-forum.pl**. Szczegóły znajdziesz w pliku **AUTORZY_I_ZRODLA.txt**."
       }
     ],
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-08"
+      "kto": "Na100procent",
+      "dzien": "2026-12-20"
     },
     "tworcy": [
       "Vetix"

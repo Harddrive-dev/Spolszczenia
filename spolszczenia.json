@@ -20051,10 +20051,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.02",
+    "ver": "2.03",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.02_PL-2.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.03_PL.rar",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -20063,12 +20063,12 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-17"
+      "dzien": "2026-12-20"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-16",
-    "zmiany": "GTA 1, London 1969 i London 1961 w jednej paczce. Poprawka minimapy jest już w środku.\n\n• Podczas ruchu cienkie linie ulic i obrysy budynków na minimapie mniej migoczą.\n• W pierwszym rozdziale Vice City po zdobyciu 3 mln punktów GPS nadal wskazuje dostępne telefony, jeśli nie trwa misja i nie wybrano innego celu. Można też wskazać wyjście.\n• Ograniczyłem zbędne przeliczanie tras i podwójne wygładzanie obrazu w domyślnym trybie OpenGL.\n• Poprawiłem obsługę drugiego klawisza, myszy i kontrolerów oraz zgodność startera z .NET Framework.\n• Dodałem tryb okienkowy i rozdzielczości 2560 × 1440 oraz 3440 × 1440.\n\nPełny spis zmian od 2.0 jest w folderze „instrukcje”. W starterze klawisz F1 otwiera polską instrukcję.",
-    "zmianyV": "2.02",
+    "upd": "2026-12-20",
+    "zmiany": "Starter zachowuje tryb poruszania się wybrany osobno w GTA 1, London 1969 i London 1961. Po zapisaniu fabrycznego układu pada można przełączać zakładki przyciskami LB i RB. Zoptymalizowałem rysowanie minimapy w GTA 1. Przycisk GryPoPolsku.pl otwiera kartę gry. Przed aktualizacją zachowaj kopię zapisów i rozpakuj grę do nowego folderu.",
+    "zmianyV": "2.03",
     "linki": [
       {
         "t": "💬 Pomoc i zgłaszanie błędów",
@@ -21402,9 +21402,13 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.01",
+        "ver": "1.01 (GOG, napisy dialogowe)",
         "upd": "2026-12-20",
-        "dodano": "2026-12-20"
+        "dodano": "2026-12-20",
+        "instr": "**Profesjonalne spolszczenie 1.01**\nWymagana jest klasyczna polska wersja Thief Gold z GOG oraz NewDark 1.27.\nObsługiwane systemy – 64-bitowe wydania Windows 10 (od wersji 1607) i Windows 11.\n\nThief Gold na GOG\nhttps://www.gog.com/pl/game/thief_gold\n\nDo wyboru masz dwa tryby wyświetlania napisów. Filmy pozostają bez zmian.\n\n**Który tryb wybrać?**\n- „Napisy fabularne” obejmują rozmowy i wskazówki, pomijają powtarzalne reakcje postaci.\n- „Wszystkie napisy” obejmują też głosy w tle.\n\nKiedy kilka osób mówi jednocześnie, nowszy napis może zastąpić poprzedni.\n\n**Instalacja**\nZamknij grę. Jeśli masz już wersję 1.0, wskaż ten sam folder gry. Nie musisz wcześniej usuwać napisów.\n\n1. Rozpakuj Thief_Gold_Napisy_PL_1.01_GOG.rar i uruchom instalator. Kliknij „Dalej”, a następnie „Zainstaluj lub zaktualizuj”.\n2. Jeśli kreator nie wykryje gry, kliknij „Przeglądaj…” i wskaż THIEF.EXE w folderze Thief Gold.\n3. Wybierz tryb napisów i kliknij „Zainstaluj”. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nAby zmienić tryb lub usunąć napisy, uruchom ponownie ten sam instalator.\n\n**Autorzy**\n- Na100procent – dodatkowe napisy dialogowe i instalator\n- Adobe – czcionka Source Sans 3 na licencji SIL OFL 1.1\n\nW Tawernie wyszukaj Thief Gold. Podaj „Na100procent 1.01 (GOG)”, nazwę misji, miejsce rozmowy i tryb napisów. Jeśli używasz innych dodatków, podaj ich nazwy.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true,
+        "zmiany": "Poprawiono 179 fragmentów dialogów w 160 wypowiedziach, m.in. kwestie Garretta, strażników i Młotodzierżców. Zachowano czasy wyświetlania, czcionki i oba tryby napisów. Przycisk GryPoPolsku.pl w instalatorze prowadzi bezpośrednio do strony projektu.",
+        "zmianyV": "1.01 (GOG, napisy dialogowe)"
       }
     ]
   },
@@ -26228,18 +26232,18 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.32",
+    "ver": "1.33",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.32_PL.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.33_PL.rar",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
     "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
-    "upd": "2026-12-16",
+    "upd": "2026-12-20",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-17"
+      "dzien": "2026-12-20"
     },
     "linki": [
       {
@@ -26248,8 +26252,8 @@
       }
     ],
     "instr": "Rozpakuj całą paczkę do nowego folderu. Uruchom **GTA2_DRE_Starter.exe** i kliknij **Graj**.\n\nChcesz usłyszeć polskiego komentatora? Zanim klikniesz **Graj**, otwórz **Ustawienia → Dźwięk**, włącz **Polski dubbing bazarowy** i kliknij **Zapisz**.",
-    "zmiany": "Poprawiłem wczytywanie zapisów na pochyłościach i rozglądanie się na padzie. Celownik jest teraz lepiej widoczny, a napisy w starterze są wyraźniejsze. W polskim dubbingu wrócił komunikat po utracie ostatniego życia. Ze startera przejdziesz bezpośrednio na stronę gry, gdzie możesz zgłosić błąd lub podsunąć pomysł.",
-    "zmianyV": "1.32"
+    "zmiany": "Poprawiłem obsługę końca misji i powrotu do gry po nieudanym szale. W ustawieniach sterowania B/kółko anuluje przypisanie w kolumnie klawiatury, a Back/Share w kolumnie pada. Esc działa w obu kolumnach. Długie tytuły lepiej mieszczą się obok minimapy. W starterze przycisk GryPoPolsku.pl otwiera kartę gry, a F1 wyświetla instrukcję zgłaszania uwag. Zachowaj kopię zapisów i rozpakuj grę do nowego folderu.",
+    "zmianyV": "1.33"
   },
   {
     "game": "Dino Crisis 2",

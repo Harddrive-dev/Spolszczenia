@@ -13,7 +13,7 @@ const SITE="https://grypopolsku.pl",OUT=process.env.TAWERNA_OUT||"tawerna",SITEM
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const wSlug=w=>{let s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return w.id+(s?"-"+s:"")};   // tak samo jak wUrl() w tawerna.js
-const RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi"};
+const RZ={pomoc:"Pomoc",blad:"Zgłoś problem",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi"};
 const ver=f=>{try{return crypto.createHash("md5").update(fs.readFileSync(f)).digest("hex").slice(0,8)}catch(e){return "0"}};
 const V={css:ver(NEWS+"/news.css"),js:ver(NEWS+"/news.js"),theme:ver(NEWS+"/theme.js"),decor:ver(NEWS+"/decor.js"),tcss:ver(OUT+"/tawerna.css"),tjs:ver(OUT+"/tawerna.js"),licz:ver("licznik.js")};
 const newsSrc=fs.readFileSync(path.join("scripts","news.mjs"),"utf8");
@@ -70,7 +70,7 @@ const naLiscie=wpisy.slice().sort((a,b)=>String(b.created_at).localeCompare(Stri
 const listaHtml='<h1 class="pt" style="margin:0">Tawerna – pytania, pomoc i rozmowy o spolszczeniach</h1><div id="twlist" class="twc">'+(naLiscie.length?naLiscie.map(w=>
   '<article class="twp"><div class="twbody"><div class="twmeta"><span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(w.gra?'<span class="twga">'+esc(gaNazwa(w.gra))+'</span>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
   '<h2><a href="/tawerna/'+wSlug(w)+'/">'+esc(w.tytul)+'</a></h2>'+(w.tresc?'<p class="twtx twcut">'+esc(krotko(w.tresc,220))+'</p>':'')+'</div></article>').join(""):'<div class="twsk"></div><div class="twsk"></div>')+'</div>';
-const listDesc="Tawerna GryPoPolsku.pl: zadaj pytanie o spolszczenie, zgłoś błąd w tłumaczeniu, pokaż zrzuty i poradniki. Odpowiadają gracze i twórcy spolszczeń.";
+const listDesc="Tawerna GryPoPolsku.pl: zadaj pytanie o spolszczenie, zgłoś problem ze spolszczeniem, pokaż zrzuty i poradniki. Odpowiadają gracze i twórcy spolszczeń.";
 fs.writeFileSync(path.join(OUT,"index.html"),page({title:"Tawerna – pytania i pomoc ze spolszczeniami – GryPoPolsku.pl",desc:listDesc,url:SITE+"/tawerna/",main:kolumny(listaHtml),image:SITE+"/icon-192.png",
   ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Tawerna – GryPoPolsku.pl",url:SITE+"/tawerna/",inLanguage:"pl"}}));
 

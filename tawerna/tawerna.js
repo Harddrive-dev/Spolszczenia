@@ -25,8 +25,8 @@ function plErr(e){var m=String(e&&(e.message||e)||"");
   if(/row-level security|permission denied/i.test(m))return "Nie masz do tego uprawnień.";
   return m||"Coś poszło nie tak."}
 
-var RZ={pomoc:"Pomoc",blad:"Błąd w tłumaczeniu",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi",projekt:"📦 Projekt"};
-var RZD={pomoc:"Coś nie działa, potrzebujesz pomocy",blad:"Literówka, zły tekst, brak polskich liter",poradnik:"Jak zainstalować, ustawić, obejść problem",zrzuty:"Pokaż grę po polsku",dyskusja:"Pogadajmy o grze lub spolszczeniu",zapowiedzi:"Zwiastuny, premiery i newsy – także o grach, których jeszcze nie ma w katalogu",projekt:"Temat Twojego spolszczenia: opis, nowe wersje, znane błędy (tylko DEV – gra Twojej grupy)"};
+var RZ={pomoc:"Pomoc",blad:"Zgłoś problem",poradnik:"Poradnik",zrzuty:"Zrzuty",dyskusja:"Dyskusja",zapowiedzi:"Zapowiedzi",projekt:"📦 Projekt"};
+var RZD={pomoc:"Coś nie działa, potrzebujesz pomocy",blad:"Błąd w tłumaczeniu, brak polskich liter, zły plik lub link",poradnik:"Jak zainstalować, ustawić, obejść problem",zrzuty:"Pokaż grę po polsku",dyskusja:"Pogadajmy o grze lub spolszczeniu",zapowiedzi:"Zwiastuny, premiery i newsy – także o grach, których jeszcze nie ma w katalogu",projekt:"Temat Twojego spolszczenia: opis, nowe wersje, znane błędy (tylko DEV – gra Twojej grupy)"};
 var SORTS=[["gorace","Gorące"],["nowe","Nowe"],["najlepsze","Najlepsze"],["bez","Bez odpowiedzi"]];
 var IC={
   serce:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',
@@ -316,7 +316,7 @@ function renderRight(){var r=$("twr");if(!r)return;
     if(!gra(S.gra))gryLoad().then(function(){if(gra(S.gra))renderRight()});return}
   if(S.view==="feed"&&S.gra){var g=gra(S.gra);
     r.innerHTML=(g?'<div class="twbox"><h3>O spolszczeniu</h3><p style="color:var(--text)">'+[g.ty,g.pl,g.st,g.ver?"wersja "+esc(g.ver):""].filter(Boolean).map(esc).join(" · ")+'</p>'+(g.au?'<p>Autor: '+esc(g.au)+'</p>':'')+'<a class="twnew" style="margin-top:10px;text-decoration:none" href="/gra/'+encodeURIComponent(S.gra)+'/">Pobierz spolszczenie</a></div>':'')+
-      '<div class="twbox"><h3>Zanim napiszesz</h3><ul class="twrules"><li>Zajrzyj do instrukcji w paczce i do opisu na stronie gry.</li><li>Podaj wersję gry i spolszczenia oraz skąd masz grę (Steam, GOG…).</li><li>Błąd w tłumaczeniu? Napisz, w którym miejscu gry go widać.</li></ul></div>';
+      '<div class="twbox"><h3>Zanim napiszesz</h3><ul class="twrules"><li>Zajrzyj do instrukcji w paczce i do opisu na stronie gry.</li><li>Podaj wersję gry i spolszczenia oraz skąd masz grę (Steam, GOG…).</li><li>Zgłaszasz problem? Napisz, w którym miejscu gry go widać.</li></ul></div>';
     if(!g)gryLoad().then(function(){if(gra(S.gra))renderRight()});return}
   r.innerHTML='<div class="twbox"><h3>🍺 Witaj w Tawernie!</h3><p>Pytaj o instalację i problemy, zgłaszaj błędy w tłumaczeniach, pokazuj zrzuty i dziel się poradnikami.</p><p>Dobre wpisy i odpowiedzi podbijaj strzałką ▲, a te, które Ci się podobają – serduszkiem ♥. Autor pytania oznacza odpowiedź, która pomogła, jako <b style="color:var(--ok)">✓ Rozwiązane</b>.</p></div>'+
     (S.tryb==="czas"?'':'<div class="twbox" id="twtop"><h3>Na czasie</h3>'+(GRYTOP?topHtml():'<p>Wczytywanie…</p>')+'</div>')+

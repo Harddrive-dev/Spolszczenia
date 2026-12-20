@@ -25662,7 +25662,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.5",
+    "ver": "1.5.1",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-graces",
     "yt": "https://www.youtube.com/watch?v=l3BBAXgXLSI",
@@ -25671,7 +25671,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-graces-f-remastered-switch-07ae1819.webp",
     "opis": "Tales of Graces f Remastered to wydana w styczniu 2025 roku odświeżona wersja klasycznej gry jRPG akcji (Tales of Graces z 2009 roku na Nintendo Wii oraz rozszerzonego wydania Graces f z PS3). Za wydanie odpowiada Bandai Namco Entertainment.",
     "steam": 2530980,
-    "upd": "2026-12-15",
+    "upd": "2026-12-20",
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
@@ -29908,6 +29908,29 @@
     "upd": "2026-12-19"
   },
   {
+    "game": "The Plucky Squire",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-plucky-squire",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-plucky-squire-62a73980.webp",
+    "opis": "The Plucky Squire to przygodowa gra akcji łącząca platformówkę, walkę i zagadki. Bohaterem jest Piórek, postać z bajki, która wraz z przyjaciółmi odkrywa trójwymiarowy świat poza stronicami swojej książki.",
+    "steam": 1627570,
+    "instrPaczka": 1,
+    "upd": "2026-12-20",
+    "tworcy": [
+      "Misstgun",
+      "Rogal",
+      "Lisa_",
+      "Vetix"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -29970,28 +29993,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "The Plucky Squire",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-plucky-squire",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-20",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-plucky-squire-62a73980.webp",
-    "opis": "The Plucky Squire to przygodowa gra akcji łącząca platformówkę, walkę i zagadki. Bohaterem jest Piórek, postać z bajki, która wraz z przyjaciółmi odkrywa trójwymiarowy świat poza stronicami swojej książki.",
-    "steam": 1627570,
-    "instrPaczka": 1,
-    "upd": "2026-12-20",
-    "tworcy": [
-      "Misstgun",
-      "Rogal",
-      "Lisa_",
-      "Vetix"
-    ]
   }
 ]

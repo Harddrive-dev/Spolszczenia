@@ -1093,3 +1093,7 @@ main.tw{min-height:100vh}
 .rozh .twini{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
 .rozh .twini svg{width:30px;height:30px}
 .twchip.twchok.on{background:var(--ok);border-color:var(--ok);color:#06210f}
+
+/* (20.12) karta projektu na telefonie: „prowadzi …” w osobnej linijce, bez samotnej kropki na początku */
+.pjdot{font-style:normal}
+@media (max-width:700px){.pjh .n{display:flex;width:100%}.pjdot{display:none}}

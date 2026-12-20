@@ -794,7 +794,7 @@ function pjSwieze(k){if(!k||PJZ[k])return;PJZ[k]=1;var A="sb_publishable_0StDDiT
     if(!zm||!S.wpis||S.wpis.gra!==k)return;var el=document.querySelector("section.pjc");if(el)el.outerHTML=pjCard(S.wpis)}).catch(function(){})}
 function pjCard(w){var k=w.gra;pjSwieze(k);var g=pjG(k)||{},c=pjLicz(),ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL"):"",u="/gra/"+encodeURIComponent(k)+"/";
   return '<section class="pjc">'+(g.img?'<a class="pjim" href="'+u+'"><img src="'+esc(g.img)+'" alt="" loading="lazy"></a>':'')+'<div class="pjci">'+
-    '<div class="pjh">📦 Temat projektu <span class="n">· prowadzi <b>'+esc(w.author||"twórca")+'</b>'+badge(w)+'</span></div>'+
+    '<div class="pjh">📦 Temat projektu <span class="n"><i class="pjdot">·</i> prowadzi <b>'+esc(w.author||"twórca")+'</b>'+badge(w)+'</span></div>'+
     '<h2><a href="'+u+'">'+esc(g.n||graNazwa(k))+'</a></h2>'+
     '<div class="pjr">'+(ver?'<span class="pjp">Wersja <b>'+esc(ver)+'</b>'+(upd?' · '+upd:'')+'</span>':'')+(g.st?'<span class="pjp">'+esc(g.st)+'</span>':'')+
       '<button type="button" class="pjp bug'+(S.pjf==="otw"?" on":"")+'" data-pjf="otw" title="Pokaż otwarte błędy">🐞 Otwarte błędy: '+c.o+'</button>'+

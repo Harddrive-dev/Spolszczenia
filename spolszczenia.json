@@ -12679,10 +12679,6 @@
         "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/4-miniatura.webp?v=8de9f641"
       },
       {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5.webp?v=aecc69e2",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5-miniatura.webp?v=0e528c31"
-      },
-      {
         "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/6.webp?v=db65f1dc",
         "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/6-miniatura.webp?v=9dcb5bfa"
       }
@@ -29722,10 +29718,6 @@
     "upd": "2026-12-18",
     "linki": [
       {
-        "t": "Pobierz z OneDrive",
-        "u": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA6fHr9DantSKaIT2wg16_1AeIKwL_u5CtdC8-oRhr6nyA?e=7cOnWi"
-      },
-      {
         "t": "Zgłoś problem",
         "u": "https://grypopolsku.pl/tawerna/"
       },
@@ -29739,8 +29731,8 @@
       "Na100procent"
     ],
     "zmiana": {
-      "kto": "Na100procent",
-      "dzien": "2026-12-19"
+      "kto": "Harddrive",
+      "dzien": "2026-12-20"
     },
     "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1.webp",
     "zrzuty": [
@@ -29751,7 +29743,8 @@
     ],
     "zrzutyOd": [
       "Na100procent"
-    ]
+    ],
+    "link2": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA6fHr9DantSKaIT2wg16_1AeIKwL_u5CtdC8-oRhr6nyA?e=7cOnWi"
   },
   {
     "game": "Final Fantasy III (3D REMAKE)",

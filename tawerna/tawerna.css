@@ -1083,3 +1083,7 @@ main.tw{min-height:100vh}
 @media (min-width:1350px){.okcols2:not([data-t="w"])>#okczat .okml{flex:1 1 0;max-height:none;min-height:150px;overflow-y:auto}}
 /* (18.12, właściciel) długa wiadomość na czacie okazji – dymek do samego końca; ✕ (usuń) nie zajmuje miejsca, pokazuje się w rogu dymka */
 .okmsg .okx{position:absolute;right:4px;top:3px;background:var(--bg);line-height:1}
+.twtraf{border-radius:999px;padding:1px 10px;font-weight:700;font-size:12.5px;color:#f5c542;background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.35)}
+.twau .twtraf{font-size:11.5px;padding:0 8px;margin-left:2px}
+.twmeta .twok+.twtraf{margin-left:6px}
+.twmeta .twtraf:not(.twok+.twtraf){margin-left:auto}

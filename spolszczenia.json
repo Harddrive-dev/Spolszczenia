@@ -29888,7 +29888,7 @@
     "platform": "Sony PSP",
     "type": "Dubbing + napisy",
     "status": "Testy",
-    "prog": 0,
+    "prog": 25,
     "ver": "v1.0",
     "author": "kokos324",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5069",
@@ -29904,7 +29904,7 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "Napisy w pełni przetłumaczone – z polskimi znakami.",
+    "instr": "Napisy w pełni przetłumaczone – z polskimi znakami. Z polskim dubbingiem.",
     "tworcy": [
       "kokos324"
     ],

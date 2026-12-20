@@ -29958,6 +29958,22 @@
     "upd": "2026-12-20"
   },
   {
+    "game": "The Beast Inside",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/the-beast-inside",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-beast-inside-e9d14d05.webp",
+    "opis": "The Beast Inside to gra eksploracyjna z elementami psychologicznego horroru, stworzona przez polskie studio Illusion Ray. Historia zaczyna się w 1979 roku, gdy kryptoanalityk CIA Adam przenosi się wraz z żoną Emmą do domu w Blackstone. Na poddaszu znajduje pamiętnik Nicolasa Hyde'a, który przenosi koszmary z XIX wieku do czasów bohaterów.",
+    "steam": 792300,
+    "upd": "2026-12-20"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30020,21 +30036,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "The Beast Inside",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/the-beast-inside",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-20",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-beast-inside-e9d14d05.webp",
-    "opis": "The Beast Inside to gra eksploracyjna z elementami psychologicznego horroru, stworzona przez polskie studio Illusion Ray. Historia zaczyna się w 1979 roku, gdy kryptoanalityk CIA Adam przenosi się wraz z żoną Emmą do domu w Blackstone. Na poddaszu znajduje pamiętnik Nicolasa Hyde'a, który przenosi koszmary z XIX wieku do czasów bohaterów.",
-    "steam": 792300,
-    "upd": "2026-12-20"
   }
 ]

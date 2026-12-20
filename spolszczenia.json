@@ -12622,7 +12622,7 @@
     "status": "Gotowe",
     "prog": 100,
     "ver": "—",
-    "author": "kofii12345",
+    "author": "kofii12345 i inni",
     "link": "https://bazarowespolszczenia.pl/gra/jeanne_d_arc",
     "dodano": "2026-10-27",
     "upd": "2026-10-27",
@@ -12645,41 +12645,13 @@
     "instrPaczka": 1,
     "instr": "Spolszczenie maszynowe (AI), zawierające braki w tłumaczeniu. Przetłumaczone zostały głównie dialogi oraz niektóre opisy funkcji.\n\nNa forum GrajPoPolsku dostępna jest poprawiona wersja spolszczenia, opracowana również przy wsparciu AI. Zawiera dodatkowe przetłumaczone teksty i grafiki, jednak nadal może zawierać niedoskonałości językowe.",
     "tworcy": [
-      "kofii12345"
-    ],
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/1.webp?v=bf27abd6",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/1-miniatura.webp?v=412bbfac"
-      },
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/2.webp?v=583657d5",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/2-miniatura.webp?v=22b5a7f1"
-      },
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/3.webp?v=c79646a5",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/3-miniatura.webp?v=a7c40637"
-      },
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/4.webp?v=70a66b8d",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/4-miniatura.webp?v=02e537ff"
-      },
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5.webp?v=7382a952",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/5-miniatura.webp?v=fa1a1f95"
-      },
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/6.webp?v=676b3b25",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/jeanne-d-arc/6-miniatura.webp?v=add30855"
-      }
-    ],
-    "zrzutyOd": [
-      "kokos324"
+      "kofii12345",
+      "RustDragon"
     ],
     "spolszczenia": [
       {
         "id": "jeanne-d-arc--kofii12345-rustdragon",
-        "author": "kofii12345 + RustDragon",
+        "author": "kofii12345, RustDragon i inni",
         "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5046#p50129",
         "type": "Napisy",
         "status": "Gotowe",

@@ -25687,7 +25687,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.5",
+    "ver": "1.5.1",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-graces",
     "yt": "https://www.youtube.com/watch?v=l3BBAXgXLSI",
@@ -25695,7 +25695,7 @@
     "dodano": "2026-11-22",
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-graces-f-remastered-switch-07ae1819.webp",
     "opis": "Tales of Graces f Remastered to wydana w styczniu 2025 roku odświeżona wersja klasycznej gry jRPG akcji (Tales of Graces z 2009 roku na Nintendo Wii oraz rozszerzonego wydania Graces f z PS3). Za wydanie odpowiada Bandai Namco Entertainment.",
-    "upd": "2026-12-16",
+    "upd": "2026-12-20",
     "id": "tales-of-graces-f-remastered-switch",
     "osobna": true,
     "instrPaczka": 1,
@@ -25763,7 +25763,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.4",
+    "ver": "1.5",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-chrono-cross",
     "yt": "https://www.youtube.com/watch?v=qfVx_I1NhSk",
@@ -25771,7 +25771,7 @@
     "dodano": "2026-11-22",
     "img": "https://cdn.grypopolsku.pl/okladki/chrono-cross-the-radical-dreamers-edition-switch-33194b6d.webp",
     "opis": "Chrono Cross: The Radical Dreamers Edition to wydana w kwietniu 2022 roku odświeżona wersja kultowej gry jRPG Chrono Cross (z 1999 roku na PlayStation) stworzonej przez studio Square (obecnie Square Enix). Produkcja jest luźną kontynuacją klasycznego Chrono Trigger i zawiera dodatkowo nigdy wcześniej niewydaną poza Japonią powieść wizualną Radical Dreamers.",
-    "upd": "2026-11-29",
+    "upd": "2026-12-20",
     "id": "chrono-cross-the-radical-dreamers-edition-switch",
     "osobna": true,
     "instrPaczka": 1,
@@ -25919,7 +25919,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.2",
     "author": "TalesOfManiac",
     "link": "https://talesofmaniac.pl/#projekt-eternia-remastered",
     "yt": "https://www.youtube.com/watch?v=Te74vh1qpYs",
@@ -25927,7 +25927,7 @@
     "dodano": "2026-11-25",
     "img": "https://cdn.grypopolsku.pl/okladki/tales-of-eternia-remastered-switch-2ddb16ff.webp",
     "opis": "Tales of Eternia Remastered to odświeżona wersja klasycznego japońskiego RPG akcji z 2000 roku (znanego w Ameryce Północnej również jako Tales of Destiny II), wydana przez Bandai Namco 16 października 2026 roku. Gra jest dostępna na PC (Steam), PS4, PS5, Xbox Series X/S oraz Nintendo Switch i Switch 2, choć nie figuruje w bieżących ofertach tej wyszukiwarki zakupowej.",
-    "upd": "2026-11-29",
+    "upd": "2026-12-20",
     "id": "tales-of-eternia-remastered-switch",
     "osobna": true,
     "zmiana": {
@@ -29993,5 +29993,25 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
+  },
+  {
+    "game": "NARUTO: Ultimate Ninja STORM",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=naruto-ultimate-ninja-storm",
+    "genre": "Akcja",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/naruto-ultimate-ninja-storm-a8c92d79.webp",
+    "opis": "NARUTO: Ultimate Ninja STORM to trójwymiarowa gra akcji i bijatyka oparta na mandze i anime Naruto. Gracz wciela się w młodego Naruto Uzumakiego i przeżywa wydarzenia z początkowych etapów jego historii. Walki toczą się w pełnym 3D, a gra pozwala wykorzystywać techniki ninjutsu, ataki specjalne i uniki.",
+    "steam": 495140,
+    "instrPaczka": 1,
+    "upd": "2026-12-20",
+    "tworcy": [
+      "Misstgun"
+    ]
   }
 ]

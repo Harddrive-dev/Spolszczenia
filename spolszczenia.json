@@ -21411,24 +21411,9 @@
     "steam": 211600,
     "img": "https://cdn.grypopolsku.pl/okladki/thief-gold-10799d91.webp",
     "opis": "Thief Gold to rozszerzona wersja przełomowej skradanki Thief: The Dark Project studia Looking Glass z 1998 roku. Garrett, mistrz złodziejski, kradnie w średniowiecznym, mrocznym mieście pełnym magii i technologii. Zamiast walczyć, trzeba ukrywać się w cieniu, nasłuchiwać kroków strażników i używać specjalnych strzał. Wydanie Gold zawiera dodatkowe misje i poprawki.",
-    "spolszczenia": [
-      {
-        "id": "thief-gold--na100procent",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.0_GOG.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0 (GOG, napisy dialogowe)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17",
-        "instr": "**Profesjonalne spolszczenie 1.0**\nWymagana jest klasyczna polska wersja Thief Gold z GOG oraz NewDark 1.27.\nObsługiwane systemy – 64-bitowe wydania Windows 10 (od wersji 1607) i Windows 11.\n\nThief Gold na GOG\nhttps://www.gog.com/pl/game/thief_gold\n\nDo wyboru masz dwa tryby wyświetlania napisów. Filmy pozostają bez zmian.\n\n**Który tryb wybrać?**\n- „Napisy fabularne” obejmują rozmowy i wskazówki, pomijają powtarzalne reakcje postaci.\n- „Wszystkie napisy” obejmują też głosy w tle.\n\nKiedy kilka osób mówi jednocześnie, nowszy napis może zastąpić poprzedni.\n\n**Instalacja**\n1. Rozpakuj Thief_Gold_Napisy_PL_1.0_GOG.rar i uruchom instalator. Kliknij „Dalej”, a następnie „Zainstaluj lub zaktualizuj”.\n2. Jeśli kreator nie wykryje gry, kliknij „Przeglądaj…” i wskaż THIEF.EXE w folderze Thief Gold.\n3. Wybierz tryb napisów i kliknij „Zainstaluj”. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nAby zmienić tryb lub usunąć napisy, uruchom ponownie ten sam instalator.\n\n**Autorzy**\n- Na100procent – dodatkowe napisy dialogowe i instalator\n- Adobe – czcionka Source Sans 3 na licencji SIL OFL 1.1\n\nW Tawernie wyszukaj Thief Gold. Podaj „Na100procent 1.0 (GOG)”, nazwę misji, miejsce rozmowy i tryb napisów. Jeśli używasz innych dodatków, podaj ich nazwy.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true
-      }
-    ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-18"
+      "dzien": "2026-12-20"
     }
   },
   {

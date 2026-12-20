@@ -25998,7 +25998,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=lil-gator-game",
     "genre": "Przygodowa",
@@ -26006,7 +26006,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/lil-gator-game-833343df.webp",
     "opis": "Lil Gator Game to wydana w grudniu 2022 roku urocza, trójwymiarowa platformówka przygodowa / gra eksploracyjna (typu cozy game), stworzona przez niezależne studio MegaWobble i wydana przez Playtonic Friends.",
     "steam": 1586800,
-    "upd": "2026-11-24",
+    "upd": "2026-12-20",
     "instrPaczka": 1,
     "tworcy": [
       "Misstgun"

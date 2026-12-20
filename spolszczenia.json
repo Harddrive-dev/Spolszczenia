@@ -29942,6 +29942,22 @@
     ]
   },
   {
+    "game": "The Bridge Curse: Road to Salvation",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DykuGierkuje",
+    "link": "https://dykugierkuje.pl/spolszczenie/the-bridge-curse-road-to-salvation",
+    "genre": "RPG",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-bridge-curse-road-to-salvation-58573dcf.webp",
+    "opis": "The Bridge Curse: Road to Salvation to pierwszoosobowa atmosferyczna gra grozy z elementami skradania się. Akcja toczy się na kampusie Uniwersytetu Tunghu na Tajwanie, a gracz wciela się w jednego z sześciorga studentów, którzy łamią miejską legendę o duchu straszącym na tamtejszym moście. Celem jest ucieczka przed zjawą, zbieranie przedmiotów i rozwiązywanie zagadek, by odkryć prawdziwą historię i zdjąć klątwę.",
+    "steam": 1611430,
+    "upd": "2026-12-20"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30004,21 +30020,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "The Bridge Curse: Road to Salvation",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "DykuGierkuje",
-    "link": "https://dykugierkuje.pl/spolszczenie/the-bridge-curse-road-to-salvation",
-    "genre": "RPG",
-    "dodano": "2026-12-20",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-bridge-curse-road-to-salvation-58573dcf.webp",
-    "opis": "The Bridge Curse: Road to Salvation to pierwszoosobowa atmosferyczna gra grozy z elementami skradania się. Akcja toczy się na kampusie Uniwersytetu Tunghu na Tajwanie, a gracz wciela się w jednego z sześciorga studentów, którzy łamią miejską legendę o duchu straszącym na tamtejszym moście. Celem jest ucieczka przed zjawą, zbieranie przedmiotów i rozwiązywanie zagadek, by odkryć prawdziwą historię i zdjąć klątwę.",
-    "steam": 1611430,
-    "upd": "2026-12-20"
   }
 ]

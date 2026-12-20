@@ -324,7 +324,7 @@ body:has(.overlay.open){overflow:hidden}
 @media(max-width:700px){.modbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.modbar::-webkit-scrollbar{display:none}.modbar .sp{display:none}}
 .umgrp{display:none;margin:0 0 6px 10px;padding-left:8px;border-left:2px solid var(--line)}.umgrp.open{display:block}.umgrp .btn{font-size:13px}.umgrp .btn:last-child{margin-bottom:0!important}.umt .ar{display:inline-block;transition:transform .15s;margin-left:4px;opacity:.7}.umt.open .ar{transform:rotate(90deg)}.umt.open .bd{display:none!important}
 @media (max-width:480px){.unm{max-width:90px}.ubtn{padding-right:10px}}
-.sprow{display:grid;grid-template-columns:1.2fr 1.6fr .9fr .9fr 64px .7fr auto;gap:6px;align-items:center;margin-bottom:6px}.sprow input,.sprow select{width:100%;min-width:0}@media (max-width:640px){.sprow{grid-template-columns:1fr 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.sprow .sp_l{grid-column:1/-1;grid-row:2}}
+.sprow{display:grid;grid-template-columns:1.2fr 1.6fr .9fr .9fr 64px .7fr auto;gap:6px;align-items:center;margin-bottom:6px}.sprow input,.sprow select{width:100%;min-width:0}.sprow .sp_l2{grid-column:2/3}@media (max-width:640px){.sprow{grid-template-columns:1fr 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.sprow .sp_l{grid-column:1/-1;grid-row:2}.sprow .sp_l2{grid-column:1/-1;grid-row:3}}
 .bar{display:block;margin-bottom:10px}
 .barr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .barr+.barr{margin-top:8px}
@@ -1398,6 +1398,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   <div class="fg2">
     <label>Gra *<input id="f_game" maxlength="120" placeholder="Zacznij pisać nazwę gry…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f_sugg"><div class="fsugg" id="f_sugg" role="listbox" style="display:none"></div><div class="fhint i" id="f_ghint" style="display:none"></div></label>
     <label><span><span id="f_linkt">Link do spolszczenia lub artykułu</span> *</span><input id="f_link" type="url" maxlength="400" placeholder="https://…"><div class="fhint w" id="f_lhint" style="display:none"></div></label>
+    <label><span>Link zapasowy <small>(opcjonalnie – ten sam plik w innym miejscu, np. OneDrive)</small></span><input id="f_link2" type="url" maxlength="400" placeholder="https://…"></label>
   </div>
   <div class="fsec">Spolszczenie</div>
   <div class="fg4">
@@ -1638,7 +1639,9 @@ function authorsCell(g){var a=authorsOf(g);return !a.length?"—":a.map(function
 var TYPY=["Napisy","Dubbing + napisy","Dubbing"];function isDubT(t){return t==="Dubbing"||t==="Dubbing + napisy"}function typOk(v,t){return v===t||(v==="Dubbing + napisy"&&(t==="Dubbing"||t==="Napisy"))}
 function spTyp(g,t){if(t==="Oficjalna PL")return g.pl==="of";if(spExtra(g).some(function(s){return typOk(s.type,t)}))return true;return typOk(g.type,t)&&(g.pl!=="of"||t==="Dubbing")}
 function spHas(g,f,v){return g[f]===v||spExtra(g).some(function(s){return s[f]===v})}
-function spNorm(a){var seen={};return (Array.isArray(a)?a:[]).map(function(s){return{id:String(s.id||""),author:String(s.author||"—").slice(0,100),link:String(s.link||"").trim(),type:TYPY.indexOf(s.type)>-1?s.type:"Napisy",status:["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"].indexOf(s.status)>-1?s.status:"Gotowe",prog:Math.max(0,Math.min(100,+s.prog||0)),ver:String(s.ver||"—").slice(0,40),upd:String(s.upd||"").slice(0,10),dodano:String(s.dodano||"").slice(0,10),zmiany:String(s.zmiany||"").slice(0,800),zmianyV:String(s.zmianyV||"").slice(0,30),instr:String(s.instr||"").replace(/\r/g,"").trim().slice(0,3000),paczka:!!s.paczka,lnd:String(s.lnd||"")}}).map(function(s){if(!s.lnd||s.lnd!==s.link)delete s.lnd;if(!s.zmiany)delete s.zmiany;if(!s.zmianyV)delete s.zmianyV;if(!s.instr)delete s.instr;if(!s.paczka)delete s.paczka;return s}).filter(function(s){if(!/^https?:\/\//i.test(s.link)||seen[s.link])return false;seen[s.link]=1;return true})}
+// (20.12) „Link zapasowy” (link2) – drugi adres tego samego pliku; pusty albo taki sam jak główny = brak (jak L2 w sync.mjs)
+function L2(u,l){u=String(u||"").trim().slice(0,500);return /^https?:\/\/\S+$/i.test(u)&&u!==String(l||"").trim()?u:""}
+function spNorm(a){var seen={};return (Array.isArray(a)?a:[]).map(function(s){return{id:String(s.id||""),author:String(s.author||"—").slice(0,100),link:String(s.link||"").trim(),type:TYPY.indexOf(s.type)>-1?s.type:"Napisy",status:["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"].indexOf(s.status)>-1?s.status:"Gotowe",prog:Math.max(0,Math.min(100,+s.prog||0)),ver:String(s.ver||"—").slice(0,40),upd:String(s.upd||"").slice(0,10),dodano:String(s.dodano||"").slice(0,10),zmiany:String(s.zmiany||"").slice(0,800),zmianyV:String(s.zmianyV||"").slice(0,30),instr:String(s.instr||"").replace(/\r/g,"").trim().slice(0,3000),paczka:!!s.paczka,lnd:String(s.lnd||""),link2:L2(s.link2,s.link)}}).map(function(s){if(!s.lnd||s.lnd!==s.link)delete s.lnd;if(!s.link2)delete s.link2;if(!s.zmiany)delete s.zmiany;if(!s.zmianyV)delete s.zmianyV;if(!s.instr)delete s.instr;if(!s.paczka)delete s.paczka;return s}).filter(function(s){if(!/^https?:\/\//i.test(s.link)||seen[s.link])return false;seen[s.link]=1;return true})}
 function spAdd(g,d,link,day,kf){if(g.link===link||spExtra(g).some(function(s){return s.link===link}))return;var a=Array.isArray(g.spolszczenia)?g.spolszczenia:(g.spolszczenia=[]),base=kf(g)+"--"+(kf({game:d.author||""})||"autor"),id=base,n=2;
   while(a.some(function(s){return s.id===id}))id=base+"-"+(n++);
   a.push(spNorm([{id:id,author:d.author,link:link,type:d.type,status:d.status,prog:d.prog,ver:d.ver,upd:d.upd||day,dodano:day}])[0])}
@@ -1854,7 +1857,7 @@ var GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","S
 function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(location.hash==="#katalog"||location.hash==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
 function say(t,err){$("fmsg").textContent=t;$("fmsg").className="msg"+(err?" err":"")}
 $("openForm").onclick=function(){$("fmsg").textContent="";openAddView()};
-var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note","f_opis","f_img","f_steam"];
+var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_link2","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note","f_opis","f_img","f_steam"];
 function fSave(){try{var o={};FIDS.forEach(function(i){o[i]=$(i).value});localStorage.setItem(FDRAFT,JSON.stringify(o))}catch(e){}}
 function fLoad(){try{var o=JSON.parse(localStorage.getItem(FDRAFT)||"null");if(o)FIDS.forEach(function(i){if(o[i]!=null&&$(i))$(i).value=o[i]})}catch(e){}if(!$("f_platform").value)$("f_platform").value="PC";fUI()}
 function fPl(n){return n===1?"1 spolszczenie":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?n+" spolszczenia":n+" spolszczeń"}
@@ -1912,11 +1915,12 @@ $("send").onclick=async function(){
   var v=function(i){return $(i).value.trim()};
   if(!v("f_game"))return say("Podaj nazwę gry.",1);
   if(!/^https?:\/\//i.test(v("f_link")))return say("Podaj poprawny link zaczynający się od https://",1);
+  if(v("f_link2")&&!L2(v("f_link2"),v("f_link")))return say("Link zapasowy musi zaczynać się od https:// i różnić się od głównego.",1);
   if((v("f_lore")&&!/^https?:\/\//i.test(v("f_lore")))||(v("f_gr")&&!/^https?:\/\//i.test(v("f_gr"))))return say("Linki do lektora muszą zaczynać się od https://",1);
   if(!CM)return say("Wysyłanie zgłoszeń jest chwilowo niedostępne.",1);
   if(!me()){say("Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).",1);openModal(loginHtml());return}
   var st=v("f_status");if(st==="Premiera"&&v("f_prem")&&!/^\d{4}-\d{2}-\d{2}$/.test(v("f_prem")))return say("Podaj poprawną datę premiery.",1);
-  var data={game:v("f_game"),platform:v("f_platform")||"PC",genre:v("f_genre"),type:v("f_type"),status:st,prog:isProgSt(st)?Math.max(0,Math.min(100,+v("f_prog")||0)):100,ver:(wymagaProc(st)||st==="Premiera")?"":v("f_ver"),author:v("f_author"),upd:new Date().toISOString().slice(0,10),link:v("f_link")};
+  var data={game:v("f_game"),platform:v("f_platform")||"PC",genre:v("f_genre"),type:v("f_type"),status:st,prog:isProgSt(st)?Math.max(0,Math.min(100,+v("f_prog")||0)):100,ver:(wymagaProc(st)||st==="Premiera")?"":v("f_ver"),author:v("f_author"),upd:new Date().toISOString().slice(0,10),link:v("f_link")};if(L2(v("f_link2"),data.link))data.link2=L2(v("f_link2"),data.link);
   if(st==="Premiera"&&v("f_prem"))data.premiera=v("f_prem");
   if(v("f_lore"))data.lore=v("f_lore");if(v("f_gr"))data.gamereader=v("f_gr");
   var note=v("f_note");if(data.premiera&&fFind(data.game))note=(note?note+"\n":"")+"Data premiery: "+data.premiera;
@@ -1927,7 +1931,7 @@ $("send").onclick=async function(){
   $("send").disabled=true;var r=await submitReport("new",data.game,data,note,devOd?"done":null);$("send").disabled=false;
   if(r.ok&&devOd){odswiezStrone();loadCatalog();$("fmsg").innerHTML='Dodano! Spolszczenie jest już w katalogu. <a href="/gra/'+esc(gk)+'/">Zobacz stronę gry ↗</a> (pełna strona przebuduje się sama w kilka minut).<p class="btns" style="justify-content:flex-start;margin:8px 0 0"><button class="btn on" type="button" id="f_uzup" data-g="'+esc(data.game)+'"><i class=ik-tool></i> Uzupełnij opis, okładkę i Steam ID</button></p>';$("fmsg").className="msg ok"}
   else if(r.ok)say("Dziękujemy! Zgłoszenie trafiło do moderacji.");
-  if(r.ok){["f_game","f_ver","f_author","f_link","f_lore","f_gr","f_note","f_prem","f_opis","f_img","f_steam"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
+  if(r.ok){["f_game","f_ver","f_author","f_link","f_link2","f_lore","f_gr","f_note","f_prem","f_opis","f_img","f_steam"].forEach(function(i){$(i).value=""});$("f_status").value="Gotowe";$("f_prog").value="100";try{localStorage.removeItem(FDRAFT)}catch(e){}fUI()}else say(r.err,1)
 };
 // (15.12 wieczorem, wybór właściciela) po dodaniu przez DEV-a: „Uzupełnij opis, okładkę i Steam ID” = od razu „Edytuj wpis” tej gry
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#f_uzup");if(!b)return;var nm=b.getAttribute("data-g"),g=fFind(nm);
@@ -2726,8 +2730,8 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=
 // ====== EDYCJA ISTNIEJĄCEGO WPISU (moderator / administrator) ======
 var editG=null;
 function spRow(s){var o=function(a,c){return a.map(function(x){return '<option'+(x===c?' selected':'')+'>'+x+'</option>'}).join("")};s=s||{};
-  return '<div class="sprow" data-id="'+esc(s.id||"")+'" data-upd="'+esc(s.upd||"")+'" data-dodano="'+esc(s.dodano||"")+'"><input class="sp_a" list="al_mod" autocomplete="off" maxlength="100" placeholder="Autor / grupa" aria-label="Autor" value="'+esc(s.author&&s.author!=="—"?s.author:"")+'"><input class="sp_l" type="url" maxlength="500" placeholder="Link https://…" aria-label="Link" value="'+esc(s.link||"")+'"><select class="sp_t" aria-label="Zakres">'+o(TYPY,s.type||"Napisy")+'</select><select class="sp_s" aria-label="Status">'+o(["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],s.status||"Gotowe")+'</select><input class="sp_p" type="number" min="0" max="100" aria-label="Ukończono w procentach" title="Ukończono (%)" value="'+(s.prog==null?100:+s.prog)+'"><input class="sp_v" maxlength="40" placeholder="Wersja" aria-label="Wersja" value="'+esc(s.ver&&s.ver!=="—"?s.ver:"")+'"><button class="mini" type="button" data-spdel="1">Usuń</button></div>'}
-function spRead(){return [].slice.call(document.querySelectorAll("#e_sp .sprow")).map(function(r){var q=function(c){return r.querySelector(c).value.trim()};return{id:r.getAttribute("data-id"),author:q(".sp_a")||"—",link:q(".sp_l"),type:q(".sp_t"),status:q(".sp_s"),prog:+q(".sp_p")||0,ver:q(".sp_v")||"—",upd:r.getAttribute("data-upd"),dodano:r.getAttribute("data-dodano")}})}
+  return '<div class="sprow" data-id="'+esc(s.id||"")+'" data-upd="'+esc(s.upd||"")+'" data-dodano="'+esc(s.dodano||"")+'"><input class="sp_a" list="al_mod" autocomplete="off" maxlength="100" placeholder="Autor / grupa" aria-label="Autor" value="'+esc(s.author&&s.author!=="—"?s.author:"")+'"><input class="sp_l" type="url" maxlength="500" placeholder="Link https://…" aria-label="Link" value="'+esc(s.link||"")+'"><select class="sp_t" aria-label="Zakres">'+o(TYPY,s.type||"Napisy")+'</select><select class="sp_s" aria-label="Status">'+o(["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"],s.status||"Gotowe")+'</select><input class="sp_p" type="number" min="0" max="100" aria-label="Ukończono w procentach" title="Ukończono (%)" value="'+(s.prog==null?100:+s.prog)+'"><input class="sp_v" maxlength="40" placeholder="Wersja" aria-label="Wersja" value="'+esc(s.ver&&s.ver!=="—"?s.ver:"")+'"><button class="mini" type="button" data-spdel="1">Usuń</button><input class="sp_l2" type="url" maxlength="500" placeholder="Link zapasowy (opcjonalnie) https://…" aria-label="Link zapasowy" value="'+esc(s.link2||"")+'"></div>'}
+function spRead(){return [].slice.call(document.querySelectorAll("#e_sp .sprow")).map(function(r){var q=function(c){return r.querySelector(c).value.trim()};return{id:r.getAttribute("data-id"),author:q(".sp_a")||"—",link:q(".sp_l"),link2:q(".sp_l2"),type:q(".sp_t"),status:q(".sp_s"),prog:+q(".sp_p")||0,ver:q(".sp_v")||"—",upd:r.getAttribute("data-upd"),dodano:r.getAttribute("data-dodano")}})}
 function openModEdit(g){
   if(!CM||!mozeEdytowac(g)||!g)return;editG=g;
   var opt=function(a,cur){a=a.slice();if(cur&&a.indexOf(cur)<0)a.push(cur);return a.map(function(x){return '<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(x||"— brak —")+'</option>'}).join("")};
@@ -2751,6 +2755,7 @@ function openModEdit(g){
    '<label id="e_progl"'+(isProgSt(g.status)?'':' style="display:none"')+'>Ukończono (%)<input id="e_prog" type="number" min="0" max="100" value="'+v("prog")+'"></label>'+
    '<label id="e_preml"'+(g.status==="Premiera"?'':' style="display:none"')+'>Data premiery<input id="e_premiera" type="date" value="'+v("premiera")+'"></label>'+
    '<label style="grid-column:1/-1">Link do spolszczenia lub artykułu (wymagany dla fanowskiego spolszczenia, https://…)<input id="e_link" type="url" maxlength="500" value="'+v("link")+'"></label>'+
+   '<label style="grid-column:1/-1">Link zapasowy (opcjonalnie – drugi adres tego samego pliku, np. OneDrive; puste = brak)<input id="e_link2" type="url" maxlength="500" value="'+v("link2")+'"></label>'+
    (myPliki?'<div class="plup" style="grid-column:1/-1"><label class="plchk" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="e_plok" style="width:auto;margin:0"> Mam prawo udostępnić ten plik</label><p class="btns" style="justify-content:flex-start;margin:6px 0"><button class="btn" type="button" id="e_plbtn"><i class=ik-folder></i> Wgraj plik na serwer GryPoPolsku</button></p><input type="file" id="e_plfile" style="display:none"><div class="plbar" id="e_plbar" hidden><i></i></div><small class="cvmuted" id="e_plmsg">Plik trafi na cdn.grypopolsku.pl (stały link), a link powyżej wpisze się sam. Pliki: .zip, .rar, .7z, .exe, .xdelta, .ppf, .ips, .bps, .apk, .pak.</small></div>':'')+
    '<label style="grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input id="e_upd" type="checkbox" style="width:auto"> Odśwież datę aktualizacji (wpis wskoczy na górę „Najnowsze”)</label>'+
    '<p class="msg" style="grid-column:1/-1;margin:0">Instrukcję, linki do autorów i twórców spolszczenia edytujesz w menu ⋯ → „<i class=ik-clip></i> Informacje o spolszczeniu”.</p>'+
@@ -2784,12 +2789,13 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(t.getAttribute("data-spdel")){t.closest(".sprow").remove();return}
   if(t.id!=="e_go"||!editG)return;
   var g=editG,val=function(i){return $(i).value.trim()},m=$("e_msg"),bad=function(x){m.textContent=x;m.className="msg err"};
-  var nv={game:val("e_game"),platform:platGet("e_platform"),genre:genreNorm(val("e_genre")),type:val("e_type"),status:val("e_status"),prog:String(Math.max(0,Math.min(100,+val("e_prog")||0))),ver:val("e_ver"),author:val("e_author"),link:val("e_link"),img:val("e_img"),opis:val("e_opis"),premiera:val("e_premiera"),pl:val("e_pl"),lore:val("e_lore"),gamereader:val("e_gr"),yt:val("e_yt"),ytt:val("e_ytt"),dub:val("e_dub")};nv.dubAuthor=nv.dub?val("e_dubauthor"):"";nv.dubStatus=nv.dub?val("e_dubstatus"):"";
+  var nv={game:val("e_game"),platform:platGet("e_platform"),genre:genreNorm(val("e_genre")),type:val("e_type"),status:val("e_status"),prog:String(Math.max(0,Math.min(100,+val("e_prog")||0))),ver:val("e_ver"),author:val("e_author"),link:val("e_link"),link2:val("e_link2"),img:val("e_img"),opis:val("e_opis"),premiera:val("e_premiera"),pl:val("e_pl"),lore:val("e_lore"),gamereader:val("e_gr"),yt:val("e_yt"),ytt:val("e_ytt"),dub:val("e_dub")};nv.dubAuthor=nv.dub?val("e_dubauthor"):"";nv.dubStatus=nv.dub?val("e_dubstatus"):"";
   if(!isMod()){nv.game=g.game;nv.platform=g.platform||nv.platform;if(isDev()&&!(isOpiekun()&&wSekcji(g)))nv.author=g.author||nv.author} // opiekun / DEV nie zmienia nazwy ani platformy (DEV też autora)
   if(!nv.game)return bad("Podaj nazwę gry.");
   if(wymagaProc(nv.status)&&!(+nv.prog<100))return bad("Przy statusie „"+nv.status+"” podaj, ile procent jest ukończone (0–99).");
   if(nv.pl!=="of"&&!/^https?:\/\//i.test(nv.link))return bad("Link musi zaczynać się od https://");
   if(nv.link&&!/^https?:\/\//i.test(nv.link))return bad("Link musi zaczynać się od https://");
+  if(nv.link2&&!L2(nv.link2,nv.link))return bad(nv.link2===nv.link?"Link zapasowy jest taki sam jak główny.":"Link zapasowy musi zaczynać się od https://");
   if((nv.lore&&!/^https?:\/\//i.test(nv.lore))||(nv.gamereader&&!/^https?:\/\//i.test(nv.gamereader)))return bad("Linki do lektora muszą zaczynać się od https://");
   if(nv.yt&&!ytId(nv.yt))return bad("Link do filmu musi być linkiem z YouTube (youtube.com lub youtu.be).");
   if(nv.dub&&!/^https?:\/\//i.test(nv.dub))return bad("Link do dubbingu musi zaczynać się od https://");
@@ -2798,6 +2804,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   var esteam=steamParse(val("e_steam"));if(esteam===null)return bad("Numer Steam: wpisz sam numer albo link do gry w sklepie Steam (store.steampowered.com/app/…).");
   if(slug(nv.game)!==slug(g.game)&&items.some(function(x){return slug(x.game)===slug(nv.game)}))return bad("Gra o takiej nazwie już jest w katalogu.");
   var spRows=spRead();if(spRows.some(function(s){return !/^https?:\/\//i.test(s.link)}))return bad("Każde dodatkowe spolszczenie musi mieć link zaczynający się od https://");
+  if(spRows.some(function(s){return s.link2&&!L2(s.link2,s.link)}))return bad("Link zapasowy dodatkowego spolszczenia musi zaczynać się od https:// i różnić się od głównego.");
   var spOld=spNorm(spExtra(g)),spNew=spNorm(spRows).map(function(s){if(s.id){var o=spOld.filter(function(x){return x.id===s.id})[0];if(o&&o.zmiany&&o.link===s.link){s.zmiany=o.zmiany;s.zmianyV=o.zmianyV}if(o&&o.instr)s.instr=o.instr;if(o&&o.paczka)s.paczka=true;return s}var b=keyOf(g)+"--"+(slug(s.author==="—"?"":s.author)||"autor"),id=b,n=2,all=spOld.concat(spRows);while(all.some(function(x){return x.id===id}))id=b+"-"+(n++);s.id=id;s.upd=s.dodano=new Date().toISOString().slice(0,10);spRows.push(s);return s});
   var changes=[];Object.keys(nv).forEach(function(k){var old=g[k]==null?"":String(g[k]);if(nv[k]!==old)changes.push({field:k,from:old,to:nv[k]})});
   if(esteam.join(", ")!==steamStr(g))changes.push({field:"steam",from:steamStr(g),to:esteam.join(", ")});
@@ -4716,7 +4723,8 @@ function openWyd(g,spId){if(!CM||!g)return;var sp=spId?spNorm(spExtra(g)).filter
   wydG=g;wydSp=sp;var cur=sp||g,sv=cur.ver&&cur.ver!=="—"?cur.ver:"";
   openModal('<div class="pt-wd"><small class="pt-wk">Nowe wydanie</small><h2>'+esc(g.game)+'</h2><p class="msg">'+esc([g.platform,sp?"dodatkowe spolszczenie: "+sp.author+(sp.ver&&sp.ver!=="—"?" ("+sp.ver+")":""):g.type].filter(Boolean).join(" · "))+' · wszystko zapisze się za jednym razem, a strona gry odświeży się w ciągu ok. 3 minut.</p><ol class="pt-st">'+
     '<li><b><span>1</span> Plik</b><label class="plchk"><input type="checkbox" id="w_ok"> Mam prawo udostępnić ten plik</label><p class="btns" style="justify-content:flex-start;margin:8px 0"><button class="btn" type="button" id="w_btn"><i class=ik-folder></i> Wybierz plik z komputera</button></p><input type="file" id="w_file" style="display:none"><div class="plbar" id="w_bar" hidden><i></i></div><small class="cvmuted" id="w_msg">Plik trafi na serwer GryPoPolsku. Stary plik zniknie z serwera sam ok. 2 godziny po publikacji.</small>'+
-      '<label class="pt-wl">albo link do pliku<input id="w_link" type="url" maxlength="500" value="'+esc(cur.link||"")+'"></label></li>'+
+      '<label class="pt-wl">albo link do pliku<input id="w_link" type="url" maxlength="500" value="'+esc(cur.link||"")+'"></label>'+
+      '<label class="pt-wl">link zapasowy <small>(opcjonalnie – ten sam plik w innym miejscu; puste = bez zapasowego)</small><input id="w_link2" type="url" maxlength="500" value="'+esc(cur.link2||"")+'"></label></li>'+
     '<li><b><span>2</span> Wersja</b><div class="pt-wv"><span class="pt-vc">'+esc(sv||"brak")+'</span><span aria-hidden="true">→</span><input id="w_ver" maxlength="30" placeholder="np. '+esc(sv?sv.replace(/(\d+)(?!.*\d)/,function(m){return +m+1}):"1.0")+'" aria-label="Nowa wersja"></div></li>'+
     '<li><b><span>3</span> Co nowego <small>(opcjonalnie)</small></b><textarea id="w_zm" rows="4" maxlength="800" placeholder="np. poprawione literówki, przetłumaczone DLC, działa z najnowszą wersją gry…"></textarea></li></ol>'+
     '<p class="msg" id="w_m"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="w_go">Opublikuj wydanie</button><button class="btn nob" type="button" id="w_cl">Anuluj</button></p></div>');
@@ -4724,13 +4732,14 @@ function openWyd(g,spId){if(!CM||!g)return;var sp=spId?spNorm(spExtra(g)).filter
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("#w_btn,#w_go,#w_cl");if(!t||!wydG)return;
   if(t.id==="w_cl"){closeModal();wydG=null;wydSp=null;return}
   if(t.id==="w_btn"){var pm=$("w_msg");if(!$("w_ok").checked){pm.textContent="Najpierw zaznacz ptaszek powyżej.";pm.className="msg err";return}$("w_file").value="";$("w_file").click();return}
-  var g=wydG,sp=wydSp,cur=sp||g,m=$("w_m"),bad=function(x){m.textContent=x;m.className="msg err"},lk=$("w_link").value.trim(),vr=$("w_ver").value.trim(),zm=$("w_zm").value.trim().slice(0,800),sv=cur.ver&&cur.ver!=="—"?cur.ver:"";
+  var g=wydG,sp=wydSp,cur=sp||g,m=$("w_m"),bad=function(x){m.textContent=x;m.className="msg err"},lk=$("w_link").value.trim(),l2=$("w_link2").value.trim(),vr=$("w_ver").value.trim(),zm=$("w_zm").value.trim().slice(0,800),sv=cur.ver&&cur.ver!=="—"?cur.ver:"";
   if(!/^https?:\/\//i.test(lk))return bad("Link musi zaczynać się od https://");
+  if(l2&&!L2(l2,lk))return bad(l2===lk?"Link zapasowy jest taki sam jak główny.":"Link zapasowy musi zaczynać się od https://");
   if(!vr)return bad("Wpisz nową wersję.");
   if(vr===sv&&lk===(cur.link||""))return bad("Wersja i plik są takie same jak teraz.");
   var ch=[];if(sp){var spOld=spNorm(spExtra(g));if(spOld.some(function(s){return s.id!==sp.id&&s.link===lk}))return bad("Ten link ma już inne spolszczenie tej gry.");
-    var spNew=spOld.map(function(s){if(s.id!==sp.id)return s;var n=Object.assign({},s,{link:lk,ver:vr});delete n.zmiany;delete n.zmianyV;if(zm){n.zmiany=zm;n.zmianyV=vr}return n});ch.push({field:"spolszczenia",from:JSON.stringify(spOld),to:JSON.stringify(spNew)})}
-  else{if(lk!==(g.link||""))ch.push({field:"link",from:g.link||"",to:lk});if(vr!==sv)ch.push({field:"ver",from:sv,to:vr});
+    var spNew=spOld.map(function(s){if(s.id!==sp.id)return s;var n=Object.assign({},s,{link:lk,ver:vr});if(l2)n.link2=l2;else delete n.link2;delete n.zmiany;delete n.zmianyV;if(zm){n.zmiany=zm;n.zmianyV=vr}return n});ch.push({field:"spolszczenia",from:JSON.stringify(spOld),to:JSON.stringify(spNew)})}
+  else{if(lk!==(g.link||""))ch.push({field:"link",from:g.link||"",to:lk});if(l2!==(g.link2||""))ch.push({field:"link2",from:g.link2||"",to:l2});if(vr!==sv)ch.push({field:"ver",from:sv,to:vr});
   if(zm!==(g.zmiany||""))ch.push({field:"zmiany",from:g.zmiany||"",to:zm});if((zm?vr:"")!==(g.zmianyV||""))ch.push({field:"zmianyV",from:g.zmianyV||"",to:zm?vr:""})}
   busy(t,"Publikuję…");var res=await sb.from("submissions").insert({kind:"modedit",game:g.game,data:{key:keyOf(g),changes:ch},status:"done",user_name:nick()||null});busy(t,0);
   if(res.error)return bad("Nie udało się zapisać: "+plMsg(res.error.message));
@@ -5028,7 +5037,7 @@ function mergeApproved(rows){
       var gOf=d.pl==="of",gLk=/^https?:\/\//i.test(d.lore||"")||/^https?:\/\//i.test(d.gamereader||"")||/^https?:\/\//i.test(d.dub||"");
       var nid=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(d.id||""))?String(d.id):"";var exG=find(nid||slug(name));if(exG){if(/^https?:\/\//i.test(link)&&!ZAST[link.trim()])spAdd(exG,d,link,zd||day,keyOf);if(ZAST[link.trim()]&&Array.isArray(exG.spolszczenia)){exG.spolszczenia=exG.spolszczenia.filter(function(s){return s.link!==link.trim()||s.id!==keyOf(exG)+"--"+(slug(d.author||"")||"autor")});if(!exG.spolszczenia.length)delete exG.spolszczenia}return}if(!name||(!/^https?:\/\//i.test(link)&&!gOf&&!gLk))return;
       var e={game:name,platform:d.platform||"PC",type:TYPES.indexOf(d.type)>-1?d.type:"Napisy",status:d.status||"Gotowe",prog:Math.max(0,Math.min(100,+d.prog||0)),ver:d.ver||"—",author:d.author||"—"};
-      if(/^https?:\/\//i.test(link))e.link=link;if(gOf){e.pl="of";delete e.status}if(/^https?:\/\//i.test(d.lore||""))e.lore=d.lore;if(/^https?:\/\//i.test(d.gamereader||""))e.gamereader=d.gamereader;if(/^https?:\/\//i.test(d.dub||"")){e.dub=d.dub;if(d.dubAuthor)e.dubAuthor=String(d.dubAuthor).slice(0,100);if(DUBST.indexOf(d.dubStatus)>-1)e.dubStatus=d.dubStatus}if(ytId(d.yt))e.yt=d.yt;if(d.ytt)e.ytt=String(d.ytt).slice(0,80);
+      if(/^https?:\/\//i.test(link))e.link=link;if(e.link&&L2(d.link2,e.link))e.link2=L2(d.link2,e.link);if(gOf){e.pl="of";delete e.status}if(/^https?:\/\//i.test(d.lore||""))e.lore=d.lore;if(/^https?:\/\//i.test(d.gamereader||""))e.gamereader=d.gamereader;if(/^https?:\/\//i.test(d.dub||"")){e.dub=d.dub;if(d.dubAuthor)e.dubAuthor=String(d.dubAuthor).slice(0,100);if(DUBST.indexOf(d.dubStatus)>-1)e.dubStatus=d.dubStatus}if(ytId(d.yt))e.yt=d.yt;if(d.ytt)e.ytt=String(d.ytt).slice(0,80);
       if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=day;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=String(d.img);var bi=findBase(nid||slug(name));if(bi&&/^https:\/\/cdn\.grypopolsku\.pl\//.test(bi.img||"")&&!(Date.parse(r.created_at||"")>JSON_T))e.img=bi.img; // okładka już przeniesiona na R2 (jak r2img w sync.mjs)
       if(d.opis)e.opis=opisCut(d.opis);var est=steamParse(Array.isArray(d.steam)?d.steam.join(","):d.steam);if(est&&est.length)steamSet(e,est);if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);e.upd=d.upd||day;if(zd){e.dodano=zd;e.upd=zd}
       var tw=[];(Array.isArray(d.tworcy)?d.tworcy:String(d.tworcy||"").split(",")).forEach(function(x){x=String(x).trim().slice(0,40);if(x&&tw.indexOf(x)<0&&tw.length<30)tw.push(x)});if(tw.length)e.tworcy=tw;var lk=linkiNorm(d.linki);if(lk.length)e.linki=lk;
@@ -5046,7 +5055,7 @@ function mergeApproved(rows){
       // (17.12) DEV, który nie jest głównym autorem gry: tylko jego dodatkowe spolszczenia (plik, wersja, „Co nowego”) – jak w scripts/sync.mjs
       var grW=function(t){return Array.isArray(d.grupy)&&d.grupy.some(function(x){return x&&String(t||"").toLowerCase().indexOf(String(x).toLowerCase())>=0})};
       if(Array.isArray(d.grupy)&&!grW([String(gm.author||"")].concat(gm.tworcy||[]).join(" | "))){var chs=d.changes||[];if(!chs.length||chs.some(function(c){return c.field!=="spolszczenia"}))return;
-        chs.forEach(function(c){var nv=[];try{nv=spNorm(JSON.parse(String(c.to||"[]")))}catch(e){return}spExtra(gm).forEach(function(o){if(!grW(o.author))return;var n=nv.filter(function(x){return x.id===o.id&&grW(x.author)})[0];if(!n)return;if(spUpdKey(o,n))o.upd=day;o.link=n.link;o.ver=n.ver;if(n.zmiany){o.zmiany=n.zmiany;o.zmianyV=n.zmianyV}else{delete o.zmiany;delete o.zmianyV}["instr","paczka","lnd"].forEach(function(k){if(n[k])o[k]=n[k];else delete o[k]})})});return}
+        chs.forEach(function(c){var nv=[];try{nv=spNorm(JSON.parse(String(c.to||"[]")))}catch(e){return}spExtra(gm).forEach(function(o){if(!grW(o.author))return;var n=nv.filter(function(x){return x.id===o.id&&grW(x.author)})[0];if(!n)return;if(spUpdKey(o,n))o.upd=day;o.link=n.link;o.ver=n.ver;if(n.zmiany){o.zmiany=n.zmiany;o.zmianyV=n.zmianyV}else{delete o.zmiany;delete o.zmianyV}["instr","paczka","lnd","link2"].forEach(function(k){if(n[k])o[k]=n[k];else delete o[k]})})});return}
       (d.changes||[]).forEach(function(c){var f=c.field,v=String(c.to==null?"":c.to).trim();
         if(f==="usun"){if(v==="1")gm._usun=1;return}
         if(f==="steam"){var sv=steamParse(v);if(sv)steamSet(gm,sv);return}
@@ -5055,6 +5064,7 @@ function mergeApproved(rows){
          if(f==="instrPaczka"){if(v==="1")gm.instrPaczka=1;else delete gm.instrPaczka;return}
          if(f==="wazne"){if(v==="1")gm.wazne=1;else delete gm.wazne;return}
          if(f==="lnd"){if(/^https?:\/\//i.test(v))gm.lnd=v;else delete gm.lnd;return} // (17.12) „Link do pobrania nie działa” – zapamiętany link; nieaktualny, gdy link się zmieni (lndOn)
+         if(f==="link2"){var u2=L2(v,gm.link);if(u2)gm.link2=u2;else delete gm.link2;return} // (20.12) „Link zapasowy”
          if(f==="linki"){var lk=linkiNorm(v);if(lk.length)gm.linki=lk;else delete gm.linki;return}
          if(f==="tworcy"){var tw=tworcyNorm(v);if(tw.length)gm.tworcy=tw;else delete gm.tworcy;return}
         if(f==="spolszczenia"){var spv=[];try{spv=spNorm(JSON.parse(String(c.to||"[]")))}catch(e){return}spv.forEach(function(s){var o=spExtra(gm).filter(function(x){return x.id===s.id})[0];if(o&&spUpdKey(o,s))s.upd=day});if(spv.length)gm.spolszczenia=spv;else delete gm.spolszczenia;return}

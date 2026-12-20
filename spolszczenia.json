@@ -17376,27 +17376,6 @@
     ]
   },
   {
-    "game": "Drillbound",
-    "platform": "PC",
-    "genre": "Symulacja",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.2",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=drillbound",
-    "dodano": "2026-10-19",
-    "upd": "2026-10-31",
-    "steam": 4149040,
-    "img": "https://cdn.grypopolsku.pl/okladki/drillbound-95dba321.webp",
-    "tworcy": [
-      "Misstgun",
-      "Rogal"
-    ],
-    "opis": "Drillbound to krótka gra przyrostowa o kopaniu aż do jądra planety. Gracz przesuwa wiertło po szynie, kruszy kolejne warstwy skał i zbiera surowce, unikając przy tym pocisków. Za zdobyte zasoby ulepsza wiertło i odblokowuje potężne maszyny. Z każdym podejściem schodzi coraz głębiej.",
-    "instrPaczka": 1
-  },
-  {
     "game": "Dungeons 3",
     "platform": "PC",
     "genre": "Strategia",

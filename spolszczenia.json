@@ -17271,11 +17271,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=dementium-ii",
     "dodano": "2026-10-30",
-    "upd": "2026-10-30",
+    "upd": "2026-12-20",
     "img": "https://cdn.grypopolsku.pl/okladki/dementium-ii-hd-e180244c.webp",
     "opis": "Odświeżony horror z Nintendo DS. Bohater budzi się w szpitalu psychiatrycznym po operacji mózgu i musi uciec przed koszmarnymi istotami.",
     "instrPaczka": 1,
@@ -21393,7 +21393,20 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-20"
-    }
+    },
+    "spolszczenia": [
+      {
+        "id": "thief-gold--na100procent",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.01_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.01",
+        "upd": "2026-12-20",
+        "dodano": "2026-12-20"
+      }
+    ]
   },
   {
     "game": "Thief 2: The Metal Age",

@@ -1080,7 +1080,7 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
 .cnick{color:inherit;text-decoration:none}.cnick:hover{color:var(--accent);text-decoration:underline}.ulv.cl{display:inline-block;margin-left:4px;font-size:10.5px;vertical-align:1px}
 .ulv{font-size:11px;font-weight:800;background:#f5b301;color:#1b1408;border-radius:999px;padding:1px 7px;flex:none}
 .ubtn .ulv.hv{position:absolute;left:21px;top:21px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border:2px solid var(--surface);border-radius:999px;font-size:10px;line-height:14px;text-align:center;margin:0}
-@media(max-width:700px){.pfh{grid-template-columns:1fr;justify-items:center;text-align:center}.pfn{justify-content:center}.pft{grid-template-columns:repeat(2,1fr)}.pfg,.pfk{grid-template-columns:1fr}}
+@media(max-width:700px){.pfh{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.pfh>*{max-width:100%;min-width:0}.pfn{justify-content:center}.pft{grid-template-columns:repeat(2,minmax(0,1fr))}.pft>*{min-width:0;overflow-wrap:anywhere}.pfg,.pfk{grid-template-columns:1fr}}
 .pftb a i{display:none}.pftb a em{font-style:normal}
 .pfkm .pasw{align-self:start} /* okładka z paskiem platformy nie rozciąga się (bez czarnego pasa pod okładką) */
 @media(max-width:700px){.pfbl{justify-content:center;text-align:center}.pfh .pfa{justify-content:center}}

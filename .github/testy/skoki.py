@@ -75,6 +75,7 @@ async def main():
         for x in pkt[:6]:print("    przesunął się:",x["k"],"o",x["dy"],"px po",x["ms"],"ms",flush=True)
         if not ok:
           zle.append((path,W,tot))
+          if os.environ.get("GITHUB_ACTIONS"):print("::error title=Skoki %s (%d px)::CLS %.3f"%(path,W,tot)+("".join(" · "+str(x["k"])+" o "+str(x["dy"])+" px" for x in pkt[:3]))[:400],flush=True)   # (20.12) dla strażnika na VPS
           for x in cls:
             if x["v"]>=0.001:print("    ",x["ms"],"ms",x["v"],"|"," ; ".join(x["src"][:3]),flush=True)
         await ctx.close()

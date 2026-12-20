@@ -104,7 +104,10 @@ async def main():
         wyn.append((path,W,ile,errs[:2]))
         print(("✓" if not ile else "✗"),f"{path} ({W}px)"+(f" – {ile} problem(y)" if ile else "")+(f"  BŁĘDY JS: {errs[:2]}" if errs else ""),flush=True)
         for x in bl:print("    -",x,flush=True)
-        if ile:zle.append((path,W,ile))
+        if ile:
+          zle.append((path,W,ile))
+          # (20.12) adnotacja na GitHubie – czyta ją strażnik na VPS i pisze na #alerty
+          if os.environ.get("GITHUB_ACTIONS"):print("::error title=Telefon %s (%d px)::%s"%(path,W," · ".join(bl[:3]).replace("\n"," ")[:400]),flush=True)
         await ctx.close()
     await b.close()
   s=os.environ.get("GITHUB_STEP_SUMMARY")

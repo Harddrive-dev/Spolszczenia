@@ -18573,11 +18573,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=the-thing-that-happened",
     "dodano": "2026-07-24",
-    "upd": "2026-11-29",
+    "upd": "2026-12-21",
     "steam": 2906500,
     "img": "https://cdn.grypopolsku.pl/okladki/the-thing-that-happened-3691563b.webp",
     "opis": "The Thing That Happened to survivalowa gra akcji z otwartym światem i widokiem z perspektywy trzeciej osoby. Gracz korzysta z różnych broni, dodatków i umiejętności walki wręcz. Może też tworzyć przedmioty, które pomagają w przetrwaniu. Celem jest przebicie się przez wrogów w nieprzyjaznym świecie.",
@@ -30157,6 +30157,41 @@
     "upd": "2026-12-21"
   },
   {
+    "game": "Last Epoch",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/last-epoch",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/last-epoch-4720fdf9.webp",
+    "opis": "Last Epoch to gra akcji typu hack and slash z elementami RPG, w której gracz podróżuje w czasie po świecie Eterry. Bohater stawia czoła mrocznym cesarstwom i rozwścieczonym bogom, a jego celem jest ocalenie osi czasu przed Pustką. Grę stworzyło studio Eleventh Hour Games, a premiera odbyła się 21 lutego 2024 roku.",
+    "steam": 899770,
+    "upd": "2026-12-21"
+  },
+  {
+    "game": "Yakuza Kiwami",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 2,
+    "ver": "0.1",
+    "author": "Druped",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=yakuza-kiwami",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-kiwami-fcaed785.webp",
+    "opis": "Kazuma Kiryu bierze na siebie winę za zabójstwo i po dziesięciu latach wychodzi z więzienia, trafiając w konflikt między klanami yakuzy w tokijskiej dzielnicy Kamurocho. Gra jest remakiem pierwszej części serii Yakuza z PlayStation 2. Rozgrywka łączy walkę wręcz z eksploracją miasta i pobocznymi zajęciami, takimi jak karaoke czy kasyno.",
+    "steam": 3717330,
+    "upd": "2026-12-21",
+    "tworcy": [
+      "Druped"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30219,37 +30254,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "Last Epoch",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/last-epoch",
-    "genre": "RPG",
-    "dodano": "2026-12-21",
-    "img": "https://cdn.grypopolsku.pl/okladki/last-epoch-4720fdf9.webp",
-    "opis": "Last Epoch to gra akcji typu hack and slash z elementami RPG, w której gracz podróżuje w czasie po świecie Eterry. Bohater stawia czoła mrocznym cesarstwom i rozwścieczonym bogom, a jego celem jest ocalenie osi czasu przed Pustką. Grę stworzyło studio Eleventh Hour Games, a premiera odbyła się 21 lutego 2024 roku.",
-    "steam": 899770,
-    "upd": "2026-12-21"
-  },
-  {
-    "game": "Yakuza Kiwami",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 2,
-    "ver": "0.1",
-    "author": "Druped",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=yakuza-kiwami",
-    "genre": "RPG",
-    "dodano": "2026-12-21",
-    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-kiwami-fcaed785.webp",
-    "opis": "Kazuma Kiryu bierze na siebie winę za zabójstwo i po dziesięciu latach wychodzi z więzienia, trafiając w konflikt między klanami yakuzy w tokijskiej dzielnicy Kamurocho. Gra jest remakiem pierwszej części serii Yakuza z PlayStation 2. Rozgrywka łączy walkę wręcz z eksploracją miasta i pobocznymi zajęciami, takimi jak karaoke czy kasyno.",
-    "steam": 3717330,
-    "upd": "2026-12-21"
   }
 ]

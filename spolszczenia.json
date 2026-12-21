@@ -5875,7 +5875,7 @@
     "steam": 1379630,
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-18"
+      "dzien": "2026-12-21"
     },
     "yt": "https://www.youtube.com/watch?v=rl65maz7QBU",
     "upd": "2023-10-16",
@@ -5887,15 +5887,17 @@
       {
         "id": "realrtcw--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_PL_Steam.rar",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_PL_1.01_Instalator_Steam.zip",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.0",
-        "upd": "2026-12-18",
+        "ver": "1.01 (Steam)",
+        "upd": "2026-12-21",
         "dodano": "2026-12-18",
         "instr": "## Profesjonalne spolszczenie do RealRTCW\n\nPo polsku przeczytasz m.in. dialogi, odprawy, wpisy w dzienniku i dokumenty znalezione podczas misji. W paczce znajdziesz też poprawkę HUD 200 dla stylu „Wolfenstein 2009”.\n\n## Wymagania\n\n**RealRTCW 5.44c na Steam** i 64-bitowy system Windows.\nhttps://store.steampowered.com/app/1379630/RealRTCW/\n\nDo uruchomienia moda potrzebna jest również zainstalowana gra **Return to Castle Wolfenstein** ze Steam.\nhttps://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/\n\n## Instalacja\n\n1. Zamknij grę. W Steam ustaw język RealRTCW na angielski i poczekaj na pobranie plików.\n2. Rozpakuj archiwum RAR do osobnego folderu i uruchom **RealRTCW_PL_Steam.exe**.\n3. Kliknij **„Zainstaluj spolszczenie”**. Instalator sam znajdzie grę i utworzy kopię plików.\n4. Uruchom grę przez Steam. Aby skorzystać z poprawki HUD 200, w ustawieniach gry wybierz styl „Wolfenstein 2009”.\n\nZachowaj folder **Na100_RealRTCW**. Aby cofnąć zmiany, uruchom instalator ponownie i wybierz **„Przywróć poprzednie pliki”**.\n\n## Autorzy\n\nPolska wersja językowa i integracja — Na100procent. Oryginalny mod i kod bibliotek — twórcy RealRTCW. Licencję bibliotek i informacje o zmianach znajdziesz po instalacji w folderze Na100_RealRTCW.\n\n**Zgłoś problem** — https://grypopolsku.pl/tawerna/\nWyszukaj RealRTCW i podaj autora spolszczenia, wersję oraz platformę. Opisz, w którym miejscu gry występuje problem.\n\n**Moje spolszczenia** — https://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true
+        "paczka": true,
+        "zmiany": "Polskie napisy obejmują dialogi, odprawy, dziennik i dokumenty. Wersja 1.01 zawiera poprawki tłumaczenia i interfejsu oraz instalator dla Steam. Wybierz ustawienia HUD dopasowane do swojego ekranu.",
+        "zmianyV": "1.01 (Steam)"
       }
     ]
   },
@@ -30222,15 +30224,15 @@
     "type": "Napisy",
     "status": "Beta",
     "prog": 100,
-    "ver": "1.0 RC4 (GOG 1.5)",
+    "ver": "1.01 (GOG 1.5)",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/kult-heretic-kingdoms/Kult_PL_1.0_GOG.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/kult-heretic-kingdoms/Kult_PL_1.01_GOG.zip",
     "genre": "RPG",
     "dodano": "2026-12-17",
     "img": "https://cdn.grypopolsku.pl/okladki/kult-heretic-kingdoms-02bc02e2.webp",
     "opis": "W świecie, w którym Bóg nie żyje, a wiara jest herezją, młoda inkwizytorka ma zniszczyć niebezpieczną relikwię. Trop prowadzi ją do dwóch tajnych stowarzyszeń. Magowie walczą o władzę, a wyznawcy dawnego kultu próbują wskrzesić martwego boga. To ty zdecydujesz, komu zaufać i czy dochować wierności Inkwizycji.\n\nNa GOG grę znajdziesz pod tytułem Heretic Kingdoms: The Inquisition.",
     "steam": 277650,
-    "upd": "2026-12-17",
+    "upd": "2026-12-21",
     "linki": [
       {
         "t": "🔗 Moje spolszczenia",
@@ -30250,9 +30252,11 @@
     "tworcy": [
       "Na100procent"
     ],
+    "zmiany": "Poprawiłem dialogi, opisy zadań i przedmiotów oraz ujednoliciłem nazwy w dzienniku i na mapie. Korekty objęły 431 plików. Nowy instalator pozwala sprawdzić pliki, naprawić instalację i cofnąć zmiany. Zachowałem ustawienia startera. Wymagana angielska wersja GOG 1.5.",
+    "zmianyV": "1.01 (GOG 1.5)",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-18"
+      "dzien": "2026-12-21"
     }
   }
 ]

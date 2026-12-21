@@ -4399,7 +4399,8 @@
     ],
     "zrzutyOd": [
       "kokos324"
-    ]
+    ],
+    "okladkaPasek": 1
   },
   {
     "game": "Kick Master",
@@ -19943,45 +19944,8 @@
     "upd": "2026-12-14",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-18"
-    },
-    "spolszczenia": [
-      {
-        "id": "system-shock-2-25th-anniversary-remaster--na100procent",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.0_Steam.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0 (Steam)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17",
-        "instr": "**Profesjonalne spolszczenie 1.0**\nWymagana wersja gry – 1.3.4984.0 • Windows 10/11 (64-bit)\n\n**Wybierz paczkę zgodną ze sklepem, z którego masz grę.**\n\nSteam – SS2_PL_1.0_Steam.rar\nhttps://store.steampowered.com/app/866570/\n\nGOG – SS2_PL_1.0_GOG.rar\nhttps://www.gog.com/pl/game/system_shock_2_25th_anniversary_remaster\n\nEpic Games Store – SS2_PL_1.0_Epic.rar\nhttps://store.epicgames.com/pl/p/system-shock-2-25th-anniversary-remaster-cb94d9\n\nPrzetłumaczyłem również teksty dołączonych modyfikacji.\n\n**Instalacja i aktualizacja**\n1. Pobierz tylko jedno archiwum RAR, zgodne ze sklepem, w którym masz grę.\n2. Rozpakuj archiwum, uruchom instalator i kliknij „Dalej”.\n3. Wybierz „Zainstaluj lub zaktualizuj”. Sprawdź, czy instalator wskazuje właściwą kopię gry. W razie potrzeby wskaż plik SystemShock2Remastered.exe i kliknij „Otwórz”.\n\nZachowaj kopie zapasowe utworzone przez instalator. Przydadzą się do przywrócenia oryginalnych plików.\n\n**Autorzy i wykorzystane materiały**\n- Na100procent – polskie opracowanie i instalator\n- Nightdive Studios – remaster\n- ZylonBane – SHTUP Beta 4\n- AliasConradColdwood – System Shock 2 Community Patch Beta 6 i Four Hundred\n- Społeczność systemshock.org – patch_ext\n\nW Tawernie wyszukaj System Shock 2: 25th Anniversary Remaster. Podaj „Na100procent 1.0”, nazwę sklepu i miejsce w grze, w którym wystąpił problem. Przy błędach w tekście dołącz zrzut ekranu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true
-      },
-      {
-        "id": "system-shock-2-25th-anniversary-remaster--na100procent-2",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.0_GOG.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0 (GOG)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17"
-      },
-      {
-        "id": "system-shock-2-25th-anniversary-remaster--na100procent-3",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.0_Epic.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0 (Epic Games Store)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17"
-      }
-    ]
+      "dzien": "2026-12-21"
+    }
   },
   {
     "game": "Silent Hill Origins",

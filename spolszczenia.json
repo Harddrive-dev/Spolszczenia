@@ -30194,6 +30194,44 @@
     ]
   },
   {
+    "game": "Tom Clancy's Rainbow Six 3 : Raven Shield Gold Edition",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 90,
+    "ver": "0.9",
+    "author": "Druped",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=tom-clancy-s-rainbow-six-3-raven-shield-gold-edition",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/tom-clancy-s-rainbow-six-3-raven-shield-gold-edition-c202820b.webp",
+    "opis": "Tom Clancy's Rainbow Six 3: Raven Shield Gold Edition to taktyczna strzelanka na PC wydana w 2003 roku. Gracz dowodzi międzynarodową jednostką antyterrorystyczną RAINBOW.",
+    "upd": "2026-12-21",
+    "tworcy": [
+      "Druped"
+    ]
+  },
+  {
+    "game": "Sword Art Online: Fatal Bullet",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 10,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=sword-art-online-fatal-bullet",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/sword-art-online-fatal-bullet-e861e6f6.webp",
+    "opis": "Sword Art Online: Fatal Bullet to japońska gra akcji RPG z perspektywą trzecioosoby, osadzona w wirtualnym MMORPG Gun Gale Online. Gracz tworzy własnego awatara, eksploruje zdewastowane tereny i walczy w strzelaninach z przeciwnikami. Gra należy do serii Sword Art Online i ma alternatywną oś fabularną wobec powieści i anime.",
+    "steam": 626690,
+    "instrPaczka": 1,
+    "upd": "2026-12-21",
+    "tworcy": [
+      "Misstgun"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30258,43 +30296,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-21"
     }
-  },
-  {
-    "game": "Tom Clancy's Rainbow Six 3 : Raven Shield Gold Edition",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 90,
-    "ver": "0.9",
-    "author": "Druped",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=tom-clancy-s-rainbow-six-3-raven-shield-gold-edition",
-    "genre": "Strzelanka",
-    "dodano": "2026-12-21",
-    "img": "https://cdn.grypopolsku.pl/okladki/tom-clancy-s-rainbow-six-3-raven-shield-gold-edition-c202820b.webp",
-    "opis": "Tom Clancy's Rainbow Six 3: Raven Shield Gold Edition to taktyczna strzelanka na PC wydana w 2003 roku. Gracz dowodzi międzynarodową jednostką antyterrorystyczną RAINBOW.",
-    "upd": "2026-12-21",
-    "tworcy": [
-      "Druped"
-    ]
-  },
-  {
-    "game": "Sword Art Online: Fatal Bullet",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 10,
-    "ver": "—",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=sword-art-online-fatal-bullet",
-    "genre": "RPG",
-    "dodano": "2026-12-21",
-    "img": "https://cdn.grypopolsku.pl/okladki/sword-art-online-fatal-bullet-e861e6f6.webp",
-    "opis": "Sword Art Online: Fatal Bullet to japońska gra akcji RPG z perspektywą trzecioosoby, osadzona w wirtualnym MMORPG Gun Gale Online. Gracz tworzy własnego awatara, eksploruje zdewastowane tereny i walczy w strzelaninach z przeciwnikami. Gra należy do serii Sword Art Online i ma alternatywną oś fabularną wobec powieści i anime.",
-    "steam": 626690,
-    "instrPaczka": 1,
-    "upd": "2026-12-21",
-    "tworcy": [
-      "Misstgun"
-    ]
   }
 ]

@@ -17826,6 +17826,17 @@
         "paczka": true,
         "zmiany": "Po porównaniu wszystkich 1650 wpisów z angielskim wydaniem GOG poprawiłem 47 kwestii dialogowych i 12 tekstów interfejsu. Doprecyzowałem m.in. wskazówki w dialogach, nazwę strzelby i opis obsługi kontrolera. Wersję 1.4.7 można zainstalować bezpośrednio na 1.4.6. Przycisk GryPoPolsku.pl w instalatorze prowadzi teraz do karty gry.",
         "zmianyV": "1.4.7"
+      },
+      {
+        "id": "indiana-jones-and-the-infernal-machine--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.6_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.4.6 (GOG)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
       }
     ]
   },
@@ -19945,7 +19956,50 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-21"
-    }
+    },
+    "spolszczenia": [
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--na100procent",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Steam_Instalator.zip",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.01 (Steam)",
+        "upd": "2026-12-21",
+        "dodano": "2026-12-17",
+        "instr": "**Profesjonalne spolszczenie 1.0**\nWymagana wersja gry – 1.3.4984.0 • Windows 10/11 (64-bit)\n\n**Wybierz paczkę zgodną ze sklepem, z którego masz grę.**\n\nSteam – SS2_PL_1.0_Steam.rar\nhttps://store.steampowered.com/app/866570/\n\nGOG – SS2_PL_1.0_GOG.rar\nhttps://www.gog.com/pl/game/system_shock_2_25th_anniversary_remaster\n\nEpic Games Store – SS2_PL_1.0_Epic.rar\nhttps://store.epicgames.com/pl/p/system-shock-2-25th-anniversary-remaster-cb94d9\n\nPrzetłumaczyłem również teksty dołączonych modyfikacji.\n\n**Instalacja i aktualizacja**\n1. Pobierz tylko jedno archiwum RAR, zgodne ze sklepem, w którym masz grę.\n2. Rozpakuj archiwum, uruchom instalator i kliknij „Dalej”.\n3. Wybierz „Zainstaluj lub zaktualizuj”. Sprawdź, czy instalator wskazuje właściwą kopię gry. W razie potrzeby wskaż plik SystemShock2Remastered.exe i kliknij „Otwórz”.\n\nZachowaj kopie zapasowe utworzone przez instalator. Przydadzą się do przywrócenia oryginalnych plików.\n\n**Autorzy i wykorzystane materiały**\n- Na100procent – polskie opracowanie i instalator\n- Nightdive Studios – remaster\n- ZylonBane – SHTUP Beta 4\n- AliasConradColdwood – System Shock 2 Community Patch Beta 6 i Four Hundred\n- Społeczność systemshock.org – patch_ext\n\nW Tawernie wyszukaj System Shock 2: 25th Anniversary Remaster. Podaj „Na100procent 1.0”, nazwę sklepu i miejsce w grze, w którym wystąpił problem. Przy błędach w tekście dołącz zrzut ekranu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
+        "paczka": true,
+        "zmiany": "Udostępniam pełny, samodzielny instalator spolszczenia 1.01 dla Steam. Zawiera całe tłumaczenie i wszystkie poprawki, więc nie wymaga wcześniejszej instalacji wersji 1.0. Poprawiłem 196 wpisów tekstowych gry, 95 pól w Archiwum, 2 opisy modyfikacji i 5 tekstur. Zachowałem dotychczasowy układ napisów, czcionki i kolory nazw rozmówców. Wymagana wersja gry: Steam 1.3.4984.0, Windows 10/11 64-bit. Przed instalacją zamknij grę i przeczytaj instrukcję w paczce. Zachowaj kopie zapasowe utworzone przez instalator.",
+        "zmianyV": "1.01 (Steam)"
+      },
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_GOG_Instalator.zip",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.01 (GOG)",
+        "upd": "2026-12-21",
+        "dodano": "2026-12-17",
+        "zmiany": "Udostępniam pełny, samodzielny instalator spolszczenia 1.01 dla GOG. Zawiera całe tłumaczenie i wszystkie poprawki, więc nie wymaga wcześniejszej instalacji wersji 1.0. Poprawiłem 196 wpisów tekstowych gry, 95 pól w Archiwum, 2 opisy modyfikacji i 5 tekstur. Zachowałem dotychczasowy układ napisów, czcionki i kolory nazw rozmówców. Wymagana wersja gry: GOG 1.3.4984.0, Windows 10/11 64-bit. Instalator obsługuje także aktualizację rozpoznanego spolszczenia 1.0 z zachowanymi kopiami oryginalnych plików. Przed instalacją zamknij grę i przeczytaj instrukcję w paczce.",
+        "zmianyV": "1.01 (GOG)"
+      },
+      {
+        "id": "system-shock-2-25th-anniversary-remaster--na100procent-3",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Epic_Instalator.zip",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.01 (Epic Games Store)",
+        "upd": "2026-12-21",
+        "dodano": "2026-12-17",
+        "zmiany": "Udostępniam pełny, samodzielny instalator spolszczenia 1.01 dla Epic Games Store. Zawiera całe tłumaczenie i wszystkie poprawki, więc nie wymaga wcześniejszej instalacji wersji 1.0. Poprawiłem 196 wpisów tekstowych gry, 95 pól w Archiwum, 2 opisy modyfikacji i 5 tekstur. Zachowałem dotychczasowy układ napisów, czcionki i kolory nazw rozmówców. Wymagana wersja gry: Epic Games Store 1.3.4984.0, Windows 10/11 64-bit. Przed instalacją zamknij grę i przeczytaj instrukcję w paczce. Zachowaj kopie zapasowe utworzone przez instalator.",
+        "zmianyV": "1.01 (Epic Games Store)"
+      }
+    ]
   },
   {
     "game": "Silent Hill Origins",
@@ -21375,6 +21429,17 @@
         "paczka": true,
         "zmiany": "Poprawiono 179 fragmentów dialogów w 160 wypowiedziach, m.in. kwestie Garretta, strażników i Młotodzierżców. Zachowano czasy wyświetlania, czcionki i oba tryby napisów. Przycisk GryPoPolsku.pl w instalatorze prowadzi bezpośrednio do strony projektu.",
         "zmianyV": "1.01 (GOG, napisy dialogowe)"
+      },
+      {
+        "id": "thief-gold--na100procent-2",
+        "author": "Na100procent",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.0_GOG.rar",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0 (GOG, napisy dialogowe)",
+        "upd": "2026-12-17",
+        "dodano": "2026-12-17"
       }
     ]
   },
@@ -30159,5 +30224,21 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
+  },
+  {
+    "game": "Yakuza 6: The Song of Life",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DykuGierkuje",
+    "link": "https://dykugierkuje.pl/spolszczenie/yakuza-6-the-song-of-life",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-6-the-song-of-life-eb7878c4.webp",
+    "opis": "Yakuza 6: The Song of Life to przygodowa gra akcji z 2016 roku, siódma główna część serii Yakuza. Bohaterem jest Kazuma Kiryu, który po wyjściu z więzienia szuka prawdy o wypadku swojej przybranej córki Haruki. Akcja toczy się w tokijskiej dzielnicy Kamurocho oraz w nadmorskim miasteczku Onomichi w prefekturze Hiroszima.",
+    "steam": 1388590,
+    "upd": "2026-12-21"
   }
 ]

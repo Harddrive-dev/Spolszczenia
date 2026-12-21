@@ -17826,17 +17826,6 @@
         "paczka": true,
         "zmiany": "Po porównaniu wszystkich 1650 wpisów z angielskim wydaniem GOG poprawiłem 47 kwestii dialogowych i 12 tekstów interfejsu. Doprecyzowałem m.in. wskazówki w dialogach, nazwę strzelby i opis obsługi kontrolera. Wersję 1.4.7 można zainstalować bezpośrednio na 1.4.6. Przycisk GryPoPolsku.pl w instalatorze prowadzi teraz do karty gry.",
         "zmianyV": "1.4.7"
-      },
-      {
-        "id": "indiana-jones-and-the-infernal-machine--na100procent-2",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.6_GOG.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.4.6 (GOG)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17"
       }
     ]
   },
@@ -21429,17 +21418,6 @@
         "paczka": true,
         "zmiany": "Poprawiono 179 fragmentów dialogów w 160 wypowiedziach, m.in. kwestie Garretta, strażników i Młotodzierżców. Zachowano czasy wyświetlania, czcionki i oba tryby napisów. Przycisk GryPoPolsku.pl w instalatorze prowadzi bezpośrednio do strony projektu.",
         "zmianyV": "1.01 (GOG, napisy dialogowe)"
-      },
-      {
-        "id": "thief-gold--na100procent-2",
-        "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.0_GOG.rar",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1.0 (GOG, napisy dialogowe)",
-        "upd": "2026-12-17",
-        "dodano": "2026-12-17"
       }
     ]
   },

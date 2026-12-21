@@ -7169,7 +7169,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
+    "ver": "1.0",
     "author": "RPG",
     "link": "https://grajpopolsku.pl/download/terranigma/",
     "genre": "RPG",
@@ -29427,12 +29427,16 @@
     "prog": 100,
     "ver": "—",
     "author": "FeelTHEVoice",
-    "link": "https://tinyurl.com/SILVER-PALACE-SPOLSZCZENIE",
+    "link": "https://tinyurl.com/SILVER-PALACE-PL-PC",
     "genre": "RPG",
     "dodano": "2026-12-16",
     "img": "https://cdn.grypopolsku.pl/okladki/silver-palace-d55f2315.webp",
     "opis": "Silver Palace to fabularna gra akcji z otwartym światem (Open-World Action RPG) o tematyce detektywistycznej i estetyce steampunkowego fantasy, stworzona przez Silver Studio i wydana przez Elementa (Happy Elements) 14 grudnia 2026 roku w modelu free-to-play na komputery PC, konsolę PlayStation 5 oraz urządzenia mobilne z systemami Android i iOS. Zbudowana na silniku Unreal Engine 5 produkcja wyróżnia się wiktoriańską architekturą w stylistyce anime, rozbudowanym systemem śledztw oraz dynamiczną, opartą na parowaniu i przełączaniu postaci walką.",
-    "upd": "2026-12-16"
+    "upd": "2026-12-16",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-21"
+    }
   },
   {
     "game": "Sandcastle",
@@ -30104,5 +30108,51 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
+  },
+  {
+    "game": "Casualties: Unknown",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 60,
+    "ver": "1.0.2",
+    "author": "D3v1l5000",
+    "link": "https://www.nexusmods.com/scavprototype/mods/1684",
+    "genre": "Symulacja",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/casualties-unknown-51004c64.webp",
+    "opis": "Casualties: Unknown to survivalowa symulacja eksploracji jaskini na obcej planecie. Porywacze zmuszają gracza do odnalezienia zaginionego ładunku, a droga prowadzi przez 11 warstw planety o wrogim środowisku. Gra obejmuje symulację obrażeń układu krwionośnego i kończyn oraz wytwarzanie przedmiotów.",
+    "steam": 4576490,
+    "upd": "2026-12-20"
+  },
+  {
+    "game": "Planescape Torment: Enhanced Edition",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.1.1",
+    "author": "BlodyTrav3l3r",
+    "link": "https://www.nexusmods.com/planescapetormentenhancededition/mods/28",
+    "genre": "RPG",
+    "dodano": "2026-12-20",
+    "img": "https://cdn.grypopolsku.pl/okladki/planescape-torment-enhanced-edition-3b13670b.webp",
+    "opis": "Planescape: Torment to cRPG osadzony w mieście Sigil w świecie Dungeons & Dragons. Wcielasz się w Bezimiennego, zwalistego mężczyznę pokrytego bliznami i tatuażami, którego przebudza unosząca się czaszka Morte. Podróż prowadzi przez ulice Sigil i Sfery Zewnętrzne, a gra oferuje obszerne dyskusje i ponad 50-godzinną przygodę.",
+    "steam": 466300,
+    "upd": "2026-12-20",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/blodytrav3l3r/planescape-torment-polish-voices"
+      },
+      {
+        "t": "Buy Me a Coffee",
+        "u": "https://buymeacoffee.com/lukaszkobyo"
+      },
+      {
+        "t": "Ko-fi",
+        "u": "https://ko-fi.com/blodytrav3l3r"
+      }
+    ]
   }
 ]

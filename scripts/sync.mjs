@@ -48,10 +48,12 @@ const spUpd=(o,n)=>!!(o&&n&&((o.ver&&o.ver!=="—"&&n.ver&&n.ver!=="—"&&o.ver!
 const spAdd=(g,d,link,day)=>{const a=Array.isArray(g.spolszczenia)?g.spolszczenia:[];if(g.link===link||a.some(s=>s.link===link))return;const base=keyOf(g)+"--"+(slug(d.author||"")||"autor");let id=base,n=2;while(a.some(s=>s.id===id))id=base+"-"+(n++);a.push(spNorm([{id,author:d.author,link,type:d.type,status:d.status==="W toku"?"Beta":d.status,prog:d.prog,ver:d.ver,upd:d.upd||day,dodano:day}])[0]);g.spolszczenia=a};
 // Linki, które moderator celowo zastąpił (zmiana „link”) albo usunął z listy dodatkowych spolszczeń. Stare zgłoszenie „new” tej gry
 // nie dodaje ich z powrotem jako dodatkowego spolszczenia (np. Life is Strange Remastered 15.11: link .niux zamieniony na plik z R2).
+// (21.12) Dodatkowe spolszczenie, które dalej jest na liście (to samo id), a tylko dostało nowy link („Nowe wydanie” DEV-a), NIE jest „zastąpione” –
+// wcześniej jego stary link blokował zgłoszenie „new”, które je dodało, i wszystkie 3 spolszczenia System Shock 2 (Na100procent) znikły z katalogu.
 const ZASTAPIONE=new Set();
 for(const r of rows){if(r.kind!=="modedit")continue;const d=r.data||{};for(const c of d.changes||[]){
  if(c.field==="link"&&c.from&&String(c.to||"").trim()!==String(c.from).trim())ZASTAPIONE.add(String(c.from).trim());
- if(c.field==="spolszczenia"){let a=[],b=[];try{a=JSON.parse(c.from||"[]");b=JSON.parse(c.to||"[]")}catch{}const nowe=new Set((b||[]).map(s=>String(s.link||"").trim()));const gg=Array.isArray(d.grupy)?find(d.key):null,obca=gg&&!wZakresie(gg,d);for(const s of a||[]){const l=String(s.link||"").trim();if(obca&&!grupaW(s.author,d))continue;if(l&&!nowe.has(l))ZASTAPIONE.add(l)}}}}
+ if(c.field==="spolszczenia"){let a=[],b=[];try{a=JSON.parse(c.from||"[]");b=JSON.parse(c.to||"[]")}catch{}const nowe=new Set((b||[]).map(s=>String(s.link||"").trim())),ids=new Set((b||[]).map(s=>String(s.id||"")));const gg=Array.isArray(d.grupy)?find(d.key):null,obca=gg&&!wZakresie(gg,d);for(const s of a||[]){const l=String(s.link||"").trim();if(obca&&!grupaW(s.author,d))continue;if(l&&!nowe.has(l)&&!(s.id&&ids.has(String(s.id))))ZASTAPIONE.add(l)}}}}
 const renames=[];// [stary adres, nowy adres] z każdej zmiany nazwy gry – do przekierowań starych adresów stron gier
 for(const r of rows){const d=r.data||{},day=String(r.created_at||"").slice(0,10);
  if(r.kind==="modedit")for(const c of d.changes||[])if(c.field==="game"&&c.from&&c.to){const a=slug(c.from),b=slug(String(c.to).trim());if(a&&b&&a!==b)renames.push([a,b])}

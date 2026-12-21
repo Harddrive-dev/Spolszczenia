@@ -5,7 +5,7 @@
 # zdążą się przebudować (inaczej stara strona przez chwilę prowadziłaby do usuniętego pliku), a świeżo wgrany plik
 # czeka, aż DEV kliknie „Zapisz” / „Opublikuj”. Stan „od kiedy nieużywany” – scripts/pliki-r2-nieuzywane.json.
 # Rusza TYLKO pliki z panelu: spolszczenia/tworcy/<twórca>/<gra>/<plik> (od 15.12 wieczorem) i stare spolszczenia/<gra>/<plik>
-# (2 poziomy, sprzed folderów twórców). Pliki wgrane ręcznie przez właściciela (spolszczenia/<platforma>/<gra>/<plik>) zostają zawsze.
+# (2 poziomy, sprzed folderów twórców). (21.12) Plik znika tylko, gdy inny plik tej gry jest w katalogu, i najwcześniej 48 h po wgraniu. Pliki wgrane ręcznie przez właściciela (spolszczenia/<platforma>/<gra>/<plik>) zostają zawsze.
 # PRZENIES (scripts/pliki-r2-przenies.json, {stary klucz: nowy}) – jednorazowe skopiowanie plików do folderów twórców;
 # stary plik znika sam 2 h po tym, jak katalog przestanie go używać. Adresy porównujemy po odkodowaniu (%5B = [). Bezpiecznik: katalog musi mieć ≥ 1000 gier, najwyżej LIMIT usunięć na przebieg.
 import os, re, json, datetime, urllib.parse
@@ -60,6 +60,13 @@ for strona in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix
             pliki[o["Key"]] = o["LastModified"]
 
 stan = json.load(open(STAN_F, encoding="utf-8")) if os.path.exists(STAN_F) else {}
+# (21.12) Bezpieczniki po utracie plików System Shock 2 i Kulta (Na100procent): automat zgubił wpisy z katalogu, a sprzątanie usunęło wszystkie ich pliki.
+# 1) Usuwamy plik tylko wtedy, gdy w tym samym folderze gry jakiś INNY plik jest w katalogu (czyli to naprawdę stara wersja zastąpiona nową).
+#    Gdy żaden plik gry nie jest używany – nic nie ruszamy (błąd katalogu albo spolszczenie jeszcze nieopublikowane).
+# 2) Świeżo wgrany plik (< SWIEZY godzin od wgrania) zostaje – DEV mógł go wgrać i jeszcze nie kliknąć „Opublikuj”.
+SWIEZY = float(os.environ.get("SWIEZY") or 48)
+folder = lambda k: k.rsplit("/", 1)[0] + "/"
+foldery_uzywane = {folder(u) for u in uzywane}
 nowy, usun = {}, []
 for k, kiedy in sorted(pliki.items()):
     if k in uzywane:
@@ -67,8 +74,15 @@ for k, kiedy in sorted(pliki.items()):
     od = stan.get(k) or teraz.isoformat()
     nowy[k] = od
     start = max(kiedy, datetime.datetime.fromisoformat(od))
-    if (teraz - start).total_seconds() >= GODZ * 3600:
-        usun.append(k)
+    if (teraz - start).total_seconds() < GODZ * 3600:
+        continue
+    if folder(k) not in foldery_uzywane:
+        print("Zostaje (żaden plik tej gry nie jest w katalogu – nic nie usuwam): %s" % k)
+        continue
+    if (teraz - kiedy).total_seconds() < SWIEZY * 3600:
+        print("Zostaje (wgrany niedawno, %s): %s" % (kiedy.isoformat()[:16], k))
+        continue
+    usun.append(k)
 
 for k in usun[:LIMIT]:
     s3.delete_object(Bucket=BUCKET, Key=k)

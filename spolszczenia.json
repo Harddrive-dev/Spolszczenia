@@ -26397,7 +26397,12 @@
     "dodano": "2026-12-01",
     "img": "https://cdn.grypopolsku.pl/okladki/mdk-polish-edition-1df10c6e.webp",
     "opis": "MDK to kultowa, trzecioosobowa strzelanka science-fiction z 1997 roku, stworzona przez studio Shiny Entertainment (twórców Earthworm Jim). Produkcja łączy szybką akcję z elementami platformowymi, zagadkami środowiskowymi oraz dużą dawką surrealistycznego humoru.",
-    "upd": "2026-12-01"
+    "upd": "2026-12-01",
+    "lnd": "https://grajpopolsku.pl/forum/viewtopic.php?t=5039",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-21"
+    }
   },
   {
     "game": "Deck of Ashes",

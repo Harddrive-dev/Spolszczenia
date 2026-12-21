@@ -20060,10 +20060,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.03",
+    "ver": "2.05",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.03_PL.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.05_PL_WYDANIE_2026-12-21.zip",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -20072,12 +20072,12 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-20"
+      "dzien": "2026-12-21"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-20",
-    "zmiany": "Starter zachowuje tryb poruszania się wybrany osobno w GTA 1, London 1969 i London 1961. Po zapisaniu fabrycznego układu pada można przełączać zakładki przyciskami LB i RB. Zoptymalizowałem rysowanie minimapy w GTA 1. Przycisk GryPoPolsku.pl otwiera kartę gry. Przed aktualizacją zachowaj kopię zapisów i rozpakuj grę do nowego folderu.",
-    "zmianyV": "2.03",
+    "upd": "2026-12-21",
+    "zmiany": "Nowy natywny starter z ustawieniami i instrukcją, poprawki minimapy, sterowania i menu dodatków London. Skorygowano 109 polskich wpisów gry oraz dokumentację. GTA 1 i London 1969 działały w testach. Przy uruchomieniu London 1961 przez starter Bitdefender przenosił London1961.exe do kwarantanny. Przyczyna wykrycia pozostaje nieustalona. W razie alarmu przerwij uruchamianie i postępuj zgodnie z zaleceniami antywirusa.",
+    "zmianyV": "2.05",
     "linki": [
       {
         "t": "💬 Pomoc i zgłaszanie błędów",
@@ -30219,5 +30219,37 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
+  },
+  {
+    "game": "Last Epoch",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/last-epoch",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/last-epoch-4720fdf9.webp",
+    "opis": "Last Epoch to gra akcji typu hack and slash z elementami RPG, w której gracz podróżuje w czasie po świecie Eterry. Bohater stawia czoła mrocznym cesarstwom i rozwścieczonym bogom, a jego celem jest ocalenie osi czasu przed Pustką. Grę stworzyło studio Eleventh Hour Games, a premiera odbyła się 21 lutego 2024 roku.",
+    "steam": 899770,
+    "upd": "2026-12-21"
+  },
+  {
+    "game": "Yakuza Kiwami",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 2,
+    "ver": "0.1",
+    "author": "Druped",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=yakuza-kiwami",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-kiwami-fcaed785.webp",
+    "opis": "Kazuma Kiryu bierze na siebie winę za zabójstwo i po dziesięciu latach wychodzi z więzienia, trafiając w konflikt między klanami yakuzy w tokijskiej dzielnicy Kamurocho. Gra jest remakiem pierwszej części serii Yakuza z PlayStation 2. Rozgrywka łączy walkę wręcz z eksploracją miasta i pobocznymi zajęciami, takimi jak karaoke czy kasyno.",
+    "steam": 3717330,
+    "upd": "2026-12-21"
   }
 ]

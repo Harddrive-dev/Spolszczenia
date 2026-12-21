@@ -29903,8 +29903,8 @@
     "game": "Harry Potter i Czara Ognia",
     "platform": "Sony PSP",
     "type": "Dubbing + napisy",
-    "status": "Testy",
-    "prog": 25,
+    "status": "Gotowe",
+    "prog": 100,
     "ver": "v1.0",
     "author": "kokos324",
     "link": "https://grajpopolsku.pl/forum/viewtopic.php?t=5069",
@@ -29912,7 +29912,7 @@
     "dodano": "2026-12-19",
     "img": "https://cdn.grypopolsku.pl/okladki/harry-potter-i-czara-ognia-b3c6b1f7.webp",
     "opis": "Harry Potter i Czara Ognia (Harry Potter and the Goblet of Fire) w wersji na konsolę PlayStation Portable (PSP) to przygodowa gra akcji z elementami zręcznościowymi i RPG, stworzona przez studio EA UK i wydana przez Electronic Arts w listopadzie 2005 roku równolegle z kinową premierą czwartej części filmowej serii. W przeciwieństwie do poprzednich odsłon cyklu, czwarta część całkowicie zrezygnowała ze swobodnej eksploracji otwartego zamku Hogwart, stawiając na liniowe, nastawione na dynamiczną walkę i współpracę etapy wybierane z menu Myślodsiewni.",
-    "upd": "2026-12-19",
+    "upd": "2026-12-21",
     "linki": [
       {
         "t": "💬 Temat na forum",
@@ -29926,7 +29926,7 @@
     ],
     "zmiana": {
       "kto": "kokos324",
-      "dzien": "2026-12-20"
+      "dzien": "2026-12-21"
     },
     "zrzuty": [
       {
@@ -29968,7 +29968,8 @@
     ],
     "zrzutyOd": [
       "kokos324"
-    ]
+    ],
+    "ukonczono": "2026-12-21"
   },
   {
     "game": "The Plucky Squire",

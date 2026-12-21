@@ -30162,6 +30162,22 @@
     ]
   },
   {
+    "game": "Yakuza 6: The Song of Life",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DykuGierkuje",
+    "link": "https://dykugierkuje.pl/spolszczenie/yakuza-6-the-song-of-life",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-6-the-song-of-life-eb7878c4.webp",
+    "opis": "Yakuza 6: The Song of Life to przygodowa gra akcji z 2016 roku, siódma główna część serii Yakuza. Bohaterem jest Kazuma Kiryu, który po wyjściu z więzienia szuka prawdy o wypadku swojej przybranej córki Haruki. Akcja toczy się w tokijskiej dzielnicy Kamurocho oraz w nadmorskim miasteczku Onomichi w prefekturze Hiroszima.",
+    "steam": 1388590,
+    "upd": "2026-12-21"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30224,21 +30240,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-18"
     }
-  },
-  {
-    "game": "Yakuza 6: The Song of Life",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "DykuGierkuje",
-    "link": "https://dykugierkuje.pl/spolszczenie/yakuza-6-the-song-of-life",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-21",
-    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-6-the-song-of-life-eb7878c4.webp",
-    "opis": "Yakuza 6: The Song of Life to przygodowa gra akcji z 2016 roku, siódma główna część serii Yakuza. Bohaterem jest Kazuma Kiryu, który po wyjściu z więzienia szuka prawdy o wypadku swojej przybranej córki Haruki. Akcja toczy się w tokijskiej dzielnicy Kamurocho oraz w nadmorskim miasteczku Onomichi w prefekturze Hiroszima.",
-    "steam": 1388590,
-    "upd": "2026-12-21"
   }
 ]

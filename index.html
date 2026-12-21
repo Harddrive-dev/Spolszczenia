@@ -2413,7 +2413,8 @@ window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj; // też dla licznik.js (k
 async function loadSubCount(){
   if(!CM||!isMod()){subCnt=0;showSubCount();return}
   if(!subCnt){subCnt=hdrC("sub");if(isAdmin())nwdCnt=hdrC("nwd");showSubCount()}
-  try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new")];
+  if(typeof lnZgl==="function")lnZgl().then(function(ok){if(ok){lnZap();lnLicz();if(onLn)renderLn()}});   // (21.12) zgłoszenia niedziałających linków są tylko w Pulpit → Linki
+  try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new").neq("kind","link")];
     if(isAdmin())q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));   // (8.12) szkice newsów do zatwierdzenia
     var a=await Promise.all(q),r=a[0];if(!r.error&&typeof r.count==="number"){subCnt=r.count;hdrC("sub",subCnt)}
     if(a[1]&&!a[1].error&&typeof a[1].count==="number"){nwdCnt=a[1].count;hdrC("nwd",nwdCnt)}else if(!isAdmin())nwdCnt=0}catch(e){}
@@ -2477,7 +2478,7 @@ function subDelHtml(x){var w=subDelWait(x);return w?'<span class="cvmuted">Zatwi
 async function openSubs(keep){
   if(!CM||!isMod()||!onSubs)return;var box=$("subview");if(!keep)box.innerHTML=SBACK+'<h2>Zgłoszenia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>';
   try{
-    var q=sb.from("submissions").select("*").order("created_at",{ascending:false}).limit(100);if(!subAll)q=q.eq("status","new");else q=q.or("status.eq.new,created_at.gte.\""+new Date(Date.now()-7*864e5).toISOString()+"\"");   // (11.12) „Wszystkie” = z ostatnich 7 dni (+ wszystkie czekające); w bazie nic nie znika
+    var q=sb.from("submissions").select("*").neq("kind","link").order("created_at",{ascending:false}).limit(100);if(!subAll)q=q.eq("status","new");else q=q.or("status.eq.new,created_at.gte.\""+new Date(Date.now()-7*864e5).toISOString()+"\"");   // (11.12) „Wszystkie” = z ostatnich 7 dni (+ wszystkie czekające); w bazie nic nie znika
     var r=await q;if(r.error)throw r.error;
     box.innerHTML=SBACK+'<h2>Zgłoszenia</h2><p class="btns" style="justify-content:flex-start"><button class="btn'+(subAll?'':' on')+'" data-subf="new">Nowe</button><button class="btn'+(subAll?' on':'')+'" data-subf="all">Wszystkie</button></p>'+(subAll?'<p class="cvmuted" style="margin:-4px 0 10px">Pokazane zgłoszenia z ostatnich 7 dni (i wszystkie czekające).</p>':'')+
      (r.data.length?r.data.map(function(x){return '<div class="sub"><div class="subh"><span class="modb" style="margin:0">'+(x.data&&x.data.bot&&(x.kind==="new"||x.kind==="edit")?"🤖 ":"")+esc(KIND[x.kind]||x.kind)+'</span> <b>'+esc(x.game)+'</b>'+(x.status!=="new"?' <span class="cvmuted">('+(x.status==="done"?"załatwione":"odrzucone")+')</span>':'')+'</div><div class="cvmuted">'+esc(x.user_name||"—")+' · '+esc(new Date(x.created_at).toLocaleString("pl-PL"))+'</div><div class="subd">'+(x.data&&(x.data.bot||x.data.uzup)&&(x.kind==="new"||x.kind==="edit")&&(x.data.uwagi||[]).length?'<div class="subu">'+x.data.uwagi.map(function(u){return '<div>⚠️ '+esc(u)+'</div>'}).join("")+'</div>':"")+subDetails(x)+(x.note?'<div><span class="cvmuted">opis:</span> '+esc(x.note)+'</div>':"")+'</div>'+(x.kind==="new"&&x.status==="new"?'<label style="display:block;margin-top:8px;font-size:13px;color:var(--muted)">Okładka (opcjonalnie, https://… lub img/nazwa.jpg) – dodajesz ją tylko Ty jako moderator<span class="siw"><img class="sip" id="sp_'+x.id+'" alt="" referrerpolicy="no-referrer"'+((x.data||{}).img?' src="'+esc(x.data.img)+'"':' hidden')+' onerror="this.hidden=true"><input type="text" id="si_'+x.id+'" maxlength="500" value="'+esc((x.data||{}).img||"")+'" style="width:100%;margin-top:4px" placeholder="np. https://cdn2.steamgriddb.com/…"></span><small style="display:block;margin-top:4px">Obrazek znajdziesz na <a href="https://www.steamgriddb.com/" target="_blank" rel="noopener">steamgriddb.com</a> (zakładka „Grids”, prawy przycisk myszy → „Kopiuj adres obrazu”).</small></label><p class="msg err" id="sim_'+x.id+'" style="margin:4px 0 0"></p>':"")+'<div class="acts">'+(x.status==="new"?'<button class="btn okb" type="button" data-subset="done" data-id="'+x.id+'">'+(x.kind==="bug"?"Załatwione":(x.kind==="new"?"Zatwierdź i dodaj na stronę":"Zatwierdź"))+'</button><button class="btn nob" type="button" data-subset="rejected" data-id="'+x.id+'">Odrzuć</button>':subDelHtml(x))+'</div></div>'}).join(""):'<p class="msg">Brak zgłoszeń.</p>');
@@ -4849,15 +4850,18 @@ function lnNadal(x){var o=LN.ok[x.u];if(!o)return null;var t=Date.parse(o)||0;re
 async function lnOk(u){if(!u)return "";var t=new Date().toISOString(),r=await sb.from("linki_ok").upsert({u:u,t:t});if(r.error)return plMsg(r.error.message);LN.ok[u]=t;lnZap();return ""}
 function lnSpy(g){var a=[{id:"main",author:g.author||"—",ver:g.ver,link:g.link||"",lnd:lndOn(g)}];spExtra(g).forEach(function(x){a.push({id:x.id,author:x.author||"—",ver:x.ver,link:x.link||"",lnd:!!(x.lnd&&x.lnd===x.link)})});return a.filter(function(x){return /^https?:\/\//i.test(x.link)})}
 function lnOzn(){var o=[];items.forEach(function(g){lnSpy(g).forEach(function(x){if(x.lnd)o.push({g:g,sp:x})})});return o}
-function lnN(){if(typeof LN==="undefined"||!items||!items.length)return 0;var n=lnOzn().length+(LN.z?LN.z.length:0);LN.n=n;return n}
+function lnN(){if(typeof LN==="undefined"||!items||!items.length)return 0;var n=lnOzn().length+lnGrp().length;LN.n=n;return n}
 function lnLicz(){if(typeof liczUstaw==="function")liczUstaw("lnk",lnN())}
 function lnHost(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}}
 function lnSpTxt(g,x){return esc(x.author)+(x.ver&&x.ver!=="—"?' · wersja '+esc(x.ver):'')}
 function lnKiedy(t){var d=new Date(t);if(isNaN(d))return "";var m=Math.round((Date.now()-d)/60000);return m<60?Math.max(1,m)+" min temu":m<1440?Math.round(m/60)+" h temu":d.toLocaleDateString("pl-PL")}
 function showLn(){enterView("ln","Niedziałające linki – GryPoPolsku.pl");renderLn();lnLaduj()}
+async function lnZgl(){if(!CM||!isMod())return false;try{var r=await sb.from("submissions").select("id,game,data,note,user_name,created_at").eq("kind","link").eq("status","new").order("created_at",{ascending:false}).limit(100);
+    if(r.error){LN.err=plMsg(r.error.message);return false}LN.err="";LN.z=(r.data||[]).map(function(x){return {id:x.id,game:x.game,d:x.data||{},note:x.note||"",kto:x.user_name||"",t:x.created_at}});return true}catch(e){return false}}
+// (21.12) kilka zgłoszeń tego samego linku = jeden wiersz („zgłoszono 3×”); przyciski działają na wszystkie naraz
+function lnGrp(){var m={},o=[];(LN.z||[]).forEach(function(x){var k=(x.d.key||x.game)+"|"+(x.d.sp||"main")+"|"+(x.d.currentLink||"");var g=m[k];if(!g){g=m[k]={x:x,ids:[],kto:[],nl:""};o.push(g)}g.ids.push(x.id);if(x.kto&&g.kto.indexOf(x.kto)<0)g.kto.push(x.kto);if(!g.nl&&x.d.newLink)g.nl=x.d.newLink});return o}
 async function lnLaduj(){if(!CM)return;
-  var zq=(async function(){if(!isMod())return;var r=await sb.from("submissions").select("id,game,data,note,user_name,created_at").eq("kind","link").eq("status","new").order("created_at",{ascending:false}).limit(100);
-    if(r.error){LN.err=plMsg(r.error.message);return}LN.err="";LN.z=(r.data||[]).map(function(x){return {id:x.id,game:x.game,d:x.data||{},note:x.note||"",kto:x.user_name||"",t:x.created_at}})})();
+  var zq=lnZgl();
   // (17.12) + linki-pc.json: niedziałające linki z mini PC (poz „nie” = pewne, „pod” = podejrzenie); ten sam link z PC i chmury – jeden wiersz (PC pierwszy)
   var SKR="https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/";
   var sq=(async function(){try{var rs=await Promise.all([fetch(SKR+"skan-wyniki.json",{cache:"no-cache"}),fetch(SKR+"linki-pc.json",{cache:"no-cache"}).catch(function(){return null}),fetch("https://statystyki.grypopolsku.pl/linki-nexus.json",{cache:"no-cache"}).catch(function(){return null})]),r=rs[0];if(!r.ok)throw 0;var j=await r.json(),p=j.pliki||{},o=[],ch=[],by={};
@@ -4875,12 +4879,12 @@ function renderLn(){var v=$("lnview");if(!v)return;var mj=modJa();
   var z=LN.z,zh;
   if(!z)zh='<p class="msg"><span class="spn"></span>Wczytywanie zgłoszeń…</p>';
   else if(!z.length)zh='<p class="msg">Brak nowych zgłoszeń. 👍</p>';
-  else zh=z.map(function(x){var g=gameByKey(x.d.key),sp=g?lnSpy(g).filter(function(s){return s.id===(x.d.sp||"main")})[0]:null,cur=x.d.currentLink||(sp&&sp.link)||"",nl=x.d.newLink||"",stary=sp&&cur&&sp.link!==cur;
+  else zh=lnGrp().map(function(G){var x=G.x,ids=G.ids.join(","),g=gameByKey(x.d.key),sp=g?lnSpy(g).filter(function(s){return s.id===(x.d.sp||"main")})[0]:null,cur=x.d.currentLink||(sp&&sp.link)||"",nl=G.nl,stary=sp&&cur&&sp.link!==cur;
     return lnRow('<div class="lnt"><a class="lng" href="/gra/'+esc(x.d.key||"")+'/" target="_blank" rel="noopener">'+esc(g?g.game:x.game)+'</a>'+(g&&sp&&lnSpy(g).length>1?'<span class="lns">spolszczenie: '+lnSpTxt(g,sp)+'</span>':'')+'</div>'+
       '<div class="lnd">Link: '+(cur?'<a href="'+esc(safe(cur))+'" target="_blank" rel="noopener">'+esc(lnHost(cur))+' ↗</a>':'—')+(stary?' <span class="lnw">(już zmieniony)</span>':'')+(sp&&sp.lnd?' <span class="lnw">· już oznaczony</span>':'')+'</div>'+
       (nl?'<div class="lnd">Nowy link od zgłaszającego: <a href="'+esc(safe(nl))+'" target="_blank" rel="noopener">'+esc(nl)+'</a></div>':'')+
-      '<div class="lnm">'+esc(x.kto||"ktoś")+' · '+esc(lnKiedy(x.t))+(x.note&&!/zgłoszone ze strony gry/.test(x.note)?' · „'+esc(x.note.slice(0,200))+'”':'')+'</div>'+
-      '<div class="lnb">'+(nl?'<button class="mini on" type="button" data-lnz="nowy" data-id="'+x.id+'">✔ Wstaw nowy link</button>':'')+(g&&sp&&!sp.lnd&&!stary?'<button class="mini" type="button" data-lnz="ozn" data-id="'+x.id+'">🔗 Oznacz: nie działa</button>':'')+'<button class="mini" type="button" data-lnz="ok" data-id="'+x.id+'">'+(stary||(sp&&sp.lnd)?'Gotowe – usuń zgłoszenie':'Link działa – odrzuć')+'</button><span class="lnmsg" id="lnm_'+x.id+'"></span></div>')}).join("");
+      '<div class="lnm">'+(G.ids.length>1?'<b>zgłoszono '+G.ids.length+'×</b> · ':'')+esc(G.kto.join(", ")||"ktoś")+' · '+esc(lnKiedy(x.t))+(x.note&&!/zgłoszone ze strony gry/.test(x.note)?' · „'+esc(x.note.slice(0,200))+'”':'')+'</div>'+
+      '<div class="lnb">'+(nl?'<button class="mini on" type="button" data-lnz="nowy" data-id="'+x.id+'" data-ids="'+ids+'">✔ Wstaw nowy link</button>':'')+(g&&sp&&!sp.lnd&&!stary?'<button class="mini" type="button" data-lnz="ozn" data-id="'+x.id+'" data-ids="'+ids+'">🔗 Oznacz: nie działa</button>':'')+'<button class="mini" type="button" data-lnz="ok" data-id="'+x.id+'" data-ids="'+ids+'">'+(stary||(sp&&sp.lnd)?'Gotowe – usuń zgłoszenie':'Link działa – odrzuć')+'</button><span class="lnmsg" id="lnm_'+x.id+'"></span></div>')}).join("");
   // (2) oznaczone
   var oz=items.length?lnOzn():null,oh;
   if(!oz)oh='<p class="msg"><span class="spn"></span>Wczytywanie katalogu…</p>';
@@ -4898,7 +4902,7 @@ function renderLn(){var v=$("lnview");if(!v)return;var mj=modJa();
     'Etykiety: <b>nie działa</b> = strony lub pliku już nie ma (404, plik usunięty); <b>podejrzenie</b> = inny błąd, np. „strona bez linku do pliku” (często przycisk za captchą albo w skrypcie – link zwykle działa). „HTTP 403” zwykle oznacza tylko, że strona blokuje automaty.</div>'+sk.map(function(o){var k=keyOf(o.g),id=k+"|"+o.sp.id;return lnRow('<div class="lnt"><a class="lng" href="/gra/'+esc(k)+'/" target="_blank" rel="noopener">'+esc(o.g.game)+'</a><span class="lns">'+esc(o.g.platform||"")+(lnSpy(o.g).length>1?' · spolszczenie: '+lnSpTxt(o.g,o.sp):' · '+esc(o.sp.author))+'</span></div>'+
       '<div class="lnd"><a href="'+esc(safe(o.sp.link))+'" target="_blank" rel="noopener">'+esc(lnHost(o.sp.link))+' ↗</a> · <span class="lnw">'+(o.nadal?'<b>nadal nie działa</b> (odrzucone '+esc(new Date(LN.ok[o.sp.link]).toLocaleDateString("pl-PL"))+') · ':'')+(o.z!=="ch"?(o.poz==="nie"?'nie działa':'podejrzenie')+' · ':'')+esc(o.b)+'</span> · '+(o.z==="pc"?'mini PC':o.z==="nx"?'Nexus (VPS)':'chmura')+(o.t?', '+esc(new Date(o.t).toLocaleDateString("pl-PL")):'')+'</div>'+
       '<div class="lnb"><button class="mini" type="button" data-lno="'+esc(id)+'">🔗 Nie działa</button><button class="mini" type="button" data-lnok="'+esc(id)+'" title="Fałszywy alarm – skaner (mini PC) nie zgłosi go ponownie i spróbuje pobrać jeszcze raz. Jeśli po 14 dniach dalej nie działa, wróci tutaj.">✓ Działa – odrzuć</button><span class="lnmsg" data-lnmsg="'+esc(id)+'"></span></div>')}).join("");
-  var nz=z?z.length:0,no=oz?oz.length:0,ns=sk?sk.length:0;
+  var nz=z?lnGrp().length:0,no=oz?oz.length:0,ns=sk?sk.length:0;
   var h=VBACK+hd+(LN.err?'<p class="msg err">Nie udało się wczytać zgłoszeń: '+esc(LN.err)+'</p>':'')+
     '<div class="lnsec"><h3>Zgłoszone przez odwiedzających'+(z?' <span class="lnc">'+nz+'</span>':'')+'</h3>'+zh+'</div>'+
     '<div class="lnsec"><h3>Oznaczone jako niedziałające'+(oz?' <span class="lnc">'+no+'</span>':'')+'</h3>'+oh+'</div>'+
@@ -4919,15 +4923,19 @@ document.addEventListener("click",async function(e){var t=e.target;if(!t||!t.clo
     var co=t.hasAttribute("data-lnn")?"link":t.hasAttribute("data-lnu")?"off":"on",url="";
     if(co==="link"){var inp=document.querySelector('[data-lnin="'+idA.replace(/"/g,'\\"')+'"]');url=inp?inp.value.trim():"";if(!/^https?:\/\/\S+$/i.test(url))return bad("Wpisz nowy link (https://…).")}
     busy(t,"Zapisuję…");var er=await lnZapisz(g,pp[1],co,url);if(!er&&co==="off"){var so=lnSpy(g).filter(function(y){return y.id===pp[1]})[0];if(so)await lnOk(so.link)}busy(t,0);if(er)return bad("Nie udało się: "+er);await lnPo();return}
-  var zb=t.closest("[data-lnz]");if(!zb)return;var id=+zb.getAttribute("data-id"),x=(LN.z||[]).filter(function(y){return y.id===id})[0];if(!x)return;var m2=$("lnm_"+id),bad2=function(s2){if(m2){m2.textContent=s2;m2.className="lnmsg err"}};
+  var zb=t.closest("[data-lnz]");if(!zb)return;var id=+zb.getAttribute("data-id"),ids=(zb.getAttribute("data-ids")||String(id)).split(",").map(Number),x=(LN.z||[]).filter(function(y){return y.id===id})[0];if(!x)return;var m2=$("lnm_"+id),bad2=function(s2){if(m2){m2.textContent=s2;m2.className="lnmsg err"}};
   var co2=zb.getAttribute("data-lnz"),upd={status:co2==="ok"?"rejected":"done"};
   busy(zb,"Zapisuję…");
   if(co2==="ozn"){var g2=gameByKey(x.d.key);if(!g2){busy(zb,0);return bad2("Nie ma już tej gry w katalogu.")}var er2=await lnZapisz(g2,x.d.sp||"main","on","");if(er2){busy(zb,0);return bad2("Nie udało się: "+er2)}
-    if(x.d.newLink){var nd=Object.assign({},x.d);nd.newLink="";upd.data=nd}}   // samo oznaczenie – automat nie wstawi linku od zgłaszającego
+    if(x.d.newLink){var nd=Object.assign({},x.d);nd.newLink="";upd.data=nd}}
+  if(co2==="nowy"&&!x.d.newLink){var gx=(LN.z||[]).filter(function(y){return ids.indexOf(y.id)>=0&&y.d.newLink})[0];if(gx){id=gx.id;x=gx}}   // nowy link od zgłaszającego może być w innym zgłoszeniu z grupy   // samo oznaczenie – automat nie wstawi linku od zgłaszającego
   if(co2==="ok"){var go=gameByKey(x.d.key),so2=go?lnSpy(go).filter(function(y){return y.id===(x.d.sp||"main")})[0]:null;if(so2&&!so2.lnd&&(!x.d.currentLink||x.d.currentLink===so2.link))await lnOk(so2.link)}
-  var ur=await sb.from("submissions").update(upd).eq("id",id).select("id");busy(zb,0);
+  // „Wstaw nowy link” = zatwierdzone jedno zgłoszenie z linkiem (automat go wstawia), pozostałe z grupy – zamknięte bez zmian
+  var ur=await sb.from("submissions").update(upd).eq("id",id).select("id");
+  var reszta=ids.filter(function(y){return y!==id});if(!ur.error&&reszta.length){var u2={status:"rejected"};await sb.from("submissions").update(u2).in("id",reszta)}
+  busy(zb,0);
   if(ur.error||!ur.data||!ur.data.length)return bad2("Nie udało się zapisać zgłoszenia"+(ur.error?": "+plMsg(ur.error.message):"")+".");
-  LN.z=(LN.z||[]).filter(function(y){return y.id!==id});lnZap();loadSubCount();await lnPo()});
+  LN.z=(LN.z||[]).filter(function(y){return ids.indexOf(y.id)<0});lnZap();loadSubCount();await lnPo()});
 function setViewUI(){modBar();document.documentElement.classList.remove("prevw");document.documentElement.classList.toggle("inview",!!(onVote||onAdd||onSubs||onMods||onNews||onSteam||onNw||onFav||onKonto||onOc||onProf||onRank||onPul||onNz||onDst||onLn));$("pulview").style.display=onPul?"":"none";$("lnview").style.display=onLn?"":"none";$("dstview").style.display=onDst?"":"none";$("nzview").style.display=onNz?"":"none";$("ocview").style.display=onOc?"":"none";$("rankview").style.display=onRank?"":"none";$("profview").style.display=onProf?"":"none";$("kontoview").style.display=onKonto?"":"none";$("nwview").style.display=onNw?"":"none";$("favview").style.display=onFav?"":"none";$("steamview").style.display=onSteam?"":"none";var sb2=$("steambtn");if(sb2)sb2.classList.toggle("on",onSteam);$("voteview").style.display=onVote?"":"none";$("addview").style.display=onAdd?"":"none";$("subview").style.display=onSubs?"":"none";$("modsview").style.display=onMods?"":"none";$("newsview").style.display=onNews?"":"none";$("navVote").classList.toggle("on",onVote);$("openForm").classList.toggle("on",onAdd);$("navKat").classList.toggle("navkat",!(onVote||onAdd));$("navVote").classList.toggle("navkat",!!onVote);$("openForm").classList.toggle("navkat",!!onAdd);if(typeof sideUI==="function"){sideUI();setTimeout(sideUI,600);setTimeout(sideUI,2500)}}
 function enterView(name,title){
   var was=curViewName();

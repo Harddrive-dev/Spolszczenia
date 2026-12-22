@@ -30232,6 +30232,22 @@
     ]
   },
   {
+    "game": "Elden Ring Nightreign",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7",
+    "author": "Pr0rokLive",
+    "link": "https://www.nexusmods.com/eldenringnightreign/mods/701",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/elden-ring-nightreign-7f4cd8ce.webp",
+    "opis": "Elden Ring Nightreign to gra akcji RPG studia FromSoftware z 2025 roku, będąca roguelikową odsłoną uniwersum Elden Ring. Gracze kierują Mrocznikami, którzy w krainie Pogroblina polują na Władców Nocy. Rozgrywkę można przejść w trybie kooperacji dla trzech graczy, a każdy z ośmiu bohaterów ma własne umiejętności.",
+    "steam": 2622380,
+    "upd": "2026-12-21"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30298,19 +30314,19 @@
     }
   },
   {
-    "game": "Elden Ring Nightreign",
+    "game": "Alien Shooter 2: Reloaded",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
-    "author": "Pr0rokLive",
-    "link": "https://www.nexusmods.com/eldenringnightreign/mods/701",
-    "genre": "RPG",
+    "ver": "—",
+    "author": "Pentagram",
+    "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=930086364&utm_source=chatgpt.com",
+    "genre": "Akcja",
     "dodano": "2026-12-21",
-    "img": "https://cdn.grypopolsku.pl/okladki/elden-ring-nightreign-7f4cd8ce.webp",
-    "opis": "Elden Ring Nightreign to gra akcji RPG studia FromSoftware z 2025 roku, będąca roguelikową odsłoną uniwersum Elden Ring. Gracze kierują Mrocznikami, którzy w krainie Pogroblina polują na Władców Nocy. Rozgrywkę można przejść w trybie kooperacji dla trzech graczy, a każdy z ośmiu bohaterów ma własne umiejętności.",
-    "steam": 2622380,
+    "img": "https://cdn.grypopolsku.pl/okladki/alien-shooter-2-reloaded-2fe2f536.webp",
+    "opis": "Alien Shooter 2: Reloaded to dynamiczna strzelanka akcji w rzucie izometrycznym z elementami RPG, stworzona przez studio Sigma Team. Jest to zmodyfikowana i ulepszona wersja oryginalnego Alien Shooter 2, wydana na PC w 2009 roku (dostępna również w wersji na urządzenia z systemem Android).",
+    "steam": 33120,
     "upd": "2026-12-21"
   }
 ]

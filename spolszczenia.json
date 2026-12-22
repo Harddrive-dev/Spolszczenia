@@ -19946,13 +19946,13 @@
     "upd": "2026-12-14",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-21"
+      "dzien": "2026-12-22"
     },
     "spolszczenia": [
       {
         "id": "system-shock-2-25th-anniversary-remaster--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Steam_Instalator.zip",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Steam_Instalator-2.zip",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -19967,7 +19967,7 @@
       {
         "id": "system-shock-2-25th-anniversary-remaster--na100procent-2",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_GOG_Instalator.zip",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_GOG_Instalator-2.zip",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -19980,7 +19980,7 @@
       {
         "id": "system-shock-2-25th-anniversary-remaster--na100procent-3",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Epic_Instalator.zip",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Epic_Instalator-2.zip",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -30359,5 +30359,22 @@
       "kto": "Na100procent",
       "dzien": "2026-12-21"
     }
+  },
+  {
+    "game": "Silent Hill",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": ".niux",
+    "link": "https://bazarowespolszczenia.pl/gra/silent_hill",
+    "genre": "Horror",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/silent-hill-pc-de17e22e.webp",
+    "opis": "Silent Hill to kultowa japońska seria gier z gatunku survival horror, stworzona przez studio Team Silent i wydawana przez firmę Konami od 1999 roku. Zamiast polegać na tanich chwytach i jump scare'ach, marka zyskała światową sławę dzięki ciężkiemu, klaustrofobicznemu klimatowi oraz horrorowi psychologicznemu.",
+    "upd": "2026-12-22",
+    "id": "silent-hill-pc",
+    "osobna": true
   }
 ]

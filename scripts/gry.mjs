@@ -180,8 +180,8 @@ if(!process.env.GRY_BEZ_SKANU){try{const r=await fetch("https://raw.githubuserco
 let TWN={};
 // (15.12) „📦 Temat projektu” – wpis rodzaju „projekt” prowadzony przez DEV-a; przycisk pod listą spolszczeń (TWP)
 let TWP={};
-try{const A="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";const r=await fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy?select=id,gra,rodzaj,author&gra=not.is.null&limit=10000",{headers:{apikey:A,Authorization:"Bearer "+A},signal:AbortSignal.timeout(15000)});
- if(r.ok)for(const x of await r.json())if(x&&x.gra){TWN[x.gra]=(TWN[x.gra]||0)+1;if(x.rodzaj==="projekt")TWP[x.gra]={id:x.id,a:x.author||""}}}catch(e){}
+try{const A="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";const tq=pj=>fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy?select=id,gra,rodzaj,author"+pj+"&gra=not.is.null&limit=10000",{headers:{apikey:A,Authorization:"Bearer "+A},signal:AbortSignal.timeout(15000)});let r=await tq(",pj");if(!r.ok)r=await tq("");
+ if(r.ok)for(const x of await r.json())if(x&&x.gra){TWN[x.gra]=(TWN[x.gra]||0)+1;if(x.rodzaj==="projekt"&&!x.pj)TWP[x.gra]={id:x.id,a:x.author||""}}}catch(e){}
 const pjBtn=s=>{const p=TWP[s];if(!p)return "";return '<a class="pjbt" href="/tawerna/?w='+p.id+'" title="Nowe wersje, znane błędy, pytania"><b>📦 Temat projektu w Tawernie</b><span>· prowadzi '+esc(p.a||"twórca")+'</span><span class="go">›</span></a>'}; // (17.12, właściciel) zgrabna pigułka zamiast szerokiej ramki
 const twBtn=s=>{const n=TWN[s]||0,w=n===1?"wpis":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"wpisy":"wpisów";
   // (2.12) rozmowy są teraz na stronie gry (sekcja „Rozmowy o grze” = wpisy z Tawerny) – przycisk przewija do niej

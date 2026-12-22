@@ -20,8 +20,15 @@ def wpis(i,**k):
      "created_at":"2026-12-16T17:00:00Z","ostatnia_akt":"2026-12-16T17:00:00Z","odpowiedzi":0,"glosy":1};w.update(k);return w
 ONE={"/tawerna/?w=57":wpis(57,rodzaj="projekt",gra=GTA,author="Na100procent",rola="dev",przypiety=True,tytul="GTA 1 Definitive Retro Edition PL – instalacja"),
      "/tawerna/?w=35":wpis(35)}
+# (22.12) projekty twórców: lista (RPC tawerna_projekty) i karta projektu spoza katalogu
+def pjw(i,n,a,**p):
+  return {"id":i,"user_id":"u%d"%i,"author":a,"rola":None,"ranga":None,"gra":None,"tytul":n+" PL – projekt spolszczenia","odpowiedzi":12,"bledy":3,"created_at":"2026-12-10T10:00:00Z","kiedy":"2026-12-%02dT10:00:00Z"%(i%20+1),
+    "pj":dict({"etap":"trakcie","proc":60,"wer":"","link":"","nazwa":n,"plat":"PC","co":["napisy","dubbing","grafiki"],"zm":"2026-12-10T10:00:00Z"},**p)}
+PJL=[pjw(201,"Bardzo długa nazwa gry spoza katalogu: Definitive Edition Remastered","BardzoDlugiNickGracza123",plat="Game Boy Advance"),pjw(202,"Nocna Zmiana","PixelMaciek",etap="testy",wer="0.8.1 beta",link="https://mega.nz/a"),
+  pjw(203,"Port Widmo","Zosia",etap="gotowe",proc=100,wer="1.1",link="https://drive.google.com/a")]+[pjw(210+i,"Projekt %d"%i,"Gracz%d"%i,proc=i*9) for i in range(8)]
+ONE["/tawerna/?w=202"]=wpis(202,rodzaj="projekt",gra=None,tytul=PJL[1]["tytul"],pj=PJL[1]["pj"])
 PAGES=arg or ["/","/#/profil","/#/ulubione","/#/steam","/#/pulpit","/#/zgloszenia","/#/ranking","/#/glosowanie","/#/konto","/#/nowosci","/#/panel","/#/dodaj",
-  "/#/oceny","/#/ostatnie-komentarze","/#/profil/harddrive","/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?w=35","/aktualnosci/",
+  "/#/oceny","/#/ostatnie-komentarze","/#/profil/harddrive","/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?w=35","/tawerna/?projekty=w-trakcie","/tawerna/?projekty=ukonczone","/tawerna/?w=202","/aktualnosci/",
   "/aktualnosci/back-4-blood-2-wycieklo-przez-steamdb-tuz-przed-the-game-awards/","/gra/007-first-light/","/platforma/psp/","/okazje/"]
 FROM={"tawerna_obserwuj":[{"gra":"call-of-duty-2-big-red-one"},{"gra":"silver-pines"}],"tawerna_dzialy":[{"slug":"darmowe-gry","nazwa":"Darmowe gry","ikona":"🎁","kolejnosc":1},
   {"slug":"sprzet","nazwa":"Sprzęt i ustawienia","ikona":"🖥️","kolejnosc":2},{"slug":"luzne-rozmowy","nazwa":"Luźne rozmowy","ikona":"💬","kolejnosc":3}]}
@@ -41,7 +48,7 @@ POP=json.dumps({"t":int(time.time()*1000),"d1":[],"d7":[{"gra":"007-first-light"
 def init(path):
   return ("window.__OPOZ=window.__OPOZ_SET||0;localStorage.setItem('steam.tip','1');localStorage.setItem('sb-qbozpokxgtspwdxvbevv-auth-token','{}');"
     "if(!localStorage.getItem('ja.c'))localStorage.setItem('ja.c',JSON.stringify({id:'u1',r:'admin'}));"
-    "window.__FROM="+json.dumps(FROM)+";window.__ONE="+json.dumps({"tawerna_wpisy":ONE[path]} if path in ONE else {})+";"+CLSJS+PKTJS)
+    "window.__FROM="+json.dumps(FROM)+";window.__ONE="+json.dumps({"tawerna_wpisy":ONE[path]} if path in ONE else {})+";window.__RPCD={tawerna_projekty:"+json.dumps(PJL)+"};"+CLSJS+PKTJS)
 async def main():
   zle=[];wyn=[]
   async with async_playwright() as p:

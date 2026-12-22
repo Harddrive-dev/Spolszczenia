@@ -25,7 +25,8 @@ if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWE
 else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
-  wpisy=await get("tawerna_wpisy?select=id,user_id,author,avatar_url,rola,ranga,rodzaj,gra,tytul,bez_tytulu,tresc,yt,zdjecia,przypiety,przypiety_wszedzie,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at,trafne&order=created_at.desc&limit=5000")||[];
+  const wq=pj=>get("tawerna_wpisy?select=id,user_id,author,avatar_url,rola,ranga,rodzaj,gra,tytul,bez_tytulu,tresc,yt,zdjecia,przypiety,przypiety_wszedzie,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at,trafne"+pj+"&order=created_at.desc&limit=5000");
+  wpisy=await wq(",pj")||await wq("")||[];   // (22.12) pj = dane projektu twórcy; brak kolumny w bazie nie może wyczyścić stron wpisów
   odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,glosy,created_at,typ,stan&order=created_at.asc&limit=20000")||[]):[];
   dzialy=await get("tawerna_dzialy?select=slug,nazwa,ikona,opis,kolejnosc&ukryty=eq.false&order=kolejnosc.asc,nazwa.asc").catch(e=>{console.log("Tawerna: działy niedostępne ("+e.message.slice(0,80)+")");return null})||[];
 }
@@ -82,7 +83,23 @@ function pjCardS(w,od){const k=w.gra,g=GRY[k]||{},ver=g.ver||"",upd=g.upd&&!isNa
       '<button type="button" class="pjp bug" data-pjf="otw">🐞 Otwarte błędy: '+o+'</button><button type="button" class="pjp ok" data-pjf="nap">✅ Naprawione: '+n+'</button></div>'+
     '<div class="pjb"><a class="pob" href="'+u+'">⬇ Pobierz'+(ver?" "+esc(ver):"")+'</a>'+obsS(k,"Obserwuj grę")+'<a class="twsmall pjall" href="/tawerna/gra/'+encodeURIComponent(k)+'/" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a></div></div>'+
     (g.zm&&g.zmV&&g.zmV===ver?'<details class="pjzm"><summary>📝 Co nowego w wersji '+esc(ver)+'</summary><p>'+esc(g.zm).replace(/\n/g,"<br>")+'</p></details>':'')+'</section>'}
-function headS(w,od){const k=w.gra;if(!k)return "";
+// (22.12) karta projektu twórcy (dane z w.pj, nie z katalogu) – ten sam układ co pjCardT() w tawerna.js
+const PJE={trakcie:"W trakcie",testy:"Testy",gotowe:"Gotowe"},PJCO={napisy:"Napisy",dubbing:"Dubbing",grafiki:"Grafiki"};
+const mies=m=>m===1?"miesiąca":"miesięcy";
+function pjCardP(w,od){const p=w.pj,k=w.gra,g=k&&GRY[k]||null,n=g?g.n:p.nazwa||w.tytul,u=k?"/gra/"+encodeURIComponent(k)+"/":"",h=hue(n),proc=Math.max(0,Math.min(100,+p.proc||0));
+  let host="";try{const x=new URL(p.link);if(x.protocol==="https:")host=x.hostname.replace(/^www\./,"")}catch(e){}
+  const pob=host&&p.etap!=="trakcie";let o=0,na=0;for(const x of od)if(x.typ==="blad"){if(x.stan==="otwarty")o++;else na++}
+  const ost=Math.max(...od.filter(x=>x.typ==="wydanie"||x.typ==="nowosc").map(x=>+new Date(x.created_at)),+new Date(p.zm)||0,+new Date(w.created_at)||0),dni=(Date.now()-ost)/864e5,m=Math.floor(dni/30.4);
+  const stoi=p.etap!=="gotowe"&&dni>=90?"Bez zmian od "+(m<12?m+" "+mies(m):"ponad roku"):"";
+  return '<section class="pjc">'+(g&&g.img?'<a class="pjim" href="'+u+'"><img src="'+esc(imgU(g.img))+'" alt=""></a>':'<span class="pjim"><span class="pjkf duzy" style="background:linear-gradient(135deg,hsl('+h+',45%,20%),hsl('+((h+35)%360)+',50%,38%) 60%,hsl('+((h+75)%360)+',60%,58%))" aria-hidden="true">'+esc(n)+'</span></span>')+'<div class="pjci">'+
+    '<div class="pjh">📦 Temat projektu <span class="n"><i class="pjdot">·</i> prowadzi <b>'+esc(w.author||"twórca")+'</b><span class="pjtw">TWÓRCA</span></span></div>'+
+    '<h2>'+(u?'<a href="'+u+'">'+esc(n)+'</a>':esc(n))+'</h2>'+
+    '<div class="pjr">'+(p.etap!=="trakcie"&&p.wer?'<span class="pjp">Wersja <b>'+esc(p.wer)+'</b></span>':'')+(PJE[p.etap]&&p.etap!=="trakcie"?'<span class="pjet '+p.etap+'">'+PJE[p.etap]+'</span>':'')+'<span class="pjp">'+esc(p.plat||"PC")+'</span><span class="pjp">'+(Array.isArray(p.co)?p.co:[]).map(x=>PJCO[x]||"").filter(Boolean).join(", ")+'</span>'+
+      '<button type="button" class="pjp bug" data-pjf="otw">🐞 Otwarte błędy: '+o+'</button>'+(na?'<button type="button" class="pjp ok" data-pjf="nap">✅ Naprawione: '+na+'</button>':'')+(stoi?'<span class="pjp pjst">'+stoi+'</span>':'')+'</div>'+
+    (p.etap==="trakcie"?'<div class="pjpt"><div><span>Postęp tłumaczenia</span><b>'+proc+'%</b></div><i class="pjbar"><i style="width:'+proc+'%"></i></i></div>':'')+
+    '<div class="pjb">'+(pob?'<a class="pob" href="'+esc(p.link)+'" target="_blank" rel="nofollow ugc noopener noreferrer">⬇ Pobierz'+(p.wer?" "+esc(p.wer):"")+' ↗</a>':'')+obsS("p:"+w.id,"Obserwuj projekt")+(k?'<a class="twsmall pjall" href="/tawerna/gra/'+encodeURIComponent(k)+'/" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a>':'')+'</div>'+
+    (pob?'<p class="pjwn">⚠️ Link zewnętrzny ('+esc(host)+'). Plik niesprawdzony przez GryPoPolsku.</p>':'')+'</div></section>'}
+function headS(w,od){const k=w.gra;if(w.rodzaj==="projekt"&&w.pj)return pjCardP(w,od);if(!k)return "";
   const m=/^news:(.+)$/.exec(k);
   if(m){const a=ARTN0[m[1]]||{},d=a.d&&!isNaN(new Date(a.d))?new Date(a.d).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long",year:"numeric"}):"";
     return '<div class="twgame twgh twnh twhg">'+(a.i?'<img src="'+esc(imgU(a.i))+'" alt="">':'<span class="twini">📰</span>')+'<div class="twgt"><span class="d">Wpis o artykule · 📰 Aktualności'+(d?' · '+esc(d):'')+'</span><h2>'+esc(a.t||"Artykuł "+m[1].replace(/-/g," "))+'</h2>'+(a.c?'<span class="d">'+esc(a.c)+'</span>':'')+'</div>'+

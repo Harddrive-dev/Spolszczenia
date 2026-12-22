@@ -19,7 +19,7 @@ PORT=int(opt("--port","8770")); SZER=[int(x) for x in opt("--szer","360,412").sp
 GTA="gta-1-definitive-retro-edition-gta-1-london-69-london-61"
 PAGES=arg or ["/","/#/profil","/#/ulubione","/#/steam","/#/pulpit","/#/zgloszenia","/#/ranking","/#/glosowanie","/#/konto","/#/nowosci","/#/panel","/#/dodaj",
   "/#/oceny","/#/ostatnie-komentarze","/#/profil/harddrive","/#/profil/harddrive/komentarze","/#/profil/wiadomosci","/#/profil/powiadomienia","/#/moderatorzy","/#/linki","/#/statystyki",
-  "/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/aktualnosci/","/aktualnosci/back-4-blood-2-wycieklo-przez-steamdb-tuz-przed-the-game-awards/",
+  "/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?projekty=w-trakcie","/tawerna/?projekty=ukonczone","/tawerna/?w=202","/aktualnosci/","/aktualnosci/back-4-blood-2-wycieklo-przez-steamdb-tuz-przed-the-game-awards/",
   "/gra/","/gra/grand-theft-auto1-definitive-retro-edition-gta-1-london-69-london-61/","/gra/007-first-light/","/platforma/psp/","/okazje/"]
 # dane z atrapy: oceny i ranking z długimi nazwami gier i autorów (najgorszy przypadek na wąskim ekranie)
 RPCD=("window.__RPCD={oceny_ostatnie:function(){try{var L=(typeof items!=='undefined'?items:[]).filter(function(g){return /Na100|VetSp/.test(g.author||'')}).slice(0,6);"
@@ -30,11 +30,18 @@ def wpis(i,**k):
   w={"id":i,"rodzaj":"pytanie","gra":"call-of-duty-3","tytul":"Wpis testowy %d z dość długim tytułem, żeby sprawdzić łamanie"%i,"tresc":"Treść wpisu testowego.\n\nDruga linijka z linkiem https://www.przyklad-bardzo-dlugi-adres.pl/sciezka/do/strony/ktora/sie/nie/miesci",
      "author":"Tester","user_id":"u2","rola":None,"created_at":"2026-12-16T17:00:00Z","ostatnia_akt":"2026-12-16T17:00:00Z","odpowiedzi":0,"glosy":1};w.update(k);return w
 ONE={"/tawerna/?w=57":wpis(57,rodzaj="projekt",gra=GTA,author="Na100procent",rola="dev",przypiety=True,tytul="GTA 1 Definitive Retro Edition PL – instalacja")}
+# (22.12) projekty twórców: lista (RPC tawerna_projekty) i karta projektu spoza katalogu
+def pjw(i,n,a,**p):
+  return {"id":i,"user_id":"u%d"%i,"author":a,"rola":None,"ranga":None,"gra":None,"tytul":n+" PL – projekt spolszczenia","odpowiedzi":12,"bledy":3,"created_at":"2026-12-10T10:00:00Z","kiedy":"2026-12-%02dT10:00:00Z"%(i%20+1),
+    "pj":dict({"etap":"trakcie","proc":60,"wer":"","link":"","nazwa":n,"plat":"PC","co":["napisy","dubbing","grafiki"],"zm":"2026-12-10T10:00:00Z"},**p)}
+PJL=[pjw(201,"Bardzo długa nazwa gry spoza katalogu: Definitive Edition Remastered","BardzoDlugiNickGracza123",plat="Game Boy Advance"),pjw(202,"Nocna Zmiana","PixelMaciek",etap="testy",wer="0.8.1 beta",link="https://mega.nz/a"),
+  pjw(203,"Port Widmo","Zosia",etap="gotowe",proc=100,wer="1.1",link="https://drive.google.com/a")]+[pjw(210+i,"Projekt %d"%i,"Gracz%d"%i,proc=i*9) for i in range(8)]
+ONE["/tawerna/?w=202"]=dict(PJL[1],rodzaj="projekt",tresc="Opis projektu testowego.",glosy=1,ostatnia_akt="2026-12-16T17:00:00Z")
 POP=json.dumps({"t":int(time.time()*1000),"d1":[],"d7":[{"gra":"007-first-light","n":"Gra z bardzo długą nazwą numer %d"%i,"pob":10-i,"wej":5,"wynik":40-i,"img":"","pl":"PC"} for i in range(10)]})
 def init(path):
   return ("window.__OPOZ=0;localStorage.setItem('steam.tip','1');localStorage.setItem('sb-qbozpokxgtspwdxvbevv-auth-token','{}');"
     "if(!localStorage.getItem('ja.c'))localStorage.setItem('ja.c',JSON.stringify({id:'u1',r:'admin'}));"
-    "window.__FROM="+json.dumps(FROM)+";window.__ONE="+json.dumps(dict({"profiles":{"nick":"Harddrive","nick_changed_at":None,"nick_prompted":True}},**({"tawerna_wpisy":ONE[path]} if path in ONE else {})))+";"+RPCD)
+    "window.__FROM="+json.dumps(FROM)+";window.__ONE="+json.dumps(dict({"profiles":{"nick":"Harddrive","nick_changed_at":None,"nick_prompted":True}},**({"tawerna_wpisy":ONE[path]} if path in ONE else {})))+";"+RPCD+"window.__RPCD.tawerna_projekty="+json.dumps(PJL)+";")
 # sprawdzenie w przeglądarce
 CHECK=r"""()=>{
 const W=innerWidth,out={szer:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),W:W,wystaje:[],wylewa:[],nachodzi:[]};

@@ -637,7 +637,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
       '<p class="twerr" id="twe" hidden></p>'+
     '</div></div>'+
     '<div class="twtool">'+
-      '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')+
+      '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+camBtn()+
       '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
       '<button type="button" class="twic'+(yt?' on':'')+'" data-act="yt" title="Film YouTube" aria-label="Dodaj film YouTube">'+CI.yt+'</button>'+
       '<button type="button" class="twic'+(S.graSel?' on':'')+'" data-act="cgra" title="Gra" aria-label="Wybierz grę">'+CI.gra+'</button>'+
@@ -686,6 +686,7 @@ function sim(){var t=$("twt"),box=$("twsim");if(!t||!box||!sb)return;var w=slug(
   if(S.graSel)q=q.eq("gra",S.graSel);
   q.then(function(r){if(!r.data||!r.data.length){box.innerHTML="";return}
     box.innerHTML='<div class="twsim"><b>Czy chodzi Ci o któryś z tych wpisów?</b>'+r.data.map(function(x){return '<a href="'+wUrl(x)+'" target="_blank">'+esc(x.tytul)+' <span class="d">· '+odpN(x.odpowiedzi)+(x.rozwiazanie_id?' · ✓ rozwiązane':'')+'</span></a>'}).join("")+'</div>'},function(){})}
+function camBtn(){return (matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')}
 // ---------- zdjęcia: przeglądarka zmniejsza (najwyżej 1600 px) i zapisuje jako WebP, funkcja „tawerna-zdjecie” wgrywa na R2 ----------
 var MAXZ=4;
 function imgsHtml(){return S.imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button>'+(x.err?'<i>!</i>':'')+'</span>'}).join("")}
@@ -871,12 +872,21 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
   function etH(){return '<div class="pjfs" role="radiogroup" aria-label="Etap">'+Object.keys(PJE).map(function(k){return '<button type="button" class="pjfb '+k+(V.etap===k?" on":"")+'" role="radio" aria-checked="'+(V.etap===k)+'" data-et="'+k+'">'+PJE[k]+'</button>'}).join("")+'</div>'}
   function coH(){return '<div class="pjfs">'+Object.keys(PJCO).map(function(k){var a=V.co.indexOf(k)>=0;return '<button type="button" class="pjfb gotowe'+(a?" on":"")+'" aria-pressed="'+a+'" data-co="'+k+'">'+(a?"✓ ":"")+PJCO[k]+'</button>'}).join("")+'</div>'}
   function plH(){var l=PJPL.slice();if(V.plat&&l.indexOf(V.plat)<0)l.unshift(V.plat);return '<select class="twin" data-p="plat" aria-label="Platforma">'+l.map(function(p){return '<option'+(p===V.plat?" selected":"")+'>'+esc(p)+'</option>'}).join("")+'</select>'}
+  // (22.12, właściciel) zdjęcia w opisie projektu i w aktualności – jak w zwykłym wpisie (do 4, galeria pod tekstem, też Ctrl+V); tylko autor (baza przyjmuje zdjęcia z jego folderu)
+  if(!V.imgs)V.imgs=[];
+  function tB(){return '<div class="twfmtw pjtb">'+fmtBar()+(o.foto?'<span class="pjfz"><label class="twic twfile" title="Dodaj zrzuty ekranu (do 4) – możesz też wkleić przez Ctrl+V">'+CI.img+'<span>Zdjęcia</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia (do 4)"></label>'+camBtn()+'</span>':'')+'</div>'}
+  function imR(){var g=el.querySelector(".pjgal"),l=el.querySelector(".pjfz .twfile");if(!g)return;g.innerHTML=V.imgs.map(function(x,i){return '<span class="twth"><img src="'+esc(x.src)+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-f="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button></span>'}).join("");
+    if(l){var f=V.imgs.length>=MAXZ;l.classList.toggle("off",f);l.querySelector("input").disabled=f}}
+  el._add=o.foto?function(a){var m=MAXZ-V.imgs.length,g=el.querySelector(".pjgal"),za=a.length>m;if(!a.length||!g||g.querySelector(".twcnt"))return;err(za?"Najwyżej "+MAXZ+" zdjęcia.":"");a=a.slice(0,m);if(!a.length)return;
+    g.insertAdjacentHTML("beforeend",'<span class="twcnt">Przygotowuję zdjęcia…</span>');
+    a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(x){V.imgs.push(x)},function(e){err(esc(e.message))})})},Promise.resolve()).then(imR)}:null;
+  el.onchange=function(e){var i=e.target;if(i.type==="file"){var a=[].slice.call(i.files||[]);i.value="";if(el._add)el._add(a)}};
   var pola={gra:pjPole("Gra",'<div data-b="gra">'+grH()+'</div>'),plat:pjPole("Platforma",plH(),' data-b="plat"'),etap:pjPole("Etap",'<div data-b="etap">'+etH()+'</div>',' data-b="et"'),
     proc:pjPole("Postęp",'<div class="pjsl"><input type="range" min="0" max="100" step="1" data-p="proc" aria-label="Postęp w procentach" value="'+V.proc+'"><b>'+V.proc+'%</b></div>',' data-b="proc"'),
     plik:'<div data-b="plik"><div class="pjf2">'+pjPole("Wersja",'<input class="twin" data-p="wer" maxlength="30" autocomplete="off" placeholder="np. 0.8" aria-label="Wersja" value="'+esc(V.wer)+'">')+pjPole('Link do pobrania <small>(Mega, Dysk Google…)</small>','<input class="twin" data-p="link" type="url" maxlength="500" autocomplete="off" placeholder="https://…" aria-label="Link do pobrania" value="'+esc(V.link)+'">')+'</div></div>',
     co:pjPole("Co tłumaczysz",'<div data-b="colist">'+coH()+'</div>',' data-b="co"'),
-    opis:pjPole("Opis",'<div class="twfmtw">'+fmtBar()+'</div><textarea class="twin" data-p="opis" maxlength="10000" rows="5" aria-label="Opis projektu" placeholder="Co już działa?&#10;Co jeszcze zostało?&#10;Jak zainstalować albo jak można pomóc?">'+esc(V.opis||"")+'</textarea>'),
-    txt:pjPole(T==="wersja"?'Co nowego w tej wersji <small>(opcjonalnie)</small>':'Aktualność <small>(opcjonalnie)</small>','<textarea class="twin" data-p="txt" maxlength="3000" rows="4" aria-label="Aktualność" placeholder="'+(T==="wersja"?"Co poprawiłeś, co doszło?":"np. Skończyłem rozdział 3, zostały napisy końcowe")+'">'+esc(V.txt||"")+'</textarea>'+(T==="wersja"?'':'<p class="pjpd">Obserwujący dostaną 🔔 tylko wtedy, gdy coś tu napiszesz, dodasz wersję albo ukończysz projekt.</p>'))};
+    opis:pjPole("Opis",''+tB()+'<textarea class="twin" data-p="opis" maxlength="10000" rows="5" aria-label="Opis projektu" placeholder="Co już działa?&#10;Co jeszcze zostało?&#10;Jak zainstalować albo jak można pomóc?">'+esc(V.opis||"")+'</textarea><div class="twimgin pjgal"></div>'),
+    txt:pjPole(T==="wersja"?'Co nowego w tej wersji <small>(opcjonalnie)</small>':'Aktualność <small>(opcjonalnie)</small>',tB()+'<textarea class="twin" data-p="txt" maxlength="3000" rows="4" aria-label="Aktualność" placeholder="'+(T==="wersja"?"Co poprawiłeś, co doszło?":"np. Skończyłem rozdział 3, zostały napisy końcowe")+'">'+esc(V.txt||"")+'</textarea><div class="twimgin pjgal"></div>'+(T==="wersja"?'':'<p class="pjpd">Obserwujący dostaną 🔔 tylko wtedy, gdy coś tu napiszesz, dodasz wersję albo ukończysz projekt.</p>'))};
   var uk={nowy:["gra","plat","etap","proc","plik","co","opis"],postep:["etap","proc","plik","txt"],wersja:["plik","txt"],edycja:["np","co","opis"]}[T];
   pola.np=function(){return '<div class="'+(V.gra?"":"pjf2")+'">'+(V.gra?"":pola.nazwa)+pola.plat+'</div>'};
   pola.nazwa=pjPole("Nazwa gry",'<input class="twin" data-p="nazwa" maxlength="110" autocomplete="off" aria-label="Nazwa gry" value="'+esc(V.nazwa||"")+'">');
@@ -907,7 +917,8 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
     if(!V.kat&&T==="wersja"&&(!W||!L))return "Podaj numer wersji i link do pobrania.";
     if(!V.kat&&V.etap==="gotowe"&&(!W||!L))return "Ukończony projekt musi mieć wersję i link do pobrania.";
     if(!V.kat&&(N||T==="edycja")&&!V.co.length)return "Zaznacz, co tłumaczysz.";
-    if((N||T==="edycja")&&String(V.opis||"").trim().length<30)return "Napisz krótki opis projektu (co najmniej 30 znaków).";return ""}
+    if((N||T==="edycja")&&String(V.opis||"").trim().length<30)return "Napisz krótki opis projektu (co najmniej 30 znaków).";
+    if((T==="postep"||T==="wersja")&&V.imgs.length&&!String(V.txt||"").trim())return "Napisz też krótko, co widać na zdjęciach.";return ""}
   el.oninput=function(e){czytaj();if(e.target.getAttribute("data-p")==="szuk"){clearTimeout(pg);var i=e.target;pg=setTimeout(function(){szukaj(i)},80)}uklad();if(!er.hidden&&!V.zajeta)err("")};
   el.onkeydown=function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-p")==="szuk"){var l=t.nextSibling,b=[].slice.call(l.querySelectorAll("button")),i=b.findIndex(function(x){return x.classList.contains("on")});
       if((e.key==="ArrowDown"||e.key==="ArrowUp")&&b.length){e.preventDefault();i=(i+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach(function(x,j){x.classList.toggle("on",j===i)})}
@@ -920,34 +931,38 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
     if(f==="grx"){V.gra="";V.nazwa="";V.kat=false;V.zajeta=0;err("");grRys(true);czytaj();return}
     if(f==="wlasna"){b.closest(".twglist").hidden=true;return}
     if(f==="nie"){o.nie();return}
-    if(f==="tak"){czytaj();b.disabled=true;dopasuj().then(function(){if(V.zajeta){b.disabled=false;return}var m=blad();if(m){b.disabled=false;err(esc(m));return}err("");var t0=b.textContent;b.textContent="Zapisuję…";
-      return o.tak(V,nz()).catch(function(x){b.disabled=false;b.textContent=t0;err("Nie udało się: "+esc(plErr(x)))})})}};
-  uklad();if(N&&V.gra)gryLoad().then(function(){if(el.isConnected){grRys();sprKat()}})}
+    if(f==="imgx"){V.imgs.splice(+b.getAttribute("data-id"),1);imR();return}
+    if(f==="tak"){czytaj();b.disabled=true;dopasuj().then(function(){if(V.zajeta){b.disabled=false;return}var m=blad();if(m){b.disabled=false;err(esc(m));return}if(el.querySelector(".pjgal .twcnt")){b.disabled=false;err("Zdjęcia jeszcze się przygotowują – spróbuj za chwilę.");return}err("");var t0=b.textContent,nw=V.imgs.filter(function(x){return !x.url}).length,k=0;b.textContent="Zapisuję…";
+      return V.imgs.slice().reduce(function(p,x){return p.then(function(){if(x.url)return;b.textContent="Wgrywam zdjęcie "+(++k)+"/"+nw+"…";return imgUpload(x).then(function(u){x.url=u})})},Promise.resolve()).then(function(){b.textContent="Zapisuję…";return o.tak(V,nz(),V.imgs.map(function(x){return x.url}))}).catch(function(x){b.disabled=false;b.textContent=t0;err("Nie udało się: "+esc(plErr(x)))})})}};
+  uklad();imR();if(N&&V.gra)gryLoad().then(function(){if(el.isConnected){grRys();sprKat()}})}
 function pjDane(V,n){return {etap:V.etap,proc:V.proc,wer:String(V.wer||"").trim(),link:String(V.link||"").trim(),nazwa:n,plat:V.plat,co:V.co}}
 function pjdKey(){var u=me();return "tw.pjf."+(u?u.id:"")}
 function pjNowy(gk){if(!me()){login();return}var d=pjD();if(!d){S.pjnowy=true;if(gk)S.pjgra=gk;navTo("pjt");return}S.pjnowy=true;
-  var el=$("pjform");if(!el)return;var V=store(pjdKey())||{gra:"",nazwa:"",plat:"PC",etap:"trakcie",proc:0,wer:"",link:"",co:["napisy"],opis:""};V.kat=false;V.zajeta=0;if(!Array.isArray(V.co))V.co=[];
+  var el=$("pjform");if(!el)return;var V=store(pjdKey())||{gra:"",nazwa:"",plat:"PC",etap:"trakcie",proc:0,wer:"",link:"",co:["napisy"],opis:""};V.kat=false;V.zajeta=0;V.imgs=[];if(!Array.isArray(V.co))V.co=[];
   document.body.classList.add("pjfon");el.className="pjfm";var l=$("pjlist");if(l)l.hidden=true;
-  pjForma(el,V,{tryb:"nowy",tytul:"📦 Załóż projekt",opis:"Projekt pojawi się od razu na liście. Wszystko możesz później zmienić. Naraz możesz prowadzić 2 nieukończone projekty.",ok:"Opublikuj projekt",
+  pjForma(el,V,{tryb:"nowy",tytul:"📦 Załóż projekt",opis:"Projekt pojawi się od razu na liście. Wszystko możesz później zmienić. Naraz możesz prowadzić 2 nieukończone projekty.",ok:"Opublikuj projekt",foto:true,
     zmiana:function(v){if(!me())return;store(pjdKey(),v.gra||v.nazwa||v.opis||v.link||v.wer?{gra:v.gra,nazwa:v.nazwa,plat:v.plat,etap:v.etap,proc:v.proc,wer:v.wer,link:v.link,co:v.co,opis:v.opis}:null)},
     nie:function(){store(pjdKey(),null);pjZamknij()},
-    tak:function(v,n){var row={rodzaj:"projekt",gra:v.gra||null,tytul:n.slice(0,110)+" PL – projekt spolszczenia",tresc:v.opis.trim()};if(!v.kat)row.pj=pjDane(v,n);
+    tak:function(v,n,zd){var row={rodzaj:"projekt",gra:v.gra||null,tytul:n.slice(0,110)+" PL – projekt spolszczenia",tresc:v.opis.trim(),zdjecia:zd};if(!v.kat)row.pj=pjDane(v,n);
       return sb.from("tawerna_wpisy").insert(row).select().single().then(function(r){if(r.error)throw r.error;store(pjdKey(),null);S.pjnowy=false;document.body.classList.remove("pjfon");PJL_T=0;pmNowy(r.data);GRYTOP=null;odswiez();toast("Projekt opublikowany! 🎉");S.cameFromFeed=true;go(wUrl(r.data),true)})}});
   el.scrollIntoView({block:"start",behavior:"smooth"})}
-function pjZamknij(){S.pjnowy=false;document.body.classList.remove("pjfon");var el=$("pjform"),l=$("pjlist");if(el){el.innerHTML="";el.className="";el.oninput=el.onclick=el.onkeydown=null}if(l)l.hidden=false}
+function pjZamknij(){S.pjnowy=false;document.body.classList.remove("pjfon");var el=$("pjform"),l=$("pjlist");if(el){el.innerHTML="";el.className="";el.oninput=el.onclick=el.onkeydown=el.onchange=el._add=null}if(l)l.hidden=false}
 // okienka autora w temacie projektu
-function pjOkno(t){var w=S.wpis;if(!w||!w.pj||!sb)return;var p=w.pj,V={gra:w.gra||"",nazwa:p.nazwa,plat:p.plat,etap:p.etap,proc:+p.proc||0,wer:p.wer||"",link:p.link||"",co:(p.co||[]).slice(),opis:w.tresc,txt:""};
+function pjOkno(t){var w=S.wpis;if(!w||!w.pj||!sb)return;var p=w.pj,V={gra:w.gra||"",nazwa:p.nazwa,plat:p.plat,etap:p.etap,proc:+p.proc||0,wer:p.wer||"",link:p.link||"",co:(p.co||[]).slice(),opis:w.tresc,txt:"",imgs:t==="edycja"?(w.zdjecia||[]).map(function(u){return {src:u,url:u}}):[]};
   if(t==="wersja"&&V.etap==="trakcie")V.etap="testy";
   var ed=t==="edycja",o=document.createElement("div");   // (22.12, właściciel) edycja w miejscu wpisu, na całą szerokość – jak zwykły wpis; okienko tylko dla krótkich zmian (postęp, wersja)
   if(ed){var st=document.querySelector("#wpis .pjed");if(st){st.querySelector("textarea").focus();return}o.className="pjed pjfm";o._w=w.id}
   else{o.className="twov pjov";o.innerHTML='<div class="twdlg pjfm" role="dialog" aria-modal="true" aria-label="Projekt"></div>'}
   function end(){document.removeEventListener("keydown",kd);o.remove();var a=$("wpis");if(ed&&a)a.classList.remove("pjedtr")}function kd(e){if(e.key==="Escape")end()}
   if(ed){if(!pjWstaw(o))return}else{document.addEventListener("keydown",kd);document.body.appendChild(o)}
-  pjForma(ed?o:o.firstChild,V,{tryb:t,tytul:{postep:"📝 Aktualność i postęp",wersja:"📦 Nowa wersja",edycja:""}[t],ok:"Zapisz",nie:end,
+  pjForma(ed?o:o.firstChild,V,{tryb:t,tytul:{postep:"📝 Aktualność i postęp",wersja:"📦 Nowa wersja",edycja:""}[t],ok:"Zapisz",nie:end,foto:w.user_id===(me()||{}).id,
     opis:t==="wersja"&&p.etap==="trakcie"?"Projekt przejdzie na etap „Testy”.":t==="postep"&&p.etap!=="gotowe"?"Po ustawieniu „Gotowe” projekt sam przejdzie do działu „Projekty ukończone”.":"",
-    tak:function(v,n){var ch=t==="edycja"?{plat:v.plat,co:v.co}:{etap:v.etap,proc:v.proc,wer:v.wer.trim(),link:v.link.trim()};if(t==="edycja"&&!w.gra)ch.nazwa=n;if(t==="postep"&&v.etap==="trakcie"){delete ch.wer;delete ch.link}
-      return sb.rpc("tawerna_projekt_zapisz",{p_id:w.id,p_pj:ch,p_tresc:t==="edycja"?v.opis.trim():null,p_nowosc:t==="edycja"?null:v.txt.trim()||null}).then(function(r){if(r.error)throw r.error;end();PJL_T=0;var kon=p.etap!=="gotowe"&&r.data&&r.data.pj&&r.data.pj.etap==="gotowe";
-        toast(kon?"Gratulacje! 🎉 Projekt jest teraz w „Projekty ukończone”.":t==="wersja"?"Nowa wersja dodana 📦":r.data&&r.data.odp?"Aktualność dodana – obserwujący dostaną 🔔.":"Zapisano zmiany.");
+    tak:function(v,n,zd){var ch=t==="edycja"?{plat:v.plat,co:v.co}:{etap:v.etap,proc:v.proc,wer:v.wer.trim(),link:v.link.trim()};if(t==="edycja"&&!w.gra)ch.nazwa=n;if(t==="postep"&&v.etap==="trakcie"){delete ch.wer;delete ch.link}
+      return sb.rpc("tawerna_projekt_zapisz",{p_id:w.id,p_pj:ch,p_tresc:t==="edycja"?v.opis.trim():null,p_nowosc:t==="edycja"?null:v.txt.trim()||null}).then(function(r){if(r.error)throw r.error;
+        // zdjęcia zapisują się osobno: przy edycji w temacie, przy aktualności w nowej odpowiedzi; błąd zdjęć nie cofa zapisanego tekstu (i nie dodaje aktualności drugi raz)
+        var q=t==="edycja"?(zd.join()!==(w.zdjecia||[]).join()?sb.from("tawerna_wpisy").update({zdjecia:zd}).eq("id",w.id):null):zd.length&&r.data&&r.data.odp?sb.from("tawerna_odp").update({zdjecia:zd}).eq("id",r.data.odp):null;
+        return q?q.then(function(x){if(x.error)r.zle=x.error;return r},function(x){r.zle=x;return r}):r}).then(function(r){end();PJL_T=0;var kon=p.etap!=="gotowe"&&r.data&&r.data.pj&&r.data.pj.etap==="gotowe";
+        toast(kon?"Gratulacje! 🎉 Projekt jest teraz w „Projekty ukończone”.":t==="wersja"?"Nowa wersja dodana 📦":r.data&&r.data.odp?"Aktualność dodana – obserwujący dostaną 🔔.":"Zapisano zmiany.");if(r.zle)toast("Tekst zapisany, ale zdjęć nie udało się dołączyć: "+plErr(r.zle),true);
         if(S.view==="watek"&&S.wid===w.id)renderThread()})}});
   if(ed){var ta=o.querySelector("textarea"),ros=function(){var y=window.scrollY;ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,Math.max(280,Math.round(innerHeight*.8)))+"px";if(window.scrollY!==y)window.scrollTo(0,y)};
     ta.classList.add("twedta");ta.addEventListener("input",ros);ros();var a=$("wpis"),y=a.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)a.scrollIntoView({block:"start",behavior:"smooth"});ta.focus({preventScroll:true})}}
@@ -1043,7 +1058,7 @@ function replyFormX(box,parent){var cp=me()?null:cpPam(),u=me()||(cp?{id:cp.u}:n
   box.innerHTML='<div class="twrfx-r">'+av(a,nick)+'<div class="twrfx-p"><div class="twrfx-k"><span>Odpowiadasz <b>'+esc(komu||"autorowi")+'</b></span></div>'+
     '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><div class="twimgin twrfi"></div></div>'+
     (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
-    '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+(matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')+
+    '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn()+
       '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+fmtBar()+'</span>'+
     (!parent&&w.rodzaj==="projekt"&&w.user_id!==u.id?'<button type="button" class="twsmall twbug" data-act="bugtg" aria-pressed="false" title="Zaznacz, jeśli zgłaszasz błąd w spolszczeniu – autor oznaczy go jako naprawiony">🐞 Zgłaszam błąd</button>':'')+
     (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
@@ -1077,6 +1092,7 @@ document.addEventListener("paste",function(e){var t=e.target;if(!t||!t.closest)r
   pl=pl.map(function(f,i){return f.name&&f.name!=="image.png"?f:new File([f],"zrzut-"+(i+1)+"."+((f.type.split("/")[1])||"png"),{type:f.type})});
   if(t.id==="twczt"){e.preventDefault();czFoto(pl[0]);return}   // (3.12) zdjęcie wklejone w czacie
   var rb=t.closest(".twrfx");if(rb&&rb._add){e.preventDefault();rb._add(pl);return}
+  var pb=t.closest(".pjfm");if(pb&&pb._add){e.preventDefault();pb._add(pl);return}   // (22.12) formularz projektu
   if(t.closest("#twbox")){e.preventDefault();compOpen();imgsAdd(pl)}});
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim(),im=box._imgs||[];
   if(!v&&!im.length){e.textContent="Wpisz treść odpowiedzi albo dodaj zdjęcie.";e.hidden=false;return}var u=me();if(!u){login();return}

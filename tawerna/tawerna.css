@@ -1134,3 +1134,5 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
   .pjth{display:none}.pjrw{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 12px}.pjth+.pjrw{border-top:0}.pjrg{gap:10px}.pjrg .pjkf{width:64px}.pjrt b{font-size:15px}.pjrn,.pjrd{display:none}.pjtel{display:inline}.pjra{font-size:12.5px;gap:1px 6px}
   .pjre{text-align:right;max-width:96px}.pjrp{display:block;width:74px}.pjrp .pjbar{margin-bottom:4px}.pjre small{display:block;margin:2px 0 0}
   .pjf2{grid-template-columns:1fr;gap:0}.pjfk{flex-wrap:wrap}.pjfk p{width:100%}.pjfk p:empty{display:none}.pjkf.duzy{font-size:26px}}
+.pjkf.duzy.dl{font-size:13px;line-height:1.2;padding:4px 10px}.pjedtr .twbody>:not(.twmeta):not(.twau):not(.pjed){display:none!important}.pjed.pjfm{background:none;border:0;box-shadow:none;border-radius:0;padding:10px 0 0}.pjed textarea.twin{min-height:240px}
+@media (max-width:700px){.pjkf.duzy.dl{font-size:19px}}

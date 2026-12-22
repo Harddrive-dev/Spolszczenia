@@ -30343,5 +30343,21 @@
       "kto": "Na100procent",
       "dzien": "2026-12-21"
     }
+  },
+  {
+    "game": "Crusader Kings II",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DykuGierkuje",
+    "link": "https://dykugierkuje.pl/spolszczenie/crusader-kings-ii",
+    "genre": "RPG",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/crusader-kings-ii-5e09067e.webp",
+    "opis": "Crusader Kings II to gra strategiczna z gatunku grand strategy, osadzona w średniowieczu. Gracz prowadzi ród chrześcijańskiego władcy i pilnuje, by jego dynastia przetrwała, grając kolejnymi potomkami od 1066 do 1337 roku, a rozgrywka trwa do 1453 roku. Gra została wydana 14 lutego 2012 roku przez Paradox Interactive, a jej twórcą jest Paradox Development Studio.",
+    "steam": 203770,
+    "upd": "2026-12-22"
   }
 ]

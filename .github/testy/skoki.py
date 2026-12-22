@@ -28,7 +28,7 @@ PJL=[pjw(201,"Bardzo długa nazwa gry spoza katalogu: Definitive Edition Remaste
   pjw(203,"Port Widmo","Zosia",etap="gotowe",proc=100,wer="1.1",link="https://drive.google.com/a")]+[pjw(210+i,"Projekt %d"%i,"Gracz%d"%i,proc=i*9) for i in range(8)]
 ONE["/tawerna/?w=202"]=wpis(202,rodzaj="projekt",gra=None,tytul=PJL[1]["tytul"],pj=PJL[1]["pj"])
 PAGES=arg or ["/","/#/profil","/#/ulubione","/#/steam","/#/pulpit","/#/zgloszenia","/#/ranking","/#/glosowanie","/#/konto","/#/nowosci","/#/panel","/#/dodaj",
-  "/#/oceny","/#/ostatnie-komentarze","/#/profil/harddrive","/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?w=35","/tawerna/?projekty=w-trakcie","/tawerna/?projekty=ukonczone","/tawerna/?w=202","/aktualnosci/",
+  "/#/oceny","/#/ostatnie-komentarze","/#/profil/harddrive","/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?w=35","/tawerna/?widok=na-czasie","/tawerna/?projekty=w-trakcie","/tawerna/?projekty=ukonczone","/tawerna/?w=202","/aktualnosci/",
   "/aktualnosci/back-4-blood-2-wycieklo-przez-steamdb-tuz-przed-the-game-awards/","/gra/007-first-light/","/platforma/psp/","/okazje/"]
 FROM={"tawerna_obserwuj":[{"gra":"call-of-duty-2-big-red-one"},{"gra":"silver-pines"}],"tawerna_dzialy":[{"slug":"darmowe-gry","nazwa":"Darmowe gry","ikona":"🎁","kolejnosc":1},
   {"slug":"sprzet","nazwa":"Sprzęt i ustawienia","ikona":"🖥️","kolejnosc":2},{"slug":"luzne-rozmowy","nazwa":"Luźne rozmowy","ikona":"💬","kolejnosc":3}]}

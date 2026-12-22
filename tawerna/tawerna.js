@@ -311,7 +311,7 @@ function renderLeft(){var l=$("twl");if(!l)return;if(!DZ0){DZ0=true;dzLoad()}var
 var GRYTOP=null,CZAS=null,TOPSW=false;
 // (2.12) „Na czasie” od razu z pamięci („tw.top”, publiczne: nazwy i okładki gier), świeże liczby w tle – bez skakania prawej kolumny
 try{GRYTOP=JSON.parse(localStorage.getItem("tw.top")||"null")}catch(e){GRYTOP=null}
-function topG(t){var g=gra(t.k);return g?{n:g.n,img:g.img,ik:g.ik}:{n:t.n||graNazwa(t.k),img:t.img||""}}
+function topG(t){var g=gra(t.k);return g?{n:g.n,img:g.img,ik:g.ik,pl:g.pl,au:g.au}:{n:t.n||graNazwa(t.k),img:t.img||"",ik:t.ik,pl:t.pl,au:t.au}}
 function renderRight(){var r=$("twr");if(!r)return;
   if(S.view==="feed"&&jestDz(S.gra)){var dd=gra(S.gra)||{n:graNazwa(S.gra),ik:"💬",opis:""};   // (10.12) dział
     r.innerHTML='<div class="twbox"><h3>'+esc(dd.ik+" "+dd.n)+'</h3>'+(dd.opis?'<p>'+esc(dd.opis)+'</p>':'')+'<p>Kliknij „Obserwuj dział”, a nowe wpisy z tego działu znajdziesz w „Obserwowane”.</p></div>'+
@@ -340,13 +340,20 @@ function topLoad(){if(!sb)return Promise.resolve();var od=new Date(Date.now()-7*
     (r.data||[]).forEach(function(x){var kk={};if(x.gra)kk[x.gra]=1;   // (2.12) także artykuły z Aktualności
       // #tagi we wpisie: tag gry liczy się do tej gry, inne #tagi osobno (każdy tag raz na wpis)
       String((x.tytul||"")+" "+(x.tresc||"")).replace(/(^|[\s(])#([\p{L}\p{N}_]{2,40})/gu,function(m,p,tag){if(/^\d+$/.test(tag))return m;var l=tag.toLowerCase();kk[TG[l]||("#"+l)]=TG[l]?1:tag;return m});
-      Object.keys(kk).forEach(function(k){var t=c[k]||(c[k]={k:k,w:0,o:0});if(k.charAt(0)==="#"&&!t.tag)t.tag=kk[k];t.w++;t.o+=+x.odpowiedzi||0})});
+      Object.keys(kk).forEach(function(k){var t=c[k]||(c[k]={k:k,w:0,o:0,d:x.ostatnia_akt});if(k.charAt(0)==="#"&&!t.tag)t.tag=kk[k];t.w++;t.o+=+x.odpowiedzi||0})});
     var nowe=Object.keys(c).map(function(k){return c[k]}).sort(function(a,b){return(b.w*3+b.o)-(a.w*3+a.o)});TOPSW=true;
-    nowe.slice(0,30).forEach(function(t){if(!t.tag){var g=gra(t.k);t.n=g?g.n:graNazwa(t.k);t.img=g&&g.img||""}});
-    var zm=JSON.stringify(nowe.slice(0,30))!==JSON.stringify((GRYTOP||[]).slice(0,30));GRYTOP=nowe;try{localStorage.setItem("tw.top",JSON.stringify(nowe.slice(0,30)))}catch(e){}
-    var t=$("twtop");if(t&&zm)t.innerHTML='<h3>Na czasie</h3>'+topHtml();if(!zm)return;if(S.view==="feed"&&S.tryb==="czas")drawCzas()})},function(){})}
+    nowe.slice(0,30).forEach(function(t){if(!t.tag){var g=gra(t.k);t.n=g?g.n:graNazwa(t.k);t.img=g&&g.img||"";if(g){if(g.ik)t.ik=g.ik;if(g.pl)t.pl=g.pl;if(g.au)t.au=g.au}}});
+    var zm=JSON.stringify(nowe.slice(0,30))!==JSON.stringify((GRYTOP||[]).slice(0,30));var h0=GRYTOP?topHtml():"";GRYTOP=nowe;try{localStorage.setItem("tw.top",JSON.stringify(nowe.slice(0,30)))}catch(e){}
+    var t=$("twtop");if(t&&zm&&topHtml()!==h0)t.innerHTML='<h3>Na czasie</h3>'+topHtml();if(!zm)return;if(S.view==="feed"&&S.tryb==="czas")drawCzas()})},function(){})}
+// (22.12, właściciel) ta sama tabela co w „Projektach” (.pjtab): miejsce, temat, liczba wpisów i odpowiedzi, ostatnia aktywność
 function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}
-  l.innerHTML=GRYTOP.length?GRYTOP.slice(0,30).map(function(t,i){var g=topG(t);if(t.tag)return '<a class="twp kl twczas" href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"><b class="twnr">'+(i+1)+'</b><span class="twtagi">#</span><span class="twbody"><span class="twmeta">Tag</span><b style="font-size:16px">#'+esc(t.tag)+'</b><span class="d">'+czasTxt(t)+'</span></span></a>';return '<a class="twp kl twczas" href="'+dzUrl(t.k)+'" data-nav="g:'+esc(t.k)+'"><b class="twnr">'+(i+1)+'</b>'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="" loading="lazy">':'')+'<span class="twbody"><span class="twmeta">'+esc(/^news:/.test(t.k)?"📰 Artykuł w Aktualnościach":hashtag(graNazwa(t.k)))+'</span><b style="font-size:16px">'+esc(g.n)+'</b><span class="d">'+czasTxt(t)+'</span></span></a>'}).join(""):'<div class="twempty"><b>Na razie cisza</b>Gdy pojawią się wpisy, zobaczysz tu gry, o których najwięcej się mówi.</div>'}
+  l.innerHTML=GRYTOP.length?'<div class="pjtab cztab"><div class="pjth" aria-hidden="true"><span>Nr</span><span>Temat</span><span>Wpisy</span><span title="Odpowiedzi">💬</span><span>Ostatnio</span></div>'+GRYTOP.slice(0,30).map(function(t,i){
+    var g=t.tag?{n:"#"+t.tag}:topG(t),nw=/^news:/.test(t.k),dz=jestDz(t.k),kd=t.d?ago(t.d):"",pl=nw||dz?"":pjPlk(g.pl);
+    return '<a class="pjrw" '+(t.tag?'href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"':'href="'+dzUrl(t.k)+'" data-nav="g:'+esc(t.k)+'"')+'><span class="cznr">'+(i+1)+'</span><span class="pjrg">'+
+      (g.img?'<img class="pjkf" src="'+esc(imgAbs(g.img))+'" alt="" loading="lazy">':t.tag||dz||nw?'<span class="pjkf czik" aria-hidden="true">'+(t.tag?"#":nw?"📰":esc(g.ik||"💬"))+'</span>':pjKafel(g.n,""))+
+      '<span class="pjrt"><b>'+esc(g.n)+'</b><span class="pjra">'+(t.tag?'<span>Tag</span>':nw?'<span>Artykuł</span>':dz?'<span>Dział</span>':(pl?'<span class="pjpf">'+esc(pl)+'</span>':'')+(g.au?'<span class="pjau">'+esc(g.au)+'</span>':''))+
+      '<span class="pjtel">'+czasTxt({w:t.w})+' · 💬 '+t.o+(kd?' · '+kd:'')+'</span></span></span></span>'+
+      '<span class="pjrn" title="Wpisy">'+t.w+'</span><span class="pjrn'+(t.o?"":" z")+'" title="Odpowiedzi">'+t.o+'</span><span class="pjrd">'+kd+'</span></a>'}).join("")+'</div>':'<div class="twempty"><b>Na razie cisza</b>Gdy pojawią się wpisy, zobaczysz tu gry, o których najwięcej się mówi.</div>'}
 
 // ---------- powiadomienia w Tawernie ----------
 function renderPow(){var c=$("twc"),u=me();if(!c)return;

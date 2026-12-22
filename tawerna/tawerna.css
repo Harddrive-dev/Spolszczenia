@@ -263,14 +263,10 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twrz-row .twrb.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
 .twobs.on{border-color:var(--ok);color:var(--ok)}
 .twzap.on{color:var(--accent)}
-.twczas{align-items:center;gap:14px}
-.twczas img{width:120px;aspect-ratio:460/215;object-fit:cover;border-radius:10px;flex:none}
-.twnr{font-size:20px;color:var(--muted);width:26px;text-align:center;flex:none}
-.twczas .twbody{gap:2px}
 .twgh .twini svg{width:28px;height:28px}
 .twbn a{position:relative}
 .twbn .bd{position:absolute;top:0;left:calc(50% + 6px);background:var(--accent);color:var(--onacc);font-size:10px;font-weight:800;border-radius:999px;padding:0 5px;line-height:1.6}
-@media (max-width:760px){.twrz-row{display:none}.twczas img{width:88px}.twp.kl .twzap{display:none}}
+@media (max-width:760px){.twrz-row{display:none}.twp.kl .twzap{display:none}}
 /* powiadomienia i profil w Tawernie */
 .twpwl{padding:6px;display:flex;flex-direction:column;gap:2px}
 .twpw{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;color:var(--text);text-decoration:none;transition:background .15s}
@@ -410,8 +406,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twhash{color:var(--accent);font-weight:600;text-decoration:none}
 .twhash:hover,.twhash:focus-visible{text-decoration:underline}
 .twtagi{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-weight:800;font-size:18px}
-.twczas .twtagi{width:120px;height:auto;aspect-ratio:460/215;font-size:26px;border-radius:10px}
-@media (max-width:760px){.twczas .twtagi{width:88px}}
 .twtgp{position:absolute;z-index:210;max-height:320px;overflow:auto;box-sizing:border-box;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:twemo .14s ease-out;overscroll-behavior:contain}
 .twtgo{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--text);text-align:left;padding:7px 8px;border-radius:10px;cursor:pointer;font:inherit;transition:background-color .12s}
 .twtgo img{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover}
@@ -1136,3 +1130,5 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 .pjkf.duzy.dl{font-size:13px;line-height:1.2;padding:4px 10px}.pjedtr .twbody>:not(.twmeta):not(.twau):not(.pjed){display:none!important}.pjed.pjfm{background:none;border:0;box-shadow:none;border-radius:0;padding:10px 0 0}.pjed textarea.twin{min-height:240px}
 @media (max-width:700px){.pjkf.duzy.dl{font-size:19px}}
 .pjtb{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px}.pjfz{display:inline-flex;align-items:center;gap:2px;padding-left:6px;border-left:1px solid var(--line)}.pjgal{margin-top:10px}.twin.pjyt{margin-top:10px}.twin.pjyt[hidden]{display:none}@media (max-width:480px){.pjfz{border-left:0;padding-left:0}}
+.cztab .pjth,.cztab .pjrw{grid-template-columns:24px minmax(0,1fr) 48px 36px 92px}.cznr{font-weight:800;color:var(--muted);text-align:center}.cztab .pjth span:first-child{text-align:center}.czik{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:18px;text-shadow:none}
+@media (max-width:700px){.cztab .pjrw{grid-template-columns:20px minmax(0,1fr)}.cztab .pjtel{flex-basis:100%}}

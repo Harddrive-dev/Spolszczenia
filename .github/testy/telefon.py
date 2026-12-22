@@ -19,7 +19,7 @@ PORT=int(opt("--port","8770")); SZER=[int(x) for x in opt("--szer","360,412").sp
 GTA="gta-1-definitive-retro-edition-gta-1-london-69-london-61"
 PAGES=arg or ["/","/#/profil","/#/ulubione","/#/steam","/#/pulpit","/#/zgloszenia","/#/ranking","/#/glosowanie","/#/konto","/#/nowosci","/#/panel","/#/dodaj",
   "/#/oceny","/#/ostatnie-komentarze","/#/profil/harddrive","/#/profil/harddrive/komentarze","/#/profil/wiadomosci","/#/profil/powiadomienia","/#/moderatorzy","/#/linki","/#/statystyki",
-  "/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?projekty=w-trakcie","/tawerna/?projekty=ukonczone","/tawerna/?w=202","/aktualnosci/","/aktualnosci/back-4-blood-2-wycieklo-przez-steamdb-tuz-przed-the-game-awards/",
+  "/tawerna/","/tawerna/d/darmowe-gry/","/tawerna/?w=57","/tawerna/?widok=na-czasie","/tawerna/?projekty=w-trakcie","/tawerna/?projekty=ukonczone","/tawerna/?w=202","/aktualnosci/","/aktualnosci/back-4-blood-2-wycieklo-przez-steamdb-tuz-przed-the-game-awards/",
   "/gra/","/gra/grand-theft-auto1-definitive-retro-edition-gta-1-london-69-london-61/","/gra/007-first-light/","/platforma/psp/","/okazje/"]
 # dane z atrapy: oceny i ranking z długimi nazwami gier i autorów (najgorszy przypadek na wąskim ekranie)
 RPCD=("window.__RPCD={oceny_ostatnie:function(){try{var L=(typeof items!=='undefined'?items:[]).filter(function(g){return /Na100|VetSp/.test(g.author||'')}).slice(0,6);"

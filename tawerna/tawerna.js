@@ -468,7 +468,7 @@ document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&
 function emoRecent(){try{return JSON.parse(localStorage.getItem("tw.emo")||"[]").slice(0,16)}catch(e){return []}}
 function emoClose(){var p=document.querySelector(".twemop");if(p)p.remove();document.querySelectorAll(".twemo.on").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-expanded","false")})}
 function emoOpen(btn){if(document.querySelector(".twemop")){var was=document.querySelector(".twemo.on")===btn;emoClose();if(was)return}
-  var box=btn.closest("#twbox,.twrf,[id^=rf-],[data-tx],.twczf");if(box&&box.id==="twbox")compOpen();
+  var box=btn.closest("#twbox,.twrf,[id^=rf-],[data-tx],.twczf,.pjfm");if(box&&box.id==="twbox")compOpen();
   var t=EMOT&&box&&box.contains(EMOT)?EMOT:box&&(box.querySelector("textarea")||box.querySelector("input"));if(!t)return;EMOT=t;
   var rec=emoRecent(),sec=(rec.length?[["Ostatnio używane",rec.join(" ")]]:[]).concat(EMO);
   var p=document.createElement("div");p.className="twemop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Emoji");
@@ -874,7 +874,9 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
   function plH(){var l=PJPL.slice();if(V.plat&&l.indexOf(V.plat)<0)l.unshift(V.plat);return '<select class="twin" data-p="plat" aria-label="Platforma">'+l.map(function(p){return '<option'+(p===V.plat?" selected":"")+'>'+esc(p)+'</option>'}).join("")+'</select>'}
   // (22.12, właściciel) zdjęcia w opisie projektu i w aktualności – jak w zwykłym wpisie (do 4, galeria pod tekstem, też Ctrl+V); tylko autor (baza przyjmuje zdjęcia z jego folderu)
   if(!V.imgs)V.imgs=[];
-  function tB(){return '<div class="twfmtw pjtb">'+fmtBar()+(o.foto?'<span class="pjfz"><label class="twic twfile" title="Dodaj zrzuty ekranu (do 4) – możesz też wkleić przez Ctrl+V">'+CI.img+'<span>Zdjęcia</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia (do 4)"></label>'+camBtn()+'</span>':'')+'</div>'}
+  // te same ikonki co w zwykłym wpisie: zdjęcie, emoji, film YouTube (film tylko w opisie projektu)
+  function tB(y){return '<div class="twfmtw pjtb">'+fmtBar()+'<span class="pjfz">'+(o.foto?'<label class="twic twfile" title="Dodaj zrzuty ekranu (do 4) – możesz też wkleić przez Ctrl+V">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia (do 4)"></label>'+camBtn():'')+'<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
+    (y?'<button type="button" class="twic'+(V.yt?' on':'')+'" data-f="yt" title="Film YouTube" aria-label="Dodaj film YouTube" aria-expanded="'+!!V.yt+'">'+CI.yt+'</button>':'')+'</span></div>'}
   function imR(){var g=el.querySelector(".pjgal"),l=el.querySelector(".pjfz .twfile");if(!g)return;g.innerHTML=V.imgs.map(function(x,i){return '<span class="twth"><img src="'+esc(x.src)+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-f="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button></span>'}).join("");
     if(l){var f=V.imgs.length>=MAXZ;l.classList.toggle("off",f);l.querySelector("input").disabled=f}}
   el._add=o.foto?function(a){var m=MAXZ-V.imgs.length,g=el.querySelector(".pjgal"),za=a.length>m;if(!a.length||!g||g.querySelector(".twcnt"))return;err(za?"Najwyżej "+MAXZ+" zdjęcia.":"");a=a.slice(0,m);if(!a.length)return;
@@ -885,7 +887,7 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
     proc:pjPole("Postęp",'<div class="pjsl"><input type="range" min="0" max="100" step="1" data-p="proc" aria-label="Postęp w procentach" value="'+V.proc+'"><b>'+V.proc+'%</b></div>',' data-b="proc"'),
     plik:'<div data-b="plik"><div class="pjf2">'+pjPole("Wersja",'<input class="twin" data-p="wer" maxlength="30" autocomplete="off" placeholder="np. 0.8" aria-label="Wersja" value="'+esc(V.wer)+'">')+pjPole('Link do pobrania <small>(Mega, Dysk Google…)</small>','<input class="twin" data-p="link" type="url" maxlength="500" autocomplete="off" placeholder="https://…" aria-label="Link do pobrania" value="'+esc(V.link)+'">')+'</div></div>',
     co:pjPole("Co tłumaczysz",'<div data-b="colist">'+coH()+'</div>',' data-b="co"'),
-    opis:pjPole("Opis",''+tB()+'<textarea class="twin" data-p="opis" maxlength="10000" rows="5" aria-label="Opis projektu" placeholder="Co już działa?&#10;Co jeszcze zostało?&#10;Jak zainstalować albo jak można pomóc?">'+esc(V.opis||"")+'</textarea><div class="twimgin pjgal"></div>'),
+    opis:pjPole("Opis",''+tB(1)+'<textarea class="twin" data-p="opis" maxlength="10000" rows="5" aria-label="Opis projektu" placeholder="Co już działa?&#10;Co jeszcze zostało?&#10;Jak zainstalować albo jak można pomóc?">'+esc(V.opis||"")+'</textarea><input class="twin pjyt" data-p="yt" type="text" maxlength="200" autocomplete="off" placeholder="Link do filmu YouTube" aria-label="Link do filmu YouTube" value="'+esc(V.yt||"")+'"'+(V.yt?'':' hidden')+'><div class="twimgin pjgal"></div>'),
     txt:pjPole(T==="wersja"?'Co nowego w tej wersji <small>(opcjonalnie)</small>':'Aktualność <small>(opcjonalnie)</small>',tB()+'<textarea class="twin" data-p="txt" maxlength="3000" rows="4" aria-label="Aktualność" placeholder="'+(T==="wersja"?"Co poprawiłeś, co doszło?":"np. Skończyłem rozdział 3, zostały napisy końcowe")+'">'+esc(V.txt||"")+'</textarea><div class="twimgin pjgal"></div>'+(T==="wersja"?'':'<p class="pjpd">Obserwujący dostaną 🔔 tylko wtedy, gdy coś tu napiszesz, dodasz wersję albo ukończysz projekt.</p>'))};
   var uk={nowy:["gra","plat","etap","proc","plik","co","opis"],postep:["etap","proc","plik","txt"],wersja:["plik","txt"],edycja:["np","co","opis"]}[T];
   pola.np=function(){return '<div class="'+(V.gra?"":"pjf2")+'">'+(V.gra?"":pola.nazwa)+pola.plat+'</div>'};
@@ -897,7 +899,7 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
   function uklad(){var b=function(k){return el.querySelector('[data-b="'+k+'"]')},p=b("proc"),q=b("plik"),kt=!!V.kat;
     if(p)p.hidden=kt||V.etap!=="trakcie";if(q&&T!=="wersja")q.hidden=kt||V.etap==="trakcie";["et","co","plat"].forEach(function(k){var x=b(k);if(x)x.hidden=kt});
     var t=b("tyt");if(t)t.textContent=nz()?"Tytuł ułoży się sam: „"+nz()+" PL – projekt spolszczenia”":""}
-  function czytaj(){var sz=on("szuk");if(sz)V.nazwa=sz.value;["nazwa","plat","wer","link","opis","txt"].forEach(function(k){var x=on(k);if(x)V[k]=x.value});var s=on("proc");if(s){V.proc=+s.value;s.nextSibling.textContent=V.proc+"%"}if(o.zmiana)o.zmiana(V)}
+  function czytaj(){var sz=on("szuk");if(sz)V.nazwa=sz.value;["nazwa","plat","wer","link","opis","txt","yt"].forEach(function(k){var x=on(k);if(x)V[k]=x.value});var s=on("proc");if(s){V.proc=+s.value;s.nextSibling.textContent=V.proc+"%"}if(o.zmiana)o.zmiana(V)}
   function grRys(fok){el.querySelector('[data-b="gra"]').innerHTML=grH();var s=on("szuk")||on("nazwa");if(s&&fok)s.focus({preventScroll:true});uklad()}
   // DEV / ADMIN przy grze z katalogu: projekt z katalogu (wersja i Pobierz z karty gry), jeśli to gra jego grupy; inaczej zwykły projekt twórcy
   function sprKat(){V.kat=false;err("");if(!V.gra||!pjMoge()||!sb)return Promise.resolve();var k=V.gra;
@@ -918,6 +920,7 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
     if(!V.kat&&V.etap==="gotowe"&&(!W||!L))return "Ukończony projekt musi mieć wersję i link do pobrania.";
     if(!V.kat&&(N||T==="edycja")&&!V.co.length)return "Zaznacz, co tłumaczysz.";
     if((N||T==="edycja")&&String(V.opis||"").trim().length<30)return "Napisz krótki opis projektu (co najmniej 30 znaków).";
+    if(String(V.yt||"").trim()&&!ytId(V.yt))return "To nie wygląda na link do filmu YouTube.";
     if((T==="postep"||T==="wersja")&&V.imgs.length&&!String(V.txt||"").trim())return "Napisz też krótko, co widać na zdjęciach.";return ""}
   el.oninput=function(e){czytaj();if(e.target.getAttribute("data-p")==="szuk"){clearTimeout(pg);var i=e.target;pg=setTimeout(function(){szukaj(i)},80)}uklad();if(!er.hidden&&!V.zajeta)err("")};
   el.onkeydown=function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-p")==="szuk"){var l=t.nextSibling,b=[].slice.call(l.querySelectorAll("button")),i=b.findIndex(function(x){return x.classList.contains("on")});
@@ -931,6 +934,7 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
     if(f==="grx"){V.gra="";V.nazwa="";V.kat=false;V.zajeta=0;err("");grRys(true);czytaj();return}
     if(f==="wlasna"){b.closest(".twglist").hidden=true;return}
     if(f==="nie"){o.nie();return}
+    if(f==="yt"){var yi=on("yt");yi.hidden=!yi.hidden;if(yi.hidden)yi.value="";czytaj();b.classList.toggle("on",!yi.hidden);b.setAttribute("aria-expanded",!yi.hidden);(yi.hidden?on("opis"):yi).focus();return}
     if(f==="imgx"){V.imgs.splice(+b.getAttribute("data-id"),1);imR();return}
     if(f==="tak"){czytaj();b.disabled=true;dopasuj().then(function(){if(V.zajeta){b.disabled=false;return}var m=blad();if(m){b.disabled=false;err(esc(m));return}if(el.querySelector(".pjgal .twcnt")){b.disabled=false;err("Zdjęcia jeszcze się przygotowują – spróbuj za chwilę.");return}err("");var t0=b.textContent,nw=V.imgs.filter(function(x){return !x.url}).length,k=0;b.textContent="Zapisuję…";
       return V.imgs.slice().reduce(function(p,x){return p.then(function(){if(x.url)return;b.textContent="Wgrywam zdjęcie "+(++k)+"/"+nw+"…";return imgUpload(x).then(function(u){x.url=u})})},Promise.resolve()).then(function(){b.textContent="Zapisuję…";return o.tak(V,nz(),V.imgs.map(function(x){return x.url}))}).catch(function(x){b.disabled=false;b.textContent=t0;err("Nie udało się: "+esc(plErr(x)))})})}};
@@ -941,28 +945,28 @@ function pjNowy(gk){if(!me()){login();return}var d=pjD();if(!d){S.pjnowy=true;if
   var el=$("pjform");if(!el)return;var V=store(pjdKey())||{gra:"",nazwa:"",plat:"PC",etap:"trakcie",proc:0,wer:"",link:"",co:["napisy"],opis:""};V.kat=false;V.zajeta=0;V.imgs=[];if(!Array.isArray(V.co))V.co=[];
   document.body.classList.add("pjfon");el.className="pjfm";var l=$("pjlist");if(l)l.hidden=true;
   pjForma(el,V,{tryb:"nowy",tytul:"📦 Załóż projekt",opis:"Projekt pojawi się od razu na liście. Wszystko możesz później zmienić. Naraz możesz prowadzić 2 nieukończone projekty.",ok:"Opublikuj projekt",foto:true,
-    zmiana:function(v){if(!me())return;store(pjdKey(),v.gra||v.nazwa||v.opis||v.link||v.wer?{gra:v.gra,nazwa:v.nazwa,plat:v.plat,etap:v.etap,proc:v.proc,wer:v.wer,link:v.link,co:v.co,opis:v.opis}:null)},
+    zmiana:function(v){if(!me())return;store(pjdKey(),v.gra||v.nazwa||v.opis||v.link||v.wer||v.yt?{yt:v.yt,gra:v.gra,nazwa:v.nazwa,plat:v.plat,etap:v.etap,proc:v.proc,wer:v.wer,link:v.link,co:v.co,opis:v.opis}:null)},
     nie:function(){store(pjdKey(),null);pjZamknij()},
-    tak:function(v,n,zd){var row={rodzaj:"projekt",gra:v.gra||null,tytul:n.slice(0,110)+" PL – projekt spolszczenia",tresc:v.opis.trim(),zdjecia:zd};if(!v.kat)row.pj=pjDane(v,n);
+    tak:function(v,n,zd){var row={rodzaj:"projekt",gra:v.gra||null,tytul:n.slice(0,110)+" PL – projekt spolszczenia",tresc:v.opis.trim(),yt:ytId(v.yt)||null,zdjecia:zd};if(!v.kat)row.pj=pjDane(v,n);
       return sb.from("tawerna_wpisy").insert(row).select().single().then(function(r){if(r.error)throw r.error;store(pjdKey(),null);S.pjnowy=false;document.body.classList.remove("pjfon");PJL_T=0;pmNowy(r.data);GRYTOP=null;odswiez();toast("Projekt opublikowany! 🎉");S.cameFromFeed=true;go(wUrl(r.data),true)})}});
   el.scrollIntoView({block:"start",behavior:"smooth"})}
 function pjZamknij(){S.pjnowy=false;document.body.classList.remove("pjfon");var el=$("pjform"),l=$("pjlist");if(el){el.innerHTML="";el.className="";el.oninput=el.onclick=el.onkeydown=el.onchange=el._add=null}if(l)l.hidden=false}
 // okienka autora w temacie projektu
-function pjOkno(t){var w=S.wpis;if(!w||!w.pj||!sb)return;var p=w.pj,V={gra:w.gra||"",nazwa:p.nazwa,plat:p.plat,etap:p.etap,proc:+p.proc||0,wer:p.wer||"",link:p.link||"",co:(p.co||[]).slice(),opis:w.tresc,txt:"",imgs:t==="edycja"?(w.zdjecia||[]).map(function(u){return {src:u,url:u}}):[]};
+function pjOkno(t){var w=S.wpis;if(!w||!w.pj||!sb)return;var p=w.pj,V={gra:w.gra||"",nazwa:p.nazwa,plat:p.plat,etap:p.etap,proc:+p.proc||0,wer:p.wer||"",link:p.link||"",co:(p.co||[]).slice(),opis:w.tresc,txt:"",yt:t==="edycja"&&w.yt?"https://youtu.be/"+w.yt:"",imgs:t==="edycja"?(w.zdjecia||[]).map(function(u){return {src:u,url:u}}):[]};
   if(t==="wersja"&&V.etap==="trakcie")V.etap="testy";
   var ed=t==="edycja",o=document.createElement("div");   // (22.12, właściciel) edycja w miejscu wpisu, na całą szerokość – jak zwykły wpis; okienko tylko dla krótkich zmian (postęp, wersja)
   if(ed){var st=document.querySelector("#wpis .pjed");if(st){st.querySelector("textarea").focus();return}o.className="pjed pjfm";o._w=w.id}
   else{o.className="twov pjov";o.innerHTML='<div class="twdlg pjfm" role="dialog" aria-modal="true" aria-label="Projekt"></div>'}
-  function end(){document.removeEventListener("keydown",kd);o.remove();var a=$("wpis");if(ed&&a)a.classList.remove("pjedtr")}function kd(e){if(e.key==="Escape")end()}
-  if(ed){if(!pjWstaw(o))return}else{document.addEventListener("keydown",kd);document.body.appendChild(o)}
+  function end(){document.removeEventListener("keydown",kd,true);emoClose();o.remove();var a=$("wpis");if(ed&&a)a.classList.remove("pjedtr")}function kd(e){if(e.key==="Escape"&&!document.querySelector(".twemop"))end()}
+  if(ed){if(!pjWstaw(o))return}else{document.addEventListener("keydown",kd,true);document.body.appendChild(o)}
   pjForma(ed?o:o.firstChild,V,{tryb:t,tytul:{postep:"📝 Aktualność i postęp",wersja:"📦 Nowa wersja",edycja:""}[t],ok:"Zapisz",nie:end,foto:w.user_id===(me()||{}).id,
     opis:t==="wersja"&&p.etap==="trakcie"?"Projekt przejdzie na etap „Testy”.":t==="postep"&&p.etap!=="gotowe"?"Po ustawieniu „Gotowe” projekt sam przejdzie do działu „Projekty ukończone”.":"",
     tak:function(v,n,zd){var ch=t==="edycja"?{plat:v.plat,co:v.co}:{etap:v.etap,proc:v.proc,wer:v.wer.trim(),link:v.link.trim()};if(t==="edycja"&&!w.gra)ch.nazwa=n;if(t==="postep"&&v.etap==="trakcie"){delete ch.wer;delete ch.link}
       return sb.rpc("tawerna_projekt_zapisz",{p_id:w.id,p_pj:ch,p_tresc:t==="edycja"?v.opis.trim():null,p_nowosc:t==="edycja"?null:v.txt.trim()||null}).then(function(r){if(r.error)throw r.error;
-        // zdjęcia zapisują się osobno: przy edycji w temacie, przy aktualności w nowej odpowiedzi; błąd zdjęć nie cofa zapisanego tekstu (i nie dodaje aktualności drugi raz)
-        var q=t==="edycja"?(zd.join()!==(w.zdjecia||[]).join()?sb.from("tawerna_wpisy").update({zdjecia:zd}).eq("id",w.id):null):zd.length&&r.data&&r.data.odp?sb.from("tawerna_odp").update({zdjecia:zd}).eq("id",r.data.odp):null;
+        // zdjęcia i film zapisują się osobno: przy edycji w temacie, przy aktualności w nowej odpowiedzi; błąd zdjęć nie cofa zapisanego tekstu (i nie dodaje aktualności drugi raz)
+        var q=t==="edycja"?(zd.join()!==(w.zdjecia||[]).join()||(ytId(v.yt)||null)!==(w.yt||null)?sb.from("tawerna_wpisy").update({zdjecia:zd,yt:ytId(v.yt)||null}).eq("id",w.id):null):zd.length&&r.data&&r.data.odp?sb.from("tawerna_odp").update({zdjecia:zd}).eq("id",r.data.odp):null;
         return q?q.then(function(x){if(x.error)r.zle=x.error;return r},function(x){r.zle=x;return r}):r}).then(function(r){end();PJL_T=0;var kon=p.etap!=="gotowe"&&r.data&&r.data.pj&&r.data.pj.etap==="gotowe";
-        toast(kon?"Gratulacje! 🎉 Projekt jest teraz w „Projekty ukończone”.":t==="wersja"?"Nowa wersja dodana 📦":r.data&&r.data.odp?"Aktualność dodana – obserwujący dostaną 🔔.":"Zapisano zmiany.");if(r.zle)toast("Tekst zapisany, ale zdjęć nie udało się dołączyć: "+plErr(r.zle),true);
+        toast(kon?"Gratulacje! 🎉 Projekt jest teraz w „Projekty ukończone”.":t==="wersja"?"Nowa wersja dodana 📦":r.data&&r.data.odp?"Aktualność dodana – obserwujący dostaną 🔔.":"Zapisano zmiany.");if(r.zle)toast("Tekst zapisany, ale nie udało się dołączyć zdjęć lub filmu: "+plErr(r.zle),true);
         if(S.view==="watek"&&S.wid===w.id)renderThread()})}});
   if(ed){var ta=o.querySelector("textarea"),ros=function(){var y=window.scrollY;ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,Math.max(280,Math.round(innerHeight*.8)))+"px";if(window.scrollY!==y)window.scrollTo(0,y)};
     ta.classList.add("twedta");ta.addEventListener("input",ros);ros();var a=$("wpis"),y=a.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)a.scrollIntoView({block:"start",behavior:"smooth"});ta.focus({preventScroll:true})}}

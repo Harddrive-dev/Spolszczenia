@@ -862,12 +862,12 @@ function imgAbs(u){return /^(https?:|\/)/.test(u)?u:"/"+u}
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="pjso"){PJS.s=e.target.value;PJS.n=PJILE;pjRys()}});
 // ---------- formularz: nowy projekt / aktualność i postęp / nowa wersja / edycja ----------
 function pjPole(l,h,x){return '<div class="pjp1"'+(x||"")+'><div class="pjlb">'+l+'</div>'+h+'</div>'}
-function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null;
+function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z katalogu. Jeśli Twojej tam nie ma, wpisz po prostu jej pełną nazwę.";
   function on(k){return el.querySelector('[data-p="'+k+'"]')}
   function grH(){if(V.gra||V.jest){var g=V.gra?gra(V.gra)||{n:V.nazwa}:null,n=g?g.n:V.nazwa;
       return '<div class="pjgs">'+(g&&g.img?'<img class="pjkf" src="'+esc(imgAbs(g.img))+'" alt="">':pjKafel(n,""))+'<b>'+esc(n)+'</b><button type="button" data-f="grx" aria-label="Zmień grę">✕</button></div>'}
-    if(V.wlasna)return '<input class="twin" data-p="nazwa" maxlength="110" autocomplete="off" placeholder="Pełna nazwa gry" aria-label="Nazwa gry" value="'+esc(V.nazwa||"")+'"><p class="pjpd">Gra jest w katalogu? <button type="button" data-f="lista">Wybierz z listy</button></p>';
-    return '<div class="twgpick"><input class="twin" data-p="szuk" type="search" autocomplete="off" placeholder="Zacznij pisać nazwę gry…" aria-label="Wyszukaj grę"><div class="twglist" hidden></div></div><p class="pjpd">Nie ma jej na liście? <button type="button" data-f="wlasna">Wpisz własną nazwę</button></p>'}
+    // (22.12, właściciel) jedno pole: wpisana nazwa od razu się liczy, gry z katalogu to tylko podpowiedź (było: trzeba było kliknąć „Wpisz własną nazwę”)
+    return '<div class="twgpick"><input class="twin" data-p="szuk" type="text" maxlength="110" autocomplete="off" placeholder="Zacznij pisać nazwę gry…" aria-label="Nazwa gry" value="'+esc(V.nazwa||"")+'"><div class="twglist" hidden></div></div><p class="pjpd" data-b="gp" role="status">'+GP0+'</p>'}
   function etH(){return '<div class="pjfs" role="radiogroup" aria-label="Etap">'+Object.keys(PJE).map(function(k){return '<button type="button" class="pjfb '+k+(V.etap===k?" on":"")+'" role="radio" aria-checked="'+(V.etap===k)+'" data-et="'+k+'">'+PJE[k]+'</button>'}).join("")+'</div>'}
   function coH(){return '<div class="pjfs">'+Object.keys(PJCO).map(function(k){var a=V.co.indexOf(k)>=0;return '<button type="button" class="pjfb gotowe'+(a?" on":"")+'" aria-pressed="'+a+'" data-co="'+k+'">'+(a?"✓ ":"")+PJCO[k]+'</button>'}).join("")+'</div>'}
   function plH(){var l=PJPL.slice();if(V.plat&&l.indexOf(V.plat)<0)l.unshift(V.plat);return '<select class="twin" data-p="plat" aria-label="Platforma">'+l.map(function(p){return '<option'+(p===V.plat?" selected":"")+'>'+esc(p)+'</option>'}).join("")+'</select>'}
@@ -886,19 +886,22 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null;
   function uklad(){var b=function(k){return el.querySelector('[data-b="'+k+'"]')},p=b("proc"),q=b("plik"),kt=!!V.kat;
     if(p)p.hidden=kt||V.etap!=="trakcie";if(q&&T!=="wersja")q.hidden=kt||V.etap==="trakcie";["et","co","plat"].forEach(function(k){var x=b(k);if(x)x.hidden=kt});
     var t=b("tyt");if(t)t.textContent=nz()?"Tytuł ułoży się sam: „"+nz()+" PL – projekt spolszczenia”":""}
-  function czytaj(){["nazwa","plat","wer","link","opis","txt"].forEach(function(k){var x=on(k);if(x)V[k]=x.value});var s=on("proc");if(s){V.proc=+s.value;s.nextSibling.textContent=V.proc+"%"}if(o.zmiana)o.zmiana(V)}
+  function czytaj(){var sz=on("szuk");if(sz)V.nazwa=sz.value;["nazwa","plat","wer","link","opis","txt"].forEach(function(k){var x=on(k);if(x)V[k]=x.value});var s=on("proc");if(s){V.proc=+s.value;s.nextSibling.textContent=V.proc+"%"}if(o.zmiana)o.zmiana(V)}
   function grRys(fok){el.querySelector('[data-b="gra"]').innerHTML=grH();var s=on("szuk")||on("nazwa");if(s&&fok)s.focus({preventScroll:true});uklad()}
   // DEV / ADMIN przy grze z katalogu: projekt z katalogu (wersja i Pobierz z karty gry), jeśli to gra jego grupy; inaczej zwykły projekt twórcy
   function sprKat(){V.kat=false;err("");if(!V.gra||!pjMoge()||!sb)return Promise.resolve();var k=V.gra;
     return sb.functions.invoke("tawerna-projekt",{body:{gra:k}}).then(function(r){if(V.gra!==k)return;if(!r.error){V.kat=true;return}
       var st=r.error.context&&r.error.context.status;if(st===409)return r.error.context.json().catch(function(){return {}}).then(function(j){V.zajeta=j.id||1;err('Ta gra ma już temat projektu'+(j.id?' – <a href="/tawerna/?w='+(+j.id)+'">otwórz go</a>':'')+'.')})},function(){}).then(function(){if(V.gra===k)uklad()})}
-  function wybierz(k){var g=gra(k);if(!g)return;V.gra=k;V.nazwa=g.n;V.wlasna=false;V.zajeta=0;var p=String(g.pl||"").split(",")[0].trim();if(p==="PC Steam")p="PC";if(p){V.plat=p;var b=el.querySelector('[data-b="plat"]');if(b){var h=b.hidden;b.outerHTML=pjPole("Platforma",plH(),' data-b="plat"'+(h?" hidden":""))}}grRys();czytaj();sprKat()}
-  function szukaj(i){var l=i.nextSibling,q=slug(i.value).replace(/-/g," ").trim();if(q.length<2){l.hidden=true;return}
-    gryLoad().then(function(m){if(!i.isConnected)return;var w=q.split(" "),a=[];for(var k in m)if(w.every(function(p){return m[k].q.indexOf(p)>=0}))a.push(m[k]);
+  function wybierz(k){var g=gra(k);if(!g)return;V.gra=k;V.nazwa=g.n;V.zajeta=0;var p=String(g.pl||"").split(",")[0].trim();if(p==="PC Steam")p="PC";if(p){V.plat=p;var b=el.querySelector('[data-b="plat"]');if(b){var h=b.hidden;b.outerHTML=pjPole("Platforma",plH(),' data-b="plat"'+(h?" hidden":""))}}grRys();czytaj();return sprKat()}
+  // wpisana dokładna nazwa gry z katalogu (na tej samej platformie) = ta gra, bez klikania w podpowiedź
+  function dopasuj(){if(!N||V.gra||!on("szuk"))return Promise.resolve();return gryLoad().then(function(m){if(V.gra||!on("szuk"))return;var q=slug(V.nazwa||"").replace(/-/g," "),k=q&&Object.keys(m).find(function(x){var p=String(m[x].pl||"").split(",")[0].trim();return m[x].q===q&&(p===V.plat||p==="PC Steam"&&V.plat==="PC")});if(k)return wybierz(k)})}
+  function szukaj(i){var l=i.nextSibling,q=slug(i.value).replace(/-/g," ").trim();var h=el.querySelector('[data-b="gp"]');if(q.length<2){l.hidden=true;if(h)h.textContent=GP0;return}
+    gryLoad().then(function(m){if(!i.isConnected)return;if(slug(i.value).replace(/-/g," ").trim()!==q)return;var w=q.split(" "),a=[];for(var k in m)if(w.every(function(p){return m[k].q.indexOf(p)>=0}))a.push(m[k]);
       a.sort(function(A,B){return (A.q.indexOf(q)===0?0:1)-(B.q.indexOf(q)===0?0:1)||A.n.length-B.n.length});a=a.slice(0,8);
-      l.innerHTML=a.map(function(x){return '<button type="button" data-g="'+esc(x.k)+'">'+(x.img?'<img src="'+esc(imgAbs(x.img))+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+(x.pl?' <small>· '+esc(pjPlk(x.pl))+'</small>':'')+'</span></button>'}).join("")+'<button type="button" data-f="wlasna"><span>✏️ Wpisz własną nazwę: <b>'+esc(i.value.trim())+'</b></span></button>';l.hidden=false})}
+      if(h)h.textContent=a.length?"Jeśli to jedna z tych gier, wybierz ją z listy. Inaczej zostanie wpisana nazwa.":"Tej gry nie ma w katalogu – zostanie wpisana nazwa.";if(!a.length){l.hidden=true;l.innerHTML="";return}
+      l.innerHTML=a.map(function(x){return '<button type="button" data-g="'+esc(x.k)+'">'+(x.img?'<img src="'+esc(imgAbs(x.img))+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+(x.pl?' <small>· '+esc(pjPlk(x.pl))+'</small>':'')+'</span></button>'}).join("")+'<button type="button" data-f="wlasna"><span>✏️ Zostaw wpisaną nazwę: <b>'+esc(i.value.trim())+'</b></span></button>';l.hidden=false})}
   function blad(){var L=String(V.link||"").trim(),W=String(V.wer||"").trim();if(T==="nowy"&&V.zajeta)return "Ta gra ma już temat projektu.";
-    if((N||T==="edycja")&&nz().length<2)return "Wybierz grę z listy albo wpisz własną nazwę.";
+    if((N||T==="edycja")&&nz().length<2)return "Wpisz nazwę gry.";
     if(!V.kat&&L&&!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(:\d+)?([\/?#][^\s<>"'\\]*)?$/i.test(L))return "Link musi być pełnym adresem zaczynającym się od https://";
     if(!V.kat&&T==="wersja"&&(!W||!L))return "Podaj numer wersji i link do pobrania.";
     if(!V.kat&&V.etap==="gotowe"&&(!W||!L))return "Ukończony projekt musi mieć wersję i link do pobrania.";
@@ -907,18 +910,17 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null;
   el.oninput=function(e){czytaj();if(e.target.getAttribute("data-p")==="szuk"){clearTimeout(pg);var i=e.target;pg=setTimeout(function(){szukaj(i)},80)}uklad();if(!er.hidden&&!V.zajeta)err("")};
   el.onkeydown=function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-p")==="szuk"){var l=t.nextSibling,b=[].slice.call(l.querySelectorAll("button")),i=b.findIndex(function(x){return x.classList.contains("on")});
       if((e.key==="ArrowDown"||e.key==="ArrowUp")&&b.length){e.preventDefault();i=(i+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach(function(x,j){x.classList.toggle("on",j===i)})}
-      else if(e.key==="Enter"){e.preventDefault();if(b.length)b[Math.max(0,i)].click()}else if(e.key==="Escape"&&!l.hidden){e.stopPropagation();l.hidden=true}}};
-  el.addEventListener("focusout",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-p")==="szuk")setTimeout(function(){if(t.isConnected&&document.activeElement!==t)t.nextSibling.hidden=true},180)});
+      else if(e.key==="Enter"){e.preventDefault();if(!l.hidden&&i>=0)b[i].click();else l.hidden=true}else if(e.key==="Escape"&&!l.hidden){e.stopPropagation();l.hidden=true}}};
+  el.addEventListener("focusout",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-p")==="szuk")setTimeout(function(){if(t.isConnected&&document.activeElement!==t){t.nextSibling.hidden=true;dopasuj()}},180)});
   el.onclick=function(e){var b=e.target.closest("button");if(!b||!el.contains(b))return;var f=b.getAttribute("data-f"),g=b.getAttribute("data-g"),et=b.getAttribute("data-et"),co=b.getAttribute("data-co");e.stopPropagation();
     if(g){wybierz(g);return}
     if(et){V.etap=et;el.querySelector('[data-b="etap"]').innerHTML=etH();czytaj();uklad();err("");return}
     if(co){var i=V.co.indexOf(co);if(i>=0)V.co.splice(i,1);else V.co.push(co);el.querySelector('[data-b="colist"]').innerHTML=coH();czytaj();err("");return}
-    if(f==="grx"){V.gra="";V.nazwa="";V.kat=false;V.zajeta=0;V.wlasna=false;err("");grRys(true);czytaj();return}
-    if(f==="wlasna"){var s=on("szuk");V.nazwa=s?s.value.trim():V.nazwa||"";V.wlasna=true;grRys(true);czytaj();return}
-    if(f==="lista"){V.wlasna=false;V.nazwa="";grRys(true);czytaj();return}
+    if(f==="grx"){V.gra="";V.nazwa="";V.kat=false;V.zajeta=0;err("");grRys(true);czytaj();return}
+    if(f==="wlasna"){b.closest(".twglist").hidden=true;return}
     if(f==="nie"){o.nie();return}
-    if(f==="tak"){czytaj();var m=blad();if(m){err(esc(m));return}err("");b.disabled=true;var t0=b.textContent;b.textContent="Zapisuję…";
-      o.tak(V,nz()).catch(function(x){b.disabled=false;b.textContent=t0;err("Nie udało się: "+esc(plErr(x)))})}};
+    if(f==="tak"){czytaj();b.disabled=true;dopasuj().then(function(){if(V.zajeta){b.disabled=false;return}var m=blad();if(m){b.disabled=false;err(esc(m));return}err("");var t0=b.textContent;b.textContent="Zapisuję…";
+      return o.tak(V,nz()).catch(function(x){b.disabled=false;b.textContent=t0;err("Nie udało się: "+esc(plErr(x)))})})}};
   uklad();if(N&&V.gra)gryLoad().then(function(){if(el.isConnected){grRys();sprKat()}})}
 function pjDane(V,n){return {etap:V.etap,proc:V.proc,wer:String(V.wer||"").trim(),link:String(V.link||"").trim(),nazwa:n,plat:V.plat,co:V.co}}
 function pjdKey(){var u=me();return "tw.pjf."+(u?u.id:"")}
@@ -926,7 +928,7 @@ function pjNowy(gk){if(!me()){login();return}var d=pjD();if(!d){S.pjnowy=true;if
   var el=$("pjform");if(!el)return;var V=store(pjdKey())||{gra:"",nazwa:"",plat:"PC",etap:"trakcie",proc:0,wer:"",link:"",co:["napisy"],opis:""};V.kat=false;V.zajeta=0;if(!Array.isArray(V.co))V.co=[];
   document.body.classList.add("pjfon");el.className="pjfm";var l=$("pjlist");if(l)l.hidden=true;
   pjForma(el,V,{tryb:"nowy",tytul:"📦 Załóż projekt",opis:"Projekt pojawi się od razu na liście. Wszystko możesz później zmienić. Naraz możesz prowadzić 2 nieukończone projekty.",ok:"Opublikuj projekt",
-    zmiana:function(v){if(!me())return;store(pjdKey(),v.gra||v.nazwa||v.opis||v.link||v.wer?{gra:v.gra,nazwa:v.nazwa,wlasna:v.wlasna,plat:v.plat,etap:v.etap,proc:v.proc,wer:v.wer,link:v.link,co:v.co,opis:v.opis}:null)},
+    zmiana:function(v){if(!me())return;store(pjdKey(),v.gra||v.nazwa||v.opis||v.link||v.wer?{gra:v.gra,nazwa:v.nazwa,plat:v.plat,etap:v.etap,proc:v.proc,wer:v.wer,link:v.link,co:v.co,opis:v.opis}:null)},
     nie:function(){store(pjdKey(),null);pjZamknij()},
     tak:function(v,n){var row={rodzaj:"projekt",gra:v.gra||null,tytul:n.slice(0,110)+" PL – projekt spolszczenia",tresc:v.opis.trim()};if(!v.kat)row.pj=pjDane(v,n);
       return sb.from("tawerna_wpisy").insert(row).select().single().then(function(r){if(r.error)throw r.error;store(pjdKey(),null);S.pjnowy=false;document.body.classList.remove("pjfon");PJL_T=0;pmNowy(r.data);GRYTOP=null;odswiez();toast("Projekt opublikowany! 🎉");S.cameFromFeed=true;go(wUrl(r.data),true)})}});

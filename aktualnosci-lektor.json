@@ -468,5 +468,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/harry-potter-czara-ognia-psp-po-polsku.mp3",
   "czas": 82,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "yakuza-6-kiwami-po-polsku": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/yakuza-6-kiwami-po-polsku.mp3",
+  "czas": 101,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

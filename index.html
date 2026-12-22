@@ -2179,7 +2179,7 @@ async function loadProfile(){var u=me();if(!CM||!u)return;loadAv();if(PROF.u===u
   catch(e){if(PROF.u!==u.id)return;PROF.ok=false;PROF.row=null}
   updateAuth();if(onKonto)renderKonto();nickAsk()}
 function nickNext(){var r=PROF.row;if(!r||!r.nick_changed_at)return null;var t=Date.parse(r.nick_changed_at);return isNaN(t)?null:t+90*864e5}
-function plDate(t){var d=new Date(t);return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()}
+function plDateT(t){var d=new Date(t);return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()}
 function nickPre(){var u=me(),m=(u&&u.user_metadata)||{},cc=m.custom_claims||{};if(PROF.row&&PROF.row.nick)return PROF.row.nick;
   var n=m.nick||cc.global_name||m.user_name||m.preferred_username||"";return String(n).trim().slice(0,20)} // imienia i nazwiska z Google nie podpowiadamy
 function nickCheck(v){if(v.length<3||v.length>20)return "Nick musi mieć od 3 do 20 znaków.";if(!/^[A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż _.\-]+$/.test(v))return "Nick może zawierać litery, cyfry, spację oraz znaki _ . -";return ""}
@@ -4108,7 +4108,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   if(!t){if(otw){otw.parentNode.classList.remove("otw");otw.remove()}return}
   if(t.hasAttribute("data-rkr")){var a=t.getAttribute("data-rkr").split("|"),id=+a[0],r=a[1],x=(WM.rk=WM.rk||{})[id]||(WM.rk[id]={m:"",i:""}),bylo=x.m;x.m=bylo===r?"":r;wmRys();
     sb.rpc("wiadomosc_reakcja",{p_id:id,p_r:r}).then(function(q){if(q.error){x.m=bylo;wmRys()}},function(){x.m=bylo;wmRys()});return}
-  var w=t.closest(".rkw"),mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
+  var w=t.closest(".rkw");if(!w)return;   // data-rk mają też zakładki Rankingu i „⋯” w katalogu
+  var mam=w.querySelector(".rkpick");if(otw){otw.parentNode.classList.remove("otw");otw.remove()}if(mam)return;
   var id2=t.getAttribute("data-rk"),moja=((WM.rk||{})[id2]||{}).m,p=document.createElement("span");p.className="rkpick";
   p.innerHTML=RK_E.map(function(r){return '<button type="button" data-rkr="'+id2+'|'+r+'" class="'+(moja===r?'on':'')+'" aria-label="Reakcja '+r+'">'+r+'</button>'}).join("");w.classList.add("otw");w.appendChild(p);
   // (16.12) przy ostatnich wiadomościach dymek wychodził pod dół okienka rozmowy i był ucięty – wtedy otwiera się NAD wiadomością
@@ -4136,6 +4137,8 @@ async function wmLoad(pelne){if(!CM||!me())return;var z=WM.z,t=PRF.t;if(pelne){W
     wmC({list:WM.list})
   }catch(e){}
   if(pelne)renderProf();else wmRys()}
+// (22.12) powód, dla którego wiadomość nie poszła (baza podaje go po polsku, np. limit dzienny) – wcześniej wołana była funkcja, której tu nie ma: brak komunikatu i zablokowane „Wyślij”
+function wmBlad(e){var m=String(e&&e.message||"");if(/Failed to fetch|NetworkError|Load failed|Failed to send/i.test(m))return "Brak połączenia z serwerem. Spróbuj za chwilę.";if(/JWT/i.test(m))return "Zaloguj się ponownie.";return m||"Nie udało się wysłać."}
 async function wmWyslij(){var t=$("wmtxt");if(!t||WM.busy)return;var tx=t.value.trim(),img=WM.img;if(!tx&&!img){WM.err="Wiadomość jest pusta.";wmRys();renderProf();return}
   var od=WM.odp&&WM.odp.z===WM.z?WM.odp:null;
   WM.busy=true;WM.err="";WM.draft=t.value;renderProf();
@@ -4145,7 +4148,7 @@ async function wmWyslij(){var t=$("wmtxt");if(!t||WM.busy)return;var tx=t.value.
       if(!w.data||!w.data.url)throw new Error(w.data&&w.data.error||"Nie udało się wysłać zdjęcia.");url=w.data.url}
     var pa={p_do:WM.z,p_tresc:tx};if(url)pa.p_zdjecie=url;if(od)pa.p_odp=od.id;
     var r=await sb.rpc("wyslij_wiadomosc",pa);if(r.error)throw r.error;WM.draft="";WM.img=null;if(od&&WM.odp===od)WM.odp=null;if(WM.st&&WM.st.zostalo!=null)WM.st.zostalo=Math.max(0,WM.st.zostalo-1)}
-  catch(e){WM.err=plErr(e.message||"Nie udało się wysłać.")}
+  catch(e){WM.err=wmBlad(e)}
   WM.busy=false;await wmLoad(false);renderProf();var n=$("wmtxt");if(n)n.focus()}
 document.addEventListener("click",function(e){var wi=e.target.closest&&e.target.closest(".wmbi");if(!wi||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var wl=[].slice.call(document.querySelectorAll(".wmbi"));wmLb(wl.map(function(x){return x.href}),Math.max(0,wl.indexOf(wi)))});
 /* zdjęcie z rozmowy w okienku na stronie (jak zdjęcia w Tawernie), strzałki = pozostałe zdjęcia z tej rozmowy */
@@ -4326,7 +4329,7 @@ function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2><i cl
   else if(!PROF.ok)ns='<p class="msg">Zmiana nicku będzie dostępna wkrótce.</p>';
   else{var nx=nickNext(),wait=nx&&nx>Date.now(),cur=PROF.row&&PROF.row.nick;
     ns='<p>Teraz: <span class="kcur">'+esc(nick()||"—")+'</span>'+(cur?'':' <span class="msg">(nazwa z konta '+esc(pv.indexOf("email")>-1?"przy rejestracji":pv.map(function(x){return PNM[x]||x}).join(", "))+' – możesz ustawić własny nick)</span>')+'</p>'+
-      (wait?'<p class="msg">Nick można zmieniać raz na 3 miesiące. Następna zmiana będzie możliwa od <b>'+plDate(nx)+'</b>.</p>'
+      (wait?'<p class="msg">Nick można zmieniać raz na 3 miesiące. Następna zmiana będzie możliwa od <b>'+plDateT(nx)+'</b>.</p>'
         :'<label>Nowy nick<input id="knick" maxlength="20" autocomplete="nickname" placeholder="3–20 znaków" value="'+esc(cur?"":nickPre())+'"></label><p class="msg nkhint">Litery, cyfry, spacja oraz znaki _ . - · Po zmianie Twoje dotychczasowe komentarze też pokażą nowy nick. Kolejna zmiana będzie możliwa za 3 miesiące.</p><p class="btns"><button class="btn on" type="button" id="knsave">Zapisz nick</button></p>')+'<p class="msg" id="knmsg"></p>'}
   PROF=P0;
   var ps=pv.indexOf("email")>-1

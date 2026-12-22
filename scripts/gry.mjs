@@ -177,9 +177,9 @@ const {tarcza,reczna,skanKlucz}=tarczaZ({SKAN,SKANPC,RECZNIE,RECZ_SHA,esc});
 let ARCHPC=null;
 if(!process.env.GRY_BEZ_SKANU){try{const r=await fetch("https://raw.githubusercontent.com/Harddrive-dev/spolszczenia-skaner/main/archiwum-pc.json",{signal:AbortSignal.timeout(15000)});if(r.ok){const d=await r.json();if(d&&d.wpisy&&Object.keys(d.wpisy).length)ARCHPC=d.wpisy}}catch(e){ARCHPC=null}}
 // 1.12: ile wpisów w Tawernie ma każda gra – przycisk „💬 Pogadaj w Tawernie” na stronie gry (klucz gry w Tawernie = adres strony gry)
-let TWN={};
+let TWN=Object.create(null);   // (22.12) bez wbudowanych nazw – gra „Constructor” trafiała na funkcję constructor zamiast na 0 wpisów
 // (15.12) „📦 Temat projektu” – wpis rodzaju „projekt” prowadzony przez DEV-a; przycisk pod listą spolszczeń (TWP)
-let TWP={};
+let TWP=Object.create(null);
 try{const A="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";const tq=pj=>fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy?select=id,gra,rodzaj,author"+pj+"&gra=not.is.null&limit=10000",{headers:{apikey:A,Authorization:"Bearer "+A},signal:AbortSignal.timeout(15000)});let r=await tq(",pj");if(!r.ok)r=await tq("");
  if(r.ok)for(const x of await r.json())if(x&&x.gra){TWN[x.gra]=(TWN[x.gra]||0)+1;if(x.rodzaj==="projekt"&&!x.pj)TWP[x.gra]={id:x.id,a:x.author||""}}}catch(e){}
 const pjBtn=s=>{const p=TWP[s];if(!p)return "";return '<a class="pjbt" href="/tawerna/?w='+p.id+'" title="Nowe wersje, znane błędy, pytania"><b>📦 Temat projektu w Tawernie</b><span>· prowadzi '+esc(p.a||"twórca")+'</span><span class="go">›</span></a>'}; // (17.12, właściciel) zgrabna pigułka zamiast szerokiej ramki

@@ -30264,6 +30264,21 @@
     "upd": "2026-12-21"
   },
   {
+    "game": "Metro Awakening",
+    "platform": "VR PC, Meta Quest",
+    "type": "Dubbing",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/metro_awakening",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/metro-awakening-2e39faab.webp",
+    "opis": "Metro Awakening to strzelanka z perspektywy pierwszej osoby, wydana na urządzenia wirtualnej rzeczywistości. Jest spin-offem serii Metro i prequelem gry Metro 2033, a jej premiera odbyła się 7 listopada 2024 roku.",
+    "upd": "2026-12-22"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30328,20 +30343,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-21"
     }
-  },
-  {
-    "game": "Metro Awakening",
-    "platform": "VR PC, Meta Quest",
-    "type": "Dubbing",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "kofii12345",
-    "link": "https://bazarowespolszczenia.pl/gra/metro_awakening",
-    "genre": "Strzelanka",
-    "dodano": "2026-12-22",
-    "img": "https://cdn.grypopolsku.pl/okladki/metro-awakening-2e39faab.webp",
-    "opis": "Metro Awakening to strzelanka z perspektywy pierwszej osoby, wydana na urządzenia wirtualnej rzeczywistości. Jest spin-offem serii Metro i prequelem gry Metro 2033, a jej premiera odbyła się 7 listopada 2024 roku.",
-    "upd": "2026-12-22"
   }
 ]

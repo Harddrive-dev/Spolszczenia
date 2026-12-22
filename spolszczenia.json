@@ -30296,5 +30296,21 @@
       "kto": "Na100procent",
       "dzien": "2026-12-21"
     }
+  },
+  {
+    "game": "Elden Ring Nightreign",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7",
+    "author": "Pr0rokLive",
+    "link": "https://www.nexusmods.com/eldenringnightreign/mods/701",
+    "genre": "RPG",
+    "dodano": "2026-12-21",
+    "img": "https://cdn.grypopolsku.pl/okladki/elden-ring-nightreign-7f4cd8ce.webp",
+    "opis": "Elden Ring Nightreign to gra akcji RPG studia FromSoftware z 2025 roku, będąca roguelikową odsłoną uniwersum Elden Ring. Gracze kierują Mrocznikami, którzy w krainie Pogroblina polują na Władców Nocy. Rozgrywkę można przejść w trybie kooperacji dla trzech graczy, a każdy z ośmiu bohaterów ma własne umiejętności.",
+    "steam": 2622380,
+    "upd": "2026-12-21"
   }
 ]

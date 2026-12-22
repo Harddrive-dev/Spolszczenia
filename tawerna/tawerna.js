@@ -346,7 +346,7 @@ function topLoad(){if(!sb)return Promise.resolve();var od=new Date(Date.now()-7*
     var zm=JSON.stringify(nowe.slice(0,30))!==JSON.stringify((GRYTOP||[]).slice(0,30));var h0=GRYTOP?topHtml():"";GRYTOP=nowe;try{localStorage.setItem("tw.top",JSON.stringify(nowe.slice(0,30)))}catch(e){}
     var t=$("twtop");if(t&&zm&&topHtml()!==h0)t.innerHTML='<h3>Na czasie</h3>'+topHtml();if(!zm)return;if(S.view==="feed"&&S.tryb==="czas")drawCzas()})},function(){})}
 // (22.12, właściciel) ta sama tabela co w „Projektach” (.pjtab): miejsce, temat, liczba wpisów i odpowiedzi, ostatnia aktywność
-function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}
+function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}l.style.minHeight="";
   l.innerHTML=GRYTOP.length?'<div class="pjtab cztab"><div class="pjth" aria-hidden="true"><span>Nr</span><span>Temat</span><span>Wpisy</span><span title="Odpowiedzi">💬</span><span>Ostatnio</span></div>'+GRYTOP.slice(0,30).map(function(t,i){
     var g=t.tag?{n:"#"+t.tag}:topG(t),nw=/^news:/.test(t.k),dz=jestDz(t.k),kd=t.d?ago(t.d):"",pl=nw||dz?"":pjPlk(g.pl);
     return '<a class="pjrw" '+(t.tag?'href="/tawerna/?szukaj='+encodeURIComponent("#"+t.tag)+'" data-tag="'+esc(t.tag)+'"':'href="'+dzUrl(t.k)+'" data-nav="g:'+esc(t.k)+'"')+'><span class="cznr">'+(i+1)+'</span><span class="pjrg">'+
@@ -572,7 +572,8 @@ function gameHead(k,feed){if(/^news:/.test(k||""))return newsHead(k,feed);if(jes
   return '<div class="twgame twgh twhg">'+(g&&g.img?'<img src="'+esc(g.img)+'" alt="">':'<span class="twini">'+esc(String(graNazwa(k)).replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase())+'</span>')+
     '<div class="twgt"><span class="d">'+(feed?"Wpisy o grze":"Wpis o grze")+(g&&g.pl?' · '+esc(g.pl):'')+'</span><h2>'+esc(graNazwa(k))+'</h2><span class="d">'+esc(hashtag(graNazwa(k)))+'</span></div>'+
     '<div class="twgb"><a class="twsmall" href="/gra/'+encodeURIComponent(k)+'/">Strona gry i spolszczenie</a>'+obsBtn(k)+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o grze</a>')+'</div></div>'}
-function loadMore(first){if(S.busy||S.koniec)return;if(!sb){$("twlist").innerHTML='<div class="twempty"><b>Tawerna jest chwilowo niedostępna</b>Spróbuj odświeżyć stronę za chwilę.</div>';return}S.busy=true;
+function loadMore(first){if(S.busy||S.koniec||S.tryb==="czas")return;   // (22.12) „Na czasie” ma własną listę (drawCzas) – po F5 sprawdzona sesja nadpisywała ją zwykłymi wpisami albo „Tu jeszcze pusto”
+  if(!sb){$("twlist").innerHTML='<div class="twempty"><b>Tawerna jest chwilowo niedostępna</b>Spróbuj odświeżyć stronę za chwilę.</div>';return}S.busy=true;
   var T=sb.from("tawerna_wpisy").select("*"),zid=Object.keys(ME.zap).map(Number),q;
   if(first&&!S.rows.length&&S.tryb!=="szukaj"){var fc=pm("tw.f",feedUrl());if(fc&&fc.rows&&fc.rows.length&&pmMoje(fc)){var tk0=S.tok,rys=function(){if(tk0!==S.tok||S.view!=="feed")return;if(!S.rows.length){S.rows=zapWidok()&&(ME.u||MEC)?fc.rows.filter(function(x){return ME.zap[x.id]}):!S.tryb&&!S.gra?fc.rows.filter(function(x){return !POZA[x.gra]}):fc.rows;S.koniec=!!fc.k;Object.assign(S.sol,fc.sol||{});(fc.s||[]).forEach(function(x){S.mojeS[x]=true})}drawList()};
     rys()}}

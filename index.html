@@ -2381,14 +2381,14 @@ if(CM){
     }catch(e){cmsg("Błąd: "+((e&&e.message)||e),1)}
   });
   loadCounts();loadOceny();loadWiesci();loadKom();
-  sb.auth.getSession().then(function(r){session=r.data.session;authReady=true;updateAuth();refreshView();loadRole();loginFromLink();steamBoot();logPonow();setTimeout(sessCheck,1500)});
+  sb.auth.getSession().then(function(r){session=r.data.session;authReady=true;updateAuth();refreshView();glosSesja();loadRole();loginFromLink();steamBoot();logPonow();setTimeout(sessCheck,1500)});
   sb.auth.onAuthStateChange(function(ev,s){var wasIn=!!(session&&session.user),wasId=wasIn?session.user.id:null;session=s;authReady=true;
     // Po powrocie do karty Supabase odświeża sesję (SIGNED_IN / TOKEN_REFRESHED) – to ta sama osoba, więc nie rysujemy
     // niczego od nowa (inaczej znikało to, co ktoś zaczął wpisywać: komentarz, zgłoszenie, moderator, wpis…). Tylko pasek u góry.
     if(wasId&&s&&s.user&&s.user.id===wasId&&ev!=="PASSWORD_RECOVERY"&&ev!=="USER_UPDATED"){setTimeout(updateAuth,0);return}
     if(ev==="SIGNED_IN"&&s&&s.user){var bk=backUrl();if(bk){try{sessionStorage.removeItem("wroc")}catch(e){}location.replace(bk);return}}setTimeout(function(){updateAuth();loadRole();
     if(ev==="PASSWORD_RECOVERY"){showNewPass();return}
-    if(!recov&&!wasIn&&$("cm").className.indexOf("open")>-1&&s&&!$("nickbox"))closeModal();if(onVote&&(wasIn!==!!(s&&s.user)))loadVote();if(steamBooted&&wasIn!==!!(s&&s.user))steamLoad()},0)});
+    if(!recov&&!wasIn&&$("cm").className.indexOf("open")>-1&&s&&!$("nickbox"))closeModal();glosSesja();if(steamBooted&&wasIn!==!!(s&&s.user))steamLoad()},0)});
 }
 // Logowanie z podstron Aktualności: /?zaloguj=1&wroc=/aktualnosci/adres/ -> po zalogowaniu wracamy na tę stronę
 function backUrl(){var v=null;try{v=JSON.parse(sessionStorage.getItem("wroc")||"null")}catch(e){}
@@ -3117,6 +3117,9 @@ function cdTick(){var v=$("cdv")||{};var r=weekLeft(),d=Math.floor(r/86400),h=Ma
   if(r<=1&&!cdTick.w){cdTick.w=1;setTimeout(function(){cdTick.w=0;loadLeader()},3000)}}
 setInterval(cdTick,1000);
 var vState={rows:[],mine:null},VCONF=null,VLOGIN=null;
+// (24.12) vCzyj = czyj głos jest w vState.mine ("" = gość, null = jeszcze nie wiadomo – wtedy „Sprawdzam…”, nigdy „jeszcze nie głosowałeś”);
+// vPyt = o czyj głos pytaliśmy bazę (null = pytanie poszło, zanim wróciła sesja); vNr = numer pytania (spóźniona odpowiedź się nie liczy)
+var vCzyj=null,vPyt=null,vNr=0,vRys=null,vBlad=false;
 function loginBox(){if(me()){VLOGIN=null;return''}if(VLOGIN===null)return'';return '<div class="vconf verr" id="vlogin" role="alert"><span class="vck">!</span><div><b>Musisz się zalogować, aby oddać głos</b><small>'+(VLOGIN&&VLOGIN!==" "?'Chcesz zagłosować na „'+esc(VLOGIN)+'”? ':'')+'Kliknij „Zaloguj się” w lewym górnym rogu, a potem „Głosuj” przy grze.</small></div></div>'}
 function confBox(){if(!VCONF)return'';var g=gameByKey(VCONF);if(!g)return'';return '<div class="vconf" id="vconf" role="status"><span class="vck">✓</span><div><b>Twój głos został oddany!</b><small>'+esc(g.game)+' · możesz go zmienić do końca tygodnia</small></div></div>'}
 var onVote=false,onAdd=false,onSubs=false,onMods=false,onNews=false,NHASH="#/wpisy",MHASH="#/moderatorzy",vLoaded=false,homeScroll=0,AHASH="#/dodaj",SHASH="#/zgloszenia",homeTitle=document.title,VHASH="#/glosowanie";
@@ -5032,33 +5035,42 @@ function showSubs(){
   if(!CM)return;
   enterView("subs","Zgłoszenia – GryPoPolsku.pl");
   renderSubs()}
-async function loadVote(){
+function vStan(){var j=jaId();return JSON.stringify([vState,vCzyj,vBlad,j?j.id:""])}
+function glZap(){try{var j=jaId();localStorage.setItem("gl.c",JSON.stringify({w:weekRange(),rows:vState.rows,mine:vState.mine,u:j?j.id:"",ok:1}))}catch(e){}}
+// po powrocie sesji (albo zalogowaniu / wylogowaniu): dopytaj o mój głos, jeśli pytaliśmy o kogoś innego albo za wcześnie
+function glosSesja(){if(onVote&&vPyt!==(me()?me().id:""))loadVote()}
+async function loadVote(proba){
   // (5.12) lista i głosy od razu z pamięci („gl.c”, ten sam tydzień; mój głos tylko dla tego samego konta) – bez „Wczytywanie…”, baza w tle
-  var przed=null;if(!vLoaded){var gc=null;try{gc=JSON.parse(localStorage.getItem("gl.c")||"null")}catch(e0){}var ja0=jaId();
-    if(gc&&gc.w===weekRange()&&Array.isArray(gc.rows)&&items.length){vState={rows:gc.rows,mine:ja0&&gc.u===ja0.id?gc.mine:null};vLoaded=true;renderVote("");przed=JSON.stringify(vState)}
-    else if(!$("voteview").__vs)$("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>'}
+  // (24.12) wejście prosto na #/glosowanie: sesja wraca po liście głosów, a błąd „my_vote” to nie „brak głosu” – zapisujemy i pokazujemy tylko pewne dane
+  var nr=++vNr,u=me()?me().id:"",czeka=!u&&authWait();vPyt=czeka?null:u;vBlad=false;
+  if(!vLoaded){var gc=null;vRys=null;try{gc=JSON.parse(localStorage.getItem("gl.c")||"null")}catch(e0){}var ja0=jaId();
+    if(gc&&gc.w===weekRange()&&Array.isArray(gc.rows)&&items.length){var moj=ja0&&gc.u===ja0.id;vState={rows:gc.rows,mine:moj?gc.mine:null};vCzyj=ja0?(moj&&(gc.mine||gc.ok)?ja0.id:null):"";vLoaded=true;renderVote("")}
+    else{vState={rows:[],mine:null};vCzyj=null;if(!$("voteview").__vs)$("voteview").innerHTML=VBACK+'<h2>Głosowanie na grę tygodnia</h2><p class="msg"><span class="spn"></span>Wczytywanie…</p>'}}
   try{
-    var got=await Promise.all([sb.rpc("vote_counts",{w:0}),me()?sb.rpc("my_vote"):Promise.resolve(null)]);
+    var got=await Promise.all([sb.rpc("vote_counts",{w:0}),u?sb.rpc("my_vote"):Promise.resolve(null)]);
+    if(!onVote||nr!==vNr)return;
     var rr=got[0],m=got[1];if(rr.error)throw rr.error;
-    var mine=(m&&!m.error)?m.data:null;
-    if(!onVote)return;
-    vState={rows:(rr.data||[]).map(function(x){return{k:x.game_key,v:+x.votes}}),mine:mine};
-    try{var ja1=jaId();localStorage.setItem("gl.c",JSON.stringify({w:weekRange(),rows:vState.rows,mine:mine,u:ja1?ja1.id:""}))}catch(e1){}
-    var q0=$("vq")?$("vq").value:"";vLoaded=true;if(JSON.stringify(vState)!==przed)renderVote(q0);if(PEND){var pk=PEND;PEND=null;try{history.replaceState(null,"",VHASH)}catch(e){}autoVote(pk)}
-  }catch(e){if(onVote)$("voteview").innerHTML=VBACK+'<h2>Głosowanie</h2><p class="msg err">Głosowanie nie jest jeszcze skonfigurowane albo wystąpił błąd.</p>'}
+    var pewne=u?!!(m&&!m.error):!czeka;
+    vState={rows:(rr.data||[]).map(function(x){return{k:x.game_key,v:+x.votes}}),mine:pewne?(u?m.data||null:null):vState.mine};
+    if(pewne){vCzyj=u;glZap()}
+    else if(u){if(vCzyj!==u){vCzyj=null;vState.mine=null}proba=proba||0;if(proba<3)setTimeout(function(){if(onVote&&nr===vNr)loadVote(proba+1)},1000*(proba+1));else vBlad=true}
+    var q0=$("vq")?$("vq").value:"";vLoaded=true;if(vStan()!==vRys)renderVote(q0);if(PEND){var pk=PEND;PEND=null;try{history.replaceState(null,"",VHASH)}catch(e){}autoVote(pk)}
+  }catch(e){if(onVote&&nr===vNr)$("voteview").innerHTML=VBACK+'<h2>Głosowanie</h2><p class="msg err">Głosowanie nie jest jeszcze skonfigurowane albo wystąpił błąd.</p>'}
 }
 function renderVote(q0){
   if(!onVote)return;
   // (20.12, makieta „Mieszanka 1 + 2” wybrana przez właściciela) baner z prowadzącą grą i odliczaniem, pod nim ranking z paskami + boczny panel
-  var rows=vState.rows,mine=vState.mine,max=rows.length?rows[0].v:0,tot=rows.reduce(function(a,r){return a+r.v},0);
+  var jaV=jaId(),wiem=vCzyj===(jaV?jaV.id:"");vRys=vStan();
+  var rows=vState.rows,mine=wiem?vState.mine:null,max=rows.length?rows[0].v:0,tot=rows.reduce(function(a,r){return a+r.v},0);
   var top=rows.length?gameByKey(rows[0].k):null,pc=function(v){return tot?Math.round(v/tot*100):0};
-  var zal=me()||(!authReady&&jaId()),mg=mine?gameByKey(mine):null,wg=winnerKey?gameByKey(winnerKey):null;
+  var zal=me()||authWait(),mg=mine?gameByKey(mine):null,wg=winnerKey?gameByKey(winnerKey):null;
   var hero='<section class="vgh">'+(top&&imgOk(top.img)?'<div class="vgbg" style="background-image:url(\''+esc(top.img)+'\')"></div>':'')
    +'<div class="vght"><span class="vgtag">Gra tygodnia · '+esc(weekRange())+'</span><h2>Wybierz grę tygodnia</h2>'
    +(top?'<div class="vglead">'+vgImg(top,"vgc")+'<div><span class="vgcr">'+VIK.puchar+' Prowadzi</span><a class="vlink" href="/gra/'+esc(keyOf(top))+'/"><b>'+esc(top.game)+'</b></a><small>'+plVotes(rows[0].v)+' · '+pc(rows[0].v)+'%'+(mine===rows[0].k?' · ✓ Twój głos':'')+'</small></div></div>'
         :'<p class="vgpust">Nikt jeszcze nie zagłosował w tym tygodniu. Bądź pierwszy!</p>')
    +'<div class="vgrow">'+vgCdHtml()+'<span class="vgchip">Za głos <b>+5 pkt</b></span></div></div>'+(top?vgImg(top,"vgbig"):'')+'</section>';
   var side='<div class="vgb"><h3>Twój głos</h3>'+(mg?'<div class="vgg">'+vgImg(mg,"vgc")+'<div><a class="vlink" href="/gra/'+esc(keyOf(mg))+'/"><b>'+esc(mg.game)+'</b></a><span class="vgok">✓ +5 pkt za głos w tym tygodniu</span></div></div><p>Możesz zmienić głos do niedzieli 23:59 – kliknij „Zmień głos” przy innej grze.</p>'
+     :zal&&!wiem?'<p style="margin-top:0">'+(vBlad?'Nie udało się sprawdzić Twojego głosu. Odśwież stronę.':'Sprawdzam Twój głos…')+'</p>'
      :zal?'<p style="margin-top:0">W tym tygodniu jeszcze nie głosowałeś. Kliknij „Głosuj” przy grze z rankingu albo wyszukaj ją niżej – za głos dostajesz <b style="color:#f2c14e">+5 pkt</b>.</p>'
      :'<p style="margin-top:0">Zaloguj się (lewy górny róg), aby zagłosować i zdobyć <b style="color:#f2c14e">+5 pkt</b>.</p>')+'</div>'
    +(wg?'<div class="vgb"><h3>Zwycięzca zeszłego tygodnia</h3><div class="vgg">'+vgImg(wg,"vgc")+'<div><a class="vlink" href="/gra/'+esc(keyOf(wg))+'/"><b>'+esc(wg.game)+'</b></a><small style="color:var(--muted);font-size:12.5px">Teraz „Gra tygodnia” na stronie głównej</small></div></div></div>':'')
@@ -5088,16 +5100,17 @@ document.addEventListener("click",function(e){if(e.target&&e.target.id==="leadgo
   var lg=e.target&&e.target.closest&&e.target.closest("a.logo");if(lg&&curViewName()&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();location.hash="#/"}});
 window.addEventListener("hashchange",route);
 async function castVote(key){
-  var prev={rows:vState.rows.map(function(r){return{k:r.k,v:r.v}}),mine:vState.mine},q=$("vq")?$("vq").value:"";
-  if(vState.mine===key)return true;
+  var prev={rows:vState.rows.map(function(r){return{k:r.k,v:r.v}}),mine:vState.mine},czyj0=vCzyj,uV=me()?me().id:"",q=$("vq")?$("vq").value:"";
+  if(vState.mine===key){if(vStan()!==vRys)renderVote(q);return true}
+  vNr++;vCzyj=uV;vBlad=false;   // odpowiedzi z bazy sprzed tego głosu już się nie liczą
   var rows=vState.rows;
   if(vState.mine){rows.forEach(function(r){if(r.k===vState.mine)r.v=Math.max(0,r.v-1)})}
   var cur=rows.filter(function(r){return r.k===key})[0];if(cur)cur.v++;else rows.push({k:key,v:1});
   vState.rows=rows.filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v});vState.mine=key;
   renderVote(q);
   var r=await sb.from("votes").upsert({game_key:key},{onConflict:"week,user_id"});
-  if(r.error){vState=prev;renderVote(q);var vm2=$("vmsg");if(vm2){vm2.textContent="Nie udało się zagłosować: "+plMsg(r.error.message);vm2.className="msg err"}return false}
-  VCONF=key;renderVote(q);var cf=$("vconf");if(cf&&cf.scrollIntoView)cf.scrollIntoView({behavior:"smooth",block:"nearest"});loadLeader();return true}
+  if(r.error){vState=prev;vCzyj=czyj0;vBlad=czyj0!==uV;renderVote(q);var vm2=$("vmsg");if(vm2){vm2.textContent="Nie udało się zagłosować: "+plMsg(r.error.message);vm2.className="msg err"}return false}
+  VCONF=key;glZap();renderVote(q);if(czyj0!==uV)loadVote();var cf=$("vconf");if(cf&&cf.scrollIntoView)cf.scrollIntoView({behavior:"smooth",block:"nearest"});loadLeader();return true}
 async function autoVote(key){
   for(var w=0;w<30&&!(items&&items.length);w++)await new Promise(function(r){setTimeout(r,100)});
   var g=gameByKey(key),nm=g?g.game:key;
@@ -5105,7 +5118,7 @@ async function autoVote(key){
   if(!onVote)return;
   var vm=$("vmsg");
   if(!me()){VLOGIN=nm;var vq=$("vq");if(vq){vq.value=nm;vq.dispatchEvent(new Event("input"))}renderVote(vq?vq.value:"");return}
-  try{var m=await sb.rpc("my_vote");if(m&&!m.error)vState.mine=m.data}catch(e){}
+  try{var m=await sb.rpc("my_vote");if(m&&!m.error){vState.mine=m.data||null;vCzyj=me().id}}catch(e){}
   var ok=await castVote(key);
   }
 document.addEventListener("click",function(ev){var b=ev.target&&ev.target.id==="vgorank";if(b){var tp=$("vtop");if(tp)tp.scrollIntoView({behavior:"smooth",block:"start"})}});

@@ -11495,12 +11495,12 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
+    "ver": "2.3.0",
     "author": "MartinJHN",
     "link": "https://www.nexusmods.com/stardewvalley/mods/3616",
     "dodano": "2026-10-31",
     "img": "https://cdn.grypopolsku.pl/okladki/stardew-valley-b29114b3.webp",
-    "upd": "2026-10-31",
+    "upd": "2026-12-22",
     "opis": "Bohater porzuca pracę w korporacji i przejmuje zaniedbaną farmę po dziadku. Uprawiasz ziemię, hodujesz zwierzęta, eksplorujesz kopalnie i poznajesz mieszkańców miasteczka Pelican Town.",
     "genre": "Symulacja",
     "steam": 413150
@@ -29299,7 +29299,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1.0",
+    "ver": "1.1.1",
     "author": "GrandeDios",
     "link": "https://www.nexusmods.com/pathofexile2/mods/50",
     "genre": "RPG",
@@ -29307,7 +29307,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/path-of-exile-2-fcf7430b.webp",
     "opis": "Path of Exile 2 to akcyjna gra RPG studia Grinding Gear Games, będąca kontynuacją Path of Exile z 2013 roku. Akcja toczy się w mrocznym świecie Wraeclast, gdzie wraca zapomniane zagrożenie rozprzestrzeniające Skażenie. Gra oferuje kooperację dla do sześciu graczy.",
     "steam": 2694490,
-    "upd": "2026-12-13"
+    "upd": "2026-12-22"
   },
   {
     "game": "Persona 5 Royal",
@@ -30237,7 +30237,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
+    "ver": "1.9",
     "author": "Pr0rokLive",
     "link": "https://www.nexusmods.com/eldenringnightreign/mods/701",
     "genre": "RPG",
@@ -30245,7 +30245,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/elden-ring-nightreign-7f4cd8ce.webp",
     "opis": "Elden Ring Nightreign to gra akcji RPG studia FromSoftware z 2025 roku, będąca roguelikową odsłoną uniwersum Elden Ring. Gracze kierują Mrocznikami, którzy w krainie Pogroblina polują na Władców Nocy. Rozgrywkę można przejść w trybie kooperacji dla trzech graczy, a każdy z ośmiu bohaterów ma własne umiejętności.",
     "steam": 2622380,
-    "upd": "2026-12-21"
+    "upd": "2026-12-22"
   },
   {
     "game": "Alien Shooter 2: Reloaded",
@@ -30376,5 +30376,58 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
+  },
+  {
+    "game": "Encased: A Sci-Fi Post-Apocalyptic RPG",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "ZLOCISZ84",
+    "link": "https://www.nexusmods.com/encased/mods/19",
+    "genre": "RPG",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/encased-a-sci-fi-post-apocalyptic-rpg-6d1907a1.webp",
+    "opis": "Encased to taktyczne RPG science fiction z turowym systemem walki, osadzone w alternatywnych latach 1970., po odkryciu na pustyni ogromnego artefaktu zwanego Kopułą. Gracz rozpoczyna jako pracownik korporacji CRONUS, eksploruje zniszczone pustkowie, walczy z wrogami i dołącza do jednej z frakcji.",
+    "steam": 921800,
+    "upd": "2026-12-22",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/BepInEx/BepInEx"
+      }
+    ]
+  },
+  {
+    "game": "Utawarerumono: Prelude to the Fallen",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/utawarerumono/mods/4",
+    "genre": "RPG",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/utawarerumono-prelude-to-the-fallen-66ef2a10.webp",
+    "steam": 1151450,
+    "upd": "2026-12-22"
+  },
+  {
+    "game": "Total Chaos",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/total-chaos",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/total-chaos-4b9bdf2f.webp",
+    "opis": "Total Chaos to survival horror, w którym gracz rozbija się podczas sztormu na wyspie Fort Oasis, opuszczonym i niszczejącym miejscu. Zbiera materiały i wytwarza prowizoryczną broń, aby stawić czoła potworom, a tajemnicza osoba przez krótkofalówkę prowadzi go w głąb wyspy. Gra ma dziewięć rozdziałów i została wydana 20 listopada 2025 roku przez studio Trigger Happy Interactive.",
+    "steam": 2208350,
+    "upd": "2026-12-23"
   }
 ]

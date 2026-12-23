@@ -253,9 +253,10 @@
     "steam": 379430,
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-08"
+      "dzien": "2026-12-23"
     },
-    "lore": "https://lorespeak.pl/games/kingdom-come-deliverance"
+    "lore": "https://lorespeak.pl/games/kingdom-come-deliverance",
+    "lnd": "https://bazarowespolszczenia.pl/gra/kingdom_come_deliverance"
   },
   {
     "game": "Alice: Madness Returns",
@@ -30312,6 +30313,59 @@
     "osobna": true
   },
   {
+    "game": "Encased: A Sci-Fi Post-Apocalyptic RPG",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "ZLOCISZ84",
+    "link": "https://www.nexusmods.com/encased/mods/19",
+    "genre": "RPG",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/encased-a-sci-fi-post-apocalyptic-rpg-6d1907a1.webp",
+    "opis": "Encased to taktyczne RPG science fiction z turowym systemem walki, osadzone w alternatywnych latach 1970., po odkryciu na pustyni ogromnego artefaktu zwanego Kopułą. Gracz rozpoczyna jako pracownik korporacji CRONUS, eksploruje zniszczone pustkowie, walczy z wrogami i dołącza do jednej z frakcji.",
+    "steam": 921800,
+    "upd": "2026-12-22",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/BepInEx/BepInEx"
+      }
+    ]
+  },
+  {
+    "game": "Utawarerumono: Prelude to the Fallen",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/utawarerumono/mods/4",
+    "genre": "RPG",
+    "dodano": "2026-12-22",
+    "img": "https://cdn.grypopolsku.pl/okladki/utawarerumono-prelude-to-the-fallen-66ef2a10.webp",
+    "steam": 1151450,
+    "upd": "2026-12-22"
+  },
+  {
+    "game": "Total Chaos",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/total-chaos",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/total-chaos-4b9bdf2f.webp",
+    "opis": "Total Chaos to survival horror, w którym gracz rozbija się podczas sztormu na wyspie Fort Oasis, opuszczonym i niszczejącym miejscu. Zbiera materiały i wytwarza prowizoryczną broń, aby stawić czoła potworom, a tajemnicza osoba przez krótkofalówkę prowadzi go w głąb wyspy. Gra ma dziewięć rozdziałów i została wydana 20 listopada 2025 roku przez studio Trigger Happy Interactive.",
+    "steam": 2208350,
+    "upd": "2026-12-23"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30378,56 +30432,19 @@
     }
   },
   {
-    "game": "Encased: A Sci-Fi Post-Apocalyptic RPG",
+    "game": "Abyssal Lapidary",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1",
-    "author": "ZLOCISZ84",
-    "link": "https://www.nexusmods.com/encased/mods/19",
-    "genre": "RPG",
-    "dodano": "2026-12-22",
-    "img": "https://cdn.grypopolsku.pl/okladki/encased-a-sci-fi-post-apocalyptic-rpg-6d1907a1.webp",
-    "opis": "Encased to taktyczne RPG science fiction z turowym systemem walki, osadzone w alternatywnych latach 1970., po odkryciu na pustyni ogromnego artefaktu zwanego Kopułą. Gracz rozpoczyna jako pracownik korporacji CRONUS, eksploruje zniszczone pustkowie, walczy z wrogami i dołącza do jednej z frakcji.",
-    "steam": 921800,
-    "upd": "2026-12-22",
-    "linki": [
-      {
-        "t": "GitHub",
-        "u": "https://github.com/BepInEx/BepInEx"
-      }
-    ]
-  },
-  {
-    "game": "Utawarerumono: Prelude to the Fallen",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1",
-    "author": "VVeasel",
-    "link": "https://www.nexusmods.com/utawarerumono/mods/4",
-    "genre": "RPG",
-    "dodano": "2026-12-22",
-    "img": "https://cdn.grypopolsku.pl/okladki/utawarerumono-prelude-to-the-fallen-66ef2a10.webp",
-    "steam": 1151450,
-    "upd": "2026-12-22"
-  },
-  {
-    "game": "Total Chaos",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
     "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/total-chaos",
-    "genre": "Przygodowa",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/abyssal_lapidary",
+    "genre": "RPG",
     "dodano": "2026-12-23",
-    "img": "https://cdn.grypopolsku.pl/okladki/total-chaos-4b9bdf2f.webp",
-    "opis": "Total Chaos to survival horror, w którym gracz rozbija się podczas sztormu na wyspie Fort Oasis, opuszczonym i niszczejącym miejscu. Zbiera materiały i wytwarza prowizoryczną broń, aby stawić czoła potworom, a tajemnicza osoba przez krótkofalówkę prowadzi go w głąb wyspy. Gra ma dziewięć rozdziałów i została wydana 20 listopada 2025 roku przez studio Trigger Happy Interactive.",
-    "steam": 2208350,
+    "img": "https://cdn.grypopolsku.pl/okladki/abyssal-lapidary-5ade82dd.webp",
+    "opis": "Abyssal Lapidary to gra z gatunku RPG i symulacji zarządzania, osadzona w podziemnym mieście Fathomholm w stylu wiktoriańskim. Gracz dziedziczy podupadający dom Vermilion House i pracuje jako lapidarz, oceniając surowe rudy, szlifując kamienie i wytwarzając biżuterię dla dziwnych klientów. Podczas pracy odkrywa sekrety ukryte pod miastem, a niektóre minerały zaczynają wywoływać halucynacje.",
+    "steam": 3797790,
     "upd": "2026-12-23"
   }
 ]

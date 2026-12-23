@@ -1789,15 +1789,19 @@ function okMsg(x){var u=me(),moje=u&&x.user_id===u.id;
   return '<div class="okmsg'+(moje?' my':'')+'" data-okid="'+(+x.id)+'"><span class="okau">'+av(x.avatar_url,x.author)+'</span><div class="b"><small>'+
     (x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)+' · '+esc(ago(x.created_at))+'</small>'+esc(x.tresc)+'</div>'+
     (moje||isMod()?'<button type="button" class="okx" data-okx="'+(+x.id)+'" title="Usuń wiadomość" aria-label="Usuń wiadomość">✕</button>':'')+'</div>'}
+// (23.12) nowe konto pisze na czacie dopiero po 24 godzinach (pilnuje tego baza: okazje_czat_autor); rola (ADMIN, MOD, opiekun, DEV) = od razu
+function okCzatOd(){var u=me(),t=u&&u.created_at?new Date(u.created_at).getTime()+864e5:0;return t&&t>Date.now()&&!role()&&!isMod()?t:0}
+function okCzatDol(){return !me()?"z":okCzatOd()?"n":"f"}
 function okCzatHtml(){var u=me(),l=OKC||[];
   return '<h3>'+oki("chat")+' Czat okazji <span class="oklive"><i></i>na żywo</span></h3>'+
     '<div class="okml" id="okml">'+(OKC?(l.length?l.map(okMsg).join(""):'<p class="oksub okpusty">Tu jeszcze cisza. Znalazłeś dobrą promocję? Napisz pierwszy!</p>'):'<div class="twsk" style="height:60px"></div>')+'</div>'+
-    (u?'<form class="okin" id="okcf" autocomplete="off"><input id="okci" maxlength="300" placeholder="Napisz na czacie okazji…" aria-label="Wiadomość na czacie okazji"><button type="submit">Wyślij</button></form>':
+    (u&&okCzatOd()?'<p class="oknowe" id="okcn">'+oki("hour")+'<span>Nowe konta mogą tu pisać po 24&nbsp;godzinach.</span></p>':
+     u?'<form class="okin" id="okcf" autocomplete="off"><input id="okci" maxlength="300" placeholder="Napisz na czacie okazji…" aria-label="Wiadomość na czacie okazji"><button type="submit">Wyślij</button></form>':
        '<button type="button" class="okzal" data-act="zaloguj">Zaloguj się, żeby pisać na czacie</button>')}
 function okCzatRys(){var c=$("okczat");if(!c)return;var l=$("okml"),dol=!l||l.scrollHeight-l.scrollTop-l.clientHeight<40,inp=$("okci"),v=inp?inp.value:"",fo=inp&&document.activeElement===inp;
   var h=okCzatHtml();if(c._h===h)return;
-  if(l&&c._h&&(!!$("okcf"))===!!me()){var ml=h.match(/<div class="okml" id="okml">([\s\S]*)<\/div>(?:<form|<button)/);if(ml){if(l.innerHTML!==ml[1])l.innerHTML=ml[1];c._h=h;if(dol)l.scrollTop=l.scrollHeight;return}}   // tylko lista – pole z wpisanym tekstem zostaje
-  c.innerHTML=h;c._h=h;var i2=$("okci");if(i2){i2.value=v;if(fo)i2.focus()}l=$("okml");if(l)l.scrollTop=l.scrollHeight}
+  if(l&&c._h&&c._dol===okCzatDol()){var ml=h.match(/<div class="okml" id="okml">([\s\S]*)<\/div>(?:<form|<button|<p class="oknowe")/);if(ml){if(l.innerHTML!==ml[1])l.innerHTML=ml[1];c._h=h;if(dol)l.scrollTop=l.scrollHeight;return}}   // tylko lista – pole z wpisanym tekstem zostaje
+  c.innerHTML=h;c._h=h;c._dol=okCzatDol();var i2=$("okci");if(i2){i2.value=v;if(fo)i2.focus()}l=$("okml");if(l)l.scrollTop=l.scrollHeight}
 function okCzatZap(){try{localStorage.setItem("ok.cz",JSON.stringify((OKC||[]).slice(-40)))}catch(e){}}
 function okCzatLaduj(cale){if(!sb)return;OKCT=Date.now();var last=!cale&&OKC&&OKC.length?OKC[OKC.length-1].id:0;
   var q=sb.from("okazje_czat").select(OKPOLA);q=last?q.gt("id",last).order("id",{ascending:true}).limit(40):q.order("id",{ascending:false}).limit(40);
@@ -1811,7 +1815,7 @@ function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazj
   .on("postgres_changes",{event:"DELETE",schema:"public",table:"okazje_czat"},function(p){var id=p&&p.old&&p.old.id;if(!id||!(OKC||[]).some(function(w){return w.id===id}))return;OKC=OKC.filter(function(w){return w.id!==id});okCzatZap();okCzatRys()})
   .subscribe(function(st){var by=OKRTOK;OKRTOK=st==="SUBSCRIBED";if(OKRTOK&&!by&&okJest())okCzatLaduj(true)})}catch(e){OKRT=null}}   // po (ponownym) połączeniu dociągamy, co mogło umknąć
 function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=null;OKRTOK=false}
-function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}okWypTik();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
+function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}okWypTik();if($("okcn")&&!okCzatOd())okCzatRys();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
   if(document.hidden)return;if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
 function okStart(){okDarmoRys();okDarmoLad();okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
   if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();okFLaduj();okUlLaduj();okZapLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}

@@ -163,7 +163,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twrfx.on .twrfx-b{display:none}
 .twrfx .twpub:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
 .twrfx-zal{flex:1;color:var(--muted)}
-.twrfx-ik{display:flex;gap:2px;margin-right:auto}
+.twrfx-ik{display:flex;gap:2px;margin-right:auto}.twedb .twpub{margin-left:0}
 .twrfi{margin:2px 0 8px}
 .twrfx .twa .twgal,.twa .twgal{margin-top:8px}
 .twsmall{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,color .15s}
@@ -1133,3 +1133,5 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 .pjtb{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px}.pjfz{display:inline-flex;align-items:center;gap:2px;padding-left:6px;border-left:1px solid var(--line)}.pjgal{margin-top:10px}.twin.pjyt{margin-top:10px}.twin.pjyt[hidden]{display:none}@media (max-width:480px){.pjfz{border-left:0;padding-left:0}}
 .cztab .pjth,.cztab .pjrw{grid-template-columns:24px minmax(0,1fr) 48px 36px 92px}.cznr{font-weight:800;color:var(--muted);text-align:center}.cztab .pjth span:first-child{text-align:center}.czik{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:18px;text-shadow:none}
 @media (max-width:700px){.cztab .pjrw{grid-template-columns:20px minmax(0,1fr)}.cztab .pjtel{flex-basis:100%}}
+/* (23.12) edycja wpisu / odpowiedzi: ikonki zdjęcia, aparatu i emoji po lewej, „Anuluj / Zapisz” po prawej */
+.twedim{margin-top:8px}.twedb{justify-content:flex-end;margin-top:8px}.twedik{display:inline-flex;align-items:center;gap:2px;margin-right:auto}.twedb .twpub{margin-left:0}

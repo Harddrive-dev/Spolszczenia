@@ -643,7 +643,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
       '<div class="twrow" role="radiogroup" aria-label="Rodzaj wpisu">'+rzKeys().map(function(k){return '<button type="button" class="twrb r-'+k+(S.rz===k?" on":"")+'" role="radio" aria-checked="'+(S.rz===k)+'" data-rz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>'+
       '<div class="twgpick" id="twgp">'+(S.graSel?'<span class="twgsel">'+(gs&&gs.dz?esc(gs.ik):"🎮")+' <span id="twgn">'+esc(graNazwa(S.graSel))+'</span><button type="button" data-act="grax" aria-label="Usuń">✕</button></span>':'<input class="twin" id="twg" type="search" autocomplete="off" placeholder="Gra albo dział (opcjonalnie) – zacznij wpisywać…" aria-label="Gra albo dział"><div class="twglist" id="twgl" hidden></div>')+'</div>'+
       '<div id="twsim"></div>'+
-      '<div class="twfmtw">'+fmtBar()+'</div><textarea class="twtb" id="twb" maxlength="10000" rows="3" placeholder="Dodaj szczegóły: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
+      '<textarea class="twtb" id="twb" maxlength="10000" rows="3" placeholder="Dodaj szczegóły: wersja gry i spolszczenia, co robisz, co się dzieje…" aria-label="Treść">'+esc(d.b||"")+'</textarea>'+
       '<div class="twimgin" id="twimgs">'+imgsHtml()+'</div>'+
       (yt?'<input class="twin" id="twy" placeholder="Link do filmu YouTube" aria-label="Link do filmu YouTube" value="'+esc(d.y||"")+'">':'')+
       '<p class="twerr" id="twe" hidden></p>'+
@@ -757,7 +757,9 @@ function lbOpen(a,i){var o=document.createElement("div");o.className="twlb";o.se
 // po nowym wpisie automat od razu przygotowuje jego stronę dla Google (jak przy innych zmianach na stronie)
 function odswiez(){try{if(sb&&sb.functions)sb.functions.invoke("odswiez",{body:{}}).catch(function(){})}catch(e){}}
 
-// ---------- (15.12) formatowanie wpisów (dla wszystkich) ----------
+// ---------- (15.12) formatowanie wpisów ----------
+// (23.12, właściciel) przyciski formatowania (fmtBar) TYLKO w projektach – w temacie projektu i w formularzu projektu; zwykłe wpisy i odpowiedzi bez nich.
+// Wyświetlanie zostaje wspólne, żeby starsze wpisy z listami wyglądały tak jak dotąd.
 // **pogrubienie**, *kursywa*, „## nagłówek”, listy „- ” i „1. ”, zwijany fragment „[zwijane: Tytuł] … [/zwijane]”. Tekst bez tych znaczków – jak dawniej (tx).
 var FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
 function fmtIn(h){return h.split(/(<[^>]+>)/).map(function(p,i){if(i%2)return p;return p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")}).join("")}
@@ -1076,7 +1078,7 @@ function replyFormX(box,parent){var cp=me()?null:cpPam(),u=me()||(cp?{id:cp.u}:n
     '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><div class="twimgin twrfi"></div></div>'+
     (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
     '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn()+
-      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+fmtBar()+'</span>'+
+      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+(w.rodzaj==="projekt"?fmtBar():'')+'</span>'+
     (!parent&&w.rodzaj==="projekt"&&w.user_id!==u.id?'<button type="button" class="twsmall twbug" data-act="bugtg" aria-pressed="false" title="Zaznacz, jeśli zgłaszasz błąd w spolszczeniu – autor oznaczy go jako naprawiony">🐞 Zgłaszam błąd</button>':'')+
     (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
     '<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'"'+dis+'>Odpowiedz</button></div></div>';
@@ -1110,6 +1112,7 @@ document.addEventListener("paste",function(e){var t=e.target;if(!t||!t.closest)r
   if(t.id==="twczt"){e.preventDefault();czFoto(pl[0]);return}   // (3.12) zdjęcie wklejone w czacie
   var rb=t.closest(".twrfx");if(rb&&rb._add){e.preventDefault();rb._add(pl);return}
   var pb=t.closest(".pjfm");if(pb&&pb._add){e.preventDefault();pb._add(pl);return}   // (22.12) formularz projektu
+  var eb=t.closest("[data-tx]");if(eb&&eb._add){e.preventDefault();eb._add(pl);return}   // (23.12) edycja wpisu / odpowiedzi
   if(t.closest("#twbox")){e.preventDefault();compOpen();imgsAdd(pl)}});
 function sendReply(btn){var box=btn.closest(".twrf")||btn.closest("[id^=rf-]"),ta=box.querySelector("textarea"),e=box.querySelector(".twerr"),p=+btn.getAttribute("data-p")||null,v=ta.value.trim(),im=box._imgs||[];
   if(!v&&!im.length){e.textContent="Wpisz treść odpowiedzi albo dodaj zdjęcie.";e.hidden=false;return}var u=me();if(!u){login();return}
@@ -1166,21 +1169,37 @@ function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=
 
 // ---------- edycja / usuwanie / rozwiązanie / przypięcie / zgłoszenie ----------
 function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id});if(!x)return;var el=document.querySelector('[data-tx="'+(kind==="w"?"w":"o"+id)+'"]');if(!el)return;
-  var h=kind==="w"?document.querySelector('[data-tx="t"]'):null;
+  var h=kind==="w"?document.querySelector('[data-tx="t"]'):null,moje=x.user_id===(me()||{}).id;
   // (5.12) przy edycji wpisu (z tytułem) można też zmienić rodzaj – np. Dyskusja → Zapowiedzi
   var rzr=h&&!(x.rodzaj==="projekt"&&!isMod())?'<div class="twrow twedrz" role="radiogroup" aria-label="Rodzaj wpisu" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">'+rzKeys(true).map(function(k){return '<button type="button" class="twrb r-'+k+(x.rodzaj===k?" on":"")+'" role="radio" aria-checked="'+(x.rodzaj===k)+'" data-edrz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'';
-  el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+'<div class="twfmtw">'+fmtBar()+'</div><textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><p class="twerr" hidden></p><div class="twrow" style="justify-content:flex-end;margin-top:8px"><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
+  el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+(S.wpis&&S.wpis.rodzaj==="projekt"?'<div class="twfmtw">'+fmtBar()+'</div>':'')+'<textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><div class="twimgin twedim"></div><p class="twerr" hidden></p>'+
+    // (23.12) te same ikonki co w polu odpowiedzi: zdjęcia i aparat (tylko autor – baza przyjmuje zdjęcia wyłącznie z jego folderu) + emoji
+    '<div class="twrow twedb"><span class="twedik">'+(moje?'<label class="twic twfile" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn():'')+
+    '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button></span><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
   el.style.whiteSpace="normal";if(h)h.style.display="none";
-  el.onclick=function(ev){var r=ev.target.closest&&ev.target.closest("[data-edrz]");if(!r)return;el.querySelectorAll("[data-edrz]").forEach(function(q){var on=q===r;q.classList.toggle("on",on);q.setAttribute("aria-checked",on)})};
+  // zdjęcia przy edycji: obecne jako miniatury z ✕, nowe zmniejszane od razu i wgrywane przy „Zapisz”
+  var ga=el.nextElementSibling;if(ga&&ga.classList.contains("twgal"))ga.style.display="none";
+  el._imgs=(x.zdjecia||[]).map(function(u){return {src:u,url:u}});var im=el.querySelector(".twedim"),fi=el.querySelector(".twedik .twfile input"),er=el.querySelector(".twerr");
+  el._paint=function(){im.innerHTML=el._imgs.map(function(z,i){return '<span class="twth"><img src="'+esc(z.src)+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-edim="'+i+'" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button></span>'}).join("");if(fi){fi.disabled=el._imgs.length>=MAXZ;fi.parentNode.classList.toggle("off",fi.disabled)}};
+  el._add=moje?function(a){var m=MAXZ-el._imgs.length;if(!a.length||im.querySelector(".twcnt"))return;er.hidden=a.length<=m;if(a.length>m)er.textContent="Najwyżej "+MAXZ+" zdjęcia.";a=a.slice(0,m);if(!a.length)return;
+    im.insertAdjacentHTML("beforeend",'<span class="twcnt">Przygotowuję zdjęcia…</span>');
+    a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(z){el._imgs.push(z)},function(e2){er.textContent=e2.message;er.hidden=false})})},Promise.resolve()).then(el._paint)}:null;
+  if(fi)fi.onchange=function(){var a=[].slice.call(fi.files||[]);fi.value="";el._add(a)};
+  el._paint();
+  el.onclick=function(ev){var ix=ev.target.closest&&ev.target.closest("[data-edim]");if(ix){ev.preventDefault();if(!im.querySelector(".twcnt")){el._imgs.splice(+ix.getAttribute("data-edim"),1);el._paint()}return}
+    var r=ev.target.closest&&ev.target.closest("[data-edrz]");if(!r)return;el.querySelectorAll("[data-edrz]").forEach(function(q){var on=q===r;q.classList.toggle("on",on);q.setAttribute("aria-checked",on)})};
   // (15.12) pole edycji od razu na całą treść (bez rozciągania), rośnie przy pisaniu; powyżej ~80% ekranu przewijane
   var eta=el.querySelector("textarea");function edGrow(){var y=window.scrollY;eta.style.height="auto";eta.style.height=Math.min(eta.scrollHeight+2,Math.max(240,Math.round(innerHeight*.8)))+"px";if(window.scrollY!==y)window.scrollTo(0,y)}
   eta.classList.add("twedta");eta.addEventListener("input",edGrow);edGrow();eta.focus({preventScroll:true})}
-function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-id"),el=b.closest("[data-tx]"),ta=el.querySelector("textarea"),ti=el.querySelector("input"),e=el.querySelector(".twerr");
+function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-id"),el=b.closest("[data-tx]"),ta=el.querySelector("textarea"),ti=el.querySelector("input.t"),e=el.querySelector(".twerr"),im=el._imgs||[],x0=(kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id}))||{};
+  if(el.querySelector(".twedim .twcnt"))return;   // zdjęcia jeszcze się przygotowują
   var upd={tresc:ta.value.trim()},rzb=el.querySelector("[data-edrz].on"),rzOld=kind==="w"&&S.wpis?S.wpis.rodzaj:null;if(rzb&&RZ[rzb.getAttribute("data-edrz")])upd.rodzaj=rzb.getAttribute("data-edrz");
   if(ti){upd.tytul=ti.value.trim();if(upd.tytul.length<3){e.textContent="Tytuł musi mieć co najmniej 3 znaki.";e.hidden=false;return}}
-  else if(!upd.tresc){e.textContent="Odpowiedź nie może być pusta.";e.hidden=false;return}
+  else if(!upd.tresc&&!im.length){e.textContent="Odpowiedź nie może być pusta.";e.hidden=false;return}
   b.disabled=true;b.textContent="Zapisuję…";
-  sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").update(upd).eq("id",id).select().single().then(function(r){if(r.error)throw r.error;
+  im.reduce(function(p,z,i){return p.then(function(){if(z.url)return;b.textContent="Wgrywam zdjęcie "+(i+1)+"/"+im.length+"…";return imgUpload(z).then(function(u){z.url=u})})},Promise.resolve()).then(function(){b.textContent="Zapisuję…";
+  var zd=im.map(function(z){return z.url});if(JSON.stringify(zd)!==JSON.stringify(x0.zdjecia||[]))upd.zdjecia=zd;
+  return sb.from(kind==="w"?"tawerna_wpisy":"tawerna_odp").update(upd).eq("id",id).select().single()}).then(function(r){if(r.error)throw r.error;
     if(kind==="w"){pmWpis(id,function(x){var y=wPam(r.data);y.moj_glos=x.moj_glos;y.moje_serce=x.moje_serce;return y});S.wpis=r.data;document.title=r.data.tytul+" – Tawerna – GryPoPolsku.pl";history.replaceState({tw:1},"",wUrl(r.data));
       if(upd.rodzaj&&upd.rodzaj!==rzOld)try{sb.functions.invoke("tawerna-discord",{body:{popraw:id}}).catch(function(){})}catch(z){}}   // nowy rodzaj także na Discordzie
     else{var i=S.odp.findIndex(function(o){return o.id===id});if(i>=0)S.odp[i]=r.data}

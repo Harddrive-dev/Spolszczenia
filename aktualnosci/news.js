@@ -90,7 +90,8 @@ async function powFetch(id){var c=hdrC(id),p0=+c.pow||0,m0=+c.msg||0;POWN={u:id,
   c=hdrC(id);c.pow=POWN.n;c.msg=POWN.m;try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.n!==p0||POWN.m!==m0)renderUser()}}catch(e){}}
 // (2.12) Moderator/admin: nowe zgłoszenia też w czerwonej liczbie przy nicku (jak na stronie głównej – ta sama pamięć hdr.c, klucz „sub”)
 // (8.12) admin: do liczby przy „Pulpit” dochodzą szkice newsów do zatwierdzenia (wpisy bez publikacji i bez godziny) – ta sama pamięć hdr.c, klucz „nwd”
-async function subFetch(id){try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new")];if(myRole==="admin")q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));
+// (23.12) bez zgłoszeń niedziałających linków (kind „link” – są tylko w Pulpit → Linki), tak samo jak w loadSubCount w index.html; zmieniać oba miejsca
+async function subFetch(id){try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new").neq("kind","link")];if(myRole==="admin")q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));
   var a=await Promise.all(q),r=a[0];if(r.error||typeof r.count!=="number"||!me()||me().id!==id)return;var c=hdrC(id),s0=+c.sub||0,d0=+c.nwd||0,d=a[1]&&!a[1].error&&typeof a[1].count==="number"?a[1].count:(myRole==="admin"?d0:0);
   c.sub=r.count;c.nwd=d;try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.u===id){POWN.s=r.count;POWN.d=d}if(r.count!==s0||d!==d0)renderUser()}catch(e){}}
 // ADMIN zamiast „Moderator” przy komentarzach admina (rola z funkcji „profil”, pytamy tylko o autorów z is_mod)

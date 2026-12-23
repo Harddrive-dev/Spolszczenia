@@ -12,7 +12,14 @@ function me(){return G.me?G.me():null}
 function role(){return G.role?G.role():null}
 function isMod(){var r=role();if(!r&&!G.ready&&typeof MEC!=="undefined"&&MEC)return !!MEC.mod;return r==="admin"||r==="mod"}   // (2.12) do czasu sprawdzenia roli – z pamięci (bez skakania lewego paska)
 function toast(t,err){if(G.toast)G.toast(esc(t),err);else console.log(t)}
-function login(){if(G.login)G.login();else location.href="/?zaloguj=1&wroc="+encodeURIComponent(location.pathname+location.search)}
+// (23.12, zgłoszenie właściciela z telefonu) dopóki logowanie się sprawdza, nie prosimy o zalogowanie: klik jest zapamiętany
+// i wykonuje się sam po wczytaniu sesji (loginPo w onAuth); okno logowania tylko, gdy sesji naprawdę nie ma
+var LOGEL=null;
+function czekaSesja(){return !me()&&!G.ready&&maTok()}
+function loginPo(){var q=LOGEL;LOGEL=null;if(!q)return;if(!me()){login();return}var el=q.el.isConnected?q.el:q.s?document.querySelector(q.s):null;if(el)el.click()}
+function login(){if(czekaSesja()){var ev=window.event,el=ev&&ev.type==="click"&&ev.target&&ev.target.closest?ev.target.closest("button,a"):null;
+    if(el)LOGEL={el:el,s:["data-act","data-id","data-o","data-v","data-g","data-okog","data-okzap"].map(function(k){var v=el.getAttribute(k);return v===null?"":"["+k+"="+JSON.stringify(v)+"]"}).join("")};return}
+  if(G.login)G.login();else location.href="/?zaloguj=1&wroc="+encodeURIComponent(location.pathname+location.search)}
 function hue(n){var h=0;String(n||"?").split("").forEach(function(c){h=(h*31+c.charCodeAt(0))%360});return h}
 function av(url,name){if(G.av)return G.av(url,name);var l=esc(String(name||"?").charAt(0).toUpperCase());
   return '<span class="cav" style="background:hsl('+hue(name)+',70%,70%)">'+(/^https:\/\//i.test(url||"")?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">':l)+'</span>'}
@@ -214,7 +221,7 @@ var ME_ING=false;   // (9.12) trwa wczytywanie moich danych (zapisane, obserwowa
 function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return Promise.resolve()}var uid=u.id;ME_ING=true;
   return Promise.all([sb.from("tawerna_obserwuj").select("gra").order("created_at",{ascending:true}),sb.from("tawerna_zapisane").select("wpis_id"),sb.rpc("powiad_nowe"),sb.rpc("tawerna_seen_at").then(function(r){return r},function(){return {}})]).then(function(a){if(!me()||me().id!==uid)return;
     ME={u:uid,obs:(a[0].data||[]).map(function(x){return x.gra}),zap:{},pn:+a[2].data||0,tw:[],twn:0,twSeen:(a[3]&&a[3].data&&Date.parse(a[3].data))||0};(a[1].data||[]).forEach(function(x){ME.zap[x.wpis_id]=1});
-    renderLeft();paintMine();zglLicz();
+    renderLeft();paintMine();zglLicz();loginPo();
     return twPowLoad().then(function(l){if(!me()||me().id!==uid)return;ME.tw=l;var sn=powSeen();ME.twn=sn?l.filter(function(x){return new Date(x.created_at).getTime()>sn}).length:Math.min(l.length,9);renderLeft();renderBottom()})},function(){}).then(function(){ME_ING=false},function(){ME_ING=false})}
 // przyciski „Zapisz” i „Obserwuj grę” po wczytaniu moich danych / po kliknięciu
 function paintMine(){document.querySelectorAll("[data-act=zap]").forEach(function(b){var on=!!ME.zap[b.getAttribute("data-id")];b.classList.toggle("on",on);b.innerHTML=(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span>';b.title=on?"Zapisane":"Zapisz na później"});
@@ -276,8 +283,8 @@ function renderBottom(){if(OKP)return;var n=$("twbn");if(!n){n=document.createEl
   var u=me(),ic=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
   n.innerHTML='<a href="/#katalog">'+ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')+'Katalog</a>'+
     '<a href="/tawerna/"'+(S.tryb==="pow"||S.tryb==="profil"?'':' class="on"')+' data-nav="">'+ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>')+'Tawerna</a>'+
-    (u?'<a href="/tawerna/?widok=powiadomienia" data-nav="pow"'+(S.tryb==="pow"?' class="on"':'')+'>':'<a href="/#/profil" data-act="zaloguj">')+ic('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>')+(u&&powN()?'<span class="bd">'+(powN()>99?"99+":powN())+'</span>':'')+'Powiadomienia</a>'+
-    (u?'<a href="/tawerna/?widok=profil" data-nav="profil"'+(S.tryb==="profil"?' class="on"':'')+'>':'<a href="/#/profil" data-act="zaloguj">')+ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')+'Profil</a>'}
+    '<a href="/tawerna/?widok=powiadomienia" data-nav="pow"'+(S.tryb==="pow"?' class="on"':'')+'>'+ic('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>')+(u&&powN()?'<span class="bd">'+(powN()>99?"99+":powN())+'</span>':'')+'Powiadomienia</a>'+
+    '<a href="/tawerna/?widok=profil" data-nav="profil"'+(S.tryb==="profil"?' class="on"':'')+'>'+ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')+'Profil</a>'}
 var LI={roz:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',szukaj:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   zgl:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',
   dla:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -290,8 +297,8 @@ var LI={roz:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>
 function li(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LI[k]+'</svg>'}
 function hashtag(n){return "#"+String(n||"").replace(/\[[^\]]*\]/g," ").replace(/['’`]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").split(/[^A-Za-z0-9]+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join("")}
 function renderLeft(){var l=$("twl");if(!l)return;if(!DZ0){DZ0=true;dzLoad()}var u=me()||(MEC&&!G.ready?{id:MEC.u}:null),f=S.view==="feed";meZapisz();if(!GRY&&ME.obs.length){gryLoad().then(renderLeft)}
-  function it(spec,on,ic,label,extra){var need=!u&&spec!==""&&spec!=="czas";
-    return '<a class="twmi'+(on?" on":"")+'" href="/tawerna/'+(spec?"?widok="+TRYB[spec]:"")+'" '+(need?'data-act="zaloguj"':'data-nav="'+spec+'"')+'>'+li(ic)+'<span>'+label+'</span>'+(extra||"")+'</a>'}
+  function it(spec,on,ic,label,extra){
+    return '<a class="twmi'+(on?" on":"")+'" href="/tawerna/'+(spec?"?widok="+TRYB[spec]:"")+'" '+'data-nav="'+spec+'"'+'>'+li(ic)+'<span>'+label+'</span>'+(extra||"")+'</a>'}
   if(u&&ME.obs.some(function(k){return jestPj(k)&&!pjNazwa(k)})&&!PJL_T&&sb)pjLaduj().then(renderLeft,function(){});
   var obsList=u?ME.obs.filter(function(k){return !jestDz(k)}).map(function(k){if(jestPj(k)){var pn=pjNazwa(k),pi=+k.slice(2);return pn?'<a class="twmi twtag'+(S.view==="watek"&&S.wid===pi?" on":"")+'" href="/tawerna/'+pi+'/" title="'+esc(pn)+' – projekt">📦 '+esc(pn)+'</a>':""}return '<a class="twmi twtag'+(f&&S.gra===k?" on":"")+'" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'" title="'+esc(graNazwa(k))+'">'+esc(graTag(k))+'</a>'}).join(""):"";
   l.innerHTML='<nav class="twnav" aria-label="Tawerna">'+
@@ -358,6 +365,7 @@ function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}
 // ---------- powiadomienia w Tawernie ----------
 function renderPow(){var c=$("twc"),u=me();if(!c)return;
   c.innerHTML='<div class="twgame twgh"><span class="twini">'+li("pow")+'</span><div class="twgt"><h2>Powiadomienia</h2><span class="d">Odpowiedzi, ❤️ i @wzmianki w Tawernie oraz pod Twoimi komentarzami</span></div></div><div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div></div>';
+  if(!u&&czekaSesja())return;   // sesja się sprawdza – zostaje szkielet, onAuth dorysuje
   if(!u){$("twlist").innerHTML='<div class="twempty"><b>Zaloguj się</b>Powiadomienia widzi tylko właściciel konta.</div>';return}
   var sn=powSeen();
   Promise.all([twPowLoad(),sb.rpc("moje_powiadomienia",{p_ile:60}).then(function(r){return r.data||[]},function(){return []}),gryLoad()]).then(function(a){if(S.tryb!=="pow")return;var tw=a[0],km=a[1],items=[];
@@ -505,7 +513,7 @@ var PROF={id:null,d:null};
 function pavGet(id){var u=me();if(u&&u.id===id&&G.avatar)return G.avatar()||"";try{var m=JSON.parse(localStorage.getItem("tw.pav")||"{}");return typeof m[id]==="string"?m[id]:""}catch(e){return ""}}
 function pavSet(id,a){try{var m=JSON.parse(localStorage.getItem("tw.pav")||"{}");delete m[id];m[id]=a||"";var k=Object.keys(m);while(k.length>50)delete m[k.shift()];localStorage.setItem("tw.pav",JSON.stringify(m))}catch(e){}}
 function renderProfil(){var c=$("twc"),u=me();if(!c)return;
-  if(S.tryb==="profil"){if(!u){c.innerHTML='<div class="twempty"><b>Zaloguj się</b>żeby zobaczyć swój profil.</div>';return}S.prof=u.id}
+  if(S.tryb==="profil"){if(!u&&czekaSesja()){c.innerHTML='<div class="twsk"></div><div class="twsk"></div>';return}if(!u){c.innerHTML='<div class="twempty"><b>Zaloguj się</b>żeby zobaczyć swój profil.</div>';return}S.prof=u.id}
   var id=S.prof,wl=!!(u&&u.id===id);
   if(PROF.id!==id){PROF={id:id,d:null,av:undefined,avc:pavGet(id),n:null};var pc=pm("tw.pf",id);if(pc&&pc.d){PROF.d=pc.d;PROF.n=pc.n||null;PROF.nick=pc.nick}}   // (2.12) profil od razu z pamięci
   function head(){var d=PROF.d||{},nick=d.nick||PROF.nick||"Gracz",n=PROF.n||{};
@@ -545,9 +553,9 @@ if(S.tryb==="pow")return renderPow();if(S.tryb==="zgl")return renderZgl();if(S.t
     (zwykly&&S.roz&&!S.gra?'<div class="twgame twgh rozh"><span class="twini" aria-hidden="true">'+li("roz")+'</span><div class="twgt"><h2>Rozwiązane problemy</h2><span class="d">Pytania i problemy, przy których autor oznaczył odpowiedź, która pomogła. Zanim zapytasz – sprawdź tutaj.</span></div></div>':'')+
     (zwykly?'<div id="twcomp"></div><div class="twtabs" role="tablist">'+SORTS.map(function(s){return '<button type="button" role="tab" class="twtab'+(S.sort===s[0]?" on":"")+'" aria-selected="'+(S.sort===s[0])+'" data-sort="'+s[0]+'">'+s[1]+'</button>'}).join("")+'</div>':'')+
     '<div class="twchips"><button type="button" class="twchip'+(!S.rodzaj&&!S.tryb&&!S.gra&&!S.roz?" on":"")+'" data-nav="">Dla Ciebie</button>'+
-      '<button type="button" class="twchip'+(S.tryb==="obs"?" on":"")+'" '+(me()?'data-nav="obs"':'data-act="zaloguj"')+'>Obserwowane</button><button type="button" class="twchip'+(S.tryb==="czas"?" on":"")+'" data-nav="czas">Na czasie</button>'+(zwykly?'<button type="button" class="twchip twchok'+(S.roz?" on":"")+'" data-nav="roz">✓ Rozwiązane</button>':'')+'<span id="twchdz" class="twchdz">'+dzChips()+'</span>'+
+      '<button type="button" class="twchip'+(S.tryb==="obs"?" on":"")+'" '+'data-nav="obs"'+'>Obserwowane</button><button type="button" class="twchip'+(S.tryb==="czas"?" on":"")+'" data-nav="czas">Na czasie</button>'+(zwykly?'<button type="button" class="twchip twchok'+(S.roz?" on":"")+'" data-nav="roz">✓ Rozwiązane</button>':'')+'<span id="twchdz" class="twchdz">'+dzChips()+'</span>'+
       (zwykly?RZL.map(function(k){return '<button type="button" class="twchip'+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'">'+RZ[k]+'</button>'}).join(""):'')+
-      '<button type="button" class="twchip'+(S.tryb==="zap"?" on":"")+'" '+(me()?'data-nav="zap"':'data-act="zaloguj"')+'>Zapisane</button>'+'</div>'+
+      '<button type="button" class="twchip'+(S.tryb==="zap"?" on":"")+'" '+'data-nav="zap"'+'>Zapisane</button>'+'</div>'+
     (zwykly?'<div class="twrz-row">'+'<button type="button" class="twrb'+(!S.rodzaj?" on":"")+'" data-nav="rall">Wszystkie</button>'+RZL.map(function(k){return '<button type="button" class="twrb r-'+k+(S.rodzaj===k?" on":"")+'" data-nav="r:'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'<button type="button" class="twrb twrbok'+(S.roz?" on":"")+'" data-nav="roz" title="Tylko wpisy z oznaczoną odpowiedzią, która pomogła">✓ Rozwiązane</button></div>':'')+
     '<div id="twlist" class="twc"><div class="twsk"></div><div class="twsk"></div><div class="twsk"></div></div>'+(S.gra===OKK&&!S.tryb?'</div>':'');
   // (17.12, strażnik na VPS: Tawerna CLS 0,11) 3 szkielety są niższe niż lista z HTML – stopka wskakiwała na ekran i po chwili zjeżdżała;
@@ -1247,7 +1255,6 @@ function navTo(spec){S.ptab="w";S.pjd="";if(spec!=="pjt"&&spec!=="pjg")S.pjnowy=
   S.view="feed";S.comp=false;var fu=feedUrl();if(OKP!==/^\/okazje\//.test(fu)){location.href=fu+(S.okd&&S.okd!==1?"":S.okd?"#za-darmo":"");return}history.pushState({tw:1},"",fu);route(true)}
 
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("tw"))return;
-  var bz=t.closest("#twbn [data-act=zaloguj]");if(bz){e.preventDefault();login();return}
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){return}
   var yt=t.closest(".twyt");if(yt&&!yt.querySelector("iframe")){e.preventDefault();e.stopPropagation();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.getAttribute("data-yt")+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.title="Film YouTube";yt.innerHTML="";yt.appendChild(f);return}
   var gi=t.closest(".twgi");if(gi){e.preventDefault();e.stopPropagation();galOpen(gi);return}
@@ -1255,7 +1262,9 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   var ci=t.closest(".twczmi");if(ci){e.preventDefault();e.stopPropagation();var cw=[].slice.call((ci.closest(".twczp")||document).querySelectorAll(".twczmi"));lbOpen(cw.map(function(x){return x.href}),Math.max(0,cw.indexOf(ci)));return}
   var vb=t.closest(".twvb");if(vb){e.preventDefault();e.stopPropagation();doVote(vb);return}
   var hs=t.closest("[data-tag]");if(hs&&hs.closest("#tw")){e.preventDefault();e.stopPropagation();szIdz("#"+hs.getAttribute("data-tag"),true);window.scrollTo(0,0);return}
-  var nav=t.closest("[data-nav]");if(nav&&nav.closest("#tw,.twfab,#twbn,#twczp")){e.preventDefault();e.stopPropagation();navTo(nav.getAttribute("data-nav"));return}
+  var nav=t.closest("[data-nav]");if(nav&&nav.closest("#tw,.twfab,#twbn,#twczp")){e.preventDefault();e.stopPropagation();var ns=nav.getAttribute("data-nav");
+    // widoki tylko dla zalogowanych: o logowaniu decydujemy przy kliknięciu (kafelki rysują się, zanim wróci sesja)
+    if(TRYB[ns]&&ns!=="czas"&&ns!=="szukaj"&&!me()&&!czekaSesja()){login();return}navTo(ns);return}
   var zt=t.closest("[data-ztab]");if(zt){ZTAB=zt.getAttribute("data-ztab");renderZgl();return}
   var zb=t.closest("[data-zgl]");if(zb){e.preventDefault();zglAkcja(zb);return}
   var ptb=t.closest("[data-ptab]");if(ptb){S.ptab=ptb.getAttribute("data-ptab");history.replaceState({tw:1},"",feedUrl());document.querySelectorAll("[data-ptab]").forEach(function(b){b.classList.toggle("on",b===ptb)});$("twlist").innerHTML='<div class="twsk"></div>';profList();return}
@@ -1309,7 +1318,7 @@ window.addEventListener("popstate",function(){readUrl();S.powrot=true;route(fals
 var lastAuth=null;
 function onAuth(){var u=me(),k=(u?u.id:"")+"|"+(role()||""),uid=u?u.id:"";if(k===lastAuth)return;
   var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;if(!uid){pmCzysc();MEC=null;try{localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp")}catch(e){}}
-  renderLeft();renderBottom();meLoad().then(function(){renderBottom();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap"||((S.tryb==="profil"||S.tryb==="osoba")&&S.ptab==="z"))){S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
+  renderLeft();renderBottom();meLoad().then(function(){renderBottom();loginPo();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap"||((S.tryb==="profil"||S.tryb==="osoba")&&S.ptab==="z"))){S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
   if(S.view==="feed"&&(S.tryb==="profil"||S.tryb==="pow"||S.tryb==="osoba"||S.tryb==="zgl")){renderFeed();return}
   if(pjD()){if(!uid&&S.pjnowy)pjZamknij();return}   // (22.12) działy projektów nie zależą od konta (formularz zostaje, jak był)
   if(S.view==="feed"){if(!S.comp||!uid)renderComp();if(first||prevUid===uid){if(S.rows.length)drawList();else if(!S.busy&&!S.koniec)loadMore(true)}else{S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}}

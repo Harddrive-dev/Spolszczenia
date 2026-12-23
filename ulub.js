@@ -22,19 +22,23 @@
   (function(){var u=tokUid();if(!u)return;try{var c=JSON.parse(localStorage.getItem(K)||"null");if(c&&c.u===u){S.u=u;S.p=c.p||{};S.z=c.z||{};S.n=c.n||{}}}catch(e){}})();
   var ladT=0;
   function wczytaj(){var g=G(),u=g.me(),t=++ladT;
-    if(!u){if(!tokUid()){S={u:null,p:{},z:{},n:{},ok:true};try{localStorage.removeItem(K)}catch(e){}pow()}return}
+    if(!u){if(CZ&&sesja()){CZ=null;g.login()}if(!tokUid()){S={u:null,p:{},z:{},n:{},ok:true};try{localStorage.removeItem(K)}catch(e){}pow()}return}
     if(!g.sb)return;
     // (9.12) trzy tabele równolegle; błąd = nic nie zmieniamy (zostaje pamięć), następne gp-auth ponowi
     var T=["p","z","n"];
     Promise.all(T.map(function(x){return g.sb.from(TB[x][0]).select(TB[x][2]).limit(500)})).then(function(r){
       if(t!==ladT||r.some(function(x){return x.error}))return;var N={u:u.id,p:{},z:{},n:{},ok:true};
       T.forEach(function(x,i){(r[i].data||[]).forEach(function(y){N[x][klucz(x,y)]=y})});
-      S=N;zapisz();pow()},function(){})}
+      S=N;zapisz();pow();dokoncz()},function(){})}
   function mapa(typ){return S[typ]||S.z}
   function czy(typ,k){return !!mapa(typ)[String(k)]}
   // (9.12) zapamiętany wygląd „Moje ulubione” (view.snap) jest po zmianie nieaktualny – usuwamy, chyba że widok jest na ekranie (zapisze się sam)
   function vsUsun(){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(c&&c["#/ulubione"]&&!(location.pathname==="/"&&location.hash==="#/ulubione")){delete c["#/ulubione"];localStorage.setItem("view.snap",JSON.stringify(c))}}catch(e){}}
-  function przelacz(typ,d){var g=G(),u=g.me();if(!u){g.login();return}
+  // (23.12) sesja jeszcze się sprawdza (jest zapisane logowanie) – serduszko czeka zamiast otwierać okno logowania
+  var CZ=null;
+  function sesja(){return window.__gp?!!window.__gp.ready:!!window.authReady}
+  function dokoncz(){var q=CZ;CZ=null;if(q&&czy(q.t,klucz(q.t,q.d))===q.b)przelacz(q.t,q.d)}
+  function przelacz(typ,d){var g=G(),u=g.me();if(!u){if(tokUid()&&!sesja()&&TB[typ]){CZ={t:typ,d:d,b:czy(typ,klucz(typ,d))};return}g.login();return}
     if(!g.sb||!TB[typ])return;if(S.u!==u.id){S={u:u.id,p:{},z:{},n:{},ok:false}}
     var m=mapa(typ),k=klucz(typ,d),bylo=m[k],t=TB[typ][0],kol=TB[typ][1];
     if(bylo)delete m[k];else m[k]=Object.assign({dodano:new Date().toISOString()},d);zapisz();pow();vsUsun();

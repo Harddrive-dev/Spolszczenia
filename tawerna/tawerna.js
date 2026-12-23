@@ -637,6 +637,7 @@ var CI={
   gra:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.6 1.4a2.5 2.5 0 0 1-4.2.6L15 15H9l-1.8 2a2.5 2.5 0 0 1-4.2-.6L2.4 15A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>',
   rz:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'};
 function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam();
+  if(!u&&!cp&&czekaSesja()){c._cp=0;c.innerHTML='<div class="twcomp twlog"><p>🍺 Sprawdzam logowanie…</p></div>';return}
   if(!u&&!cp){c._cp=0;c.innerHTML='<div class="twcomp twlog"><p>🍺 Zaloguj się, żeby napisać wpis, odpowiadać i głosować. Czytać może każdy.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var nick=u?(G.nick?G.nick():""):cp.n||"",a=u?(G.avatar?G.avatar():null):cp.a||null;
   if(u){var c0=store("tw.cp");if(!c0||c0.u!==u.id||c0.n!==nick||c0.a!==a)store("tw.cp",{u:u.id,n:nick,a:a})}
@@ -1071,13 +1072,14 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   var h=location.hash.match(/^#odp-(\d+)$/);if(h){var el=$("odp-"+h[1]);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}}else if(location.hash==="#odpowiedzi"){var o=$("odpowiedzi");if(o)o.scrollIntoView()}}
 function replyForm(box,parent){if(!box)return;var u=me();
   if(!parent&&box.id==="twrf0")return replyFormX(box);
-  if(parent&&u)return replyFormX(box,parent);   // (2.12) odpowiedź na odpowiedź – ten sam wygląd, wysuwa się
+  if(parent&&(u||czekaSesja()))return replyFormX(box,parent);   // (2.12) odpowiedź na odpowiedź – ten sam wygląd, wysuwa się
   if(!u){box.innerHTML='<div class="twlog"><p>Zaloguj się, żeby odpowiedzieć.</p><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"";
   box.innerHTML='<textarea class="twin" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><p class="twerr" hidden></p><div class="twrow"><button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true" style="margin-right:auto">'+CI.emo+'</button>'+(parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+'<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'">Odpowiedz</button></div>';
   var ta=box.querySelector("textarea");ta.oninput=function(){store(k,ta.value.trim()?ta.value:null)};if(parent)ta.focus()}
 // (2.12) jak na X: jedna linijka „Napisz odpowiedź…” ze zdjęciem i przyciskiem; po kliknięciu rozwija się (do kogo, emoji, większe pole)
 function replyFormX(box,parent){var cp=me()?null:cpPam(),u=me()||(cp?{id:cp.u}:null),w=S.wpis||{};   // (16.12) przed sprawdzeniem sesji – pole z pamięci (tw.cp), nie „Zaloguj się”
+  if(!u&&czekaSesja()){box.innerHTML='<div class="twrfx-r"><span class="twrfx-zal">Sprawdzam logowanie…</span><span class="twpub" style="visibility:hidden" aria-hidden="true">Zaloguj się</span></div>';return}
   if(!u){box.innerHTML='<div class="twrfx-r"><span class="twrfx-zal">Zaloguj się, żeby odpowiedzieć.</span><button type="button" class="twpub" data-act="zaloguj">Zaloguj się</button></div>';return}
   var k="tw.r."+u.id+"."+S.wid+"."+(parent||0),d=store(k)||"",nick=cp?cp.n||"":G.nick?G.nick():"",a=cp?cp.a||null:G.avatar?G.avatar():null,
     komu=parent?((S.odp||[]).find(function(o){return o.id===parent})||{}).author:w.author,dis=d.trim()?'':' disabled';
@@ -1317,7 +1319,8 @@ window.addEventListener("popstate",function(){readUrl();S.powrot=true;route(fals
 // (pole wpisu, przyciski Edytuj/Usuń, „Moje wpisy”). Późniejsze zalogowanie/wylogowanie – wczytujemy na nowo (moje głosy). Wpisany tekst zostaje w szkicu.
 var lastAuth=null;
 function onAuth(){var u=me(),k=(u?u.id:"")+"|"+(role()||""),uid=u?u.id:"";if(k===lastAuth)return;
-  var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;if(!uid){pmCzysc();MEC=null;try{localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp")}catch(e){}}
+  var first=lastAuth===null,prevUid=lastAuth===null?null:lastAuth.split("|")[0];lastAuth=k;if(uid)store("tw.cp",{u:uid,n:G.nick?G.nick():"",a:G.avatar?G.avatar():null});   // (23.12) nick i zdjęcie do pamięci także bez pola wpisu – następnym razem odpowiedź od razu z polem
+  if(!uid){pmCzysc();MEC=null;try{localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp")}catch(e){}}
   renderLeft();renderBottom();meLoad().then(function(){renderBottom();loginPo();if(S.view==="feed"&&(S.tryb==="obs"||S.tryb==="zap"||((S.tryb==="profil"||S.tryb==="osoba")&&S.ptab==="z"))){S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}});
   if(S.view==="feed"&&(S.tryb==="profil"||S.tryb==="pow"||S.tryb==="osoba"||S.tryb==="zgl")){renderFeed();return}
   if(pjD()){if(!uid&&S.pjnowy)pjZamknij();return}   // (22.12) działy projektów nie zależą od konta (formularz zostaje, jak był)
@@ -1819,12 +1822,13 @@ function okMsg(x){var u=me(),moje=u&&x.user_id===u.id;
     (moje||isMod()?'<button type="button" class="okx" data-okx="'+(+x.id)+'" title="Usuń wiadomość" aria-label="Usuń wiadomość">✕</button>':'')+'</div>'}
 // (23.12) nowe konto pisze na czacie dopiero po 24 godzinach (pilnuje tego baza: okazje_czat_autor); rola (ADMIN, MOD, opiekun, DEV) = od razu
 function okCzatOd(){var u=me(),t=u&&u.created_at?new Date(u.created_at).getTime()+864e5:0;return t&&t>Date.now()&&!role()&&!isMod()?t:0}
-function okCzatDol(){return !me()?"z":okCzatOd()?"n":"f"}
+function okCzatDol(){return !me()?czekaSesja()?"w":"z":okCzatOd()?"n":"f"}
 function okCzatHtml(){var u=me(),l=OKC||[];
   return '<h3>'+oki("chat")+' Czat okazji <span class="oklive"><i></i>na żywo</span></h3>'+
     '<div class="okml" id="okml">'+(OKC?(l.length?l.map(okMsg).join(""):'<p class="oksub okpusty">Tu jeszcze cisza. Znalazłeś dobrą promocję? Napisz pierwszy!</p>'):'<div class="twsk" style="height:60px"></div>')+'</div>'+
     (u&&okCzatOd()?'<p class="oknowe" id="okcn">'+oki("hour")+'<span>Nowe konta mogą tu pisać po 24&nbsp;godzinach.</span></p>':
      u?'<form class="okin" id="okcf" autocomplete="off"><input id="okci" maxlength="300" placeholder="Napisz na czacie okazji…" aria-label="Wiadomość na czacie okazji"><button type="submit">Wyślij</button></form>':
+     czekaSesja()?'<button type="button" class="okzal" disabled>Sprawdzam logowanie…</button>':
        '<button type="button" class="okzal" data-act="zaloguj">Zaloguj się, żeby pisać na czacie</button>')}
 function okCzatRys(){var c=$("okczat");if(!c)return;var l=$("okml"),dol=!l||l.scrollHeight-l.scrollTop-l.clientHeight<40,inp=$("okci"),v=inp?inp.value:"",fo=inp&&document.activeElement===inp;
   var h=okCzatHtml();if(c._h===h)return;

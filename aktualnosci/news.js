@@ -247,7 +247,15 @@ var PLERR=[
 function plMsg(t){t=String(t==null?"":t);PLERR.forEach(function(p){t=t.replace(p[0],p[1])});return t}
 function cmsg(t,err){var m=$("cmsg")||$("lmsg");if(m){m.textContent=plMsg(t);m.className="msg"+(err?" err":"")}}
 
-function openLogin(){if(!sb)return alert("Logowanie jest chwilowo niedostępne.");openModal(loginHtml())}
+// (23.12) klik zalogowanego, zanim wróci sesja: bez okna logowania – przycisk zapamiętany, klikany po sprawdzeniu sesji (logPonow w gpAuth);
+// serduszko gry i gwiazdki mają swoją kolejkę (__gpFavClick, __ocPending)
+var sesOk=false,LOGK=null;
+function sesTok(){try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}catch(e){}return false}
+function logPonow(){var q=LOGK;LOGK=null;if(!q)return;if(!me()){openLogin();return}if(q.el&&q.el.isConnected)q.el.click()}
+function openLogin(){if(!sb)return alert("Logowanie jest chwilowo niedostępne.");
+  if(!sesOk&&!me()&&sesTok()){var ev=window.event,t=ev&&ev.type==="click"&&ev.target&&ev.target.closest?ev.target.closest("button,a"):null;
+    if(t&&t.id==="gfav"){window.__gpFavClick=1;return}LOGK={el:t&&!t.closest(".ocs")?t:null};return}
+  openModal(loginHtml())}
 document.addEventListener("click",async function(ev){
   var t=ev.target.closest&&ev.target.closest("button");if(!t||!sb)return;
   try{
@@ -611,12 +619,12 @@ function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;
   // (3.12) „Powiadom mnie” po kliknięciu Pobierz: gra od razu do ulubionych (powiadomienie o nowej wersji) – także gdy ktoś miał już konto
   if(fk&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fk))sb.from("favorites").insert({game_key:fk,seen:new Date().toISOString().slice(0,10)}).then(function(){if(typeof favCheck==="function")favCheck()},function(){});
   if(Date.parse(u.created_at||0)<t-60000)return;sb.rpc("zdarzenie",{p_nazwa:zr}).then(function(){},function(){})}catch(e){}}
-function gpAuth(){window.__gp.ready=1;if(!me())prywCzysc();rejZ();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}}
+function gpAuth(){sesOk=true;window.__gp.ready=1;if(!me())prywCzysc();rejZ();try{document.dispatchEvent(new Event("gp-auth"))}catch(e){}logPonow()}
 function boot(){
   var pg=document.body.getAttribute("data-page");
   if(pg==="list")initList();
   if(!sb){renderUser();if(pg==="post")initPost();gpAuth();return}
-  sb.auth.getSession().then(function(r){session=r.data.session;renderUser();favCheck();ocMine();
+  sb.auth.getSession().then(function(r){session=r.data.session;sesOk=true;renderUser();favCheck();ocMine();
     // sesja zamknięta na serwerze (np. „Wyloguj” na innym urządzeniu) → wylogowanie tylko tutaj, żeby strona nie udawała zalogowania
     if(session)setTimeout(function(){sb.auth.getUser().then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))sb.auth.signOut({scope:"local"})}).catch(function(){})},1500);
     return loadRole()}).then(function(){if(pg==="post"){initPost()}else renderUser();gpAuth()},function(){renderUser();if(pg==="post")initPost();gpAuth()});

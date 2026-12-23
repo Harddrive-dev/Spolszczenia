@@ -1638,7 +1638,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=18" defer></script><script src="/ulub.js?v=4" defer></script>
+<script src="/powiad.js?v=18" defer></script><script src="/ulub.js?v=5" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -1966,7 +1966,7 @@ $("f_gryb").onclick=function(){$("f_gryw").style.display="";this.style.display="
 $("f_lekb").onclick=function(){$("f_lekw").style.display="";this.style.display="none";this.setAttribute("aria-expanded","true");$("f_lore").focus()};
 $("f_loginb").onclick=function(){fSave();openModal(loginHtml())};
 async function submitReport(kind,game,data,note,status){
-  if(!me()){openModal(loginHtml());return {err:"Aby wysłać zgłoszenie, zaloguj się."}}
+  if(!me()){if(authWait())return {err:"Sprawdzam logowanie – spróbuj za chwilę."};openModal(loginHtml());return {err:"Aby wysłać zgłoszenie, zaloguj się."}}
   var row={kind:kind,game:game,data:data,note:note||null,user_name:nick()||null};if(status)row.status=status;
   var r=await sb.from("submissions").insert(row);
   if(r.error)return {err:/Zbyt szybko|limit/i.test(r.error.message)?r.error.message:"Nie udało się wysłać zgłoszenia: "+r.error.message};
@@ -1978,7 +1978,7 @@ $("send").onclick=async function(){
   if(v("f_link2")&&!L2(v("f_link2"),v("f_link")))return say("Link zapasowy musi zaczynać się od https:// i różnić się od głównego.",1);
   if((v("f_lore")&&!/^https?:\/\//i.test(v("f_lore")))||(v("f_gr")&&!/^https?:\/\//i.test(v("f_gr"))))return say("Linki do lektora muszą zaczynać się od https://",1);
   if(!CM)return say("Wysyłanie zgłoszeń jest chwilowo niedostępne.",1);
-  if(!me()){say("Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).",1);openModal(loginHtml());return}
+  if(!me()){if(logCzeka()){say("Sprawdzam logowanie…");return}say("Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).",1);openModal(loginHtml());return}
   var st=v("f_status");if(st==="Premiera"&&v("f_prem")&&!/^\d{4}-\d{2}-\d{2}$/.test(v("f_prem")))return say("Podaj poprawną datę premiery.",1);
   var data={game:v("f_game"),platform:v("f_platform")||"PC",genre:v("f_genre"),type:v("f_type"),status:st,prog:isProgSt(st)?Math.max(0,Math.min(100,+v("f_prog")||0)):100,ver:(wymagaProc(st)||st==="Premiera")?"":v("f_ver"),author:v("f_author"),upd:new Date().toISOString().slice(0,10),link:v("f_link")};if(L2(v("f_link2"),data.link))data.link2=L2(v("f_link2"),data.link);
   if(st==="Premiera"&&v("f_prem"))data.premiera=v("f_prem");
@@ -2125,6 +2125,14 @@ var myRole=null,roleLoaded=false,authReady=false,myPlat=[];
 // Tak samo rozpoznają to strony gier (LAZY_HEAD w scripts/gry.mjs).
 function authTok(){try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}catch(e){}return false}
 function authWait(){return !!(CM&&!authReady&&authTok())}
+// (23.12, zgłoszenie z telefonu) klik zalogowanego, zanim wróci sesja (serduszko, głos, znajomi…): bez okna logowania –
+// zapamiętujemy przycisk i klikamy go sami po sprawdzeniu sesji; okno logowania dopiero, gdy sesji naprawdę nie ma.
+// Każde nowe „if(!me())” przy przycisku: najpierw if(logCzeka())return;
+var LOGK=null;
+function logCzeka(){if(!authWait())return false;var ev=window.event,t=ev&&ev.type==="click"&&ev.target&&ev.target.closest?ev.target.closest("button,a,[data-fk],[role=button]"):null;
+  if(t){var s=t.tagName.toLowerCase();[].forEach.call(t.attributes,function(a){if(a.name==="id"||/^data-/.test(a.name))s+="["+a.name+"="+JSON.stringify(a.value)+"]"});LOGK={el:t,s:/\[/.test(s)?s:""}}return true}
+function logPonow(){var q=LOGK;if(!q||!authReady)return;LOGK=null;if(!me()){openModal(loginHtml());return}
+  var n=0,iv=setInterval(function(){if(!FAV.ok&&n++<40)return;clearInterval(iv);var el=q.el.isConnected?q.el:q.s?document.querySelector(q.s):null;if(el)el.click()},100)}   // czekamy na ulubione, żeby serduszko wiedziało, co przełączyć
 // Gdy sesja już się odtworzy, rysujemy widok jeszcze raz (dla niezalogowanych nie robi tego loadRole).
 function refreshView(){if(!CM)return;
   if(onAdd)renderAdd();else if(onSubs)renderSubs();else if(onMods)renderMods();else if(onNews)renderNews();else if(onSteam)renderSteam();else if(onFav)renderFav();else if(onKonto)renderKonto()}
@@ -2329,7 +2337,7 @@ function cmsg(t,err){var m=$("cmsg")||$("lmsg");if(m){m.textContent=plMsg(t);m.c
 $("mclose").onclick=closeModal;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 if(CM){
-  $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){openModal(loginHtml());return}$("umenu").className="umenu";goView(PHASH);window.scrollTo(0,0)}; // (4.12) klik w nick = od razu profil; menu konta jest teraz panelem na profilu (pfSide)
+  $("ubtn").onclick=function(e){e.stopPropagation();if(!me()){if(logCzeka())return;openModal(loginHtml());return}$("umenu").className="umenu";goView(PHASH);window.scrollTo(0,0)}; // (4.12) klik w nick = od razu profil; menu konta jest teraz panelem na profilu (pfSide)
   $("umodt").onclick=function(){$("umenu").className="umenu";goView(umodtHash())};   // (14.12) DEV z grupą ze statystykami → #/statystyki; (4.12) jedna pozycja: admin → Pulpit, moderator → Zgłoszenia; reszta w pasku zakładek (modBar)
   $("ulogout").onclick=function(){$("umenu").className="umenu";sb.auth.signOut({scope:"local"})}; // tylko to urządzenie (domyślnie Supabase wylogowuje wszędzie)
   document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("#uchip"))$("umenu").className="umenu"});
@@ -2373,7 +2381,7 @@ if(CM){
     }catch(e){cmsg("Błąd: "+((e&&e.message)||e),1)}
   });
   loadCounts();loadOceny();loadWiesci();loadKom();
-  sb.auth.getSession().then(function(r){session=r.data.session;authReady=true;updateAuth();refreshView();loadRole();loginFromLink();steamBoot();setTimeout(sessCheck,1500)});
+  sb.auth.getSession().then(function(r){session=r.data.session;authReady=true;updateAuth();refreshView();loadRole();loginFromLink();steamBoot();logPonow();setTimeout(sessCheck,1500)});
   sb.auth.onAuthStateChange(function(ev,s){var wasIn=!!(session&&session.user),wasId=wasIn?session.user.id:null;session=s;authReady=true;
     // Po powrocie do karty Supabase odświeża sesję (SIGNED_IN / TOKEN_REFRESHED) – to ta sama osoba, więc nie rysujemy
     // niczego od nowa (inaczej znikało to, co ktoś zaczął wpisywać: komentarz, zgłoszenie, moderator, wpis…). Tylko pasek u góry.
@@ -3046,7 +3054,7 @@ document.addEventListener("click",async function(e){
     var chg=[];if(kind==="edit")[["status","rp_status",g3.status],["ver","rp_ver",g3.ver],["author","rp_author",g3.author],["genre","rp_genre",g3.genre],["link","rp_link",g3.link]].forEach(function(x){var nv=val(x[1]);if(nv!==String(x[2]||"")&&!(nv===""&&!x[2]))chg.push({field:x[0],from:x[2]||"",to:nv})});
     var dd={key:k,currentLink:g3.link||""};if(kind==="edit")dd.changes=chg;if(kind==="link")dd.newLink=val("rp_link");
     if(!CM){msg.textContent="Wysyłanie zgłoszeń jest chwilowo niedostępne.";msg.className="msg err";return}
-    if(!me()){msg.textContent="Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).";msg.className="msg err";return}
+    if(!me()){if(logCzeka())return;msg.textContent="Aby wysłać zgłoszenie, zaloguj się (ikona w lewym górnym rogu).";msg.className="msg err";return}
     e.target.disabled=true;var rr=await submitReport(kind,g3.game,dd,note);e.target.disabled=false;
     if(rr.ok){msg.textContent="Dziękujemy! Zgłoszenie trafiło do moderacji.";msg.className="msg";e.target.style.display="none"}else{msg.textContent=rr.err;msg.className="msg err"}}
 });
@@ -3179,7 +3187,7 @@ async function steamFetch(force){STEAM.loading=true;steamUI();
   catch(e){STEAM.msg={t:"Nie udało się pobrać listy gier ze Steama. Spróbuj ponownie za chwilę.",err:1}}
   STEAM.loading=false;steamUI()}
 function steamConnect(){
-  if(!me()){openModal(loginHtml());return}
+  if(!me()){if(logCzeka())return;openModal(loginHtml());return}
   var n=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem("steam.n",n)}catch(e){}
   var site=location.origin+"/",q={"openid.ns":"http://specs.openid.net/auth/2.0","openid.mode":"checkid_setup","openid.return_to":site+"?steam=cb&n="+n,"openid.realm":site,"openid.identity":"http://specs.openid.net/auth/2.0/identifier_select","openid.claimed_id":"http://specs.openid.net/auth/2.0/identifier_select"};
   try{localStorage.setItem("steam.tip","1")}catch(e){}
@@ -3299,7 +3307,7 @@ function showSteam(){if(!onSteam)STEAM.fresh=null;enterView("steam","Twoje gry z
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;var id=t.id;
   if(id==="steambtn"){e.stopPropagation();$("umenu").className="umenu";if(!me()){try{localStorage.setItem("steam.tip","1")}catch(e2){}goView(STHASH);return}if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
   if(id==="usteam"){$("umenu").className="umenu";if(STEAM.st==="linked"||STEAM.st===null)goView(STHASH);else steamConnect();return}
-  if(id==="steamtipgo"){try{localStorage.setItem("steam.tip","1")}catch(e2){}stZd("st_klik");steamUI();if(!me()){try{localStorage.setItem("rej.z",String(Date.now()));localStorage.setItem("rej.s","st")}catch(e4){}openModal(loginHtml())}else steamConnect();return}
+  if(id==="steamtipgo"){try{localStorage.setItem("steam.tip","1")}catch(e2){}stZd("st_klik");steamUI();if(!me()){if(logCzeka())return;try{localStorage.setItem("rej.z",String(Date.now()));localStorage.setItem("rej.s","st")}catch(e4){}openModal(loginHtml())}else steamConnect();return}
   if(id==="steamtipno"){try{localStorage.setItem("steam.tip","1")}catch(e2){}steamUI();return}
   if(id==="stconnect"){steamConnect();return}
   if(id==="stlogin"){openModal(loginHtml());return}
@@ -3411,7 +3419,7 @@ function favUI(){if(WYB&&$("wybl"))wybRys();var u=me(),n=0,un=0,pel=!!(items.len
 function favToast(h,err){var t=$("favtoast");if(!t){t=document.createElement("div");t.id="favtoast";t.setAttribute("role","status");document.body.appendChild(t)}
   t.className="favtoast show"+(err?" err":"");t.innerHTML=h;clearTimeout(favTT);favTT=setTimeout(function(){t.className="favtoast"},5000)}
 async function favToggle(k){
-  if(!me()){openModal(loginHtml());return}
+  if(!me()){if(logCzeka())return;openModal(loginHtml());return}
   if(!CM)return;
   if(!FAV.ok){favToast("Chwila, wczytuję Twoje ulubione…");return}
   if(FAV.busy[k])return;FAV.busy[k]=1;
@@ -3958,7 +3966,7 @@ function znBtn(d){if(!CM||d.wlasny)return "";if(!jaId())return '<button class="b
   if(z.stan==="otrzymane")return '<button class="btn on" type="button" data-zn="przyjmij"><i class=ik-users></i> Przyjmij zaproszenie</button><button class="btn" type="button" data-zn="odrzuc">Odrzuć</button>';
   return '<button class="btn" type="button" data-zn="zapros"'+(z.stan==="odrzucone"?' disabled':'')+'><i class=ik-users></i> Dodaj do znajomych</button>'}
 async function znAkcja(b){var a=b.getAttribute("data-zn"),lista=b.hasAttribute("data-id"),id=lista?b.getAttribute("data-id"):(PRF.data&&PRF.data.id);if(!id)return;
-  if(!me()){openModal(loginHtml());return}
+  if(!me()){if(logCzeka())return;openModal(loginHtml());return}
   if(a==="usun"&&!confirm("Usunąć "+(b.getAttribute("data-nick")||"tę osobę")+" ze znajomych?"))return;
   var fn=a==="zapros"?["znajomi_zapros",{p_kto:id}]:a==="przyjmij"||a==="odrzuc"?["znajomi_odpowiedz",{p_kto:id,p_tak:a==="przyjmij"}]:["znajomi_usun",{p_kto:id}];
   b.disabled=true;PRF.znErr="";ZN.msg="";
@@ -4166,7 +4174,7 @@ async function wmAkcja(b){var a=b.getAttribute("data-wm");
   if(a==="blok"){var zb=!(WM.st&&WM.st.zablokowany);b.disabled=true;var r2=await sb.rpc("zablokuj",{p_kogo:WM.z,p_tak:zb});if(!r2.error){var s2=await sb.rpc("wiadomosc_status",{p_do:WM.z});if(!s2.error)WM.st=s2.data;await wmLoad(false)}renderProf();return}
   if(a==="usun"){if(!WM.usun){WM.usun=1;renderProf();setTimeout(function(){if(WM.usun){WM.usun=0;if(onProf&&PRF.sub==="wiadomosci")renderProf()}},4000);return}
     WM.usun=0;var r3=await sb.rpc("usun_rozmowe",{p_z:WM.z});if(!r3.error)sb.functions.invoke("tawerna-zdjecie",{body:{action:"sprzataj"}}).then(function(){},function(){});/* (3.12) zdjęcia z czatu znikają z dysku, gdy rozmowę usunęły obie strony */if(!r3.error&&PRF.data){loadMsgN();goView(pfUrl(PRF.data,"wiadomosci"))}return}
-  if(a==="napisz"){if(!me()){return openModal(loginHtml())}if(PRF.data)goView(PHASH+"/"+me().id+"/wiadomosci/"+PRF.data.id);return}
+  if(a==="napisz"){if(!me()){if(logCzeka())return;return openModal(loginHtml())}if(PRF.data)goView(PHASH+"/"+me().id+"/wiadomosci/"+PRF.data.id);return}
   if(a==="pblok"&&PRF.data){b.disabled=true;var zz=!(PRF.ws&&PRF.ws.zablokowany);var r4=await sb.rpc("zablokuj",{p_kogo:PRF.data.id,p_tak:zz});if(!r4.error){var s4=await sb.rpc("wiadomosc_status",{p_do:PRF.data.id});if(!s4.error)PRF.ws=s4.data}renderProf();return}}
 // Przyciski na cudzym profilu
 // Zdjęcie na profilu: własne – z myAvatar(); cudze – z tabeli „awatary” (doczytywane w tle), a bez wpisu – zdjęcie z konta
@@ -4276,7 +4284,7 @@ async function omSave(t){var er=$("omerr"),gv=(pfDod(PRF.data).omnie||{}).gra||"
   try{var r=await sb.rpc("profil_omnie_zapisz",{p_opis:$("omopis").value,p_platformy:pl,p_gra:gv,p_steam:$("omsteam").value,p_discord:$("omdc").value,p_youtube:$("omyt").value});if(r.error)throw r.error;
     if(PRF.data){PRF.data.dod=PRF.data.dod||{};PRF.data.dod.omnie=r.data;pfDodZapisz()}closeModal();renderProf()}
   catch(e){t.disabled=false;blad((e&&e.message)||"Nie udało się zapisać. Spróbuj ponownie.")}}
-async function pfSerceKlik(t){var d=PRF.data;if(!d||d.wlasny)return;if(!me()){openModal(loginHtml());return}
+async function pfSerceKlik(t){var d=PRF.data;if(!d||d.wlasny)return;if(!me()){if(logCzeka())return;openModal(loginHtml());return}
   t.disabled=true;try{var r=await sb.rpc("profil_serce",{p_profil:d.id});if(r.error)throw r.error;d.dod=d.dod||{};d.dod.serca=r.data.serca;d.dod.moje_serce=r.data.moje_serce;pfDodZapisz();renderProf()}
   catch(e){t.disabled=false;alert("Nie udało się: "+((e&&e.message)||e))}}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pfomed,#pfomed2,#omno,#omsave,#pfhs,#pfomdel,#ompl .pfpl,#omsg button");if(!t)return;
@@ -5103,7 +5111,7 @@ async function autoVote(key){
 document.addEventListener("click",function(ev){var b=ev.target&&ev.target.id==="vgorank";if(b){var tp=$("vtop");if(tp)tp.scrollIntoView({behavior:"smooth",block:"start"})}});
 document.addEventListener("click",async function(ev){
   var t=ev.target.closest&&ev.target.closest("button[data-vote]");if(!t)return;
-  if(!me()){VLOGIN=" ";renderVote($("vq")?$("vq").value:"");var lb=$("vlogin");if(lb&&lb.scrollIntoView)lb.scrollIntoView({behavior:"smooth",block:"nearest"});return}
+  if(!me()){if(logCzeka())return;VLOGIN=" ";renderVote($("vq")?$("vq").value:"");var lb=$("vlogin");if(lb&&lb.scrollIntoView)lb.scrollIntoView({behavior:"smooth",block:"nearest"});return}
   await castVote(t.getAttribute("data-vote"))});
 async function loadLeader(){try{var r=await sb.rpc("vote_counts",{w:0});var nl=(!r.error&&r.data)?r.data.slice(0,3).map(function(x){return{k:x.game_key,v:+x.votes}}):leadRows;if(!r.error)weekC({lead:nl});var zm=JSON.stringify(nl)!==JSON.stringify(leadRows)||!leadReady;leadRows=nl;leadReady=true;if(zm)renderLeader()}catch(e){leadReady=true;renderLeader()}}
 if(CM){loadLeader();setTimeout(function(){leadReady=true;markWeek();renderLeader()},3000);sb.rpc("vote_counts",{w:-1}).then(function(r){if(!r.error&&r.data&&r.data.length){var nk=r.data[0].game_key;weekC({win:nk});if(nk!==winnerKey){winnerKey=nk;if(weekReady&&items.length)renderHome()}}markWeek()}).catch(function(){markWeek()})}

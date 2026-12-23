@@ -478,5 +478,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/nowe-spolszczenia-homeworld-islands-ifsunsets.mp3",
   "czas": 101,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "kaption-polskie-napisy-genshin-honkai": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/kaption-polskie-napisy-genshin-honkai.mp3",
+  "czas": 109,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

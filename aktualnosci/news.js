@@ -102,7 +102,7 @@ function lvBadge(id){var v=LVM[id]||LVZ[id];return v?' <span class="ulv">Lv '+v+
 function fitChip(){var c=document.getElementById("uchip"),t=document.querySelector(".themes");if(!c||!t)return;c.style.maxWidth=Math.max(150,window.innerWidth-t.getBoundingClientRect().width-48)+"px"}
 window.addEventListener("resize",fitChip);
 // (2.12) pasek u góry zapamiętany w przeglądarce („hdr.h”, prywatne – kasowane po wylogowaniu): strony Aktualności, Tawerny i gier wstawiają go od razu, zanim wczyta się baza
-var ROLOK=0;function hdrH(u,h){try{var o=JSON.parse(localStorage.getItem("hdr.h")||"null");var r=ROLOK?myRole:(o&&o.u===u?o.r:null);if(!o||o.u!==u||o.h!==h||o.r!==r)localStorage.setItem("hdr.h",JSON.stringify({u:u,h:h,r:r}))}catch(e){}}
+var ROLOK=0;function hdrH(u,h){h=h.replace(/class="hic on"/g,'class="hic"');try{var o=JSON.parse(localStorage.getItem("hdr.h")||"null");var r=ROLOK?myRole:(o&&o.u===u?o.r:null);if(!o||o.u!==u||o.h!==h||o.r!==r)localStorage.setItem("hdr.h",JSON.stringify({u:u,h:h,r:r}))}catch(e){}}
 // (14.12) „📊 Statystyki” w menu DEV-a – każdy DEV z grupą (od 13.12 bez listy); grupy z pamięci „ja.c” (zapisuje strona główna)
 function statGr(u){try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return !!(c&&c.id===u&&(c.g||[]).some(function(x){return !!String(x||"").trim()}))}catch(e){return false}}
 function rolaZ(u){if(ROLOK)return myRole;if(myRole)return myRole;try{var o=JSON.parse(localStorage.getItem("hdr.h")||"null");return o&&o.u===u?o.r:null}catch(e){return null}}
@@ -121,7 +121,7 @@ if(!window.liczUstaw){window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj}
 function pdIk(pn,mn){var B=function(n,k){return liczSpan(k,n,"bn")};
   return '<a class="hic" data-pd="pow" href="/tawerna/?widok=powiadomienia" title="Powiadomienia'+(pn?" – nowe: "+pn:"")+'" aria-label="Powiadomienia'+(pn?", nowe: "+pn:"")+'">'+PD_DZW+B(pn,"pow")+'</a>'+
     '<a class="hic" data-pd="msg" href="/tawerna/?czat=1" title="Wiadomości'+(mn?" – nowe: "+mn:"")+'" aria-label="Wiadomości'+(mn?", nowe: "+mn:"")+'">'+PD_KOP+B(mn,"msg")+'</a>'}
-var PDV="17";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
+var PDV="18";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
 function pdHook(){if(window.GPPD)GPPD.przeczytane=function(k){var u=me();if(k!=="pow"||!u)return;POWN.n=0;try{var c=hdrC(u.id);c.pow=0;localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}renderUser()}}
 document.addEventListener("gppd",pdHook);
 // budowa paska bez liczb i opisów (porównanie: czy trzeba wstawiać od nowa)

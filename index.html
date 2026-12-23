@@ -1411,7 +1411,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   var s=JSON.parse(localStorage.getItem("hdr.snap")||"null");if(!s||!!s.u!==tok)return;var g=function(x){return document.getElementById(x)};
   g("uchip").style.display="";g("unm").textContent=s.nm||"";g("uav").innerHTML=s.av||"";
   [["ulv","lv"],["ubn","bn"],["steamn","sn"],["steamu","su"]].forEach(function(x){var e=g(x[0]);if(e){e.textContent=s[x[1]]||"";e.style.display=s[x[1]]?"":"none"}});
-  if(s.hi&&g("hicons"))g("hicons").innerHTML=s.hi;
+  if(s.hi&&g("hicons"))g("hicons").innerHTML=s.hi.replace(/class="hic on"/g,'class="hic"');   // (23.12) bez podświetlenia 🔔 ✉️ zapisanego przy otwartym okienku
   var b=g("steambtn");if(b){b.style.display=s.sb?"":"none";g("steamlbl").textContent=s.sl||""}}catch(e){}})();</script>
 
 <nav class="modbar" id="modbar" style="display:none" aria-label="Moderacja"></nav>
@@ -1638,7 +1638,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=17" defer></script><script src="/ulub.js?v=4" defer></script>
+<script src="/powiad.js?v=18" defer></script><script src="/ulub.js?v=4" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -2269,7 +2269,7 @@ function fitChip(){var c=document.getElementById("uchip"),t=document.querySelect
 window.addEventListener("resize",fitChip);
 // (2.12) zapamiętany wygląd paska (nick, zdjęcie, poziom, Steam) – wczesny skrypt pod <header> pokazuje go od razu po odświeżeniu
 var HSNAPT=null;function hdrSnap(){clearTimeout(HSNAPT);HSNAPT=setTimeout(function(){if(!authReady)return;var u=me();try{var vis=function(x){var e=$(x);return e&&e.style.display!=="none"?e.textContent:""};
-  localStorage.setItem("hdr.snap",JSON.stringify({u:u?u.id:"",nm:$("unm").textContent,av:$("uav").innerHTML,lv:vis("ulv"),bn:vis("ubn"),hi:$("hicons")?$("hicons").innerHTML:"",sb:$("steambtn").style.display!=="none",sl:$("steamlbl").textContent,sn:vis("steamn"),su:vis("steamu")}))}catch(e){}},600)}
+  localStorage.setItem("hdr.snap",JSON.stringify({u:u?u.id:"",nm:$("unm").textContent,av:$("uav").innerHTML,lv:vis("ulv"),bn:vis("ubn"),hi:$("hicons")?$("hicons").innerHTML.replace(/class="hic on"/g,'class="hic"'):"",sb:$("steambtn").style.display!=="none",sl:$("steamlbl").textContent,sn:vis("steamn"),su:vis("steamu")}))}catch(e){}},600)}
 try{new MutationObserver(hdrSnap).observe(document.getElementById("uchip"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","src"]})}catch(e){}
 // (2.12) konto założone po kliknięciu zachęty w „Bezpieczeństwie pliku” (rej.z = czas kliknięcia) → +1 „tz_rej” na Pulpicie (baza sprawdza świeżość konta i liczy raz)
 function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;if(Date.now()-t>864e5){localStorage.removeItem("rej.z");return}if(!u||!sb)return;

@@ -41,6 +41,8 @@
   function zamknij(){var p=document.getElementById("hdd");if(p)p.remove();var bb=document.querySelectorAll('.hic.on');for(var i=0;i<bb.length;i++)bb[i].classList.remove("on");OPEN=null}
   // (4.12) pasek u góry bywa rysowany od nowa (np. po otwarciu dzwonka znika licznik) – nowa ikonka nie miała podświetlenia, choć okienko było otwarte
   function zaznacz(){if(!OPEN||!document.getElementById("hdd"))return;var b=document.querySelector('.hic[data-pd="'+OPEN+'"]');if(b&&!b.classList.contains("on"))b.classList.add("on")}
+  // (23.12) pasek z pamięci przeglądarki bywał zapisany przy otwartym okienku – ikonka świeciła się cały czas po odświeżeniu; na starcie nic nie jest otwarte
+  zamknij();
   try{new MutationObserver(zaznacz).observe(document.documentElement,{subtree:true,childList:true})}catch(e){}
   // (19.12) powrót przyciskiem Wstecz (strona z pamięci przeglądarki): dzwonek / koperta zostawały podświetlone – zamykamy przy wyjściu i przy powrocie
   // To samo dla innych rozwijanych rzeczy na wszystkich stronach: menu konta, Moderacja, motywy, podpowiedzi wyszukiwarki, „Więcej” w Aktualnościach, emoji i podpowiedzi gier w Tawernie

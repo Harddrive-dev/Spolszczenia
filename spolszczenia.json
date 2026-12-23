@@ -5875,7 +5875,7 @@
     "steam": 1379630,
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-21"
+      "dzien": "2026-12-23"
     },
     "yt": "https://www.youtube.com/watch?v=rl65maz7QBU",
     "upd": "2023-10-16",
@@ -5887,16 +5887,16 @@
       {
         "id": "realrtcw--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_PL_1.01_Instalator_Steam.zip",
+        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_1.01_PL_Steam.zip",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
         "ver": "1.01 (Steam)",
         "upd": "2026-12-21",
         "dodano": "2026-12-18",
-        "instr": "## Profesjonalne spolszczenie do RealRTCW\n\nPo polsku przeczytasz m.in. dialogi, odprawy, wpisy w dzienniku i dokumenty znalezione podczas misji. W paczce znajdziesz też poprawkę HUD 200 dla stylu „Wolfenstein 2009”.\n\n## Wymagania\n\n**RealRTCW 5.44c na Steam** i 64-bitowy system Windows.\nhttps://store.steampowered.com/app/1379630/RealRTCW/\n\nDo uruchomienia moda potrzebna jest również zainstalowana gra **Return to Castle Wolfenstein** ze Steam.\nhttps://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/\n\n## Instalacja\n\n1. Zamknij grę. W Steam ustaw język RealRTCW na angielski i poczekaj na pobranie plików.\n2. Rozpakuj archiwum RAR do osobnego folderu i uruchom **RealRTCW_PL_Steam.exe**.\n3. Kliknij **„Zainstaluj spolszczenie”**. Instalator sam znajdzie grę i utworzy kopię plików.\n4. Uruchom grę przez Steam. Aby skorzystać z poprawki HUD 200, w ustawieniach gry wybierz styl „Wolfenstein 2009”.\n\nZachowaj folder **Na100_RealRTCW**. Aby cofnąć zmiany, uruchom instalator ponownie i wybierz **„Przywróć poprzednie pliki”**.\n\n## Autorzy\n\nPolska wersja językowa i integracja — Na100procent. Oryginalny mod i kod bibliotek — twórcy RealRTCW. Licencję bibliotek i informacje o zmianach znajdziesz po instalacji w folderze Na100_RealRTCW.\n\n**Zgłoś problem** — https://grypopolsku.pl/tawerna/\nWyszukaj RealRTCW i podaj autora spolszczenia, wersję oraz platformę. Opisz, w którym miejscu gry występuje problem.\n\n**Moje spolszczenia** — https://grypopolsku.pl/tworca/na100procent/",
+        "instr": "## Spolszczenie 1.01 do RealRTCW na Steam\n\nPo polsku przeczytasz m.in. dialogi, odprawy, wpisy w dzienniku i dokumenty znalezione podczas misji. W paczce znajdziesz też poprawkę HUD 200 dla stylu „Wolfenstein 2009”.\n\n## Wymagania\n\n**RealRTCW 5.44c na Steam** i 64-bitowy system Windows.\nhttps://store.steampowered.com/app/1379630/RealRTCW/\n\nDo uruchomienia moda potrzebna jest również zainstalowana gra **Return to Castle Wolfenstein** ze Steam.\nhttps://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/\n\n## Instalacja i aktualizacja\n\nPaczka zawiera pełny instalator. Możesz go użyć także wtedy, gdy masz już wcześniejsze wydanie spolszczenia 1.01.\n\n1. Zamknij grę. W Steam ustaw język RealRTCW na angielski i poczekaj na pobranie plików.\n2. Rozpakuj archiwum ZIP do osobnego folderu i uruchom **RealRTCW_PL_1.01_Steam_Instalator.exe**.\n3. Kliknij **„Zainstaluj spolszczenie”**. Sprawdź, czy instalator wskazuje właściwy folder gry, i potwierdź instalację. Instalator utworzy kopię plików.\n4. Uruchom grę przez Steam. Aby skorzystać z poprawki HUD 200, w ustawieniach gry wybierz styl „Wolfenstein 2009”.\n\n## Jak cofnąć zmiany\n\nZachowaj instalator, wcześniejsze kopie zapasowe i folder **Na100_RealRTCW_PL_101_Steam**. Aby cofnąć zmiany, uruchom instalator ponownie i wybierz **„Przywróć poprzednie pliki”**.\n\n## Autorzy\n\nPolska wersja językowa i integracja — Na100procent. Oryginalny mod i kod bibliotek — twórcy RealRTCW.\n\nLicencję bibliotek oraz opis zmian znajdziesz po instalacji w plikach **COPYING.txt** i **ZRODLA_I_ZMIANY.txt** w folderze **Na100_RealRTCW_PL_101_Steam**.\n\n**Zgłoś problem** — https://grypopolsku.pl/tawerna/\nWyszukaj RealRTCW i podaj autora spolszczenia, wersję oraz platformę. Opisz, w którym miejscu gry występuje problem.\n\n**Moje spolszczenia** — https://grypopolsku.pl/tworca/na100procent/",
         "paczka": true,
-        "zmiany": "Polskie napisy obejmują dialogi, odprawy, dziennik i dokumenty. Wersja 1.01 zawiera poprawki tłumaczenia i interfejsu oraz instalator dla Steam. Wybierz ustawienia HUD dopasowane do swojego ekranu.",
+        "zmiany": "W wersji 1.01 dla Steam odświeżyłem 28 grafik, w tym ekrany wczytywania misji na Malcie, i dopracowałem teksty odpraw. Po polsku przeczytasz też dialogi, wpisy w dzienniku i dokumenty. Pełny instalator zawiera poprawkę HUD 200 dla stylu „Wolfenstein 2009”.",
         "zmianyV": "1.01 (Steam)"
       }
     ]
@@ -20065,7 +20065,7 @@
     "ver": "2.05",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.05_PL_WYDANIE_2026-12-21.zip",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.05_PL.zip",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -20074,7 +20074,7 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-21"
+      "dzien": "2026-12-23"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
     "upd": "2026-12-21",
@@ -30366,7 +30366,7 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "**Profesjonalne spolszczenie 1.0 RC4**\nWymagana jest wersja 1.5 z GOG. W sklepie gra nosi tytuł **Heretic Kingdoms: The Inquisition**.\n\nW grze przeczytasz teksty po polsku i usłyszysz oryginalne angielskie głosy. Numer 1.0 w nazwie archiwum oznacza wersję instalatora.\n\n**Instalacja**\n1. Zamknij grę i rozpakuj archiwum **Kult_PL_1.0_GOG.rar**.\n2. Uruchom **Kult_PL_1.0_GOG.exe** i kliknij „Dalej”.\n3. Sprawdź folder gry. Jeśli instalator go nie znalazł, kliknij „Przeglądaj…” i wskaż **kult.exe**.\n4. Wybierz „Zainstaluj / napraw”.\n\n**Jak uruchomić grę po polsku?**\nOtwórz **Kult_Starter.exe** w folderze gry. W starterze ustawisz rozdzielczość, skalę interfejsu i widok kamery.\n\n**Naprawa i usuwanie**\nPonownie uruchom instalator. Wybierz „Zainstaluj / napraw”, aby naprawić instalację, lub „Odinstaluj”, aby przywrócić poprzednie pliki.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Kult: Heretic Kingdoms. W zgłoszeniu podaj „Na100procent · 1.0 RC4 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
+    "instr": "## Spolszczenie 1.01 do KULT na GOG\n\nTeksty i interfejs gry są po polsku, a głosy bohaterów pozostają w oryginalnej angielskiej wersji. W starterze dopasujesz rozdzielczość, skalę interfejsu i widok kamery.\n\n## Wymagania\n\nWybierz angielską wersję **Heretic Kingdoms: The Inquisition** z GOG, wydanie **1.5 (12276)**. Potrzebujesz 64-bitowego systemu Windows 10 lub 11 i około 250 MB wolnego miejsca na dysku z grą.\n\n## Instalacja i aktualizacja\n\nWersję 1.01 możesz zainstalować bezpośrednio na angielskiej grze lub na spolszczeniu 1.0.\n\n1. Zamknij grę, konfigurator i starter. Wypakuj całe archiwum ZIP do osobnego folderu.\n2. Uruchom **Kult_PL_1.01_GOG.exe** i sprawdź folder gry. Jeśli chcesz go zmienić, kliknij **„Wybierz…”** i wskaż **kult.exe**.\n3. Kliknij **„Zainstaluj / napraw”** i potwierdź wybraną lokalizację.\n4. Po zakończeniu instalacji otwórz **Kult_Starter.exe** w folderze gry.\n\n## Naprawa i powrót do poprzedniej wersji\n\nZachowaj instalator i folder **Kult_PL_Kopia**. Opcja **„Sprawdź pliki”** pozwala skontrolować instalację, a **„Zainstaluj / napraw”** uzupełnia braki. Opcja **„Odinstaluj”** przywraca wersję sprzed instalacji, czyli grę po angielsku lub spolszczenie 1.0. Dodatkowe wskazówki i zasady bezpiecznej instalacji znajdziesz w pliku **CZYTAJ_MNIE.txt**.\n\n## Zgłaszanie błędów\n\nW Tawernie wyszukaj **Kult: Heretic Kingdoms**. W zgłoszeniu podaj „Na100procent · 1.01 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
     "tworcy": [
       "Na100procent"
     ],
@@ -30374,7 +30374,7 @@
     "zmianyV": "1.01 (GOG 1.5)",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-21"
+      "dzien": "2026-12-23"
     }
   }
 ]

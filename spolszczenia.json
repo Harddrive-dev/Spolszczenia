@@ -30412,6 +30412,38 @@
     "upd": "2026-12-23"
   },
   {
+    "game": "Axiom Verge 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/axiom_verge_2",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/axiom-verge-2-8425b60a.webp",
+    "opis": "Axiom Verge 2 to metroidvania science fiction i kontynuacja gry Axiom Verge. Główną bohaterką jest Indra, miliarderka, która udaje się na Antarktydę w poszukiwaniu zaginionej córki i trafia do równoległego świata zamieszkanego przez pasożytnicze maszyny. Gracz eksploruje ruiny starożytnej, zaawansowanej technicznie cywilizacji, hakuje pojazdy, walczy z potworami i używa dronów RC, aby przenikać do Rift.",
+    "steam": 946030,
+    "upd": "2026-12-23"
+  },
+  {
+    "game": "Maid of Sker",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/maid-of-sker",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/maid-of-sker-8d57bb30.webp",
+    "opis": "Maid of Sker to pierwszoosobowa gra survival horror z 2020 roku, wydana przez Wales Interactive. Akcja toczy się w 1898 roku w odludnym hotelu Sker na wymyślonej wyspie, a bohater Thomas Evans odkrywa tajemnice rodziny swojej ukochanej Elisabeth Williams.",
+    "steam": 826940,
+    "upd": "2026-12-23"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30476,37 +30508,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
-  },
-  {
-    "game": "Axiom Verge 2",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/axiom_verge_2",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-23",
-    "img": "https://cdn.grypopolsku.pl/okladki/axiom-verge-2-8425b60a.webp",
-    "opis": "Axiom Verge 2 to metroidvania science fiction i kontynuacja gry Axiom Verge. Główną bohaterką jest Indra, miliarderka, która udaje się na Antarktydę w poszukiwaniu zaginionej córki i trafia do równoległego świata zamieszkanego przez pasożytnicze maszyny. Gracz eksploruje ruiny starożytnej, zaawansowanej technicznie cywilizacji, hakuje pojazdy, walczy z potworami i używa dronów RC, aby przenikać do Rift.",
-    "steam": 946030,
-    "upd": "2026-12-23"
-  },
-  {
-    "game": "Maid of Sker",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/maid-of-sker",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-23",
-    "img": "https://cdn.grypopolsku.pl/okladki/maid-of-sker-8d57bb30.webp",
-    "opis": "Maid of Sker to pierwszoosobowa gra survival horror z 2020 roku, wydana przez Wales Interactive. Akcja toczy się w 1898 roku w odludnym hotelu Sker na wymyślonej wyspie, a bohater Thomas Evans odkrywa tajemnice rodziny swojej ukochanej Elisabeth Williams.",
-    "steam": 826940,
-    "upd": "2026-12-23"
   }
 ]

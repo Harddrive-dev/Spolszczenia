@@ -16610,7 +16610,20 @@
     "upd": "2026-01-23",
     "img": "https://cdn.grypopolsku.pl/okladki/this-bed-we-made-2641640f.webp",
     "steam": 1243850,
-    "opis": "This Bed We Made to gra o zagadce kryminalnej w trzeciej osobie studia Lowbirth Games. Sophie pracuje jako pokojówka w hotelu Clarington w 1958 roku. Sprzątając pokoje, podgląda rzeczy gości i odkrywa ich mroczne sekrety. Historia o miłości, złamanym sercu i morderstwie zależy od tego, co bohaterka odkryje."
+    "opis": "This Bed We Made to gra o zagadce kryminalnej w trzeciej osobie studia Lowbirth Games. Sophie pracuje jako pokojówka w hotelu Clarington w 1958 roku. Sprzątając pokoje, podgląda rzeczy gości i odkrywa ich mroczne sekrety. Historia o miłości, złamanym sercu i morderstwie zależy od tego, co bohaterka odkryje.",
+    "spolszczenia": [
+      {
+        "id": "this-bed-we-made--neonrust",
+        "author": "Neonrust",
+        "link": "https://drive.google.com/file/d/1OXZRFcxfYGkIBvD8nRD2I_YB0qtA4NFw/view?usp=sharing",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-23",
+        "dodano": "2026-12-23"
+      }
+    ]
   },
   {
     "game": "Still Wakes the Deep",
@@ -30382,6 +30395,22 @@
     "upd": "2026-12-23"
   },
   {
+    "game": "Yakuza 5 Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DykuGierkuje",
+    "link": "https://dykugierkuje.pl/spolszczenie/yakuza-5-remastered",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-5-remastered-26c4e8e4.webp",
+    "opis": "Yakuza 5 Remastered to gra akcji i przygodowa, w której śledzimy pięciu bohaterów w pięciu japońskich miastach. Głównym bohaterem jest Kazuma Kiryu, który pracuje jako taksówkarz w Fukuoce i próbuje chronić bliską sobie osobę przed spiskiem wymierzonym w yakuzy z regionów Kanto i Kansai. Wątki pozostałych postaci splatają się w jedną historię konfliktu.",
+    "steam": 1105510,
+    "upd": "2026-12-23"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30446,21 +30475,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
-  },
-  {
-    "game": "Yakuza 5 Remastered",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "DykuGierkuje",
-    "link": "https://dykugierkuje.pl/spolszczenie/yakuza-5-remastered",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-23",
-    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-5-remastered-26c4e8e4.webp",
-    "opis": "Yakuza 5 Remastered to gra akcji i przygodowa, w której śledzimy pięciu bohaterów w pięciu japońskich miastach. Głównym bohaterem jest Kazuma Kiryu, który pracuje jako taksówkarz w Fukuoce i próbuje chronić bliską sobie osobę przed spiskiem wymierzonym w yakuzy z regionów Kanto i Kansai. Wątki pozostałych postaci splatają się w jedną historię konfliktu.",
-    "steam": 1105510,
-    "upd": "2026-12-23"
   }
 ]

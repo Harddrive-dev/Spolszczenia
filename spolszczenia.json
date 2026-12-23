@@ -30366,6 +30366,22 @@
     "upd": "2026-12-23"
   },
   {
+    "game": "Abyssal Lapidary",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/abyssal_lapidary",
+    "genre": "RPG",
+    "dodano": "2026-12-23",
+    "img": "https://cdn.grypopolsku.pl/okladki/abyssal-lapidary-5ade82dd.webp",
+    "opis": "Abyssal Lapidary to gra z gatunku RPG i symulacji zarządzania, osadzona w podziemnym mieście Fathomholm w stylu wiktoriańskim. Gracz dziedziczy podupadający dom Vermilion House i pracuje jako lapidarz, oceniając surowe rudy, szlifując kamienie i wytwarzając biżuterię dla dziwnych klientów. Podczas pracy odkrywa sekrety ukryte pod miastem, a niektóre minerały zaczynają wywoływać halucynacje.",
+    "steam": 3797790,
+    "upd": "2026-12-23"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30430,21 +30446,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
-  },
-  {
-    "game": "Abyssal Lapidary",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "kofii12345",
-    "link": "https://bazarowespolszczenia.pl/gra/abyssal_lapidary",
-    "genre": "RPG",
-    "dodano": "2026-12-23",
-    "img": "https://cdn.grypopolsku.pl/okladki/abyssal-lapidary-5ade82dd.webp",
-    "opis": "Abyssal Lapidary to gra z gatunku RPG i symulacji zarządzania, osadzona w podziemnym mieście Fathomholm w stylu wiktoriańskim. Gracz dziedziczy podupadający dom Vermilion House i pracuje jako lapidarz, oceniając surowe rudy, szlifując kamienie i wytwarzając biżuterię dla dziwnych klientów. Podczas pracy odkrywa sekrety ukryte pod miastem, a niektóre minerały zaczynają wywoływać halucynacje.",
-    "steam": 3797790,
-    "upd": "2026-12-23"
   }
 ]

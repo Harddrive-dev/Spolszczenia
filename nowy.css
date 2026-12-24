@@ -275,6 +275,7 @@ html.wyg2 #homeview .info{margin-top:60px}
 @media (prefers-reduced-motion:reduce){html.wyg2 :is(.hwall,.kc,.pci,.gtb,.ncard,.ka .mini){animation:none;transition:none}}
 
 /* ==== WSPÓLNE DROBIAZGI (wszystkie strony) ==== */
+html.wyg2{--hov:color-mix(in srgb,var(--text) 11%,var(--bg))}   /* tło zaznaczonej pozycji i cichych przycisków */
 html.wyg2 .etag{padding:4px 10px;border-color:transparent;border-radius:7px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.35;background:color-mix(in srgb,currentColor 16%,transparent)}
 html.wyg2 .bc{font-size:14.5px}
 
@@ -363,4 +364,105 @@ html.wyg2 .gstr .popl img{width:50px;height:70px;flex-basis:50px;border-radius:9
   html.wyg2 .gstr .panel h2.ch{font-size:24px}html.wyg2 .gstr .panel.opis>p,html.wyg2 .gstr .panel .il,html.wyg2 .gstr .panel .ipk{font-size:16.5px;line-height:1.65}
   html.wyg2 .gstr .sgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}html.wyg2 .gstr .sg{font-size:14px}
   html.wyg2 .gstr .popl{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ==== TAWERNA (.main.tw; /okazje/ = .okp ma osobną część niżej) ==== */
+@media (min-width:1101px){html.wyg2 .main.tw:not(.okp){grid-template-columns:220px minmax(0,1fr) 300px;gap:32px}html.wyg2 .main.tw:not(.okp) :is(.twl,.twr){top:88px}}
+@media (min-width:1400px){html.wyg2 .main.tw:not(.okp){grid-template-columns:250px minmax(0,1fr) 340px;gap:52px}}
+@media (min-width:761px){html.wyg2 .main.tw:not(.okp) .twl{top:88px}}
+html.wyg2 .twl .twmi{border-radius:12px;padding:11px 14px;font-size:16px;font-weight:600}
+html.wyg2 .twl .twmi:hover{background:var(--surface);color:var(--text)}
+html.wyg2 .twl .twmi.on{background:var(--hov);font-weight:700}
+html.wyg2 .twl .twtag{font-size:15px!important}html.wyg2 .twl .twmut{font-size:15px!important}
+html.wyg2 .twsec{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+html.wyg2 .twdzi{width:30px;height:30px;border-radius:9px;background:var(--surface)}
+html.wyg2 :is(.twnew,.twpub,.twczbig){border-radius:13px;font-weight:700;color:var(--onacc)}
+html.wyg2 .twnew{padding:14px;font-size:16px}html.wyg2 .twpub{padding:11px 22px;font-size:15px}
+html.wyg2 :is(.twnew,.twpub):not([disabled]):hover{filter:none;transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+html.wyg2 .main.tw .twc{gap:0}
+/* pole wpisu, zakładki, rodzaje */
+html.wyg2 .main.tw .twcomp{border-color:transparent;border-radius:20px;padding:18px 20px;margin-bottom:22px}
+html.wyg2 .twcomp .cav{width:44px;height:44px}
+html.wyg2 .twcomp.twx2:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}html.wyg2 .twcomp.twx2:is(.on,:focus-within){border-color:var(--accent)}
+html.wyg2 .twtt{font-size:18px}html.wyg2 .twtool{padding-top:12px;gap:6px}html.wyg2 .twic{height:40px;min-width:40px;border-radius:11px}
+html.wyg2 .twtabs{border:0;gap:6px;margin-bottom:12px;padding:2px 0}
+html.wyg2 .twtab{border:1px solid transparent;border-radius:12px;padding:10px 16px;font-size:16px;color:var(--muted)}
+html.wyg2 .twtab:hover{background:var(--surface);color:var(--text)}
+html.wyg2 .twtab.on{background:var(--text);color:var(--bg);border-color:transparent}
+html.wyg2 .twrz-row{gap:8px;margin-bottom:18px}
+html.wyg2 :is(.twrz-row .twrb,.twchip,.pjch){border-color:transparent;border-radius:11px;background:var(--surface);padding:8px 14px;font-size:14.5px;font-weight:600}
+html.wyg2 :is(.twrz-row .twrb,.twchip,.pjch):hover{border-color:var(--accent)}
+html.wyg2 :is(.twrz-row .twrb,.twchip,.pjch).on{background:var(--accent);color:var(--onacc)}
+html.wyg2 :is(.twrz-row .twrbok,.twchip.twchok).on{background:var(--ok);color:#06210f}
+/* wpisy: bez ramek, oddzielone linią */
+html.wyg2 #twlist{gap:0!important}
+html.wyg2 .main.tw .twp{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;transform:none;padding:28px 6px 24px;gap:22px}
+html.wyg2 .main.tw .twp.kl:hover{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 80%,transparent) 8%,color-mix(in srgb,var(--surface) 80%,transparent) 92%,transparent)}
+html.wyg2 .main.tw .twp.pin{border-top-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+html.wyg2 .twp>.twv{width:44px;align-self:flex-start;background:var(--surface);border-radius:14px;padding:7px 0}
+html.wyg2 .twp>.twv b{font-size:16.5px;line-height:1.5}html.wyg2 .twp .twvb{padding:4px 6px}
+html.wyg2 .twbody{gap:11px}
+html.wyg2 .twmeta{font-size:14.5px;gap:8px 10px}
+html.wyg2 :is(.twrz,.twok,.twtraf,.pjet,.pjl){border:0;border-radius:7px;padding:4px 10px;font-size:13px;font-weight:600}
+html.wyg2 .twga{color:var(--text);font-size:16px;font-weight:700}html.wyg2 .twga:hover{color:var(--accent);text-decoration:none}
+html.wyg2 .twau{font-size:15.5px;gap:10px}html.wyg2 .twau .d{font-size:14px}
+html.wyg2 .twp h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;text-wrap:pretty}html.wyg2 .twp h1{font-size:clamp(26px,2.3vw,36px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+html.wyg2 :is(.twtx,.twtx.twbt){font-size:17px;line-height:1.62;max-width:74ch;opacity:1}
+html.wyg2 .twp.kl .twtx{color:color-mix(in srgb,var(--text) 84%,var(--bg))}
+html.wyg2 .twsol{border:0;border-radius:14px;padding:14px 18px;background:color-mix(in srgb,var(--ok) 13%,var(--bg))}html.wyg2 .twsol .h{font-size:14px}html.wyg2 .twsol p{font-size:15.5px;line-height:1.55}
+html.wyg2 :is(.twgal,.twyt,.twlk){border-color:transparent;border-radius:18px}html.wyg2 .twlk{background:var(--surface)}html.wyg2 .twlk:hover{border-color:var(--accent)}
+html.wyg2 .twact{gap:8px;padding-top:6px}
+html.wyg2 .twact .twab{background:var(--surface);border-radius:11px;padding:8px 13px;font-size:14px;min-height:38px}
+html.wyg2 .twact .twab:hover{background:var(--hov)}html.wyg2 .twact .twser:hover{background:rgba(249,24,128,.16)}
+html.wyg2 .twact .twdd>.twab{font-size:18px}
+html.wyg2 .twact .twdl{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:11px;background:var(--accent);color:var(--onacc);font-size:14.5px;font-weight:700;transition:transform .15s,box-shadow .15s}
+html.wyg2 .twact .twdl:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+html.wyg2 .twvp{background:var(--surface);border-radius:11px;padding:3px 5px}
+html.wyg2 .main.tw .twmore{border-color:transparent;border-radius:13px;padding:13px 30px;font-size:16px;margin:16px auto 0}html.wyg2 .main.tw .twmore:hover{border-color:var(--accent)}
+html.wyg2 .main.tw .twempty{border:0;background:none;border-top:1px solid var(--line);border-radius:0;padding:54px 16px;font-size:16px}html.wyg2 .twempty b{font-size:21px;letter-spacing:-.02em}
+html.wyg2 .main.tw .twsk{border:0;border-radius:20px;margin-top:14px}
+/* wątek i odpowiedzi */
+html.wyg2 .twback{font-size:15.5px;margin:4px 0 18px}
+html.wyg2 .main.tw :is(#twrf0,.twsolbox,.pjc){margin-top:0;margin-bottom:28px}html.wyg2 .main.tw .twans.twbox{background:none;border:0;border-radius:0;padding:0}html.wyg2 .twans .twa:first-of-type{border-top:0}html.wyg2 .twans h3{font-size:24px;letter-spacing:-.025em;margin:0 0 10px}
+html.wyg2 .main.tw .twp.twrfx{background:var(--surface);border:1px solid transparent;border-radius:20px;padding:16px 20px;gap:0}html.wyg2 .main.tw .twp.twrfx:is(.on,:focus-within){border-color:var(--accent)}
+html.wyg2 .twa{padding:20px 0;gap:14px}html.wyg2 .twa .cav{width:40px;height:40px}html.wyg2 .twam{gap:7px}
+html.wyg2 .twa .twtx{font-size:16.5px;line-height:1.6}
+html.wyg2 .twa.rep{margin-left:54px;padding-left:18px}
+html.wyg2 :is(.twa.sol,.twa.pjrel){border:0;border-radius:18px;padding:18px 20px;background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+html.wyg2 .main.tw .twsolbox{background:color-mix(in srgb,var(--ok) 9%,var(--bg));border:0;border-radius:20px;padding:18px 22px}
+/* ramki po prawej: bez tła, oddzielone linią */
+html.wyg2 .twr{gap:0}html.wyg2 .twrc{gap:0}html.wyg2 .main.tw .twsz{margin-bottom:26px}
+html.wyg2 .twr .twbox{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 26px;margin:0 0 26px}html.wyg2 .twr .twbox:last-child{border-bottom:0}
+html.wyg2 .twr .twbox h3{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}html.wyg2 .twr .twbox p{font-size:15px;line-height:1.6}
+html.wyg2 .twr ol a{padding:9px 8px;margin:0 -8px;font-size:15.5px;font-weight:600}html.wyg2 .twr ol a:hover{background:var(--surface)}html.wyg2 .twr ol img{width:54px;border-radius:8px}html.wyg2 .twr ol small{font-size:13.5px;font-weight:400}
+html.wyg2 .twrules li{font-size:15px;line-height:1.5;margin-bottom:9px}
+html.wyg2 .twsz input{border-color:transparent;border-radius:14px;padding:13px 40px 13px 46px;font-size:16px}
+/* nagłówki list, profil, powiadomienia, projekty */
+html.wyg2 .main.tw .twgame{border-color:transparent;border-radius:20px;padding:20px 22px;margin-bottom:22px}html.wyg2 .twgame h2{font-size:26px;letter-spacing:-.03em}
+html.wyg2 .twgh.twhg{grid-template-columns:230px minmax(0,1fr);gap:14px 24px;padding:22px}html.wyg2 .twgh.twhg h2{font-size:28px;line-height:1.15}html.wyg2 .twgh.twhg .twgt>.d:first-child{letter-spacing:0;text-transform:none;font-size:14.5px;font-weight:600}html.wyg2 .twgame img{border-radius:14px}
+html.wyg2 .twsmall{border-color:transparent;border-radius:11px;background:var(--hov);color:var(--text);padding:9px 16px;font-size:14.5px;font-weight:600}html.wyg2 .twsmall:hover{border-color:var(--accent)}
+html.wyg2 .main.tw .twpwl{background:none;border:0;padding:0}html.wyg2 .twpw{padding:14px;border-radius:14px}html.wyg2 .twpx{font-size:15.5px}
+html.wyg2 .main.tw .twph{background:var(--surface);border:0;border-radius:20px;padding:22px 24px;margin-bottom:22px}html.wyg2 .twph h2{font-size:26px;letter-spacing:-.03em}
+html.wyg2 .pjc{border:0;border-radius:18px;padding:18px;gap:16px 20px;background:color-mix(in srgb,#2fb36a 13%,var(--bg))}html.wyg2 .pjc h2{font-size:21px}html.wyg2 .pjh{letter-spacing:0;text-transform:none;font-size:14px;font-weight:700}
+html.wyg2 .pjp{border-radius:10px;padding:6px 12px;font-size:13.5px;border-color:transparent}html.wyg2 .pjb .pob{border-radius:12px;padding:10px 18px;font-size:14.5px;color:var(--onacc)}
+html.wyg2 .pjfil{margin-bottom:18px}html.wyg2 .pjtab{border:0;border-radius:0;background:none;overflow:visible}
+html.wyg2 .pjth{background:none;font-size:13.5px;font-weight:600;padding:8px 6px}html.wyg2 .pjrw{padding:14px 6px}
+html.wyg2 .pjrt b{font-size:17px;letter-spacing:-.01em}html.wyg2 .pjra{font-size:14px}html.wyg2 .pjkf{width:92px;border-radius:9px}html.wyg2 .pjkf.duzy{width:100%}
+html.wyg2 .pjbar{border:0;background:var(--hov)}html.wyg2 .pjrn{font-size:15.5px}html.wyg2 .pjrd{font-size:14px}
+html.wyg2 .pjfm:not(.pjed){border-radius:20px;padding:24px 26px}html.wyg2 .pjfm h2{font-size:24px;letter-spacing:-.025em}
+html.wyg2 .twdlg{border-radius:20px;padding:24px}html.wyg2 .twdlg h3{font-size:21px;letter-spacing:-.02em}
+html.wyg2 .twcz{border-color:transparent}html.wyg2 .twcz:hover{border-color:var(--accent)}
+html.wyg2 :is(.r-projekt,.pjh,.pjl.fix,.pjl.rel,.pjp.ok){color:var(--ok)}html.wyg2 :is(.pjl.bug,.pjp.bug,.pjrn.b){color:color-mix(in srgb,var(--warn) 62%,var(--accent))}html.wyg2 .pjbugs{margin:10px 0 14px}
+@media (max-width:760px){
+  html.wyg2 .main.tw .twp{padding:22px 0 18px;gap:0}
+  html.wyg2 .twp h2{font-size:20px}html.wyg2 .twp h1{font-size:25px}
+  html.wyg2 :is(.twtx,.twtx.twbt){font-size:16px;line-height:1.6}html.wyg2 .twa .twtx{font-size:15.5px}
+  html.wyg2 .twtabs{margin:0 -16px 10px;padding:2px 16px}html.wyg2 .twtab{padding:9px 13px;font-size:15px}
+  html.wyg2 .twchips{margin:0 -16px 12px;padding:2px 16px 6px}
+  html.wyg2 .twact{gap:6px}html.wyg2 .twact .twab{padding:7px 11px}html.wyg2 .twact .twdl{margin-left:0;flex:1 1 100%;justify-content:center;min-height:44px;margin-top:4px}
+  html.wyg2 .main.tw .twszm{margin-bottom:16px}html.wyg2 .twgh .twgb .twsmall{flex:1 1 auto;text-align:center;padding:10px 14px}
+  html.wyg2 .twa{gap:11px;padding:16px 0}html.wyg2 .twa .cav{width:34px;height:34px}html.wyg2 .twa.rep{margin-left:20px;padding-left:12px}
+  html.wyg2 .main.tw .twgame{padding:16px;border-radius:18px}html.wyg2 .twgh.twhg{grid-template-columns:110px minmax(0,1fr);gap:12px 14px;padding:16px}html.wyg2 .twgh.twhg h2{font-size:20px}
+  html.wyg2 .main.tw .twp.twrfx{padding:12px 14px}
+  html.wyg2 .pjrw{padding:14px 0}html.wyg2 .pjfm:not(.pjed){padding:18px 16px}
 }

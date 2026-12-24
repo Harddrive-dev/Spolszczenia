@@ -3810,6 +3810,8 @@ function sideUI(){if(!(onProf&&PRF.sub==="wiadomosci")){var wz=$("wmzn");if(wz)w
   // (5.12) klasa i styl panelu zmieniane tylko, gdy naprawdę trzeba – wcześniej przy każdym wywołaniu na chwilę „wide” i z powrotem,
   // co na telefonie od nowa tworzyło przewijany rządek (migał pasek przewijania, rządek wracał na początek)
   if(n.style.display==="none")n.style.display=""; // (5.12) panel ukryty na innej stronie (np. głównej) – wcześniej pokazywało go dopiero czyszczenie stylu, którego już nie robimy
+  // (24.12) nowy wygląd: na szerokim ekranie panel to zwykła lewa kolumna (nowy.css, .bok) – miejsce wynika z układu, nic nie liczymy
+  if(W2&&window.innerWidth>=1100){if(n.className!=="pfside wide bok"||n.style.cssText){n.style.cssText="";n.className="pfside wide bok"}return}
   var r=v.getBoundingClientRect();
   if(r.left>=236){if(n.className!=="pfside wide"){n.style.cssText="";n.className="pfside wide"}var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),k=onProf&&v.querySelector(".pfc"),mb=$("modbar"),tp=k?k.getBoundingClientRect().top:r.top;
     var lx=r.left;
@@ -4103,7 +4105,8 @@ function wmZnUI(){var a=$("wmzn"),v=$("profview"),box=v&&v.querySelector(".wmbox
   if(a.parentNode!==n.parentNode)n.parentNode.insertBefore(a,n.nextSibling);
   var h='<h4><i class=ik-users></i> Znajomi <small>'+Z.length+'</small></h4>'+Z.map(function(x){return '<a class="wmzl'+(x.id===WM.z?' on':'')+'" href="'+esc(pfUrl(d,"wiadomosci")+"/"+x.id)+'">'+wmAv(x.av,x.nick)+'<span><b>'+esc(x.nick||"Gracz")+'</b><small>Poziom '+(+x.lv||1)+'</small></span></a>'}).join("");
   if(a.__h!==h){a.innerHTML=h;a.__h=h}
-  var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),br=box.getBoundingClientRect();a.style.left=n.style.left;a.style.top=Math.round(br.top-pr.top)+"px"}
+  var op=n.offsetParent||document.body,pr=op.getBoundingClientRect(),br=box.getBoundingClientRect();a.style.left=n.style.left;a.style.top=Math.round(br.top-pr.top)+"px";
+  if(n.classList.contains("bok")){pr=(a.offsetParent||document.body).getBoundingClientRect();var nr=n.getBoundingClientRect();a.style.left=Math.round(nr.left-pr.left)+"px";a.style.top=Math.round(Math.max(br.top,nr.bottom+18)-pr.top)+"px"}}
 window.addEventListener("resize",function(){if(onProf&&PRF.sub==="wiadomosci")wmZnUI()});
 // (20.12, prośba właściciela) telefon: wejście w Wiadomości (koperta, rozmowa z listy, „Wszystkie wiadomości”) przewija od razu do ramki wiadomości – wcześniej była pod kartą profilu i kafelkami punktów
 function wmJedz(){if(!window.matchMedia||!matchMedia("(max-width:760px)").matches)return;var go=function(){var b=document.querySelector("#profview .wmbox");if(!b)return null;var y=Math.max(0,Math.round(b.getBoundingClientRect().top+window.pageYOffset-8));if(Math.abs(window.pageYOffset-y)>2)window.scrollTo(0,y);return y};

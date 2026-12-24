@@ -483,5 +483,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/kaption-polskie-napisy-genshin-honkai.mp3",
   "czas": 109,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "wesolych-swiat-2026-grypopolsku-pl": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/wesolych-swiat-2026-grypopolsku-pl.mp3",
+  "czas": 47,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

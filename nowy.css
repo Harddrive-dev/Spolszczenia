@@ -709,3 +709,14 @@ html.wyg2 body[data-page="az"] .arsz{height:56px;border-color:transparent;border
   html.wyg2 body[data-page="az"] .arst{gap:10px}html.wyg2 body[data-page="az"] .arst div{padding:14px 16px}html.wyg2 body[data-page="az"] .arst b{font-size:24px}html.wyg2 body[data-page="az"] .art td{padding:0}
 }
 @media (min-width:641px) and (max-width:1560px){html.wyg2 .modbar{gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}html.wyg2 .modbar a{padding:10px 10px;font-size:14px}}
+
+/* ---- JASNY MOTYW – czytelność: kolory dobrane pod ciemne tło były na jasnym za blade ---- */
+html.wyg2{--k-ostrz:#ff9b74;--k-lek:#c4a0ff;--k-dub:#f0b48a;--k-tur:#2aa198;--k-ziel:#3fd07a;--k-zywo:#ff6b6b}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi){--k-ostrz:#b03812;--k-lek:#6b3fc4;--k-dub:#a34e12;--k-tur:#14756d;--k-ziel:#1e7b45;--k-zywo:#c8102e}
+@media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi){--k-ostrz:#b03812;--k-lek:#6b3fc4;--k-dub:#a34e12;--k-tur:#14756d;--k-ziel:#1e7b45;--k-zywo:#c8102e}}
+html.wyg2 .gstr .wzp b,html.wyg2 .gstr .inst.wz h2.ch{color:var(--k-ostrz)}
+html.wyg2 body[data-page="az"] .azl i.a-lk{color:var(--k-lek)}html.wyg2 body[data-page="az"] .azl i.a-du{color:var(--k-dub)}
+html.wyg2 .c-pods{--kc:var(--k-tur)}html.wyg2 .r-zapowiedzi{color:var(--k-tur)}
+html.wyg2 .okfadd{color:var(--k-ziel)}html.wyg2 .oklive:not(.off){color:var(--k-zywo)}
+html.wyg2 .btn.nob:not(:hover){color:var(--k-zywo);border-color:var(--k-zywo)}
+html.wyg2 .nwcal .cd .dn{opacity:.85}html.wyg2 .nwcal .cd.l3{background:var(--accent);color:var(--onacc)}

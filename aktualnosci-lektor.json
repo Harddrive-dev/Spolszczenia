@@ -488,5 +488,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/wesolych-swiat-2026-grypopolsku-pl.mp3",
   "czas": 47,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "nowy-wyglad-grypopolsku-pl": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/nowy-wyglad-grypopolsku-pl.mp3",
+  "czas": 89,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

@@ -1,11 +1,16 @@
 # Wgrywa na Cloudflare R2 pliki z folderu do-r2/ w repozytorium (ta sama ścieżka: do-r2/aktualnosci/x.png -> aktualnosci/x.png,
 # adres https://cdn.grypopolsku.pl/aktualnosci/x.png), a potem usuwa folder do-r2/ (workflow zapisuje usunięcie w repozytorium).
-# Dozwolone foldery na R2: aktualnosci/ (obrazki do wpisów w Aktualnościach). Uruchamia go krok w sync.yml, gdy do-r2/ istnieje.
+# Dozwolone foldery na R2: aktualnosci/ (obrazki do wpisów w Aktualnościach) oraz (24.12) steam-deck/ (instalatory na SteamOS / Bazzite –
+# osobny bucket, adres https://pliki.grypopolsku.pl/steam-deck/). Uruchamia go krok w sync.yml, gdy do-r2/ istnieje.
 import os, sys, shutil, mimetypes
 import boto3
 from botocore.config import Config
 
-DOZWOLONE = ("aktualnosci/",)
+# folder na R2 -> (bucket, adres, pamięć podręczna); instalatory krótko w pamięci, żeby poprawka działała od razu
+CELE = {
+    "aktualnosci/": ("grypopolsku", "https://cdn.grypopolsku.pl/", "public, max-age=86400"),
+    "steam-deck/": ("grypopolsku-pliki", "https://pliki.grypopolsku.pl/", "public, max-age=300"),
+}
 ZRODLO = "do-r2"
 if not os.path.isdir(ZRODLO):
     print("Brak folderu do-r2/ – nic do wgrania."); sys.exit(0)
@@ -22,12 +27,17 @@ for kat, _, pliki in os.walk(ZRODLO):
     for p in pliki:
         sciezka = os.path.join(kat, p)
         klucz = os.path.relpath(sciezka, ZRODLO).replace(os.sep, "/")
-        if not klucz.startswith(DOZWOLONE) or ".." in klucz:
+        cel = next((c for f, c in CELE.items() if klucz.startswith(f)), None)
+        if not cel or ".." in klucz:
             print("POMIJAM (folder niedozwolony):", klucz); bledy += 1; continue
+        bucket, adres, pamiec = cel
         typ = mimetypes.guess_type(p)[0] or "application/octet-stream"
+        dod = {"ContentDisposition": 'attachment; filename="%s"' % p} if p.endswith(".desktop") else {}   # ma się pobrać, nie otworzyć jako tekst
+        if dod:
+            typ = "application/octet-stream"
         with open(sciezka, "rb") as f:
-            s3.put_object(Bucket="grypopolsku", Key=klucz, Body=f.read(), ContentType=typ, CacheControl="public, max-age=86400")
-        print("Wgrano: https://cdn.grypopolsku.pl/" + klucz)
+            s3.put_object(Bucket=bucket, Key=klucz, Body=f.read(), ContentType=typ, CacheControl=pamiec, **dod)
+        print("Wgrano: " + adres + klucz)
 if bledy:
     sys.exit("Część plików pominięto – folder do-r2/ zostaje.")
 shutil.rmtree(ZRODLO)

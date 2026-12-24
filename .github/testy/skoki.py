@@ -14,7 +14,7 @@ PORT=int(opt("--port","8770")); SZER=[int(x) for x in opt("--szer","1400,390").s
 NOWY=opt("--nowy","0")=="1"   # (24.12) --nowy 1 = ukryty podgląd nowego wyglądu (nowy.css, klasa wyg2)
 PROG=float(opt("--prog","0.02"))   # CLS strony powyżej progu = błąd (Google: „dobrze” to < 0,1; my chcemy ~0)
 # znane, sprawdzone wyjątki (atrapa, nie błąd strony): adres@szerokość → dozwolony CLS
-WYJ={"/#/profil@1400":0.3,"/#/profil/harddrive@1400":0.3,"/#/zgloszenia@1400":0.1,"/#/zgloszenia@390":0.1}
+WYJ={"/#/profil/harddrive@1400":0.3,"/#/zgloszenia@1400":0.1,"/#/zgloszenia@390":0.1}
 GTA="grand-theft-auto1-definitive-retro-edition-gta-1-london-69-london-61"
 def wpis(i,**k):
   w={"id":i,"rodzaj":"pytanie","gra":"call-of-duty-3","tytul":"Wpis testowy %d"%i,"tresc":"Treść wpisu testowego.\n\nDruga linijka.","author":"Tester","user_id":"u2","rola":None,
@@ -59,7 +59,9 @@ async def main():
       for path in PAGES:
         ctx=await b.new_context(viewport={"width":W,"height":900},is_mobile=W<500,has_touch=W<500)
         pg=await ctx.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)[:150]))
-        async def stub(r): await r.fulfill(body=STUB,content_type="application/javascript")
+        # (24.12) własny profil: atrapa oddaje profil zalogowanej osoby (wcześniej był to cudzy profil i lewa kolumna pojawiała się i znikała tylko w teście)
+        body=STUB.replace("profil:{nick:'Klaudia',poziom:3}","profil:{id:'u1',nick:'Harddrive',poziom:3,wlasny:true,rola:'admin',punkty:90,tydzien:5,miesiac:40,ranking:2,dolaczyl:'2026-10-02T10:00:00Z',glosy:2,oceny:3,zgloszenia:1,komentarze:4,lajki:5,ulubione:6}") if path=="/#/profil" else STUB
+        async def stub(r): await r.fulfill(body=body,content_type="application/javascript")
         async def wolno(r):
           if getattr(pg,"_wolno",False):await asyncio.sleep(1.0)
           await r.continue_()

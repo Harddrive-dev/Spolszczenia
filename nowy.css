@@ -136,6 +136,8 @@ html.wyg2 #hero .hp a:hover{border-color:var(--accent);color:var(--text)}
 
 /* pasek „Aktualności” / „Tawerna” pod wyszukiwarką – bez ramki */
 html.wyg2 #homeview>.twtk{border-color:transparent;margin:0 0 8px}
+/* pasek jest w kodzie przed wyszukiwarką, a na ekranie pod nią: dopóki przeglądarka nie dojdzie do wyszukiwarki, paska nie widać (inaczej pokazywał się na górze i zjeżdżał) */
+html.wyg2 #homeview>.twtk:not(:has(~#hero)){visibility:hidden}
 
 /* Popularne teraz */
 html.wyg2 .popa{margin:26px 0 0}

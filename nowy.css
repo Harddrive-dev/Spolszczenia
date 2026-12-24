@@ -8,6 +8,10 @@
 html.wyg2[data-theme="dark"]{--bg:#12100e;--surface:#1d1a17;--line:#2e2a25}
 @media (prefers-color-scheme:dark){html.wyg2:not([data-theme]):not(.hw):not(.jes):not(.swi){--bg:#12100e;--surface:#1d1a17;--line:#2e2a25}}
 
+/* jasny motyw: ciemniejszy, cieplejszy papier zamiast prawie białego (24.12, właściciel: „jasny motyw jest trochę za jasny”) */
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi){--bg:#e6e0d5;--surface:#f3efe7;--text:#1d1a16;--muted:#5a544b;--line:#cdc5b6;--accent:#bb0f2b;--ok:#19693b;--warn:#875300}
+@media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi){--bg:#e6e0d5;--surface:#f3efe7;--text:#1d1a16;--muted:#5a544b;--line:#cdc5b6;--accent:#bb0f2b;--ok:#19693b;--warn:#875300}}
+
 /* napis na przyciskach w kolorze akcentu: ciemny na jasnej czerwieni, w jasnym motywie biały (ciemny był słabo czytelny) */
 html.wyg2{--onacc:#fff}
 html.wyg2[data-theme="dark"],html.wyg2:is(.hw,.jes){--onacc:#1f1513}
@@ -721,3 +725,5 @@ html.wyg2 .c-pods{--kc:var(--k-tur)}html.wyg2 .r-zapowiedzi{color:var(--k-tur)}
 html.wyg2 .okfadd{color:var(--k-ziel)}html.wyg2 .oklive:not(.off){color:var(--k-zywo)}
 html.wyg2 .btn.nob:not(:hover){color:var(--k-zywo);border-color:var(--k-zywo)}
 html.wyg2 .nwcal .cd .dn{opacity:.85}html.wyg2 .nwcal .cd.l3{background:var(--accent);color:var(--onacc)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) .c-newsy{--kc:#a3370a}html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) .c-plotka{--kc:#7d4b05}
+@media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi) .c-newsy{--kc:#a3370a}html.wyg2:not([data-theme]):not(.hw,.jes,.swi) .c-plotka{--kc:#7d4b05}}

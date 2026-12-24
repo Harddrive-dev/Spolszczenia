@@ -409,6 +409,7 @@ html.wyg2 .twga{color:var(--text);font-size:16px;font-weight:700}html.wyg2 .twga
 html.wyg2 .twau{font-size:15.5px;gap:10px}html.wyg2 .twau .d{font-size:14px}
 html.wyg2 .twp h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;text-wrap:pretty}html.wyg2 .twp h1{font-size:clamp(26px,2.3vw,36px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
 html.wyg2 :is(.twtx,.twtx.twbt){font-size:17px;line-height:1.62;max-width:74ch;opacity:1}
+html.wyg2 .twkod{gap:10px;margin:12px 0 16px}html.wyg2 .twkod code{border-color:transparent;border-radius:12px;background:var(--surface);padding:13px 16px;font-size:14.5px}html.wyg2 .twkod button{border-radius:12px;font-weight:600}
 html.wyg2 .twp.kl .twtx{color:color-mix(in srgb,var(--text) 84%,var(--bg))}
 html.wyg2 .twsol{border:0;border-radius:14px;padding:14px 18px;background:color-mix(in srgb,var(--ok) 13%,var(--bg))}html.wyg2 .twsol .h{font-size:14px}html.wyg2 .twsol p{font-size:15.5px;line-height:1.55}
 html.wyg2 :is(.twgal,.twyt,.twlk){border-color:transparent;border-radius:18px}html.wyg2 .twlk{background:var(--surface)}html.wyg2 .twlk:hover{border-color:var(--accent)}

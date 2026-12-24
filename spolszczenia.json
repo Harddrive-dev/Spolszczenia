@@ -30616,5 +30616,25 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
+  },
+  {
+    "game": "FINAL FANTASY XIV Online",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=final-fantasy-xiv-online",
+    "genre": "RPG",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-xiv-online-376cb3ca.webp",
+    "opis": "FINAL FANTASY XIV Online to gra MMORPG osadzona w fantastycznym świecie Eorzea. Gracz tworzy własnego bohatera, znanego jako Wojownik Światła, i przemierza kolejne krainy, wykonując zadania, walcząc z przeciwnikami i biorąc udział w lochach oraz rajdach. Gra oferuje rozbudowaną fabułę i możliwość wyboru wielu klas i profesji.",
+    "steam": 39210,
+    "instrPaczka": 1,
+    "upd": "2026-12-24",
+    "tworcy": [
+      "Vetix"
+    ]
   }
 ]

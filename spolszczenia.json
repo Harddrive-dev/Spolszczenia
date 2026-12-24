@@ -9601,7 +9601,8 @@
     "img": "https://cdn.grypopolsku.pl/okladki/mouse-p-i-for-hire-39b4be19.webp",
     "genre": "Strzelanka",
     "opis": "Strzelanka pierwszoosobowa w klimacie kreskówek z lat 30. Mysz detektyw walczy z gangsterami.",
-    "steam": 2416450
+    "steam": 2416450,
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "A Plague Tale: Innocence",
@@ -9682,7 +9683,8 @@
     "img": "https://cdn.grypopolsku.pl/okladki/far-cry-4-5ca19522.webp",
     "genre": "Strzelanka",
     "opis": "Ajay Ghale wraca do ojczystego Kyratu i trafia w sam środek wojny domowej. Strzelanka z otwartym światem.",
-    "steam": 298110
+    "steam": 298110,
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Far Cry 5",
@@ -10304,7 +10306,8 @@
         "upd": "2026-11-04",
         "dodano": "2026-11-04"
       }
-    ]
+    ],
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Tom Clancy's Ghost Recon Breakpoint",
@@ -10516,7 +10519,8 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-02"
-    }
+    },
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Alan Wake Remastered",
@@ -10952,7 +10956,8 @@
     "author": "dzaggiel",
     "img": "https://cdn.grypopolsku.pl/okladki/bioshock-2-remastered-577523f0.webp",
     "opis": "Odświeżona wersja BioShocka 2 z lepszą grafiką. Big Daddy znów schodzi do Rapture.",
-    "steam": 409720
+    "steam": 409720,
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Legacy of Kain Soul Reaver 1&2 Remastered",
@@ -11266,7 +11271,8 @@
     "pl": "of",
     "img": "https://cdn.grypopolsku.pl/okladki/batman-arkham-city-game-of-the-year-edition-b21b97c0.webp",
     "opis": "Batman wchodzi do więzienia pełnego złoczyńców. Gra akcji w otwartym mieście Arkham City.",
-    "steam": 200260
+    "steam": 200260,
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Batman: Arkham Asylum Game of the Year Edition",
@@ -24366,7 +24372,8 @@
     "zmiana": {
       "kto": "Harddrive",
       "dzien": "2026-11-17"
-    }
+    },
+    "gamereader": "https://www.gamereader.pl/biblioteka"
   },
   {
     "game": "Call of Duty: Black Ops II",
@@ -30545,5 +30552,69 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
+  },
+  {
+    "game": "Call of Juarez: Gunslinger",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "gamereader": "https://www.gamereader.pl/biblioteka",
+    "genre": "Akcja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/call-of-juarez-gunslinger-bff556da.webp",
+    "opis": "Call of Juarez: Gunslinger to gra akcji z perspektywy pierwszej osoby, w której wcielamy się w łowcę nagród na Dzikim Zachodzie. Gracz ściga znanych rewolwerowców, takich jak Billy the Kid, Pat Garrett i Jesse James. Gra została wydana 22 maja 2013 roku przez studio Techland.",
+    "steam": 204450,
+    "upd": "2026-12-24"
+  },
+  {
+    "game": "Far Cry® New Dawn",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "gamereader": "https://www.gamereader.pl/biblioteka",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/far-cry-new-dawn-7a06726b.webp",
+    "opis": "Far Cry New Dawn to strzelanka pierwszoosobowa osadzona w postapokaliptycznym Hope County, 17 lat po światowej katastrofie nuklearnej. Gracz prowadzi ocalałych w walce z bandytami, którzy chcą przejąć ostatnie surowce, i rozbudowuje swoją bazę.",
+    "steam": 939960,
+    "upd": "2026-12-24"
+  },
+  {
+    "game": "BioShock Infinite: Legacy Edition",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "gamereader": "https://www.gamereader.pl/biblioteka",
+    "genre": "Akcja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/bioshock-infinite-legacy-edition-e492f625.webp",
+    "opis": "BioShock Infinite to strzelanka pierwszoosobowa osadzona w 1912 roku w Kolumbii, latającym mieście dryfującym wśród chmur. Główny bohater, prywatny detektyw Booker DeWitt, ma uratować tajemniczą Elizabeth, która potrafi rozrywać tkankę rzeczywistości i jest więziona przez Zachary'ego Hale'a Comstocka.",
+    "steam": 8870,
+    "upd": "2026-12-24"
+  },
+  {
+    "game": "Village in the Shade",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": ".niux",
+    "link": "https://bazarowespolszczenia.pl/gra/village_in_the_shade",
+    "genre": "Symulacja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/village-in-the-shade-2a11a4ea.webp",
+    "opis": "Akcja gry Village in the Shade toczy się we wsi Kagatsu w japońskich górach. Gracz uprawia rolę, urządza swój dom i zaprzyjaźnia się z mieszkańcami wsi. Gra łączy elementy symulacji rolniczej z wątkiem horroru, ponieważ we wsi kryją się tajemnice.",
+    "steam": 3934250,
+    "upd": "2026-12-24"
   }
 ]

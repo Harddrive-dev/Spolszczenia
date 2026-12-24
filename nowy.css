@@ -244,11 +244,10 @@ html.wyg2 #cards>.empty{grid-column:1/-1}
   :where(#cards) .ka .rowmenu,:where(#cards) .ka .rowmenu:hover,:where(#cards) .ka .rowmenu:focus-visible{position:absolute;right:-8px;top:calc(100% + 4px);background:none;color:var(--muted);padding:0;width:36px;min-width:36px}
   :where(#cards) .kn{padding-right:30px}:where(#cards) .kn .wzb{margin-left:0}
 }
-html.wyg2 #pager{margin:38px 0 0;gap:8px}
+html.wyg2 #pager{margin:38px 0 56px;gap:8px}
 html.wyg2 #pager .btn{min-width:46px;height:46px;border-color:transparent;background:var(--surface);border-radius:11px;font-size:15px}
 html.wyg2 #pager .btn:hover:not(:disabled){border-color:var(--accent)}
 html.wyg2 #pager .btn.on{background:var(--accent);color:var(--onacc)}
-html.wyg2 #homeview .info{margin-top:60px}
 
 @media (max-width:1400px){html.wyg2:not(.katl) #cards{grid-template-columns:repeat(6,minmax(0,1fr))}html.wyg2 .home .ngrid{grid-template-columns:repeat(3,minmax(0,1fr))}html.wyg2 .m3:not(.vmed){gap:36px}}
 @media (min-width:1001px) and (max-width:1400px){html.wyg2 #news .ngrid>:nth-child(n+7){display:none}}
@@ -272,7 +271,6 @@ html.wyg2 #homeview .info{margin-top:60px}
   html.wyg2 .kath{margin-top:46px}html.wyg2 .kath h2{font-size:30px}html.wyg2 .kwy button{padding:10px 14px}
   html.wyg2 #homeview .stats{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:3px 16px;scrollbar-width:none}html.wyg2 #homeview .stats::-webkit-scrollbar{display:none}html.wyg2 #homeview .stat{flex:none;padding:11px 15px}
   html.wyg2 #fbar .barr{flex:1 0 100%}html.wyg2 #fbar .barr:first-child{flex-basis:100%}html.wyg2 #fbar #q{font-size:16px}html.wyg2 #fbar .barr:nth-child(2) :is(select,.btn){flex:1 1 140px;min-width:0}
-  html.wyg2 #homeview .info{margin-top:44px}
 }
 @media (max-width:640px){html.wyg2:not(.katl) #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}}
 @media (max-width:480px){html.wyg2:not(.katl) #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

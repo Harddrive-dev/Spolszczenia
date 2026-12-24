@@ -55,6 +55,7 @@
     // okładka (także w tle filmu YouTube)
     var im=tv("img");if(im){var src=/^https?:/i.test(im)?im:"/"+im.replace(/^\/+/,""),gc=document.querySelector(".gc");
       if(gc){var ig=gc.querySelector("img:not(.pasek)");if(ig){ig.src=src;ig.removeAttribute("srcset")}else{var ph=gc.querySelector(".ph");if(ph)ph.outerHTML='<img src="'+esc(src)+'" width="267" height="400" alt="">'}ok.img=1}
+      var gt=document.querySelector(".gtop");if(gt)gt.style.setProperty("--okl","url('"+src.replace(/'/g,"%27")+"')");   // (24.12) rozmyte tło strony gry w nowym wyglądzie
       var yb=document.querySelector(".yt[data-yt]");if(yb)yb.style.backgroundImage="url('"+src.replace(/'/g,"%27")+"')"}
     // plakietki pod tytułem i pierwsza linijka karty spolszczenia: gatunek, rodzaj, status (+ postęp)
     var gp=document.querySelector(".gp");

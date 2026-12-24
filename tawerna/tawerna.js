@@ -1535,10 +1535,11 @@ document.addEventListener("input",function(e){var t=e.target;if(!t)return;
 document.addEventListener("keydown",function(e){if(e.target&&e.target.id==="twczt"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();czWyslij()}
   else if(e.key==="Escape"&&CZ.open&&CZ.odp&&e.target&&e.target.closest&&e.target.closest("#twczp")){CZ.odp=null;czRys()}
   else if(e.key==="Escape"&&CZ.open&&e.target&&e.target.closest&&e.target.closest("#twczp")){czOtworz(false);var b=$("twcz");if(b)b.focus()}});
-document.addEventListener("gp-auth",function(){var u=me();if(!u){CZ=czPusty();try{sessionStorage.removeItem("cz.s")}catch(e){}}czBtn();czNowe();
+document.addEventListener("gp-auth",czAuth);
+function czAuth(){var u=me();if(!u){CZ=czPusty();try{sessionStorage.removeItem("cz.s")}catch(e){}}czBtn();czNowe();
   // (3.12) ✉️ z paska u góry na innych stronach: /tawerna/?czat=1 (lista), ?czat=nowa (nowa rozmowa), ?czat=<id osoby> (rozmowa z nią)
   if(czParam())return;
-  if(u&&!CZ.open){var s0=null;try{s0=JSON.parse(sessionStorage.getItem("cz.s")||"null")}catch(e){}if(s0&&s0.u===u.id&&!matchMedia("(max-width:760px)").matches){CZ.przyw=true;czOtworz(true,s0.z||null)}}});
+  if(u&&!CZ.open){var s0=null;try{s0=JSON.parse(sessionStorage.getItem("cz.s")||"null")}catch(e){}if(s0&&s0.u===u.id&&!matchMedia("(max-width:760px)").matches){CZ.przyw=true;czOtworz(true,s0.z||null)}}}
 setInterval(function(){if(!document.hidden)czNowe()},30000);
 function czParam(){var u=me(),qc=null;try{qc=new URLSearchParams(location.search).get("czat")}catch(e){}if(!u||!qc)return false;
   try{var U=new URL(location.href);U.searchParams.delete("czat");history.replaceState(history.state,"",U.pathname+U.search+U.hash)}catch(e){}
@@ -1906,7 +1907,7 @@ document.addEventListener("submit",function(e){if(!e.target||e.target.id!=="okcf
     if(!(OKC||[]).some(function(w){return w.id===r.data.id}))OKC=(OKC||[]).concat([r.data]).slice(-40);okCzatZap();okCzatRys();var l=$("okml");if(l)l.scrollTop=l.scrollHeight}).catch(function(er){OKSEND=false;toast("Nie udało się wysłać: "+plErr(er),true)})});
 readUrl();try{if(S.view==="feed"&&(!S.tryb&&S.gra&&/[?&]gra=/.test(location.search)||pjD()&&/[?&]rodzaj=/.test(location.search)))history.replaceState(history.state,"",feedUrl()+location.hash)}catch(e){}   // (10.12) stary adres „?gra=” → ładny
 route(false);
-if(G.ready){onAuth();czParam()}   // sesja mogła się wczytać, zanim ten skrypt zaczął nasłuchiwać
+if(G.ready){onAuth();czAuth()}   // sesja mogła się wczytać, zanim ten skrypt zaczął nasłuchiwać (24.12: czAuth zamiast samego czParam – wtedy brakowało przycisku czatu)
 // powrót do karty po dłuższej chwili: odśwież liczniki powiadomień (przeczytane na innym urządzeniu znikają)
 // ---------- podpowiedzi jak na X: „#” → gry (#tagi), „@” → nicki (@wzmianki, funkcja tawerna_nicki) ----------
 (function(){var box=null,pole=null,lista=[],wyb=0,od=0,NK={},nkT=null;

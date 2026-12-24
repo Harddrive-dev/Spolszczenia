@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-gp404="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="pl" class="pro" data-gp404="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nie ma takiej strony – GryPoPolsku.pl</title><meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
@@ -11,7 +11,14 @@
 if(/^\/gra\/[a-z0-9-]+\/?$/.test(location.pathname)){document.documentElement.classList.add("gpcz");setTimeout(function(){document.documentElement.classList.remove("gpcz")},4000)}
 </script>
 <script src="/zmiany.js?v=1" defer></script>
-<style>.gpcz main{visibility:hidden}body{margin:0;background:#1f1513;color:#f7ece0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}
+<style>.pnagl,.hwall{display:none}.gpcz main{visibility:hidden}body{margin:0;background:#1f1513;color:#f7ece0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}
 a{display:inline-block;margin:6px;color:#1f1513;background:#e8905f;border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;transition:filter .15s,transform .15s}a:hover{filter:brightness(1.08);transform:translateY(-1px)}
-a.s{background:none;color:#e8905f;border:1px solid #e8905f}h1{font-size:26px;margin:0 0 8px}p{color:#c8b3a4;margin:0 0 18px}</style></head>
-<body><main><h1>Nie ma takiej strony</h1><p>Link mógł się zmienić albo strona została usunięta.</p><a href="/">Strona główna</a><a class="s" href="/#katalog">Katalog gier</a><a class="s" href="/tawerna/">Tawerna</a></main></body></html>
+a.s{background:none;color:#e8905f;border:1px solid #e8905f}h1{font-size:26px;margin:0 0 8px}p{color:#c8b3a4;margin:0 0 18px}</style><script src="/aktualnosci/theme.js"></script></head>
+<body><header class="pnagl"><a class="pnlogo" href="/" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a><nav aria-label="Działy strony"><a href="/#katalog">Katalog gier</a><a href="/aktualnosci/">Aktualności</a><a href="/tawerna/">Tawerna</a><a href="/okazje/">Okazje</a><a href="/#/glosowanie">Głosowanie</a></nav></header>
+<main class="p4"><h1>Nie ma takiej strony</h1><p>Link mógł się zmienić albo strona została usunięta.</p><div class="pguz"><a href="/">Strona główna</a><a class="s" href="/#katalog">Katalog gier</a><a class="s" href="/tawerna/">Tawerna</a></div><div class="hwall" id="hwall" aria-hidden="true"></div></main>
+<script>
+// (24.12, nowy wygląd) w tle okładki zapamiętane na stronie głównej („wall.d”); bez pamięci – gładkie tło
+(function(){if(!document.documentElement.classList.contains("wyg2"))return;try{var l=JSON.parse(localStorage.getItem("wall.d")).l.map(function(x){return x.i}).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)});if(l.length<10)return;
+  var t=innerWidth<=760,n=Math.ceil((innerWidth+200)/(t?102:164))*Math.ceil((innerHeight+220)/(t?134:214)),d=document.createElement("div");d.className="hwi";
+  for(var i=0;i<Math.min(n,150);i++){var k=document.createElement("i"),m=document.createElement("img");m.alt="";m.decoding="async";m.src=l[i%l.length];k.appendChild(m);d.appendChild(k)}document.getElementById("hwall").appendChild(d)}catch(e){}})();
+</script></body></html>

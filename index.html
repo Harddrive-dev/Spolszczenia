@@ -1513,16 +1513,68 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   <div class="hwall" id="hwall" aria-hidden="true"></div>
 </section>
 <script>
-/* (24.12, nowy wygląd) ściana okładek za wyszukiwarką: okładki, które i tak są na stronie głównej (Popularne, Nowości, katalog) – lista z pamięci „wall.c”,
-   więc ściana stoi od pierwszej klatki i nie zmienia się podczas wizyty; nowa lista (scianaZapisz) zapisuje się na następne wejście. */
+/* (24.12, nowy wygląd) żywa ściana okładek za wyszukiwarką. Pierwsza klatka = ściana z poprzedniej wizyty (pamięć „wall.d”), przy pierwszym wejściu okładki, które i tak są na stronie.
+   Co 6 s jedna okładka przechodzi w następną grę z katalogu. Kolejka „wall.d”: s = ziarno losowania, p = miejsce – każda gra ma swoją kolej, zanim któraś się powtórzy.
+   Komputer: nowa gra na chwilę wychodzi przed ścianę z nazwą, po najechaniu tak samo każda okładka, klik = strona gry. Telefon: linijka „Odkryj” pod platformami.
+   Oszczędnie: najwyżej 40 (telefon 15) zmian na wizytę, pauza w tle, po przewinięciu i przy szukaniu. */
 var W2=document.documentElement.classList.contains("wyg2");
-function scianaLista(){try{var l=JSON.parse(localStorage.getItem("wall.c")||"null");if(Array.isArray(l)&&l.length>9)return l}catch(e){}
-  try{var d=JSON.parse(localStorage.getItem("pop.c")||"null").d,o=[];(d.d1||[]).concat(d.d7||[]).forEach(function(x){if(x.img&&o.indexOf(x.img)<0)o.push(x.img)});if(o.length>9)return o}catch(e){}return null}
-function scianaRysuj(l){var w=document.getElementById("hwall");if(!W2||!w||!l||!l.length)return;var tel=innerWidth<=760,n=Math.min(tel?24:76,Math.ceil((innerWidth+200)/(tel?104:164))*4);if(w.childElementCount&&w.firstChild.childElementCount>=n)return;
-  var h="";for(var i=0;i<n;i++)h+='<img alt="" decoding="async" onerror="this.style.visibility=\'hidden\'" src="'+String(l[i%l.length]).replace(/[&"<>]/g,"")+'">';w.innerHTML='<div class="hwi">'+h+'</div>'}
-function scianaZapisz(){if(!W2)return;var o=[];document.querySelectorAll("#popA .pci img,#week .cv img,#news img.thumb,#cards img.thumb").forEach(function(i){var u=i.getAttribute("src");if(/^https:/.test(u||"")&&o.indexOf(u)<0&&o.length<30)o.push(u)});
-  if(o.length<10)return;try{localStorage.setItem("wall.c",JSON.stringify(o))}catch(e){}scianaRysuj(o)}
-if(W2){scianaRysuj(scianaLista());addEventListener("resize",function(){clearTimeout(scianaRysuj.t);scianaRysuj.t=setTimeout(function(){scianaRysuj(scianaLista())},200)});setTimeout(scianaZapisz,2500);addEventListener("pagehide",scianaZapisz)}
+if(W2)(function(){
+  var hero=document.getElementById("hero"),w=document.getElementById("hwall"),KL="wall.d",M={},G=[],K=null,ile=0,karta=null,kT=null,kP=null,hT=null,
+      mysz=matchMedia("(hover:hover) and (min-width:1180px)"),ruch=!matchMedia("(prefers-reduced-motion:reduce)").matches,siec=navigator.connection&&navigator.connection.saveData,
+      h=document.createElement("a");
+  function es(t){return String(t==null?"":t).replace(/[&"<>]/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+  function img(x,k){return '<img alt="" decoding="async"'+(k?' class="'+k+'"':"")+' onerror="this.style.visibility=\'hidden\'" src="'+es(x.i)+'">'}
+  function zapisz(){try{localStorage.setItem(KL,JSON.stringify(M))}catch(e){}}
+  function zeStrony(){var o=[],b={};document.querySelectorAll("#popA .pci img,#week .cv img,#news img.thumb,#cards img.thumb").forEach(function(i){var u=i.getAttribute("src")||"";if(/^https:/.test(u)&&!b[u]&&o.length<30){b[u]=1;o.push({i:u})}});return o}
+  function zPopularnych(){var o=[],b={};try{var d=JSON.parse(localStorage.getItem("pop.c")).d;(d.d1||[]).concat(d.d7||[]).forEach(function(x){if(x.img&&!b[x.img]){b[x.img]=1;o.push({i:x.img,n:x.n,k:x.gra})}})}catch(e){}return o}
+  function poleN(){var t=innerWidth<=760;return Math.min(t?24:76,Math.ceil((innerWidth+200)/(t?104:164))*4)}
+  function rysuj(){var l=M.l;if(!l||l.length<10)return;var n=poleN(),b=w.querySelector(".hwi");if(b&&b.childElementCount>=n)return;
+    var baza=M.b||(M.b=l.length);while(l.length<n)l.push(l[l.length%baza]);
+    w.innerHTML='<div class="hwi">'+l.slice(0,n).map(function(x){return "<i>"+img(x)+"</i>"}).join("")+"</div>"}
+  // kolejka: katalog ułożony losowo, ale zawsze tak samo dla tego ziarna; bez gier, których spolszczenia jeszcze nie ma, i bez gry dla dorosłych
+  function los(t){var a=M.s|0;for(var i=0;i<t.length;i++)a=Math.imul(a^t.charCodeAt(i),16777619);a^=a>>>13;a=Math.imul(a,1540483477);return (a^a>>>15)>>>0}
+  window.scianaKat=function(d){if(!M.s)M.s=1+Math.floor(Math.random()*2e9);var P={};zPopularnych().forEach(function(x){P[x.i]=1});
+    G=d.filter(function(g){return g&&g.game&&/^https:/.test(g.img||"")&&!P[g.img]&&g.status!=="W trakcie"&&g.status!=="Zapowiedź"&&!/^The Yakyuuken Special/.test(g.game)}).map(function(g){return {g:g,o:los(keyOf(g))}}).sort(function(a,b){return a.o-b.o});
+    K=d;nazwij();
+    if(!M.x&&G.length)odkryj(nast())};
+  // nazwy i adresy okładek zawsze z bieżącego katalogu (gra mogła zmienić nazwę albo zniknąć)
+  function nazwij(){if(!K||!M.l)return;var N={};K.forEach(function(g){if(g&&g.img)N[g.img]=g});M.l.forEach(function(x){var g=N[x.i];if(g){x.n=g.game;x.k=keyOf(g);x.o=opis(g)}else x.k=""})}
+  function opis(g){return [platSkrot(g.platform),g.pl==="of"?"Oficjalne PL":g.type].filter(Boolean).join(" · ")}
+  function nast(){for(var i=0;i<60&&G.length;i++){M.p=((M.p|0)+1)%G.length;var g=G[M.p].g;if(!(M.l||[]).some(function(x){return x.i===g.img}))return {i:g.img,n:g.game,k:keyOf(g),o:opis(g)}}return null}
+  // „Odkryj” (telefon, ekrany dotykowe) – miejsce jest od początku, treść z pamięci
+  h.className="hod";h.innerHTML="<span></span>";
+  function odkryj(x){if(!x||!x.n)return;M.x=x;h.href="/gra/"+encodeURIComponent(x.k)+"/";h.innerHTML='<span>'+img(x)+'<span class="hot"><small>Odkryj'+(x.o?" · "+es(x.o):"")+'</small><b>'+es(x.n)+'</b></span></span>'}
+  // środek z napisami i wyszukiwarką – tam karta nigdy nie wchodzi
+  function srodek(){return hero.querySelector(".hs").getBoundingClientRect()} // najszerszy element środka
+  function gdzie(t){var W=w.getBoundingClientRect(),b=t.getBoundingClientRect(),s=srodek(),sz=176,wy=235,x=b.left+b.width/2-sz/2,y=b.top+b.height/2-wy/2;
+    var L=6,P=document.documentElement.clientWidth-sz-6,x0=x;if(x+sz>s.left-14&&x<s.right+14)x=x+sz/2<(s.left+s.right)/2?s.left-14-sz:s.right+14; // odsuń od wyszukiwarki
+    x=Math.max(L,Math.min(P,x));y=Math.max(W.top+16,Math.min(W.bottom-wy-36,y));
+    if(Math.abs(y+wy/2-(b.top+b.height/2))>95||Math.abs(x-x0)>105||x+sz>s.left-13&&x<s.right+13)return null;return {x:x-W.left,y:y-W.top}}
+  function schowaj(){clearTimeout(kT);var k=karta;if(!k)return;karta=kP=null;k.classList.remove("on");setTimeout(function(){k.remove()},350)}
+  function pokaz(t,czas){var i=[].indexOf.call(t.parentNode.children,t),x=M.l[i],g=x&&x.k&&gdzie(t);if(!g)return false;if(kP===t)return true;schowaj();kP=t;
+    var a=karta=document.createElement("a");a.className="hwk";a.tabIndex=-1;a.href="/gra/"+encodeURIComponent(x.k)+"/";a.style.left=g.x+"px";a.style.top=g.y+"px";
+    a.innerHTML=img(x)+'<span><b>'+es(x.n)+'</b>'+(x.o?'<small>'+es(x.o)+'</small>':"")+'</span>';w.appendChild(a);a.offsetWidth;a.classList.add("on");
+    a.onmouseenter=function(){clearTimeout(kT);clearTimeout(hT)};a.onmouseleave=function(){kT=setTimeout(schowaj,120)};if(czas)kT=setTimeout(schowaj,czas);return true}
+  function zajete(){var q=document.getElementById("hq"),r;if(document.hidden||!hero.offsetWidth||document.activeElement===q||(q&&q.value)||(karta&&karta.matches(":hover")))return true;r=hero.getBoundingClientRect();return r.bottom<r.height*.45}
+  function zmien(){if(!G.length||zajete()||ile>=(mysz.matches?40:15)||!w.firstChild)return;
+    // najpierw okładki, które się powtarzają, potem dowolne; na komputerze takie, przy których zmieści się karta z nazwą
+    var T=[].slice.call(w.querySelector(".hwi").children),V=T.filter(function(t){if(mysz.matches)return gdzie(t);var b=t.getBoundingClientRect(),W=w.getBoundingClientRect();return b.right>20&&b.left<innerWidth-20&&b.bottom>W.top+20&&b.top<W.bottom-20}),
+        ost=(M.q||[]),C=V.filter(function(t){return ost.indexOf(T.indexOf(t))<0});if(!C.length)C=V;if(!C.length)return;var D=C.filter(function(t){var i=T.indexOf(t);return M.l.some(function(x,j){return j!==i&&j<T.length&&x.i===M.l[i].i})});if(D.length)C=D;
+    var t=C[Math.floor(Math.random()*C.length)],nr=T.indexOf(t),x=nast(),n=new Image();if(!x)return;ile++;n.src=x.i;
+    (n.decode?n.decode():new Promise(function(a,b){n.onload=a;n.onerror=b})).then(function(){if(!t.isConnected)return;
+      M.l[nr]=x;M.q=[nr].concat(ost).slice(0,8);zapisz();n.alt="";n.className="nw";var st=t.firstChild;t.appendChild(n);setTimeout(function(){if(st)st.remove();n.className=""},950);
+      if(mysz.matches){if(!karta)pokaz(t,4200)}else{h.classList.add("zm");setTimeout(function(){odkryj(x);zapisz();h.classList.remove("zm")},260)}}).catch(function(){})}
+  try{M=JSON.parse(localStorage.getItem(KL))||{}}catch(e){M={}}
+  if(!Array.isArray(M.l)||M.l.length<10)M={l:zPopularnych(),s:M.s,p:M.p};
+  rysuj();hero.insertBefore(h,w);odkryj(M.x);
+  addEventListener("resize",function(){clearTimeout(rysuj.t);rysuj.t=setTimeout(function(){schowaj();rysuj()},200)});
+  setTimeout(function(){if(!w.firstChild){M.l=zeStrony();M.b=0;nazwij();rysuj()}zapisz()},2500);
+  w.addEventListener("mouseover",function(e){var t=mysz.matches&&e.target.closest&&e.target.closest(".hwi>i");clearTimeout(hT);if(!t||document.activeElement===document.getElementById("hq"))return;hT=setTimeout(function(){pokaz(t)},90)});
+  w.addEventListener("click",function(e){var t=mysz.matches&&e.target.closest&&e.target.closest(".hwi>i"),x=t&&M.l[[].indexOf.call(t.parentNode.children,t)];if(x&&x.k&&gdzie(t))location.href="/gra/"+encodeURIComponent(x.k)+"/"}); // klik, zanim wyjdzie karta
+  hero.addEventListener("mouseleave",function(){clearTimeout(hT);if(kP)kT=setTimeout(schowaj,250)});
+  document.getElementById("hq").addEventListener("focus",schowaj);
+  if(ruch&&!siec)setInterval(zmien,6000)
+})();
 </script>
 <!-- (13.12) „🔥 Popularne teraz” – 10 gier najczęściej pobieranych / oglądanych (popularne.json z naszego VPS); od razu z pamięci „pop.c”, serwer w tle -->
 <section id="popA" data-pop="a" aria-label="Popularne teraz" style="display:none"></section>
@@ -5235,7 +5287,7 @@ function platJedna(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
 function katUse(d,kt){
   KAT_PEL=false; // (5.12) nowy katalog bez zatwierdzonych zmian – „nowe” przy Steamie liczymy dopiero po approved_changes (przy drugim wczytaniu katalogu migało „2”)
-  d.forEach(function(g){if(g.status==="W toku")g.status="Beta";if(g.platform)g.platform=platJedna(g.platform)});baseItems=d;items=d;refresh();if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
+  d.forEach(function(g){if(g.status==="W toku")g.status="Beta";if(g.platform)g.platform=platJedna(g.platform)});baseItems=d;items=d;refresh();if(window.scianaKat)scianaKat(d);if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
   try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOcList();if(onPul&&PUL.baza)renderPul()}catch(e){}
   if(!CM)setTimeout(katPel,0); // bez bazy nie ma zatwierdzonych zmian – katalog jest od razu pełny
   // (9.12) z bazy tylko zmiany zatwierdzone po ostatnim przebiegu automatu (czas tej wersji katalogu, 2 godz. zapasu) – wcześniej za każdym wejściem cała lista (ok. 800 zmian, 420 KB)

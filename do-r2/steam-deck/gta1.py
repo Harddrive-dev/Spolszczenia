@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-# Instalator GTA 1: Definitive Retro Edition PL na SteamOS / Bazzite (GryPoPolsku.pl) - wersja probna 0.5
+# Instalator GTA 1: Definitive Retro Edition PL na SteamOS / Bazzite (GryPoPolsku.pl) - wersja probna 0.6
 # Co robi: 1) bierze paczke, ktora masz juz pobrana, 2) rozpakowuje ja do ~/Games/GryPoPolsku/GTA1
 #    (przy aktualizacji kopiuje zapisy z poprzedniej wersji),
 # 3) doklada maly program GTA1-start.exe, ktory dopisuje brakujace ustawienia gry (blad 257.426) i wlacza GTA1.exe,
 # 4) wlacza sterowanie padem (gotowy uklad autora "Pad i klawiatura"),
-# 5) dodaje go do Steama razem z ustawieniem grafiki. Niczego nie pobiera i nie prosi o haslo.
-import base64, hashlib, os, re, shutil, struct, subprocess, sys, time, zipfile, zlib
+# 5) dodaje go do Steama razem z ustawieniem grafiki, okladka i tlem. Z internetu pobiera tylko 4 obrazki
+#    (oficjalne grafiki GTA 1 z serwera Steama), gry nie pobiera i nie prosi o haslo.
+import base64, hashlib, os, re, shutil, struct, subprocess, sys, time, urllib.request, zipfile, zlib
 from pathlib import Path
 
 TYTUL = "GTA 1 PL - instalator"
@@ -14,6 +15,7 @@ OPCJE = 'WINEDLLOVERRIDES="ddraw=n,b" %command%'
 WZOR = re.compile(r"^GTA1_DRE_[\d.]+_PL.*\.zip$", re.I)
 ZNANE = {"GTA1_DRE_2.05_PL": "28476e303fafe7d6db6c641539e1dab20b7059b15fc93886e13dc019eafcafb1"}
 DOM = Path.home()
+OBRAZKI = "https://cdn.cloudflare.steamstatic.com/steam/apps/12170/"   # oficjalne grafiki GTA 1
 CEL = DOM / "Games" / "GryPoPolsku" / "GTA1"
 STARTER = "GTA1-start.exe"   # kod zrodlowy: https://pliki.grypopolsku.pl/steam-deck/gta1-start.c
 
@@ -227,7 +229,36 @@ def zamknij_steam():
                "Gra jest już rozpakowana w " + str(CEL))
 
 
+def pobierz_obrazki():
+    """Okladka, tlo, logo i maly obrazek. Bez internetu instalacja idzie dalej, tylko bez obrazkow."""
+    gotowe = {}
+    for koncowka, nazwa in (("p.jpg", "library_600x900_2x.jpg"), ("_hero.jpg", "library_hero.jpg"), ("_logo.png", "logo.png"), (".jpg", "header.jpg")):
+        try:
+            with urllib.request.urlopen(OBRAZKI + nazwa, timeout=15) as o:
+                dane = o.read(5000000)
+        except (OSError, ValueError):
+            continue
+        if dane.startswith((b"\xff\xd8\xff", b"\x89PNG")):
+            gotowe[koncowka] = dane
+    return gotowe
+
+
+def wstaw_obrazki(folder, appid, obrazki):
+    """Zapisuje obrazki tam, gdzie Steam trzyma wlasne okladki. Tych, ktore gracz juz ustawil, nie rusza."""
+    folder.mkdir(exist_ok=True)
+    for koncowka, dane in obrazki.items():
+        rdzen = str(appid) + koncowka.rsplit(".", 1)[0]
+        if not any((folder / (rdzen + e)).exists() for e in (".jpg", ".jpeg", ".png", ".webp")):
+            (folder / (str(appid) + koncowka)).write_bytes(dane)
+
+
+def numer(wpis):
+    """Numer skrotu w Steamie - od niego zaleza nazwy plikow z okladkami."""
+    return next((struct.unpack("<I", w)[0] for t, n, w in wpis if t == 2 and n.lower() == b"appid"), 0)
+
+
 def dodaj_do_steama(plik, exe):
+    """Zwraca (czy skrot jest nowy, numer skrotu)."""
     stare = plik.read_bytes() if plik.exists() else b"\0shortcuts\0\x08\x08"
     try:
         drzewo = czytaj_vdf(stare)
@@ -243,10 +274,10 @@ def dodaj_do_steama(plik, exe):
     for t, _, wpis in lista:
         for j, (_, n, w) in enumerate(wpis if t == 0 else []):
             if n.lower() == b"exe" and w == sciezka:
-                return False   # skrot juz jest (ponowna instalacja) - ustawien gracza nie zmieniamy
+                return False, numer(wpis)   # skrot juz jest (ponowna instalacja) - ustawien gracza nie zmieniamy
             if n.lower() == b"exe" and w == dawna:
                 wpis[j] = (1, n, sciezka)   # ten sam skrot (i ten sam folder Protona), tylko nowy program startowy
-                nowa = False
+                nowa, appid = False, numer(wpis)
     if nowa:
         nazwa = NAZWA.encode()
         appid = zlib.crc32(sciezka + nazwa) | 0x80000000
@@ -263,7 +294,7 @@ def dodaj_do_steama(plik, exe):
     nowy = plik.with_name("shortcuts.vdf.gpp-nowy")
     nowy.write_bytes(zapisz_vdf(drzewo))
     os.replace(nowy, plik)
-    return nowa
+    return nowa, appid
 
 
 def main():
@@ -285,13 +316,20 @@ def main():
         zapisy = -1
     pad = wlacz_pad()
     dymek("Dodaję grę do Steama.")
+    obrazki = pobierz_obrazki()
     dzialal = zamknij_steam()
     try:
-        nowa = dodaj_do_steama(kto / "config/shortcuts.vdf", cel_exe)
+        nowa, appid = dodaj_do_steama(kto / "config/shortcuts.vdf", cel_exe)
+        try:
+            if appid:
+                wstaw_obrazki(kto / "config/grid", appid, obrazki)
+        except OSError as e:
+            print("Nie udało się zapisać okładki: " + str(e), flush=True)
     finally:
         if dzialal:
             subprocess.Popen(["steam"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     okno("info", "Gotowe! " + ("Gra jest w Steamie jako:\n" + NAZWA if nowa else "Gra była już w Steamie, więc wymieniłem tylko jej pliki.") +
+         ("" if obrazki else "\n\nNie udało się pobrać okładki i tła, ale gra działa bez nich.") +
          ("\n\nTwoje zapisy gry są już w nowej wersji." if zapisy > 0 else
           "\n\nNie udało się skopiować zapisów gry. Są nadal w starym folderze." if zapisy < 0 else "") +
          ("\n\nPoprzednia wersja została w folderze:\n" + str(stara) if stara else "") +

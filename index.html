@@ -1538,7 +1538,8 @@ if(W2)(function(){
     K=d;nazwij();
     if(!M.x&&G.length)odkryj(nast())};
   // nazwy i adresy okładek zawsze z bieżącego katalogu (gra mogła zmienić nazwę albo zniknąć)
-  function nazwij(){if(!K||!M.l)return;var N={};K.forEach(function(g){if(g&&g.img)N[g.img]=g});M.l.forEach(function(x){var g=N[x.i];if(g){x.n=g.game;x.k=keyOf(g);x.o=opis(g)}else x.k=""})}
+  function nazwij(){if(!K||!M.l)return;var N={};K.forEach(function(g){if(g&&g.img)N[g.img]=g});M.l.forEach(function(x){var g=N[x.i];if(g){x.n=g.game;x.k=keyOf(g);x.o=opis(g)}else x.k=""});
+    if(M.x){var g=N[M.x.i];if(!g)M.x=null;else if(M.x.k!==keyOf(g)||M.x.n!==g.game){M.x.k=keyOf(g);M.x.n=g.game;odkryj(M.x)}}}
   function opis(g){return [platSkrot(g.platform),g.pl==="of"?"Oficjalne PL":g.type].filter(Boolean).join(" · ")}
   function nast(){for(var i=0;i<60&&G.length;i++){M.p=((M.p|0)+1)%G.length;var g=G[M.p].g;if(!(M.l||[]).some(function(x){return x.i===g.img}))return {i:g.img,n:g.game,k:keyOf(g),o:opis(g)}}return null}
   // „Odkryj” (telefon, ekrany dotykowe) – miejsce jest od początku, treść z pamięci

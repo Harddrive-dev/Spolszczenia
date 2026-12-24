@@ -20,6 +20,7 @@
     document.head.appendChild(st)}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function pam(){try{var c=JSON.parse(localStorage.getItem(KL)||"null");return c&&c.d&&Date.now()-(c.t||0)<STARE?c:null}catch(e){return null}}
+  function osob(n){return n===1?"osoba":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"osoby":"osób"}   // (24.12) 2 osoby, 5 osób
   function pobr(n){return n===1?"pobranie":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"pobrania":"pobrań"}
   function ok(x){return x&&/^[a-z0-9-]+$/.test(x.gra||"")&&x.n&&/^https:\/\//.test(x.img||"")}
   function lista(d,o,bez){return ((d&&d[o])||[]).filter(function(x){return ok(x)&&x.gra!==bez})}
@@ -28,11 +29,11 @@
   function htmlA(d){var o=okres(d,10),L=lista(d,o).slice(0,10),dwa=lista(d,"d1").length>=5&&lista(d,"d7").length>=5;if(L.length<3)return "";
     return '<div class="poph"><h2>🔥 Popularne teraz</h2><small>najczęściej pobierane i oglądane'+(dwa?'':o==="d7"?' w 7 dni':' dziś')+'</small>'+
       (dwa?'<span class="popt" role="group" aria-label="Okres"><button type="button" data-popo="d1"'+(o==="d1"?' class="on" aria-pressed="true"':'')+'>Dziś</button><button type="button" data-popo="d7"'+(o==="d7"?' class="on" aria-pressed="true"':'')+'>7 dni</button></span>':'')+
-      '</div><div class="popr">'+L.map(function(x,i){var f=x.pob>0?"<em>🔥 "+x.pob+"</em><i>"+pobr(x.pob)+"</i>":"<em>👁 "+(x.wej||0)+"</em><i>"+((x.wej||0)===1?"osoba":"osób")+"</i>";
-        return '<a class="popc" href="/gra/'+x.gra+'/" title="'+esc(x.n)+'"><span class="pci"><img loading="lazy" alt="" src="'+esc(x.img)+'"><span class="pcf" title="'+(x.pob>0?esc(x.pob+" "+pobr(x.pob)):esc((x.wej||0)+" osób na stronie gry"))+'">'+f+'</span><span class="pcn">'+(i+1)+'</span></span><b>'+esc(x.n)+'</b><small><span>'+esc(x.pl||"PC")+'</span><em class="pcd">'+(x.pob>0?x.pob+" "+pobr(x.pob):(x.wej||0)+(x.wej===1?" osoba":" osób")+" na stronie")+'</em></small></a>'}).join("")+'</div>'}
+      '</div><div class="popr">'+L.map(function(x,i){var f=x.pob>0?"<em>🔥 "+x.pob+"</em><i>"+pobr(x.pob)+"</i>":"<em>👁 "+(x.wej||0)+"</em><i>"+osob(x.wej||0)+"</i>";
+        return '<a class="popc" href="/gra/'+x.gra+'/" title="'+esc(x.n)+'"><span class="pci"><img loading="lazy" alt="" src="'+esc(x.img)+'"><span class="pcf" title="'+(x.pob>0?esc(x.pob+" "+pobr(x.pob)):esc((x.wej||0)+" "+osob(x.wej||0)+" na stronie gry"))+'">'+f+'</span><span class="pcn">'+(i+1)+'</span></span><b>'+esc(x.n)+'</b><small><span>'+esc(x.pl||"PC")+'</span><em class="pcd">'+(x.pob>0?x.pob+" "+pobr(x.pob):(x.wej||0)+" "+osob(x.wej||0)+" na stronie")+'</em></small></a>'}).join("")+'</div>'}
   function htmlC(d,bez){var o=lista(d,"d1",bez).length>=6?"d1":"d7",L=lista(d,o,bez).slice(0,6);if(L.length<3)return "";
     return '<h2 class="ch">🔥 Popularne teraz na GryPoPolsku <small>'+(o==="d1"?"ostatnie 24 h":"ostatnie 7 dni")+'</small></h2><div class="popl">'+L.map(function(x,i){
-      return '<a href="/gra/'+x.gra+'/"><i>'+(i+1)+'</i><img loading="lazy" alt="" src="'+esc(x.img)+'"><span><b>'+esc(x.n)+'</b><small>'+(x.pob>0?"⬇ "+x.pob+" "+pobr(x.pob)+(o==="d1"?" dziś":" w 7 dni"):"👁 "+(x.wej||0)+" osób na stronie")+'</small></span></a>'}).join("")+'</div>'}
+      return '<a href="/gra/'+x.gra+'/"><i>'+(i+1)+'</i><img loading="lazy" alt="" src="'+esc(x.img)+'"><span><b>'+esc(x.n)+'</b><small>'+(x.pob>0?"⬇ "+x.pob+" "+pobr(x.pob)+(o==="d1"?" dziś":" w 7 dni"):"👁 "+(x.wej||0)+" "+osob(x.wej||0)+" na stronie")+'</small></span></a>'}).join("")+'</div>'}
   // szkielet na pierwszą wizytę (bez pamięci) – miejsce zajęte od początku, żeby strona nie skakała, gdy dojdą dane
   function szkielet(){var h='<div class="poph"><h2>🔥 Popularne teraz</h2><small>najczęściej pobierane i oglądane</small><span class="popt" style="visibility:hidden"><button type="button" tabindex="-1">Dziś</button><button type="button" tabindex="-1">7 dni</button></span></div><div class="popr" aria-hidden="true">';for(var i=0;i<10;i++)h+='<span class="popc sz"><span class="pci"></span><b></b><small>&nbsp;</small></span>';return h+'</div>'}
   // (17.12, prośba właściciela) zmiana listy z animacją: okładki płynnie przesuwają się na nowe miejsca, nowe gry wjeżdżają,

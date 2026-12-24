@@ -47,12 +47,17 @@ const dataKr=iso=>{const d=new Date(iso),r=new Date().getFullYear()===d.getFullY
 const krotko=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s};
 // (20.12) treść z formatowaniem od razu – tak samo jak fmt() / fmtPlain() w tawerna.js (**pogrubienie**, *kursywa*, „## nagłówek”, listy, [zwijane: …]).
 // Było: Google, podgląd linku i pierwsza sekunda wczytywania pokazywały surowe „**”, „##” i „[zwijane]”.
-const FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+const FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
 const fmtIn=h=>h.split(/(<[^>]+>)/).map((p,i)=>i%2?p:p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")).join("");
-function fmt(s){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
-  let out="",par=[],lst=null,zw=0;
+// (24.12) okno do kopiowania („```”) – jak kodHtml() / kodOk() w tawerna.js
+const KODROLE=new Set(["admin","mod","dev","opiekun"]),kodOk=x=>KODROLE.has(x.rola);
+const kodHtml=(l,ok)=>{const t=l.join("\n").replace(/^\n+|\s+$/g,"");return t?'<div class="twkod"><code>'+esc(t)+'</code>'+(ok?'<button type="button" data-act="kodkop">Kopiuj</button>':'')+'</div>':""};
+function fmt(s,kop){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
+  let out="",par=[],lst=null,zw=0,kod=null;
   const fp=()=>{if(par.length){out+='<p>'+par.map(x=>fmtIn(tx(x))).join("<br>")+'</p>';par=[]}},fl=()=>{if(lst){out+='</'+lst+'>';lst=null}};
   for(const l of s.replace(/\r/g,"").split("\n")){let m;
+    if(/^\s*```\s*$/.test(l)){if(kod){out+=kodHtml(kod,kop);kod=null}else{fp();fl();kod=[]}continue}
+    if(kod){kod.push(l);continue}
     if((m=l.match(/^\s*\[zwijane:?\s*([^\]]*)\]\s*$/i))){fp();fl();out+='<details class="twzw"><summary>'+fmtIn(tx(m[1].trim()||"Więcej"))+'</summary>';zw++;continue}
     if(/^\s*\[\/zwijane\]\s*$/i.test(l)){fp();fl();if(zw){zw--;out+='</details>'}continue}
     if((m=l.match(/^\s*#{2,3}\s+(.+)$/))){fp();fl();out+='<h3>'+fmtIn(tx(m[1]))+'</h3>';continue}
@@ -60,9 +65,10 @@ function fmt(s){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
     if((m=l.match(/^\s*(\d{1,2})[.)]\s+(.+)$/))){fp();if(lst!=="ol"){fl();out+='<ol'+(+m[1]>1?' start="'+(+m[1])+'"':'')+'>';lst="ol"}out+='<li>'+fmtIn(tx(m[2]))+'</li>';continue}
     if(!l.trim()){fp();fl();continue}
     fl();par.push(l)}
+  if(kod)out+=kodHtml(kod,kop);
   fp();fl();while(zw-->0)out+='</details>';
   return '<div class="twf">'+out+'</div>'}
-const fmtPlain=s=>String(s==null?"":s).replace(/^[ \t]*\[\/?zwijane[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1$2").replace(/\n{3,}/g,"\n\n").trim();
+const fmtPlain=s=>String(s==null?"":s).replace(/^[ \t]*```[ \t]*$/gm,"").replace(/^[ \t]*\[\/?zwijane[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1$2").replace(/\n{3,}/g,"\n\n").trim();
 // (20.12) nagłówek nad wpisem (karta projektu / gra / dział / artykuł) od razu w gotowej stronie – tawerna.js rysuje ten sam w tym samym miejscu (bez skoku po wczytaniu)
 const hue=n=>{let h=0;for(const c of String(n||"?"))h=(h*31+c.charCodeAt(0))%360;return h};
 const avS=(url,name)=>'<span class="cav" style="background:hsl('+hue(name)+',70%,70%)">'+(/^https:\/\//i.test(url||"")?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(url)+'">':esc(String(name||"?").charAt(0).toUpperCase()))+'</span>';
@@ -186,11 +192,11 @@ for(const w of wpisy){
   const zdj=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(u=>/^https:\/\/cdn\.grypopolsku\.pl\/tawerna\//.test(u)).slice(0,4);
   const galeria=zdj.length?'<div class="twgal n'+zdj.length+'">'+zdj.map((u,i)=>'<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="Zrzut ekranu '+(i+1)+' – '+esc(w.tytul)+'" loading="lazy"></button>').join("")+'</div>':"";
   const odpHtml=od.map(o=>'<div class="twa'+(o.parent_id?" rep":"")+(sol&&o.id===sol.id?" sol":"")+'" id="odp-'+o.id+'"><div class="twam">'+(sol&&o.id===sol.id?'<div class="twmeta"><span class="twok" style="margin-left:0">✓ Rozwiązanie</span></div>':'')+
-    '<div class="twau"><b>'+esc(o.author||"Gracz")+'</b>'+badge(o)+'<span class="d">· '+dataPl(o.created_at)+'</span></div><div class="twtx">'+fmt(o.tresc)+'</div></div></div>').join("");
+    '<div class="twau"><b>'+esc(o.author||"Gracz")+'</b>'+badge(o)+'<span class="d">· '+dataPl(o.created_at)+'</span></div><div class="twtx">'+fmt(o.tresc,kodOk(o))+'</div></div></div>').join("");
   const nw=/^news:(.+)$/.exec(w.gra||""),nwT=nw?(ARTN[nw[1]]||"Artykuł "+nw[1].replace(/-/g," ")):"";
   const art='<a class="twback" href="/tawerna/">← Tawerna</a><div id="twth" data-pre="1">'+headS(w,od)+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+voteS(w)+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC_PIN+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(g?'<a class="twga" href="/tawerna/gra/'+esc(w.gra)+'/">'+esc(g.n)+'</a>':dz?'<a class="twga twgadz" href="/tawerna/d/'+esc(dz.slug)+'/">'+esc(dz.ik+" "+dz.n)+'</a>':nw?'<a class="twga" href="/tawerna/artykul/'+esc(nw[1])+'/">📰 '+esc(nwT.length>42?nwT.slice(0,40)+"…":nwT)+'</a>':w.gra?'<a class="twga" href="/tawerna/gra/'+esc(w.gra)+'/">'+esc(w.gra)+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+(w.trafne?'<span class="twtraf">🏅 Trafne zgłoszenie</span>':'')+'</div>'+
-    '<div class="twau">'+avS(w.avatar_url,w.author)+'<b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataKr(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+(w.bez_tytulu?'<h1 class="twsr">':'<h1>')+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+fmt(w.tresc)+'</div>':'')+galeria+
+    '<div class="twau">'+avS(w.avatar_url,w.author)+'<b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataKr(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+(w.bez_tytulu?'<h1 class="twsr">':'<h1>')+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+fmt(w.tresc,kodOk(w))+'</div>':'')+galeria+
     '</div></article><div class="twbox twans" id="odpowiedzi"><h3>'+od.length+' '+(od.length===1?"odpowiedź":"odpowiedzi")+'</h3>'+odpHtml+'</div></div>';
   // (2.12) Google (Search Console): autor wpisu/odpowiedzi musi mieć „url” – link do jego profilu w Tawernie
   const autorLd=x=>{const o={"@type":"Person",name:x.author||"Gracz"};if(/^[0-9a-f-]{36}$/i.test(x.user_id||""))o.url=SITE+"/tawerna/?profil="+x.user_id;return o};

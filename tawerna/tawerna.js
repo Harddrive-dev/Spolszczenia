@@ -136,7 +136,7 @@ var LKRE=/^https?:\/\/(?:www\.)?grypopolsku\.pl\/(aktualnosci|gra)\/([a-z0-9-]+)
 var LKP={};try{LKP=JSON.parse(localStorage.getItem("tw.lk")||"{}")||{}}catch(e){}
 (function(){var t=Date.now();Object.keys(LKP).forEach(function(k){var x=LKP[k];if(!x||!x.d||t-x.t>(x.d.brak?864e5:30*864e5))delete LKP[k];else LK[k]=x.d})})();
 function lkZap(k,d){if(LKP[k]&&JSON.stringify(LKP[k].d)===JSON.stringify(d))return;delete LKP[k];LKP[k]={t:Date.now(),d:d};try{var ks=Object.keys(LKP);ks.slice(0,Math.max(0,ks.length-200)).forEach(function(x){delete LKP[x]});localStorage.setItem("tw.lk",JSON.stringify(LKP))}catch(e){}}
-function lkCel(w){if(!w||!w.tresc||(w.zdjecia&&w.zdjecia.length)||w.yt)return null;var m=URLRE.exec(w.tresc);if(!m)return null;
+function lkCel(w){if(!w||!w.tresc||(w.zdjecia&&w.zdjecia.length)||w.yt)return null;var m=URLRE.exec(w.tresc.replace(/(^|\n)[ \t]*```[ \t]*\n[\s\S]*?(\n[ \t]*```[ \t]*(?=\n|$)|$)/g,function(x){return x.replace(/\S/g," ")}));if(!m)return null;
   var u=m[0],k=LKRE.exec(u),koniec=!w.tresc.slice(m.index+u.length).trim();
   if(k){var typ=k[1].toLowerCase()==="gra"?"g":"n",sl=k[2].toLowerCase();return {key:typ+":"+sl,href:"/"+(typ==="g"?"gra":"aktualnosci")+"/"+sl+"/",u:u,i:m.index,koniec:koniec}}
   return {key:"x:"+u,href:u,u:u,i:m.index,koniec:koniec,obca:1}}
@@ -631,6 +631,7 @@ function dKey(){var u=me(),cp=u?null:cpPam();return "tw.d."+(u?u.id:cp?cp.u:"")}
 // Pole wpisu jak na X: jedno pole „Co słychać…” – po kliknięciu płynnie rozwija się reszta (rodzaj, gra, szczegóły, zdjęcia);
 // przycisk „Opublikuj” jest wyszarzony, dopóki nie ma tytułu. Puste pole po wyjściu z niego zwija się z powrotem.
 var CI={
+  kod:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
   emo:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg>',
   img:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
   yt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>',
@@ -659,7 +660,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
     '</div></div>'+
     '<div class="twtool">'+
       '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+camBtn()+
-      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
+      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+kodBtn()+
       '<button type="button" class="twic'+(yt?' on':'')+'" data-act="yt" title="Film YouTube" aria-label="Dodaj film YouTube">'+CI.yt+'</button>'+
       '<button type="button" class="twic'+(S.graSel?' on':'')+'" data-act="cgra" title="Gra" aria-label="Wybierz grę">'+CI.gra+'</button>'+
       '<button type="button" class="twic twrzb r-'+S.rz+'" data-act="crz" title="Rodzaj wpisu" aria-label="Rodzaj wpisu">'+CI.rz+'<span>'+RZ[S.rz]+'</span></button>'+
@@ -770,13 +771,26 @@ function odswiez(){try{if(sb&&sb.functions)sb.functions.invoke("odswiez",{body:{
 // (23.12, właściciel) przyciski formatowania (fmtBar) TYLKO w projektach – w temacie projektu i w formularzu projektu; zwykłe wpisy i odpowiedzi bez nich.
 // Wyświetlanie zostaje wspólne, żeby starsze wpisy z listami wyglądały tak jak dotąd.
 // **pogrubienie**, *kursywa*, „## nagłówek”, listy „- ” i „1. ”, zwijany fragment „[zwijane: Tytuł] … [/zwijane]”. Tekst bez tych znaczków – jak dawniej (tx).
-var FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+var FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
 function fmtIn(h){return h.split(/(<[^>]+>)/).map(function(p,i){if(i%2)return p;return p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")}).join("")}
-function fmt(s){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
-  var out="",par=[],lst=null,zw=0;
+// (24.12) okno do kopiowania: tekst między liniami „```” – dokładnie tak, jak wpisany (bez skracania linków), z przyciskiem „Kopiuj”.
+// Przycisk tylko pod wpisami ekipy strony i twórców (rolę wpisuje baza) – gracz nie podsunie innym polecenia do Konsoli jednym kliknięciem.
+var KODROLE={admin:1,mod:1,dev:1,opiekun:1};
+function kodOk(x){return !!(x&&KODROLE[x.rola])}
+function kodHtml(l,ok){var t=l.join("\n").replace(/^\n+|\s+$/g,"");return t?'<div class="twkod"><code>'+esc(t)+'</code>'+(ok?'<button type="button" data-act="kodkop">Kopiuj</button>':'')+'</div>':""}
+function kodMoge(){var r=role();if(!r&&!G.ready&&MEC)return !!(MEC.mod||MEC.dev);return !!KODROLE[r]}
+function kodBtn(){return kodMoge()?'<button type="button" class="twic" data-fmt="kod" title="Okno do kopiowania (np. polecenie do Konsoli)" aria-label="Wstaw okno do kopiowania">'+CI.kod+'</button>':''}
+function kodKop(b){var c=b.parentNode.querySelector("code"),t=c.textContent;
+  function ok(){b.textContent="Skopiowano ✓";b.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Kopiuj";b.classList.remove("ok")},1800)}
+  function nie(){var s=getSelection(),z=document.createRange();z.selectNodeContents(c);s.removeAllRanges();s.addRange(z);toast("Zaznaczyłem tekst. Skopiuj go przez Ctrl+C.")}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,nie);else nie()}
+function fmt(s,kop){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
+  var out="",par=[],lst=null,zw=0,kod=null;
   function fp(){if(par.length){out+='<p>'+par.map(function(x){return fmtIn(tx(x))}).join("<br>")+'</p>';par=[]}}
   function fl(){if(lst){out+='</'+lst+'>';lst=null}}
   s.replace(/\r/g,"").split("\n").forEach(function(l){var m;
+    if(/^\s*```\s*$/.test(l)){if(kod){out+=kodHtml(kod,kop);kod=null}else{fp();fl();kod=[]}return}
+    if(kod){kod.push(l);return}
     if((m=l.match(/^\s*\[zwijane:?\s*([^\]]*)\]\s*$/i))){fp();fl();out+='<details class="twzw"><summary>'+fmtIn(tx(m[1].trim()||"Więcej"))+'</summary>';zw++;return}
     if(/^\s*\[\/zwijane\]\s*$/i.test(l)){fp();fl();if(zw){zw--;out+='</details>'}return}
     if((m=l.match(/^\s*#{2,3}\s+(.+)$/))){fp();fl();out+='<h3>'+fmtIn(tx(m[1]))+'</h3>';return}
@@ -784,9 +798,10 @@ function fmt(s){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
     if((m=l.match(/^\s*(\d{1,2})[.)]\s+(.+)$/))){fp();if(lst!=="ol"){fl();out+='<ol'+(+m[1]>1?' start="'+(+m[1])+'"':'')+'>';lst="ol"}out+='<li>'+fmtIn(tx(m[2]))+'</li>';return}
     if(!l.trim()){fp();fl();return}
     fl();par.push(l)});
+  if(kod)out+=kodHtml(kod,kop);
   fp();fl();while(zw-->0)out+='</details>';
   return '<div class="twf">'+out+'</div>'}
-function fmtPlain(s){return String(s==null?"":s).replace(/^[ \t]*\[\/?zwijane[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/\n{3,}/g,"\n\n").trim()}   // podgląd na liście
+function fmtPlain(s){return String(s==null?"":s).replace(/^[ \t]*```[ \t]*$/gm,"").replace(/^[ \t]*\[\/?zwijane[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/\n{3,}/g,"\n\n").trim()}   // podgląd na liście
 var FMB=[["b","<b>B</b>","Pogrubienie: **tekst**"],["i","<i>I</i>","Kursywa: *tekst*"],["h","H","Nagłówek: ## Tytuł"],["ul","•","Lista: - punkt"],["ol","1.","Lista numerowana: 1. punkt"],["zw","⊟","Zwijany fragment"]];
 function fmtBar(){return '<span class="twfmt" role="toolbar" aria-label="Formatowanie tekstu">'+FMB.map(function(b){return '<button type="button" class="twfb" data-fmt="'+b[0]+'" title="'+esc(b[2])+'" aria-label="'+esc(b[2])+'">'+b[1]+'</button>'}).join("")+'</span>'}
 function fmtDo(btn){var box=btn.closest("[data-tx],.twrfx,#twbox,.pjfm"),ta=box&&(box.id==="twbox"?$("twb"):box.querySelector("textarea"));if(!ta)return;
@@ -794,6 +809,7 @@ function fmtDo(btn){var box=btn.closest("[data-tx],.twrfx,#twbox,.pjfm"),ta=box&
   var k=btn.getAttribute("data-fmt"),a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b),ins,c0,c1;
   if(k==="b"||k==="i"){var mk=k==="b"?"**":"*",w=sel||"tekst";ins=mk+w+mk;c0=a+mk.length;c1=c0+w.length}
   else if(k==="zw"){var w2=sel||"Treść widoczna po rozwinięciu";ins=(a&&v[a-1]!=="\n"?"\n":"")+"[zwijane: Tytuł]\n"+w2+"\n[/zwijane]\n";c0=a+ins.indexOf("Tytuł");c1=c0+5}
+  else if(k==="kod"){var w3=sel||"wklej tutaj polecenie",pr=a&&v[a-1]!=="\n"?"\n":"";ins=pr+"```\n"+w3+"\n```\n";c0=a+pr.length+4;c1=c0+w3.length}
   else{var ls=v.lastIndexOf("\n",a-1)+1,blok=v.slice(ls,b),nb=blok.split("\n").map(function(x,i){return (k==="h"?"## ":k==="ul"?"- ":(i+1)+". ")+x}).join("\n");
     ta.value=v.slice(0,ls)+nb+v.slice(b);ta.focus();ta.setSelectionRange(ls+nb.length,ls+nb.length);ta.dispatchEvent(new Event("input",{bubbles:true}));return}
   ta.value=v.slice(0,a)+ins+v.slice(b);ta.focus();ta.setSelectionRange(c0,c1);ta.dispatchEvent(new Event("input",{bubbles:true}))}
@@ -899,7 +915,7 @@ function pjForma(el,V,o){var T=o.tryb,N=T==="nowy",pg=null,GP0="Podpowiemy gry z
   // (22.12, właściciel) zdjęcia w opisie projektu i w aktualności – jak w zwykłym wpisie (do 4, galeria pod tekstem, też Ctrl+V); tylko autor (baza przyjmuje zdjęcia z jego folderu)
   if(!V.imgs)V.imgs=[];
   // te same ikonki co w zwykłym wpisie: zdjęcie, emoji, film YouTube (film tylko w opisie projektu)
-  function tB(y){return '<div class="twfmtw pjtb">'+fmtBar()+'<span class="pjfz">'+(o.foto?'<label class="twic twfile" title="Dodaj zrzuty ekranu (do 4) – możesz też wkleić przez Ctrl+V">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia (do 4)"></label>'+camBtn():'')+'<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
+  function tB(y){return '<div class="twfmtw pjtb">'+fmtBar()+kodBtn()+'<span class="pjfz">'+(o.foto?'<label class="twic twfile" title="Dodaj zrzuty ekranu (do 4) – możesz też wkleić przez Ctrl+V">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia (do 4)"></label>'+camBtn():'')+'<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+
     (y?'<button type="button" class="twic'+(V.yt?' on':'')+'" data-f="yt" title="Film YouTube" aria-label="Dodaj film YouTube" aria-expanded="'+!!V.yt+'">'+CI.yt+'</button>':'')+'</span></div>'}
   function imR(){var g=el.querySelector(".pjgal"),l=el.querySelector(".pjfz .twfile");if(!g)return;g.innerHTML=V.imgs.map(function(x,i){return '<span class="twth"><img src="'+esc(x.src)+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-f="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button></span>'}).join("");
     if(l){var f=V.imgs.length>=MAXZ;l.classList.toggle("off",f);l.querySelector("input").disabled=f}}
@@ -1042,7 +1058,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   function one(o,rep){var sol=o.id===w.rozwiazanie_id;
     return '<div class="twa'+(rep?" rep":"")+(o.typ==="wydanie"||o.typ==="nowosc"?" pjrel":o.typ==="blad"&&o.stan!=="otwarty"?" pjfx":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
       '<div class="twau">'+autor(o)+pjLab(o)+(o.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne</span>':'')+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-      '<div class="twtx" data-tx="o'+o.id+'">'+fmt(o.tresc)+'</div>'+galHtml(o.zdjecia)+   // (2.12) zdjęcia w odpowiedzi
+      '<div class="twtx" data-tx="o'+o.id+'">'+fmt(o.tresc,kodOk(o))+'</div>'+galHtml(o.zdjecia)+   // (2.12) zdjęcia w odpowiedzi
       '<div class="twact">'+pill("o",o,S.mojeG["o"+o.id])+serBtn("o",o,S.mojeS["o"+o.id])+'<button type="button" class="twab" data-act="odpodp" data-id="'+o.id+'">'+IC.odp+'Odpowiedz</button>'+
       (canSol?'<button type="button" class="twab'+(sol?" ok":"")+'" data-act="rozw" data-id="'+o.id+'">'+IC.ok+(sol?"Cofnij rozwiązanie":"To rozwiązanie")+'</button>':'')+
       dd((pjMod&&o.typ!=="wydanie"&&o.typ!=="nowosc"?(o.typ!=="blad"?'<button type="button" data-act="pjbl" data-s="otwarty" data-id="'+o.id+'">🐞 Oznacz jako błąd</button>':
@@ -1055,7 +1071,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   t.innerHTML=(pj&&w.pj?pjCardT(w):pj&&w.gra?pjCard(w):w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+(w.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne zgłoszenie</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+fmt(lkTekst(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
+    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+fmt(lkTekst(w),kodOk(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
     '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+serBtn("w",w,S.mojeS["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
     (canEdit(w)?'<button type="button" class="twab" '+(w.pj?'data-act="pjokno" data-t="edycja"':'data-act="edw"')+'>'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
@@ -1088,7 +1104,7 @@ function replyFormX(box,parent){var cp=me()?null:cpPam(),u=me()||(cp?{id:cp.u}:n
     '<textarea class="twin" rows="1" maxlength="10000" placeholder="'+(parent?"Twoja odpowiedź…":"Napisz odpowiedź…")+'" aria-label="Odpowiedź">'+esc(d)+'</textarea><div class="twimgin twrfi"></div></div>'+
     (parent?'':'<button type="button" class="twpub twrfx-b" data-act="wyslij" data-p=""'+dis+'>Odpowiedz</button>')+'</div><p class="twerr" hidden></p>'+
     '<div class="twrfx-t"><div class="twrow"><span class="twrfx-ik"><label class="twic twfile twrfz" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn()+
-      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+(w.rodzaj==="projekt"?fmtBar():'')+'</span>'+
+      '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+kodBtn()+(w.rodzaj==="projekt"?fmtBar():'')+'</span>'+
     (!parent&&w.rodzaj==="projekt"&&w.user_id!==u.id?'<button type="button" class="twsmall twbug" data-act="bugtg" aria-pressed="false" title="Zaznacz, jeśli zgłaszasz błąd w spolszczeniu – autor oznaczy go jako naprawiony">🐞 Zgłaszam błąd</button>':'')+
     (parent?'<button type="button" class="twsmall" data-act="rfx">Anuluj</button>':'')+
     '<button type="button" class="twpub" data-act="wyslij" data-p="'+(parent||"")+'"'+dis+'>Odpowiedz</button></div></div>';
@@ -1185,7 +1201,7 @@ function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){retu
   el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+(S.wpis&&S.wpis.rodzaj==="projekt"?'<div class="twfmtw">'+fmtBar()+'</div>':'')+'<textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><div class="twimgin twedim"></div><p class="twerr" hidden></p>'+
     // (23.12) te same ikonki co w polu odpowiedzi: zdjęcia i aparat (tylko autor – baza przyjmuje zdjęcia wyłącznie z jego folderu) + emoji
     '<div class="twrow twedb"><span class="twedik">'+(moje?'<label class="twic twfile" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn():'')+
-    '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button></span><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
+    '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+kodBtn()+'</span><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
   el.style.whiteSpace="normal";if(h)h.style.display="none";
   // zdjęcia przy edycji: obecne jako miniatury z ✕, nowe zmniejszane od razu i wgrywane przy „Zapisz”
   var ga=el.nextElementSibling;if(ga&&ga.classList.contains("twgal"))ga.style.display="none";
@@ -1291,6 +1307,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
       case "obs":toggleObs(a.getAttribute("data-g"));return;
       case "obsdodaj":var ob=$("twobox");if(ob){ob.hidden=!ob.hidden;var oi=$("twog");if(!ob.hidden&&oi){oi.oninput=gpick;oi.onfocus=gpick;oi.onkeydown=gkey;oi.focus()}}return;
       case "nowy":openComp();return;case "zaloguj":login();return;case "wiecej":a.disabled=true;a.textContent="Wczytywanie…";loadMore(false);return;
+      case "kodkop":e.preventDefault();e.stopPropagation();kodKop(a);return;
       case "anuluj":S.comp=false;S.imgs=[];S.graSel=S.gra||"";S.ytOn=false;store(dKey(),null);renderComp();return;
       case "cgra":compOpen();setTimeout(function(){var g=$("twg");if(g)g.focus()},200);return;
       case "crz":compOpen();setTimeout(function(){var r=document.querySelector("[data-rz].on")||document.querySelector("[data-rz]");if(r)r.focus()},200);return;case "publikuj":publish();return;

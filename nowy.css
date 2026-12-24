@@ -1,0 +1,75 @@
+/* (24.12) NOWY WYGLĄD – budowany po kawałku, na razie ukryty podgląd: grypopolsku.pl/?nowy=1 włącza, ?nowy=0 wyłącza (pamięć „wyg2”, klasa „wyg2” na <html>).
+   Zwykły odwiedzający tego pliku w ogóle nie pobiera. Włącza go theme.js (Aktualności, Tawerna, strony gier…) i skrypt w <head> strony głównej.
+   Po każdej zmianie tego pliku podnieść numer W2V w obu miejscach. Wszystkie reguły zaczynają się od html.wyg2. */
+@font-face{font-family:Onest;font-style:normal;font-weight:100 900;font-display:swap;src:url(/czcionki/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Onest;font-style:normal;font-weight:100 900;font-display:swap;src:url(/czcionki/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---- Kolory (motyw ciemny; jasny, świąteczny, jesienny i Halloween mają swoje) ---- */
+html.wyg2[data-theme="dark"]{--bg:#12100e;--surface:#1d1a17;--line:#2e2a25}
+@media (prefers-color-scheme:dark){html.wyg2:not([data-theme]):not(.hw):not(.jes):not(.swi){--bg:#12100e;--surface:#1d1a17;--line:#2e2a25}}
+
+/* ---- Czcionka i szerokość strony: treść do 1700 px, na mniejszych ekranach margines ---- */
+html.wyg2{--hh:68px;scroll-padding-top:calc(var(--hh) + 14px + env(safe-area-inset-top,0px))}
+html.wyg2 body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html.wyg2 :is(button,input,select,textarea){font-family:inherit}
+html.wyg2 .wrap{max-width:none!important;padding:0 max(48px,calc(50% - 850px)) 48px;overflow-x:clip}
+
+/* Tawerna i Okazje: pełna szerokość (układ w środku – następne kroki) */
+html.wyg2 .main.tw,html.wyg2 .main.tw.okp{max-width:none}
+@media (min-width:1400px){html.wyg2 .main.tw:not(.okp){grid-template-columns:240px minmax(0,1fr) 340px;gap:36px}}
+
+/* ---- Górny pasek: jeden rząd na całą szerokość okna, zostaje na górze przy przewijaniu ---- */
+html.wyg2 header.hbar{display:flex;align-items:center;flex-wrap:nowrap;gap:28px;min-height:var(--hh);padding:0;margin:0 0 22px;border:0;position:sticky;top:0;z-index:45}
+html.wyg2 header.hbar::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+html.wyg2 .hbar .hlogo{flex:none;max-width:none;order:1}
+html.wyg2 .hbar .tag{display:none}
+html.wyg2 .hbar h1,html.wyg2 .hbar .lh{font-size:25px;line-height:1.2;letter-spacing:-.03em;font-weight:800;margin:0}
+html.wyg2 header.hbar .btns{order:2;flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:2px;padding:0!important;margin:0!important;overflow:visible}
+html.wyg2 .hbar .btns .btn{display:inline-flex;align-items:center;gap:7px;flex:none;border:0;background:none;box-shadow:none;border-radius:10px;padding:10px 14px;font-size:15.5px;font-weight:600;line-height:1.25;color:color-mix(in srgb,var(--text) 82%,var(--bg));transform:none;filter:none}
+html.wyg2 .hbar .btns .btn.hx{gap:5px}html.wyg2 .hbar .btns .btn.hx svg{margin:-3px 0!important;vertical-align:0!important}
+html.wyg2 .hbar .btns .btn:hover,html.wyg2 .hbar .btns .btn:focus-visible{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
+html.wyg2 .hbar .btns .btn:is(.on,.navkat,.pri){color:var(--text)!important;background:color-mix(in srgb,var(--text) 13%,transparent)!important}
+html.wyg2 .hbar .btns .btn[href="/#/dodaj"]{margin-left:auto;color:var(--accent)}
+html.wyg2 .hbar .btns .btn[href="/#/dodaj"]:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+html.wyg2 .hbar .btns .btn.dc{margin-left:6px;background:#5865f2;color:#fff}
+html.wyg2 .hbar .btns .btn.dc:hover{background:#6a76f5;color:#fff}
+/* prawa strona: 🔔 ✉️ konto Steam motyw – bez grubych ramek */
+html.wyg2 .hbar .hright{order:3;flex:none;gap:8px}
+html.wyg2 .hbar .hic,html.wyg2 .hbar .ubtn,html.wyg2 .hbar .sbtn{border-color:transparent;background:color-mix(in srgb,var(--text) 9%,transparent)}
+html.wyg2 .hbar :is(.hic,.ubtn,.sbtn):is(:hover,:focus-visible,.on){background:color-mix(in srgb,var(--text) 16%,transparent);border-color:var(--accent)}
+html.wyg2 .hbar .themes .tb{border-color:transparent}
+html.wyg2 .hbar .themes .tb:hover{border-color:var(--accent)}
+html.wyg2 .hbar .uchip>.ubtn .ulv.hv,html.wyg2 .hbar .twnw{border-color:var(--bg)}
+
+/* mniej miejsca: najpierw znika napis przy Discordzie, potem nick, potem menu schodzi do drugiego rzędu (przesuwane palcem) */
+@media (max-width:1560px){html.wyg2 header.hbar{gap:20px}html.wyg2 .hbar .btns .btn{padding:10px 11px;font-size:15px}html.wyg2 .hbar .btns .btn.dc{font-size:0;gap:0;padding:10px 12px}html.wyg2 .hbar .btns .btn.dc svg{margin:0}}
+@media (max-width:1360px){html.wyg2 .hbar .ubtn:not(:has(.uav svg)) .unm{display:none}html.wyg2 .hbar .ubtn:not(:has(.uav svg)){padding-right:2px}html.wyg2 .hbar .btns .btn{padding:9px 9px}html.wyg2 .wrap{padding-left:32px;padding-right:32px}}
+@media (max-width:1260px){
+  html.wyg2{--hh:58px;scroll-padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  html.wyg2 header.hbar{position:relative;top:auto;flex-wrap:wrap;gap:0 12px;padding:8px 0 6px;margin-bottom:16px}
+  html.wyg2 .hbar .hlogo{flex:1 1 auto;min-width:0}
+  html.wyg2 header.hbar .btns{order:4;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;padding:11px 0 6px!important;margin:-3px 0 0!important}
+  html.wyg2 header.hbar .btns::-webkit-scrollbar{display:none}
+  html.wyg2 .hbar .btns .btn{padding:8px 13px;font-size:15px}
+  html.wyg2 .hbar .btns .btn.dc{font-size:15px;gap:7px;padding:8px 13px}
+}
+@media (max-width:760px){
+  html.wyg2 .wrap{padding-left:16px;padding-right:16px}
+  html.wyg2 .hbar h1,html.wyg2 .hbar .lh{font-size:21px}
+  html.wyg2 header.hbar .btns{margin-left:-16px!important;margin-right:-16px!important;padding-left:12px!important;padding-right:12px!important;flex-basis:calc(100% + 32px)}
+  html.wyg2 .hbar .hright,html.wyg2 .hbar .uchip{gap:6px}
+}
+@media (max-width:380px){html.wyg2 .hbar h1,html.wyg2 .hbar .lh{font-size:18px!important}}
+
+/* przyklejone rzeczy na stronach muszą zmieścić się pod przyklejonym paskiem */
+@media (min-width:1261px){html.wyg2 .vgs,html.wyg2 .okside,html.wyg2 .twl,html.wyg2 .twr,html.wyg2 .okcols:not([data-t="w"]) #okczat{top:calc(var(--hh) + 14px)}html.wyg2 .akbar,html.wyg2 .azn{top:var(--hh)}}
+
+/* ---- Motywy ---- */
+/* święta: czapka na „G” mieści się w pasku, laska cukrowa na całą szerokość */
+html.wyg2.swi header.hbar::before{border-bottom:0}
+html.wyg2.swi header.hbar::after{left:50%;right:auto;width:100vw;margin-left:-50vw;bottom:-3px;height:6px;border-radius:0}
+html.wyg2.swi .hbar .logo::before{left:-8px;top:-15px;width:32px;height:24px}
+html.wyg2.swi .hbar .btns .btn:not(.dc){color:#ffe3a3}
+/* jesień: dekoracje były rysowane pod stary, wysoki pasek */
+html.wyg2.jes .hbar #jcozy,html.wyg2.jes .hbar #jlvs{display:none}
+html.wyg2.hw .hbar h1,html.wyg2.hw .hbar .lh{font-size:29px;letter-spacing:0}

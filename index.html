@@ -1359,6 +1359,10 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 .btn.aknav,.hbar .btns a.btn[href="/aktualnosci/"]{position:relative;overflow:visible}.hbar .btns{padding-top:11px!important;margin-top:-7px}
 </style>
 <script>
+/* (24.12) NOWY WYGLĄD – ukryty podgląd: ?nowy=1 włącza, ?nowy=0 wyłącza (pamięć „wyg2”). Kod jest w 2 miejscach: index.html i aktualnosci/theme.js; po zmianie nowy.css podnieść W2V w obu. */
+(function(){try{var W2V="1",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="1")localStorage.setItem("wyg2","1");else localStorage.removeItem("wyg2")}
+  if(localStorage.getItem("wyg2")!=="1")return;h.classList.add("wyg2");
+  document.write('<link rel="preload" href="/czcionki/onest-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/czcionki/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/nowy.css?v='+W2V+'">')}catch(e){}})();
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
 // Jesień (jeż pod jabłonią) jest domyślna 3–30.11 (podgląd: ?jesien=1, wyłączenie: ?jesien=0), Święta (czapka Mikołaja) wyłączone 24.12.2026 na prośbę właściciela (zostaje tylko podgląd: ?swieta=1).
 // Przycisk w prawym górnym rogu przełącza motyw.
@@ -1638,7 +1642,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-<script src="/powiad.js?v=18" defer></script><script src="/ulub.js?v=5" defer></script>
+<script src="/powiad.js?v=19" defer></script><script src="/ulub.js?v=5" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"

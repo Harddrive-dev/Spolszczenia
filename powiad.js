@@ -58,11 +58,11 @@
   window.addEventListener("pageshow",function(e){if(e.persisted)zamknijWszystko()});
   // okienko wisi w <body> (pasek u góry bywa rysowany od nowa – wtedy okienko zostaje), ustawione pod przyciskami
   function poloz(){var p=document.getElementById("hdd");if(!p)return;var ik=document.querySelectorAll(".hic[data-pd]"),b=ik[ik.length-1];if(!b){zamknij();return}
-    var r=b.getBoundingClientRect(),top=r.bottom+window.scrollY+8;p.style.top=top+"px";
+    var r=b.getBoundingClientRect(),fx=!!document.querySelector("html.wyg2")&&getComputedStyle(b.closest("header")||b).position==="sticky",top=r.bottom+(fx?0:window.scrollY)+8;p.style.position=fx?"fixed":"";p.style.top=top+"px";   // (24.12) nowy wygląd: pasek jest przyklejony, więc okienko też
     // (4.12) szerokość i miejsce liczone z tego, co naprawdę widać – na telefonie okienko wystawało poza lewą krawędź
     var vw=document.documentElement.clientWidth||window.innerWidth;if(window.visualViewport&&window.visualViewport.width)vw=Math.min(vw,Math.round(window.visualViewport.width));
     var w=Math.min(380,vw-16),l=vw<=600?8:Math.max(8,Math.min(r.right-w,vw-w-8));
-    p.style.right="auto";p.style.width=w+"px";p.style.left=(l+window.scrollX)+"px"}
+    p.style.right="auto";p.style.width=w+"px";p.style.left=(l+(fx?0:window.scrollX))+"px"}
   window.addEventListener("resize",poloz);
   function panel(btn,kind,h){var p=document.getElementById("hdd");if(!p){p=document.createElement("div");p.id="hdd";p.className="hdd";p.setAttribute("role","dialog");document.body.appendChild(p)}
     p.setAttribute("aria-label",kind==="pow"?"Powiadomienia":"Wiadomości");p.innerHTML=h;poloz();return p}

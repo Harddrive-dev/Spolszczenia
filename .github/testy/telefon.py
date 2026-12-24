@@ -15,6 +15,7 @@ arg=sys.argv[1:]
 def opt(n,d):
   if n in arg:i=arg.index(n);v=arg[i+1];del arg[i:i+2];return v
   return d
+NOWY=opt("--nowy","0")=="1"   # (24.12) --nowy 1 = ukryty podgląd nowego wyglądu (nowy.css)
 PORT=int(opt("--port","8770")); SZER=[int(x) for x in opt("--szer","360,412").split(",")]; ZRZ=opt("--zrzuty","")
 GTA="gta-1-definitive-retro-edition-gta-1-london-69-london-61"
 PAGES=arg or ["/","/#/profil","/#/ulubione","/#/steam","/#/pulpit","/#/zgloszenia","/#/ranking","/#/glosowanie","/#/konto","/#/nowosci","/#/panel","/#/dodaj",
@@ -39,7 +40,7 @@ PJL=[pjw(201,"Bardzo długa nazwa gry spoza katalogu: Definitive Edition Remaste
 ONE["/tawerna/?w=202"]=dict(PJL[1],rodzaj="projekt",tresc="Opis projektu testowego.",glosy=1,ostatnia_akt="2026-12-16T17:00:00Z")
 POP=json.dumps({"t":int(time.time()*1000),"d1":[],"d7":[{"gra":"007-first-light","n":"Gra z bardzo długą nazwą numer %d"%i,"pob":10-i,"wej":5,"wynik":40-i,"img":"","pl":"PC"} for i in range(10)]})
 def init(path):
-  return ("window.__OPOZ=0;localStorage.setItem('steam.tip','1');localStorage.setItem('sb-qbozpokxgtspwdxvbevv-auth-token','{}');"
+  return (("localStorage.setItem('wyg2','1');" if NOWY else "")+"window.__OPOZ=0;localStorage.setItem('steam.tip','1');localStorage.setItem('sb-qbozpokxgtspwdxvbevv-auth-token','{}');"
     "if(!localStorage.getItem('ja.c'))localStorage.setItem('ja.c',JSON.stringify({id:'u1',r:'admin'}));"
     "window.__FROM="+json.dumps(FROM)+";window.__ONE="+json.dumps(dict({"profiles":{"nick":"Harddrive","nick_changed_at":None,"nick_prompted":True}},**({"tawerna_wpisy":ONE[path]} if path in ONE else {})))+";"+RPCD+"window.__RPCD.tawerna_projekty="+json.dumps(PJL)+";")
 # sprawdzenie w przeglądarce

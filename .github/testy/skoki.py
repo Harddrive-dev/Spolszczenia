@@ -11,6 +11,7 @@ def opt(n,d):
   if n in arg:i=arg.index(n);v=arg[i+1];del arg[i:i+2];return v
   return d
 PORT=int(opt("--port","8770")); SZER=[int(x) for x in opt("--szer","1400,390").split(",")]
+NOWY=opt("--nowy","0")=="1"   # (24.12) --nowy 1 = ukryty podgląd nowego wyglądu (nowy.css, klasa wyg2)
 PROG=float(opt("--prog","0.02"))   # CLS strony powyżej progu = błąd (Google: „dobrze” to < 0,1; my chcemy ~0)
 # znane, sprawdzone wyjątki (atrapa, nie błąd strony): adres@szerokość → dozwolony CLS
 WYJ={"/#/profil@1400":0.3,"/#/profil/harddrive@1400":0.3,"/#/zgloszenia@1400":0.1,"/#/zgloszenia@390":0.1}
@@ -46,7 +47,7 @@ PKTJS=("(function(){var M={},t0=performance.now();function k(e){if(e.id)return '
   "window.__PKM=M;window.__PKT=function(){return Object.keys(M).filter(function(x){return M[x].max>12}).map(function(x){return {k:x,dy:Math.round(M[x].max),ms:M[x].ms}})}})();")
 POP=json.dumps({"t":int(time.time()*1000),"d1":[],"d7":[{"gra":"007-first-light","n":"Gra %d"%i,"pob":10-i,"wej":5,"wynik":40-i,"img":"","pl":"PC"} for i in range(10)]})
 def init(path):
-  return ("window.__OPOZ=window.__OPOZ_SET||0;localStorage.setItem('steam.tip','1');localStorage.setItem('sb-qbozpokxgtspwdxvbevv-auth-token','{}');"
+  return (("localStorage.setItem('wyg2','1');" if NOWY else "")+"window.__OPOZ=window.__OPOZ_SET||0;localStorage.setItem('steam.tip','1');localStorage.setItem('sb-qbozpokxgtspwdxvbevv-auth-token','{}');"
     "if(!localStorage.getItem('ja.c'))localStorage.setItem('ja.c',JSON.stringify({id:'u1',r:'admin'}));"
     "window.__FROM="+json.dumps(FROM)+";window.__ONE="+json.dumps({"tawerna_wpisy":ONE[path]} if path in ONE else {})+";window.__RPCD={tawerna_projekty:"+json.dumps(PJL)+"};"+CLSJS+PKTJS)
 async def main():

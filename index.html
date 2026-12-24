@@ -143,7 +143,7 @@ td a.g:hover{color:var(--accent)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0;font-size:17px}
 .card .meta{color:var(--muted);font-size:13px}
-.view-cards .scroll{display:none}.view-cards .cards{display:grid}
+.kath{display:none}
 .empty{padding:32px;text-align:center;color:var(--muted)}
 section.info{margin-top:36px;color:var(--muted);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 20px 16px}
 section.info h2{color:var(--text);font-size:18px;margin:20px 0 6px}
@@ -223,7 +223,7 @@ textarea{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--lin
 .skb{display:inline-block;background:var(--line);color:transparent!important;border-radius:6px;border-color:transparent!important;animation:skpl 1.4s ease-in-out infinite}
 .fsk .fcover{animation:skpl 1.4s ease-in-out infinite}.fsk .fbtn.skb{pointer-events:none;background:var(--line)!important;box-shadow:none!important}a.votebtn{text-decoration:none}.vrow.vsk .vt{flex:1}.vrow.vsk .vt b{width:65%}
 @keyframes skpl{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.skb,.fsk .fcover{animation:none}}
-html.hwait #stats,html.hwait #fbar,html.hwait #cline,html.hwait #out,html.hwait #pager,html.hwait section.info{visibility:hidden}
+html.hwait #kath,html.hwait #stats,html.hwait #fbar,html.hwait #cline,html.hwait #out,html.hwait #pager,html.hwait section.info{visibility:hidden}
 .featrow.two .feat{padding:18px;gap:18px}
 .featrow.two .fcover{flex:0 0 140px;width:140px;height:196px;font-size:52px}
 .featrow.two .ftitle{font-size:clamp(22px,2.4vw,30px)}
@@ -1360,8 +1360,8 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 </style>
 <script>
 /* (24.12) NOWY WYGLĄD – ukryty podgląd: ?nowy=1 włącza, ?nowy=0 wyłącza (pamięć „wyg2”). Kod jest w 2 miejscach: index.html i aktualnosci/theme.js; po zmianie nowy.css podnieść W2V w obu. */
-(function(){try{var W2V="1",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="1")localStorage.setItem("wyg2","1");else localStorage.removeItem("wyg2")}
-  if(localStorage.getItem("wyg2")!=="1")return;h.classList.add("wyg2");
+(function(){try{var W2V="2",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="1")localStorage.setItem("wyg2","1");else localStorage.removeItem("wyg2")}
+  if(localStorage.getItem("wyg2")!=="1")return;h.classList.add("wyg2");if(localStorage.getItem("kat.w")==="l")h.classList.add("katl");
   document.write('<link rel="preload" href="/czcionki/onest-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/czcionki/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/nowy.css?v='+W2V+'">')}catch(e){}})();
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
 // Jesień (jeż pod jabłonią) jest domyślna 3–30.11 (podgląd: ?jesien=1, wyłączenie: ?jesien=0), Święta (czapka Mikołaja) wyłączone 24.12.2026 na prośbę właściciela (zostaje tylko podgląd: ?swieta=1).
@@ -1512,10 +1512,23 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   <p>Znajdź spolszczenie do swojej gry: napisy, lektor albo dubbing. Za darmo, ze sprawdzonymi plikami.</p>
   <div class="hs"><div class="hsw"><input type="search" id="hq" placeholder="Wpisz nazwę gry albo autora…" aria-label="Szukaj gry" autocomplete="off" aria-controls="hql" aria-expanded="false"><div class="hql" id="hql" role="listbox" style="display:none"></div></div><button class="hb" type="button" id="hqb">Szukaj</button></div>
   <div class="hp">Popularne platformy: <a href="/platforma/pc/">PC</a><a href="/platforma/switch/">Switch</a><a href="/platforma/psp/">PSP</a><a href="/platforma/ps2/">PS2</a><a href="/platforma/nds/">NDS</a><a href="/platforma/gba/">GBA</a></div>
+  <div class="hwall" id="hwall" aria-hidden="true"></div>
 </section>
+<script>
+/* (24.12, nowy wygląd) ściana okładek za wyszukiwarką: okładki, które i tak są na stronie głównej (Popularne, Nowości, katalog) – lista z pamięci „wall.c”,
+   więc ściana stoi od pierwszej klatki i nie zmienia się podczas wizyty; nowa lista (scianaZapisz) zapisuje się na następne wejście. */
+var W2=document.documentElement.classList.contains("wyg2");
+function scianaLista(){try{var l=JSON.parse(localStorage.getItem("wall.c")||"null");if(Array.isArray(l)&&l.length>9)return l}catch(e){}
+  try{var d=JSON.parse(localStorage.getItem("pop.c")||"null").d,o=[];(d.d1||[]).concat(d.d7||[]).forEach(function(x){if(x.img&&o.indexOf(x.img)<0)o.push(x.img)});if(o.length>9)return o}catch(e){}return null}
+function scianaRysuj(l){var w=document.getElementById("hwall");if(!W2||!w||!l||!l.length)return;var tel=innerWidth<=760,n=Math.min(tel?24:76,Math.ceil((innerWidth+200)/(tel?104:164))*4);if(w.childElementCount&&w.firstChild.childElementCount>=n)return;
+  var h="";for(var i=0;i<n;i++)h+='<img alt="" decoding="async" onerror="this.style.visibility=\'hidden\'" src="'+String(l[i%l.length]).replace(/[&"<>]/g,"")+'">';w.innerHTML='<div class="hwi">'+h+'</div>'}
+function scianaZapisz(){if(!W2)return;var o=[];document.querySelectorAll("#popA .pci img,#week .cv img,#news img.thumb,#cards img.thumb").forEach(function(i){var u=i.getAttribute("src");if(/^https:/.test(u||"")&&o.indexOf(u)<0&&o.length<30)o.push(u)});
+  if(o.length<10)return;try{localStorage.setItem("wall.c",JSON.stringify(o))}catch(e){}scianaRysuj(o)}
+if(W2){scianaRysuj(scianaLista());addEventListener("resize",function(){clearTimeout(scianaRysuj.t);scianaRysuj.t=setTimeout(function(){scianaRysuj(scianaLista())},200)});setTimeout(scianaZapisz,2500);addEventListener("pagehide",scianaZapisz)}
+</script>
 <!-- (13.12) „🔥 Popularne teraz” – 10 gier najczęściej pobieranych / oglądanych (popularne.json z naszego VPS); od razu z pamięci „pop.c”, serwer w tle -->
 <section id="popA" data-pop="a" aria-label="Popularne teraz" style="display:none"></section>
-<script src="/popularne.js?v=5"></script>
+<script src="/popularne.js?v=6"></script>
 <div class="featrow" id="featrow"><section class="gtb gw" id="week" aria-label="Gra tygodnia" style="display:none"></section><section class="gtb gv" id="leader" aria-label="Głosuj na grę tygodnia" style="display:none"></section></div>
 
 <div class="home" id="home" style="display:none">
@@ -1524,6 +1537,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   <section class="toprank" id="toprank" aria-label="Najczęściej komentowane" style="display:none"></section>
 </div>
 
+<div class="kath" id="kath"><h2>Katalog gier</h2><span class="kwy" role="group" aria-label="Wygląd katalogu"><button type="button" data-kw="o">Okładki</button><button type="button" data-kw="l">Lista</button></span></div>
 <div class="stats" id="stats"></div>
 
 <div class="bar" id="fbar">
@@ -1584,7 +1598,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
     // (17.12) brak migawki (pierwsza wizyta): katalog pod „Nowościami” niewidoczny (miejsce zostaje), aż strona główna narysuje się z danymi –
     // inaczej katalog stał wyżej i zjeżdżał w dół, gdy pojawiały się „Nowości” (renderHome zdejmuje klasę; na wszelki wypadek po 10 s)
-    if(!sn||sn.v!==2||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5){var R=document.documentElement;R.classList.add("hwait");setTimeout(function(){R.classList.remove("hwait")},10000);return}
+    if(!sn||sn.v!==(W2?3:2)||!sn.s||(!!sn.u)!==tok||Date.now()-sn.t>7*864e5){var R=document.documentElement;R.classList.add("hwait");setTimeout(function(){R.classList.remove("hwait")},10000);return}
     HSNAP.forEach(function(id){var e=document.getElementById(id),x=sn.s[id];if(e&&x&&typeof x.h==="string"){e.innerHTML=x.h;e.style.display=x.d||"";if(typeof x.r==="string"&&sn.b)e.__h=x.r}});
     var fr=document.getElementById("featrow"),hn=document.getElementById("heron"),ho=document.getElementById("home");if(fr&&sn.fr)fr.className=sn.fr;if(hn&&sn.hn)hn.textContent=sn.hn;
     if(ho&&sn.s.news)ho.style.display=typeof sn.ho==="string"?sn.ho:""; /* ramka z Nowościami i trzema ramkami jest w kodzie strony ukryta do pierwszego rysowania – bez tego znikały na 3 klatki */
@@ -1777,7 +1791,8 @@ function filtered(){
   r.sort(function(a,b){if(so==="ocena"){var x=ocNaj(a),y=ocNaj(b);return (y?1:0)-(x?1:0)||(y&&x?y.a-x.a||y.n-x.n:0)||(a.game||"").localeCompare(b.game||"","pl")}return so==="game"?(a.game||"").localeCompare(b.game||"","pl"):so==="upd"?nk(b).localeCompare(nk(a))||(b.dodano||"").localeCompare(a.dodano||"")||items.indexOf(b)-items.indexOf(a):pct(b.prog)-pct(a.prog)});
   return r}
 var page=1,PS=25;
-try{var sps=+localStorage.getItem("ps");if(sps===25||sps===50||sps===100)PS=sps}catch(e){}
+var PSL=W2?[24,48,96]:[25,50,100]; // nowy wygląd: pełne rzędy okładek (8, 6, 4, 3 albo 2 w rzędzie)
+try{var sps=[25,50,100].indexOf(+localStorage.getItem("ps"));if(sps<0)sps=[24,48,96].indexOf(+localStorage.getItem("ps"));PS=PSL[Math.max(0,sps)]}catch(e){PS=PSL[0]}
 function pagerHtml(pages){
   if(pages<2)return "";
   var nums=[],i;for(i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-page)<=2)nums.push(i);
@@ -1791,7 +1806,7 @@ try{if(onCat()&&"scrollRestoration" in history)history.scrollRestoration="manual
 // zapamiętujemy element z id na górze ekranu i jego przesunięcie, a nie same piksele: treść nad nim (głosowanie, wieści, logowanie)
 // doczytuje się po chwili i zmienia wysokość strony
 function scrollPos(){var y=window.pageYOffset,h=window.innerHeight,best=null,bd=1e9,els=document.querySelectorAll("body [id]");
-  for(var i=0;i<els.length;i++){var el=els[i];if(!el.offsetParent||el.closest(".overlay,#cm"))continue;var r=el.getBoundingClientRect();
+  for(var i=0;i<els.length;i++){var el=els[i];if(!el.offsetParent||el.closest(".overlay,#cm"+(W2?",header.hbar":"")))continue;/* przyklejony pasek nie może być punktem odniesienia */var r=el.getBoundingClientRect();
     if(r.height<8||r.height>h*3||r.bottom<0||r.top>h)continue;var d=r.top>=0?r.top:-r.top*1.5;if(d<bd){bd=d;best={y:y,id:el.id,off:Math.round(r.top)}}}
   return best||{y:y}}
 function saveF(pos){if(!FLT_OK)return;if(pos)FLT_POS_SAVED=pos;try{sessionStorage.setItem("flt",JSON.stringify({v:VIEW,q:$("q").value,fp:$("fp").value,fg:$("fg").value,ft:$("ft").value,fs:$("fs").value,fz:$("fz").value,so:$("sort").value,pg:page,pos:FLT_POS_SAVED}))}catch(e){}}
@@ -1826,6 +1841,16 @@ function fitAu(){var L=[].slice.call(document.querySelectorAll("#tb .aun"));if(!
 var fitAuT,fitAuR;function fitAuPlan(){if(!fitAuR)fitAuR=requestAnimationFrame(function(){fitAuR=0;fitAu()})} /* kilka podmian tabeli w jednej klatce = jedno skracanie */
 window.addEventListener("resize",function(){clearTimeout(fitAuT);fitAuT=setTimeout(fitAu,150)});
 function odswiezLiczniki(){document.querySelectorAll(".cbtn[data-k]").forEach(function(b){var n=counts[b.getAttribute("data-k")]||0,t=n?"Rozmowy o grze ("+n+")":"Rozmowy o grze",x=b.querySelector("b");if(x)x.textContent=n;b.title=t;b.setAttribute("aria-label",t)})}
+// (24.12, nowy wygląd) kafelek katalogu: okładka, serduszko zawsze widoczne, rozmowy i „⋯” po najechaniu (na telefonie „⋯” przy tytule); bez danych = bez wiersza
+function katKaf(g){var u="/gra/"+esc(keyOf(g))+"/",of=g.pl==="of"&&!hasSp(g),au=authorsOf(g).join(", "),o=ocNaj(g),t=o?o.a.toFixed(1).replace(".",","):"",pk=platSkrot(g.platform),
+    zn=(hasLk(g)?'<i class="l">Lektor</i>':"")+(hasDub(g)?'<i class="d">Dubbing</i>':""),
+    w1=[g.pl==="of"?"Oficjalne PL":isDubT(g.type)&&g.type!=="Dubbing"?"Napisy i dubbing":g.type,of?"":g.status&&g.status!=="Gotowe"?stText(g):g.ver&&g.ver!=="—"?"wersja "+g.ver:""].filter(Boolean).join(" · "),
+    w2=au&&au!=="—"?au:of?[g.lore?"LoreSpeak":"",g.gamereader?"GameReader":"",g.dub&&g.dubAuthor?g.dubAuthor:""].filter(Boolean).join(", "):"";
+  return '<div class="kt"><div class="kc"><a class="g" href="'+u+'" tabindex="-1" aria-hidden="true">'+thumb(g)+'</a>'+(pk?'<i class="kp" title="'+esc(g.platform)+'">'+esc(pk)+'</i>':"")+(zn?'<span class="kz">'+zn+'</span>':"")+'<span class="ka">'+hrtBtn(g)+cbtn(g)+rowBtn(g)+'</span></div>'+
+    '<div class="kn"><a class="g" href="'+u+'" title="'+esc(g.game)+'">'+esc(g.game)+'</a>'+wzBadge(g)+lndBadge(g)+'</div>'+(w1?'<small>'+esc(w1)+'</small>':"")+(w2||t?'<small class="k2">'+(w2?'<span title="'+esc(w2)+'">'+esc(w2)+'</span>':"")+(t?'<b title="Średnia ocena spolszczenia: '+t+'/5">★ '+t+'</b>':"")+'</small>':"")+'</div>'}
+// przełącznik „Okładki / Lista” – klasa „katl” na <html> (skrypt w <head> ustawia ją przed pierwszym rysowaniem), wybór w pamięci „kat.w”
+function katWyg(){var l=document.documentElement.classList.contains("katl");document.querySelectorAll("#kath [data-kw]").forEach(function(b){var on=(b.getAttribute("data-kw")==="l")===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+$("kath").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kw]");if(!b)return;var l=b.getAttribute("data-kw")==="l";document.documentElement.classList.toggle("katl",l);try{localStorage.setItem("kat.w",l?"l":"o")}catch(x){}katWyg();if(l)fitAuPlan()});katWyg();
 function render(){
   syncBar();var all=filtered(),pages=Math.max(1,Math.ceil(all.length/PS));if(page>pages)page=pages;if(page<1)page=1;saveF();
   var r=all.slice((page-1)*PS,page*PS);
@@ -1833,7 +1858,7 @@ function render(){
   $("pager").innerHTML=pagerHtml(pages);
   if(!all.length){setHtml($("tb"),'<tr><td colspan="7" class="empty">Brak wyników.</td></tr>');setHtml($("cards"),'<div class="empty">Brak wyników.</div>');return}
   setHtml($("tb"),r.map(function(g){return '<tr><td><div class="gcell">'+thumb(g)+gName(g)+cbtn(g)+hrtBtn(g)+rowBtn(g)+'</div></td><td class="au" title="'+esc(authorsOf(g).join(", "))+'">'+authorsCell(g)+'</td><td>'+esc(g.platform)+'</td><td>'+(dubPill(g)?'<span class="pls">':'')+(g.pl==="of"?'<span class="pill ofi">Oficjalna PL</span>':g.type?'<span class="pill">'+esc(g.type)+'</span>':'—')+dubPill(g)+(dubPill(g)?'</span>':'')+'</td><td>'+lkHtml(g)+'</td><td class="vr">'+versionsCell(g)+'</td><td>'+(g.genre?'<span class="pill gen">'+esc(g.genre)+'</span>':'—')+'</td></tr>'}).join(""));
-  setHtml($("cards"),r.map(function(g){return '<div class="card"><h3 class="gcell">'+thumb(g)+'<a class="g" style="color:inherit;text-decoration:none" href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a>'+wzBadge(g)+lndBadge(g)+cbtn(g)+hrtBtn(g)+rowBtn(g)+'</h3><div class="meta">'+esc(g.platform||"—")+(g.pl==="of"&&!g.link?(g.dub&&g.dubAuthor?' · '+esc(g.dubAuthor):''):' · '+(authorsOf(g).map(function(n){return esc(n)+ocBadge(g,n)}).join(", ")||"—"))+'</div><div>'+(g.genre?'<span class="pill gen">'+esc(g.genre)+'</span> ':'')+(g.pl==="of"?'<span class="pill ofi">Oficjalna PL</span>':g.type?'<span class="pill">'+esc(g.type)+'</span>':'')+dubPill(g)+'</div>'+(hasLk(g)?'<div style="margin-top:6px">'+lkHtml(g)+'</div>':'')+''+(g.pl==="of"&&!g.link?'':'<div class="meta">'+versionsTxt(g)+'</div>')+'</div>'}).join(""))}
+  setHtml($("cards"),r.map(katKaf).join(""))}
 function stats(){
   var sp=items.filter(hasSp).length+items.reduce(function(n,g){return n+spExtra(g).length},0),lk=items.filter(hasLk).length,du=items.filter(hasDub).length;
   var hn=$("heron");if(hn&&items.length)hn.textContent=items.length+" gier";
@@ -1841,7 +1866,7 @@ function stats(){
 /* (4.12) wyszukiwarka na górze strony głównej: podpowiedzi pod polem; Enter / „Szukaj” / „Pokaż wszystkie” = katalog z włączonym szukaniem */
 (function(){var q=$("hq"),l=$("hql"),b=$("hqb");if(!q||!l)return;var akt=-1,tm=null;
   function zamknij(){l.style.display="none";l.innerHTML="";akt=-1;q.setAttribute("aria-expanded","false")}
-  function doKatalogu(){var v=q.value.trim();zamknij();if(typeof clearFlt==="function")clearFlt();$("q").value=v;page=1;render();var f=$("fbar");if(f)window.scrollTo({top:f.getBoundingClientRect().top+window.pageYOffset-70,behavior:"smooth"})}
+  function doKatalogu(){var v=q.value.trim();zamknij();if(typeof clearFlt==="function")clearFlt();$("q").value=v;page=1;render();var f=$("fbar");if(f)window.scrollTo({top:f.getBoundingClientRect().top+window.pageYOffset-(W2?92:70),behavior:"smooth"})}
   function rys(){var v=q.value.trim(),w=srchWords(v);if(v.length<2||!w.length||!items.length){zamknij();return}
     var n=srchNorm(v),r=items.filter(function(g){return srchHit(g,w)});
     r.sort(function(x,y){var a=srchNorm(x.game||""),c=srchNorm(y.game||""),p=(a.indexOf(n)===0?0:a.indexOf(n)>-1?1:2)-(c.indexOf(n)===0?0:c.indexOf(n)>-1?1:2);return p||(x.game||"").localeCompare(y.game||"","pl")});
@@ -1878,6 +1903,7 @@ function featMeta(f){var h="",au=authorsOf(f);
   if(/^https?:\/\//i.test(f.dub||"")&&!(hasSp(f)&&isDubT(f.type)))h+='<p class="fmeta">Dubbing: <a href="'+esc(safe(f.dub))+'" target="_blank" rel="noopener">'+esc(f.dubAuthor||"fanowski")+'</a></p>';
   return h}
 // (20.12, prośba właściciela) Gra tygodnia i Głosowanie na głównej jako dwa niskie kafelki (ok. 70 px zamiast ~300 px); pełne podium – strona Głosowania
+function gtTlo(g){return W2&&g&&imgOk(g.img)?'<img class="gbg" alt="" aria-hidden="true" onerror="this.remove()" src="'+esc(g.img)+'">':""} // (24.12, nowy wygląd) rozmyta okładka w tle kafelka
 function weekSk(el){el.classList.add("fsk");
   el.innerHTML='<span class="cv"></span><span class="tx"><small>Gra tygodnia<span class="dt"> · '+esc(weekRange())+'</span></small><b><span class="skb" style="width:70%">&nbsp;</span></b><i><span class="skb" style="width:45%">&nbsp;</span></i></span><span class="go skb">Zobacz</span>';
   el.style.display=""}
@@ -1886,7 +1912,7 @@ function renderHome(){
     el.classList.remove("fsk");
     if(!f){el.style.display="none";el.innerHTML="";return}
     var lt=esc((f.game||"?").charAt(0).toUpperCase()),u="/gra/"+esc(keyOf(f))+"/";
-    el.innerHTML='<a class="cv" href="'+u+'" tabindex="-1" aria-hidden="true">'+(imgOk(f.img)?'<img alt="" data-l="'+lt+'" src="'+esc(f.img)+'">':lt)+'</a><a class="tx" href="'+u+'"><small>'+badge+'<span class="dt"> · '+esc(when)+'</span></small><b>'+esc(f.game)+'</b><i>'+esc([f.author&&f.author!=="—"?f.author:"",f.genre,f.platform].filter(Boolean).join(" · "))+'</i></a><a class="go" href="'+u+'">Zobacz</a>';
+    el.innerHTML=gtTlo(f)+'<a class="cv" href="'+u+'" tabindex="-1" aria-hidden="true">'+(imgOk(f.img)?'<img alt="" data-l="'+lt+'" src="'+esc(f.img)+'">':lt)+'</a><a class="tx" href="'+u+'"><small>'+badge+'<span class="dt"> · '+esc(when)+'</span></small><b>'+esc(f.game)+'</b><i>'+esc([f.author&&f.author!=="—"?f.author:"",f.genre,f.platform].filter(Boolean).join(" · "))+'</i></a><a class="go" href="'+u+'">Zobacz</a>';
     el.style.display=""}
   var fw=(winnerKey&&gameByKey(winnerKey))||items.filter(function(g){return g.tygodnia})[0],fm=items.filter(function(g){return g.miesiaca})[0];
   if(!weekReady){fw=null;fm=null}
@@ -2001,9 +2027,9 @@ $("send").onclick=async function(){
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#f_uzup");if(!b)return;var nm=b.getAttribute("data-g"),g=fFind(nm);
   if(g){openModEdit(g);return}b.disabled=true;b.textContent="Chwilka, wczytuję wpis…";loadCatalog();var n=0,t=setInterval(function(){var g2=fFind(nm);if(g2||++n>20){clearInterval(t);b.disabled=false;b.innerHTML="<i class=ik-tool></i> Uzupełnij opis, okładkę i Steam ID";if(g2)openModEdit(g2);else b.insertAdjacentHTML("afterend",'<small class="cvmuted" style="margin-left:8px">Wpis jeszcze się nie wczytał – spróbuj za chwilę albo z Panelu twórcy (Edytuj).</small>')}},500)});
 ["q","fp","fg","ft","fs","fz","sort"].forEach(function(i){$(i).addEventListener("input",function(){page=1;render()})});
-$("ps").value=String(PS);
+[].forEach.call($("ps").options,function(o,i){o.value=o.textContent=PSL[i]});$("ps").value=String(PS);
 $("ps").addEventListener("input",function(){PS=+$("ps").value;page=1;try{localStorage.setItem("ps",PS)}catch(e){}render()});
-$("pager").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-pg]");if(!b||b.disabled)return;page=+b.getAttribute("data-pg");render();var o=$("out");window.scrollTo({top:o.getBoundingClientRect().top+window.pageYOffset-70,behavior:"smooth"})});
+$("pager").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-pg]");if(!b||b.disabled)return;page=+b.getAttribute("data-pg");render();var o=$("out");window.scrollTo({top:o.getBoundingClientRect().top+window.pageYOffset-(W2?92:70),behavior:"smooth"})});
 $("clr").onclick=function(){$("fz").value="";$("q").value="";$("fp").value="";$("fg").value="";$("ft").value="";$("fs").value="";page=1;render()};
 // Pasek filtrów: "Wyczyść" tylko gdy jest co czyścić, licznik pokazuje aktywne filtry schowane pod przyciskiem.
 var FMOB=window.matchMedia("(max-width:640px)");
@@ -3109,6 +3135,7 @@ function renderLeader(){var el=$("leader");if(!el)return;
   if(!CM){el.style.display="none";el.innerHTML="";var fr0=$("featrow");if(fr0)fr0.className="featrow";return}
   var ic='<span class="ic">'+VIK.glos+'</span>',hd='<small>Głosowanie<span class="dt"> · <span id="lcd"><span class="lg">koniec za </span><b id="cdv"></b></span></span></small>';
   el.style.display="";
+  if(W2&&leadReady&&top&&imgOk(top.g.img))ic=gtTlo(top.g)+'<a class="cv" href="#/glosowanie" tabindex="-1" aria-hidden="true"><img alt="" data-l="'+esc((top.g.game||"?").charAt(0).toUpperCase())+'" src="'+esc(top.g.img)+'"></a>';
   if(!leadReady)el.innerHTML=ic+'<a class="tx" href="#/glosowanie">'+hd+'<b><span class="skb" style="width:70%">&nbsp;</span></b><i><span class="skb" style="width:45%">&nbsp;</span></i></a><button class="go" id="leadgo" type="button">Oddaj głos</button>';
   else el.innerHTML=ic+'<a class="tx" href="#/glosowanie">'+hd+(top?'<b>Prowadzi: '+esc(top.g.game)+'</b><i>'+plVotes(top.v)+' · zagłosuj i zgarnij +5 pkt</i>':'<b>Zagłosuj na grę tygodnia</b><i>Nikt jeszcze nie głosował · +5 pkt</i>')+'</a><button class="go" id="leadgo" type="button">Oddaj głos</button>';
   var fr=$("featrow"),w=$("week");if(fr)fr.className="featrow"+(w&&w.style.display!=="none"?" two":"");cdTick()}
@@ -3379,7 +3406,7 @@ function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse
 function homeSnapSave(){try{var naGl=!curViewName()&&(!location.hash||location.hash==="#/");try{sessionStorage.setItem("home.sy",naGl?String(Math.round(window.scrollY||0)):"0")}catch(e0){}if(!items.length||!naGl)return;var u=me();if(!u&&authWait())return;
   var def=["q","fp","ft","fg","fs","fz"].every(function(i){var e=$(i);return !e||!e.value}),o={};
   HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display,r:typeof e.__h==="string"&&!e.querySelector("[data-bl]")?e.__h:null}}); /* (23.12) data-bl = okładka, która się nie wczytała (litera): bez „r” tabela rysuje się od nowa i okładka wraca – wcześniej litera zostawała na stałe */ // r = treść, z której powstała tabela (setHtml) – identyczna nie jest rysowana ponownie
-  localStorage.setItem("home.snap",JSON.stringify({v:2,b:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:"",sel:def?{fp:$("fp").innerHTML,fs:$("fs").innerHTML,fg:$("fg").innerHTML,ft:$("ft").innerHTML}:null}))}catch(e){}}
+  localStorage.setItem("home.snap",JSON.stringify({v:W2?3:2,b:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:"",sel:def?{fp:$("fp").innerHTML,fs:$("fs").innerHTML,fg:$("fg").innerHTML,ft:$("ft").innerHTML}:null}))}catch(e){}}
 setTimeout(homeSnapSave,3500);window.addEventListener("pagehide",homeSnapSave);
 function nwSnapSave(){try{if(!items.length||typeof onNw==="undefined"||!onNw||NWV.q||NWV.tab!=="all"||NWV.m||NWV.d)return;var u=me();if(!u&&authWait())return;var l=$("nwlist");if(!l||!l.children.length)return;
   localStorage.setItem("snap.nwv",JSON.stringify({v:1,u:u?1:0,t:Date.now(),h:snapCzysc(l.innerHTML)}))}catch(e){}}

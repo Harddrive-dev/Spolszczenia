@@ -1,5 +1,5 @@
 /* (24.12) NOWY WYGLĄD – ukryty podgląd: ?nowy=1 włącza, ?nowy=0 wyłącza (pamięć „wyg2”). Kod jest w 2 miejscach: index.html i aktualnosci/theme.js; po zmianie nowy.css podnieść W2V w obu. */
-(function(){try{var W2V="1",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="1")localStorage.setItem("wyg2","1");else localStorage.removeItem("wyg2")}
+(function(){try{var W2V="2",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="1")localStorage.setItem("wyg2","1");else localStorage.removeItem("wyg2")}
   if(localStorage.getItem("wyg2")!=="1")return;h.classList.add("wyg2");
   document.write('<link rel="preload" href="/czcionki/onest-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/czcionki/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/nowy.css?v='+W2V+'">')}catch(e){}})();
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),

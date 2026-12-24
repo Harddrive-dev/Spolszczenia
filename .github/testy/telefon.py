@@ -109,7 +109,7 @@ async def main():
         for x in r["wystaje"][:6]:bl.append("wystaje za ekran o %d px: %s  „%s”"%(x["o"],x["gdzie"],x["tekst"]))
         for x in r["wylewa"][:6]:bl.append("napis wychodzi poza ramkę (%s) o %d px: %s  „%s”"%(x["ramka"],x["o"],x["gdzie"],x["tekst"]))
         for x in r["nachodzi"][:6]:bl.append("napisy na sobie: „%s” ↔ „%s”   (%s)"%(x["a"],x["b"],x["gdzie"]))
-        ile=(r["szer"]>W+1)+len(r["wystaje"])+len(r["wylewa"])+len(r["nachodzi"])
+        ile=(r["szer"]>W+1)+len(r["wystaje"])+len(r["wylewa"])+len(r["nachodzi"])+sum(e.startswith("test: ") for e in errs)   # (24.12) strona się nie otworzyła = błąd, nie „OK”
         wyn.append((path,W,ile,errs[:2]))
         print(("✓" if not ile else "✗"),f"{path} ({W}px)"+(f" – {ile} problem(y)" if ile else "")+(f"  BŁĘDY JS: {errs[:2]}" if errs else ""),flush=True)
         for x in bl:print("    -",x,flush=True)

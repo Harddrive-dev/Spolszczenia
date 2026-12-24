@@ -77,7 +77,7 @@ async def main():
         # sama stopka (footer) = treść nad nią w atrapie jest pusta/krótka; na żywo stopka jest pod ekranem – tylko uwaga, nie błąd
         stop=[x for x in cls if x["src"] and all(y.startswith("footer") for y in x["src"])];cls=[x for x in cls if x not in stop]
         if stop:print("   (uwaga: przesunięta tylko stopka, CLS %.3f – nie liczone)"%sum(x["v"] for x in stop),flush=True)
-        tot=round(sum(x["v"] for x in cls),4);dop=WYJ.get("%s@%d"%(path,W),PROG);ok=tot<=dop and (not pkt or "%s@%d"%(path,W) in WYJ)
+        tot=round(sum(x["v"] for x in cls),4);dop=WYJ.get("%s@%d"%(path,W),PROG);ok=tot<=dop and (not pkt or "%s@%d"%(path,W) in WYJ) and not any(e.startswith("test: ") for e in errs)   # (24.12) strona się nie otworzyła = błąd, nie „OK”
         wyn.append((path,W,tot,ok,errs[:2]))
         print(("✓" if ok else "✗"),f"{path} ({W}px) CLS={tot:.4f}"+(f" (próg {dop})" if dop!=PROG else "")+(f"  BŁĘDY JS: {errs[:2]}" if errs else ""),flush=True)
         for x in pkt[:6]:print("    przesunął się:",x["k"],"o",x["dy"],"px po",x["ms"],"ms",flush=True)

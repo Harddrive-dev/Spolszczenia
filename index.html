@@ -1514,8 +1514,8 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
 </section>
 <script>
 /* (24.12, nowy wygląd) żywa ściana okładek za wyszukiwarką. Pierwsza klatka = ściana z poprzedniej wizyty (pamięć „wall.d”), przy pierwszym wejściu okładki, które i tak są na stronie.
-   Co 6 s jedna okładka przechodzi w następną grę z katalogu. Kolejka „wall.d”: s = ziarno losowania, p = miejsce – każda gra ma swoją kolej, zanim któraś się powtórzy.
-   Komputer: nowa gra na chwilę wychodzi przed ścianę z nazwą, po najechaniu tak samo każda okładka, klik = strona gry. Telefon: linijka „Odkryj” pod platformami.
+   Co 7 s jedna okładka łagodnie przechodzi w następną grę z katalogu. Kolejka „wall.d”: s = ziarno losowania, p = miejsce – każda gra ma swoją kolej, zanim któraś się powtórzy.
+   Komputer: nowa gra na chwilę wychodzi ze swojego miejsca przed ścianę z nazwą i tam wraca, po najechaniu tak samo każda okładka, klik = strona gry. Telefon: linijka „Odkryj” pod platformami.
    Oszczędnie: najwyżej 40 (telefon 15) zmian na wizytę, pauza w tle, po przewinięciu i przy szukaniu. */
 var W2=document.documentElement.classList.contains("wyg2");
 if(W2)(function(){
@@ -1542,19 +1542,25 @@ if(W2)(function(){
   function opis(g){return [platSkrot(g.platform),g.pl==="of"?"Oficjalne PL":g.type].filter(Boolean).join(" · ")}
   function nast(){for(var i=0;i<60&&G.length;i++){M.p=((M.p|0)+1)%G.length;var g=G[M.p].g;if(!(M.l||[]).some(function(x){return x.i===g.img}))return {i:g.img,n:g.game,k:keyOf(g),o:opis(g)}}return null}
   // „Odkryj” (telefon, ekrany dotykowe) – miejsce jest od początku, treść z pamięci
-  h.className="hod";h.innerHTML="<span></span>";
-  function odkryj(x){if(!x||!x.n)return;M.x=x;h.href="/gra/"+encodeURIComponent(x.k)+"/";h.innerHTML='<span>'+img(x)+'<span class="hot"><small>Odkryj'+(x.o?" · "+es(x.o):"")+'</small><b>'+es(x.n)+'</b></span></span>'}
+  h.className="hod";
+  function odkryj(x){if(!x||!x.n)return;M.x=x;h.href="/gra/"+encodeURIComponent(x.k)+"/";var st=h.lastElementChild,n=document.createElement("span");n.innerHTML=img(x)+'<span class="hot"><small>Odkryj'+(x.o?" · "+es(x.o):"")+'</small><b>'+es(x.n)+'</b></span>';
+    if(st&&st.firstChild){n.className="nw";st.className="zn";setTimeout(function(){st.remove()},1000)}else if(st)st.remove();h.appendChild(n)} // stara treść znika, a nowa pojawia się w tym samym miejscu
   // środek z napisami i wyszukiwarką – tam karta nigdy nie wchodzi
   function srodek(){return hero.querySelector(".hs").getBoundingClientRect()} // najszerszy element środka
   function gdzie(t){var W=w.getBoundingClientRect(),b=t.getBoundingClientRect(),s=srodek(),sz=176,wy=235,x=b.left+b.width/2-sz/2,y=b.top+b.height/2-wy/2;
     var L=6,P=document.documentElement.clientWidth-sz-6,x0=x;if(x+sz>s.left-14&&x<s.right+14)x=x+sz/2<(s.left+s.right)/2?s.left-14-sz:s.right+14; // odsuń od wyszukiwarki
     x=Math.max(L,Math.min(P,x));y=Math.max(W.top+16,Math.min(W.bottom-wy-36,y));
     if(Math.abs(y+wy/2-(b.top+b.height/2))>95||Math.abs(x-x0)>105||x+sz>s.left-13&&x<s.right+13)return null;return {x:x-W.left,y:y-W.top}}
-  function schowaj(){clearTimeout(kT);var k=karta;if(!k)return;karta=kP=null;k.classList.remove("on");setTimeout(function(){k.remove()},350)}
-  function pokaz(t,czas){var i=[].indexOf.call(t.parentNode.children,t),x=M.l[i],g=x&&x.k&&gdzie(t);if(!g)return false;if(kP===t)return true;schowaj();kP=t;
-    var a=karta=document.createElement("a");a.className="hwk";a.tabIndex=-1;a.href="/gra/"+encodeURIComponent(x.k)+"/";a.style.left=g.x+"px";a.style.top=g.y+"px";
-    a.innerHTML=img(x)+'<span><b>'+es(x.n)+'</b>'+(x.o?'<small>'+es(x.o)+'</small>':"")+'</span>';w.appendChild(a);a.offsetWidth;a.classList.add("on");
-    a.onmouseenter=function(){clearTimeout(kT);clearTimeout(hT)};a.onmouseleave=function(){kT=setTimeout(schowaj,120)};if(czas)kT=setTimeout(schowaj,czas);return true}
+  // karta wychodzi dokładnie z miejsca swojej okładki (ten sam obrót i wielkość) i tam wraca; najechana w trakcie powrotu wychodzi znowu
+  function schowaj(){clearTimeout(kT);var k=karta;if(!k)return;karta=kP=null;k.classList.remove("on");k.zt=setTimeout(function(){k.remove();if(k.t.k===k)k.t.k=null},800)}
+  function wyjdz(k){clearTimeout(kT);clearTimeout(k.zt);if(karta!==k){schowaj();karta=k;kP=k.t}k.classList.add("on")}
+  function pokaz(t,czas){var i=[].indexOf.call(t.parentNode.children,t),x=M.l[i],g=x&&x.k&&gdzie(t);if(!g)return false;if(kP===t)return true;
+    if(t.k&&t.k.x===x)wyjdz(t.k);
+    else{var a=document.createElement("a"),b=t.getBoundingClientRect(),W=w.getBoundingClientRect();a.t=t;a.x=x;t.k=a;a.className="hwk"+(czas?"":" sz");a.tabIndex=-1;a.href="/gra/"+encodeURIComponent(x.k)+"/";
+      a.style.cssText="left:"+g.x+"px;top:"+g.y+"px;--dx:"+(b.left+b.width/2-W.left-g.x-88)+"px;--dy:"+(b.top+b.height/2-W.top-g.y-117.5)+"px";
+      a.innerHTML=img(x)+'<span><b>'+es(x.n)+'</b>'+(x.o?'<small>'+es(x.o)+'</small>':"")+'</span>';w.appendChild(a);a.offsetWidth;
+      a.onmouseenter=function(){clearTimeout(hT);a.classList.add("sz");wyjdz(a)};a.onmouseleave=function(){clearTimeout(kT);kT=setTimeout(schowaj,150)};wyjdz(a)}
+    if(czas)kT=setTimeout(schowaj,czas);return true}
   function zajete(){var q=document.getElementById("hq"),r;if(document.hidden||!hero.offsetWidth||document.activeElement===q||(q&&q.value)||(karta&&karta.matches(":hover")))return true;r=hero.getBoundingClientRect();return r.bottom<r.height*.45}
   function zmien(){if(!G.length||zajete()||ile>=(mysz.matches?40:15)||!w.firstChild)return;
     // najpierw okładki, które się powtarzają, potem dowolne; na komputerze takie, przy których zmieści się karta z nazwą
@@ -1562,8 +1568,8 @@ if(W2)(function(){
         ost=(M.q||[]),C=V.filter(function(t){return ost.indexOf(T.indexOf(t))<0});if(!C.length)C=V;if(!C.length)return;var D=C.filter(function(t){var i=T.indexOf(t);return M.l.some(function(x,j){return j!==i&&j<T.length&&x.i===M.l[i].i})});if(D.length)C=D;
     var t=C[Math.floor(Math.random()*C.length)],nr=T.indexOf(t),x=nast(),n=new Image();if(!x)return;ile++;n.src=x.i;
     (n.decode?n.decode():new Promise(function(a,b){n.onload=a;n.onerror=b})).then(function(){if(!t.isConnected)return;
-      M.l[nr]=x;M.q=[nr].concat(ost).slice(0,8);zapisz();n.alt="";n.className="nw";var st=t.firstChild;t.appendChild(n);setTimeout(function(){if(st)st.remove();n.className=""},950);
-      if(mysz.matches){if(!karta)pokaz(t,4200)}else{h.classList.add("zm");setTimeout(function(){odkryj(x);zapisz();h.classList.remove("zm")},260)}}).catch(function(){})}
+      M.l[nr]=x;M.q=[nr].concat(ost).slice(0,8);zapisz();n.alt="";n.className="nw";var st=t.firstChild;t.appendChild(n);setTimeout(function(){if(st)st.remove();n.className=""},1900);
+      if(mysz.matches)setTimeout(function(){if(!karta&&!zajete())pokaz(t,4300)},1000);else{odkryj(x);zapisz()}}).catch(function(){})}
   try{M=JSON.parse(localStorage.getItem(KL))||{}}catch(e){M={}}
   if(!Array.isArray(M.l)||M.l.length<10)M={l:zPopularnych(),s:M.s,p:M.p};
   rysuj();hero.insertBefore(h,w);odkryj(M.x);
@@ -1573,7 +1579,7 @@ if(W2)(function(){
   w.addEventListener("click",function(e){var t=mysz.matches&&e.target.closest&&e.target.closest(".hwi>i"),x=t&&M.l[[].indexOf.call(t.parentNode.children,t)];if(x&&x.k&&gdzie(t))location.href="/gra/"+encodeURIComponent(x.k)+"/"}); // klik, zanim wyjdzie karta
   hero.addEventListener("mouseleave",function(){clearTimeout(hT);if(kP)kT=setTimeout(schowaj,250)});
   document.getElementById("hq").addEventListener("focus",schowaj);
-  if(ruch&&!siec)setInterval(zmien,6000)
+  if(ruch&&!siec)setInterval(zmien,7000)
 })();
 </script>
 <!-- (13.12) „🔥 Popularne teraz” – 10 gier najczęściej pobieranych / oglądanych (popularne.json z naszego VPS); od razu z pamięci „pop.c”, serwer w tle -->

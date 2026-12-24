@@ -96,22 +96,23 @@ html.wyg2 .hwall{position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;mar
 html.wyg2 .hwi{position:absolute;inset:-110px -90px;display:grid;grid-template-columns:repeat(auto-fill,150px);grid-auto-rows:200px;gap:14px;justify-content:center;transform:rotate(-7deg) scale(1.06)}
 html.wyg2 .hwi>i{position:relative;display:block;opacity:.5}
 html.wyg2 .hwi img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
-html.wyg2 .hwi img.nw{position:absolute;inset:0;animation:hwp .9s ease}
+html.wyg2 .hwi img.nw{position:absolute;inset:0;animation:hwp 1.8s ease-in-out both}
 /* karta z nazwą gry wychodząca przed ścianę (komputer) */
 @media (hover:hover) and (min-width:1180px){html.wyg2 #hero{pointer-events:none}html.wyg2 #hero :is(.hs,.hp a,.hwi>i,.hwk){pointer-events:auto}}
-html.wyg2 .hwk{position:absolute;z-index:3;width:176px;height:235px;border-radius:14px;overflow:hidden;background:#17130f;color:#fff;box-shadow:0 0 0 2px transparent,0 18px 44px rgba(0,0,0,.5);opacity:0;transform:rotate(-7deg) scale(.9);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .15s}
-html.wyg2 .hwk.on{opacity:1;transform:none}
+html.wyg2 .hwk{position:absolute;z-index:3;width:176px;height:235px;border-radius:14px;overflow:hidden;background:#17130f;color:#fff;box-shadow:0 0 0 2px transparent,0 18px 44px rgba(0,0,0,.5);opacity:0;transform:translate(var(--dx),var(--dy)) rotate(-7deg) scale(.9034);transition:opacity .75s ease-in-out,transform .8s cubic-bezier(.45,.05,.3,1),box-shadow .15s;will-change:transform,opacity}
+html.wyg2 .hwk.sz{transition-duration:.4s,.45s,.15s}
+html.wyg2 .hwk.on{opacity:1;transform:none}html.wyg2 .hwk.on>span{opacity:1}
 html.wyg2 .hwk:hover{box-shadow:0 0 0 3px var(--accent),0 18px 44px rgba(0,0,0,.5)}
 html.wyg2 .hwk img{width:100%;height:100%;object-fit:cover;display:block}
-html.wyg2 .hwk>span{position:absolute;left:0;right:0;bottom:0;padding:54px 13px 12px;background:linear-gradient(transparent,rgba(12,9,7,.86) 46%,rgba(12,9,7,.94))}
+html.wyg2 .hwk>span{opacity:0;transition:opacity .5s ease .15s;position:absolute;left:0;right:0;bottom:0;padding:54px 13px 12px;background:linear-gradient(transparent,rgba(12,9,7,.86) 46%,rgba(12,9,7,.94))}
 html.wyg2 .hwk b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:16px;line-height:1.22;letter-spacing:-.01em}
 html.wyg2 .hwk small{display:block;margin-top:4px;font-size:13.5px;color:#d9d0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* „Odkryj” – jedna gra pod platformami (telefon, ekrany dotykowe) */
 html.wyg2 .hod{display:none}
 @media (hover:none),(max-width:1179px){
-  html.wyg2 .hod{display:flex;align-items:center;max-width:420px;height:76px;margin:20px auto 0;padding:9px;box-sizing:border-box;border:1px solid transparent;border-radius:16px;background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--text);text-align:left;text-decoration:none;transition:border-color .15s}
+  html.wyg2 .hod{display:block;position:relative;max-width:420px;height:76px;margin:20px auto 0;box-sizing:border-box;border:1px solid transparent;border-radius:16px;background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--text);text-align:left;text-decoration:none;transition:border-color .15s}
   html.wyg2 .hod:not([href]){visibility:hidden}html.wyg2 .hod:is(:hover,:active,:focus-visible){border-color:var(--accent)}
-  html.wyg2 .hod>span{display:flex;align-items:center;gap:13px;min-width:0;transition:opacity .25s}html.wyg2 .hod.zm>span{opacity:0}
+  html.wyg2 .hod>span{position:absolute;inset:8px;display:flex;align-items:center;gap:13px}html.wyg2 .hod>.nw{animation:hwp .9s ease-in-out both}html.wyg2 .hod>.zn{animation:hwp .9s ease-in-out reverse both}
   html.wyg2 .hod img{flex:none;width:43px;height:58px;object-fit:cover;border-radius:8px}
   html.wyg2 .hod .hot{min-width:0}html.wyg2 .hod small{display:block;font-size:14px;color:var(--muted)}html.wyg2 .hod b{display:block;font-size:16.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
@@ -294,7 +295,7 @@ html.wyg2 #pager .btn.on{background:var(--accent);color:var(--onacc)}
 }
 @media (max-width:640px){html.wyg2:not(.katl) #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}}
 @media (max-width:480px){html.wyg2:not(.katl) #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){html.wyg2 :is(.hwall,.hwi img,.hwk,.hod,.kc,.pci,.gtb,.ncard,.ka .mini){animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){html.wyg2 :is(.hwall,.hwi img,.hwk,.hwk>span,.hod,.hod>span,.kc,.pci,.gtb,.ncard,.ka .mini){animation:none;transition:none}}
 
 /* ==== WSPÓLNE DROBIAZGI (wszystkie strony) ==== */
 html.wyg2{--hov:color-mix(in srgb,var(--text) 11%,var(--bg))}   /* tło zaznaczonej pozycji i cichych przycisków */

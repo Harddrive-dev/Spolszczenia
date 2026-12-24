@@ -143,7 +143,7 @@ html.wyg2 .popa .poph{margin:0 0 18px;gap:4px 14px}
 html.wyg2 .popa .poph h2,html.wyg2 .home .nwh{font-size:30px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
 html.wyg2 .popa .poph small{font-size:15px}
 html.wyg2 .popt{border:0;background:var(--surface);padding:4px}html.wyg2 .popt button{font-size:14.5px;padding:8px 18px}
-html.wyg2 .popa .popr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:18px;padding:8px 14px 22px;margin:-8px -14px -14px}
+html.wyg2 .popa .popr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(106px,1fr);gap:18px;padding:8px 14px 22px;margin:-8px -14px -14px}
 html.wyg2 .popa .popc{min-width:0;max-width:none}html.wyg2 .popa .popc:hover{transform:none}
 html.wyg2 .popa .pci{aspect-ratio:2/3;border:0;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .18s,box-shadow .18s}
 html.wyg2 .popa .popc:hover .pci{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 2px var(--accent)}
@@ -252,7 +252,7 @@ html.wyg2 #cards>.empty{grid-column:1/-1}
 :where(#cards) .kn .g{min-width:0;color:var(--text);text-decoration:none;font-weight:700;font-size:16px;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 :where(#cards) .kn .wzb{margin:0 0 0 auto;flex:none}
 :where(#cards) .kt small{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:where(#cards) .kt .k2{display:flex;gap:8px}:where(#cards) .kt .k2 span{min-width:0;overflow:hidden;text-overflow:ellipsis}:where(#cards) .kt .k2 b{flex:none;font-weight:600;color:color-mix(in srgb,#e0a21a 80%,var(--text))}
+:where(#cards) .kt .k2{display:flex;gap:8px}:where(#cards) .kt .k2 span{min-width:0;overflow:hidden;text-overflow:ellipsis}:where(#cards) .kt .k2 b{flex:none;font-weight:600;color:var(--k-zlo)}
 @media (hover:hover){
   :where(#cards) .ka :is(.cbtn,.rowmenu){opacity:0;transform:translateY(-6px)}
   :where(#cards) .kt:is(:hover,:focus-within) .ka :is(.cbtn,.rowmenu){opacity:1;transform:none}
@@ -735,14 +735,36 @@ html.wyg2 body[data-page="az"] .arsz{height:56px;border-color:transparent;border
 @media (min-width:641px) and (max-width:1560px){html.wyg2 .modbar{gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}html.wyg2 .modbar a{padding:10px 10px;font-size:14px}}
 
 /* ---- JASNY MOTYW – czytelność: kolory dobrane pod ciemne tło były na jasnym za blade ---- */
-html.wyg2{--k-ostrz:#ff9b74;--k-lek:#c4a0ff;--k-dub:#f0b48a;--k-tur:#2aa198;--k-ziel:#3fd07a;--k-zywo:#ff6b6b}
-html.wyg2[data-theme="light"]:not(.hw,.jes,.swi){--k-ostrz:#b03812;--k-lek:#6b3fc4;--k-dub:#a34e12;--k-tur:#14756d;--k-ziel:#1e7b45;--k-zywo:#c8102e}
-@media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi){--k-ostrz:#b03812;--k-lek:#6b3fc4;--k-dub:#a34e12;--k-tur:#14756d;--k-ziel:#1e7b45;--k-zywo:#c8102e}}
+html.wyg2{--k-ostrz:#ff9b74;--k-lek:#c4a0ff;--k-dub:#f0b48a;--k-tur:#2aa198;--k-ziel:#3fd07a;--k-zywo:#ff6b6b;--k-zlo:#f5b301;--k-gw:#f5b301}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi){--k-ostrz:#b03812;--k-lek:#6b3fc4;--k-dub:#a34e12;--k-tur:#14756d;--k-ziel:#1e7b45;--k-zywo:#c8102e;--k-zlo:#875300;--k-gw:#a86b00}
+@media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi){--k-ostrz:#b03812;--k-lek:#6b3fc4;--k-dub:#a34e12;--k-tur:#14756d;--k-ziel:#1e7b45;--k-zywo:#c8102e;--k-zlo:#875300;--k-gw:#a86b00}}
 html.wyg2 .gstr .wzp b,html.wyg2 .gstr .inst.wz h2.ch{color:var(--k-ostrz)}
 html.wyg2 body[data-page="az"] .azl i.a-lk{color:var(--k-lek)}html.wyg2 body[data-page="az"] .azl i.a-du{color:var(--k-dub)}
 html.wyg2 .c-pods{--kc:var(--k-tur)}html.wyg2 .r-zapowiedzi{color:var(--k-tur)}
 html.wyg2 .okfadd{color:var(--k-ziel)}html.wyg2 .oklive:not(.off){color:var(--k-zywo)}
 html.wyg2 .btn.nob:not(:hover){color:var(--k-zywo);border-color:var(--k-zywo)}
+/* złote i pastelowe napisy (punkty, gwiazdki, kafelki Pulpitu) – w jasnym motywie ciemniejsze; biały napis na zielonym – ciemniejsza zieleń */
+html.wyg2 :is(.pfk b,.pfdz .pfz,.pfpk,.ocb,.pfp .pt,.pfi.pp){color:var(--k-zlo)}html.wyg2 .ocst{color:var(--k-gw)}html.wyg2 .ocs button.on,html.wyg2 .ocs:hover button{color:var(--k-gw)}html.wyg2 .ocs button:hover~button{color:var(--line)}html.wyg2 .pumr .dn{color:var(--k-zywo)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) .puk em{color:color-mix(in srgb,var(--c) 42%,#1d1a16)}
+@media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi) .puk em{color:color-mix(in srgb,var(--c) 42%,#1d1a16)}}
+/* te same napisy w rzadszych miejscach (statystyki twórcy, linki, newsy w Pulpicie, promocja na stronie gry, „Link nie działa”) */
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.pubar b.t,.okhl,.pt-kc.up,.pjbt b,.okzg .ozj,.okzg .ozsi small,.pnw-tg .ka,.lndw .lm.ok){color:var(--ok)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.puhz b.t,.pt-kc.dn,.pt-fr,.okcd.pilne,.vconf.verr b,#lnview .lnmsg.err,.pnw-b .no,.lndw .lm.err){color:var(--k-zywo)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.wipn,.pjst,#lnview .lnw,.pnw-tg .pt){color:var(--warn)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.pnw-tg .oc){color:var(--k-ostrz)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.st-prog,.pnw-tg .pl,.pnw-h button,.odpq:not(.ja .odpq) b){color:#1768b3}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.lndn .lndq:not(:hover)){color:var(--text)}
+html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) :is(.lndn){color:var(--muted)}
+@media (prefers-color-scheme:light){
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.pubar b.t,.okhl,.pt-kc.up,.pjbt b,.okzg .ozj,.okzg .ozsi small,.pnw-tg .ka,.lndw .lm.ok){color:var(--ok)}
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.puhz b.t,.pt-kc.dn,.pt-fr,.okcd.pilne,.vconf.verr b,#lnview .lnmsg.err,.pnw-b .no,.lndw .lm.err){color:var(--k-zywo)}
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.wipn,.pjst,#lnview .lnw,.pnw-tg .pt){color:var(--warn)}
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.pnw-tg .oc){color:var(--k-ostrz)}
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.st-prog,.pnw-tg .pl,.pnw-h button,.odpq:not(.ja .odpq) b){color:#1768b3}
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.lndn .lndq:not(:hover)){color:var(--text)}
+html.wyg2:not([data-theme]):not(.hw,.jes,.swi) :is(.lndn){color:var(--muted)}
+}
+html.wyg2 .okfcta,html.wyg2 .okfb:not(.chw){background:#1c7d45}html.wyg2 .okfc:is(:hover,:focus-visible) .okfcta{background:#17693a}
 html.wyg2 .nwcal .cd .dn{opacity:.85}html.wyg2 .nwcal .cd.l3{background:var(--accent);color:var(--onacc)}
 html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) .c-newsy{--kc:#a3370a}html.wyg2[data-theme="light"]:not(.hw,.jes,.swi) .c-plotka{--kc:#7d4b05}
 @media (prefers-color-scheme:light){html.wyg2:not([data-theme]):not(.hw,.jes,.swi) .c-newsy{--kc:#a3370a}html.wyg2:not([data-theme]):not(.hw,.jes,.swi) .c-plotka{--kc:#7d4b05}}

@@ -30252,7 +30252,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.9",
+    "ver": "1.10",
     "author": "Pr0rokLive",
     "link": "https://www.nexusmods.com/eldenringnightreign/mods/701",
     "genre": "RPG",
@@ -30260,7 +30260,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/elden-ring-nightreign-7f4cd8ce.webp",
     "opis": "Elden Ring Nightreign to gra akcji RPG studia FromSoftware z 2025 roku, będąca roguelikową odsłoną uniwersum Elden Ring. Gracze kierują Mrocznikami, którzy w krainie Pogroblina polują na Władców Nocy. Rozgrywkę można przejść w trybie kooperacji dla trzech graczy, a każdy z ośmiu bohaterów ma własne umiejętności.",
     "steam": 2622380,
-    "upd": "2026-12-22"
+    "upd": "2026-12-23"
   },
   {
     "game": "Alien Shooter 2: Reloaded",
@@ -30508,5 +30508,41 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
+  },
+  {
+    "game": "Little Inferno",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=little-inferno",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/little-inferno-a2ebf2fd.webp",
+    "opis": "Little Inferno to logiczna gra z elementami sandboksa od studia Tomorrow Corporation, wydana w 2012 roku. Akcja toczy się przed ceglanym kominkiem, w którym gracz wrzuca zabawki, elektronikę i inne przedmioty, obserwując, jak płoną, a każdy z nich reaguje inaczej. Gra nie ma klasycznych celów ani stanów porażki, a jej fabuła jest satyrą na gry, w których gracz wykonuje bezsensowne zadania.",
+    "steam": 221260,
+    "instrPaczka": 1,
+    "upd": "2026-12-24",
+    "tworcy": [
+      "Misstgun"
+    ]
+  },
+  {
+    "game": "Yakuza 4 Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "DykuGierkuje",
+    "link": "https://dykugierkuje.pl/spolszczenie/yakuza-4-remastered",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/yakuza-4-remastered-3d0cfd6b.webp",
+    "opis": "Yakuza 4 Remastered to czwarta część serii z Kazumą Kiryu w roli głównej. Akcja toczy się w Tokio w dzielnicy Kamurocho w 2010 roku, a losy czterech mężczyzn splatają się po przypadkowej strzelaninie. Gracz może kierować kilkoma bohaterami, a gra należy do gatunku przygodowego z elementami walki.",
+    "steam": 1105500,
+    "upd": "2026-12-24"
   }
 ]

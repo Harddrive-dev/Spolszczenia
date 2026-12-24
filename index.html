@@ -1360,12 +1360,12 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 </style>
 <script>
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
-// Jesień (jeż pod jabłonią) jest domyślna 3–30.11 (podgląd: ?jesien=1, wyłączenie: ?jesien=0), Święta (czapka Mikołaja) 1.12–6.01 (podgląd: ?swieta=1, wyłączenie: ?swieta=0).
+// Jesień (jeż pod jabłonią) jest domyślna 3–30.11 (podgląd: ?jesien=1, wyłączenie: ?jesien=0), Święta (czapka Mikołaja) wyłączone 24.12.2026 na prośbę właściciela (zostaje tylko podgląd: ?swieta=1).
 // Przycisk w prawym górnym rogu przełącza motyw.
 (function(){var d=new Date(),m=d.getMonth()+1,n=d.getDate(),h=document.documentElement;
   var q=location.search.match(/[?&]halloween=(\d)/),on=q?q[1]==="1":((m===10&&n>=24)||(m===11&&n<=2));
   var qa=location.search.match(/[?&]jesien=(\d)/),au=qa?qa[1]==="1":(m===11&&n>=3&&n<=30);
-  var qs=location.search.match(/[?&]swieta=(\d)/),sw=qs?qs[1]==="1":(m===12||(m===1&&n<=6));
+  var qs=location.search.match(/[?&]swieta=(\d)/),sw=!!qs&&qs[1]==="1";
   window.__hwEvent=on;window.__auEvent=au;window.__swEvent=sw;var cur=null;
   function store(){return localStorage}
   function mark(){var b=document.querySelectorAll(".tb");for(var i=0;i<b.length;i++){var a=b[i].getAttribute("data-t")===(cur||"auto"),c=b[i].getAttribute("data-t")===(cur||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));b[i].className="tb"+(b[i].getAttribute("data-t")==="halloween"?" tb-hw":"")+(a?" on":"")+(c?" cur":"");b[i].setAttribute("aria-pressed",a?"true":"false")}}

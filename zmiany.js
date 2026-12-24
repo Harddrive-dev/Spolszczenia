@@ -47,7 +47,7 @@
     if(ch.opis){var op=String(ch.opis.to||"").trim(),ps=op?op.split(/\n\s*\n/).map(function(x){return '<p>'+esc(x.trim())+'</p>'}).join(""):"",sek=null;
       [].forEach.call(document.querySelectorAll(".panel.opis"),function(d){var h2=d.querySelector("h2");if(!sek&&h2&&h2.textContent.trim()==="O grze")sek=d});
       if(sek){[].forEach.call(sek.querySelectorAll(":scope>p"),function(x){x.remove()});sek.querySelector("h2").insertAdjacentHTML("afterend",ps);ok.opis=1}
-      else if(op){var pn=document.querySelector(".panel");if(pn){pn.insertAdjacentHTML("afterend",'<div class="panel opis"><h2 class="ch">O grze</h2>'+ps+'</div>');ok.opis=1}}}
+      else if(op){var gl=document.querySelector(".gcl"),pn=gl||document.querySelector(".panel");if(pn){pn.insertAdjacentHTML(gl?"afterbegin":"afterend",'<div class="panel opis"><h2 class="ch">O grze</h2>'+ps+'</div>');ok.opis=1}}}
     var DT={ver:"Wersja",genre:"Gatunek",author:"Autor",status:"Status"};
     Object.keys(DT).forEach(function(k){if(!ch[k])return;var v=String(ch[k].to==null?"":ch[k].to).trim();if(!v)return;[].forEach.call(document.querySelectorAll("dl.gl dt"),function(dt){if(dt.textContent.trim()===DT[k]&&dt.nextElementSibling){dt.nextElementSibling.textContent=v;ok[k]=1}})});
     // (15.12, prośba właściciela: „podmieniaj wszystko, co możliwe, obrazki też”)
@@ -73,13 +73,13 @@
     // film YouTube: istniejący – nowy numer filmu; nowy – ramka z linkiem (film włącza się dopiero na YouTube, bez wysyłania danych wcześniej)
     if(ch.yt){var yid=(String(tv("yt")||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/)||[])[1]||(/^[A-Za-z0-9_-]{11}$/.test(tv("yt")||"")?tv("yt"):"");
       var yo=document.querySelector(".yt[data-yt]");if(yid&&yo){if(!yo.querySelector("iframe"))yo.setAttribute("data-yt",yid);ok.yt=1}
-      else if(yid){var po=document.querySelector(".panel.opis")||document.querySelector(".panel");if(po){po.insertAdjacentHTML("afterend",'<div class="panel"><h2 class="ch">Wideo: rozgrywka po polsku</h2><p><a href="https://www.youtube.com/watch?v='+yid+'" target="_blank" rel="noopener">▶ Obejrzyj film na YouTube ↗</a></p></div>');ok.yt=1}}}
+      else if(yid){var po=document.querySelector(".gcl .panel.opis")||document.querySelector(".gcl .panel")||document.querySelector(".panel");if(po){po.insertAdjacentHTML("afterend",'<div class="panel"><h2 class="ch">Wideo: rozgrywka po polsku</h2><p><a href="https://www.youtube.com/watch?v='+yid+'" target="_blank" rel="noopener">▶ Obejrzyj film na YouTube ↗</a></p></div>');ok.yt=1}}}
     if(ch.ytt)ok.ytt=1;
     // lektor: nowy adres w istniejącym przycisku LoreSpeak / GameReader
     [["lore","lorespeak"],["gamereader","gamereader"]].forEach(function(x){var u=url(tv(x[0]));if(!u)return;var b=document.querySelector('a.lg img[src*="'+x[1]+'"]');if(b){b.parentNode.setAttribute("href",u);ok[x[0]]=1}});
     // „Informacje o spolszczeniu”: instrukcja (format jak iFmt w gry.mjs), linki, twórcy
     var inf=document.getElementById("informacje");
-    if(ch.instr||ch.linki||ch.tworcy){if(!inf){var an=document.querySelector(".panel.opis")||document.querySelector(".panel");if(an){an.insertAdjacentHTML("afterend",'<div class="panel opis inst" id="informacje"><h2 class="ch">Informacje o spolszczeniu</h2></div>');inf=document.getElementById("informacje")}}}
+    if(ch.instr||ch.linki||ch.tworcy){if(!inf){var an=document.querySelector(".gcl .panel.opis")||document.querySelector(".gcl .panel")||document.querySelector(".panel");if(an){an.insertAdjacentHTML("afterend",'<div class="panel opis inst" id="informacje"><h2 class="ch">Informacje o spolszczeniu</h2></div>');inf=document.getElementById("informacje")}}}
     if(inf){var iIn=function(t){var x=esc(t);x=x.replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)/g,function(m,a,u){return '<a href="'+u+'"'+(/^https?:/.test(u)?' target="_blank" rel="noopener"':'')+'>'+a+'</a>'});return x.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>")};
       if(ch.instr){var ins=String(tv("instr")||"").replace(/\r/g,"").split(/\n{2,}/).map(function(k){k=k.trim();if(!k)return "";var ls=k.split("\n").map(function(l){return l.trim()}).filter(Boolean);
           if(ls.length===1&&/^## /.test(ls[0]))return '<h3 class="ih">'+iIn(ls[0].slice(3))+'</h3>';

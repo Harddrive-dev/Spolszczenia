@@ -30576,6 +30576,24 @@
     ]
   },
   {
+    "game": "Final Fantasy IV",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/final_fantasy_iv_3d_remake",
+    "genre": "RPG",
+    "dodano": "2026-12-25",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iv-pc-d6b1ea7d.webp",
+    "opis": "Final Fantasy IV to gra jRPG wydana przez Square w 1991 roku. Cecil, mroczny rycerz i kapitan elitarnych Czerwonych Skrzydeł, postanawia walczyć z tyrańskim Baronem. Bohater wyrusza po kryształy przez ląd, pod ziemią, do Krainy Przywołań i na Księżyc. Gra jako pierwsza wprowadziła system walki Active Time Battle, w którym czas płynie także podczas starć.",
+    "steam": 1173800,
+    "upd": "2026-12-25",
+    "id": "final-fantasy-iv-pc",
+    "osobna": true
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30642,21 +30660,20 @@
     }
   },
   {
-    "game": "Final Fantasy IV",
+    "game": "Kona II: Brume",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/final_fantasy_iv_3d_remake",
-    "genre": "RPG",
-    "dodano": "2026-12-25",
-    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iv-pc-d6b1ea7d.webp",
-    "opis": "Final Fantasy IV to gra jRPG wydana przez Square w 1991 roku. Cecil, mroczny rycerz i kapitan elitarnych Czerwonych Skrzydeł, postanawia walczyć z tyrańskim Baronem. Bohater wyrusza po kryształy przez ląd, pod ziemią, do Krainy Przywołań i na Księżyc. Gra jako pierwsza wprowadziła system walki Active Time Battle, w którym czas płynie także podczas starć.",
-    "steam": 1173800,
-    "upd": "2026-12-25",
-    "id": "final-fantasy-iv-pc",
-    "osobna": true
+    "ver": "1.0.0",
+    "author": "Dregov77",
+    "link": "https://dregov77.github.io/spolszczenia.html#spolszczenie-Kona-II",
+    "gamereader": "https://dregov77.github.io/?game=d2559fe9-9d90-480a-9e22-c9e4721685b8",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/kona-ii-brume-79405e5d.webp",
+    "opis": "Kona II: Brume to pierwszoosobowa przygodówka detektywistyczna z elementami survivalu, kontynuacja gry Kona z 2017 roku. Gracz ponownie wciela się w prywatnego detektywa Carla Fauberta, który w 1970 roku trafia na północ Quebecu. Tajemnicza mgła, zwana Brume, zniekształciła tam rzeczywistość wokół górniczej osady. Rozległy, mroźny teren Manastanu przemierzamy pieszo lub psim zaprzęgiem, uważając na zimno i drapieżniki. Historię poznajemy z rozmów, notatek i znalezionych przedmiotów, a całość komentuje wszechwiedzący narrator.",
+    "steam": 1229020,
+    "upd": "2026-12-24"
   }
 ]

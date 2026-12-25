@@ -28121,7 +28121,7 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.02 PL",
+        "ver": "1.02",
         "upd": "2026-12-25",
         "dodano": "2026-12-20",
         "instr": "## Thief Remastered PL 1.02\n\nPrzygotowałem polskie teksty do obu kampanii: **Mrocznego projektu** i **Zaśniedziałego zwierciadła**. Głosy pozostają oryginalne.\n\n## Wymagania\n\n**Windows 64-bit** i zgodny plik **Thief1Remastered.exe w wersji 1.1.7314.0**.\n\n## Instalacja\n\n1. Zamknij grę, wypakuj ZIP i uruchom **Thief_Remastered_PL_1.02.exe**.\n2. Wskaż folder gry, w którym znajduje się **Thief1Remastered.exe**.\n3. W ustawieniach gry wybierz **język polski**, następnie zamknij grę i uruchom ją ponownie.\n4. W **Dodatki → Mody** włącz „Na100% — polskie szyldy i napisy w świecie gry”. **Mapy instaluje kreator**; nie wymagają osobnego włączenia.\n\nW trybie HD dostępny jest dotychczasowy zestaw polskich map. W trybie klasycznym część stron może pozostać po angielsku.\n\n## Autorzy\n\n**Na100%** — przekład, redakcja i integracja spolszczenia. Wykorzystałem także prace **raven4444** i **dunjeon** oraz dorobek **Thief Antologia** i społeczności **thief-forum.pl**."

@@ -30594,6 +30594,23 @@
     "osobna": true
   },
   {
+    "game": "Kona II: Brume",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.0",
+    "author": "Dregov77",
+    "link": "https://dregov77.github.io/spolszczenia.html#spolszczenie-Kona-II",
+    "gamereader": "https://dregov77.github.io/?game=d2559fe9-9d90-480a-9e22-c9e4721685b8",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/kona-ii-brume-79405e5d.webp",
+    "opis": "Kona II: Brume to pierwszoosobowa przygodówka detektywistyczna z elementami survivalu, kontynuacja gry Kona z 2017 roku. Gracz ponownie wciela się w prywatnego detektywa Carla Fauberta, który w 1970 roku trafia na północ Quebecu. Tajemnicza mgła, zwana Brume, zniekształciła tam rzeczywistość wokół górniczej osady. Rozległy, mroźny teren Manastanu przemierzamy pieszo lub psim zaprzęgiem, uważając na zimno i drapieżniki. Historię poznajemy z rozmów, notatek i znalezionych przedmiotów, a całość komentuje wszechwiedzący narrator.",
+    "steam": 1229020,
+    "upd": "2026-12-24"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30658,22 +30675,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
-  },
-  {
-    "game": "Kona II: Brume",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0.0",
-    "author": "Dregov77",
-    "link": "https://dregov77.github.io/spolszczenia.html#spolszczenie-Kona-II",
-    "gamereader": "https://dregov77.github.io/?game=d2559fe9-9d90-480a-9e22-c9e4721685b8",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-24",
-    "img": "https://cdn.grypopolsku.pl/okladki/kona-ii-brume-79405e5d.webp",
-    "opis": "Kona II: Brume to pierwszoosobowa przygodówka detektywistyczna z elementami survivalu, kontynuacja gry Kona z 2017 roku. Gracz ponownie wciela się w prywatnego detektywa Carla Fauberta, który w 1970 roku trafia na północ Quebecu. Tajemnicza mgła, zwana Brume, zniekształciła tam rzeczywistość wokół górniczej osady. Rozległy, mroźny teren Manastanu przemierzamy pieszo lub psim zaprzęgiem, uważając na zimno i drapieżniki. Historię poznajemy z rozmów, notatek i znalezionych przedmiotów, a całość komentuje wszechwiedzący narrator.",
-    "steam": 1229020,
-    "upd": "2026-12-24"
   }
 ]

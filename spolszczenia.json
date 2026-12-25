@@ -20096,10 +20096,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.05",
+    "ver": "2.06",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_DRE_2.05_PL.zip",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_2.06_PL.rar",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -20107,13 +20107,13 @@
       "gta-1-definitive-retro-edition-gta-1-london-69-london-61"
     ],
     "zmiana": {
-      "kto": "Harddrive",
+      "kto": "Na100procent",
       "dzien": "2026-12-25"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-21",
-    "zmiany": "Nowy natywny starter z ustawieniami i instrukcją, poprawki minimapy, sterowania i menu dodatków London. Skorygowano 109 polskich wpisów gry oraz dokumentację. GTA 1 i London 1969 działały w testach. Przy uruchomieniu London 1961 przez starter Bitdefender przenosił London1961.exe do kwarantanny. Przyczyna wykrycia pozostaje nieustalona. W razie alarmu przerwij uruchamianie i postępuj zgodnie z zaleceniami antywirusa.",
-    "zmianyV": "2.05",
+    "upd": "2026-12-25",
+    "zmiany": "Poprawiłem uruchamianie gry przy braku ustawień pozostawionych przez starsze instalacje.\nDodałem opcjonalną trasę GPS do ukrytych telefonów z misjami w obu rozdziałach Vice City. Funkcja jest domyślnie wyłączona.\nUjednoliciłem wybór języka w starterze i uporządkowałem instrukcję, podziękowania oraz licencje w prostych plikach TXT.",
+    "zmianyV": "2.06",
     "linki": [
       {
         "t": "💬 Pomoc i zgłaszanie błędów",
@@ -20125,7 +20125,7 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "Rozpakuj paczkę do nowego folderu. Uruchom **GTA1.exe**, wybierz grę i kliknij **Graj**. Na ekranie wyboru gry naciśnij **F1**, aby otworzyć instrukcję."
+    "instr": "Przygotowałem wydanie PL 2.06 dla GTA 1, London 1969 i London 1961. Możesz wybrać polski lub angielski; domyślnie uruchamia się polski.\n\nWypakuj całą paczkę do osobnego folderu i uruchom GTA1.exe. W starterze wskaż grę i wybierz Graj. F1 otwiera README.txt, a przycisk Autorzy — podziękowania. Starter wymaga Windows i .NET Framework 4.8."
   },
   {
     "game": "Re-Volt",
@@ -26283,18 +26283,18 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.34",
+    "ver": "1.35",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_DRE_1.34_PL_Na100procent.zip",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_1.35_PL.rar",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
     "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
-    "upd": "2026-12-20",
+    "upd": "2026-12-25",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-20"
+      "dzien": "2026-12-25"
     },
     "linki": [
       {
@@ -26302,9 +26302,9 @@
         "u": "https://grypopolsku.pl/tawerna/58-gta-2-definitive-retro-edition-pl-instalacja-dubbing-i/"
       }
     ],
-    "instr": "Rozpakuj całą paczkę do nowego folderu. Uruchom **GTA2_DRE_Starter.exe** i kliknij **Graj**.\n\nChcesz usłyszeć polskiego komentatora? Zanim klikniesz **Graj**, otwórz **Ustawienia → Dźwięk**, włącz **Polski dubbing bazarowy** i kliknij **Zapisz**.",
-    "zmiany": "• Poprawiłem 301 polskich tekstów, w tym dialogi, wskazówki i nazwy misji. Doprecyzowałem też opisy sterowania, statystyk i radia.\n• Na mapie otwieranej klawiszem M jest teraz miejsce na nazwę okolicy, wiadomość i portret rozmówcy.\n• Podczas zabójczego szału obok ikony broni pojawia się skrót Z.S.\n• Na łatwym poziomie etapu premiowego gra prawidłowo wyświetla drugie miejsce za 11 furgonetek z lodami. Punktacja pozostała bez zmian.",
-    "zmianyV": "1.34"
+    "instr": "Przygotowałem wydanie PL 1.35 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest polski. Opcjonalne archiwalne polskie głosy komentatora włączysz w ustawieniach dźwięku.\n\nWypakuj całą paczkę do osobnego folderu, uruchom GTA2_DRE_Starter.exe i wybierz Graj. W starterze F1 otwiera README.txt, a F2 — podziękowania. Przed przeniesieniem postępów zachowaj kopię folderu player.",
+    "zmiany": "Dodałem odległość do celu pod minimapą oraz kamerę podążającą za kierunkiem celowania pieszo.\nDodałem zapamiętywanie zaparkowanego auta oznaczonego klawiszem K przy zapisie gry.\nPoprawiłem stabilność przy zakończeniu zabójczego szału i działanie limitu ruchu ulicznego.\nUprościłem dokumentację i dostęp do niej w starterze: F1 otwiera instrukcję, a F2 podziękowania.",
+    "zmianyV": "1.35"
   },
   {
     "game": "Dino Crisis 2",

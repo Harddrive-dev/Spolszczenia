@@ -4585,6 +4585,19 @@
       "Mvciek",
       ".Szkielson",
       "Ferno Beta"
+    ],
+    "spolszczenia": [
+      {
+        "id": "life-is-strange-true-colors--vetspolszczenia",
+        "author": "VetSpolszczenia",
+        "link": "https://vetspolszczenia.pl/projekt.html?id=life-is-strange-true-colors",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2026-12-25",
+        "dodano": "2026-12-25"
+      }
     ]
   },
   {

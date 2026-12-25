@@ -30640,5 +30640,23 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
+  },
+  {
+    "game": "Final Fantasy IV",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/final_fantasy_iv_3d_remake",
+    "genre": "RPG",
+    "dodano": "2026-12-25",
+    "img": "https://cdn.grypopolsku.pl/okladki/final-fantasy-iv-pc-d6b1ea7d.webp",
+    "opis": "Final Fantasy IV to gra jRPG wydana przez Square w 1991 roku. Cecil, mroczny rycerz i kapitan elitarnych Czerwonych Skrzydeł, postanawia walczyć z tyrańskim Baronem. Bohater wyrusza po kryształy przez ląd, pod ziemią, do Krainy Przywołań i na Księżyc. Gra jako pierwsza wprowadziła system walki Active Time Battle, w którym czas płynie także podczas starć.",
+    "steam": 1173800,
+    "upd": "2026-12-25",
+    "id": "final-fantasy-iv-pc",
+    "osobna": true
   }
 ]

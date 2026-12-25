@@ -29769,13 +29769,13 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.03",
+    "ver": "1.05",
     "author": "Na100procent",
-    "link": "https://megawrzuta.pl/bwbqiyih",
+    "link": "https://megawrzuta.pl/xs3ckjbc",
     "genre": "Sportowa / wyścigi",
     "dodano": "2026-12-18",
     "opis": "Wróć na nadmorskie trasy w The Need for Speed SE, zasiądź za kierownicą supersamochodów w Need for Speed II SE i zmierz się z policją w Need for Speed III – Hot Pursuit. W polskim wydaniu Na100procent wszystkie trzy gry uruchomisz z jednego startera, w którym dostosujesz rozdzielczość, grafikę i sterowanie.",
-    "upd": "2026-12-20",
+    "upd": "2026-12-25",
     "linki": [
       {
         "t": "Zgłoś problem",
@@ -29786,13 +29786,13 @@
         "u": "https://grypopolsku.pl/tworca/na100procent/"
       }
     ],
-    "instr": "## Profesjonalne spolszczenie do klasycznej trylogii Need for Speed\n\nWszystkie trzy gry mają wspólny starter. Wybierzesz w nim język, ustawisz rozdzielczość i dopasujesz sterowanie.\n\n- **The Need for Speed – Special Edition** (1996)\n- **Need for Speed II – Special Edition** (1997)\n- **Need for Speed III – Hot Pursuit** (1998)\n\n## Pobieranie\n\nPrzycisk **Pobierz** prowadzi do Megawrzuty. Archiwum **Need for Speed_Trylogia.rar** zawiera wszystkie trzy gry. Wystarczy pobrać je raz.\n\n## Pierwsze uruchomienie\n\n1. Rozpakuj całe archiwum RAR do nowego, pustego folderu o krótkiej ścieżce, np. **C:\\Gry\\NFS**. Jeśli masz starsze wydanie, zachowaj je osobno razem z zapisami gry.\n2. Uruchom **Starter.exe**. Plik ten znajdziesz obok folderu **Dane**.\n3. W prawym górnym rogu wybierz **Język / Language** i ustaw **Polski**. Menu języka otworzysz też klawiszem **L**.\n4. Kliknij okładkę wybranej gry. W **Ustawieniach** możesz zmienić rozdzielczość, grafikę i sterowanie. Zapisz zmiany i kliknij **Graj**.\n\n## Zapisy gry\n\nW pierwszej i trzeciej części każdy język ma osobne zapisy. Jeśli po zmianie języka nie widzisz swoich postępów, wybierz ponownie język używany przy zapisie. W drugiej części obie wersje językowe korzystają ze wspólnego profilu.\n\n## Autorzy\n\nPolskie wydanie i integracja trylogii — Na100procent. Oryginalne gry — Electronic Arts i zespoły wymienione w napisach końcowych. Pełną listę autorów i licencje znajdziesz w starterze w sekcji **Autorzy i podziękowania**.\n\n## Pomoc\n\nJeśli gra nie działa, wybierz **Zgłoś problem**. W Tawernie podaj, o którą część trylogii chodzi, numer wersji z prawego dolnego rogu startera i wersję systemu Windows. Opisz, co się stało, i dołącz treść ewentualnego komunikatu o błędzie.",
+    "instr": "Przygotowałem polskie wydanie trzech klasycznych gier ze wspólnym starterem:\n\n- **The Need for Speed – Special Edition**\n- **Need for Speed II – Special Edition**\n- **Need for Speed III – Hot Pursuit**\n\nW starterze wybierzesz język i grę oraz ustawisz rozdzielczość, grafikę i sterowanie. W paczce uwzględniłem poprawki grafiki oryginalnych samochodów i tras.\n\nDo NFS III dołączyłem cztery oficjalne samochody EA: **Ferrari 456M GT, Jaguar XKR, Lister Storm i Spectre R42**. Są już gotowe do gry, wraz z prezentacjami. Teksty kart samochodów są po polsku, a głos lektora pozostaje oryginalny.\n\n## Uruchomienie\n\n1. Kliknij **Pobierz** i rozpakuj całe archiwum **NFS_Trylogia_1.05.rar** do nowego folderu, np. **C:\\Gry\\NFS**.\n2. Uruchom **Starter.exe**.\n3. Wybierz język **Polski**, kliknij okładkę gry, sprawdź **Ustawienia** i kliknij **Graj**.\n\n## Zapisy gry\n\nZachowaj poprzedni folder razem z zapisami. W NFS I i NFS III wersje PL i EN mają osobne zapisy; w NFS II korzystają ze wspólnego profilu.\n\n## Autorzy\n\nPolskie wydanie i integracja — **Na100procent**. Wybrane poprawki grafiki samochodów NFS III — **G.L.97**. Oryginalne gry i dodatki — **Electronic Arts**. Pełne podziękowania i licencje znajdziesz w starterze.",
     "tworcy": [
       "Na100procent"
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-20"
+      "dzien": "2026-12-25"
     },
     "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1.webp",
     "zrzuty": [

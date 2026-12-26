@@ -20102,14 +20102,14 @@
     "author": "Na100procent",
     "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_2.06_PL.rar",
     "dodano": "2026-10-18",
-    "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-6a0008a4.webp",
+    "img": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1.webp?v=3cb19e54ca",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
     "aliasy": [
       "gta-1-definitive-retro-edition-gta-1-london-69-london-61"
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-25"
+      "dzien": "2026-12-26"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
     "upd": "2026-12-25",
@@ -20126,7 +20126,16 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "Przygotowałem wydanie PL 2.06 dla GTA 1, London 1969 i London 1961. Możesz wybrać polski lub angielski; domyślnie uruchamia się polski.\n\nWypakuj całą paczkę do osobnego folderu i uruchom GTA1.exe. W starterze wskaż grę i wybierz Graj. F1 otwiera README.txt, a przycisk Autorzy — podziękowania. Starter wymaga Windows i .NET Framework 4.8."
+    "instr": "Przygotowałem wydanie PL 2.06 dla GTA 1, London 1969 i London 1961. Możesz wybrać polski lub angielski; domyślnie uruchamia się polski.\n\nWypakuj całą paczkę do osobnego folderu i uruchom GTA1.exe. W starterze wskaż grę i wybierz Graj. F1 otwiera README.txt, a przycisk Autorzy — podziękowania. Starter wymaga Windows i .NET Framework 4.8.",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1.webp?v=d148686c",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1-miniatura.webp?v=d6b7c7ab"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "Re-Volt",
@@ -26292,12 +26301,12 @@
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
-    "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-047c5ad5.webp",
+    "img": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1.webp?v=b66ec05377",
     "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
     "upd": "2026-12-25",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-25"
+      "dzien": "2026-12-26"
     },
     "linki": [
       {
@@ -30661,7 +30670,16 @@
       "kto": "Na100procent",
       "dzien": "2026-12-25"
     },
-    "img": "https://cdn.grypopolsku.pl/okladki/need-for-speed-high-stakes-road-challenge-965025a8.webp"
+    "img": "https://cdn.grypopolsku.pl/okladki/need-for-speed-high-stakes-road-challenge-965025a8.webp",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-high-stakes-road-challenge/1.webp?v=0fcd3158",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-high-stakes-road-challenge/1-miniatura.webp?v=1bbf6df9"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "Sniper Elite 5",
@@ -30790,6 +30808,15 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-23"
-    }
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1.webp?v=098b6b9c",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1-miniatura.webp?v=1a61292a"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   }
 ]

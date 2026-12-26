@@ -6652,7 +6652,8 @@
         "upd": "2025-10-16",
         "dodano": "2025-10-16"
       }
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/soma"
   },
   {
     "game": "Spider-Man – Return of the Sinister Six",
@@ -10369,8 +10370,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.4",
-        "upd": "2026-11-03"
+        "ver": "1.7",
+        "upd": "2026-12-26"
       }
     ],
     "opis": "Kolejna odsłona wymagającej serii akcji Team Ninja w Japonii okresu Sengoku. Bohater może przełączać się między stylem samuraja i ninja.",
@@ -14419,8 +14420,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.6",
-        "upd": "2026-11-03"
+        "ver": "1.7",
+        "upd": "2026-12-26"
       }
     ],
     "steam": 3949550,
@@ -14677,8 +14678,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.1",
-        "upd": "2026-10-31",
+        "ver": "1.2",
+        "upd": "2026-12-26",
         "dodano": ""
       }
     ],
@@ -17672,7 +17673,8 @@
       "Vetix",
       "Lisa_"
     ],
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "lore": "https://lorespeak.pl/games/forspoken"
   },
   {
     "game": "GRIME",
@@ -17693,7 +17695,8 @@
       "Undertaker"
     ],
     "opis": "GRIME to przygodowa gra akcji w stylu metroidvanii z elementami soulslike, przygotowana przez Clover Bite. Gracz kieruje istotą z czarną dziurą zamiast głowy, która pochłania pokonanych wrogów, aby stać się silniejsza. Walczy żywą bronią, która zmienia kształt i funkcje. Świat gry jest surrealistyczny, mroczny i pełen tajemnic.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "lore": "https://lorespeak.pl/games/grime"
   },
   {
     "game": "GRIME II",
@@ -17717,7 +17720,8 @@
     },
     "tworcy": [
       "Vetix"
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/grime-ii"
   },
   {
     "game": "Hitman World of Assassination",
@@ -17906,7 +17910,8 @@
     "instrPaczka": 1,
     "tworcy": [
       "Vetix"
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/lightning-returns-final-fantasy-xiii"
   },
   {
     "game": "Lake",
@@ -20085,8 +20090,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.0",
-        "upd": "2026-12-13",
+        "ver": "1.1",
+        "upd": "2026-12-26",
         "dodano": "2026-12-13"
       }
     ]
@@ -30865,5 +30870,21 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Like a Dragon: Infinite Wealth",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/like_a_dragon_infinite_wealth",
+    "genre": "RPG",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/like-a-dragon-infinite-wealth-aba66327.webp",
+    "opis": "Like a Dragon: Infinite Wealth to gra RPG z 2024 roku, wydana przez SEGA i stworzona przez Ryu Ga Gotoku Studio. Jest to dziewiąta główna część serii Like a Dragon, w której Ichiban Kasuga i Kazuma Kiryu szukają matki Kasugi na Hawajach. To pierwsza gra serii, której akcja toczy się także poza Japonią, a gracz odwiedza zarówno Stany Zjednoczone, jak i Japonię.",
+    "steam": 2072450,
+    "upd": "2026-12-26"
   }
 ]

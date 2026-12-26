@@ -418,13 +418,22 @@ function can(c){var u=me();return !!u&&(c.user_id===u.id||myRole==="mod"||myRole
 var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"');
 var RZM=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
 function rzKiedy(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min";if(m<1440)return Math.floor(m/60)+" godz.";if(m<2880)return "wczoraj";return d.getDate()+" "+RZM[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
-var RZFM=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+var RZFM=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+// (26.12) okno do kopiowania („```”) – jak kodHtml() / kodOk() / kodKop() w tawerna.js; „Kopiuj” tylko pod wpisami ekipy strony i twórców (rolę wpisuje baza)
+var KODROLE={admin:1,mod:1,dev:1,opiekun:1};
+function kodHtml(l,ok){var t=l.join("\n").replace(/^\n+|\s+$/g,"");return t?'<div class="twkod"><code>'+esc(t)+'</code>'+(ok?'<button type="button" data-a="kodkop">Kopiuj</button>':'')+'</div>':""}
+function kodKop(b){var c=b.parentNode.querySelector("code"),t=c.textContent;
+  function ok(){b.textContent="Skopiowano ✓";b.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Kopiuj";b.classList.remove("ok")},1800)}
+  function nie(){var s=getSelection(),z=document.createRange();z.selectNodeContents(c);s.removeAllRanges();s.addRange(z);favToast("Tekst jest zaznaczony – teraz go skopiuj.")}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,nie);else nie()}
 function rzIn(h){return h.split(/(<[^>]+>)/).map(function(p,i){if(i%2)return p;return p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")}).join("")}
-function rzTx(t){t=String(t==null?"":t);if(!RZFM.test(t))return rzTx0(t);   // formatowanie jak w Tawernie (**b**, *i*, ## , - , 1. , [zwijane])
-  var out="",par=[],lst=null,zw=0;
+function rzTx(t,rola){t=String(t==null?"":t);if(!RZFM.test(t))return rzTx0(t);   // formatowanie jak w Tawernie (**b**, *i*, ## , - , 1. , [zwijane], ```)
+  var out="",par=[],lst=null,zw=0,kod=null,kop=!!KODROLE[rola];
   function fp(){if(par.length){out+='<p>'+par.map(function(x){return rzIn(rzTx0(x))}).join("<br>")+'</p>';par=[]}}
   function fl(){if(lst){out+='</'+lst+'>';lst=null}}
   t.replace(/\r/g,"").split("\n").forEach(function(l){var m;
+    if(/^\s*```\s*$/.test(l)){if(kod){out+=kodHtml(kod,kop);kod=null}else{fp();fl();kod=[]}return}
+    if(kod){kod.push(l);return}
     if((m=l.match(/^\s*\[zwijane:?\s*([^\]]*)\]\s*$/i))){fp();fl();out+='<details class="rzzw"><summary>'+rzIn(esc(m[1].trim()||"Więcej"))+'</summary>';zw++;return}
     if(/^\s*\[\/zwijane\]\s*$/i.test(l)){fp();fl();if(zw){zw--;out+='</details>'}return}
     if((m=l.match(/^\s*#{2,3}\s+(.+)$/))){fp();fl();out+='<h3>'+rzIn(rzTx0(m[1]))+'</h3>';return}
@@ -432,6 +441,7 @@ function rzTx(t){t=String(t==null?"":t);if(!RZFM.test(t))return rzTx0(t);   // f
     if((m=l.match(/^\s*(\d{1,2})[.)]\s+(.+)$/))){fp();if(lst!=="ol"){fl();out+='<ol'+(+m[1]>1?' start="'+(+m[1])+'"':'')+'>';lst="ol"}out+='<li>'+rzIn(rzTx0(m[2]))+'</li>';return}
     if(!l.trim()){fp();fl();return}
     fl();par.push(l)});
+  if(kod)out+=kodHtml(kod,kop);
   fp();fl();while(zw-->0)out+='</details>';
   return '<div class="rzf">'+out+'</div>'}
 function rzTx0(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){var c=u.replace(/[.,;:!?)\]]+$/,"");return '<a href="'+c+'" target="_blank" rel="nofollow ugc noopener">'+c+'</a>'+u.slice(c.length)})}
@@ -441,7 +451,7 @@ function rzBadge(x){var r=x.rola;if(r==="admin")return '<span class="modb">Admin
 function rzKto(x){return '<b>'+(x.user_id?'<a class="cnick" href="/#/profil/'+esc(x.user_id)+'" title="Zobacz profil">'+esc(x.author||"Gracz")+'</a>':esc(x.author||"Gracz"))+'</b>'+lvBadge(x.user_id)+rzBadge(x)}
 function rzSerce(k,x){var on=!!MS[k+x.id];return '<button type="button" data-a="serce" data-o="'+k+'" data-i="'+x.id+'" class="lkh'+(on?' liked':'')+'" aria-pressed="'+on+'" title="Lubię to">'+(on?SERCE_ON:SERCE)+'<span>'+(+x.serca||0)+'</span></button>'}
 function rzImg(w,wp){var z=(Array.isArray(w.zdjecia)?w.zdjecia:[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);return z.length?'<a class="rzimg n'+z.length+'" href="'+(wp?rzUrl(wp)+"#odp-"+w.id:rzUrl(w))+'">'+z.map(function(u){return '<img src="'+esc(u)+'" alt="Zrzut ekranu" loading="lazy">'}).join("")+'</a>':''}
-function odpHtml(o,w){return '<div class="cmt rep" id="odp-'+o.id+'">'+av(o.avatar_url,o.author)+'<div class="cmain"><div class="cmeta">'+rzKto(o)+' · '+esc(rzKiedy(o.created_at))+(w.rozwiazanie_id===o.id?' · <span class="rzok">✓ Rozwiązanie</span>':'')+'</div>'+(o.tresc?'<div class="cbody">'+rzTx(o.tresc)+'</div>':'')+rzImg(o,w)+
+function odpHtml(o,w){return '<div class="cmt rep" id="odp-'+o.id+'">'+av(o.avatar_url,o.author)+'<div class="cmain"><div class="cmeta">'+rzKto(o)+' · '+esc(rzKiedy(o.created_at))+(w.rozwiazanie_id===o.id?' · <span class="rzok">✓ Rozwiązanie</span>':'')+'</div>'+(o.tresc?'<div class="cbody">'+rzTx(o.tresc,o.rola)+'</div>':'')+rzImg(o,w)+
   '<div class="act">'+rzSerce("o",o)+'<button type="button" data-a="reply" data-i="'+w.id+'" data-p="'+o.id+'">Odpowiedz</button>'+(can(o)?'<button type="button" data-a="del" data-o="o" data-i="'+o.id+'">Usuń</button>':'')+'</div></div></div>'}
 function threadHtml(w,reps){
   var rp=RP[w.id],na=rp&&O.filter(function(o){return o.id===rp})[0];
@@ -450,7 +460,7 @@ function threadHtml(w,reps){
   return '<div class="thread" id="th'+w.id+'"'+(openT[w.id]?'':' hidden')+'>'+reps.map(function(o){return odpHtml(o,w)}).join("")+form+'</div>'}
 function wpisHtml(w,reps){var n=reps.length;
   return '<div class="cmt rzw'+(w.przypiety?' rzpin':'')+'" id="wpis-'+w.id+'">'+av(w.avatar_url,w.author)+'<div class="cmain"><div class="cmeta">'+rzKto(w)+' · '+esc(rzKiedy(w.created_at))+(w.przypiety?' · <span class="rzpn"><i class=ik-pin></i> Przypięte</span>':'')+'</div>'+
-    (w.bez_tytulu?'':'<a class="rzt" href="'+rzUrl(w)+'">'+esc(w.tytul)+'</a>')+(w.tresc?'<div class="cbody">'+rzTx(w.tresc)+'</div>':'')+rzImg(w)+(w.yt?'<a class="rzyt" href="https://www.youtube.com/watch?v='+esc(w.yt)+'" target="_blank" rel="noopener">▶ Film na YouTube</a>':'')+
+    (w.bez_tytulu?'':'<a class="rzt" href="'+rzUrl(w)+'">'+esc(w.tytul)+'</a>')+(w.tresc?'<div class="cbody">'+rzTx(w.tresc,w.rola)+'</div>':'')+rzImg(w)+(w.yt?'<a class="rzyt" href="https://www.youtube.com/watch?v='+esc(w.yt)+'" target="_blank" rel="noopener">▶ Film na YouTube</a>':'')+
     '<div class="act">'+rzSerce("w",w)+'<button type="button" data-a="thread" data-i="'+w.id+'">'+(n?'<i class=ik-chat></i> '+n+' '+rzOdpN(n)+' '+(openT[w.id]?'▴':'▾'):'Odpowiedz')+'</button>'+(w.rozwiazanie_id?'<span class="rzok">✓ Rozwiązane</span>':'')+
     '<a class="rztw" href="'+rzUrl(w)+'">🍺 W Tawernie</a>'+(can(w)?'<button type="button" data-a="del" data-o="w" data-i="'+w.id+'">Usuń</button>':'')+'</div></div></div>'+threadHtml(w,reps)}
 function renderList(){
@@ -562,6 +572,7 @@ function initPost(){
       if(t.id==="cgologin"){openLogin();return}
       if(t.id==="csend"){if(await send($("cbody").value,0,$("cfmsg"),t)){$("cbody").value="";$("cfmsg").textContent="";RZS="nowe";loadComments()}return}
       var a=t.getAttribute("data-a"),id=+t.getAttribute("data-i");
+      if(a==="kodkop"){kodKop(t);return}
       if(a==="sort"){RZS=t.getAttribute("data-s");renderList();return}
       if(a==="cemo"){var ck=t.getAttribute("data-k");cEmoOtworz(t,ck==="c"?"c":+ck);return}
       if(a==="cimgx"){var ik=t.getAttribute("data-k");ik=ik==="c"?"c":+ik;(CIMG[ik]||[]).splice(+t.getAttribute("data-n"),1);cRysuj(ik);return}

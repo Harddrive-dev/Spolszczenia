@@ -26101,9 +26101,9 @@
     "game": "Dwarf Fortress",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 50,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=dwarf-fortress",
     "genre": "Strategia",
@@ -26111,7 +26111,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/dwarf-fortress-f140d9dc.webp",
     "opis": "Dwarf Fortress to legendarna, niezwykle rozbudowana gra strategiczno-ekonomiczna i symulator zarządzania kolonią z elementami roguelike, rozwijana nieprzerwanie od 2002 roku (pierwsza wersja alfa ukazała się w 2006 roku) przez braci Tarna i Zacha Adamsów (studio Bay 12 Games).",
     "steam": 975370,
-    "upd": "2026-12-25",
+    "upd": "2026-12-26",
     "instrPaczka": 1,
     "zmiana": {
       "kto": "Harddrive",
@@ -26119,7 +26119,8 @@
     },
     "tworcy": [
       "Vetix"
-    ]
+    ],
+    "ukonczono": "2026-12-26"
   },
   {
     "game": "My Time at Portia",

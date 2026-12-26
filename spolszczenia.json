@@ -30755,6 +30755,22 @@
     "upd": "2026-12-26"
   },
   {
+    "game": "Thimbleweed Park",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "niszownik",
+    "link": "https://www.youtube.com/watch?v=BWCfVhG5r8Y",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/thimbleweed-park-8487811a.webp",
+    "opis": "Thimbleweed Park to przygodowa gra komputerowa z 2017 roku, stworzona przez Rona Gilberta, Gary'ego Winnicka i studio Terrible Toybox. Akcja toczy się w 1987 roku w zapadłym miasteczku, a gracz steruje pięcioma postaciami, które łączy śledztwo w sprawie morderstwa. Gra utrzymana jest w dwuwymiarowej grafice pixel art i wykorzystuje interfejs oparty na czasownikach i ekwipunku.",
+    "steam": 569860,
+    "upd": "2026-12-26"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30828,21 +30844,5 @@
     "zrzutyOd": [
       "Na100procent"
     ]
-  },
-  {
-    "game": "Thimbleweed Park",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "niszownik",
-    "link": "https://www.youtube.com/watch?v=BWCfVhG5r8Y",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/thimbleweed-park-8487811a.webp",
-    "opis": "Thimbleweed Park to przygodowa gra komputerowa z 2017 roku, stworzona przez Rona Gilberta, Gary'ego Winnicka i studio Terrible Toybox. Akcja toczy się w 1987 roku w zapadłym miasteczku, a gracz steruje pięcioma postaciami, które łączy śledztwo w sprawie morderstwa. Gra utrzymana jest w dwuwymiarowej grafice pixel art i wykorzystuje interfejs oparty na czasownikach i ekwipunku.",
-    "steam": 569860,
-    "upd": "2026-12-26"
   }
 ]

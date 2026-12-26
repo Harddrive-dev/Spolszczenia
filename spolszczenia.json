@@ -29624,7 +29624,16 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-18"
-    }
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/carmageddon-ii-carpocalypse-now/1.webp?v=2a778ffa",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/carmageddon-ii-carpocalypse-now/1-miniatura.webp?v=cbcaf758"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "Watchmen The End Is Nigh Part 1",

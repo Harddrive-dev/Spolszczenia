@@ -26307,7 +26307,16 @@
     ],
     "instr": "Przygotowałem wydanie PL 1.35 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest polski. Opcjonalne archiwalne polskie głosy komentatora włączysz w ustawieniach dźwięku.\n\nWypakuj całą paczkę do osobnego folderu, uruchom GTA2_DRE_Starter.exe i wybierz Graj. W starterze F1 otwiera README.txt, a F2 — podziękowania. Przed przeniesieniem postępów zachowaj kopię folderu player.",
     "zmiany": "Dodałem odległość do celu pod minimapą oraz kamerę podążającą za kierunkiem celowania pieszo.\nDodałem zapamiętywanie zaparkowanego auta oznaczonego klawiszem K przy zapisie gry.\nPoprawiłem stabilność przy zakończeniu zabójczego szału i działanie limitu ruchu ulicznego.\nUprościłem dokumentację i dostęp do niej w starterze: F1 otwiera instrukcję, a F2 podziękowania.",
-    "zmianyV": "1.35"
+    "zmianyV": "1.35",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1.webp?v=42d766f0",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1-miniatura.webp?v=97179232"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "Dino Crisis 2",
@@ -29792,13 +29801,17 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-25"
+      "dzien": "2026-12-26"
     },
-    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1.webp",
+    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2.webp?v=c6b493a542",
     "zrzuty": [
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1.webp?v=90157da7",
         "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/1-miniatura.webp?v=a9402a60"
+      },
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2.webp?v=f17315af",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2-miniatura.webp?v=43baabcb"
       }
     ],
     "zrzutyOd": [

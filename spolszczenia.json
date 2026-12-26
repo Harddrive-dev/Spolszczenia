@@ -4598,7 +4598,8 @@
         "upd": "2026-12-25",
         "dodano": "2026-12-25"
       }
-    ]
+    ],
+    "lore": "https://lorespeak.pl/games/life-is-strange-true-colors"
   },
   {
     "game": "Lifeless Moon",
@@ -30536,7 +30537,8 @@
     "img": "https://cdn.grypopolsku.pl/okladki/far-cry-new-dawn-7a06726b.webp",
     "opis": "Far Cry New Dawn to strzelanka pierwszoosobowa osadzona w postapokaliptycznym Hope County, 17 lat po światowej katastrofie nuklearnej. Gracz prowadzi ocalałych w walce z bandytami, którzy chcą przejąć ostatnie surowce, i rozbudowuje swoją bazę.",
     "steam": 939960,
-    "upd": "2026-12-24"
+    "upd": "2026-12-24",
+    "lore": "https://lorespeak.pl/games/far-cry-new-dawn"
   },
   {
     "game": "BioShock Infinite: Legacy Edition",
@@ -30760,5 +30762,21 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
+  },
+  {
+    "game": "Until Then",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/until_then",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/until-then-8a1dc13c.webp",
+    "opis": "Until Then to przygodowa gra z 2024 roku, stworzona przez studio Polychroma Games. Akcja toczy się w fikcyjnym mieście Liamson na Filipinach, a główny bohater, Mark Borja, zmaga się ze skutkami globalnej katastrofy zwanej „The Ruling”. Gra łączy formę powieści wizualnej z bocznym widokiem 2,5D i grafiką pixel art w trójwymiarowym otoczeniu.",
+    "steam": 1574820,
+    "upd": "2026-12-26"
   }
 ]

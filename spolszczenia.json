@@ -17730,11 +17730,11 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
+    "ver": "1.7.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=hitman-world-of-assassination",
     "dodano": "2026-08-16",
-    "upd": "2026-11-27",
+    "upd": "2026-12-26",
     "img": "https://cdn.grypopolsku.pl/okladki/hitman-world-of-assassination-f472d493.webp",
     "opis": "Agent 47 podróżuje po świecie i eliminuje cele w rozbudowanych, otwartych lokacjach. Zbiór trylogii, w której sam wybierasz przebranie, narzędzia i sposób wykonania zlecenia.",
     "steam": 1659040,
@@ -30797,6 +30797,22 @@
     ]
   },
   {
+    "game": "Like a Dragon: Infinite Wealth",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/like_a_dragon_infinite_wealth",
+    "genre": "RPG",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/like-a-dragon-infinite-wealth-aba66327.webp",
+    "opis": "Like a Dragon: Infinite Wealth to gra RPG z 2024 roku, wydana przez SEGA i stworzona przez Ryu Ga Gotoku Studio. Jest to dziewiąta główna część serii Like a Dragon, w której Ichiban Kasuga i Kazuma Kiryu szukają matki Kasugi na Hawajach. To pierwsza gra serii, której akcja toczy się także poza Japonią, a gracz odwiedza zarówno Stany Zjednoczone, jak i Japonię.",
+    "steam": 2072450,
+    "upd": "2026-12-26"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30870,21 +30886,5 @@
     "zrzutyOd": [
       "Na100procent"
     ]
-  },
-  {
-    "game": "Like a Dragon: Infinite Wealth",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/like_a_dragon_infinite_wealth",
-    "genre": "RPG",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/like-a-dragon-infinite-wealth-aba66327.webp",
-    "opis": "Like a Dragon: Infinite Wealth to gra RPG z 2024 roku, wydana przez SEGA i stworzona przez Ryu Ga Gotoku Studio. Jest to dziewiąta główna część serii Like a Dragon, w której Ichiban Kasuga i Kazuma Kiryu szukają matki Kasugi na Hawajach. To pierwsza gra serii, której akcja toczy się także poza Japonią, a gracz odwiedza zarówno Stany Zjednoczone, jak i Japonię.",
-    "steam": 2072450,
-    "upd": "2026-12-26"
   }
 ]

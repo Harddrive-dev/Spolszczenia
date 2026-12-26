@@ -30698,6 +30698,22 @@
     "upd": "2026-12-25"
   },
   {
+    "game": "Until Then",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/until_then",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/until-then-8a1dc13c.webp",
+    "opis": "Until Then to przygodowa gra z 2024 roku, stworzona przez studio Polychroma Games. Akcja toczy się w fikcyjnym mieście Liamson na Filipinach, a główny bohater, Mark Borja, zmaga się ze skutkami globalnej katastrofy zwanej „The Ruling”. Gra łączy formę powieści wizualnej z bocznym widokiem 2,5D i grafiką pixel art w trójwymiarowym otoczeniu.",
+    "steam": 1574820,
+    "upd": "2026-12-26"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30762,21 +30778,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-23"
     }
-  },
-  {
-    "game": "Until Then",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/until_then",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/until-then-8a1dc13c.webp",
-    "opis": "Until Then to przygodowa gra z 2024 roku, stworzona przez studio Polychroma Games. Akcja toczy się w fikcyjnym mieście Liamson na Filipinach, a główny bohater, Mark Borja, zmaga się ze skutkami globalnej katastrofy zwanej „The Ruling”. Gra łączy formę powieści wizualnej z bocznym widokiem 2,5D i grafiką pixel art w trójwymiarowym otoczeniu.",
-    "steam": 1574820,
-    "upd": "2026-12-26"
   }
 ]

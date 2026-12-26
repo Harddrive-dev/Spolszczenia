@@ -1416,7 +1416,10 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 /* (5.12) jeden czy dwa rzędy paska – jak przy ostatniej wizycie przy tej samej szerokości okna (pomiar w fit() jest dopiero po wczytaniu skryptów) */
 try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}catch(e){}/* (15.12) pasek zawsze w dwóch rzędach – jak w Tawernie (prośba właściciela) */
 (function(){try{var tok=false;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))tok=true;
-  var s=JSON.parse(localStorage.getItem("hdr.snap")||"null");if(!s||!!s.u!==tok)return;var g=function(x){return document.getElementById(x)};
+  var s=JSON.parse(localStorage.getItem("hdr.snap")||"null");
+  // (26.12) gość bez pamięci (pierwsza wizyta): od razu „Zaloguj się” + Steam – tak samo jak updateAuth() / steamUI(); wcześniej przyciski dochodziły po skryptach i pasek na telefonie rósł o 6 px
+  if(!s||!!s.u!==tok){if(tok)return;s={nm:"Zaloguj się",av:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>',sb:1,sl:"Twoje gry ze Steam"}}
+  var g=function(x){return document.getElementById(x)};
   g("uchip").style.display="";g("unm").textContent=s.nm||"";g("uav").innerHTML=s.av||"";
   [["ulv","lv"],["ubn","bn"],["steamn","sn"],["steamu","su"]].forEach(function(x){var e=g(x[0]);if(e){e.textContent=s[x[1]]||"";e.style.display=s[x[1]]?"":"none"}});
   if(s.hi&&g("hicons"))g("hicons").innerHTML=s.hi.replace(/class="hic on"/g,'class="hic"');   // (23.12) bez podświetlenia 🔔 ✉️ zapisanego przy otwartym okienku

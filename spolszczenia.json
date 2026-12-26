@@ -30771,6 +30771,27 @@
     "upd": "2026-12-26"
   },
   {
+    "game": "Peace, Death!",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=peace-death",
+    "genre": "Symulacja",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/peace-death-b24aa70c.webp",
+    "opis": "Peace, Death! to gra zręcznościowo-symulacyjna z pikselową grafiką, wydana w 2017 roku przez rosyjskie studio AZAMATIKA. Gracz wciela się w Żniwiarza, nowicjusza pracującego dla Śmierci, który sprawdza cechy zmarłych postaci i kieruje je do właściwego życia pozagrobowego.",
+    "steam": 588690,
+    "instrPaczka": 1,
+    "upd": "2026-12-26",
+    "tworcy": [
+      "Misstgun",
+      "Rogal"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30843,27 +30864,6 @@
     ],
     "zrzutyOd": [
       "Na100procent"
-    ]
-  },
-  {
-    "game": "Peace, Death!",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=peace-death",
-    "genre": "Symulacja",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/peace-death-b24aa70c.webp",
-    "opis": "Peace, Death! to gra zręcznościowo-symulacyjna z pikselową grafiką, wydana w 2017 roku przez rosyjskie studio AZAMATIKA. Gracz wciela się w Żniwiarza, nowicjusza pracującego dla Śmierci, który sprawdza cechy zmarłych postaci i kieruje je do właściwego życia pozagrobowego.",
-    "steam": 588690,
-    "instrPaczka": 1,
-    "upd": "2026-12-26",
-    "tworcy": [
-      "Misstgun",
-      "Rogal"
     ]
   }
 ]

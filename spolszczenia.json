@@ -25051,9 +25051,9 @@
     "game": "Deliver At All Costs",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 50,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=deliver-at-all-costs",
     "genre": "Akcja",
@@ -25061,12 +25061,13 @@
     "img": "https://cdn.grypopolsku.pl/okladki/deliver-at-all-costs-95300f05.webp",
     "opis": "Deliver At All Costs to izometryczna gra akcji / zręcznościowa gra samochodowa z otwartym światem, silnym naciskiem na destrukcję otoczenia oraz czarny humor i narrację.\n\nRozgrywka łączy klasyczne, zręcznościowe prowadzenie pojazdów (przypominające pierwsze odsłony Grand Theft Auto czy Crazy Taxi) z misjami kurierskimi opartymi na fizyce – gracz wciela się w kuriera z lat 50., który musi dostarczyć niezwykle nietypowe, niebezpieczne lub absurdalne ładunki, przebijając się dosłownie przez budynki.",
     "steam": 1880610,
-    "upd": "2026-12-25",
+    "upd": "2026-12-26",
     "tworcy": [
       "Vetix",
       "Rogal"
     ],
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "ukonczono": "2026-12-26"
   },
   {
     "game": "Adventure Time: Heroes of Ooo",

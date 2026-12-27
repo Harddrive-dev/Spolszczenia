@@ -17972,7 +17972,10 @@
     "steam": 2375550,
     "opis": "Like a Dragon Gaiden: The Man Who Erased His Name to gra akcji RGG Studio z serii Yakuza / Like a Dragon. Kazuma Kiryu, dawny legendarny yakuza, sfingował własną śmierć, aby chronić swoją rodzinę. Teraz tajemnicza postać próbuje zmusić go do wyjścia z ukrycia. Gra łączy widowiskowe walki wręcz z gadżetami szpiegowskimi i wieloma atrakcjami pobocznymi.",
     "instrPaczka": 1,
-    "ukonczono": "2026-12-27"
+    "ukonczono": "2026-12-27",
+    "tworcy": [
+      "Vetix"
+    ]
   },
   {
     "game": "Lost Ark",
@@ -30924,6 +30927,45 @@
     ],
     "zrzutyOd": [
       "Na100procent"
+    ]
+  },
+  {
+    "game": "Shantae: Risky's Revenge - Director's Cut",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Misstgun/VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=shantae-risky-s-revenge-director-s-cut",
+    "genre": "Platformówka",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/shantae-risky-s-revenge-director-s-cut-cf0ea28b.webp",
+    "opis": "Shantae: Risky's Revenge - Director's Cut to kolorowa przygodowa platformówka z elementami metroidvanii. Wcielamy się w Shantae, pół-dżina strzegącego krainy Sequin Land, której przeciwniczka, piratka Risky Boots, kradnie magiczną lampę, aby zdobyć potężną moc. Bohaterka przemierza pustynie, nawiedzone tereny, jaskinie i labirynty, walcząc magicznymi umiejętnościami i atakiem włosami, a tańce brzucha pozwalają jej przemieniać się w różne stworzenia.",
+    "instrPaczka": 1,
+    "upd": "2026-12-27",
+    "tworcy": [
+      "Misstgun"
+    ]
+  },
+  {
+    "game": "Stonemachia",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=stonemachia",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/stonemachia-210dd7b9.webp",
+    "opis": "Zefiro, pionek szachowy zdolny przemieniać się w inne figury, wyrusza w niebezpieczną, dantejską podróż przez Medhelan, krainę spustoszoną przez Plagę Aniołów. Gra jest mroczną przygodową grą akcji z elementami soulslike, inspirowaną włoską sztuką i folklorem. Celem bohatera jest powrót do Nieba, a gracz odkrywa tajemnicę figur szachowych.",
+    "steam": 2982610,
+    "instrPaczka": 1,
+    "upd": "2026-12-27",
+    "tworcy": [
+      "Undertaker"
     ]
   }
 ]

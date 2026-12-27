@@ -20102,10 +20102,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.06",
+    "ver": "2.09",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_2.06_PL.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-1-definitive-retro-edition-gta-1-london-69-london-61/GTA1_2.09_PL.rar",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1.webp?v=3cb19e54ca",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -20114,12 +20114,12 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-26"
+      "dzien": "2026-12-27"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-25",
-    "zmiany": "Poprawiłem uruchamianie gry przy braku ustawień pozostawionych przez starsze instalacje.\nDodałem opcjonalną trasę GPS do ukrytych telefonów z misjami w obu rozdziałach Vice City. Funkcja jest domyślnie wyłączona.\nUjednoliciłem wybór języka w starterze i uporządkowałem instrukcję, podziękowania oraz licencje w prostych plikach TXT.",
-    "zmianyV": "2.06",
+    "upd": "2026-12-27",
+    "zmiany": "W GTA 1 i obu dodatkach London dodałem ustawienie „Bardzo wysoka”. Na płaskim terenie widać teraz w poziomie około 25% więcej niż przy ustawieniu „Wysoka”. Rozszerzyłem też zakres oddalania kółkiem myszy. Wszystkie ustawienia kamery są w jednym miejscu.\n\nW zakładce Sterowanie → Pad można włączyć niezależne celowanie prawym drążkiem i kierowanie autem za pomocą krzyżaka. Poprawiłem nawigację po menu, działanie przycisków A i B oraz reakcję na pojedyncze naciśnięcie LB i RB. Okno gry można przesuwać i zmieniać jego rozmiar.",
+    "zmianyV": "2.09",
     "linki": [
       {
         "t": "💬 Pomoc i zgłaszanie błędów",
@@ -20131,7 +20131,7 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "Przygotowałem wydanie PL 2.06 dla GTA 1, London 1969 i London 1961. Możesz wybrać polski lub angielski; domyślnie uruchamia się polski.\n\nWypakuj całą paczkę do osobnego folderu i uruchom GTA1.exe. W starterze wskaż grę i wybierz Graj. F1 otwiera README.txt, a przycisk Autorzy — podziękowania. Starter wymaga Windows i .NET Framework 4.8.",
+    "instr": "Przygotowałem wydanie PL 2.09 dla GTA 1, London 1969 i London 1961. Domyślnie gra uruchamia się po polsku. W starterze możesz też wybrać język angielski.\n\nWypakuj całą paczkę do osobnego folderu i uruchom GTA1.exe. W starterze wskaż grę i wybierz Graj. F1 otwiera README.txt, a przycisk Autorzy — podziękowania. Starter wymaga Windows i .NET Framework 4.8.",
     "zrzuty": [
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1.webp?v=d148686c",
@@ -26301,18 +26301,18 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.35",
+    "ver": "1.36",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_1.35_PL.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/gta-2-definitive-retro-edition/GTA2_1.36_PL.rar",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1.webp?v=b66ec05377",
     "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
-    "upd": "2026-12-25",
+    "upd": "2026-12-27",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-26"
+      "dzien": "2026-12-27"
     },
     "linki": [
       {
@@ -26320,9 +26320,9 @@
         "u": "https://grypopolsku.pl/tawerna/58-gta-2-definitive-retro-edition-pl-instalacja-dubbing-i/"
       }
     ],
-    "instr": "Przygotowałem wydanie PL 1.35 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest polski. Opcjonalne archiwalne polskie głosy komentatora włączysz w ustawieniach dźwięku.\n\nWypakuj całą paczkę do osobnego folderu, uruchom GTA2_DRE_Starter.exe i wybierz Graj. W starterze F1 otwiera README.txt, a F2 — podziękowania. Przed przeniesieniem postępów zachowaj kopię folderu player.",
-    "zmiany": "Dodałem odległość do celu pod minimapą oraz kamerę podążającą za kierunkiem celowania pieszo.\nDodałem zapamiętywanie zaparkowanego auta oznaczonego klawiszem K przy zapisie gry.\nPoprawiłem stabilność przy zakończeniu zabójczego szału i działanie limitu ruchu ulicznego.\nUprościłem dokumentację i dostęp do niej w starterze: F1 otwiera instrukcję, a F2 podziękowania.",
-    "zmianyV": "1.35",
+    "instr": "Przygotowałem wydanie PL 1.36 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest polski. Opcjonalne archiwalne polskie głosy komentatora włączysz w ustawieniach dźwięku.\n\nWypakuj całą paczkę do osobnego folderu, uruchom GTA2_DRE_Starter.exe i wybierz Graj. Instrukcję i podziękowania znajdziesz w folderze „dokumentacja”. Aby otwierać je ze startera klawiszami F1 i F2, skopiuj README.txt i PODZIEKOWANIA.txt do folderu z GTA2_DRE_Starter.exe. Przed przeniesieniem postępów zachowaj kopię folderu player.",
+    "zmiany": "Dodałem szybkie wczytywanie. F5 zapisuje grę, a F9 wczytuje ostatni prawidłowy szybki zapis dla bieżącego profilu i miasta. Podczas pauzy F9 otwiera listę zapisów. F3 pokazuje nazwę dzielnicy.\n\nGra zapamiętuje teraz porę dnia oraz uzbrojenie i pozostałą amunicję samochodu oznaczonego klawiszem K. Po oznaczeniu auta zapisz grę. Zapisy z wersji 1.35 nadal działają.\n\nW misji „Army Base Alert!” dodałem sprawdzanie położenia czołgu przy wjeździe do garażu. Dzięki temu brama powinna się otworzyć również wtedy, gdy gra nie wykryje pierwszego kontaktu z pojazdem.",
+    "zmianyV": "1.36",
     "zrzuty": [
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1.webp?v=42d766f0",

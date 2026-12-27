@@ -29599,15 +29599,15 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0 (GOG, tylko menu)",
+    "ver": "1.01",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon_II_Menu_PL_1.0_GOG.rar",
+    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon2_spolszczenie.rar",
     "genre": "Sportowa / wyścigi",
     "dodano": "2026-12-17",
     "img": "https://cdn.grypopolsku.pl/zrzuty/carmageddon-ii-carpocalypse-now/1.webp?v=74533ceb8f",
     "opis": "W Carmageddon II linię mety możesz zignorować. W zwykłym wyścigu do zwycięstwa wystarczy ukończyć wszystkie okrążenia, rozbić samochody rywali albo rozjechać wszystkich pieszych na trasie. Za efektowne kraksy i akrobacje dostajesz dodatkowy czas i kredyty. Między wyścigami ulepszasz samochód i kupujesz wozy pokonanych przeciwników.",
     "steam": 282030,
-    "upd": "2026-12-17",
+    "upd": "2026-12-27",
     "linki": [
       {
         "t": "🔗 Moje spolszczenia",
@@ -29623,13 +29623,13 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "**Profesjonalne spolszczenie 1.0**\nWymagana jest wersja 2.1.0.28 gry Carmageddon II: Carpocalypse Now z GOG.\n\nW polskiej wersji menu dopasowałem długość podpisów do miejsca na ekranie i uzupełniłem czcionki o polskie znaki.\n\n**Instalacja**\n1. Zamknij grę, rozpakuj archiwum RAR i uruchom instalator. Kliknij „Dalej”.\n2. Wskaż **CARMA2_HW.EXE** w głównym folderze gry. W tym samym folderze powinien znajdować się plik DATA.TWT.\n3. Sprawdź ścieżkę i potwierdź instalację. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nInstalator wymaga 64-bitowego systemu Windows 10 (od wersji 1607) lub Windows 11 oraz możliwości zapisu w folderze gry.\n\n**Jak cofnąć instalację?**\nZachowaj w folderze gry plik **Na100_Menu_PL_1.0.bak**. Zamknij grę, ponownie uruchom instalator, wskaż ten sam plik CARMA2_HW.EXE i potwierdź przywrócenie.\n\n**Zgłaszanie błędów**\nW Tawernie wyszukaj Carmageddon II. Podaj „Na100procent 1.0 GOG”, nazwę ekranu i rozdzielczość. Jeśli napis jest ucięty, dołącz zrzut ekranu.\n\n**Opracowanie**\nNa100procent – redakcja menu, dopasowanie podpisów, polskie znaki w czcionkach i instalator.",
+    "instr": "**Carmageddon II po polsku – wersja 1.01**\n\nDo polskiego menu dodałem komunikaty wyświetlane podczas jazdy, nazwy i opisy 40 wyścigów i misji w kampanii oraz nazwy 11 tras sieciowych. Po polsku przeczytasz też opisy 53 kierowców i ich samochodów, opisy premii i napisy końcowe.\n\nPoprawiłem polskie litery i odstępy między napisami, zachowując charakterystyczne czcionki gry. W trybie sprzętowym przyciemniłem tło pod napisami, żeby łatwiej było odczytać komunikaty na jasnych odcinkach trasy.\n\n**Instalacja**\n\nPotrzebujesz gry z GOG w wersji **2.1.0.28** i 64-bitowego systemu Windows 10 lub 11.\n\n1. Zamknij grę i jej program startowy.\n2. Rozpakuj archiwum RAR i uruchom instalator spolszczenia.\n3. Wskaż główny folder gry, w którym znajdują się pliki **CARMA2_HW.EXE** i **DATA.TWT**.\n4. Kliknij **Zainstaluj / zaktualizuj**. Po zakończeniu instalacji uruchom grę ze zwykłego skrótu lub przez GOG Galaxy.\n\n**Aktualizacja i odinstalowanie**\n\nJeśli masz już polskie menu 1.0, zainstaluj wersję 1.01 w tym samym folderze gry. Nie musisz wcześniej usuwać menu.\n\nZachowaj folder **Carmageddon_II_PL_1.01_backup**. Jeśli instalacja się przerwie, uruchom instalator ponownie i wskaż ten sam folder gry.\n\nAby przywrócić stan sprzed instalacji 1.01, zamknij grę, uruchom instalator i wybierz **Odinstaluj spolszczenie**.\n\n**Zgłaszanie błędów**\n\nW Tawernie wybierz Carmageddon II. Podaj wersję spolszczenia, tryb gry (HW lub SW) oraz nazwę ekranu albo wyścigu. Jeśli napis jest ucięty, dołącz zrzut ekranu.\n\n**Opracowanie i instalator** – Na100procent.",
     "tworcy": [
       "Na100procent"
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-26"
+      "dzien": "2026-12-27"
     },
     "zrzuty": [
       {
@@ -29639,7 +29639,9 @@
     ],
     "zrzutyOd": [
       "Na100procent"
-    ]
+    ],
+    "zmiany": "Rozszerzyłem spolszczenie z menu na całą kampanię. Przetłumaczyłem nazwy i opisy 40 wyścigów i misji, nazwy 11 tras sieciowych, opisy 53 kierowców i ich samochodów, a także komunikaty podczas jazdy. Poprawiłem polskie znaki, czytelność czcionek i rozmieszczenie napisów. Nowy instalator pozwala przejść z wersji 1.0 do 1.01 bez ręcznego usuwania polskiego menu. Wymagana jest gra z GOG w wersji 2.1.0.28.",
+    "zmianyV": "1.01"
   },
   {
     "game": "Watchmen The End Is Nigh Part 1",

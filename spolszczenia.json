@@ -29818,7 +29818,7 @@
     "upd": "2026-12-18"
   },
   {
-    "game": "Need for Speed — Klasyczna trylogia",
+    "game": "Need for Speed 1 + 2 + 3",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
@@ -29845,8 +29845,8 @@
       "Na100procent"
     ],
     "zmiana": {
-      "kto": "Na100procent",
-      "dzien": "2026-12-26"
+      "kto": "Harddrive",
+      "dzien": "2026-12-27"
     },
     "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2.webp?v=c6b493a542",
     "zrzuty": [
@@ -29861,6 +29861,10 @@
     ],
     "zrzutyOd": [
       "Na100procent"
+    ],
+    "id": "need-for-speed-klasyczna-trylogia",
+    "aliasy": [
+      "need-for-speed-klasyczna-trylogia"
     ]
   },
   {
@@ -30909,6 +30913,22 @@
     ]
   },
   {
+    "game": "Prince of Persia The Lost Crown",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/prince-of-persia-the-lost-crown",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-the-lost-crown-f6e01031.webp",
+    "opis": "Prince of Persia: The Lost Crown to dwuwymiarowa gra akcji i przygodowa z gatunku Metroidvania, osadzona w mitologicznej Persji. Gracz steruje Sargonem, młodym członkiem klanu Nieśmiertelnych, który wyrusza na mityczną górę Qaf, by uratować porwanego księcia. Bohater potrafi manipulować czasem, a świat gry jest eksplorowany w poszukiwaniu skrótów, sekretnych pomieszczeń i ulepszeń.",
+    "steam": 2751000,
+    "upd": "2026-12-27"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30984,19 +31004,39 @@
     ]
   },
   {
-    "game": "Prince of Persia The Lost Crown",
+    "game": "Pathologic 3",
     "platform": "PC",
     "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/prince-of-persia-the-lost-crown",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1",
+    "author": "Vantoro Polish Localizations",
+    "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50470#p50470",
+    "genre": "RPG",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/pathologic-3-06cb7f16.webp",
+    "opis": "Pathologic 3 to psychologiczna gra z gatunku horroru, w której grasz lekarzem Danmaniłem Dankowskim, mającym 12 dni na uratowanie miasteczka przed tajemniczą epidemią. Gracz bada pacjentów, stawia diagnozy i podejmuje decyzje o kwarantannach, szczepieniach oraz rozporządzeniach, a czas można cofać, by naprawić błędy.",
+    "steam": 3199650,
+    "upd": "2026-12-26"
+  },
+  {
+    "game": "Trash Horror Collection",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=trash-horror-collection",
     "genre": "Przygodowa",
     "dodano": "2026-12-27",
-    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-the-lost-crown-f6e01031.webp",
-    "opis": "Prince of Persia: The Lost Crown to dwuwymiarowa gra akcji i przygodowa z gatunku Metroidvania, osadzona w mitologicznej Persji. Gracz steruje Sargonem, młodym członkiem klanu Nieśmiertelnych, który wyrusza na mityczną górę Qaf, by uratować porwanego księcia. Bohater potrafi manipulować czasem, a świat gry jest eksplorowany w poszukiwaniu skrótów, sekretnych pomieszczeń i ulepszeń.",
-    "steam": 2751000,
-    "upd": "2026-12-27"
+    "img": "https://cdn.grypopolsku.pl/okladki/trash-horror-collection-87649835.webp",
+    "opis": "Trash Horror Collection to zbiór dziesięciu krótkich gier grozy inspirowanych kultowymi horrorami z lat 80. i 90. XX wieku. Gry łączą straszne historie z absurdalnym, czarnym humorem, a gracz sam wybiera, w którą chce zagrać. W zestawie są też dwie gry bonusowe. Wydawcą jest studio 616 Games, a premiera odbyła się 16 czerwca 2022 roku.",
+    "steam": 2017370,
+    "instrPaczka": 1,
+    "upd": "2026-12-27",
+    "tworcy": [
+      "Misstgun"
+    ]
   }
 ]

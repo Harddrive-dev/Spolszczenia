@@ -30815,6 +30815,28 @@
     "upd": "2026-12-26"
   },
   {
+    "game": "Need for Speed: Porsche Unleashed",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.02",
+    "author": "Na100procent",
+    "link": "https://megawrzuta.pl/spit6vn7/",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-27",
+    "opis": "Na placu testowym w Weissach masz 26 sekund na pokonanie slalomu. Każdy przewrócony pachołek to sekunda kary. Tak wygląda jedna z pierwszych prób w trybie „Kierowca fabryczny”. W „Ewolucji” poznasz historię Porsche za kierownicą kolejnych modeli, od klasycznego 356 po 911 Turbo z 2000 roku. Wygrane możesz wydać na lepsze części albo odłożyć na zakup następnego auta.",
+    "upd": "2026-12-27",
+    "instr": "Pobierasz pełną grę ze spolszczeniem w wersji portable na Windows 10 i 11 (64-bit). Nie potrzebujesz osobnej kopii gry. Możesz grać offline, bez instalacji i pobierania dodatkowych plików. Karta graficzna musi obsługiwać DirectX 12 lub Vulkan.\n\nPolską wersję tekstową przygotowałem od podstaw. Przetłumaczyłem menu, pomoc, opisy samochodów, części i wyzwań oraz komunikaty wyświetlane podczas jazdy. Dodałem polskie napisy do wypowiedzi lektora i pięciu filmów w Kronice Porsche. Zachowałem oryginalne angielskie głosy.\n\nWydanie oparłem na silniku OpenUnleashed. Odświeżyłem wybrane tekstury tras, nadwozi i wnętrz samochodów. Dołączyłem też cztery modele z oficjalnych dodatków EA – 959, 928 GTS, 911 GT2 Race i 911 GT3 Cup.\n\nRozpakuj archiwum do nowego folderu i uruchom Starter.exe. Wybierz rozdzielczość i jakość grafiki. W polu „Skala HUD-u” ustaw rozmiar zegarów, mapy i pozostałych wskaźników lub zostaw opcję „Automatyczna”. Następnie kliknij „Graj”. W starterze klawisz F1 otwiera polską instrukcję.",
+    "tworcy": [
+      "Na100procent"
+    ],
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-27"
+    }
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -30888,19 +30910,5 @@
     "zrzutyOd": [
       "Na100procent"
     ]
-  },
-  {
-    "game": "Need for Speed: Porsche Unleashed",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.02",
-    "author": "Na100procent",
-    "link": "https://megawrzuta.pl/spit6vn7/",
-    "genre": "Sportowa / wyścigi",
-    "dodano": "2026-12-27",
-    "opis": "Na placu testowym w Weissach masz 26 sekund na pokonanie slalomu. Każdy przewrócony pachołek to sekunda kary. Tak wygląda jedna z pierwszych prób w trybie „Kierowca fabryczny”. W „Ewolucji” poznasz historię Porsche za kierownicą kolejnych modeli, od klasycznego 356 po 911 Turbo z 2000 roku. Wygrane możesz wydać na lepsze części albo odłożyć na zakup następnego auta.",
-    "upd": "2026-12-27"
   }
 ]

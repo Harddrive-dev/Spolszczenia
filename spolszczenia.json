@@ -31240,5 +31240,20 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Xenosaga I&II",
+    "platform": "Nintendo NDS",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "nylon.gamegirl",
+    "link": "https://www.mediafire.com/file/idnqcjdjh6bs0mg/Xenosaga_I_II_DS_PL_v1.2.zip/file",
+    "genre": "RPG",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/xenosaga-i-ii-f455a92d.webp",
+    "opis": "Xenosaga I & II (jap. ゼノサーガ エピソードI・II) to japońska gra fabularna (jRPG) stworzona przez studia Monolith Soft i Tom Create, a wydana przez Namco. Ukazała się 30 marca 2006 roku na konsolę Nintendo DS wyłącznie w Japonii.",
+    "upd": "2026-12-27"
   }
 ]

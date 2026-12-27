@@ -17961,17 +17961,18 @@
     "platform": "PC",
     "genre": "Akcja",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 50,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=like-a-dragon-gaiden-the-man-who-erased-his-name",
     "dodano": "2026-09-28",
-    "upd": "2026-12-25",
+    "upd": "2026-12-27",
     "img": "https://cdn.grypopolsku.pl/okladki/like-a-dragon-gaiden-the-man-who-erased-his-name-9fb84b65.webp",
     "steam": 2375550,
     "opis": "Like a Dragon Gaiden: The Man Who Erased His Name to gra akcji RGG Studio z serii Yakuza / Like a Dragon. Kazuma Kiryu, dawny legendarny yakuza, sfingował własną śmierć, aby chronić swoją rodzinę. Teraz tajemnicza postać próbuje zmusić go do wyjścia z ukrycia. Gra łączy widowiskowe walki wręcz z gadżetami szpiegowskimi i wieloma atrakcjami pobocznymi.",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "ukonczono": "2026-12-27"
   },
   {
     "game": "Lost Ark",

@@ -11928,7 +11928,21 @@
       "Heidi",
       "Woczok",
       "Mvciek"
-    ]
+    ],
+    "spolszczenia": [
+      {
+        "id": "life-is-strange-2--vetspolszczenia",
+        "author": "VetSpolszczenia",
+        "link": "https://vetspolszczenia.pl/projekt.html?id=life-is-strange-2",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-27",
+        "dodano": "2026-12-27"
+      }
+    ],
+    "lore": "https://lorespeak.pl/games/life-is-strange-2"
   },
   {
     "game": "Life is Strange: Double Exposure",
@@ -12214,7 +12228,8 @@
     "img": "https://cdn.grypopolsku.pl/okladki/assassin-s-creed-rogue-662d2ab9.webp",
     "genre": "Akcja",
     "opis": "Odsłona serii z czasów wojny siedmioletniej. Shay Cormac porzuca Bractwo Asasynów i staje po stronie templariuszy.",
-    "steam": 311560
+    "steam": 311560,
+    "lore": "https://lorespeak.pl/games/assassins-creed-rogue"
   },
   {
     "game": "Metro 2033 Redux / Last Light Redux",
@@ -30967,5 +30982,21 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Prince of Persia The Lost Crown",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/prince-of-persia-the-lost-crown",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-the-lost-crown-f6e01031.webp",
+    "opis": "Prince of Persia: The Lost Crown to dwuwymiarowa gra akcji i przygodowa z gatunku Metroidvania, osadzona w mitologicznej Persji. Gracz steruje Sargonem, młodym członkiem klanu Nieśmiertelnych, który wyrusza na mityczną górę Qaf, by uratować porwanego księcia. Bohater potrafi manipulować czasem, a świat gry jest eksplorowany w poszukiwaniu skrótów, sekretnych pomieszczeń i ulepszeń.",
+    "steam": 2751000,
+    "upd": "2026-12-27"
   }
 ]

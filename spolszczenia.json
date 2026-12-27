@@ -31110,6 +31110,21 @@
     ]
   },
   {
+    "game": "DEFILADE",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Kashello",
+    "link": "https://kashello.pl/",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/defilade-dcee0c83.webp",
+    "opis": "Defilade to współczesna strategiczna gra czasu rzeczywistego (RTS), stworzona przez niezależne studio RBGames (w dużej mierze będąca dziełem jednego dewelopera). Gra zadebiutowała we wczesnym dostępie (Early Access) na Steamie 15 grudnia 2026 roku i szybko zdobyła dużą popularność oraz bardzo pozytywne recenzje graczy.",
+    "steam": 5246700,
+    "upd": "2026-12-24"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -31183,20 +31198,5 @@
     "zrzutyOd": [
       "Na100procent"
     ]
-  },
-  {
-    "game": "DEFILADE",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "Kashello",
-    "link": "https://kashello.pl/",
-    "dodano": "2026-12-24",
-    "img": "https://cdn.grypopolsku.pl/okladki/defilade-dcee0c83.webp",
-    "opis": "Defilade to współczesna strategiczna gra czasu rzeczywistego (RTS), stworzona przez niezależne studio RBGames (w dużej mierze będąca dziełem jednego dewelopera). Gra zadebiutowała we wczesnym dostępie (Early Access) na Steamie 15 grudnia 2026 roku i szybko zdobyła dużą popularność oraz bardzo pozytywne recenzje graczy.",
-    "steam": 5246700,
-    "upd": "2026-12-24"
   }
 ]

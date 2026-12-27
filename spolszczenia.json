@@ -31150,6 +31150,23 @@
     "upd": "2026-12-24"
   },
   {
+    "game": "Ready Or Not",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Twórcy gry",
+    "link": "https://dregov77.github.io/#lektor-263a308f-8cf0-422f-bcee-d058eb31a274",
+    "gamereader": "https://dregov77.github.io/#lektor-263a308f-8cf0-422f-bcee-d058eb31a274",
+    "genre": "Akcja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/ready-or-not-72b5f12d.webp",
+    "opis": "Ready or Not to taktyczna strzelanka pierwszoosobowa, w której gracz dowodzi oddziałem policyjnym SWAT. Misje rozgrywają się w mieście Los Sueños, a zadaniem drużyny jest neutralizowanie przestępców i ratowanie zakładników. Każda decyzja w terenie wpływa na przebieg akcji i na życie członków zespołu.",
+    "steam": 1144200,
+    "upd": "2026-12-24"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -31223,22 +31240,5 @@
     "zrzutyOd": [
       "Na100procent"
     ]
-  },
-  {
-    "game": "Ready Or Not",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "Twórcy gry",
-    "link": "https://dregov77.github.io/#lektor-263a308f-8cf0-422f-bcee-d058eb31a274",
-    "gamereader": "https://dregov77.github.io/#lektor-263a308f-8cf0-422f-bcee-d058eb31a274",
-    "genre": "Akcja",
-    "dodano": "2026-12-24",
-    "img": "https://cdn.grypopolsku.pl/okladki/ready-or-not-72b5f12d.webp",
-    "opis": "Ready or Not to taktyczna strzelanka pierwszoosobowa, w której gracz dowodzi oddziałem policyjnym SWAT. Misje rozgrywają się w mieście Los Sueños, a zadaniem drużyny jest neutralizowanie przestępców i ratowanie zakładników. Każda decyzja w terenie wpływa na przebieg akcji i na życie członków zespołu.",
-    "steam": 1144200,
-    "upd": "2026-12-24"
   }
 ]

@@ -31041,6 +31041,22 @@
     "upd": "2026-12-27"
   },
   {
+    "game": "Nightingale",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7",
+    "author": "macmassa",
+    "link": "https://www.nexusmods.com/nightingale/mods/12",
+    "genre": "RPG",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/nightingale-1c4c5a13.webp",
+    "opis": "Nightingale to gra survivalowa z otwartym światem, osadzona w mrocznym fantasy o klimacie gaslamp w epoce wiktoriańskiej. Gracze przemierzają Fae Realms, pokonują wrogów, budują i wytwarzają przedmioty oraz rozbudowują własne posiadłości.",
+    "steam": 1928980,
+    "upd": "2026-12-26"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -31116,19 +31132,56 @@
     ]
   },
   {
-    "game": "Nightingale",
+    "game": "BioShock Remastered/Legacy Edition",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "gamereader": "https://www.gamereader.pl/biblioteka",
+    "genre": "Akcja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/bioshock-remastered-legacy-edition-e83937b5.webp",
+    "opis": "BioShock to kultowa pierwszoosobowa strzelanka (FPS) z elementami RPG i survival horroru, stworzona przez studio Irrational Games (pod wodzą Kena Levine’a) i wydana przez 2K Games w 2007 roku. Uznawana jest za jedną z najważniejszych i najlepiej napisanych gier w historii.",
+    "upd": "2026-12-24"
+  },
+  {
+    "game": "SWAT Commander",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.7",
-    "author": "macmassa",
-    "link": "https://www.nexusmods.com/nightingale/mods/12",
-    "genre": "RPG",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/nightingale-1c4c5a13.webp",
-    "opis": "Nightingale to gra survivalowa z otwartym światem, osadzona w mrocznym fantasy o klimacie gaslamp w epoce wiktoriańskiej. Gracze przemierzają Fae Realms, pokonują wrogów, budują i wytwarzają przedmioty oraz rozbudowują własne posiadłości.",
-    "steam": 1928980,
-    "upd": "2026-12-26"
+    "ver": "—",
+    "author": "Twórcy gry",
+    "link": "https://dregov77.github.io/#lektor-67b77108-4151-4a19-9e5e-ab458ce5cd75",
+    "gamereader": "https://dregov77.github.io/#lektor-67b77108-4151-4a19-9e5e-ab458ce5cd75",
+    "genre": "Akcja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/swat-commander-b8588c49.webp",
+    "opis": "SWAT Commander to gra akcji, w której gracz dowodzi jednostką SWAT podczas interwencji policyjnych wysokiego ryzyka. Misje toczą się w różnych miejscach, m.in. w biurowcu, fabryce i posiadłościach mieszkalnych, a pozycje podejrzanych, pogoda i pora dnia zmieniają się przy każdym rozpoczęciu operacji. Gracz może grać solo z oddziałem AI lub w trybie kooperacji online.",
+    "steam": 1619310,
+    "upd": "2026-12-24"
+  },
+  {
+    "game": "Lost and Found: This Bed We Made",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Neonrust",
+    "link": "https://www.nexusmods.com/lostandfoundthisbedwemade/mods/2",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/lost-and-found-this-bed-we-made-7f78d068.webp",
+    "opis": "This Bed We Made to narracyjna gra przygodowo-kryminalna z perspektywy trzeciej osoby, stworzona przez kanadyjskie studio Lowbirth Games (premiera w listopadzie 2023 roku). Tytuł wyróżnia się kameralną, wciągającą fabułą oraz klimatem retro inspirowanym klasycznym kinem noir i tajemnicami lat 50.",
+    "steam": 4333200,
+    "upd": "2026-12-24",
+    "linki": [
+      {
+        "t": "GitHub",
+        "u": "https://github.com/Neonrust1/Lost-Found-A-bed-we-made-story"
+      }
+    ]
   }
 ]

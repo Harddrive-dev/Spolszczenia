@@ -30834,7 +30834,17 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-27"
-    }
+    },
+    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1.webp?v=35f9be7dcd",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1.webp?v=9476a676",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1-miniatura.webp?v=27e96392"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "The Seven Deadly Sins: Origin",

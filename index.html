@@ -711,7 +711,7 @@ html{-webkit-tap-highlight-color:transparent}
 .vbox .vfoot .vfi{font-size:18px;flex:none}.vbox .vfoot .vft{flex:1;line-height:1.4}.vbox .vfoot b{color:var(--text);font-weight:600}
 .vbox .vfoot .vfl{flex:none;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}.vbox .vfoot .vfl:hover{text-decoration:underline}}
 #ocview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-#rankview{max-width:780px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+#rankview{max-width:1160px;margin:6px auto 40px;padding:0 16px}
 /* Pulpit admina (2.12) */
 #pulview,#nzview,#dstview{max-width:1240px;margin:6px auto 40px}
 #dstview .dsto{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}#dstview .dsto .btn.on{border-color:var(--accent);color:var(--accent)}
@@ -836,18 +836,62 @@ a.putp{transition:border-color .15s}a.putp:hover{border-color:var(--accent)}
 .putip{position:absolute;z-index:300;display:none;pointer-events:none;background:var(--text);color:var(--bg);font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 @media(max-width:1100px){.pukpi{grid-template-columns:repeat(3,minmax(0,1fr))}.purow3{grid-template-columns:1fr 1fr}.purow3>.pucard:nth-child(2){grid-column:1/3;grid-row:1}}
 @media(max-width:700px){.pukpi{grid-template-columns:repeat(2,minmax(0,1fr))}.puk b{font-size:24px}.pumb{display:none}.purow2{grid-template-columns:1fr}.punow{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}.puhm{padding:12px 0 0;overflow-x:auto}.puhg{min-width:560px}.purow3{grid-template-columns:1fr}.purow3>.pucard:nth-child(2){grid-column:auto;grid-row:auto}}
-@media(max-width:600px){#rankview{padding:14px 12px;border-radius:12px}}
-.rktabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.rktabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
-.rktabs button:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}.rktabs button.on{background:var(--accent);border-color:var(--accent);color:#1f1513}
-.rklist{display:flex;flex-direction:column;gap:6px}
-.rkrow{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--line);background:var(--bg);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
-.rkrow:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.rkrow.top{border-color:rgba(245,179,1,.45)}.rkrow.ja{background:rgba(245,179,1,.10);border-color:#f5b301}
-.rkm{width:38px;flex:none;text-align:center;font-weight:800;font-size:15px;color:var(--muted)}.rkrow.top .rkm{font-size:24px}
-.rkn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn b{font-size:15px}
-
-.rkp{flex:none;color:var(--muted);font-size:13px}.rkp b{color:var(--accent);font-size:17px}
-.rkgap{text-align:center;color:var(--muted);line-height:1}
+/* (27.12, makieta „1 + 2” wybrana przez właściciela) RANKING GRACZY: podium + liga tygodnia. rg* = nowy ranking, rk* = reakcje w czacie */
+#rankview{--rg1:#f5b301;--rg2:#aeb5c0;--rg3:#cd8c52;--rg1t:#7d5a00;--rg2t:#565d69;--rg3t:#8a4f1c}
+:root:is([data-theme="dark"],.hw,.jes,.swi) #rankview{--rg2:#c3c9d4;--rg1t:#f5b301;--rg2t:#c3c9d4;--rg3t:#d8945c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #rankview{--rg2:#c3c9d4;--rg1t:#f5b301;--rg2t:#c3c9d4;--rg3t:#d8945c}}
+html.wyg2 #rankview:not(#x){max-width:1160px}
+.rgh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 20px}
+.rgh h2{margin:0}html #rankview .rgh .msg.dsub{margin:4px 0 0}
+.rgt{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface)}
+.rgt button{border:1px solid transparent;border-radius:10px;min-height:44px;padding:0 18px;background:none;color:color-mix(in srgb,var(--text) 80%,var(--bg));font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;transition:border-color .15s,color .15s}
+.rgt button:hover,.rgt button:focus-visible{border-color:var(--accent);color:var(--text)}.rgt button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#1f1513)}
+.rgk{background:var(--surface);border-radius:26px;padding:24px 28px 0;overflow:hidden;margin:0 0 22px}
+.rgg{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:0 0 22px;min-height:66px}
+.rgg>svg{flex:none}.rggt{flex:1 1 220px;min-width:0}.rggt h3{margin:0;font-size:25px;line-height:1.2;letter-spacing:-.02em}.rggt p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.rgl{display:flex;align-items:center;gap:8px}.rgl>small{font-size:14px;font-weight:700;color:var(--rg1t);margin-right:4px}
+.rgl span{background:var(--bg);border-radius:12px;padding:7px 10px;min-width:62px;text-align:center}.rgl b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}.rgl span small{color:var(--muted);font-size:13px}
+.rgpod{display:flex;justify-content:center;align-items:flex-end;gap:18px}
+.rgp{flex:1 1 0;min-width:0;max-width:290px;display:flex;flex-direction:column;align-items:center;color:var(--text);text-decoration:none;--c:var(--rg1);--t:var(--rg1t)}
+.rgp.rgm2{--c:var(--rg2);--t:var(--rg2t)}.rgp.rgm3{--c:var(--rg3);--t:var(--rg3t)}
+.rgp.rgs1{order:2}.rgp.rgs2{order:1}.rgp.rgs3{order:3}
+.rgkr{display:block;color:var(--rg1);height:31px;margin:0 0 4px}
+.rga{position:relative;display:block;margin:9px 0 26px;transition:transform .18s}
+.rgp .wmav{width:108px;height:108px;font-size:44px;box-shadow:0 0 0 4px var(--surface),0 0 0 8px var(--c)}.rgp.rgs1 .wmav{width:132px;height:132px;font-size:54px}
+.rga>i{position:absolute;left:50%;bottom:-20px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--c);border:4px solid var(--surface);color:#1b1408;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;line-height:1}
+.rgnk{max-width:100%;font-size:20px;line-height:1.2;letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere;transition:color .15s}.rgp.rgs1 .rgnk{font-size:24px}.rgnk em{font-style:normal;font-weight:600;color:var(--rg1t)}
+.rgp .ulv{margin:7px 0 13px;font-size:12.5px;padding:2px 9px}
+.rgst{width:100%;height:92px;border-top:5px solid var(--c);border-radius:14px 14px 0 0;background:color-mix(in srgb,var(--c) 17%,var(--surface));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .15s}
+.rgp.rgm1 .rgst{height:172px}.rgp.rgm2 .rgst{height:124px}
+.rgst b{font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--t)}.rgp.rgm1 .rgst b{font-size:58px}.rgp.rgm2 .rgst b{font-size:44px}.rgst small{font-size:15px;color:color-mix(in srgb,var(--text) 85%,var(--bg))}
+a.rgp:is(:hover,:focus-visible){outline:none}a.rgp:is(:hover,:focus-visible) .rga{transform:translateY(-4px)}a.rgp:is(:hover,:focus-visible) .rgnk{color:var(--accent)}a.rgp:is(:hover,:focus-visible) .rgst{background:color-mix(in srgb,var(--c) 27%,var(--surface))}
+.rgp.rgpu .wmav{background:var(--bg)!important;color:var(--muted);box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--line)}.rgp.rgpu .rga>i{background:var(--line);color:var(--text)}.rgp.rgpu .rgnk{color:var(--muted);font-weight:600;font-size:17px}
+.rgu{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.rgls{display:flex;flex-direction:column;gap:9px;min-width:0}
+.rgr{display:flex;align-items:center;gap:14px;min-height:68px;box-sizing:border-box;padding:10px 18px 10px 12px;border:1px solid transparent;border-radius:16px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+a.rgr:is(:hover,:focus-visible){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18);outline:none}
+.rgr.ja{border-color:var(--rg1);background:color-mix(in srgb,var(--rg1) 16%,var(--surface))}
+.rgm{width:32px;flex:none;text-align:center;font-weight:800;font-size:16px;color:var(--muted)}.rgr .wmav{width:44px;height:44px;font-size:18px}
+.rgi{flex:1;min-width:0}.rgi>span{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px}.rgi b{font-size:17px;letter-spacing:-.01em;overflow-wrap:anywhere}.rgi small{display:block;margin-top:1px;font-size:14px;color:color-mix(in srgb,var(--text) 80%,var(--bg))}
+.rgw{flex:none;white-space:nowrap;color:var(--muted);font-size:14px}.rgw b{font-size:21px;color:var(--text)}
+.rggap{text-align:center;color:var(--muted);line-height:1}.rgn{margin:4px 4px 0;color:var(--muted);font-size:15px}
+.rgs{display:flex;flex-direction:column;gap:18px;min-width:0}
+.rgb{background:var(--surface);border:1px solid transparent;border-radius:20px;padding:20px 22px}.rgb h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}.rgb p{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--muted)}
+.rgb .btn{display:inline-block}.rgb.my{border-color:var(--rg1)}.rgmj{display:flex;align-items:center;gap:14px;margin:12px 0 14px}.rgmj .wmav{width:52px;height:52px;font-size:21px}.rgmj b{display:block;font-size:25px;line-height:1.15;letter-spacing:-.02em}.rgmj small{color:var(--muted);font-size:15px}
+.rgbar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.rgbar i{display:block;height:100%;border-radius:99px;background:var(--rg1)}
+.rgb .rgce{margin:12px 0 0;color:var(--text);font-weight:700}
+.rgz{display:flex;align-items:center;gap:12px;margin:0 -10px;padding:9px 10px;border-radius:12px;color:var(--text);text-decoration:none;transition:background .15s;position:relative}.rgz+.rgz::before{content:"";position:absolute;left:10px;right:10px;top:0;height:1px;background:var(--line)}a.rgz:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 13%,transparent);outline:none}
+.rgz span:not(.wmav){flex:1;min-width:0;font-size:15.5px}.rgz span b{display:block;font-size:16px;overflow-wrap:anywhere}.rgz span small{font-size:13.5px;color:var(--muted)}.rgz>b{white-space:nowrap;color:var(--rg1t);font-size:16px}
+@media(max-width:920px){.rgu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#rankview{padding:0 10px}html.wyg2 #rankview{padding-inline:0}.rgh{margin-bottom:16px}.rgt{width:100%}.rgt button{flex:1 1 auto;padding:0 8px;font-size:14.5px}
+ .rgk{padding:18px 10px 0;border-radius:22px}.rgg{margin-bottom:18px;padding:0 6px;gap:12px 14px}.rgg>svg{width:48px;height:55px}.rggt{flex-basis:180px}.rggt h3{font-size:22px}.rgl{width:100%}.rgl span{flex:1;min-width:0}
+ .rgpod{gap:8px}.rgp .wmav{width:84px;height:84px;font-size:34px}.rgp.rgs1 .wmav{width:104px;height:104px;font-size:42px}.rgnk{font-size:15.5px}.rgp.rgs1 .rgnk{font-size:18px}.rgp.rgdl .rgnk{font-size:14px}.rgp.rgs1.rgdl .rgnk{font-size:15.5px}.rgp.rgpu .rgnk{font-size:14px}
+ .rgst{height:80px}.rgp.rgm1 .rgst{height:138px}.rgp.rgm2 .rgst{height:104px}.rgst b{font-size:29px}.rgp.rgm1 .rgst b{font-size:42px}.rgp.rgm2 .rgst b{font-size:33px}.rgst small{font-size:14px}
+ .rgr{gap:11px;padding:10px 14px 10px 6px}.rgi b{font-size:16px}.rgw b{font-size:19px}}
+@media(max-width:360px){.rgp .wmav{width:70px;height:70px}.rgp.rgs1 .wmav{width:88px;height:88px}.rgst b{font-size:25px}.rgp.rgm1 .rgst b{font-size:35px}.rgp.rgm2 .rgst b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.rga,.rgr{transition:none}a.rgp:is(:hover,:focus-visible) .rga,a.rgr:is(:hover,:focus-visible){transform:none}}
+.rgvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rkp{flex:none}
 a.pfrk{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
 a.pfrk:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}a.pfrk b{display:block;font-size:24px;color:var(--accent)}a.pfrk small{color:var(--muted);font-size:12px}
 @media(max-width:600px){#ocview{padding:14px 12px;border-radius:12px}}
@@ -1132,7 +1176,6 @@ a.pfll{color:inherit;text-decoration:none;border-radius:8px;transition:backgroun
  .pftb a em{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .pftb a span{position:absolute;top:3px;left:calc(50% + 9px);margin:0;padding:0 5px;font-size:10px;line-height:15px}
  .wmgrid{min-height:0}.wmmsgs{max-height:60vh;min-height:160px}.wmhb .btn{white-space:nowrap;font-size:12.5px;padding:6px 10px}
- .rkrow{gap:8px;padding:8px 10px}.rkm{width:28px}
  .wmhead{padding:10px;gap:6px}.wmhb .wtx{display:none}.wmhb .btn{padding:6px 8px;font-size:15px}.wmhn{font-size:15px;gap:3px 5px}.wmhn .pfr{font-size:10.5px;padding:2px 6px}.wmhn .ulv{font-size:10px;padding:1px 6px}.wmhead .wmav.du{width:36px;height:36px}
  /* (25.12) góra rozmowy na telefonie: nick i przyciski w jednym rzędzie, pod nimi poziom i odznaka (DEV, Opiekun…) – przyciski wchodziły na odznakę */
  .wmhead{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:0 6px}.wmhead .wmback,.wmhead .wmav.du{grid-row:1/3}.wmhn{display:contents}
@@ -1455,6 +1498,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
   if(hs==="#/glosowanie"){var pn=new Date();pn.setHours(0,0,0,0);pn.setDate(pn.getDate()-((pn.getDay()+6)%7));if(x.t<pn.getTime())return}/* (15.12) głosowanie: tylko migawka z tego tygodnia */
+  if(hs==="#/ranking"){var rm=/data-rgo="(\w+)"/.exec(x.h),rd=new Date();if(!rm)return;rd.setHours(0,0,0,0);if(rm[1]==="tydzien")rd.setDate(rd.getDate()-((rd.getDay()+6)%7));else if(rm[1]==="miesiac")rd.setDate(1);else rd=0;if(x.t<+rd)return}/* (27.12) ranking: migawka z bieżącego tygodnia / miesiąca */
   var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();
   if(d&&d.set)Object.defineProperty(v,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}});
   document.documentElement.classList.add("inview");v.style.display="";v.innerHTML=x.h;v.__vs=1;setTimeout(function(){v.__vs=0},4000);
@@ -2227,7 +2271,7 @@ function logPonow(){var q=LOGK;if(!q||!authReady)return;LOGK=null;if(!me()){open
   var n=0,iv=setInterval(function(){if(!FAV.ok&&n++<40)return;clearInterval(iv);var el=q.el.isConnected?q.el:q.s?document.querySelector(q.s):null;if(el)el.click()},100)}   // czekamy na ulubione, żeby serduszko wiedziało, co przełączyć
 // Gdy sesja już się odtworzy, rysujemy widok jeszcze raz (dla niezalogowanych nie robi tego loadRole).
 function refreshView(){if(!CM)return;
-  if(onAdd)renderAdd();else if(onSubs)renderSubs();else if(onMods)renderMods();else if(onNews)renderNews();else if(onSteam)renderSteam();else if(onFav)renderFav();else if(onKonto)renderKonto()}
+  if(onAdd)renderAdd();else if(onSubs)renderSubs();else if(onMods)renderMods();else if(onNews)renderNews();else if(onSteam)renderSteam();else if(onFav)renderFav();else if(onKonto)renderKonto();else if(onRank)renderRank()}
 function isMod(){return roleLoaded&&(myRole==="mod"||myRole==="admin")}
 // DEV – twórca spolszczeń: zielona odznaka + poprawianie tylko gier swojej grupy (grupy z funkcji my_groups)
 function isDev(){return roleLoaded&&myRole==="dev"}
@@ -2480,7 +2524,7 @@ if(CM){
     if(wasId&&s&&s.user&&s.user.id===wasId&&ev!=="PASSWORD_RECOVERY"&&ev!=="USER_UPDATED"){setTimeout(updateAuth,0);return}
     if(ev==="SIGNED_IN"&&s&&s.user){var bk=backUrl();if(bk){try{sessionStorage.removeItem("wroc")}catch(e){}location.replace(bk);return}}setTimeout(function(){updateAuth();loadRole();
     if(ev==="PASSWORD_RECOVERY"){showNewPass();return}
-    if(!recov&&!wasIn&&$("cm").className.indexOf("open")>-1&&s&&!$("nickbox"))closeModal();glosSesja();if(steamBooted&&wasIn!==!!(s&&s.user))steamLoad()},0)});
+    if(!recov&&!wasIn&&$("cm").className.indexOf("open")>-1&&s&&!$("nickbox"))closeModal();glosSesja();if(steamBooted&&wasIn!==!!(s&&s.user))steamLoad();if(onRank&&wasId!==(s&&s.user?s.user.id:null))rankLoad()},0)});
 }
 // Logowanie z podstron Aktualności: /?zaloguj=1&wroc=/aktualnosci/adres/ -> po zalogowaniu wracamy na tę stronę
 function backUrl(){var v=null;try{v=JSON.parse(sessionStorage.getItem("wroc")||"null")}catch(e){}
@@ -3219,6 +3263,7 @@ function cdTick(){var v=$("cdv")||{};var r=weekLeft(),d=Math.floor(r/86400),h=Ma
   v.textContent=d>0?d+" d "+h+" h":h>0?h+" h "+t2(m)+" min":m+" min "+t2(sc)+" s"; // (20.12) krótko – niski kafelek na głównej
   var lc=$("lcd");if(lc)lc.classList.toggle("urgent",r<3600);
   var vc=$("vgcd");if(vc){var cc=vgCd(),bs=vc.querySelectorAll("b");cc.forEach(function(x,i){if(bs[i]&&bs[i].textContent!==String(x))bs[i].textContent=x})}
+  if(onRank)rgTik();
   if(r<=1&&!cdTick.w){cdTick.w=1;setTimeout(function(){cdTick.w=0;loadLeader()},3000)}}
 setInterval(cdTick,1000);
 var vState={rows:[],mine:null},VCONF=null,VLOGIN=null;
@@ -4414,26 +4459,68 @@ function pfAkcje(d){if(!CM)return "";var ja=jaId(),ws=PRF.ws,obs=d.rola&&d.rola!
   h+='</div>';if(me()&&ws&&!ws.moge){var inf={poziom:"Wiadomości możesz wysyłać od 2 poziomu konta albo do znajomych.",limit:"Wysłałeś dziś już 50 wiadomości – wróć jutro.",blokada:"Ta osoba nie przyjmuje od Ciebie wiadomości.",zablokowany:"Zablokowałeś tę osobę."}[ws.powod];if(inf)h+='<p class="msg pfai">'+esc(inf)+'</p>'}
   if(PRF.znErr)h+='<p class="msg err pfai">'+esc(PRF.znErr)+'</p>';else if(PRF.zn&&PRF.zn.stan==="odrzucone"&&PRF.zn.ponownie)h+='<p class="msg pfai">Ta osoba odrzuciła zaproszenie. Ponownie możesz ją zaprosić od '+esc(pfDzien(PRF.zn.ponownie))+'.</p>';
   return h}
-// ====== RANKING GRACZY (#/ranking) – funkcja „ranking”: najlepsi + Twoje miejsce; zakładki: ogółem / ten miesiąc / ten tydzień ======
-var RK={okres:"all",rows:null,err:false,t:0};
-function renderRank(){var v=$("rankview");if(!v)return;var tabs=[["all","Ogółem"],["miesiac","Ten miesiąc"],["tydzien","Ten tydzień"]];
-  var h=VBACK+'<h2><i class=ik-cup></i> Ranking graczy</h2><p class="msg dsub">Punkty za głosy na grę tygodnia (+5), oceny spolszczeń (+2), ▲ podbicia Twoich wpisów (+3) i ❤️ (+1).</p><div class="rktabs">'+
-    tabs.map(function(t){return '<button type="button" data-rk="'+t[0]+'" class="'+(RK.okres===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")+'</div>';
-  if(!CM)h+='<p class="msg">Ranking jest chwilowo niedostępny.</p>';
-  else if(RK.err)h+='<p class="msg err">Nie udało się wczytać rankingu. Spróbuj odświeżyć stronę.</p>';
-  else if(!RK.rows)h+='<p class="msg"><span class="spn"></span>Wczytywanie rankingu…</p>';
-  else if(!RK.rows.length)h+='<p class="msg">'+(RK.okres==="all"?"Nikt jeszcze nie zdobył punktów.":RK.okres==="miesiac"?"W tym miesiącu nikt jeszcze nie zdobył punktów.":"W tym tygodniu nikt jeszcze nie zdobył punktów.")+' Zagłosuj na grę tygodnia albo oceń spolszczenie i bądź pierwszy!</p>';
-  else{var out="";RK.rows.forEach(function(r,i){if(r.ja&&i>=50)out+='<div class="rkgap">⋯</div>';
-      var md=r.miejsce<=3?vMed(r.miejsce-1):"#"+r.miejsce;
-      out+='<a class="rkrow'+(r.ja?' ja':'')+(r.miejsce<=3?' top':'')+'" href="#/profil/'+esc(r.user_id)+'"><span class="rkm">'+md+'</span>'+wmAv(r.avatar,r.nick)+'<span class="rkn"><b>'+esc(r.nick||"Gracz")+'</b> <span class="ulv">Lv '+(+r.poziom||1)+'</span>'+'</span><span class="rkp"><b>'+(+r.punkty||0)+'</b> pkt</span></a>'});
-    h+='<div class="rklist">'+out+'</div>';if(!me()&&!authWait())h+='<p class="msg" style="margin-top:12px">Zaloguj się, żeby zbierać punkty i zobaczyć swoje miejsce.</p>'}
-  v.innerHTML=h}
-// (5.12) ranking od razu z pamięci („rk.c”, osobno dla każdego okresu) – bez „Wczytywanie rankingu…”; baza w tle, przerysowanie tylko przy zmianie
-function rkC(o,v){try{var c=JSON.parse(localStorage.getItem("rk.c")||"null")||{};if(v===undefined)return c[o]||null;c[o]=v;localStorage.setItem("rk.c",JSON.stringify(c))}catch(e){}return null}
-async function rankLoad(){var t=++RK.t;RK.rows=rkC(RK.okres);RK.err=false;renderRank();if(!CM)return;var przed=JSON.stringify(RK.rows);
-  try{var r=await sb.rpc("ranking",{p_okres:RK.okres,p_ile:50});if(t!==RK.t)return;if(r.error)throw r.error;RK.rows=r.data||[];rkC(RK.okres,RK.rows)}catch(e){if(t!==RK.t)return;if(!RK.rows)RK.err=true}if(JSON.stringify(RK.rows)!==przed||RK.err)renderRank()}
+// ====== RANKING GRACZY (#/ranking) – podium + liga tygodnia (27.12, makieta „1 + 2”); funkcja „ranking” (najlepsi + Twoje miejsce) i „ranking_tygodnie” (zwycięzcy poprzednich tygodni) ======
+// RK.okres: przy odświeżeniu zostaje zakładka z migawki, przy zwykłym wejściu – „Ten tydzień”; RK.klucz = początek okresu (po zmianie tygodnia / miesiąca pytamy bazę od nowa)
+var RK={okres:function(){var m=$("rankview")&&$("rankview").querySelector("[data-rgo]");return m?m.getAttribute("data-rgo"):"tydzien"}(),rows:null,pop:null,err:false,klucz:"",t:0};
+var RG_KOR='<svg class="rgkr" width="42" height="31" viewBox="0 0 42 31" aria-hidden="true"><path fill="currentColor" d="M2 5.500 11.500 12 21 0l9.500 12L40 5.500 36.400 23H5.600zM5.800 25.500h30.400V28a3 3 0 0 1-3 3H8.800a3 3 0 0 1-3-3z"/></svg>';
+var RG_TAR='<svg width="58" height="66" viewBox="0 0 58 66" aria-hidden="true"><path d="M29 2.500 54.500 10v24c0 14-10 23.500-25.500 29.500C13.500 57.500 3.500 48 3.500 34V10z" fill="var(--rg1)" fill-opacity=".16" stroke="var(--rg1)" stroke-width="3.500" stroke-linejoin="round"/><path fill="var(--rg1)" d="M15.500 24 22 28.500 29 20l7 8.500 6.500-4.500-2.500 13H18zM18 39.500h22v3.500H18z"/></svg>';
+function rgDzis(){var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Warsaw",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).forEach(function(x){o[x.type]=+x.value});return new Date(Date.UTC(o.year,o.month-1,o.day))}
+function rgIso(d){return d.toISOString().slice(0,10)}
+function rgKlucz(o){if(o==="all")return "all";var d=rgDzis();if(o==="miesiac")d.setUTCDate(1);else d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return rgIso(d)}
+function rgLeft(o){var w=Math.max(0,weekLeft());if(o==="tydzien")return w;var d=rgDzis(),ost=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();return w%86400+(ost-d.getUTCDate())*86400}
+function rgZeg(o){var r=rgLeft(o),d=Math.floor(r/86400);return [[d,d===1?"dzień":"dni"],[Math.floor(r%86400/3600),"godz."],[Math.floor(r%3600/60),"min"]]}
+function rgZakres(a,b){a=new Date(a+"T00:00:00Z");b=new Date(b+"T00:00:00Z");var ta=a.getUTCDate(),tb=b.getUTCDate()+" "+MONTHS[b.getUTCMonth()];return a.getUTCMonth()===b.getUTCMonth()?ta+"–"+tb:ta+" "+MONTHS[a.getUTCMonth()]+" – "+tb}
+function rgOdm(n,a,b,c){return n===1?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c}
+function rgPkt(n){return rgOdm(n,"punkt","punkty","punktów")}
+// zegar „Do końca” co sekundę (z cdTick) – zmienia tylko liczby, bez rysowania strony; po końcu tygodnia / miesiąca ranking wczytuje się od nowa
+function rgTik(){var v=$("rankview");if(v)rgTikCz(v);if(RK.klucz&&rgKlucz(RK.okres)!==RK.klucz)rankLoad()}
+function rgWpis(r){return "#/profil/"+esc(r.user_id)}
+// zdjęcie z Google na podium bierzemy w większym rozmiarze (domyślnie ma tylko 96 px)
+function rgPod(r,i){var c=r?Math.min(3,+r.miejsce||i+1):i+1,p=r?+r.punkty||0:0,n=r?r.nick||"Gracz":"";
+  return (r?'<a href="'+rgWpis(r)+'"':'<span')+' class="rgp rgs'+(i+1)+' rgm'+c+(r?'':' rgpu')+(n.length>9?' rgdl':'')+'">'+(c===1?RG_KOR:'')+'<span class="rga">'+(r?wmAv(String(r.avatar||"").replace(/=s\d+-c$/,"=s256-c"),n):'<span class="wmav">?</span>')+'<i>'+c+'</i></span><b class="rgnk">'+(r?esc(n)+(r.ja?' <em>(Ty)</em>':''):RK.rows?'Wolne miejsce':'&nbsp;')+'</b><span class="ulv"'+(r?'':' style="visibility:hidden"')+'>Lv '+(r?+r.poziom||1:1)+'</span><span class="rgst">'+(r?'<b>'+p+'</b><small>'+rgPkt(p)+'</small>':'')+'</span>'+(r?'</a>':'</span>')}
+// Twój cel: podium, wyprzedzenie następnej osoby albo (Ogółem) następny poziom
+function rgCel(m){var R=RK.rows||[],p=+m.punkty||0;if(RK.okres==="all"){var l=lvInfo(p);return {t:"Jeszcze "+(l["do"]-p)+" pkt do poziomu "+(l.lv+1),w:(p-l.od)*100/Math.max(1,l["do"]-l.od)}}
+  if(m.miejsce>3&&R[2]){var c=(+R[2].punkty||0)+1;return {t:"Jeszcze "+(c-p)+" pkt do podium",w:p*100/c}}
+  var wy=null,ni=null;R.forEach(function(x){if(x===m)return;if(+x.punkty>p)wy=x;else if(!ni)ni=x});
+  if(wy)return {t:"Jeszcze "+(+wy.punkty+1-p)+" pkt i wyprzedzasz gracza "+(wy.nick||"Gracz"),w:p*100/(+wy.punkty+1)};
+  return {t:!ni?"Prowadzisz":+ni.punkty===p?"Remis z graczem "+(ni.nick||"Gracz"):"Prowadzisz. Przewaga: "+(p-ni.punkty)+" pkt",w:100}}
+function rgMoje(){var R=RK.rows,m=(R||[]).filter(function(r){return r.ja})[0],k={tydzien:"w tym tygodniu",miesiac:"w tym miesiącu",all:"razem"}[RK.okres],h='<section class="rgb my" data-rgs="my"><h3>Twoje miejsce</h3>';
+  if(!me()&&!authWait())return h+'<p>Zaloguj się, żeby zbierać punkty i zobaczyć swoje miejsce.</p><button class="btn on" type="button" id="gologin">Zaloguj się</button></section>';
+  if(m){var c=rgCel(m);return h+'<div class="rgmj">'+wmAv(m.avatar,m.nick)+'<div><b>'+m.miejsce+'. miejsce</b><small>'+(+m.punkty||0)+' pkt '+k+'</small></div></div><span class="rgbar"><i style="width:'+Math.max(2,Math.min(100,Math.round(c.w)))+'%"></i></span><p class="rgce">'+esc(c.t)+'</p></section>'}
+  if(!R)return h+'<div class="rgmj"><span class="wmav skb"></span><div><b><span class="skb">0. miejsce</span></b><small><span class="skb">0 pkt</span></small></div></div><span class="rgbar"></span><p class="rgce"><span class="skb">Jeszcze 0 pkt</span></p></section>';
+  return h+'<p>'+(RK.okres==="all"?'Nie masz jeszcze punktów.':'Nie masz jeszcze punktów '+k+'.')+' Najszybciej zdobędziesz je, głosując na grę tygodnia.</p><a class="btn on" href="#/glosowanie">Zagłosuj, +5 pkt</a></section>'}
+function rgPop(){if(RK.okres!=="tydzien"||!RK.pop||!RK.pop.length)return '';return '<section class="rgb" data-rgs="pop"><h3>Poprzednie tygodnie</h3>'+RK.pop.map(function(r){return '<a class="rgz" href="'+rgWpis(r)+'">'+wmAv(r.avatar,r.nick)+'<span><b>'+esc(r.nick||"Gracz")+'</b><small>'+rgZakres(r.od,r["do"])+'</small></span><b>'+(+r.punkty||0)+' pkt</b></a>'}).join("")+'</section>'}
+var RG_JAK=[["Przyjęte zgłoszenie",10,"#/dodaj"],["Rozwiązanie problemu w Tawernie",10,"/tawerna/"],["Głos na grę tygodnia",5,"#/glosowanie"],["Podbicie Twojego wpisu",3,"/tawerna/"],["Ocena spolszczenia",2,"#/oceny"],["Serduszko od gracza",1,"/tawerna/"]];
+function rgHtml(){var R=RK.rows,o=RK.okres,d=rgDzis(),T={tydzien:"Liga tygodnia",miesiac:"Liga miesiąca",all:"Wszech czasów"}[o],od=rgKlucz(o),op;
+  if(o==="tydzien"){var kon=new Date(od+"T00:00:00Z");kon.setUTCDate(kon.getUTCDate()+6);op=rgZakres(od,rgIso(kon))+". W poniedziałek wszyscy zaczynają od zera."}
+  else if(o==="miesiac")op=NWMC[d.getUTCMonth()].replace(/^./,function(x){return x.toUpperCase()})+" "+d.getUTCFullYear()+". 1 "+MONTHS[(d.getUTCMonth()+1)%12]+" wszyscy zaczynają od zera.";
+  else op="Wszystkie punkty zebrane od początku.";
+  var h='<div class="rgh" data-rgo="'+o+'"><div><h2>Ranking graczy</h2><p class="msg dsub">Najaktywniejsi na GryPoPolsku.pl</p></div><div class="rgt" role="group" aria-label="Okres rankingu">'+
+    [["tydzien","Ten tydzień"],["miesiac","Ten miesiąc"],["all","Ogółem"]].map(function(t){return '<button type="button" data-rk="'+t[0]+'" aria-pressed="'+(o===t[0])+'" class="'+(o===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")+'</div></div>';
+  if(!CM)return h+'<p class="msg">Ranking jest chwilowo niedostępny.</p>';
+  if(RK.err)return h+'<p class="msg err">Nie udało się wczytać rankingu. Spróbuj odświeżyć stronę.</p>';
+  h+='<section class="rgk" data-rgs="pod" aria-label="Podium"><div class="rgg">'+RG_TAR+'<div class="rggt"><h3>'+T+'</h3><p>'+op+'</p></div>'+
+    (o==="all"?'':'<div class="rgl" data-rgz="'+o+'"><small>Do końca</small>'+rgZeg(o).map(function(z){return '<span><b>'+z[0]+'</b><small>'+z[1]+'</small></span>'}).join("")+'</div>')+'</div><div class="rgpod">'+[0,1,2].map(function(i){return rgPod(R&&R[i],i)}).join("")+'</div></section>';
+  var l="";if(!R)l='<span class="rgvh">Wczytywanie rankingu…</span>'+[4,5,6,7,8,9].map(function(n){return '<div class="rgr"><span class="rgm">'+n+'</span><span class="wmav skb"></span><span class="rgi"><b class="skb">Nick gracza</b></span></div>'}).join("");
+  else{R.slice(3).forEach(function(r,i){if(r.ja&&i>=47)l+='<div class="rggap" aria-hidden="true">⋯</div>';
+      l+='<a class="rgr'+(r.ja?' ja':'')+'" href="'+rgWpis(r)+'"><span class="rgm">'+(+r.miejsce)+'</span>'+wmAv(r.avatar,r.nick)+'<span class="rgi"><span><b>'+esc(r.nick||"Gracz")+'</b><i class="ulv" style="font-style:normal">Lv '+(+r.poziom||1)+'</i></span>'+(r.ja?'<small>To Ty. '+esc(rgCel(r).t)+'</small>':'')+'</span><span class="rgw"><b>'+(+r.punkty||0)+'</b> pkt</span></a>'});
+    l+='<p class="rgn">'+(!R.length?(o==="all"?"Nikt jeszcze nie zdobył punktów.":"Nikt jeszcze nie zdobył punktów "+(o==="tydzien"?"w tym tygodniu.":"w tym miesiącu."))+" Pierwsze miejsce czeka na Ciebie.":R.length<50?R.length+" "+rgOdm(R.length,"osoba","osoby","osób")+" z punktami":"Pokazujemy 50 najlepszych.")+'</p>'}
+  return h+'<div class="rgu"><div class="rgls" data-rgs="ls">'+l+'</div><div class="rgs">'+rgMoje()+rgPop()+'<section class="rgb" data-rgs="jak"><h3>Jak zdobyć punkty</h3>'+RG_JAK.map(function(j){return '<a class="rgz" href="'+j[2]+'"><span>'+j[0]+'</span><b>+'+j[1]+'</b></a>'}).join("")+'</section></div></div>'}
+// Rysowanie bez migania: ta sama treść (też z migawki) zostaje, a gdy zmieniła się część (np. sama lista), podmieniana jest tylko ona.
+function renderRank(){var v=$("rankview");if(!v)return;rgTikCz(v);var t=document.createElement("div");t.innerHTML=rgHtml();if(t.innerHTML===v.innerHTML)return;
+  var S=v.querySelectorAll("[data-rgs]"),N=t.querySelectorAll("[data-rgs]"),a=v.querySelector("[data-rgo]"),b=t.querySelector("[data-rgo]"),ok=a&&b&&a.outerHTML===b.outerHTML&&S.length>0&&S.length===N.length,i;
+  for(i=0;ok&&i<S.length;i++)if(S[i].getAttribute("data-rgs")!==N[i].getAttribute("data-rgs"))ok=false;
+  if(ok){var zm=[];for(i=0;i<S.length;i++)if(S[i].outerHTML!==N[i].outerHTML)zm.push([S[i],N[i]]);zm.forEach(function(z){z[0].replaceWith(z[1])});return}
+  var f=document.activeElement,k=f&&v.contains(f)&&f.getAttribute("data-rk");v.innerHTML=t.innerHTML;if(k){var n=v.querySelector('[data-rk="'+k+'"]');if(n)n.focus({preventScroll:true})}}
+function rgTikCz(v){var bx=v.querySelector("[data-rgz]");if(bx)rgZeg(bx.getAttribute("data-rgz")).forEach(function(z,i){var e=bx.children[i+1];if(e){if(e.firstChild.textContent!==String(z[0]))e.firstChild.textContent=z[0];if(e.lastChild.textContent!==z[1])e.lastChild.textContent=z[1]}})}
+// (5.12) ranking od razu z pamięci („rk.c”, osobno dla każdego okresu) – baza w tle, przerysowanie tylko przy zmianie; (27.12) pamięć z poprzedniego tygodnia / miesiąca się nie liczy (k = początek okresu)
+function rkC(o,v){var k=rgKlucz(o==="pop"?"tydzien":o);try{var c=JSON.parse(localStorage.getItem("rk.c")||"null")||{};if(v===undefined)return c[o]&&c[o].k===k?c[o].r:null;c[o]={k:k,r:v};localStorage.setItem("rk.c",JSON.stringify(c))}catch(e){}return null}
+async function rankLoad(){var t=++RK.t,o=RK.okres;RK.klucz=rgKlucz(o);RK.rows=rkC(o);if(!RK.pop||o==="tydzien")RK.pop=rkC("pop")||RK.pop;RK.err=false;renderRank();if(!CM)return;
+  // zwycięzcy poprzednich tygodni razem z rankingiem (jedno rysowanie); gdy tej funkcji nie ma albo jest błąd – ramki po prostu nie ma
+  var pw=o==="tydzien"?Promise.resolve(sb.rpc("ranking_tygodnie",{p_ile:4})).then(function(r){return r.error?null:r.data||[]},function(){return null}):null;
+  try{var w=await Promise.all([sb.rpc("ranking",{p_okres:o,p_ile:50}),pw]),r=w[0];if(t!==RK.t)return;if(w[1]){RK.pop=w[1];rkC("pop",w[1])}if(r.error)throw r.error;RK.rows=r.data||[];rkC(o,RK.rows)}catch(e){if(t!==RK.t)return;if(!RK.rows)RK.err=true}renderRank()}
 function showRank(){enterView("rank","Ranking graczy – GryPoPolsku.pl");rankLoad()}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rk]");if(!t||!onRank)return;RK.okres=t.getAttribute("data-rk");rankLoad()});
+document.addEventListener("click",function(e){var c=e.target.closest;if(!c)return;if(e.target.closest("a.pfrk")){RK.okres="all";return}var t=e.target.closest("[data-rk]");if(!t||!onRank)return;RK.okres=t.getAttribute("data-rk");rankLoad()});
 // ====== USTAWIENIA KONTA (#/konto): nick na stronie (raz na 3 miesiące), hasło, dane konta ======
 function kProv(){var u=me(),a=(u&&u.app_metadata)||{},L=a.providers||(a.provider?[a.provider]:[]);return L}
 var PNM={email:"e-mail i hasło",google:"Google",discord:"Discord"};

@@ -503,10 +503,11 @@ if(!ONLY.length&&fs.existsSync("index.html")){const n=Math.floor(games.length/10
   // (3.12) rządek „Spolszczenia na:” w stopce strony głównej – między znacznikami <!--fpl--> … <!--/fpl-->
   {const i2=fs.readFileSync("index.html","utf8"),n2=i2.replace(/<!--fpl-->[\s\S]*?<!--\/fpl-->/,"<!--fpl-->"+FPL+"<!--/fpl-->").replace(/var ARCHN=\d+;\/\*archn\*\//,"var ARCHN="+(built.arch||0)+";/*archn*/");if(n2!==i2){fs.writeFileSync("index.html",n2);console.log("Stopka: platformy")}}}
 // przekierowania z dawnych adresów (po zmianie nazwy gry) na obecną stronę gry; nie trafiają do sitemap.xml
+// (27.12) bez „noindex”: Google czyta refresh 0 s jak stałe przekierowanie i przenosi pozycję na nowy adres, a noindex kazał mu starą stronę po prostu wyrzucić
 const redir=[];{const real=new Set(built.map(b=>b.s));
  for(const g of games)for(const a of g.aliasy||[]){const s=pslug(g),to=SITE+"/gra/"+s+"/";if(!a||real.has(a)||!/^[a-z0-9-]+$/.test(a))continue;
   const dir=path.join(OUT,a);fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,"index.html"),'<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>'+esc(g.game)+' – GryPoPolsku.pl</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+to+'"><meta http-equiv="refresh" content="0;url='+to+'"><script>location.replace("'+to+'"+location.hash)</script></head><body><p>Strona gry jest pod nowym adresem: <a href="'+to+'">'+esc(g.game)+'</a></p></body></html>\n');
+  fs.writeFileSync(path.join(dir,"index.html"),'<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>'+esc(g.game)+' – GryPoPolsku.pl</title><link rel="canonical" href="'+to+'"><meta http-equiv="refresh" content="0;url='+to+'"><script>location.replace("'+to+'"+location.hash)</script></head><body><p>Strona gry jest pod nowym adresem: <a href="'+to+'">'+esc(g.game)+'</a></p></body></html>\n');
   redir.push(a)}}
 // sprzątanie stron gier spoza listy
 if(fs.existsSync(OUT)){const keep=new Set(built.map(b=>b.s).concat(redir));for(const e of fs.readdirSync(OUT,{withFileTypes:true}))if(e.isDirectory()&&!keep.has(e.name))fs.rmSync(path.join(OUT,e.name),{recursive:true,force:true})}

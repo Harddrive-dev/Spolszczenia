@@ -163,7 +163,7 @@ const wpisyO=k=>wpisy.filter(w=>w.gra===k).sort((a,b)=>String(b.created_at).loca
 const sprzataj=(d,zostaw)=>{if(fs.existsSync(d))for(const e of fs.readdirSync(d,{withFileTypes:true}))if(e.isDirectory()&&!zostaw.has(e.name))fs.rmSync(path.join(d,e.name),{recursive:true,force:true})};
 const DZDIR=path.join(OUT,"d"),GRDIR=path.join(OUT,"gra"),ARDIR=path.join(OUT,"artykul");
 const OKZ={okazje:"",["darmowe-gry"]:"#za-darmo"};   // (16.12) te działy mają osobną stronę /okazje/
-const przekieruj=(dir,cel)=>{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,"index.html"),'<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><title>Okazje – GryPoPolsku.pl</title><link rel="canonical" href="'+SITE+'/okazje/"><meta name="robots" content="noindex,follow">'+
+const przekieruj=(dir,cel)=>{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,"index.html"),'<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><title>Okazje – GryPoPolsku.pl</title><link rel="canonical" href="'+SITE+'/okazje/">'+
   '<script>location.replace("/okazje/"+location.search+(location.hash||'+JSON.stringify(cel)+'))</script><meta http-equiv="refresh" content="0;url=/okazje/'+cel+'"></head><body><p><a href="/okazje/'+cel+'">Okazje – GryPoPolsku.pl</a></p></body></html>\n')};
 for(const sl of Object.keys(OKZ))przekieruj(path.join(DZDIR,sl),OKZ[sl]);
 {const OKDESC="Darmowe gry do odebrania (Epic, Steam, GOG…) i promocje na gry z naszego katalogu spolszczeń – tylko oficjalne sklepy, ceny w złotówkach, odświeżane co 30 minut.";

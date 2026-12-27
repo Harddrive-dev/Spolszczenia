@@ -23052,7 +23052,20 @@
     "dodano": "2015-02-15",
     "steam": 305620,
     "img": "https://cdn.grypopolsku.pl/okladki/the-long-dark-49656441.webp",
-    "opis": "The Long Dark to gra survivalowa studia Hinterland, osadzona w zamarzniętej kanadyjskiej dziczy. Po tajemniczej katastrofie geomagnetycznej przestała działać elektryczność. Gracz musi dbać o ciepło, jedzenie, wodę i odpoczynek, a przy tym unikać wilków i niedźwiedzi. Oprócz trybu przetrwania gra ma epizodyczny tryb fabularny Wintermute."
+    "opis": "The Long Dark to gra survivalowa studia Hinterland, osadzona w zamarzniętej kanadyjskiej dziczy. Po tajemniczej katastrofie geomagnetycznej przestała działać elektryczność. Gracz musi dbać o ciepło, jedzenie, wodę i odpoczynek, a przy tym unikać wilków i niedźwiedzi. Oprócz trybu przetrwania gra ma epizodyczny tryb fabularny Wintermute.",
+    "spolszczenia": [
+      {
+        "id": "the-long-dark--tworcy-gry",
+        "author": "Twórcy gry",
+        "link": "https://dregov77.github.io/?game=9ca15950-0030-4909-8b7f-dbe6f144a45f",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2026-12-24",
+        "dodano": "2026-12-24"
+      }
+    ]
   },
   {
     "game": "Kero Blaster",
@@ -25659,7 +25672,7 @@
     "yt": "https://www.youtube.com/watch?v=NKX-Ia7GENQ",
     "zmiana": {
       "kto": "Harddrive",
-      "dzien": "2026-12-23"
+      "dzien": "2026-12-27"
     },
     "zrzuty": [
       {
@@ -25680,8 +25693,7 @@
     ],
     "tworcy": [
       "EmilieAngelloSanchezz"
-    ],
-    "lnd": "https://tinyurl.com/WUWA-3-8-PL"
+    ]
   },
   {
     "game": "ANIIMO",
@@ -30583,7 +30595,20 @@
     "img": "https://cdn.grypopolsku.pl/okladki/call-of-juarez-gunslinger-bff556da.webp",
     "opis": "Call of Juarez: Gunslinger to gra akcji z perspektywy pierwszej osoby, w której wcielamy się w łowcę nagród na Dzikim Zachodzie. Gracz ściga znanych rewolwerowców, takich jak Billy the Kid, Pat Garrett i Jesse James. Gra została wydana 22 maja 2013 roku przez studio Techland.",
     "steam": 204450,
-    "upd": "2026-12-24"
+    "upd": "2026-12-24",
+    "spolszczenia": [
+      {
+        "id": "call-of-juarez-gunslinger--tworcy-gry",
+        "author": "Twórcy gry",
+        "link": "https://dregov77.github.io/#lektor-a893a6b0-c68f-4c8e-8feb-e2cbc3c036e7",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "—",
+        "upd": "2026-12-24",
+        "dodano": "2026-12-24"
+      }
+    ]
   },
   {
     "game": "Far Cry® New Dawn",
@@ -31198,5 +31223,22 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Ready Or Not",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Twórcy gry",
+    "link": "https://dregov77.github.io/#lektor-263a308f-8cf0-422f-bcee-d058eb31a274",
+    "gamereader": "https://dregov77.github.io/#lektor-263a308f-8cf0-422f-bcee-d058eb31a274",
+    "genre": "Akcja",
+    "dodano": "2026-12-24",
+    "img": "https://cdn.grypopolsku.pl/okladki/ready-or-not-72b5f12d.webp",
+    "opis": "Ready or Not to taktyczna strzelanka pierwszoosobowa, w której gracz dowodzi oddziałem policyjnym SWAT. Misje rozgrywają się w mieście Los Sueños, a zadaniem drużyny jest neutralizowanie przestępców i ratowanie zakładników. Każda decyzja w terenie wpływa na przebieg akcji i na życie członków zespołu.",
+    "steam": 1144200,
+    "upd": "2026-12-24"
   }
 ]

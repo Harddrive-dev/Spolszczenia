@@ -17500,17 +17500,17 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.6",
+    "ver": "1.7",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=eve-online",
     "dodano": "2026-10-26",
-    "upd": "2026-12-17",
+    "upd": "2026-12-25",
     "img": "https://cdn.grypopolsku.pl/okladki/eve-online-451c9b22.webp",
     "opis": "Kosmiczne MMO z jednym wspólnym wszechświatem, w którym gospodarkę i wojny tworzą sami gracze. Pilotujesz statki, handlujesz i dołączasz do wielkich korporacji.",
     "steam": 8500,
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-03"
+      "kto": "AnonPL",
+      "dzien": "2026-12-25"
     },
     "instrPaczka": 1,
     "tworcy": [
@@ -30942,7 +30942,20 @@
     "img": "https://cdn.grypopolsku.pl/okladki/pathologic-3-06cb7f16.webp",
     "opis": "Pathologic 3 to psychologiczna gra z gatunku horroru, w której grasz lekarzem Danmaniłem Dankowskim, mającym 12 dni na uratowanie miasteczka przed tajemniczą epidemią. Gracz bada pacjentów, stawia diagnozy i podejmuje decyzje o kwarantannach, szczepieniach oraz rozporządzeniach, a czas można cofać, by naprawić błędy.",
     "steam": 3199650,
-    "upd": "2026-12-26"
+    "upd": "2026-12-26",
+    "spolszczenia": [
+      {
+        "id": "pathologic-3--vantoro-polish-localizations",
+        "author": "Vantoro Polish Localizations",
+        "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50466#p50466",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1",
+        "upd": "2026-12-24",
+        "dodano": "2026-12-24"
+      }
+    ]
   },
   {
     "game": "Trash Horror Collection",
@@ -30963,6 +30976,69 @@
     "tworcy": [
       "Misstgun"
     ]
+  },
+  {
+    "game": "Rayman Legends Retold",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/rayman-legends-retold",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/rayman-legends-retold-bf1d6c79.webp",
+    "opis": "Rayman Legends Retold to platformówka z 2026 roku, będąca odtworzeniem gry Rayman Legends z 2013 roku z nową grafiką i historią. Bohaterowie Rayman i jego przyjaciele wyruszają, by powstrzymać tajemniczego złoczyńcę, który szerzy spaczenie na Rozdrożach Marzeń. Gracz może przejść grę solo albo we współpracy na kanapie w gronie do 4 osób.",
+    "steam": 4084710,
+    "upd": "2026-12-26"
+  },
+  {
+    "game": "Sniper Elite: Resistance",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-elite-resistance",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-resistance-e2016051.webp",
+    "opis": "Sniper Elite: Resistance to strzelanka z perspektywy trzeciej osoby, osadzona w okupowanej Francji podczas II wojny światowej. Główny bohater, agent SOE Harry Hawker, współpracuje z francuskim ruchem oporu, aby powstrzymać nazistów przed wdrożeniem nowej broni. Grę wydało studio Rebellion w 2025 roku.",
+    "steam": 2169200,
+    "upd": "2026-12-26"
+  },
+  {
+    "game": "Cooking Academy 3: Przepis na sukces",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1",
+    "author": "PVTeam",
+    "link": "https://chomikuj.pl/PVTeam/3.+*f0*9d*92*a2*f0*9d*93*87*f0*9d*93*8e/PC",
+    "genre": "Inne",
+    "dodano": "2026-12-26",
+    "img": "https://cdn.grypopolsku.pl/okladki/cooking-academy-3-przepis-na-sukces-d4eec298.webp",
+    "opis": "Cooking Academy 3: Przepis na sukces (ang. Cooking Academy 3: Recipe for Success) to trzecia główna odsłona popularnej serii zręcznościowo-symulacyjnych gier kulinarnych, wydana przez Big Fish Games w 2012 roku.",
+    "upd": "2026-12-26"
+  },
+  {
+    "game": "The Colonists",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "bearded1305",
+    "link": "https://bazarowespolszczenia.pl/gra/the_colonists",
+    "genre": "Strategia",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-colonists-ca1e625b.webp",
+    "opis": "The Colonists to strategiczna gra budowania osady, inspirowana seriami The Settlers i Anno. Gracz kieruje zespołem samoreplikujących się robotów, które po ucieczce z Ziemi szukają nowego domu na odległej planecie.",
+    "steam": 677340,
+    "upd": "2026-12-27"
   },
   {
     "game": "The Seven Deadly Sins: Origin",
@@ -31040,66 +31116,19 @@
     ]
   },
   {
-    "game": "Rayman Legends Retold",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/rayman-legends-retold",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/rayman-legends-retold-bf1d6c79.webp",
-    "opis": "Rayman Legends Retold to platformówka z 2026 roku, będąca odtworzeniem gry Rayman Legends z 2013 roku z nową grafiką i historią. Bohaterowie Rayman i jego przyjaciele wyruszają, by powstrzymać tajemniczego złoczyńcę, który szerzy spaczenie na Rozdrożach Marzeń. Gracz może przejść grę solo albo we współpracy na kanapie w gronie do 4 osób.",
-    "steam": 4084710,
-    "upd": "2026-12-26"
-  },
-  {
-    "game": "Sniper Elite: Resistance",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/sniper-elite-resistance",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/sniper-elite-resistance-e2016051.webp",
-    "opis": "Sniper Elite: Resistance to strzelanka z perspektywy trzeciej osoby, osadzona w okupowanej Francji podczas II wojny światowej. Główny bohater, agent SOE Harry Hawker, współpracuje z francuskim ruchem oporu, aby powstrzymać nazistów przed wdrożeniem nowej broni. Grę wydało studio Rebellion w 2025 roku.",
-    "steam": 2169200,
-    "upd": "2026-12-26"
-  },
-  {
-    "game": "Cooking Academy 3: Przepis na sukces",
+    "game": "Nightingale",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.1",
-    "author": "PVTeam",
-    "link": "https://chomikuj.pl/PVTeam/3.+*f0*9d*92*a2*f0*9d*93*87*f0*9d*93*8e/PC",
-    "genre": "Inne",
+    "ver": "1.7",
+    "author": "macmassa",
+    "link": "https://www.nexusmods.com/nightingale/mods/12",
+    "genre": "RPG",
     "dodano": "2026-12-26",
-    "img": "https://cdn.grypopolsku.pl/okladki/cooking-academy-3-przepis-na-sukces-d4eec298.webp",
-    "opis": "Cooking Academy 3: Przepis na sukces (ang. Cooking Academy 3: Recipe for Success) to trzecia główna odsłona popularnej serii zręcznościowo-symulacyjnych gier kulinarnych, wydana przez Big Fish Games w 2012 roku.",
+    "img": "https://cdn.grypopolsku.pl/okladki/nightingale-1c4c5a13.webp",
+    "opis": "Nightingale to gra survivalowa z otwartym światem, osadzona w mrocznym fantasy o klimacie gaslamp w epoce wiktoriańskiej. Gracze przemierzają Fae Realms, pokonują wrogów, budują i wytwarzają przedmioty oraz rozbudowują własne posiadłości.",
+    "steam": 1928980,
     "upd": "2026-12-26"
-  },
-  {
-    "game": "The Colonists",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
-    "author": "bearded1305",
-    "link": "https://bazarowespolszczenia.pl/gra/the_colonists",
-    "genre": "Strategia",
-    "dodano": "2026-12-27",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-colonists-ca1e625b.webp",
-    "opis": "The Colonists to strategiczna gra budowania osady, inspirowana seriami The Settlers i Anno. Gracz kieruje zespołem samoreplikujących się robotów, które po ucieczce z Ziemi szukają nowego domu na odległej planecie.",
-    "steam": 677340,
-    "upd": "2026-12-27"
   }
 ]

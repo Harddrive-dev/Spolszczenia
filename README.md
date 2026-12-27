@@ -22,6 +22,7 @@ Większość plików w tym repozytorium tworzy **automat** – nie trzeba ich ed
 | `tawerna/` | Tawerna: strony działów, gier i wpisów (`tawerna.js`, `tawerna.css` – ręcznie) | automat + człowiek |
 | `archiwum/` | „Archiwum spolszczeń” – lista plików w kopii offline | automat |
 | `img/` | obrazki strony (logo, paski platform) | człowiek |
+| `lib/` | gotowe biblioteki trzymane u nas, żeby strona nie zależała od obcych serwerów (`supabase-js` – połączenie z bazą) | człowiek |
 | `dane/` | ustawienia automatu: twórcy, kanały zwiastunów, ręczne blokady plików | człowiek / automat |
 | `scripts/` | skrypty automatu (Node.js i Python) | człowiek |
 | `.github/workflows/` | zadania automatu na GitHubie | człowiek |

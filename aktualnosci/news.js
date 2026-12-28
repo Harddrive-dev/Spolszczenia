@@ -4,7 +4,12 @@ var SB_URL="https://qbozpokxgtspwdxvbevv.supabase.co",SB_KEY="sb_publishable_0St
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var sb=null,session=null,myRole=null;
-try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
+// (28.12, zgłoszenie Vetixa) Biblioteka logowania trzymała jedną blokadę na WSZYSTKIE karty: uśpiona karta w tle zatrzymywała zapytania w pozostałych
+// (puste ramki bez końca). Teraz każda karta ma własną kolejkę, a sprawdzenie i odświeżenie sesji ma limit 15 s. To samo w index.html i news.js.
+var SBO={auth:{lock:function(n,t,f){return f()}},global:{fetch:function(u,o){
+  if(!/\/auth\/v1\/(user|token\?grant_type=refresh_token)/.test(String(u&&u.url||u))||!window.AbortController||(o&&o.signal))return fetch(u,o);
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},15000),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,SBO)}catch(e){sb=null}
 function me(){return session&&session.user?session.user:null}
 // Własny nick z tabeli profiles (ustawia się go na stronie głównej: okno „Wybierz swój nick” albo #/konto).
 // Kopię zapisuje strona główna w localStorage „prof.c” – dzięki niej nick widać od razu, bez mignięcia.
@@ -638,7 +643,7 @@ function boot(){
   if(!sb){renderUser();if(pg==="post")initPost();gpAuth();return}
   sb.auth.getSession().then(function(r){session=r.data.session;sesOk=true;renderUser();favCheck();ocMine();
     // sesja zamknięta na serwerze (np. „Wyloguj” na innym urządzeniu) → wylogowanie tylko tutaj, żeby strona nie udawała zalogowania
-    if(session)setTimeout(function(){sb.auth.getUser().then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))sb.auth.signOut({scope:"local"})}).catch(function(){})},1500);
+    if(session)setTimeout(function(){sb.auth.getUser(session&&session.access_token).then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))sb.auth.signOut({scope:"local"})}).catch(function(){})},1500);
     return loadRole()}).then(function(){if(pg==="post"){initPost()}else renderUser();gpAuth()},function(){renderUser();if(pg==="post")initPost();gpAuth()});
   sb.auth.onAuthStateChange(function(ev,s){var was=me(),wasId=was&&was.id,rolaPrzed=myRole;session=s;if(s&&s.user)setTimeout(rejZ,0);if(s&&s.user){try{sessionStorage.removeItem("wroc")}catch(e){}}setTimeout(function(){renderUser();if(!!was!==!!me()){favCheck();ocMine()}
   // ta sama osoba (np. odświeżenie sesji po powrocie do karty) – nie rysujemy od nowa pola komentarza i listy (wpisany tekst zostaje)

@@ -5,7 +5,7 @@
 "use strict";
 var SB_URL="https://qbozpokxgtspwdxvbevv.supabase.co",SB_KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
 var G=window.__gp||{},sb=G.sb||null;
-try{if(!sb&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
+try{if(!sb&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{lock:function(n,t,f){return f()}}})}catch(e){sb=null}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function me(){return G.me?G.me():null}

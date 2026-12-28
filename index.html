@@ -2304,7 +2304,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){stopRoll();
 $("vwlk").onclick=function(){setView("lk")};$("vwall").onclick=function(){setView("all")};
 // ====== KOMENTARZE ======
 var CM=SUPABASE_URL.indexOf("TWOJ")<0&&SUPABASE_KEY.indexOf("TWOJ")<0&&!!window.supabase;
-var sb=CM?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+// (28.12, zgłoszenie Vetixa) Biblioteka logowania trzymała jedną blokadę na WSZYSTKIE karty: uśpiona karta w tle zatrzymywała zapytania w pozostałych
+// (puste ramki bez końca). Teraz każda karta ma własną kolejkę, a sprawdzenie i odświeżenie sesji ma limit 15 s. To samo w index.html i news.js.
+var SBO={auth:{lock:function(n,t,f){return f()}},global:{fetch:function(u,o){
+  if(!/\/auth\/v1\/(user|token\?grant_type=refresh_token)/.test(String(u&&u.url||u))||!window.AbortController||(o&&o.signal))return fetch(u,o);
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},15000),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
+var sb=CM?supabase.createClient(SUPABASE_URL,SUPABASE_KEY,SBO):null;
 var session=null,REDIR=location.origin+location.pathname;
 var PNAME={github:"GitHub",discord:"Discord",google:"Google"};
 var PICON={
@@ -2341,9 +2346,10 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)komS
 addEventListener("gp-twbyl",function(){var kb=$("kombox"),d=kb&&kb.querySelector("h3 .dot"),n=komNowe();if(kb&&(d?d.textContent:"")!==(n?(n>9?"9+":String(n)):""))renderSide()});   // (17.12) wizyta w Tawernie na innym urządzeniu (konto) – kropka gaśnie bez F5
 function twPlain(s){return String(s==null?"":s).replace(/^[ \t]*```[ \t]*$/gm,"").replace(/^[ \t]*\[\/?zwijane:?[ \t]*([^\]\n]*)\][ \t]*$/gim,"$1").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1$2").replace(/\n{3,}/g,"\n\n").trim()}   // (15.12) bez znaczników formatowania Tawerny (**, ##, [zwijane]) w krótkich podglądach
 async function loadKom(){try{
+  // (28.12) tawerna_odp i tawerna_wpisy łączą dwa klucze (wpis odpowiedzi i „rozwiązanie”) – bez nazwy klucza baza odrzuca zapytanie i odpowiedzi znikają z listy
   // (2.12) „Ostatnie rozmowy”: nowe wpisy i odpowiedzi z Tawerny o grach (id: „w12” wpis, „o5” odpowiedź – do linku #wpis-12 / #odp-5)
   var a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,user_id,author,tytul,tresc,bez_tytulu,created_at").not("gra","is",null).not("gra","like","news:%").not("gra","like","d:%").order("created_at",{ascending:false}).limit(30),
-    sb.from("tawerna_odp").select("id,wpis_id,user_id,author,tresc,created_at,tawerna_wpisy!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").not("tawerna_wpisy.gra","like","d:%").order("created_at",{ascending:false}).limit(30)]);
+    sb.from("tawerna_odp").select("id,wpis_id,user_id,author,tresc,created_at,tawerna_wpisy!tawerna_odp_wpis_id_fkey!inner(gra)").not("tawerna_wpisy.gra","is",null).not("tawerna_wpisy.gra","like","news:%").not("tawerna_wpisy.gra","like","d:%").order("created_at",{ascending:false}).limit(30)]);
   if(a[0].error||!a[0].data)return;
   var rows=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra,uid:w.user_id,author:w.author,body:twPlain(w.bez_tytulu?w.tresc:w.tytul),created_at:w.created_at}})
     .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,wp:o.wpis_id,game_key:o.tawerna_wpisy&&o.tawerna_wpisy.gra,uid:o.user_id,author:o.author,body:twPlain(o.tresc),created_at:o.created_at}}))
@@ -3454,7 +3460,7 @@ function steamConnect(){
   location.href="https://steamcommunity.com/openid/login?"+new URLSearchParams(q).toString()}
 // Sprawdzenie, czy sesja logowania nadal istnieje na serwerze (np. po „Wyloguj” na innym urządzeniu albo wygaśnięciu).
 // Jeśli nie – wylogowanie tylko w tej przeglądarce, żeby strona nie udawała zalogowania (wtedy Steam i ulubione dostają błąd 401).
-function sessCheck(){if(!sb)return;sb.auth.getSession().then(function(r){if(!r.data||!r.data.session)return;return sb.auth.getUser().then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))return sb.auth.signOut({scope:"local"})})}).catch(function(){})}
+function sessCheck(){if(!sb)return;sb.auth.getSession().then(function(r){if(!r.data||!r.data.session)return;return sb.auth.getUser(r.data.session.access_token).then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))return sb.auth.signOut({scope:"local"})})}).catch(function(){})}
 function is401(r){return !!(r&&r.error&&((r.error.context&&r.error.context.status===401)||/401/.test(String(r.error.message||""))))}
 async function steamBoot(){steamBooted=true;
   if(!STEAM_CB){steamLoad();return}
@@ -4182,7 +4188,7 @@ async function pfKomLoad(uid,more){var K=PRF.kom&&more&&!PRF.kom.err?PRF.kom:{ro
   if(more)K.n=(K.n||20)+20;
   if(!more&&!PRF.kom){var kc=pkcGet(uid);if(kc&&kc.rows&&kc.rows.every(function(r){return /^[wo]\d+$/.test(String(r.id))})){PRF.kom=kc;renderProf()}}
   try{var n=K.n||20,a=await Promise.all([sb.from("tawerna_wpisy").select("id,gra,tytul,tresc,bez_tytulu,serca,odpowiedzi,created_at").eq("user_id",uid).order("created_at",{ascending:false}).range(0,n),
-      sb.from("tawerna_odp").select("id,wpis_id,tresc,serca,created_at,tawerna_wpisy(gra)").eq("user_id",uid).order("created_at",{ascending:false}).range(0,n)]);
+      sb.from("tawerna_odp").select("id,wpis_id,tresc,serca,created_at,tawerna_wpisy!tawerna_odp_wpis_id_fkey(gra)").eq("user_id",uid).order("created_at",{ascending:false}).range(0,n)]);
     if(a[0].error)throw a[0].error;if(t!==PRF.t)return;
     var all=a[0].data.map(function(w){return {id:"w"+w.id,game_key:w.gra||"",body:twPlain(w.bez_tytulu?w.tresc:w.tytul+(w.tresc?" – "+w.tresc:"")),created_at:w.created_at,_w:w.id,lk:+w.serca||0,od:+w.odpowiedzi||0}})
       .concat(((!a[1].error&&a[1].data)||[]).map(function(o){return {id:"o"+o.id,game_key:(o.tawerna_wpisy&&o.tawerna_wpisy.gra)||"",body:twPlain(o.tresc),created_at:o.created_at,parent_id:1,_w:o.wpis_id,lk:+o.serca||0,od:0}}))

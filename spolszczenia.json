@@ -20150,16 +20150,7 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "Przygotowałem wydanie PL 2.10 obejmujące GTA 1, London 1969 i London 1961. Domyślnie wybrany jest język polski. W starterze możesz też przełączyć grę na angielski.\n\nRozpakuj całe archiwum do nowego folderu, uruchom GTA1.exe, wybierz kampanię i kliknij „Graj”. Jeśli aktualizujesz grę, zachowaj kopię zapisów. Zapisy z wersji 2.09 działają bez konwersji.\n\nKlawisz F1 na ekranie wyboru kampanii otwiera instrukcję, a przycisk „Autorzy” wyświetla podziękowania. Starter wymaga systemu Windows i .NET Framework 4.8.",
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1.webp?v=d148686c",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1-miniatura.webp?v=d6b7c7ab"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    "instr": "Przygotowałem wydanie PL 2.10 obejmujące GTA 1, London 1969 i London 1961. Domyślnie wybrany jest język polski. W starterze możesz też przełączyć grę na angielski.\n\nRozpakuj całe archiwum do nowego folderu, uruchom GTA1.exe, wybierz kampanię i kliknij „Graj”. Jeśli aktualizujesz grę, zachowaj kopię zapisów. Zapisy z wersji 2.09 działają bez konwersji.\n\nKlawisz F1 na ekranie wyboru kampanii otwiera instrukcję, a przycisk „Autorzy” wyświetla podziękowania. Starter wymaga systemu Windows i .NET Framework 4.8."
   },
   {
     "game": "Re-Volt",
@@ -26345,16 +26336,7 @@
     ],
     "instr": "Przygotowałem wydanie PL 1.37 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest język polski. Archiwalne polskie głosy komentatora możesz włączyć w ustawieniach dźwięku.\n\nRozpakuj całe archiwum do nowego folderu, uruchom GTA2_DRE_Starter.exe i kliknij „Graj”. Gra wymaga 64-bitowego systemu Windows. W starterze F1 otwiera instrukcję, a F2 wyświetla podziękowania.\n\nZapisy z wersji 1.36 nadal działają. Aby przenieść postępy, zamknij grę i starter, zrób kopię folderu player i skopiuj go do nowej instalacji.",
     "zmiany": "Poprawiłem wyznaczanie trasy w misji „Conversion Evasion!”. Gdy cel znajdował się głęboko na terenie laboratorium, znikała zarówno żółta trasa misji, jak i niebieska trasa do własnej pinezki. Teraz GPS prowadzi do drogi przy wejściu, a strzałka nadal wskazuje osobę, do której trzeba dotrzeć. Po zmianie celu GPS wyznacza drogę powrotną.\n\nJeśli gracz lub cel znajduje się daleko od ulicy, GPS sprawdza, którędy można dojść do drogi, uwzględniając ściany, wodę i przerwy w podłożu. Własną trasę ustawisz na mapie w menu pauzy (Esc). Ponownie wybierz tę samą pinezkę, żeby wrócić do trasy misji.",
-    "zmianyV": "1.37",
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1.webp?v=42d766f0",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/gta-2-definitive-retro-edition/1-miniatura.webp?v=97179232"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    "zmianyV": "1.37"
   },
   {
     "game": "Dino Crisis 2",
@@ -29654,15 +29636,6 @@
       "kto": "Na100procent",
       "dzien": "2026-12-27"
     },
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/carmageddon-ii-carpocalypse-now/1.webp?v=2a778ffa",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/carmageddon-ii-carpocalypse-now/1-miniatura.webp?v=cbcaf758"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ],
     "zmiany": "Rozszerzyłem spolszczenie z menu na całą kampanię. Przetłumaczyłem nazwy i opisy 40 wyścigów i misji, nazwy 11 tras sieciowych, opisy 53 kierowców i ich samochodów, a także komunikaty podczas jazdy. Poprawiłem polskie znaki, czytelność czcionek i rozmieszczenie napisów. Nowy instalator pozwala przejść z wersji 1.0 do 1.01 bez ręcznego usuwania polskiego menu. Wymagana jest gra z GOG w wersji 2.1.0.28.",
     "zmianyV": "1.01"
   },
@@ -29853,15 +29826,6 @@
       "dzien": "2026-12-28"
     },
     "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2.webp?v=c6b493a542",
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2.webp?v=f17315af",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-klasyczna-trylogia/2-miniatura.webp?v=43baabcb"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ],
     "id": "need-for-speed-klasyczna-trylogia",
     "aliasy": [
       "need-for-speed-klasyczna-trylogia"
@@ -30723,16 +30687,7 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     },
-    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-high-stakes-road-challenge/2.webp?v=832983983f",
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-high-stakes-road-challenge/2.webp?v=b62ab9a2",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-high-stakes-road-challenge/2-miniatura.webp?v=98596967"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-high-stakes-road-challenge/2.webp?v=832983983f"
   },
   {
     "game": "Sniper Elite 5",
@@ -30871,16 +30826,7 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     },
-    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1.webp?v=35f9be7dcd",
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1.webp?v=9476a676",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1-miniatura.webp?v=27e96392"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    "img": "https://cdn.grypopolsku.pl/zrzuty/need-for-speed-porsche-unleashed/1.webp?v=35f9be7dcd"
   },
   {
     "game": "Shantae: Risky's Revenge - Director's Cut",
@@ -31314,15 +31260,6 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-26"
-    },
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1.webp?v=098b6b9c",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1-miniatura.webp?v=1a61292a"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    }
   }
 ]

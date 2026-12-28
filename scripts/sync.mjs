@@ -6,7 +6,8 @@ const keyOf=g=>g.id||slug(g.game||"");
 // Okładki przeniesione na R2 (cdn.grypopolsku.pl): stare adresy z zatwierdzonych zmian zamieniamy na nowe,
 // inaczej każde uruchomienie przywracałoby starą okładkę ze SteamGridDB (mapa: scripts/okladki-r2-mapa.json).
 const R2MAP=fs.existsSync("scripts/okladki-r2-mapa.json")?JSON.parse(fs.readFileSync("scripts/okladki-r2-mapa.json","utf8")):{};
-const r2img=v=>R2MAP[v]||v;
+// (28.12) mapa bywa piętrowa: stary adres → stara okładka na R2 → nowa okładka (wymiana okładek z ramkami Steam/GOG/VHS na oryginalne) – idziemy do końca
+const r2img=v=>{for(let i=0;i<6&&R2MAP[v]&&R2MAP[v]!==v;i++)v=R2MAP[v];return v};
 const res=await fetch(URL_+"/rest/v1/rpc/approved_changes",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"});
 if(!res.ok){console.error("Błąd Supabase",res.status,await res.text());process.exit(1)}
 // (19.12) pliki spolszczeń są teraz na pliki.grypopolsku.pl – stare adresy cdn w zmianach z bazy zamieniamy od razu (inaczej ta sama paczka liczyła się jako drugie spolszczenie, np. Carmageddon II)

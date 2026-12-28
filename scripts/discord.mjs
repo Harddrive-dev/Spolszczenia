@@ -19,8 +19,10 @@ const MAX = 10; // tyle pojedynczych ogłoszeń w jednym przebiegu, reszta jako 
 const slug = t => String(t).toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const sh = c => { try { return execSync(c, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 << 20 }); } catch { return ""; } };
 const img = u => (/^https?:\/\//i.test(u || "") ? u : /^img\//.test(u || "") ? SITE + "/" + u : null);
-const today = new Date().toISOString().slice(0, 10);
-const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+// (28.12) dni wg czasu polskiego – tak samo sync.mjs zapisuje „dodano” i „upd”
+const dzienPL = t => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(t);
+const today = dzienPL(new Date());
+const yesterday = dzienPL(new Date(Date.now() - 864e5));
 const recent = d => d === today || d === yesterday;
 const onlyZap = g => g.status === "Zapowiedź" && !(g.spolszczenia || []).some(x => x && x.status && x.status !== "Zapowiedź");
 const authors = g => [g.author, ...(g.spolszczenia || []).map(x => x && x.author)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);

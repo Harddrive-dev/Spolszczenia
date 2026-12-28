@@ -1982,6 +1982,8 @@ function fillSel(id,k,label){var el=$(id),cur=el.value;el.innerHTML="";var o=doc
 function nwEvent(g){var d=String(g.dodano||""),u=String(g.upd||""),e={date:u>d?u:d,typ:u>d&&!(g.ukonczono&&g.ukonczono>=u&&g.status==="Gotowe")?"Aktualizacja":"Nowe",aut:"",ver:g.ver,type:g.type};
   spExtra(g).forEach(function(s){var x=String(s.upd||"");if(x>e.date)e={date:x,typ:s.dodano&&x>s.dodano?"Aktualizacja":"Nowe spolszczenie",aut:s.author,ver:s.ver,type:s.type}});return e}
 function nk(g){return nwEvent(g).date}
+// (28.12) dzień zgłoszenia wg czasu polskiego, jak w sync.mjs (baza trzyma UTC – nowa gra wysłana tuż po północy wyglądała na „Aktualizację”)
+var PLD=null;function dzienPL(t){var x=new Date(t||"");if(isNaN(x))return "";try{PLD=PLD||new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Warsaw"});return PLD.format(x)}catch(e){return String(t).slice(0,10)}}
 // Lista „Nowości i aktualizacje” (strona główna: 8 pierwszych, widok #/nowosci: wszystkie). Bez gier tylko w „Zapowiedzi”.
 function nwAll(){return items.filter(function(g){return (g.upd||g.dodano)&&!(g.status==="Zapowiedź"&&!(g.spolszczenia||[]).some(function(x){return x&&x.status&&x.status!=="Zapowiedź"}))}).sort(function(a,b){return nk(b).localeCompare(nk(a))||String(b.dodano||"").localeCompare(String(a.dodano||""))||items.indexOf(b)-items.indexOf(a)})}
 function nwCard(g){var e=nwEvent(g),when=nwDay(e.date),v=(e.typ==="Aktualizacja"||(e.typ==="Nowe"&&g.ukonczono&&e.date===g.ukonczono))&&e.ver&&e.ver!=="—"?"wersja "+e.ver:"";return '<a class="ncard" href="/gra/'+esc(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumbPk(g)+'<span class="ntxt"><b>'+esc(g.game)+'</b><small>'+esc(e.aut?(e.type||"Napisy")+' · '+e.aut:nwMeta(g))+'</small><span class="nev"><i class="'+(e.typ==="Aktualizacja"?"u":"n")+'">'+esc(e.typ)+'</i>'+esc([v,when].filter(Boolean).join(" · "))+'</span></span></a>'}
@@ -5513,7 +5515,7 @@ function mergeApproved(rows){
   var ZAST={};rows.forEach(function(r){if(r.kind!=="modedit")return;((r.data||{}).changes||[]).forEach(function(c){
     if(c.field==="link"&&c.from&&String(c.to||"").trim()!==String(c.from).trim())ZAST[String(c.from).trim()]=1;
     if(c.field==="spolszczenia"){var a=[],b=[];try{a=JSON.parse(c.from||"[]");b=JSON.parse(c.to||"[]")}catch(e){}var nw={};(b||[]).forEach(function(s){nw[String(s.link||"").trim()]=1});(a||[]).forEach(function(s){var l=String(s.link||"").trim();if(l&&!nw[l])ZAST[l]=1})}})});
-  rows.forEach(function(r){var d=r.data||{},day=String(r.created_at||"").slice(0,10);
+  rows.forEach(function(r){var d=r.data||{},day=dzienPL(r.created_at);
     if(r.kind==="new"){var name=String(d.game||r.game||"").trim(),link=String(d.link||""),zd=/^\d{4}-\d{2}-\d{2}$/.test(String(d.zdata||""))&&String(d.zdata)<=day?String(d.zdata):"";
       var gOf=d.pl==="of",gLk=/^https?:\/\//i.test(d.lore||"")||/^https?:\/\//i.test(d.gamereader||"")||/^https?:\/\//i.test(d.dub||"");
       var nid=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(d.id||""))?String(d.id):"";var exG=find(nid||slug(name));if(exG){if(/^https?:\/\//i.test(link)&&!ZAST[link.trim()])spAdd(exG,d,link,zd||day,keyOf);if(ZAST[link.trim()]&&Array.isArray(exG.spolszczenia)){exG.spolszczenia=exG.spolszczenia.filter(function(s){return s.link!==link.trim()||s.id!==keyOf(exG)+"--"+(slug(d.author||"")||"autor")});if(!exG.spolszczenia.length)delete exG.spolszczenia}return}if(!name||(!/^https?:\/\//i.test(link)&&!gOf&&!gLk))return;

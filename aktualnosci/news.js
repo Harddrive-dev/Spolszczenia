@@ -5,10 +5,11 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var sb=null,session=null,myRole=null;
 // (28.12, zgłoszenie Vetixa) Biblioteka logowania trzymała jedną blokadę na WSZYSTKIE karty: uśpiona karta w tle zatrzymywała zapytania w pozostałych
-// (puste ramki bez końca). Teraz każda karta ma własną kolejkę, a sprawdzenie i odświeżenie sesji ma limit 15 s. To samo w index.html i news.js.
+// (puste ramki bez końca). Teraz każda karta ma własną kolejkę, a sprawdzenie sesji ma limit 15 s i zapytanie do bazy 20 s (potem zwykły komunikat o błędzie zamiast czekania bez końca). To samo w index.html i news.js.
 var SBO={auth:{lock:function(n,t,f){return f()}},global:{fetch:function(u,o){
-  if(!/\/auth\/v1\/(user|token\?grant_type=refresh_token)/.test(String(u&&u.url||u))||!window.AbortController||(o&&o.signal))return fetch(u,o);
-  var c=new AbortController(),t=setTimeout(function(){c.abort()},15000),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
+  var a=String(u&&u.url||u),ms=/\/rest\/v1\//.test(a)?20000:/\/auth\/v1\/(user|token\?grant_type=refresh_token)/.test(a)?15000:0;
+  if(!ms||!window.AbortController||(o&&o.signal))return fetch(u,o);
+  var c=new AbortController(),t=setTimeout(function(){c.abort(new TypeError("Failed to fetch"))},ms),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,SBO)}catch(e){sb=null}
 function me(){return session&&session.user?session.user:null}
 // Własny nick z tabeli profiles (ustawia się go na stronie głównej: okno „Wybierz swój nick” albo #/konto).

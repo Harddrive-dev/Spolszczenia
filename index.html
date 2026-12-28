@@ -2305,10 +2305,11 @@ $("vwlk").onclick=function(){setView("lk")};$("vwall").onclick=function(){setVie
 // ====== KOMENTARZE ======
 var CM=SUPABASE_URL.indexOf("TWOJ")<0&&SUPABASE_KEY.indexOf("TWOJ")<0&&!!window.supabase;
 // (28.12, zgłoszenie Vetixa) Biblioteka logowania trzymała jedną blokadę na WSZYSTKIE karty: uśpiona karta w tle zatrzymywała zapytania w pozostałych
-// (puste ramki bez końca). Teraz każda karta ma własną kolejkę, a sprawdzenie i odświeżenie sesji ma limit 15 s. To samo w index.html i news.js.
+// (puste ramki bez końca). Teraz każda karta ma własną kolejkę, a sprawdzenie sesji ma limit 15 s i zapytanie do bazy 20 s (potem zwykły komunikat o błędzie zamiast czekania bez końca). To samo w index.html i news.js.
 var SBO={auth:{lock:function(n,t,f){return f()}},global:{fetch:function(u,o){
-  if(!/\/auth\/v1\/(user|token\?grant_type=refresh_token)/.test(String(u&&u.url||u))||!window.AbortController||(o&&o.signal))return fetch(u,o);
-  var c=new AbortController(),t=setTimeout(function(){c.abort()},15000),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
+  var a=String(u&&u.url||u),ms=/\/rest\/v1\//.test(a)?20000:/\/auth\/v1\/(user|token\?grant_type=refresh_token)/.test(a)?15000:0;
+  if(!ms||!window.AbortController||(o&&o.signal))return fetch(u,o);
+  var c=new AbortController(),t=setTimeout(function(){c.abort(new TypeError("Failed to fetch"))},ms),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
 var sb=CM?supabase.createClient(SUPABASE_URL,SUPABASE_KEY,SBO):null;
 var session=null,REDIR=location.origin+location.pathname;
 var PNAME={github:"GitHub",discord:"Discord",google:"Google"};
@@ -2669,7 +2670,7 @@ window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj; // też dla licznik.js (k
 async function loadSubCount(){
   if(!CM||!isMod()){subCnt=0;showSubCount();return}
   if(!subCnt){subCnt=hdrC("sub");if(isAdmin())nwdCnt=hdrC("nwd");showSubCount()}
-  if(typeof lnZgl==="function")lnZgl().then(function(ok){if(ok){lnZap();lnLicz();if(onLn)renderLn()}});   // (21.12) zgłoszenia niedziałających linków są tylko w Pulpit → Linki
+  if(typeof lnZgl==="function")lnZgl().then(function(ok){if(ok){lnZap();lnLicz()}if(onLn)renderLn()});   // (21.12) zgłoszenia niedziałających linków są tylko w Pulpit → Linki
   try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new").neq("kind","link")];
     if(isAdmin())q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));   // (8.12) szkice newsów do zatwierdzenia
     var a=await Promise.all(q),r=a[0];if(!r.error&&typeof r.count==="number"){subCnt=r.count;hdrC("sub",subCnt)}
@@ -5004,7 +5005,7 @@ function renderNz(){var v=$("nzview");if(!v)return;var hd=VBACK+'<div class="puh
   nzPam();var zp=!!(NZ.u&&me()&&me().id===NZ.u);   // pamięć tego samego konta admina – lista od razu, zanim wczyta się rola
   if(!zp&&(authWait()||(me()&&!roleLoaded))){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';v._h=null;return}
   if(!me()||((roleLoaded||!zp)&&!isAdmin())){v.innerHTML=hd+'<p class="msg">Ta strona jest tylko dla administratora.</p>';v._h=null;return}
-  if(!NZ.nw){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Wczytuję newsy…</p>';v._h=null;return}
+  if(!NZ.nw){v.innerHTML=hd+(NZ.zle?'<p class="msg err">Nie udało się wczytać newsów. Odśwież stronę za chwilę.</p>':'<p class="msg"><span class="spn"></span>Wczytuję newsy…</p>');v._h=null;return}
   var h=hd+nzHtml();if(v._h===h&&v.firstElementChild)return;
   var fa=document.activeElement;if(fa&&fa.id==="pnw_inna"&&v.contains(fa)){NZ.odl=1;return}   // wpisywana godzina nie ginie przy przerysowaniu w tle
   v.innerHTML=h;v._h=h}
@@ -5013,7 +5014,7 @@ async function nzLaduj(){if(!CM||!me()||!isAdmin()||NZ.bT)return;NZ.bT=1;
   try{var a=await Promise.all([sb.from("news").select("*").eq("published",false).order("created_at",{ascending:false}).limit(30),
       fetch("/aktualnosci-lektor.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).catch(function(){return null})]);
     if(a[1])NZ.lek=a[1];
-    if(!a[0].error&&Array.isArray(a[0].data)){NZ.nw=a[0].data;NZ.u=me().id;var nd=a[0].data.filter(function(x){return !x.publikuj_o}).length;if(nd!==nwdCnt){nwdCnt=nd;hdrC("nwd",nd);showSubCount()}nzPam(1)}}catch(e){}   // błąd = nic nie zmieniamy (zasada 7)
+    if(!a[0].error&&Array.isArray(a[0].data)){NZ.nw=a[0].data;NZ.u=me().id;var nd=a[0].data.filter(function(x){return !x.publikuj_o}).length;if(nd!==nwdCnt){nwdCnt=nd;hdrC("nwd",nd);showSubCount()}nzPam(1);NZ.zle=0}else NZ.zle=1}catch(e){NZ.zle=1}   // błąd = lista zostaje, a bez listy komunikat (zasada 7)
   NZ.bT=0;if(onNz)renderNz()}
 async function nzZmien(id,zm,info){NZ.zaj=id;NZ.info=null;renderNz();
   try{var w=await sb.from("news").update(zm).eq("id",id).eq("published",false).select("id,title");
@@ -5258,7 +5259,7 @@ function renderLn(){var v=$("lnview");if(!v)return;var mj=modJa();
   if(!mj.mod){if(v._h!=="x"){v.innerHTML=VBACK+hd+'<p class="msg">Ta strona jest tylko dla moderatorów.</p>';v._h="x"}return}
   // (1) zgłoszenia
   var z=LN.z,zh;
-  if(!z)zh='<p class="msg"><span class="spn"></span>Wczytywanie zgłoszeń…</p>';
+  if(!z)zh=LN.err?'<p class="msg">Odśwież stronę za chwilę.</p>':'<p class="msg"><span class="spn"></span>Wczytywanie zgłoszeń…</p>';
   else if(!z.length)zh='<p class="msg">Brak nowych zgłoszeń. 👍</p>';
   else zh=lnGrp().map(function(G){var x=G.x,ids=G.ids.join(","),g=gameByKey(x.d.key),sp=g?lnSpy(g).filter(function(s){return s.id===(x.d.sp||"main")})[0]:null,cur=x.d.currentLink||(sp&&sp.link)||"",nl=G.nl,stary=sp&&cur&&sp.link!==cur;
     return lnRow('<div class="lnt"><a class="lng" href="/gra/'+esc(x.d.key||"")+'/" target="_blank" rel="noopener">'+esc(g?g.game:x.game)+'</a>'+(g&&sp&&lnSpy(g).length>1?'<span class="lns">spolszczenie: '+lnSpTxt(g,sp)+'</span>':'')+'</div>'+

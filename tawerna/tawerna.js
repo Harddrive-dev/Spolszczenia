@@ -342,7 +342,9 @@ function topHtml(){if(!GRYTOP.length)return '<p>Jeszcze żadna gra nie ma wpisó
 // „Na czasie”: gry z największym ruchem w ostatnich 7 dniach (gdy cicho – od początku)
 function topLoad(){if(!sb)return Promise.resolve();var od=new Date(Date.now()-7*864e5).toISOString();
   function q(all){var x=sb.from("tawerna_wpisy").select("gra,odpowiedzi,ostatnia_akt,tytul,tresc").order("ostatnia_akt",{ascending:false}).limit(1000);return all?x:x.gte("ostatnia_akt",od)}
-  return Promise.all([gryLoad(),q(false)]).then(function(a){var r=a[1];if(r.error)return;return(r.data&&r.data.length?Promise.resolve(r):q(true)).then(function(r){var c={};
+  // (28.12) błąd bez zapamiętanej listy: komunikat zamiast „Wczytywanie…” bez końca
+  function zle(){if(GRYTOP)return;var t=$("twtop"),l=$("twlist");if(t)t.innerHTML='<h3>Na czasie</h3><p>Nie udało się wczytać. Odśwież stronę za chwilę.</p>';if(l&&S.view==="feed"&&S.tryb==="czas")l.innerHTML='<div class="twempty"><b>Nie udało się wczytać listy</b>Odśwież stronę za chwilę.</div>'}
+  return Promise.all([gryLoad(),q(false)]).then(function(a){var r=a[1];if(r.error)return zle();return(r.data&&r.data.length?Promise.resolve(r):q(true)).then(function(r){if(r.error)return zle();var c={};
     var TG={};Object.keys(GRY||{}).forEach(function(k){var h=hashtag(GRY[k].n).slice(1).toLowerCase();if(h&&!TG[h])TG[h]=k});
     (r.data||[]).forEach(function(x){var kk={};if(x.gra)kk[x.gra]=1;   // (2.12) także artykuły z Aktualności
       // #tagi we wpisie: tag gry liczy się do tej gry, inne #tagi osobno (każdy tag raz na wpis)
@@ -350,8 +352,8 @@ function topLoad(){if(!sb)return Promise.resolve();var od=new Date(Date.now()-7*
       Object.keys(kk).forEach(function(k){var t=c[k]||(c[k]={k:k,w:0,o:0,d:x.ostatnia_akt});if(k.charAt(0)==="#"&&!t.tag)t.tag=kk[k];t.w++;t.o+=+x.odpowiedzi||0})});
     var nowe=Object.keys(c).map(function(k){return c[k]}).sort(function(a,b){return(b.w*3+b.o)-(a.w*3+a.o)});TOPSW=true;
     nowe.slice(0,30).forEach(function(t){if(!t.tag){var g=gra(t.k);t.n=g?g.n:graNazwa(t.k);t.img=g&&g.img||"";if(g){if(g.ik)t.ik=g.ik;if(g.pl)t.pl=g.pl;if(g.au)t.au=g.au}}});
-    var zm=JSON.stringify(nowe.slice(0,30))!==JSON.stringify((GRYTOP||[]).slice(0,30));var h0=GRYTOP?topHtml():"";GRYTOP=nowe;try{localStorage.setItem("tw.top",JSON.stringify(nowe.slice(0,30)))}catch(e){}
-    var t=$("twtop");if(t&&zm&&topHtml()!==h0)t.innerHTML='<h3>Na czasie</h3>'+topHtml();if(!zm)return;if(S.view==="feed"&&S.tryb==="czas")drawCzas()})},function(){})}
+    var zm=!GRYTOP||JSON.stringify(nowe.slice(0,30))!==JSON.stringify((GRYTOP||[]).slice(0,30));var h0=GRYTOP?topHtml():"";GRYTOP=nowe;try{localStorage.setItem("tw.top",JSON.stringify(nowe.slice(0,30)))}catch(e){}
+    var t=$("twtop");if(t&&zm&&topHtml()!==h0)t.innerHTML='<h3>Na czasie</h3>'+topHtml();if(!zm)return;if(S.view==="feed"&&S.tryb==="czas")drawCzas()})}).catch(zle)}
 // (22.12, właściciel) ta sama tabela co w „Projektach” (.pjtab): miejsce, temat, liczba wpisów i odpowiedzi, ostatnia aktywność
 function drawCzas(){var l=$("twlist");if(!l)return;if(!GRYTOP){topLoad();return}l.style.minHeight="";
   l.innerHTML=GRYTOP.length?'<div class="pjtab cztab"><div class="pjth" aria-hidden="true"><span>Nr</span><span>Temat</span><span>Wpisy</span><span title="Odpowiedzi">💬</span><span>Ostatnio</span></div>'+GRYTOP.slice(0,30).map(function(t,i){
@@ -1579,8 +1581,10 @@ var OKU={tab:"d",f:"",sk:"",sort:"pop",v:"k",j:"",mam:""},OKQ="",OKCN=0;try{var 
 if(!/^[docw]$/.test(OKU.tab))OKU.tab="d";
 // (16.12 wieczorem) „🎁 Za darmo teraz” – osobno od Tawerny (prośba właściciela: wpisy bota zaśmiecały Tawernę). Bot FreeStuff (funkcja darmowe-gry v5)
 // zapisuje gry tylko w tabeli darmowe_gry (pole dane: link, img, cena, s = gra u nas, pl), strona czyta je przez RPC darmowe_gry_teraz; pamięć ok.dr2
-var OKDR=null,OKDRT=0;try{OKDR=JSON.parse(localStorage.getItem("ok.dr2")||"null")}catch(e){}
-function okDarmoLad(){if(!sb||Date.now()-OKDRT<60000)return;OKDRT=Date.now();sb.rpc("darmowe_gry_teraz").then(function(r){if(r.error||!Array.isArray(r.data)){OKDRT=0;return}var s=JSON.stringify(r.data);if(s===JSON.stringify(OKDR))return;OKDR=r.data;try{localStorage.setItem("ok.dr2",s)}catch(e){}okDarmoRys();okTabsRys()},function(){OKDRT=0})}
+var OKDR=null,OKDRT=0,OKDRB=false,OKCB=false;try{OKDR=JSON.parse(localStorage.getItem("ok.dr2")||"null")}catch(e){}
+function okDarmoLad(){if(!sb||Date.now()-OKDRT<60000)return;OKDRT=Date.now();
+  var zle=function(){OKDRT=Date.now()-45000;OKDRB=true;if(!OKDR)okDarmoRys()};   // (28.12) komunikat zamiast pustych ramek, ponowna próba po 15 s (okTik)
+  sb.rpc("darmowe_gry_teraz").then(function(r){if(r.error||!Array.isArray(r.data))return zle();OKDRB=false;var s=JSON.stringify(r.data);if(s===JSON.stringify(OKDR))return;OKDR=r.data;try{localStorage.setItem("ok.dr2",s)}catch(e){}okDarmoRys();okTabsRys()},zle)}
 var OKLP={};
 function okDarmoSk(u,t){var x=okBez((u||"")+" "+(t||""));return /s\.team|steam/.test(x)?"Steam":/epic/.test(x)?"Epic Games":/gog/.test(x)?"GOG":/ubisoft/.test(x)?"Ubisoft":/xbox|microsoft/.test(x)?"Microsoft":/prime|amazon/.test(x)?"Prime Gaming":/itch\.io/.test(x)?"itch.io":""}
 function okDarmoLista(){var teraz=Date.now(),a=(OKDR||[]).map(function(r){var d=r&&r.dane||{},u=okUrl(d.link)||"",x={id:+r.produkt||0,n:String(r.tytul||""),u:u,cena:String(d.cena||""),chw:!!r.chwila,ts:r.do_kiedy?new Date(r.do_kiedy).getTime():0,
@@ -1600,7 +1604,7 @@ function okDarmoKafel(x){var dd=x.ts?new Date(x.ts):null,dt=dd?dd.toLocaleDateSt
       '<span class="okfa"><span class="okfcta">'+(x.chw?'Zagraj ↗':'Odbierz ↗')+'</span></span></div></div>'}
 function okDarmoRys(){var el=$("okdr");if(!el)return;var a=okDarmoLista();if(OKDR)okDarmoLP();
   put(el,'<div class="oksec okfh">'+oki("gift")+'<b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span>'+(isAdmin()?'<button type="button" class="okfadd" data-okadd="1" title="Bot nie znalazł darmowej gry? Dodaj ją ręcznie (widzi tylko admin)">+ Dodaj darmową grę</button>':'')+'</div>'+
-    (a.length?'<div class="okfr">'+a.map(okDarmoKafel).join("")+'</div>':OKDR?'<p class="okfnone">Teraz nie ma darmowych gier. Gdy jakaś się pojawi, zobaczysz ją tutaj.</p>':'<div class="okfr"><div class="twsk okfsk"></div><div class="twsk okfsk"></div><div class="twsk okfsk"></div></div>'))}
+    (a.length?'<div class="okfr">'+a.map(okDarmoKafel).join("")+'</div>':OKDR?'<p class="okfnone">Teraz nie ma darmowych gier. Gdy jakaś się pojawi, zobaczysz ją tutaj.</p>':OKDRB?'<p class="okfnone">Nie udało się wczytać darmowych gier. Za chwilę spróbuję jeszcze raz.</p>':'<div class="okfr"><div class="twsk okfsk"></div><div class="twsk okfsk"></div><div class="twsk okfsk"></div></div>'))}
 // (16.12 wieczorem, prośba właściciela) admin dodaje darmową grę ręcznie, gdy bot FreeStuff jej nie znalazł (np. Skull and Bones) – funkcja darmowe-gry v6
 // {akcja:"podglad"} = nazwa i obrazek ze strony sklepu (podpowiedź), {akcja:"dodaj"} = zapis + ew. ogłoszenie na #gorące-okazje, {akcja:"usun"} = koniec daty
 var OKDSK=["Steam","Epic Games Store","GOG","Prime Gaming","Ubisoft Store","EA app","Humble Bundle","itch.io"];
@@ -1843,7 +1847,7 @@ function okCzatOd(){var u=me(),t=u&&u.created_at?new Date(u.created_at).getTime(
 function okCzatDol(){return !me()?czekaSesja()?"w":"z":okCzatOd()?"n":"f"}
 function okCzatHtml(){var u=me(),l=OKC||[];
   return '<h3>'+oki("chat")+' Czat okazji <span class="oklive"><i></i>na żywo</span></h3>'+
-    '<div class="okml" id="okml">'+(OKC?(l.length?l.map(okMsg).join(""):'<p class="oksub okpusty">Tu jeszcze cisza. Znalazłeś dobrą promocję? Napisz pierwszy!</p>'):'<div class="twsk" style="height:60px"></div>')+'</div>'+
+    '<div class="okml" id="okml">'+(OKC?(l.length?l.map(okMsg).join(""):'<p class="oksub okpusty">Tu jeszcze cisza. Znalazłeś dobrą promocję? Napisz pierwszy!</p>'):OKCB?'<p class="oksub okpusty">Nie udało się wczytać czatu. Za chwilę spróbuję jeszcze raz.</p>':'<div class="twsk" style="height:60px"></div>')+'</div>'+
     (u&&okCzatOd()?'<p class="oknowe" id="okcn">'+oki("hour")+'<span>Nowe konta mogą tu pisać po 24&nbsp;godzinach.</span></p>':
      u?'<form class="okin" id="okcf" autocomplete="off"><input id="okci" maxlength="300" placeholder="Napisz na czacie okazji…" aria-label="Wiadomość na czacie okazji"><button type="submit">Wyślij</button></form>':
      czekaSesja()?'<button type="button" class="okzal" disabled>Sprawdzam logowanie…</button>':
@@ -1855,9 +1859,10 @@ function okCzatRys(){var c=$("okczat");if(!c)return;var l=$("okml"),dol=!l||l.sc
 function okCzatZap(){try{localStorage.setItem("ok.cz",JSON.stringify((OKC||[]).slice(-40)))}catch(e){}}
 function okCzatLaduj(cale){if(!sb)return;OKCT=Date.now();var last=!cale&&OKC&&OKC.length?OKC[OKC.length-1].id:0;
   var q=sb.from("okazje_czat").select(OKPOLA);q=last?q.gt("id",last).order("id",{ascending:true}).limit(40):q.order("id",{ascending:false}).limit(40);
-  q.then(function(r){if(r.error||!r.data)return;var d=r.data;if(!last)OKCP=Date.now();d=d.slice().sort(function(x,y){return x.id-y.id});
+  var zle=function(){OKCB=true;if(!OKC)okCzatRys()};
+  q.then(function(r){if(r.error||!r.data)return zle();OKCB=false;var d=r.data;if(!last)OKCP=Date.now();d=d.slice().sort(function(x,y){return x.id-y.id});
     if(last)d.filter(function(x){return x.id>last}).forEach(okNowe);var nowa=last?(OKC||[]).concat(d.filter(function(x){return x.id>last})).slice(-40):d,stare=JSON.stringify(OKC||null),nw=JSON.stringify(nowa);if(stare===nw)return;
-    OKC=nowa;okCzatZap();lvLoad(nowa.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});okCzatRys()},function(){})}
+    OKC=nowa;okCzatZap();lvLoad(nowa.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});okCzatRys()},zle)}
 // (14.12) czat od razu: Supabase Realtime (INSERT/DELETE w okazje_czat); odpytywanie zostaje jako zapas – co 15 s bez połączenia, co minutę z nim
 var OKRT=null,OKRTOK=false;
 function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazje-czat").on("postgres_changes",{event:"INSERT",schema:"public",table:"okazje_czat"},function(p){var x=p&&p.new;if(!x||!x.id||(OKC||[]).some(function(w){return w.id===x.id}))return;
@@ -1866,7 +1871,7 @@ function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazj
   .subscribe(function(st){var by=OKRTOK;OKRTOK=st==="SUBSCRIBED";if(OKRTOK&&!by&&okJest())okCzatLaduj(true)})}catch(e){OKRT=null}}   // po (ponownym) połączeniu dociągamy, co mogło umknąć
 function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=null;OKRTOK=false}
 function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}okWypTik();if($("okcn")&&!okCzatOd())okCzatRys();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
-  if(document.hidden)return;if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
+  if(document.hidden)return;if(!OKDR)okDarmoLad();if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
 function okStart(){okDarmoRys();okDarmoLad();okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
   if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();okFLaduj();okUlLaduj();okZapLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}
 document.addEventListener("gp-auth",function(){if(!G.ready)return;var u=me();if(!u&&OKF.u){OKF.u="";OKF.m=Object.keys(OKF.m).reduce(function(z,k){z[k]=[OKF.m[k][0],false];return z},{});okFZap()}

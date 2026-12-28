@@ -31205,6 +31205,25 @@
     "upd": "2026-12-28"
   },
   {
+    "game": "Blackthorne",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.1.4",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQBhZphv8r35SJJFRrfCc-T-AdyOCQaddNXsWq3QBpuvypQ?e=oU1T1A",
+    "genre": "Platformówka",
+    "dodano": "2026-12-28",
+    "opis": "Zanim Blizzard zasłynął takimi seriami jak Diablo czy StarCraft, stworzył Blackthorne – mroczną platformówkę z 1994 roku, łączącą rozwiązania znane z Prince of Persia, Another World i Flashbacka z brutalną akcją oraz światem science fantasy.\n\nWcielamy się w Kyle’a Blackthorne’a, który po latach wygnania powraca na rodzinną planetę Tuul, aby wyzwolić ją spod panowania okrutnego Sarlaca. Charakterystyczna oprawa graficzna, klimatyczna muzyka oraz połączenie walki, eksploracji i zagadek sprawiają, że do tej produkcji warto wrócić nawet po wielu latach.",
+    "upd": "2026-12-28",
+    "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, dialogi, plansze fabularne oraz informacje dotyczące sterowania. Do gry dołączyłem również polski poradnik w formacie PDF oraz interaktywny atlas zawierający mapy wszystkich 17 etapów i poziomu treningowego, z możliwością zaznaczania postępów.\n\nDedykowany starter umożliwia wybór ustawień graficznych, w tym klasycznego obrazu pikselowego, wygładzania oraz efektu monitora CRT.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-28"
+    }
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -31269,19 +31288,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-26"
     }
-  },
-  {
-    "game": "Blackthorne",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.1.4",
-    "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQBhZphv8r35SJJFRrfCc-T-AdyOCQaddNXsWq3QBpuvypQ?e=oU1T1A",
-    "genre": "Platformówka",
-    "dodano": "2026-12-28",
-    "opis": "Zanim Blizzard zasłynął takimi seriami jak Diablo czy StarCraft, stworzył Blackthorne – mroczną platformówkę z 1994 roku, łączącą rozwiązania znane z Prince of Persia, Another World i Flashbacka z brutalną akcją oraz światem science fantasy.\n\nWcielamy się w Kyle’a Blackthorne’a, który po latach wygnania powraca na rodzinną planetę Tuul, aby wyzwolić ją spod panowania okrutnego Sarlaca. Charakterystyczna oprawa graficzna, klimatyczna muzyka oraz połączenie walki, eksploracji i zagadek sprawiają, że do tej produkcji warto wrócić nawet po wielu latach.",
-    "upd": "2026-12-28"
   }
 ]

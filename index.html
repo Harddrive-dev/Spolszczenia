@@ -1404,6 +1404,95 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 
 /* (15.12 wieczorem) miejsce na pulsujące „NOWOŚCI” nad Aktualnościami od pierwszej klatki – wcześniej dokładał je dopiero licznik.js (defer), pasek podskakiwał o kilka px po F5 */
 .btn.aknav,.hbar .btns a.btn[href="/aktualnosci/"]{position:relative;overflow:visible}.hbar .btns{padding-top:11px!important;margin-top:-7px}
+/* (28.12, makieta „Okładki w tle” + „Droga do poziomu” wybrana przez właściciela) PROFIL GRACZA. pg* = nowy profil, pf* = wspólne części (wpisy, zakładki, okienka) */
+#profview{--pgz:#f5b301;--pgzt:#7d5a00}
+:root:is([data-theme="dark"],.hw,.jes,.swi) #profview{--pgzt:#f5b301}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #profview{--pgzt:#f5b301}}
+#profview .pgh{container-type:inline-size;position:relative;padding:0;isolation:isolate;margin-bottom:20px}
+#profview .pgw{position:absolute;z-index:-1;inset:0 0 auto;height:var(--pgwh,320px);overflow:hidden;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#profview .pgw>div{position:absolute;left:-5%;right:-5%;top:-80px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;transform:rotate(-6deg)}
+#profview .pgw img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--line)}
+#profview .pgw::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--surface) 0,color-mix(in srgb,var(--surface) 94%,transparent) 36%,color-mix(in srgb,var(--surface) 58%,transparent) 70%,color-mix(in srgb,var(--surface) 22%,transparent))}
+#profview .pgt{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 24px;padding:138px 28px 26px}
+#profview .pgav{position:relative;flex:none;width:148px;height:148px;border-radius:50%;background:var(--surface)}
+#profview .pgav>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#profview .pgav .pfav{position:absolute;inset:11px;width:auto;height:auto;font-size:54px}
+#profview .pgav .pflv{right:auto;left:50%;bottom:-19px;transform:translateX(-50%);font-size:14px;padding:4px 12px;white-space:nowrap}
+#profview .pgav .pfedit{right:-6px;top:-4px}
+#profview .pgi{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px}
+#profview .pfn{gap:8px 14px}#profview .pgi .pfn h2{font-size:clamp(32px,3.2vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+#profview .pfn .pfr{border-radius:99px;font-size:14px;padding:4px 12px}
+#profview .pgi .pfbio{margin:0;font-size:17px;line-height:1.45;max-width:680px}#profview .pgi .pfom0{margin:0}
+#profview .pgc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#profview .pgc :is(.pfpl,.pflk){display:inline-flex;align-items:center;min-height:32px;box-sizing:border-box;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600;color:var(--text);background:color-mix(in srgb,var(--bg) 55%,transparent);border-color:color-mix(in srgb,var(--text) 24%,transparent)}
+#profview .pgc a:is(.pfpl,.pflk):is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+#profview .pgc small{font-size:14px;color:var(--muted)}
+#profview .pgt .pfgraw{margin-left:auto;gap:8px}
+@media(min-width:701px){@container (max-width:917px){#profview .pgt .pfgraw{margin:0 auto 0 172px}}}
+#profview .pgt a.pfgra{gap:14px;max-width:300px;box-sizing:border-box;padding:10px 18px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);border-color:color-mix(in srgb,var(--text) 24%,transparent)}
+#profview .pgt a.pfgra:is(:hover,:focus-visible){border-color:var(--accent);transform:translateY(-2px)}
+#profview .pgt a.pfgra img{width:56px;height:84px;border-radius:8px;flex:none}#profview .pgt a.pfgra span{min-width:0}
+#profview .pgt a.pfgra small{display:block;font-size:13px;font-weight:700;color:var(--pgzt)}#profview .pgt a.pfgra b{font-size:16px;line-height:1.3;color:var(--text);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#profview .pgt .pfgred{width:38px;height:38px;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--text)}
+#profview .pgt button.pfgra0{min-height:44px;padding:8px 16px;font-size:15px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--text)}
+#profview .pgt .pfgrp{left:auto;right:0;transform:none}
+#profview .pgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:solid var(--line);border-width:1px 0}
+#profview .pgs>*{display:block;background:var(--surface);border:0;border-radius:0;padding:18px 10px;text-align:center;color:var(--text);text-decoration:none;transition:background-color .15s}
+#profview .pgs a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 12%,var(--surface));transform:none;box-shadow:none;outline:none}
+#profview .pgs b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--text)}#profview .pgs .pfrk b{color:var(--pgzt)}
+#profview .pgs small{font-size:14px;color:var(--muted)}
+#profview .pgr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+#profview .pgr .pftb{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+#profview .pgr .pftb a{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:0 16px;border:0;border-radius:12px;font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);transition:background-color .15s,color .15s}
+#profview .pgr .pftb a:hover{color:var(--text);background:color-mix(in srgb,var(--text) 7%,transparent)}#profview .pgr .pftb a.on{color:var(--text);background:color-mix(in srgb,var(--text) 11%,var(--bg))}
+#profview .pgr .pftb a i{display:none}#profview .pgr .pftb a span{position:static;margin:0;font-size:12px}
+#profview .pgr .pfa{margin:0;gap:10px;justify-content:flex-end}#profview .pgr .pfa .btn{min-height:44px;box-sizing:border-box}
+#profview .pgr .pfhs{min-height:44px;box-sizing:border-box;border-radius:12px;padding:0 16px;font-size:15px;font-weight:600;color:var(--text)}
+#profview .pgr .pfhs.on{color:#f91880}
+#profview .pgr .pfai{flex-basis:100%;margin:0;text-align:right}
+#profview .pgh .pfhs.own{align-self:center}
+/* zakładki Wpisy, Powiadomienia, Wiadomości, Znajomi: niski nagłówek, żeby treść była od razu na ekranie */
+#profview .pgh.sub{--pgwh:112px}#profview .pgh.sub .pgt{align-items:center;gap:16px;padding:20px 24px 14px}
+#profview .pgh.sub .pgw>div{top:-120px}#profview .pgh.sub .pgw::after{background:linear-gradient(to top,var(--surface) 0,color-mix(in srgb,var(--surface) 80%,transparent))}
+#profview .pgh.sub .pfav{width:72px;height:72px;font-size:30px;flex:none}#profview .pgh.sub .pgi{gap:2px;flex-basis:200px}#profview .pgh.sub .pfn h2{font-size:26px}#profview .pgh.sub .pgi small{font-size:14px;color:var(--muted)}
+/* dwie kolumny (wąsko: jedna pod drugą) */
+#profview .pgk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
+#profview .pgl{container-type:inline-size;flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:20px}#profview .pgp{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
+#profview .pgk .pfc{margin:0;padding:24px}
+#profview .pgk .pfall{line-height:1.6}#profview .pgk h3{display:flex;align-items:center;gap:4px 9px}#profview .pgk h3 :is(i,.pfall){flex:none}#profview .pgk h3.pfuh{flex-wrap:wrap}#profview .pgk .pfuh>i{margin-right:0}
+#profview .pgd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#profview .pgd li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14px;line-height:1.35;color:var(--muted)}
+#profview .pgd li>b{position:relative;z-index:1;display:grid;place-items:center;width:62px;height:62px;box-sizing:border-box;border:5px solid var(--surface);border-radius:50%;background:color-mix(in srgb,var(--text) 9%,var(--surface));font-size:23px;font-weight:800}
+#profview .pgd :is(.z,.t)>b{background:var(--pgz);color:#1b1408}#profview .pgd .t>b{box-shadow:0 0 0 3px var(--accent)}
+#profview .pgd em{display:block;font-style:normal;font-weight:700}#profview .pgd :is(.z,.t) em{color:var(--text)}#profview .pgd .n em{color:var(--pgzt)}
+#profview .pgd .pfbar{position:absolute;left:calc(50% + 28px);right:calc(-50% + 28px);top:27px;height:8px;border:0;border-radius:0;background:color-mix(in srgb,var(--text) 14%,var(--surface))}
+#profview .pgd .pfbar i{background:var(--pgz)}
+#profview .pgk .pfug{gap:14px;grid-template-columns:repeat(var(--k,6),minmax(0,1fr))}#profview .pgk .pfug .thumb{border-radius:12px}#profview .pgk .pfug .pasw .thumb{border-radius:0}
+@container (min-width:1000px){#profview .pgk .pfug{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
+#profview .pgz{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:var(--bg);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+#profview .pgz+.pgz{margin-top:10px}#profview a.pgz:is(:hover,:focus-visible){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18);outline:none}
+#profview .pgz>b{flex:none;width:40px;font-size:19px;font-weight:800;color:var(--pgzt)}#profview .pgz.ok>b{color:var(--ok)}
+#profview .pgz>span{min-width:0;font-size:15px;font-weight:700;line-height:1.35}#profview .pgz small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+#profview .pgn{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+#profview .pgp .pfl{padding:11px 0;font-size:15px}#profview .pgp .pfl:last-child{padding-bottom:0;border:0}#profview .pgp .pfl b{color:var(--text)}
+#profview .pgp .pfkz{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#profview .pfkza:only-child{grid-column:1/-1;aspect-ratio:auto;min-height:126px}
+#profview .pgk .pfkm p{-webkit-line-clamp:2;margin:4px 0 6px}#profview .pgk .pfkf .pfbtn{display:none}#profview .pgk .pfkh{flex-wrap:nowrap}#profview .pgk .pfkh>:not(.pfgl){flex:none}#profview .pgk .pfkh .pfgl{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#profview .pgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}#profview .pgo p{flex:1 1 260px;margin:0;color:var(--muted);line-height:1.5}
+@media(max-width:700px){
+ #profview .pgh{--pgwh:330px;margin-bottom:14px}#profview .pgw>div{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;top:-36px}
+ #profview .pgw::after{background:linear-gradient(to top,var(--surface) 0,color-mix(in srgb,var(--surface) 96%,transparent) 34%,color-mix(in srgb,var(--surface) 56%,transparent) 62%,color-mix(in srgb,var(--surface) 18%,transparent))}
+ #profview .pgt{padding:112px 16px 20px;gap:26px 14px}#profview .pgav{width:122px;height:122px}#profview .pgi{flex-basis:100%}#profview .pgi .pfbio{font-size:16px}
+ #profview .pfn,#profview .pfomr{justify-content:flex-start}#profview .pgi .pfbio{margin:0}
+ #profview .pgt .pfgraw{margin:0;width:100%}#profview .pgt a.pfgra{flex:1;max-width:none}#profview .pgt .pfgrp{left:0;right:0;width:auto}
+ #profview .pgs{grid-template-columns:repeat(6,minmax(0,1fr))}#profview .pgs>*{grid-column:span 2;padding:14px 6px}#profview .pgs>:nth-child(-n+2){grid-column:span 3}#profview .pgs b{font-size:25px}#profview .pgs small{font-size:13px;line-height:1.3;display:block}
+ #profview .pgr{padding:12px 14px 14px}#profview .pgr .pftb{gap:2px;width:100%}#profview .pgr .pftb a{padding:0 11px;font-size:15px}
+ #profview .pgr .pfa{width:100%;gap:8px}html #profview .pgr .pfa :is(.btn,.pfhs):not(#x){flex:1 1 auto;justify-content:center;padding:0 8px;font-size:14px}#profview .pgr .pfa .on.btn{flex-basis:100%}#profview .pgr .pfai{text-align:left}
+ #profview .pgh.sub{--pgwh:96px}#profview .pgh.sub .pgt{padding:16px 16px 6px;gap:14px}#profview .pgh.sub .pfav{width:58px;height:58px;font-size:24px}#profview .pgh.sub .pfn h2{font-size:22px}
+ #profview .pgk,#profview .pgl,#profview .pgp{gap:14px}#profview .pgl,#profview .pgp{flex:1 1 100%}#profview .pgk .pfc{padding:20px 16px}
+ #profview .pgd{grid-template-columns:repeat(3,minmax(0,1fr))}#profview .pgd .m{display:none}
+ #profview .pgk .pfug{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#profview .pgk .pfug.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){#profview :is(.pgz,.pgs>*){transition:none}}
 </style>
 <script>
 /* (24.12) NOWY WYGLĄD – dla wszystkich; ?nowy=0 pokazuje stary (pamięć „wyg2” = "0"), ?nowy=1 wraca do nowego. Kod jest w 2 miejscach: index.html i aktualnosci/theme.js; po zmianie nowy.css podnieść W2V w obu. */
@@ -3538,7 +3627,7 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__vs&&/class="spn"/.test(h))return; /* (5.12) na ekranie jest zapamiętany widok – nie podmieniamy go na kręciołek */if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","nz.c","ln.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","dst.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","pgt.c","nz.c","ln.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","dst.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -3829,12 +3918,6 @@ function powUI(){liczUstaw("pow",POWN);liczUstaw("msg",MSGN);liczUstaw("znaj",ZN
   // (6.12) panel konta przeliczany PO wpisaniu nowych liczb (wiadomości, powiadomienia, znajomi) i na każdym widoku z panelem – wcześniej tylko na profilu i o krok za późno
   if(typeof sideUI==="function"&&$("pfsideg"))sideUI()}
 var PF_RANGA={admin:"ADMIN",mod:"MODERATOR",opiekun:"OPIEKUN",dev:"DEV"};
-// Na własnym profilu: ile ocen zostało na dziś (limit 3, liczą się nowe oceny – zmiana oceny nie) i czy jest już głos w tym tygodniu
-function pfAktOc(d){var a=PRF.akt;if(!d.wlasny||!a||a.oc==null)return "";var z=Math.max(0,3-a.oc);
-  return z?'<em class="pfdz ok">Dziś możesz ocenić jeszcze <span class="pfz">'+z+'</span> z 3</em>':'<em class="pfdz">Dzisiejszy limit wykorzystany – wróć jutro</em>'}
-function pfAktGlos(d){var a=PRF.akt;if(!d.wlasny||!a||a.gl==null)return "";
-  var g=a.gl&&typeof a.gl==="string"?gameByKey(a.gl):null;
-  return a.gl?'<em class="pfdz">✓ W tym tygodniu już zagłosowałeś'+(g?': <a class="pfgl" href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a>':'')+'</em>':'<a class="pfdz ok" href="#/glosowanie">W tym tygodniu jeszcze nie głosowałeś – zagłosuj ›</a>'}
 // (5.12) kafelki „status dnia” (głos w tym tygodniu, ile ocen dziś) z pamięci („pfa.c”, ten sam dzień) – bez zmiany tekstu chwilę po odświeżeniu
 function pfDzis(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function pfAktC(){try{var j=jaId(),c=JSON.parse(localStorage.getItem("pfa.c")||"null");if(j&&c&&c.u===j.id&&c.dz===pfDzis())return {oc:c.oc,gl:c.gl}}catch(e){}return null}
@@ -3844,6 +3927,56 @@ async function pfAktLoad(){if(!CM||!me())return;var t=PRF.t,od=new Date();od.set
 // ranga z platformą (np. „OPIEKUN PSP”) – funkcja „profil” zwraca ją w polu „ranga”
 function pfRanga(d){if(d&&d.rola==="dev")return "DEV"+(d.ranga&&d.ranga!=="DEV"?" · "+d.ranga:"");   // (2.12) DEV z nazwą grupy (funkcja profil: ranga = grupa)
   return d&&d.ranga?String(d.ranga).toUpperCase():(d&&PF_RANGA[d.rola])||""}
+// ====== NOWY PROFIL (28.12, makieta „1 · Okładki w tle” z „Drogą do poziomu” z makiety 3) – góra: ściana okładek gracza, zdjęcie z paskiem poziomu dookoła, liczby, zakładki; niżej dwie kolumny ======
+// Okładki za nagłówkiem: u twórcy – spolszczenia jego grupy, u innych – pokazane na profilu ulubione i „Teraz gram w”; za mało (mniej niż 4) → dopełnione popularnymi grami.
+// NIGDY ocenione gry – oceny są anonimowe. Lista zapamiętana („pgt.c”, 10 profili), więc tło jest od razu i nie zmienia się przy każdym wejściu.
+function pgGry(k){var w={},o=[];if(!k.length)return o;k.forEach(function(x){w[x]=1});var m={};items.forEach(function(g){var y=keyOf(g);if(w[y]===1&&!m[y])m[y]=g});k.forEach(function(x){if(m[x])o.push(m[x])});return o}
+function pgGrupa(d){if(!items.length||!d.ranga||d.rola!=="dev")return [];var gl=String(d.ranga).split(/\s*\/\s*/).filter(Boolean).map(function(x){return x.toLowerCase()});
+  return items.filter(function(g){var au=[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase();return gl.some(function(x){return au.indexOf(x)>=0})}).sort(function(x,y){return String(y.dodano||"").localeCompare(String(x.dodano||""))||(x.game||"").localeCompare(y.game||"","pl")})}
+function pgTlo(d){var c={},x=pfDod(d),K=[],add=function(u){if(imgOk(u)&&K.indexOf(u)<0&&K.length<12)K.push(u)};try{c=JSON.parse(localStorage.getItem("pgt.c")||"{}")||{}}catch(e){}
+  var z=c[d.id];if(!items.length||!d.dod)return z?z.l:[];
+  pgGrupa(d).forEach(function(g){add(g.img)});
+  if(K.length<4)pgGry((!d.wlasny||x.pokaz_ulubione?x.ulubione||[]:[]).concat((x.omnie||{}).gra||[])).forEach(function(g){add(g.img)});
+  var w=K.length,pp=[];if(w<4){if(z&&z.p&&z.p.length&&Date.now()-z.t<30*864e5)pp=z.p;
+    else{try{var q=JSON.parse(localStorage.getItem("pop.c")).d;(q.d7||[]).concat(q.d1||[]).forEach(function(y){if(y.img&&pp.indexOf(y.img)<0)pp.push(y.img)})}catch(e){}
+      if(pp.length<6)items.filter(function(g){return g.status==="Gotowe"&&imgOk(g.img)&&!/^The Yakyuuken Special/.test(g.game)}).slice(0,10).forEach(function(g){if(pp.indexOf(g.img)<0)pp.push(g.img)});pp=pp.slice(0,10)}
+    pp.forEach(function(u){if(K.length<8)add(u)})}
+  if(!z||JSON.stringify(z.l)!==JSON.stringify(K)){c[d.id]={l:K,p:pp,t:Date.now()};Object.keys(c).sort(function(p,r){return c[r].t-c[p].t}).slice(10).forEach(function(k){delete c[k]});try{localStorage.setItem("pgt.c",JSON.stringify(c))}catch(e){}}
+  return K}
+// 20 okładek (komputer 2 rzędy po 10, telefon 4 po 5) – przesunięcie tak dobrane, żeby ta sama okładka nie wypadła obok siebie ani pod sobą
+function pgSciana(d){var K=pgTlo(d),n=K.length,p=1,h="";if(!n)return '<div class="pgw" aria-hidden="true"></div>';while(p<n&&((5+p)%n===0||(10+2*p)%n===0||(1+p)%n===0))p++;
+  for(var i=0;i<20;i++)h+='<img alt="" decoding="async" fetchpriority="low" onerror="this.style.visibility=\'hidden\'" src="'+esc(K[(i+Math.floor(i/5)*p)%n])+'">';
+  return '<div class="pgw" aria-hidden="true"><div>'+h+'</div></div>'}
+function pgLiczba(n,t,href,kl,tt){var w='<b>'+n+'</b><small>'+t+'</small>';return href?'<a'+(kl?' class="'+kl+'"':'')+' href="'+esc(href)+'"'+(tt?' title="'+tt+'"':'')+'>'+w+'</a>':'<div>'+w+'</div>'}
+function pgAv(d,n,av,lv,ed){return '<div class="pfav'+(ed?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+(lv?'<span class="pflv">Lv '+lv+'</span>':'')+(ed?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'}
+function pgGora(d,li,pr,pan,n,av,dl){var rg=pfRanga(d),nz='<div class="pfn"><h2>'+esc(n)+'</h2>'+(rg?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(rg)+'</span>':'');
+  var zk='<nav class="pftb" aria-label="Zakładki profilu"><a href="'+esc(pfUrl(d,""))+'" class="'+(PRF.sub?"":"on")+'"><i><i class=ik-user></i></i><em>Profil</em></a><a href="'+esc(pfUrl(d,"wpisy"))+'" class="'+(PRF.sub==="wpisy"?"on":"")+'"><i><i class=ik-chat></i></i><em>Wpisy</em> <span>'+d.komentarze+'</span></a>'+
+    // (6.12) zakładka WIADOMOŚCI usunięta (prośba właściciela) – Wiadomości są w panelu konta / menu z awatara i pod ✉️ w pasku
+    (d.wlasny?'<a href="'+esc(pfUrl(d,"powiadomienia"))+'" class="'+(PRF.sub==="powiadomienia"?"on":"")+'"><i><i class=ik-bell></i></i><em>Powiadomienia</em> '+liczSpan("pow",POWN,"nw")+'</a>':'')+'</nav>';
+  if(PRF.sub)return '<div class="pfc pgh sub">'+pgSciana(d)+'<div class="pgt">'+pgAv(d,n,av)+'<div class="pgi">'+nz+'</div><small>Poziom '+li.lv+' · '+d.punkty+' pkt</small></div></div><div class="pgr">'+zk+'</div></div>';
+  var om=pgOmnie(d,dl),zg=+d.zgloszenia||0,o=2*Math.PI*47.6;
+  return '<div class="pfc pgh">'+pgSciana(d)+'<div class="pgt"><div class="pgav"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-width="4.200"><circle cx="50" cy="50" r="47.6" stroke="var(--line)"/><circle cx="50" cy="50" r="47.6" stroke="var(--pgz)" stroke-linecap="round" stroke-dasharray="'+(o*Math.max(2,pr)/100).toFixed(1)+' 400"/></svg>'+pgAv(d,n,av,li.lv,d.wlasny)+'</div>'+
+    '<div class="pgi">'+nz+(d.wlasny?pfSerce(d):'')+'</div>'+om.h+'</div>'+om.gra+'</div>'+
+    '<div class="pgs">'+pgLiczba(d.ranking?d.ranking+".":"—","miejsce w rankingu","#/ranking","pfrk","Zobacz ranking graczy")+pgLiczba(d.punkty,rgPkt(d.punkty))+pgLiczba(zg,rgOdm(zg,"przyjęte zgłoszenie","przyjęte zgłoszenia","przyjętych zgłoszeń"))+pgLiczba(d.komentarze,rgOdm(d.komentarze,"wpis","wpisy i odpowiedzi","wpisów i odpowiedzi"),pfUrl(d,"wpisy"))+pgLiczba(d.lajki,rgOdm(d.lajki,"serduszko","serduszka","serduszek"),"","","")+'</div>'+
+    '<div class="pgr">'+zk+(d.wlasny?'<div class="pfa"><button class="btn" type="button" id="pfomed"><i class=ik-pencil></i> Edytuj profil</button><button class="btn" type="button" id="pfkonto"><i class=ik-gear></i> Ustawienia</button></div>':pfAkcje(d))+'</div></div>'}
+// „Droga do poziomu”: dwa poprzednie poziomy, obecny i dwa następne (na telefonie bez poprzednich). Progi jak w lvInfo.
+function pgProg(l){if(l<6)return [0,30,80,150,250][l-1];var od=250,gap=150;for(var i=5;i<l;i++){od+=gap;gap+=50}return od}
+function pgDroga(d,li,pr,pan){var a=Math.max(1,li.lv-2),h="",br=li["do"]-d.punkty;
+  for(var l=a;l<a+5;l++){var k=l<li.lv?"z":l===li.lv?"t":l===li.lv+1?"n":"";
+    h+='<li class="'+(k+(l<li.lv||l>li.lv+2?" m":"")).trim()+'"><b>'+l+'</b><span><em>'+(k==="z"?"zdobyty":k==="t"?(d.wlasny?"tu jesteś":"teraz"):k==="n"?"brakuje "+br+" pkt":"później")+'</em>od '+pgProg(l)+' pkt</span>'+
+      (l===a+4?"":k==="t"?'<span class="pfbar'+pan+'"><i style="width:'+pr+'%"></i></span>':'<span class="pfbar"'+(l<li.lv?' data-p="1"><i style="width:100%"':'><i style="width:0"')+'></i></span>')+'</li>'}
+  return '<div class="pfc"><h3><i class=ik-chart></i> Droga do poziomu '+(li.lv+1)+'<span class="pfall">'+d.punkty+' / '+li["do"]+' pkt</span></h3><ol class="pgd">'+h+'</ol></div>'}
+function pgStat(d){function w(t,n){return '<div class="pfl"><span>'+t+'</span><b>'+n+'</b></div>'}
+  return '<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3>'+w("Punkty w tym tygodniu",d.tydzien)+w("Punkty z 30 dni",d.miesiac)+w("Głosy na grę tygodnia",d.glosy)+w("Ocenione spolszczenia",d.oceny)+(d.wlasny&&d.ulubione!=null?w("Gry w ulubionych",d.ulubione):"")+'</div>'}
+// „Zdobądź punkty” (tylko na własnym profilu): co jeszcze można zrobić dziś / w tym tygodniu – stan z pfAktLoad
+function pgZdob(d){var a=PRF.akt||{},z=a.oc==null?null:Math.max(0,3-a.oc),g=a.gl&&typeof a.gl==="string"?gameByKey(a.gl):null;
+  return '<div class="pfc"><h3><i class=ik-star></i> Zdobądź punkty</h3>'+
+    (a.gl?'<div class="pgz ok"><b>✓</b><span>Głos na grę tygodnia<small>w tym tygodniu już oddany'+(g?': <a class="pfgl" href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a>':'')+'</small></span></div>'
+      :'<a class="pgz" href="#/glosowanie"><b>+5</b><span>Zagłosuj na grę tygodnia<small>'+(a.gl===false?"w tym tygodniu jeszcze bez głosu":"raz w tygodniu")+'</small></span></a>')+
+    (z===0?'<div class="pgz ok"><b>✓</b><span>Oceny spolszczeń<small>dzisiejszy limit wykorzystany, wróć jutro</small></span></div>'
+      :'<div class="pgz"><b>+2</b><span>Oceń spolszczenie na stronie gry<small>'+(z==null?"do 3 dziennie":"dziś zostało: "+z+" z 3")+'</small></span></div>')+
+    '<a class="pgz" href="#/dodaj"><b>+10</b><span>Zgłoś nową grę albo poprawkę<small>punkty po zatwierdzeniu</small></span></a>'+
+    '<p class="pgn">W Tawernie: +3 za każde ▲ i +1 za każde serduszko pod Twoim wpisem.</p></div>'}
 function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez „← Wróć do katalogu” na profilach – do katalogu prowadzi „Katalog gier” w pasku u góry
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
   if(window.__PSNON){if(!items.length||!PRF.data)return;window.__PSNON=0} // (5.12) na ekranie jest migawka – czekamy na katalog i dane, żeby nie rysować profilu „bez połowy” (skakało)
@@ -3852,28 +3985,21 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez 
   if(PRF.err){v.innerHTML=hd+'<div class="pfc"><p class="msg err">Nie udało się wczytać profilu. Spróbuj odświeżyć stronę.</p></div>';return}
   if(PRF.data===null){v.innerHTML=hd+'<div class="pfc"><p class="msg"><span class="spn"></span>Wczytywanie profilu…</p></div>';return}
   if(!PRF.data){v.innerHTML=hd+'<div class="pfc"><p class="msg">Nie znaleziono takiego profilu.</p></div>';return}
-  var d=PRF.data,li=lvInfo(d.punkty),pr=Math.max(0,Math.min(100,Math.round((d.punkty-li.od)*100/Math.max(1,li["do"]-li.od)))),n=d.nick||"Gracz",av=pfAv(d);
+  var d=PRF.data;["punkty","komentarze","lajki","tydzien","miesiac","glosy","oceny","zgloszenia"].forEach(function(k){d[k]=+d[k]||0}); // brak liczby = 0, nigdy „undefined”
+  var li=lvInfo(d.punkty),pr=Math.max(0,Math.min(100,Math.round((d.punkty-li.od)*100/Math.max(1,li["do"]-li.od)))),n=d.nick||"Gracz",av=pfAv(d);
   // (2.12) pasek poziomu „ładuje się” jak w Tawernie: przy wejściu na profil i gdy zmienią się punkty (nie przy zmianie zakładki);
   // gdy profil przerysuje się w trakcie animacji, animacja leci dalej (ujemne opóźnienie)
   var pk=d.id+"|"+pr;if(PFBAR.k!==pk&&window.__PSN&&__PSN.k===pk){PFBAR={k:pk,t:__PSN.t}}window.__PSN=null;var pa=PFBAR.k!==pk?(PFBAR={k:pk,t:Date.now()},0):Date.now()-PFBAR.t,pan=pa<1100?' an" style="--pd:-'+Math.round(pa/50)*50+'ms':'';
   var dl=d.dolaczyl?new Date(d.dolaczyl).toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"}):"";
-  sideUI();setTimeout(sideUI,0);var h=(d.wlasny?"":hd)+'<div class="pfc"><div class="pfh"><div class="pfavw"><div class="pfav'+(d.wlasny?' ed" id="pfaved" role="button" tabindex="0" title="Zmień zdjęcie profilowe':'')+'">'+(av?'<img alt="" referrerpolicy="no-referrer" src="'+esc(av)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'<span class="pflv">Lv '+li.lv+'</span>'+(d.wlasny?'<span class="pfedit" aria-hidden="true">✎</span>':'')+'</div>'+pfSerce(d)+'</div><div>'+
-    '<div class="pfn"><h2>'+esc(n)+'</h2>'+(pfRanga(d)?'<span class="pfr'+(d.rola==="dev"?" dev":"")+'">'+esc(pfRanga(d))+'</span>':'')+'</div><p class="pfj">'+(dl?'Na GryPoPolsku.pl od '+esc(dl):'')+'</p>'+pfOmnie(d)+
-    '<div class="pfbar'+pan+'"><i style="width:'+pr+'%"></i></div><div class="pfbl"><span>Poziom <b>'+li.lv+'</b></span><span><b>'+d.punkty+'</b> / '+li["do"]+' pkt – jeszcze <b>'+(li["do"]-d.punkty)+' pkt</b> do poziomu '+(li.lv+1)+'</span></div>'+
-    '<div class="pft"><div><b>'+d.punkty+'</b><small>punktów razem</small></div><div><b>'+d.tydzien+'</b><small>w tym tygodniu</small></div><div><b>'+d.miesiac+'</b><small>ostatnie 30 dni</small></div><a class="pfrk" href="#/ranking" title="Zobacz ranking graczy"><b>'+(d.ranking?"#"+d.ranking:"—")+'</b><small>w rankingu ›</small></a></div>'+
-    (d.wlasny?'<div class="pfa"><button class="btn" type="button" id="pfomed"><i class=ik-pencil></i> Edytuj profil</button><button class="btn" type="button" id="pfkonto"><i class=ik-gear></i> Ustawienia konta</button></div>':pfAkcje(d))+'</div></div>'+
-    '<nav class="pftb"><a href="'+esc(pfUrl(d,""))+'" class="'+(PRF.sub?"":"on")+'"><i><i class=ik-user></i></i><em>Profil</em></a><a href="'+esc(pfUrl(d,"wpisy"))+'" class="'+(PRF.sub==="wpisy"?"on":"")+'"><i><i class=ik-chat></i></i><em>Wpisy</em> <span>'+d.komentarze+'</span></a>'+
-    // (6.12) zakładka WIADOMOŚCI usunięta (prośba właściciela) – Wiadomości są w panelu konta / menu z awatara i pod ✉️ w pasku
-    (d.wlasny?'<a href="'+esc(pfUrl(d,"powiadomienia"))+'" class="'+(PRF.sub==="powiadomienia"?"on":"")+'"><i><i class=ik-bell></i></i><em>Powiadomienia</em> '+liczSpan("pow",POWN,"nw")+'</a>':'')+'</nav></div>';
+  sideUI();setTimeout(sideUI,0);var h=pgGora(d,li,pr,pan,n,av,dl);
   if(PRF.t&&PRF.data){clearTimeout(PSNT);PSNT=setTimeout(profSnapSave,1500)}
   if(PRF.sub==="wpisy"){pfSet(v,h+pfKomHtml(d));return}
   if(PRF.sub==="wiadomosci"&&d.wlasny){v.innerHTML=h+wmHtml(d);wmPo();return}
   if(PRF.sub==="znajomi"&&d.wlasny){pfSet(v,h+znHtml());return}
   // Powiadomienia – osobna zakładka (tylko na własnym profilu); lista może rosnąć, nie rozpycha już kolumny ze statystykami
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3><i class=ik-bell></i> Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
-  var st='<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3><div class="pfl"><span>Głosy na grę tygodnia</span><b>'+d.glosy+'</b></div><div class="pfl"><span>Ocenione spolszczenia</span><b>'+d.oceny+'</b></div><div class="pfl"><span>Zatwierdzone zgłoszenia</span><b>'+(+d.zgloszenia||0)+'</b></div><a class="pfl pfll" href="'+esc(pfUrl(d,"wpisy"))+'"><span>Wpisy i odpowiedzi</span><b>'+d.komentarze+' ›</b></a><div class="pfl"><span>Otrzymane <i class=ik-heart></i></span><b>'+d.lajki+'</b></div>'+(d.wlasny&&d.ulubione!=null?'<div class="pfl"><span>Gry w ulubionych</span><b>'+d.ulubione+'</b></div>':'')+'</div>';
-  h+=pfTworca(d)+pfKacik(d)+pfUlub(d)+pfOstatnie(d)+'<div class="pfg jeden">'+st+'</div>';
-  if(d.wlasny)h+='<div class="pfc"><h3><i class=ik-star></i> Jak zdobywać punkty</h3><div class="pfk"><div><b>+5 pkt</b><span>Głos na grę tygodnia</span>'+(pfAktGlos(d)||'<small>raz w tygodniu</small>')+'</div><div><b>+2 pkt</b><span>Ocena spolszczenia</span>'+(pfAktOc(d)||'<small>do 3 dziennie, raz na spolszczenie</small>')+'</div><div><b>+3 pkt</b><span>▲ Podbicie Twojego wpisu</span><small>od innej osoby, strzałką ▲ w Tawernie</small></div><div><b>+1 pkt</b><span><i class=ik-heart></i> pod Twoim wpisem</span><small>od innej osoby, bez limitu</small></div><div><b>+10 pkt</b><span>✅ Przyjęte zgłoszenie</span><small>nowa gra albo poprawka, po zatwierdzeniu – też 🏅 trafne zgłoszenie w Tawernie</small></div></div></div>';
+  var kl=(pfDod(d).zdjecia||[]).length>0||!d.komentarze; // Kącik gracza ze zdjęciami (albo gdy nie ma wpisów) w szerokiej kolumnie, pusty – w wąskiej
+  h+='<div class="pgk"><div class="pgl">'+(d.wlasny?pgDroga(d,li,pr,pan):"")+pfTworca(d)+pfUlub(d)+(d.wlasny?"":pgDroga(d,li,pr,pan))+(kl?pfKacik(d):"")+pfOstatnie(d)+'</div><div class="pgp">'+(d.wlasny?pgZdob(d):"")+pgStat(d)+(kl?"":pfKacik(d))+'</div></div>';
   pfSet(v,h)}
 function pfKomRow(c,K){var dz=dzInfo(c.game_key);if(dz){c=Object.assign({},c,{_t:dz.ik+" "+dz.t,_h:dz.h,_th:c._th||'<span class="thumb ph">'+dz.ik+'</span>'})}
   var m=/^news:(.+)$/.exec(c.game_key||""),g=m||dz||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),
@@ -3885,10 +4011,13 @@ function pfKomRow(c,K){var dz=dzInfo(c.game_key);if(dz){c=Object.assign({},c,{_t
 // (4.12) pierwszy ekran profilu: 3 ostatnie wpisy i ulubione gry (te drugie tylko, gdy właściciel profilu je pokaże)
 function pfOstatnie(d){var K=PRF.kom;if(!K||K.err||!K.rows||!K.rows.length)return "";if(!items.length&&K.rows.slice(0,3).some(function(c){return c.game_key&&!c._t}))return ""; // bez katalogu – tylko gdy w pamięci są nazwy gier
   return '<div class="pfc"><h3><i class=ik-chat></i> Ostatnie wpisy<a class="pfall" href="'+esc(pfUrl(d,"wpisy"))+'">Wszystkie ('+d.komentarze+') →</a></h3><div class="pfkl">'+K.rows.slice(0,3).map(function(c){return pfKomRow(c,K)}).join("")+'</div></div>'}
+// ile okładek w rzędzie na komputerze, żeby ostatni rząd był jak najpełniejszy (telefon: 2 przy najwyżej 4 grach, inaczej 3)
+function pgKol(n){var k=n<5||n===8?4:n===5||n===9||n===10?5:n===7?7:6;return 'pfug'+(n<5?' k4':'')+'" style="--k:'+k+'"'}
 function pfUlub(d){var x=pfDod(d);
+  if(d.wlasny&&d.ulubione===0)return '<div class="pfc"><h3><i class=ik-star></i> Ulubione gry</h3><div class="pgo"><p>Dodaj ulubione gry, a ich okładki pojawią się tutaj i w tle Twojego profilu. Kliknij serduszko przy grze w katalogu albo na jej stronie.</p><a class="btn" href="/">Przejdź do katalogu</a></div></div>';
   if(d.wlasny&&!x.pokaz_ulubione)return d.ulubione?'<div class="pfc pfuo"><span><b><i class=ik-star></i> Ulubione gry ('+d.ulubione+') – ukryte</b><small>Inni nie widzą ich na Twoim profilu. Tę ramkę widzisz tylko Ty.</small></span><button class="btn" type="button" id="pfulon">Pokaż innym</button></div>':'';
   var a=(x.ulubione||[]).map(function(k){return gameByKey(k)}).filter(Boolean);if(!a.length)return "";
-  return '<div class="pfc"><h3'+(d.wlasny?' class="pfuh"':'')+'><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<span class="pfall pfulb"><button type="button" class="lnk" id="pfulwyb">'+(x.wybrane?'Zmień wybór':'Wybierz gry')+'</button><button type="button" class="lnk" id="pfuloff" title="Inni nie będą widzieć tej sekcji na Twoim profilu">Ukryj przed innymi</button></span>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="pfug">'+
+  return '<div class="pfc"><h3'+(d.wlasny?' class="pfuh"':'')+'><i class=ik-star></i> Ulubione gry'+(d.wlasny?'<span class="pfall pfulb"><button type="button" class="lnk" id="pfulwyb">'+(x.wybrane?'Zmień wybór':'Wybierz gry')+'</button><button type="button" class="lnk" id="pfuloff" title="Inni nie będą widzieć tej sekcji na Twoim profilu">Ukryj przed innymi</button></span>':(+x.ulubione_ile>a.length?'<span class="pfall">'+a.length+' z '+x.ulubione_ile+'</span>':''))+'</h3><div class="'+pgKol(a.length)+'>'+
     a.map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
 // (4.12) Menu konta na własnym profilu (zamiast rozwijanego pod nickiem): przyciski „klikają” ukryte pozycje starego menu (#umenu),
 // więc działają dokładnie tak samo (ulubione, Steam, Pulpit/Moderacja, ustawienia, wylogowanie) i pokazują te same liczniki.
@@ -3945,10 +4074,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   var b=$(t.getAttribute("data-um"));if(b){e.preventDefault();e.stopPropagation();b.click()}});
 // (4.12) Twórcy: u DEV-a spolszczenia jego grupy (nazwa grupy = „ranga” z funkcji profil), u opiekuna – jego platformy
 function pfTworca(d){if(!items.length||!d.ranga)return "";
-  if(d.rola==="dev"){var gr=String(d.ranga).split(/\s*\/\s*/).filter(Boolean),gl=gr.map(function(x){return x.toLowerCase()});
-    var a=items.filter(function(g){var au=[String(g.author||"")].concat(g.tworcy||[]).join(" | ").toLowerCase();return gl.some(function(x){return au.indexOf(x)>=0})});if(!a.length)return "";
-    a.sort(function(x,y){return String(y.dodano||"").localeCompare(String(x.dodano||""))||(x.game||"").localeCompare(y.game||"","pl")});
-    return '<div class="pfc"><h3><i class=ik-tool></i> Spolszczenia grupy '+esc(gr.join(" / "))+'<span class="pfall">'+(a.length>12?'12 najnowszych z '+a.length:a.length)+'</span></h3><div class="pfug">'+
+  if(d.rola==="dev"){var gr=String(d.ranga).split(/\s*\/\s*/).filter(Boolean),a=pgGrupa(d);if(!a.length)return "";
+    return '<div class="pfc"><h3><i class=ik-tool></i> Spolszczenia grupy '+esc(gr.join(" / "))+'<span class="pfall">'+(a.length>12?'12 najnowszych z '+a.length:a.length+" "+rgOdm(a.length,"gra","gry","gier"))+'</span></h3><div class="'+pgKol(a.length)+'>'+
       a.slice(0,12).map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
   if(d.rola==="opiekun"){var pl=String(d.ranga).replace(/^Opiekun\s+/i,"").split("/").map(function(x){return x.trim()}).filter(function(x){return x&&x!=="sekcji"});if(!pl.length)return "";
     return '<div class="pfc"><h3><i class=ik-shield></i> Opiekun sekcji</h3><div class="pftw">'+pl.map(function(p){var u=pfPlUrl(p),n=items.filter(function(g){return String(g.platform||"").toLowerCase().indexOf(p.toLowerCase())>=0}).length,t='Spolszczenia na '+esc(p)+' ('+n+')';
@@ -4033,7 +4160,9 @@ function pfoSet(k,d){try{var c=JSON.parse(localStorage.getItem("pfo")||"{}");var
 // „prof.d” i tak jest kasowany po wylogowaniu, więc należy do tej samej osoby
 function pfCacheRaw(){try{var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&c.data?c:null}catch(e){return null}}
 // Profil rysujemy ponownie tylko, gdy coś się zmieniło (bez mignięcia obrazków po odświeżeniu danych w tle)
-function pfSet(v,h){if(v.__h===h&&v.__e&&v.firstElementChild===v.__e)return;v.innerHTML=h;v.__h=h;v.__e=v.firstElementChild}
+// (28.12) sam czas startu animacji paska poziomu to nie zmiana – inaczej po F5 cały profil (z okładkami w tle) wstawiał się od nowa
+function pfBezAn(h){return typeof h==="string"?h.replace(/class="pfbar an" style="--pd:-?\d+ms"/g,'class="pfbar"'):h}
+function pfSet(v,h){if(v.__h&&v.__e&&v.firstElementChild===v.__e&&(v.__h===h||pfBezAn(v.__h)===pfBezAn(h)))return;v.innerHTML=h;v.__h=h;v.__e=v.firstElementChild}
 function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStorage.getItem("prof.d")||"null");return c&&u&&c.uid===u.id?c:null}
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
 var PSNT=null;
@@ -4405,23 +4534,20 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)r
   if(!t.closest(".pfgrp"))pfGraZamknij()});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="pfgq")pfGraSzukaj()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.querySelector(".pfgrp"))pfGraZamknij()});
-function pfOmnie(d){var o=pfDod(d).omnie,h="";
-  if(!pfOmJest(d))return d.wlasny?'<p class="pfom0"><button type="button" class="pfomb" id="pfomed2">+ Napisz coś o sobie</button>'+(CM?' '+pfGraW(""):"")+'</p>':"";
-  if(o.opis)h+='<p class="pfbio">'+esc(o.opis)+'</p>';
-  var r="";(o.platformy||[]).forEach(function(p){var u=pfPlUrl(p);r+=u?'<a class="pfpl" href="'+esc(u)+'" title="Spolszczenia na '+esc(p)+'">'+esc(p)+'</a>':'<span class="pfpl">'+esc(p)+'</span>'});
+function pgOmnie(d,dl){var o=pfDod(d).omnie||{},h="",r="",od=dl?'<small>na stronie od '+esc(dl)+'</small>':"";
+  if(o.opis)h+='<p class="pfbio">'+esc(o.opis)+'</p>';else if(d.wlasny)h+='<p class="pfom0"><button type="button" class="pfomb" id="pfomed2">+ Napisz coś o sobie</button></p>';
+  (o.platformy||[]).forEach(function(p){var u=pfPlUrl(p);r+=u?'<a class="pfpl" href="'+esc(u)+'" title="Spolszczenia na '+esc(p)+'">'+esc(p)+'</a>':'<span class="pfpl">'+esc(p)+'</span>'});
+  if(o.steam)r+='<a class="pflk" href="'+esc(safe(o.steam))+'" target="_blank" rel="noopener nofollow">Steam ↗</a>';
+  if(o.youtube)r+='<a class="pflk" href="'+esc(safe(o.youtube))+'" target="_blank" rel="noopener nofollow">YouTube ↗</a>';
+  if(o.discord)r+='<span class="pflk" title="Nick na Discordzie">Discord: '+esc(o.discord)+'</span>';
+  if(r||od)h+='<div class="pgc">'+r+od+'</div>';
   var g=o.gra&&gameByKey(o.gra),gc=null;if(g){gc={g:g.game,i:imgOk(g.img)?g.img:""};pfGraC(o.gra,gc)}else if(o.gra&&!items.length)gc=pfGraC(o.gra); // (5.12) bez katalogu – nazwa i okładka z pamięci, „Teraz gram w” nie znika na chwilę
-  var chip=gc?'<a class="pfgra" href="/gra/'+encodeURIComponent(o.gra)+'/">'+(gc.i?'<img alt="" loading="lazy" src="'+esc(gc.i)+'" onerror="this.remove()">':'')+'<span>Teraz gram w: <b>'+esc(gc.g)+'</b></span></a>':"";
+  var chip=gc?'<a class="pfgra" href="/gra/'+encodeURIComponent(o.gra)+'/">'+(gc.i?'<img alt="" src="'+esc(gc.i)+'" onerror="this.remove()">':'')+'<span><small>Teraz gram w</small><b>'+esc(gc.g)+'</b></span></a>':"";
   // (5.12) „Teraz gram w” zmieniane od razu tutaj (ołówek / „+ Teraz gram w…”), bez okienka „Edytuj profil”
-  if(d.wlasny&&CM)r+=pfGraW(chip);else r+=chip;
-  if(r)h+='<div class="pfomr">'+r+'</div>';
-  var l="";if(o.steam)l+='<a class="pflk" href="'+esc(safe(o.steam))+'" target="_blank" rel="noopener nofollow">Steam ↗</a>';
-  if(o.youtube)l+='<a class="pflk" href="'+esc(safe(o.youtube))+'" target="_blank" rel="noopener nofollow">YouTube ↗</a>';
-  if(o.discord)l+='<span class="pflk" title="Nick na Discordzie">Discord: '+esc(o.discord)+'</span>';
-  if(l)h+='<div class="pfomr">'+l+'</div>';
-  return '<div class="pfom">'+h+'</div>'}
+  return {h:h,gra:d.wlasny&&CM?pfGraW(chip):chip?'<span class="pfgraw">'+chip+'</span>':""}}
 function pfSerce(d){var x=pfDod(d),n=+x.serca||0;
   if(d.wlasny)return n?'<span class="pfhs own" title="Serduszka od innych graczy"><i class=ik-heart></i> '+n+'</span>':'';
-  return '<button type="button" class="pfhs'+(x.moje_serce?' on':'')+'" id="pfhs" aria-pressed="'+!!x.moje_serce+'" title="'+(x.moje_serce?'Zabierz serduszko':'Daj serduszko temu profilowi')+'"><i class=ik-heart></i> '+n+'</button>'}
+  return '<button type="button" class="pfhs'+(x.moje_serce?' on':'')+'" id="pfhs" aria-pressed="'+!!x.moje_serce+'" title="'+(x.moje_serce?'Zabierz serduszko':'Daj serduszko temu profilowi')+'"><i class=ik-heart></i> '+(x.moje_serce?'Serduszko dane':'Daj serduszko')+(n?' · '+n:'')+'</button>'}
 function pfDodZapisz(){var d=PRF.data;if(!d)return;if(d.wlasny)pfCache({data:d,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen});else pfoSet(PRF.key||d.id,d)}
 function omCnt(){var t=$("omopis"),n=$("omn");if(t&&n)n.textContent=t.value.length+" / 200"}
 function omSug(){var box=$("omsg"),inp=$("omgra");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
@@ -4452,7 +4578,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="omopis")omCnt();if(t.id==="omgra"){OMG="";omSug()}});
 // (5.12) kto jest zalogowany – także w ułamku sekundy po odświeżeniu, zanim Supabase odtworzy sesję (z pamięci „ja.c”); bez tego przyciski mrugały
 function jaId(){var u=me();if(u)return {id:u.id,admin:isAdmin()};if(!authWait())return null;try{var c=JSON.parse(localStorage.getItem("ja.c")||"null");return c&&c.id?{id:c.id,admin:c.r==="admin"}:null}catch(e){return null}}
-function pfAkcje(d){if(!CM)return "";var ja=jaId(),ws=PRF.ws,obs=d.rola&&d.rola!=="dev"&&PF_RANGA[d.rola],h='<div class="pfa"><button class="btn on" type="button" data-wm="napisz"'+(me()&&ws&&!ws.moge&&ws.powod!=="zablokowany"?' disabled':'')+'><i class=ik-mail></i> Napisz wiadomość</button>'+znBtn(d);
+function pfAkcje(d){if(!CM)return "";var ja=jaId(),ws=PRF.ws,obs=d.rola&&d.rola!=="dev"&&PF_RANGA[d.rola],h='<div class="pfa"><button class="btn on" type="button" data-wm="napisz"'+(me()&&ws&&!ws.moge&&ws.powod!=="zablokowany"?' disabled':'')+'><i class=ik-mail></i> Napisz wiadomość</button>'+znBtn(d)+pfSerce(d);
   if(ja&&ja.admin&&pfAv(d))h+='<button class="btn" type="button" id="pfavdel" title="Usuń zdjęcie tej osoby (np. obraźliwe)"><i class=ik-trash></i> Usuń zdjęcie</button>';
   if(ja&&ja.admin&&pfOmJest(d))h+='<button class="btn" type="button" id="pfomdel" title="Usuń opis tej osoby (np. obraźliwy)"><i class=ik-trash></i> Usuń opis</button>';
   if(ja&&!obs)h+='<button class="btn" type="button" data-wm="pblok">'+(ws&&ws.zablokowany?"Odblokuj":"<i class=ik-ban></i> Zablokuj")+'</button>';

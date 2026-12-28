@@ -30898,19 +30898,10 @@
     "opis": "Pathologic 3 to psychologiczna gra z gatunku horroru, w której grasz lekarzem Danmaniłem Dankowskim, mającym 12 dni na uratowanie miasteczka przed tajemniczą epidemią. Gracz bada pacjentów, stawia diagnozy i podejmuje decyzje o kwarantannach, szczepieniach oraz rozporządzeniach, a czas można cofać, by naprawić błędy.",
     "steam": 3199650,
     "upd": "2026-12-26",
-    "spolszczenia": [
-      {
-        "id": "pathologic-3--vantoro-polish-localizations",
-        "author": "Vantoro Polish Localizations",
-        "link": "https://grajpopolsku.pl/forum/viewtopic.php?p=50466#p50466",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "1",
-        "upd": "2026-12-24",
-        "dodano": "2026-12-24"
-      }
-    ]
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-28"
+    }
   },
   {
     "game": "Trash Horror Collection",
@@ -31273,8 +31264,8 @@
     "game": "LOLLIPOP CHAINSAW RePOP",
     "platform": "PC",
     "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 0,
+    "status": "Testy",
+    "prog": 10,
     "ver": "—",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=lollipop-chainsaw-repop",

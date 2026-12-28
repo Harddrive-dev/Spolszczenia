@@ -17871,13 +17871,13 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-20"
+      "dzien": "2026-12-28"
     },
     "spolszczenia": [
       {
         "id": "indiana-jones-and-the-infernal-machine--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/indiana-jones-and-the-infernal-machine/Indiana_Jones_PL_1.4.7_GOG.rar",
+        "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDNrCDfX5NpR7TUXBo8iH3xAUy-p6GAjQN8saCda9QgIwQ",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -17885,9 +17885,7 @@
         "upd": "2026-12-20",
         "dodano": "2026-12-20",
         "instr": "## Profesjonalne spolszczenie 1.4.7\n\nWymagana wersja gry z GOG – 1.2 (23840) • Windows 10/11 (64-bit)\n\nGra na GOG\nhttps://www.gog.com/pl/game/indiana_jones_and_the_infernal_machine\n\nWersja 1.4.7 zawiera polskie menu, opisy przedmiotów i napisy do dialogów. Po porównaniu tekstów z angielskim wydaniem GOG poprawiłem 47 kwestii dialogowych i 12 tekstów interfejsu.\n\nPrzy uruchamianiu gry możesz wybrać rozdzielczość. Pole widzenia dopasuje się automatycznie. Poprawiłem też strzelanie oraz skalowanie ekranu sklepu.\n\n## Instalacja i aktualizacja\n\nJeśli masz już spolszczenie Na100procent 1.4.6, możesz je zaktualizować bez odinstalowywania. Wskaż ten sam folder gry.\n\n1. Zainstaluj grę z GOG, jeśli jeszcze jej nie masz. Zamknij grę i program startowy. Zrób kopię zapisów rozgrywki.\n2. Rozpakuj Indiana_Jones_PL_1.4.7_GOG.rar i uruchom Indiana_Jones_PL_1.4.7_GOG.exe. Instalator korzysta z systemowego programu Windows PowerShell.\n3. Kliknij „Dalej” i wybierz „Zainstaluj spolszczenie”. Jeśli instalator nie wykryje gry, kliknij „Przeglądaj” i wskaż plik Indy3D.exe w podfolderze Resource.\n4. Po instalacji uruchom grę ze skrótu lub przez GOG Galaxy i wybierz rozdzielczość.\n\n## Autorstwo\n\nNa100procent – polskie teksty, napisy, poprawki i program startowy gry. Informacje o czcionce DejaVu i jej licencji znajdziesz po instalacji w pliku Spolszczenie_PL\\DejaVu-license.txt.\n\nW Tawernie wyszukaj Indiana Jones and the Infernal Machine. Podaj „Na100procent 1.4.7 (GOG)”, nazwę poziomu i opisz, co wydarzyło się tuż przed wystąpieniem problemu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true,
-        "zmiany": "Po porównaniu wszystkich 1650 wpisów z angielskim wydaniem GOG poprawiłem 47 kwestii dialogowych i 12 tekstów interfejsu. Doprecyzowałem m.in. wskazówki w dialogach, nazwę strzelby i opis obsługi kontrolera. Wersję 1.4.7 można zainstalować bezpośrednio na 1.4.6. Przycisk GryPoPolsku.pl w instalatorze prowadzi teraz do karty gry.",
-        "zmianyV": "1.4.7"
+        "paczka": true
       }
     ]
   },
@@ -21470,13 +21468,13 @@
     "opis": "Thief Gold to rozszerzona wersja przełomowej skradanki Thief: The Dark Project studia Looking Glass z 1998 roku. Garrett, mistrz złodziejski, kradnie w średniowiecznym, mrocznym mieście pełnym magii i technologii. Zamiast walczyć, trzeba ukrywać się w cieniu, nasłuchiwać kroków strażników i używać specjalnych strzał. Wydanie Gold zawiera dodatkowe misje i poprawki.",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-20"
+      "dzien": "2026-12-28"
     },
     "spolszczenia": [
       {
         "id": "thief-gold--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-gold/Thief_Gold_Napisy_PL_1.01_GOG.rar",
+        "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAkSPhMqJisR7p9mrbZw3TdARs3CaJzL9d0amR4DCTWz0k",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -21484,9 +21482,7 @@
         "upd": "2026-12-20",
         "dodano": "2026-12-20",
         "instr": "## Profesjonalne spolszczenie 1.01\nWymagana jest klasyczna polska wersja Thief Gold z GOG oraz NewDark 1.27.\nObsługiwane systemy – 64-bitowe wydania Windows 10 (od wersji 1607) i Windows 11.\n\nThief Gold na GOG\nhttps://www.gog.com/pl/game/thief_gold\n\nDo wyboru masz dwa tryby wyświetlania napisów. Filmy pozostają bez zmian.\n\n## Który tryb wybrać?\n- „Napisy fabularne” obejmują rozmowy i wskazówki, pomijają powtarzalne reakcje postaci.\n- „Wszystkie napisy” obejmują też głosy w tle.\n\nKiedy kilka osób mówi jednocześnie, nowszy napis może zastąpić poprzedni.\n\n## Instalacja\nZamknij grę. Jeśli masz już wersję 1.0, wskaż ten sam folder gry. Nie musisz wcześniej usuwać napisów.\n\n1. Rozpakuj Thief_Gold_Napisy_PL_1.01_GOG.rar i uruchom instalator. Kliknij „Dalej”, a następnie „Zainstaluj lub zaktualizuj”.\n2. Jeśli kreator nie wykryje gry, kliknij „Przeglądaj…” i wskaż THIEF.EXE w folderze Thief Gold.\n3. Wybierz tryb napisów i kliknij „Zainstaluj”. Uruchom grę ze skrótu lub przez GOG Galaxy.\n\nAby zmienić tryb lub usunąć napisy, uruchom ponownie ten sam instalator.\n\n## Autorzy\n- Na100procent – dodatkowe napisy dialogowe i instalator\n- Adobe – czcionka Source Sans 3 na licencji SIL OFL 1.1\n\nW Tawernie wyszukaj Thief Gold. Podaj „Na100procent 1.01 (GOG)”, nazwę misji, miejsce rozmowy i tryb napisów. Jeśli używasz innych dodatków, podaj ich nazwy.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true,
-        "zmiany": "Poprawiono 179 fragmentów dialogów w 160 wypowiedziach, m.in. kwestie Garretta, strażników i Młotodzierżców. Zachowano czasy wyświetlania, czcionki i oba tryby napisów. Przycisk GryPoPolsku.pl w instalatorze prowadzi bezpośrednio do strony projektu.",
-        "zmianyV": "1.01 (GOG, napisy dialogowe)"
+        "paczka": true
       }
     ]
   },
@@ -31217,7 +31213,16 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-28"
-    }
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/blackthorne/1.webp?v=47b12000",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/blackthorne/1-miniatura.webp?v=f618a7b9"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "The Seven Deadly Sins: Origin",

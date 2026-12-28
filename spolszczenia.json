@@ -31255,5 +31255,25 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Duke Nukem 3D: 20th Anniversary World Tour",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=duke-nukem-3d-20th-anniversary-world-tour",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/duke-nukem-3d-20th-anniversary-world-tour-cd1956e0.webp",
+    "opis": "Duke Nukem 3D: 20th Anniversary World Tour to odświeżona wersja strzelanki z 1996 roku, w której gracz wciela się w Duke'a Nukema i walczy z inwazją obcych. Rozgrywka w perspektywie pierwszej osoby obejmuje cztery klasyczne epizody oraz nowy, piąty epizod Alien World Order, składający się z ośmiu poziomów. Wydanie oferuje odświeżone oświetlenie, nowe nagrania głosowe Duke'a i dodatkową muzykę.",
+    "steam": 434050,
+    "instrPaczka": 1,
+    "upd": "2026-12-28",
+    "tworcy": [
+      "Vetix"
+    ]
   }
 ]

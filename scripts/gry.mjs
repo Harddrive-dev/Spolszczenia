@@ -437,7 +437,7 @@ if(!ONLY.length||process.env.GRY_AZ){
         '<div class="plg" id="plg">'+nowe.map(kartaT).join("")+'</div>'+(n>PL_NA?'<nav class="pager" id="plpg" aria-label="Strony"></nav>'+PLPGJS:'')+('<p class="plw" id="twbz" hidden>Brak gier pasujących do wyszukiwania.</p>'+TWFJS)+
         '<p class="plw" style="margin-top:20px">Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. Pobieranie zawsze ze strony gry – od autora.</p></div>';
       const title=t.n+" – spolszczenia gier ("+n+") | GryPoPolsku.pl",desc="Wszystkie spolszczenia twórcy "+t.n+" ("+n+"): "+nowe.slice(0,3).map(o=>o.g.game).join(", ")+(n>3?" i inne":"")+". Linki do pobrania, instrukcje i wyniki sprawdzenia plików.";
-      const ld={"@context":"https://schema.org","@type":"ProfilePage",name:t.n+" – spolszczenia gier",url,inLanguage:"pl",description:desc,mainEntity:{"@type":"Person",name:t.n,...(lk.length?{sameAs:lk.map(x=>x.u)}:{})},
+      const ld={"@context":"https://schema.org","@type":"ProfilePage",name:t.n+" – spolszczenia gier",url,inLanguage:"pl",description:desc,mainEntity:{"@type":"Person",name:t.n,...(lk.some(x=>!x.g)?{sameAs:lk.filter(x=>!x.g).map(x=>x.u)}:{})},
         breadcrumb:{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"GryPoPolsku.pl",item:SITE+"/"},{"@type":"ListItem",position:2,name:"Twórcy spolszczeń",item:SITE+"/"+TWOUT+"/"},{"@type":"ListItem",position:3,name:t.n,item:url}]}};
       const im1=(nowe.find(o=>o.g.img&&/^https:\/\//.test(o.g.img))||{g:{}}).g.img||SITE+"/icon-192.png";
       fs.mkdirSync(path.join(TWOUT,t.k),{recursive:true});fs.writeFileSync(path.join(TWOUT,t.k,"index.html"),page({title,desc,url,body,image:im1,ld,key:"tworca-"+t.k,pg:"az"}));

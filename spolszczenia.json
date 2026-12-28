@@ -30548,19 +30548,12 @@
     "opis": "Call of Juarez: Gunslinger to gra akcji z perspektywy pierwszej osoby, w której wcielamy się w łowcę nagród na Dzikim Zachodzie. Gracz ściga znanych rewolwerowców, takich jak Billy the Kid, Pat Garrett i Jesse James. Gra została wydana 22 maja 2013 roku przez studio Techland.",
     "steam": 204450,
     "upd": "2026-12-24",
-    "spolszczenia": [
-      {
-        "id": "call-of-juarez-gunslinger--tworcy-gry",
-        "author": "Twórcy gry",
-        "link": "https://dregov77.github.io/#lektor-a893a6b0-c68f-4c8e-8feb-e2cbc3c036e7",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "—",
-        "upd": "2026-12-24",
-        "dodano": "2026-12-24"
-      }
-    ]
+    "status": "Gotowe",
+    "link": "https://dregov77.github.io/spolszczenia.html#spolszczenie-Kona-II",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-28"
+    }
   },
   {
     "game": "Far Cry® New Dawn",

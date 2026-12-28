@@ -5890,7 +5890,7 @@
     "steam": 1379630,
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-23"
+      "dzien": "2026-12-28"
     },
     "yt": "https://www.youtube.com/watch?v=rl65maz7QBU",
     "upd": "2023-10-16",
@@ -5902,7 +5902,7 @@
       {
         "id": "realrtcw--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/realrtcw/RealRTCW_PL_1.02_Steam.zip",
+        "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAIeLzRoVAoQ4TAvr886r0kAXeyqAI9q-3Rj2kdI5tItuM",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -5910,9 +5910,7 @@
         "upd": "2026-12-23",
         "dodano": "2026-12-18",
         "instr": "## Spolszczenie 1.02 do RealRTCW na Steam\n\nPo polsku przeczytasz m.in. dialogi, odprawy, wpisy w dzienniku i dokumenty znalezione podczas misji. W stylu „Wolfenstein 2009” zobaczysz też polskie komunikaty o zmianie i wykonaniu celu misji. W paczce znajdziesz poprawkę HUD 200 dla tego stylu.\n\n## Wymagania\n\n**RealRTCW 5.44c na Steam** i 64-bitowy system Windows.\nhttps://store.steampowered.com/app/1379630/RealRTCW/\n\nDo uruchomienia moda potrzebna jest również zainstalowana gra **Return to Castle Wolfenstein** ze Steam.\nhttps://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/\n\n## Instalacja i aktualizacja\n\nWersja 1.02 zawiera całe spolszczenie. Możesz ją zainstalować bezpośrednio na angielskiej wersji gry. Jeśli masz już moje spolszczenie 1.0 lub 1.01, pozostaw je na miejscu razem z kopiami zapasowymi.\n\n1. Zamknij grę. W ustawieniach RealRTCW na Steam wybierz język angielski i poczekaj na pobranie plików.\n2. Rozpakuj archiwum ZIP do osobnego folderu i uruchom **RealRTCW_PL_1.02_Steam.exe**.\n3. Kliknij **„Zainstaluj spolszczenie”**. Sprawdź, czy instalator wskazuje właściwy folder gry, i potwierdź instalację. Instalator utworzy kopię plików.\n4. Uruchom grę przez Steam. Aby skorzystać z poprawki HUD 200, w ustawieniach gry wybierz styl „Wolfenstein 2009”.\n\n## Jak cofnąć zmiany\n\nZachowaj instalator, wcześniejsze kopie zapasowe i folder **Na100_RealRTCW_PL_102_Steam**. Aby cofnąć zmiany, zamknij grę, uruchom ponownie instalator 1.02 i wybierz **„Przywróć poprzednie pliki”**. Po aktualizacji z wersji 1.0 lub 1.01 wrócisz w ten sposób do poprzedniego spolszczenia.\n\nJeśli instalacja została przerwana, zamknij Steam i otwórz ponownie instalator 1.02. Jeśli pojawi się opcja **„Wycofaj niedokończone zmiany”**, skorzystaj z niej przed kolejną próbą.\n\n## Autorzy\n\nPolskie opracowanie, integracja i HUD 200 — Na100procent. Pierwotna polska lokalizacja wymieniona w napisach końcowych — SneakiestDuke68. Oryginalny mod i kod bibliotek — zespół RealRTCW. Wykorzystałem też część poprawki String_Alloc autorstwa C-ColinTH.\n\nLicencję bibliotek oraz opis zmian znajdziesz po instalacji w plikach **COPYING.txt** i **ZRODLA_I_ZMIANY.txt** w folderze **Na100_RealRTCW_PL_102_Steam**.\n\n**Zgłoś problem** — https://grypopolsku.pl/tawerna/\nWyszukaj RealRTCW i podaj „RealRTCW 5.44c · Steam · PL 1.02 · Na100procent”. Opisz, w którym miejscu gry występuje problem. Jeśli możesz, dołącz zrzut ekranu.\n\n**Moje spolszczenia** — https://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true,
-        "zmiany": "W stylu „Wolfenstein 2009” dodałem polskie powiadomienia „Zaktualizowano cel” i „Cel wykonany” ze wskazówką, gdzie znaleźć szczegóły w dzienniku. W czterech pozostałych stylach interfejsu pojawia się teraz napis „WYJŚCIE”. Na 11 ekranach wczytywania zmieniłem nazwę trybu na „PRZETRWANIE”, tak jak w polskim menu. Pełny instalator pozwala też zaktualizować spolszczenie 1.0 lub 1.01.",
-        "zmianyV": "1.02 (Steam)"
+        "paczka": true
       }
     ]
   },
@@ -20013,13 +20011,13 @@
     "upd": "2026-12-14",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-23"
+      "dzien": "2026-12-28"
     },
     "spolszczenia": [
       {
         "id": "system-shock-2-25th-anniversary-remaster--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/system-shock-2-25th-anniversary-remaster/SS2_PL_1.01_Steam_Instalator-2.zip",
+        "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAFzcpPL5u_Q5_zegjg6S7iAbx7wfSRPoJRPySFjlq9hDo",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -20027,9 +20025,7 @@
         "upd": "2026-12-21",
         "dodano": "2026-12-17",
         "instr": "## Spolszczenie 1.01 do System Shock 2: 25th Anniversary Remaster\n\nW wersji 1.01 poprawiłem m.in. napisy filmowe, teksty dzienników i opisy dźwięków. Przetłumaczyłem też teksty dołączonych modyfikacji. Imiona rozmówców wyróżniają się kolorem, dzięki czemu łatwiej śledzić dialogi.\n\nSpolszczenie jest przeznaczone do gry w wersji **1.3.4984.0** na 64-bitowym systemie Windows 10 lub 11.\n\n## Który instalator wybrać?\n\nPobierz jedno archiwum ZIP ze spolszczeniem 1.01 dla swojego sklepu. Każda paczka zawiera pełny instalator. Możesz zacząć od oryginalnej gry.\n\nSteam – **SS2_PL_1.01_Steam.exe**\nhttps://store.steampowered.com/app/866570/\n\nGOG – **SS2_PL_1.01_GOG.exe**\nhttps://www.gog.com/pl/game/system_shock_2_25th_anniversary_remaster\n\nEpic Games Store – **SS2_PL_1.01_Epic.exe**\nhttps://store.epicgames.com/pl/p/system-shock-2-25th-anniversary-remaster-cb94d9\n\n## Instalacja i aktualizacja\n\n1. Zamknij grę. Zrób kopię zapisów gry, profili i modów. Zostaw na dysku z grą miejsce na kopie oryginalnych plików.\n2. Wypakuj ZIP do osobnego folderu, uruchom instalator dla swojego sklepu i wybierz **„Zainstaluj spolszczenie 1.01”**.\n3. Wskaż **SystemShock2Remastered.exe** w folderze gry. Sprawdź nazwę sklepu i ścieżkę do gry.\n4. Jeśli chcesz ustawić język polski, napisy i skalę interfejsu we wszystkich wykrytych profilach, zaznacz tę opcję. Domyślnie instalator zachowuje ustawienia profili.\n5. Kliknij **„Rozpocznij instalację”** i poczekaj na końcowy komunikat. Po uruchomieniu gry w razie potrzeby wybierz w menu język polski i włącz napisy.\n\n## Jak przywrócić oryginalne pliki?\n\nZachowaj instalator i kopie **.bak**. Jeśli masz foldery **SS2_PL_kopia_0_2** lub **SS2_PL_kopia_0_1** z wcześniejszej instalacji, zostaw je w katalogu gry.\n\nAby cofnąć zmiany, zamknij grę, uruchom ten sam instalator i wybierz **„Przywróć oryginalne pliki gry”**. Wskaż plik gry i potwierdź folder. Szczegóły przywracania ustawień i wskazówki na wypadek przerwania instalacji znajdziesz w pliku **Instrukcja.txt**.\n\n## Autorzy i wykorzystane materiały\n\n- Na100procent – polskie opracowanie i instalator\n- Nightdive Studios – remaster\n- ZylonBane – SHTUP Beta 4\n- AliasConradColdwood – System Shock 2 Community Patch Beta 6 i Four Hundred\n- Społeczność systemshock.org – patch_ext\n\n## Zgłaszanie błędów\n\nW Tawernie wyszukaj System Shock 2: 25th Anniversary Remaster. Podaj „Na100procent 1.01”, nazwę sklepu i miejsce w grze, w którym wystąpił problem. Przy błędach w tekście dołącz zrzut ekranu.\n\nZgłoś problem w Tawernie\nhttps://grypopolsku.pl/tawerna/\n\nMoje spolszczenia\nhttps://grypopolsku.pl/tworca/na100procent/",
-        "paczka": true,
-        "zmiany": "Udostępniam pełny, samodzielny instalator spolszczenia 1.01 dla Steam. Zawiera całe tłumaczenie i wszystkie poprawki, więc nie wymaga wcześniejszej instalacji wersji 1.0. Poprawiłem 196 wpisów tekstowych gry, 95 pól w Archiwum, 2 opisy modyfikacji i 5 tekstur. Zachowałem dotychczasowy układ napisów, czcionki i kolory nazw rozmówców. Wymagana wersja gry: Steam 1.3.4984.0, Windows 10/11 64-bit. Przed instalacją zamknij grę i przeczytaj instrukcję w paczce. Zachowaj kopie zapasowe utworzone przez instalator.",
-        "zmianyV": "1.01 (Steam)"
+        "paczka": true
       },
       {
         "id": "system-shock-2-25th-anniversary-remaster--na100procent-2",
@@ -28157,7 +28153,7 @@
       {
         "id": "thief-the-dark-project-remastered--na100procent",
         "author": "Na100procent",
-        "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/thief-the-dark-project-remastered/Thief_Remastered_1.02_PL.zip",
+        "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQBRKFYze6bbSanWmR3JsUixAVyLbqr1Cs_i7tV-Ost9IVs",
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
@@ -28169,7 +28165,7 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-25"
+      "dzien": "2026-12-28"
     },
     "tworcy": [
       "Vetix"
@@ -29619,7 +29615,7 @@
     "prog": 100,
     "ver": "1.01",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/carmageddon-ii-carpocalypse-now/Carmageddon2_spolszczenie.rar",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA-Vgye3P0zS44HowexBmyHAWx03JBt70OYLR7gcLhTqgo",
     "genre": "Sportowa / wyścigi",
     "dodano": "2026-12-17",
     "img": "https://cdn.grypopolsku.pl/zrzuty/carmageddon-ii-carpocalypse-now/1.webp?v=74533ceb8f",
@@ -29647,7 +29643,7 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-27"
+      "dzien": "2026-12-28"
     },
     "zmiany": "Rozszerzyłem spolszczenie z menu na całą kampanię. Przetłumaczyłem nazwy i opisy 40 wyścigów i misji, nazwy 11 tras sieciowych, opisy 53 kierowców i ich samochodów, a także komunikaty podczas jazdy. Poprawiłem polskie znaki, czytelność czcionek i rozmieszczenie napisów. Nowy instalator pozwala przejść z wersji 1.0 do 1.01 bez ręcznego usuwania polskiego menu. Wymagana jest gra z GOG w wersji 2.1.0.28.",
     "zmianyV": "1.01"
@@ -31256,7 +31252,7 @@
     "prog": 100,
     "ver": "1.01 (GOG 1.5)",
     "author": "Na100procent",
-    "link": "https://pliki.grypopolsku.pl/spolszczenia/tworcy/na100procent/kult-heretic-kingdoms/Kult_PL_1.01_GOG-2.zip",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC7UhftgNyMRqXL-3sA4FYVAfJ-nDRx7Wk8wGVir8mhe6M",
     "genre": "RPG",
     "dodano": "2026-12-17",
     "img": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1.webp?v=acb116933c",
@@ -31286,7 +31282,7 @@
     "zmianyV": "1.01 (GOG 1.5)",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-26"
+      "dzien": "2026-12-28"
     }
   }
 ]

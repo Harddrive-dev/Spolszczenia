@@ -23053,19 +23053,11 @@
     "steam": 305620,
     "img": "https://cdn.grypopolsku.pl/okladki/the-long-dark-49656441.webp",
     "opis": "The Long Dark to gra survivalowa studia Hinterland, osadzona w zamarzniętej kanadyjskiej dziczy. Po tajemniczej katastrofie geomagnetycznej przestała działać elektryczność. Gracz musi dbać o ciepło, jedzenie, wodę i odpoczynek, a przy tym unikać wilków i niedźwiedzi. Oprócz trybu przetrwania gra ma epizodyczny tryb fabularny Wintermute.",
-    "spolszczenia": [
-      {
-        "id": "the-long-dark--tworcy-gry",
-        "author": "Twórcy gry",
-        "link": "https://dregov77.github.io/?game=9ca15950-0030-4909-8b7f-dbe6f144a45f",
-        "type": "Napisy",
-        "status": "Gotowe",
-        "prog": 100,
-        "ver": "—",
-        "upd": "2026-12-24",
-        "dodano": "2026-12-24"
-      }
-    ]
+    "gamereader": "https://dregov77.github.io/?game=9ca15950-0030-4909-8b7f-dbe6f144a45f",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-28"
+    }
   },
   {
     "game": "Kero Blaster",

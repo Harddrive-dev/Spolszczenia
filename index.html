@@ -1990,7 +1990,10 @@ function spHas(g,f,v){return g[f]===v||spExtra(g).some(function(s){return s[f]==
 // (20.12) „Link zapasowy” (link2) – drugi adres tego samego pliku; pusty albo taki sam jak główny = brak (jak L2 w sync.mjs)
 function L2(u,l){u=String(u||"").trim().slice(0,500);return /^https?:\/\/\S+$/i.test(u)&&u!==String(l||"").trim()?u:""}
 function spNorm(a){var seen={};return (Array.isArray(a)?a:[]).map(function(s){return{id:String(s.id||""),author:String(s.author||"—").slice(0,100),link:String(s.link||"").trim(),type:TYPY.indexOf(s.type)>-1?s.type:"Napisy",status:["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"].indexOf(s.status)>-1?s.status:"Gotowe",prog:Math.max(0,Math.min(100,+s.prog||0)),ver:String(s.ver||"—").slice(0,40),upd:String(s.upd||"").slice(0,10),dodano:String(s.dodano||"").slice(0,10),zmiany:String(s.zmiany||"").slice(0,800),zmianyV:String(s.zmianyV||"").slice(0,30),instr:String(s.instr||"").replace(/\r/g,"").trim().slice(0,3000),paczka:!!s.paczka,lnd:String(s.lnd||""),link2:L2(s.link2,s.link)}}).map(function(s){if(!s.lnd||s.lnd!==s.link)delete s.lnd;if(!s.link2)delete s.link2;if(!s.zmiany)delete s.zmiany;if(!s.zmianyV)delete s.zmianyV;if(!s.instr)delete s.instr;if(!s.paczka)delete s.paczka;return s}).filter(function(s){if(!/^https?:\/\//i.test(s.link)||seen[s.link])return false;seen[s.link]=1;return true})}
-function spAdd(g,d,link,day,kf){if(g.link===link||spExtra(g).some(function(s){return s.link===link}))return;var a=Array.isArray(g.spolszczenia)?g.spolszczenia:(g.spolszczenia=[]),base=kf(g)+"--"+(kf({game:d.author||""})||"autor"),id=base,n=2;
+// (28.12) klucz linku: ta sama strona spolszczenia pod innym adresem = to samo spolszczenie (Vet: projekt.html?id=<id> i /gra/<id>; http/https, www, ukośnik na końcu) – jak w sync.mjs
+function lnKl(u){var v=String(u||"").trim().replace(/^https?:\/\/(www\.)?/i,"").replace(/\/+$/,""),m=/^vetspolszczenia\.pl\/(?:projekt(?:\.html)?\?id=|gra\/)([^&#?\/\s]+)/i.exec(v);return m?"vet:"+m[1].toLowerCase():v}
+function spMa(g,l){var k=lnKl(l);return lnKl(g.link)===k||spExtra(g).some(function(s){return lnKl(s.link)===k})}
+function spAdd(g,d,link,day,kf){if(spMa(g,link))return;var a=Array.isArray(g.spolszczenia)?g.spolszczenia:(g.spolszczenia=[]),base=kf(g)+"--"+(kf({game:d.author||""})||"autor"),id=base,n=2;
   while(a.some(function(s){return s.id===id}))id=base+"-"+(n++);
   a.push(spNorm([{id:id,author:d.author,link:link,type:d.type,status:d.status,prog:d.prog,ver:d.ver,upd:d.upd&&d.upd>day?d.upd:day,dodano:day}])[0])}
 function hasDub(g){return /^https?:\/\//i.test(g.dub||"")||(hasSp(g)&&isDubT(g.type))||spExtra(g).some(function(s){return isDubT(s.type)})} // także dubbing dopisany jako dodatkowe spolszczenie (np. MediEvil)
@@ -2225,7 +2228,7 @@ function fLoad(){try{var o=JSON.parse(localStorage.getItem(FDRAFT)||"null");if(o
 function fPl(n){return n===1?"1 spolszczenie":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?n+" spolszczenia":n+" spolszczeń"}
 function fCnt(g){return (g.link?1:0)+(Array.isArray(g.spolszczenia)?g.spolszczenia.length:0)}
 function fFind(name){var k=slug(name||"");if(!k)return null;return (items||[]).find(function(g){return keyOf(g)===k||slug(g.game||"")===k})||null}
-function fLinkOwner(u){u=String(u||"").trim().replace(/\/+$/,"");if(!/^https?:\/\//i.test(u))return null;var n=function(x){return String(x||"").trim().replace(/\/+$/,"")};
+function fLinkOwner(u){if(!/^\s*https?:\/\//i.test(String(u||"")))return null;u=lnKl(u);var n=lnKl;
   for(var i=0;i<(items||[]).length;i++){var g=items[i];if(n(g.link)===u)return {g:g,a:g.author};if(n(g.dub)===u)return {g:g,a:g.dubAuthor||"dubbing"};var sp=g.spolszczenia||[];for(var j=0;j<sp.length;j++)if(n(sp[j].link)===u)return {g:g,a:sp[j].author}}return null}
 // (15.12, prośba właściciela) DEV dodaje spolszczenie SWOJEJ grupy od razu, bez akceptacji (baza sprawdza grupę – wyzwalacz opiekun_zakres); inne idą do Zgłoszeń jak u wszystkich
 // (15.12 wieczorem, prośba właściciela) tryb DEV formularza TYLKO z Panelu twórcy („Dodaj nowe spolszczenie” → #/dodaj/dev);
@@ -2836,7 +2839,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
         // (12.12) gra już jest w katalogu: ta sama platforma = kolejne spolszczenie przy tej grze (jak w sync.mjs / mergeApproved, np. Grounded 2 od innego autora);
         // inna platforma = osobna karta („Osobny adres”); ten sam link = już jest
         var gx=items.filter(function(g){return keyOf(g)===slug(nd.game)})[0]||items.filter(function(g){return slug(g.game)===slug(nd.game)})[0],pn=function(v){return platJedna(v||"PC").toLowerCase().replace(/\s+/g,"")};
-        if(lk&&(gx.link===lk||spExtra(gx).some(function(s){return s.link===lk}))){bad("To spolszczenie (ten sam link) już jest przy grze „"+gx.game+"” – odrzuć zgłoszenie.");return}
+        if(lk&&spMa(gx,lk)){bad("To spolszczenie (ten sam link) już jest przy grze „"+gx.game+"” – odrzuć zgłoszenie.");return}
         if(pn(gx.platform)!==pn(nd.platform)){bad("Gra „"+nd.game+"” jest już w katalogu ("+gx.platform+"). Jeśli to inna platforma, wpisz „Osobny adres”, np. "+slug(nd.game)+"-"+subKon(nd.platform)+" – albo odrzuć zgłoszenie.");return}}
       if(nd.steam&&!/^\d{1,8}([\s,;]+\d{1,8})*$/.test(nd.steam)){bad("Steam ID to sam numer (np. 372360) – albo zostaw puste.");return}
       if(nd.yt&&!/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/.test(nd.yt)){bad("Link do YouTube musi wyglądać tak: https://www.youtube.com/watch?v=… albo https://youtu.be/… – albo zostaw puste.");return}
@@ -2974,7 +2977,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(dupG&&!tryb){m.className="msg";m.innerHTML='<div class="addch"><b>Gra „'+esc(dupG.game)+'” jest już w katalogu</b> (platforma: '+esc(dupAll.map(function(g){return g.platform||"PC"}).join(" · "))+').<br><span>Możesz dodać osobną kartę dla wybranej platformy albo dopisać to spolszczenie do istniejącej karty.</span><div class="addchb"><button class="btn on" type="button" data-addtryb="osobna">Osobna karta dla '+esc(aplat)+'</button><button class="btn" type="button" data-addtryb="dodaj">Kolejne spolszczenie w istniejącej karcie</button></div><small>Adres nowej karty: grypopolsku.pl/gra/<b>'+esc(nid)+'</b>/</small></div>';return}
   if(dupG&&tryb==="osobna"){if(items.some(function(g){return keyOf(g)===nid||(!g.osobna&&slug(g.game)===nid)}))return bad("Karta tej gry dla platformy „"+aplat+"” już jest w katalogu (grypopolsku.pl/gra/"+nid+"/).");dupG=null}
   if(dupG){if(!link)return bad("Gra „"+game+"” jest już w katalogu. Żeby dodać kolejne spolszczenie, podaj jego link.");
-    if(dupG.link===link||spExtra(dupG).some(function(s){return s.link===link}))return bad("To spolszczenie jest już przy tej grze.")}
+    if(spMa(dupG,link))return bad("To spolszczenie jest już przy tej grze.")}
   var data={game:game,platform:aplat,type:v("a_type"),status:v("a_status"),prog:Math.max(0,Math.min(100,+v("a_prog")||0)),ver:v("a_ver")||"—",author:v("a_author")||"—",upd:new Date().toISOString().slice(0,10)};
   if(link)data.link=link;if(tryb==="osobna")data.id=nid;if(apl==="of")data.pl="of";if(alore)data.lore=alore;if(agr)data.gamereader=agr;if(adub){data.dub=adub;if(v("a_dubauthor"))data.dubAuthor=v("a_dubauthor");data.dubStatus=v("a_dubstatus")}if(v("a_yt"))data.yt=v("a_yt");if(v("a_ytt"))data.ytt=v("a_ytt");
   if(genreNorm(v("a_genre")))data.genre=genreNorm(v("a_genre"));if(v("a_premiera"))data.premiera=v("a_premiera");if(img)data.img=img;if(v("a_opis"))data.opis=v("a_opis");var ainstr=(($("a_instr")||{}).value||"").replace(/\r/g,"").trim().slice(0,3000);if(ainstr)data.instr=ainstr;if(asteam.length)data.steam=asteam;

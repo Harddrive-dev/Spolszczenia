@@ -813,7 +813,7 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okfcta{background:#2fb463;color:#fff;font-weight:800;font-size:14px;padding:8px 16px;border-radius:10px}
 .okfc:hover .okfcta{background:#36c46d}
 .okfw{color:var(--muted);font-size:13.5px;text-decoration:none;padding:6px 8px;border-radius:8px}.okfw:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.okfnone{color:var(--muted);margin:8px 0 0}.okfsk{height:250px;border-radius:16px}
+.okfnone{color:var(--muted);margin:8px 0 0}.okfsk{height:250px;border-radius:16px}.okfr>.okfzle{grid-column:1/-1;flex:1 0 100%;margin:0 0 14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);border:1px dashed var(--line)}/* (28.12) tyle samo miejsca co puste ramki – strona nie skacze */
 .okp .okt{margin-top:22px}
 .okcols{margin-top:4px}.okcols[data-t="w"]{display:none}
 .oklay{display:block}

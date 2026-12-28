@@ -3321,7 +3321,8 @@ function markWeek(){if(!weekReady){weekReady=true;if(items.length)renderHome()}}
 // po odświeżeniu pokazujemy je od razu, a w tle sprawdzamy głosy w bazie i w razie zmiany rysujemy jeszcze raz.
 function weekC(v){try{if(v===undefined){var c=JSON.parse(localStorage.getItem("week.c")||"null");return c&&c.wk===weekRange()?c:null}
   var o=weekC()||{wk:weekRange()};for(var k in v)o[k]=v[k];o.wk=weekRange();localStorage.setItem("week.c",JSON.stringify(o))}catch(e){}return null}
-function gameByKey(k){return items.filter(function(x){return keyOf(x)===k})[0]}
+// (28.12) kilkanaście gier ma id inne niż adres swojej strony (pslug w gry.mjs) – wpisy z Tawerny i pobrania mają w kluczu adres strony
+function gameByKey(k){return items.filter(function(x){return keyOf(x)===k})[0]||(k?items.filter(function(x){return x.id&&!x.osobna&&slug(x.game||"")===k})[0]:undefined)}
 function voteRows(rows,mine,max,thumbs){
   return rows.map(function(r){var g=gameByKey(r.k);if(!g)return "";var w=max?Math.round(r.v/max*100):0;
     var th=thumbs?(imgOk(g.img)?'<img class="vth" alt="" loading="lazy" src="'+esc(g.img)+'">':'<div class="vth vph">'+esc((g.game||"?").charAt(0).toUpperCase())+'</div>'):"";

@@ -31283,5 +31283,54 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Captain Tsubasa: Rise of New Champions",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=captain-tsubasa-rise-of-new-champions",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/captain-tsubasa-rise-of-new-champions-621e993f.webp",
+    "opis": "Captain Tsubasa: Rise of New Champions to piłkarska gra zręcznościowa oparta na serii anime i mangi Captain Tsubasa. Mecze wyróżniają się widowiskowymi strzałami, paradami bramkarskimi i specjalnymi technikami. Gra oferuje dwa tryby fabularne oraz tryb wieloosobowy offline i online.",
+    "steam": 1163550,
+    "instrPaczka": 1,
+    "upd": "2026-12-28",
+    "spolszczenia": [
+      {
+        "id": "captain-tsubasa-rise-of-new-champions--vetspolszczenia",
+        "author": "VetSpolszczenia",
+        "link": "https://vetspolszczenia.pl/gra/captain-tsubasa-rise-of-new-champions",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-28",
+        "dodano": "2026-12-28"
+      }
+    ],
+    "tworcy": [
+      "Vetix"
+    ]
+  },
+  {
+    "game": "UNBEATABLE",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "kofii12345",
+    "link": "https://bazarowespolszczenia.pl/gra/unbeatable",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/unbeatable-7ccaea6f.webp",
+    "opis": "UNBEATABLE to rytmiczna gra przygodowa, w której gracz steruje Beat, wokalistką małego zespołu, w świecie, gdzie muzyka jest zakazana, bo przywołuje potwory zwane Ciszą. Gracz zwiedza kolejne lokacje, śpiewa piosenki, walczy z policjantami i gra w minigry oparte na rytmie. Grę stworzyło studio D-Cell Games, a wydał Playstack.",
+    "steam": 2240620,
+    "upd": "2026-12-28"
   }
 ]

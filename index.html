@@ -1478,6 +1478,20 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 #profview .pgp .pfkz{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#profview .pfkza:only-child{grid-column:1/-1;aspect-ratio:auto;min-height:126px}
 #profview .pgk .pfkm p{-webkit-line-clamp:2;margin:4px 0 6px}#profview .pgk .pfkf .pfbtn{display:none}#profview .pgk .pfkh{flex-wrap:nowrap}#profview .pgk .pfkh>:not(.pfgl){flex:none}#profview .pgk .pfkh .pfgl{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #profview .pgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}#profview .pgo p{flex:1 1 260px;margin:0;color:var(--muted);line-height:1.5}
+/* (28.12) osiągnięcia i wykres punktów */
+#profview .pgm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 16px}
+#profview .pgm li{display:flex;align-items:center;gap:13px;min-width:0}#profview .pgm .tx{min-width:0;flex:1}
+#profview .pgm .md{flex:none;display:grid;place-items:center;width:54px;height:54px;box-sizing:border-box;border-radius:50%;font-size:25px;color:#33230a;background:linear-gradient(145deg,#ffdd78,#eda200);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
+#profview .pgm .md i{margin:0;background-color:currentColor}#profview .pgm .k2 .md{color:#1f252d;background:linear-gradient(145deg,#eef1f5,#98a2b0)}#profview .pgm .k1 .md{color:#2b1404;background:linear-gradient(145deg,#eeb184,#b0672f)}
+#profview .pgm .k4 .md{color:#2b0509;background:linear-gradient(145deg,#ff8a99,#f2435a)}
+#profview .pgm .k0 .md{color:var(--muted);background:none;box-shadow:none;border:2px dashed color-mix(in srgb,var(--text) 26%,transparent)}
+#profview .pgm b{display:block;font-size:15px;line-height:1.25}#profview .pgm .k0 b{color:var(--muted)}#profview .pgm small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+#profview .pgm .pb{display:block;height:5px;margin-top:7px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--text) 12%,var(--surface))}#profview .pgm .pb i{display:block;height:100%;border-radius:9px;background:var(--pgz)}
+#profview .pgy{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-items:end}
+#profview .pgy li{display:flex;flex-direction:column;align-items:center;min-width:0;font-size:13px;line-height:1.3}
+#profview .pgy b{font-weight:600;color:var(--muted)}#profview .pgy .t b{font-weight:800;color:var(--text)}
+#profview .pgy i{display:block;width:100%;max-width:34px;margin:4px 0 7px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--pgz) 52%,var(--surface));transition:background-color .15s}#profview .pgy li:is(.t,:hover) i{background:var(--pgz)}#profview .pgy i.z{background:color-mix(in srgb,var(--text) 16%,var(--surface))}
+#profview .pgy small{font-size:12px;color:var(--muted);white-space:nowrap}
 @media(max-width:700px){
  #profview .pgh{--pgwh:330px;margin-bottom:14px}#profview .pgw>div{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;top:-36px}
  #profview .pgw::after{background:linear-gradient(to top,var(--surface) 0,color-mix(in srgb,var(--surface) 96%,transparent) 34%,color-mix(in srgb,var(--surface) 56%,transparent) 62%,color-mix(in srgb,var(--surface) 18%,transparent))}
@@ -1491,6 +1505,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
  #profview .pgk,#profview .pgl,#profview .pgp{gap:14px}#profview .pgl,#profview .pgp{flex:1 1 100%}#profview .pgk .pfc{padding:20px 16px}
  #profview .pgd{grid-template-columns:repeat(3,minmax(0,1fr))}#profview .pgd .m{display:none}
  #profview .pgk .pfug{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#profview .pgk .pfug.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #profview .pgm{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#profview .pgm li{flex-direction:column;align-items:center;gap:8px;text-align:center}#profview .pgm .tx{width:100%;flex:none}#profview .pgm .pb{max-width:110px;margin-inline:auto}
  #profview .pgk h3.pgtw .pfall{flex:0 1 auto;white-space:normal;text-align:right;line-height:1.35}
 }
 @media(max-width:389px){#profview .pgr .pftb a{padding:0 8px;font-size:14px;gap:5px}#profview .pgk .pfug:not(.k4) .t2{font-size:12.5px}}
@@ -3970,6 +3985,28 @@ function pgDroga(d,li,pr,pan){var a=Math.max(1,li.lv-2),h="",br=li["do"]-d.punkt
   return '<div class="pfc"><h3><i class=ik-chart></i> Droga do poziomu '+(li.lv+1)+'<span class="pfall">'+d.punkty+' / '+li["do"]+' pkt</span></h3><ol class="pgd">'+h+'</ol></div>'}
 function pgStat(d){function w(t,n){return '<div class="pfl"><span>'+t+'</span><b>'+n+'</b></div>'}
   return '<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3>'+w("Punkty w tym tygodniu",d.tydzien)+w("Punkty z 30 dni",d.miesiac)+w("Głosy na grę tygodnia",d.glosy)+w("Ocenione spolszczenia",d.oceny)+(d.wlasny&&d.ulubione!=null?w("Gry w ulubionych",d.ulubione):"")+'</div>'}
+// (28.12) „Osiągnięcia”: brąz / srebro / złoto. Liczby z funkcji „profil” i z pola „os” (SQL punkty/profil-osiagniecia.sql w repo bota; bez niego po prostu
+// nie ma Mistrza tygodnia, Pomocnej dłoni i wykresu). Na własnym profilu widać też jeszcze niezdobyte, u innych tylko zdobyte. Oceny: sama liczba, nigdy które gry.
+function pgOs(d){var x=pfDod(d).os||null,L=[],SL=["","brąz","srebro","złoto"];
+  function m(ik,t,n,P,f,p){n=+n||0;var k=n>=P[2]?3:n>=P[1]?2:n>=P[0]?1:0,nx=P[k];if(!k&&!d.wlasny)return;
+    L.push({ik:ik,t:t,k:k,o:(k?SL[k]+" · ":"")+(d.wlasny&&k<3?(!n&&p?p:n+" z "+nx+" "+f[2]):n+" "+rgOdm(n,f[0],f[1],f[2])),pr:d.wlasny&&k<3&&n?Math.round(n*100/nx):-1})}
+  if(x){var mi=+x.mistrz||0;if(mi){var o=new Date(x.mistrz_od+"T00:00:00Z");o.setUTCDate(o.getUTCDate()+6);L.push({ik:"cup",t:"Mistrz tygodnia",k:3,o:(mi>1?mi+" razy, ostatnio ":"")+rgZakres(x.mistrz_od,o.toISOString().slice(0,10)),pr:-1})}
+    else if(d.wlasny)L.push({ik:"cup",t:"Mistrz tygodnia",k:0,o:"zdobądź najwięcej punktów w tygodniu",pr:-1})}
+  if(d.rola==="dev"&&items.length)m("tool","Tłumacz",pgGrupa(d).length,[1,10,50],["spolszczenie","spolszczenia","spolszczeń"]);
+  m("inbox","Łowca spolszczeń",d.zgloszenia,[1,10,50],["przyjęte zgłoszenie","przyjęte zgłoszenia","przyjętych zgłoszeń"],"zgłoś grę albo poprawkę");
+  m("vote","Stały wyborca",d.glosy,[1,10,25],["głos na grę tygodnia","głosy na grę tygodnia","głosów na grę tygodnia"],"zagłosuj na grę tygodnia");
+  m("star","Recenzent",d.oceny,[3,25,75],["ocena","oceny","ocen"],"oceń 3 spolszczenia");
+  m("chat","Głos Tawerny",d.komentarze,[1,25,100],["wpis lub odpowiedź","wpisy i odpowiedzi","wpisów i odpowiedzi"],"napisz coś w Tawernie");
+  m("heart","Lubiany w Tawernie",d.lajki,[5,25,100],["serduszko","serduszka","serduszek"],"zbierz 5 serduszek");
+  if(x)m("shield","Pomocna dłoń",x.rozw,[1,5,15],["rozwiązany problem","rozwiązane problemy","rozwiązanych problemów"],"pomóż komuś w Tawernie");
+  if(d.dolaczyl&&new Date(d.dolaczyl).getFullYear()===2026)L.push({ik:"flame",t:"Pierwsza ekipa",k:4,o:"konto z 2026 roku",pr:-1});
+  if(!L.length)return "";var W=[3,4,2,1,0],ile=L.filter(function(a){return a.k}).length;L=L.map(function(a,i){a.i=i;return a}).sort(function(a,b){return W.indexOf(a.k)-W.indexOf(b.k)||a.i-b.i});
+  return '<div class="pfc"><h3><i class=ik-cup></i> Osiągnięcia<span class="pfall">'+ile+' '+rgOdm(ile,"zdobyte","zdobyte","zdobytych")+(d.wlasny?' z '+L.length:'')+'</span></h3><ul class="pgm">'+L.map(function(a){
+    return '<li class="k'+a.k+'"><span class="md" aria-hidden="true"><i class="ik-'+a.ik+'"></i></span><span class="tx"><b>'+a.t+'</b><small>'+a.o+'</small>'+(a.pr>=0?'<span class="pb" aria-hidden="true"><i style="width:'+a.pr+'%"></i></span>':'')+'</span></li>'}).join("")+'</ul></div>'}
+// (28.12) „Punkty co tydzień”: ostatnie tygodnie (najwyżej 8, od poniedziałku), ostatni słupek = bieżący tydzień
+function pgTyg(d){var T=(pfDod(d).os||{}).tyg||[],mx=0;T.forEach(function(t){mx=Math.max(mx,+t.pkt||0)});if(T.length<2||!mx)return "";
+  return '<div class="pfc"><h3><i class=ik-trend></i> Punkty co tydzień</h3><ol class="pgy">'+T.map(function(t,i){var n=+t.pkt||0,te=i===T.length-1,a=t.od.split("-"),k=new Date(t.od+"T00:00:00Z");k.setUTCDate(k.getUTCDate()+6);
+    return '<li'+(te?' class="t"':'')+' title="'+(te?"Ten tydzień":rgZakres(t.od,k.toISOString().slice(0,10)))+': '+n+' '+rgPkt(n)+'"><b>'+n+'</b><i style="height:'+Math.max(3,Math.round(n*92/mx))+'px"'+(n?'':' class="z"')+'></i><small>'+(te?"teraz":+a[2]+"."+a[1])+'</small></li>'}).join("")+'</ol></div>'}
 // „Zdobądź punkty” (tylko na własnym profilu): co jeszcze można zrobić dziś / w tym tygodniu – stan z pfAktLoad
 function pgZdob(d){var a=PRF.akt||{},z=a.oc==null?null:Math.max(0,3-a.oc),g=a.gl&&typeof a.gl==="string"?gameByKey(a.gl):null;
   return '<div class="pfc"><h3><i class=ik-star></i> Zdobądź punkty</h3>'+
@@ -4001,7 +4038,7 @@ function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez 
   // Powiadomienia – osobna zakładka (tylko na własnym profilu); lista może rosnąć, nie rozpycha już kolumny ze statystykami
   if(PRF.sub==="powiadomienia"&&d.wlasny){pfSet(v,h+'<div class="pfc"><h3><i class=ik-bell></i> Powiadomienia</h3>'+pfPowiadomienia(PRF.hist,PRF.pow,PRF.seen)+'</div>');return}
   var kl=(pfDod(d).zdjecia||[]).length>0||!d.komentarze; // Kącik gracza ze zdjęciami (albo gdy nie ma wpisów) w szerokiej kolumnie, pusty – w wąskiej
-  h+='<div class="pgk"><div class="pgl">'+(d.wlasny?pgDroga(d,li,pr,pan):"")+pfTworca(d)+pfUlub(d)+(d.wlasny?"":pgDroga(d,li,pr,pan))+(kl?pfKacik(d):"")+pfOstatnie(d)+'</div><div class="pgp">'+(d.wlasny?pgZdob(d):"")+pgStat(d)+(kl?"":pfKacik(d))+'</div></div>';
+  h+='<div class="pgk"><div class="pgl">'+(d.wlasny?pgDroga(d,li,pr,pan):"")+pfTworca(d)+pfUlub(d)+pgOs(d)+(d.wlasny?"":pgDroga(d,li,pr,pan))+(kl?pfKacik(d):"")+pfOstatnie(d)+'</div><div class="pgp">'+(d.wlasny?pgZdob(d):"")+pgTyg(d)+pgStat(d)+(kl?"":pfKacik(d))+'</div></div>';
   pfSet(v,h)}
 function pfKomRow(c,K){var dz=dzInfo(c.game_key);if(dz){c=Object.assign({},c,{_t:dz.ik+" "+dz.t,_h:dz.h,_th:c._th||'<span class="thumb ph">'+dz.ik+'</span>'})}
   var m=/^news:(.+)$/.exec(c.game_key||""),g=m||dz||!c.game_key?null:gameByKey(c.game_key),wo=/^([wo])(\d+)$/.exec(String(c.id||"")),

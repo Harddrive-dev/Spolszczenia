@@ -31289,5 +31289,103 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     }
+  },
+  {
+    "game": "Murdered: Soul Suspect",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0.0",
+    "author": "dregov77",
+    "link": "https://dregov77.github.io/#lektor-9e72cfab-44a3-403e-96a5-a465aed42204",
+    "gamereader": "https://dregov77.github.io/#lektor-9e72cfab-44a3-403e-96a5-a465aed42204",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/murdered-soul-suspect-ced3e8eb.webp",
+    "opis": "Murdered: Soul Suspect to przygodowa gra akcji z elementami nadprzyrodzonymi i detektywistycznym thrillerem. Bohaterem jest detektyw Ronan O'Connor, który po brutalnym zabójstwie trafia do świata pośmiertnego i musi odkryć, kto go zamordował. Akcja toczy się w fikcyjnej wersji miasteczka Salem, gdzie gracz może opętywać ludzi, przenikać przez ściany i rozmawiać z duchami.",
+    "steam": 233290,
+    "upd": "2026-12-28"
+  },
+  {
+    "game": "Nocturnal 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=nocturnal-2",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/nocturnal-2-5a114ad3.webp",
+    "opis": "Nocturnal 2 to akcyjna gra przygodowa, w której gracz zwiedza mroczne miasto Ytash. Bohater używa płonącego miecza do walki z przeciwnikami i odkrywa ukryte przejścia oraz nowe ścieżki, zdobywając nowe zdolności.",
+    "steam": 2847780,
+    "instrPaczka": 1,
+    "upd": "2026-12-28",
+    "tworcy": [
+      "Vetix",
+      "Misstgun"
+    ]
+  },
+  {
+    "game": "WORLD OF FINAL FANTASY",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=world-of-final-fantasy",
+    "genre": "RPG",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/world-of-final-fantasy-77ae2e30.webp",
+    "opis": "World of Final Fantasy to gra RPG stworzona przez studio Tose i wydana przez Square Enix, będąca spin-offem serii Final Fantasy z postaciami z jej różnych części. Główni bohaterowie, rodzeństwo Lann i Reynn, trafiają do świata Grymoire, aby odzyskać utracone wspomnienia i pokrzyżować plany Bahamutiańskiej Armii. Walki są turowe, oparte na systemie Active Time Battle, a gracz łapie potwory zwane Mirages i układa je w stosy, co wpływa na ich statystyki i umiejętności.",
+    "steam": 552700,
+    "instrPaczka": 1,
+    "upd": "2026-12-28",
+    "tworcy": [
+      "Vetix"
+    ]
+  },
+  {
+    "game": "LOLLIPOP CHAINSAW RePOP",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 0,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=lollipop-chainsaw-repop",
+    "genre": "Akcja",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/lollipop-chainsaw-repop-e40890ed.webp",
+    "opis": "Lollipop Chainsaw RePOP to odświeżona wersja gry akcji z elementami zombie, w której cheerleaderka Juliet Starling walczy z hordami umarłych w opanowanym przez zombie liceum San Romero. Gracz tnie przeciwników piłą mechaniczną, buduje serie combo i mierzy się z bossami zwanymi Dark Purveyors. Gra zawiera także minigry, np. rzuty głowami zombie do kosza.",
+    "steam": 2658450,
+    "instrPaczka": 1,
+    "upd": "2026-12-28",
+    "tworcy": [
+      "Vetix"
+    ]
+  },
+  {
+    "game": "Like a Dragon: Pirate Yakuza in Hawaii",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "W trakcie",
+    "prog": 0,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=like-a-dragon-pirate-yakuza-in-hawaii",
+    "genre": "RPG",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/like-a-dragon-pirate-yakuza-in-hawaii-2a591248.webp",
+    "opis": "Goro Majima, były członek Yakuza, budzi się na bezludnej wyspie po utracie pamięci i wyrusza na morze w poszukiwaniu legendarnego skarbu wraz z chłopcem o imieniu Noah. Gra łączy walkę w stylu bijatyki z elementami walk morskich w czasie rzeczywistym, a akcja toczy się na Pacyfiku i na Hawajach.",
+    "steam": 3061810,
+    "instrPaczka": 1,
+    "upd": "2026-12-28",
+    "tworcy": [
+      "Vetix"
+    ]
   }
 ]

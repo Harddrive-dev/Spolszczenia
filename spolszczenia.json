@@ -17170,13 +17170,17 @@
     "lore": "https://lorespeak.pl/games/blades-of-fire",
     "dodano": "2026-07-05",
     "upd": "2026-12-28",
-    "img": "https://cdn.grypopolsku.pl/okladki/blades-of-fire-475c8f0e.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/blades-of-fire-a4d52e13.webp",
     "opis": "Gra akcji od twórców Metroid Dread, w której samodzielnie kujesz broń i walczysz z królową, która zamieniła stal w kamień. Mechanika kuźni jest tu kluczowa.",
     "steam": 2091020,
     "instrPaczka": 1,
     "tworcy": [
       "Vetix"
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-28"
+    }
   },
   {
     "game": "Blades of Time",

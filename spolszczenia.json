@@ -13203,9 +13203,13 @@
     "link": "https://bazarowespolszczenia.pl/gra/beacon_pines",
     "dodano": "2026-10-12",
     "upd": "2026-10-12",
-    "img": "https://cdn.grypopolsku.pl/okladki/beacon-pines-667963c8.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/beacon-pines-52c51e7c.webp",
     "steam": 1269640,
-    "opis": "Beacon Pines to urocza, a zarazem niepokojąca przygodówka, której akcja toczy się w tajemniczej książce. Gracz jest jednocześnie czytelnikiem i głównym bohaterem, młodym Luką. W starym magazynie w miasteczku dzieje się coś dziwnego, a tylko Luka i jego przyjaciele to zauważają. Zbierając słowa, można zmieniać bieg historii i odkrywać kolejne jej zakończenia."
+    "opis": "Beacon Pines to urocza, a zarazem niepokojąca przygodówka, której akcja toczy się w tajemniczej książce. Gracz jest jednocześnie czytelnikiem i głównym bohaterem, młodym Luką. W starym magazynie w miasteczku dzieje się coś dziwnego, a tylko Luka i jego przyjaciele to zauważają. Zbierając słowa, można zmieniać bieg historii i odkrywać kolejne jej zakończenia.",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-28"
+    }
   },
   {
     "game": "Chained Echoes",

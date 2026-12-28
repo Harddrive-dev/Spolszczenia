@@ -1468,7 +1468,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 #profview .pgd .pfbar{position:absolute;left:calc(50% + 28px);right:calc(-50% + 28px);top:27px;height:8px;border:0;border-radius:0;background:color-mix(in srgb,var(--text) 14%,var(--surface))}
 #profview .pgd .pfbar i{background:var(--pgz)}
 #profview .pgk .pfug{gap:14px;grid-template-columns:repeat(var(--k,6),minmax(0,1fr))}#profview .pgk .pfug .thumb{border-radius:12px}#profview .pgk .pfug .pasw .thumb{border-radius:0}
-@container (min-width:1000px){#profview .pgk .pfug{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
+@container (min-width:1000px){#profview .pgk .pfug{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}#profview .pgk .pfug.k4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1010px}}
 #profview .pgz{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:var(--bg);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
 #profview .pgz+.pgz{margin-top:10px}#profview a.pgz:is(:hover,:focus-visible){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18);outline:none}
 #profview .pgz>b{flex:none;width:40px;font-size:19px;font-weight:800;color:var(--pgzt)}#profview .pgz.ok>b{color:var(--ok)}
@@ -1491,7 +1491,9 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
  #profview .pgk,#profview .pgl,#profview .pgp{gap:14px}#profview .pgl,#profview .pgp{flex:1 1 100%}#profview .pgk .pfc{padding:20px 16px}
  #profview .pgd{grid-template-columns:repeat(3,minmax(0,1fr))}#profview .pgd .m{display:none}
  #profview .pgk .pfug{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#profview .pgk .pfug.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #profview .pgk h3.pgtw .pfall{flex:0 1 auto;white-space:normal;text-align:right;line-height:1.35}
 }
+@media(max-width:389px){#profview .pgr .pftb a{padding:0 8px;font-size:14px;gap:5px}#profview .pgk .pfug:not(.k4) .t2{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){#profview :is(.pgz,.pgs>*){transition:none}}
 </style>
 <script>
@@ -4075,7 +4077,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 // (4.12) Twórcy: u DEV-a spolszczenia jego grupy (nazwa grupy = „ranga” z funkcji profil), u opiekuna – jego platformy
 function pfTworca(d){if(!items.length||!d.ranga)return "";
   if(d.rola==="dev"){var gr=String(d.ranga).split(/\s*\/\s*/).filter(Boolean),a=pgGrupa(d);if(!a.length)return "";
-    return '<div class="pfc"><h3><i class=ik-tool></i> Spolszczenia grupy '+esc(gr.join(" / "))+'<span class="pfall">'+(a.length>12?'12 najnowszych z '+a.length:a.length+" "+rgOdm(a.length,"gra","gry","gier"))+'</span></h3><div class="'+pgKol(a.length)+'>'+
+    return '<div class="pfc"><h3 class="pgtw"><i class=ik-tool></i> Spolszczenia grupy '+esc(gr.join(" / "))+'<span class="pfall">'+(a.length>12?'12&nbsp;najnowszych z&nbsp;'+a.length:a.length+"&nbsp;"+rgOdm(a.length,"gra","gry","gier"))+'</span></h3><div class="'+pgKol(a.length)+'>'+
       a.slice(0,12).map(function(g){return '<a href="/gra/'+encodeURIComponent(keyOf(g))+'/" title="'+esc(g.game)+'">'+thumb(g)+'<span class="t2">'+esc(g.game)+'</span></a>'}).join("")+'</div></div>'}
   if(d.rola==="opiekun"){var pl=String(d.ranga).replace(/^Opiekun\s+/i,"").split("/").map(function(x){return x.trim()}).filter(function(x){return x&&x!=="sekcji"});if(!pl.length)return "";
     return '<div class="pfc"><h3><i class=ik-shield></i> Opiekun sekcji</h3><div class="pftw">'+pl.map(function(p){var u=pfPlUrl(p),n=items.filter(function(g){return String(g.platform||"").toLowerCase().indexOf(p.toLowerCase())>=0}).length,t='Spolszczenia na '+esc(p)+' ('+n+')';

@@ -101,12 +101,13 @@ for(const r of rows){const d=r.data||{},day=dzienPL(r.created_at);
    if(f==="spolszczenia"){let a=null;try{a=spNorm(JSON.parse(v||"[]"))}catch{continue}for(const s of a){const o=(g.spolszczenia||[]).find(x=>x.id===s.id);if(o&&spUpd(o,s))s.upd=day}if(a.length)g.spolszczenia=a;else delete g.spolszczenia;continue}
    if(f==="zmiany"){if(v)g.zmiany=v.slice(0,800);else delete g.zmiany;continue} // (15.12) „Co nowego” z „Nowego wydania” (Panel twórcy) – strona gry pokazuje przy wersji zmianyV
    if(f==="zmianyV"){if(v)g.zmianyV=v.slice(0,30);else delete g.zmianyV;continue}
-   if(!["game","platform","genre","type","status","prog","ver","author","link","img","opis","upd","premiera","pl","lore","gamereader","yt","ytt","dub","dubAuthor","dubStatus"].includes(f))continue;
+   if(!["game","platform","genre","type","status","prog","ver","author","link","img","opis","upd","premiera","pl","lore","gamereader","gamereader2","gamereader2a","yt","ytt","dub","dubAuthor","dubStatus"].includes(f))continue;
    if(f==="status"){if(v){const nowy=v==="W toku"?"Beta":v;const byl=String(c.from||"").trim()||g.status||"";if(nowy==="Gotowe"&&byl&&byl!=="Gotowe")g.ukonczono=day;else if(nowy!=="Gotowe")delete g.ukonczono;g.status=nowy}continue} // ukonczono = dzień przejścia na „Gotowe” (plakietka „Ukończone” w Nowościach)
    if(f==="yt"){if(YT(v))g.yt=v;else if(!v)delete g.yt;continue}
    if(f==="ytt"){if(v)g.ytt=v.slice(0,80);else delete g.ytt;continue}
    if(f==="pl"){if(v==="of")g.pl="of";else delete g.pl;continue}
-   if(f==="lore"||f==="gamereader"||f==="dub"){if(/^https?:\/\//i.test(v))g[f]=v;else if(!v)delete g[f];continue}
+   if(f==="lore"||f==="gamereader"||f==="gamereader2"||f==="dub"){if(/^https?:\/\//i.test(v))g[f]=v;else if(!v)delete g[f];continue}
+   if(f==="gamereader2a"){if(v)g.gamereader2a=v.slice(0,60);else delete g.gamereader2a;continue}   // (28.12) druga paczka GameReader + od kogo
    if(f==="dubAuthor"){if(v)g.dubAuthor=v.slice(0,100);else delete g.dubAuthor;continue}
    if(f==="dubStatus"){if(DUBST.includes(v))g.dubStatus=v;else if(!v)delete g.dubStatus;continue}
    if(f==="game"){if(!v)continue;if(!g.id)g.id=keyOf(g);g.game=v;continue}

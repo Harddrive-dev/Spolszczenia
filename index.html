@@ -3154,6 +3154,8 @@ function openModEdit(g){
    '<details class="edsek"'+(g.lore||g.gamereader||g.dub?' open':'')+'><summary><i class=ik-mic></i> Lektor i dubbing</summary><div class="rpf">'+
    '<label>Lektor w LoreSpeak (link; puste = brak)<input id="e_lore" type="url" maxlength="500" value="'+v("lore")+'"></label>'+
    '<label>Lektor w GameReader 2.0 (link; puste = brak)<input id="e_gr" type="url" maxlength="500" value="'+v("gamereader")+'"></label>'+
+   '<label>Druga paczka GameReader (link; puste = brak)<input id="e_gr2" type="url" maxlength="500" value="'+v("gamereader2")+'"></label>'+
+   '<label>Autor drugiej paczki (nick)<input id="e_gr2a" maxlength="60" value="'+v("gamereader2a")+'"></label>'+
    '<label style="grid-column:1/-1">Fanowski dubbing (link; puste = brak). Do gier z oficjalnym PL albo spolszczeniem, które mają osobny dubbing<input id="e_dub" type="url" maxlength="500" value="'+v("dub")+'"></label>'+
    '<label>Autor dubbingu<input id="e_dubauthor" maxlength="100" value="'+v("dubAuthor")+'"></label>'+
    '<label>Status dubbingu<select id="e_dubstatus">'+opt(["Gotowe","Beta","Testy"],g.dubStatus||"Gotowe")+'</select></label>'+
@@ -3179,7 +3181,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(t.getAttribute("data-spdel")){t.closest(".sprow").remove();return}
   if(t.id!=="e_go"||!editG)return;
   var g=editG,val=function(i){return $(i).value.trim()},m=$("e_msg"),bad=function(x){m.textContent=x;m.className="msg err"};
-  var nv={game:val("e_game"),platform:platGet("e_platform"),genre:genreNorm(val("e_genre")),type:val("e_type"),status:val("e_status"),prog:String(Math.max(0,Math.min(100,+val("e_prog")||0))),ver:val("e_ver"),author:val("e_author"),link:val("e_link"),link2:val("e_link2"),img:val("e_img"),opis:val("e_opis"),premiera:val("e_premiera"),pl:val("e_pl"),lore:val("e_lore"),gamereader:val("e_gr"),yt:val("e_yt"),ytt:val("e_ytt"),dub:val("e_dub")};nv.dubAuthor=nv.dub?val("e_dubauthor"):"";nv.dubStatus=nv.dub?val("e_dubstatus"):"";
+  var nv={game:val("e_game"),platform:platGet("e_platform"),genre:genreNorm(val("e_genre")),type:val("e_type"),status:val("e_status"),prog:String(Math.max(0,Math.min(100,+val("e_prog")||0))),ver:val("e_ver"),author:val("e_author"),link:val("e_link"),link2:val("e_link2"),img:val("e_img"),opis:val("e_opis"),premiera:val("e_premiera"),pl:val("e_pl"),lore:val("e_lore"),gamereader:val("e_gr"),gamereader2:val("e_gr2"),yt:val("e_yt"),ytt:val("e_ytt"),dub:val("e_dub")};nv.gamereader2a=nv.gamereader2?val("e_gr2a"):"";nv.dubAuthor=nv.dub?val("e_dubauthor"):"";nv.dubStatus=nv.dub?val("e_dubstatus"):"";
   if(!isMod()){nv.game=g.game;nv.platform=g.platform||nv.platform;if(isDev()&&!(isOpiekun()&&wSekcji(g)))nv.author=g.author||nv.author} // opiekun / DEV nie zmienia nazwy ani platformy (DEV też autora)
   if(!nv.game)return bad("Podaj nazwę gry.");
   if(wymagaProc(nv.status)&&!(+nv.prog<100))return bad("Przy statusie „"+nv.status+"” podaj, ile procent jest ukończone (0–99).");
@@ -3187,6 +3189,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(nv.link&&!/^https?:\/\//i.test(nv.link))return bad("Link musi zaczynać się od https://");
   if(nv.link2&&!L2(nv.link2,nv.link))return bad(nv.link2===nv.link?"Link zapasowy jest taki sam jak główny.":"Link zapasowy musi zaczynać się od https://");
   if((nv.lore&&!/^https?:\/\//i.test(nv.lore))||(nv.gamereader&&!/^https?:\/\//i.test(nv.gamereader)))return bad("Linki do lektora muszą zaczynać się od https://");
+  if(nv.gamereader2&&(!/^https?:\/\//i.test(nv.gamereader2)||!nv.gamereader||nv.gamereader2===nv.gamereader))return bad(!nv.gamereader?"Najpierw wypełnij pole „Lektor w GameReader 2.0”, dopiero potem drugą paczkę.":nv.gamereader2===nv.gamereader?"Druga paczka GameReader ma ten sam link co pierwsza.":"Link do drugiej paczki musi zaczynać się od https://");
   if(nv.yt&&!ytId(nv.yt))return bad("Link do filmu musi być linkiem z YouTube (youtube.com lub youtu.be).");
   if(nv.dub&&!/^https?:\/\//i.test(nv.dub))return bad("Link do dubbingu musi zaczynać się od https://");
   if(nv.pl==="of"&&!nv.lore&&!nv.gamereader&&!nv.dub)return bad("Gra bez spolszczenia musi mieć choć jeden link do lektora albo dubbingu.");
@@ -4957,7 +4960,7 @@ async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTra
     if(!a[0].error&&z===PUL.zakres)PUL.pob=pulPobSum(a[0].data,um&&um.pob);if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
     if(a[2]&&a[2].data)PUL.rozm=a[2].data;else if(!PUL.rozm)PUL.rozm=[]}catch(er){if(!PUL.baza)PUL.err=String(er&&er.message||er)}
   PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
-var PULDEV_P={zmiany:"co nowego",zmianyV:"co nowego (wersja)",ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
+var PULDEV_P={zmiany:"co nowego",zmianyV:"co nowego (wersja)",ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",gamereader2:"druga paczka GameReader",gamereader2a:"autor drugiej paczki",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
 function pulDevWart(f,v){v=String(v==null?"":v);if(f==="spolszczenia"||f==="linki"){try{var a=JSON.parse(v||"[]");return Array.isArray(a)?a.length+" szt.":"—"}catch(e){return "—"}}return v.length>90?v.slice(0,87)+"…":(v||"—")}
 function pulDevHtml(D){var w=[],ja=(me()||{}).id;(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", ");
     if(r.kind==="new"&&!d.grupy)return;if(r.kind==="modedit"&&(d.bot||(ja&&r.user_id===ja)))return;   // (20.12) też moderatorzy i opiekunowie; bez bota i bez moich zmian
@@ -5732,11 +5735,12 @@ function mergeApproved(rows){
          if(f==="tworcy"){var tw=tworcyNorm(v);if(tw.length)gm.tworcy=tw;else delete gm.tworcy;return}
         if(f==="spolszczenia"){var spv=[];try{spv=spNorm(JSON.parse(String(c.to||"[]")))}catch(e){return}spv.forEach(function(s){var o=spExtra(gm).filter(function(x){return x.id===s.id})[0];if(o&&spUpdKey(o,s))s.upd=day});if(spv.length)gm.spolszczenia=spv;else delete gm.spolszczenia;return}
         if(f==="zmiany"){if(v)gm.zmiany=v.slice(0,800);else delete gm.zmiany;return}if(f==="zmianyV"){if(v)gm.zmianyV=v.slice(0,30);else delete gm.zmianyV;return} // (15.12) „Co nowego” z „Nowego wydania” w Panelu twórcy
-        if(["game","platform","genre","type","status","prog","ver","author","link","img","opis","upd","premiera","pl","lore","gamereader","yt","ytt","dub","dubAuthor","dubStatus"].indexOf(f)<0)return;
+        if(["game","platform","genre","type","status","prog","ver","author","link","img","opis","upd","premiera","pl","lore","gamereader","gamereader2","gamereader2a","yt","ytt","dub","dubAuthor","dubStatus"].indexOf(f)<0)return;
         if(f==="yt"){if(ytId(v))gm.yt=v;else if(!v)delete gm.yt;return}
         if(f==="ytt"){if(v)gm.ytt=v.slice(0,80);else delete gm.ytt;return}
         if(f==="pl"){if(v==="of")gm.pl="of";else delete gm.pl;return}
-        if(f==="lore"||f==="gamereader"||f==="dub"){if(/^https?:\/\//i.test(v))gm[f]=v;else if(!v)delete gm[f];return}
+        if(f==="lore"||f==="gamereader"||f==="gamereader2"||f==="dub"){if(/^https?:\/\//i.test(v))gm[f]=v;else if(!v)delete gm[f];return}
+        if(f==="gamereader2a"){if(v)gm.gamereader2a=v.slice(0,60);else delete gm.gamereader2a;return}
         if(f==="dubAuthor"){if(v)gm.dubAuthor=v.slice(0,100);else delete gm.dubAuthor;return}
         if(f==="dubStatus"){if(DUBST.indexOf(v)>-1)gm.dubStatus=v;else if(!v)delete gm.dubStatus;return}
         if(f==="game"){if(!v)return;if(!gm.id)gm.id=keyOf(gm);gm.game=v;return}

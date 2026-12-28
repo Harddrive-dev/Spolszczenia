@@ -31275,5 +31275,21 @@
     "zrzutyOd": [
       "Na100procent"
     ]
+  },
+  {
+    "game": "Prehistoric Kingdom",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.24",
+    "author": "ww12",
+    "link": "https://www.nexusmods.com/prehistorickingdom/mods/542",
+    "genre": "Strategia",
+    "dodano": "2026-12-27",
+    "img": "https://cdn.grypopolsku.pl/okladki/prehistoric-kingdom-aa8c46bb.webp",
+    "opis": "Prehistoric Kingdom to gra, w której gracz zarządza parkiem zoo i projektuje wybiegi dla dinozaurów oraz innych wymarłych zwierząt. Gracz odpowiada za budowę obiektów, zaopatrzenie zwierząt w jedzenie i wodę oraz pracę pracowników. Gra jest symulacją budowy i zarządzania.",
+    "steam": 666150,
+    "upd": "2026-12-27"
   }
 ]

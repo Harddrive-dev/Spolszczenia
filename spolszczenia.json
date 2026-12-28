@@ -29399,7 +29399,12 @@
     "img": "https://cdn.grypopolsku.pl/okladki/persona-5-royal-c33b3836.webp",
     "opis": "Persona 5 Royal to turowa gra RPG, w której bohater przenosi się do tokijskiego liceum i poznaje wizję zagłady. Musi ratować innych przed wynaturzonymi pragnieniami, ukrywając się pod maską Widmowego Złodzieja. Gracz eksploruje lochy, buduje relacje i prowadzi strategiczne walki.",
     "steam": 1687950,
-    "upd": "2026-12-12"
+    "upd": "2026-12-12",
+    "lnd": "https://www.nexusmods.com/persona5royal/mods/73",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-28"
+    }
   },
   {
     "game": "Warcraft II: Remastered",

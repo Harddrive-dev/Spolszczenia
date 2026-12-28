@@ -64,6 +64,7 @@
       if(!d||!Array.isArray(d.d1)||!Array.isArray(d.d7))throw new Error("format");
       var stary=pam(),nowy=JSON.stringify(d);
       try{localStorage.setItem(KL,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
+      try{window.dispatchEvent(new Event("gp-pop"))}catch(e){}   // (28.12) strona ocen (#/oceny) bierze stąd listę „Czekają na pierwszą ocenę” (pole cz)
       if(!stary||JSON.stringify(stary.d)!==nowy)rysuj(el,d,1)})
     .catch(function(){if(!pam())rysuj(el,null)}).then(zaplanuj)}
   pobierz();

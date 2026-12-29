@@ -21296,7 +21296,7 @@
     "game": "Beholder 3",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Gotowe",
+    "status": "Testy",
     "prog": 100,
     "ver": "—",
     "genre": "Symulacja",
@@ -21305,7 +21305,11 @@
     "dodano": "2026-09-26",
     "steam": 1570070,
     "img": "https://cdn.grypopolsku.pl/okladki/beholder-3-d52c04be.webp",
-    "opis": "Beholder 3 to symulator donosiciela w państwie totalitarnym studia Paintbucket Games. Frank Schwarz zostaje uratowany z więzienia przez wysoką rangą oficer bezpieczeństwa i staje się pionkiem w jej grze. Pracuje na dwóch posadach i szpieguje lokatorów, pracowników, a nawet przełożonych. Musi usuwać każdego, kto stoi na drodze jej planom, i próbować odzyskać swoje życie."
+    "opis": "Beholder 3 to symulator donosiciela w państwie totalitarnym studia Paintbucket Games. Frank Schwarz zostaje uratowany z więzienia przez wysoką rangą oficer bezpieczeństwa i staje się pionkiem w jej grze. Pracuje na dwóch posadach i szpieguje lokatorów, pracowników, a nawet przełożonych. Musi usuwać każdego, kto stoi na drodze jej planom, i próbować odzyskać swoje życie.",
+    "zmiana": {
+      "kto": "Lymor",
+      "dzien": "2026-12-29"
+    }
   },
   {
     "game": "Vampire: The Masquerade – Coteries of New York",

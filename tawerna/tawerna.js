@@ -1602,8 +1602,23 @@ function okDarmoKafel(x){var dd=x.ts?new Date(x.ts):null,dt=dd?dd.toLocaleDateSt
       (x.s?'<span class="okfm"><span class="okjz '+(x.pl?'n':'s')+'">'+(x.pl?'Gra ma polską wersję':'Spolszczenie u nas')+'</span></span>':'')+
       '<span class="okfp">'+(x.cena?'<s>'+esc(x.cena)+'</s>':'')+'<b>0 zł</b>'+(x.ts?okIle(new Date(x.ts).toISOString()):'')+'</span>'+
       '<span class="okfa"><span class="okfcta">'+(x.chw?'Zagraj ↗':'Odbierz ↗')+'</span></span></div></div>'}
+// (29.12, właściciel) „Do sprawdzenia” – darmowe gry z Epic znalezione przez IsThereAnyDeal: część jest niedostępna w Polsce, a sklep Epic nie wpuszcza botów,
+// więc admin otwiera grę w sklepie i klika „Dodaj” (kafelek + Discord) albo „Odrzuć”. Widzi tylko admin; funkcja darmowe-gry {akcja:"czekajace"|"zatwierdz"|"odrzuc"}, pamięć ok.dcz
+var OKCZ=[],OKCZT=0,OKCZB={};try{OKCZ=JSON.parse(localStorage.getItem("ok.dcz")||"[]");if(!Array.isArray(OKCZ))OKCZ=[]}catch(e){OKCZ=[]}
+function okCzZap(){try{localStorage.setItem("ok.dcz",JSON.stringify(OKCZ))}catch(e){}}
+function okCzLad(){if(!sb||!me()||!isAdmin()||Date.now()-OKCZT<300000)return;OKCZT=Date.now();var zle=function(){OKCZT=Date.now()-240000};   // błąd = ponów po minucie
+  sb.functions.invoke("darmowe-gry",{body:{akcja:"czekajace"}}).then(fnBlad).then(function(d){if(!d||!Array.isArray(d.gry))return zle();if(JSON.stringify(d.gry)===JSON.stringify(OKCZ))return;OKCZ=d.gry;okCzZap();okDarmoRys()}).catch(zle)}
+function okCzHtml(){if(!isAdmin())return "";var a=OKCZ.filter(function(r){return r&&r.tytul&&okUrl((r.dane||{}).link)&&(!r.do_kiedy||new Date(r.do_kiedy).getTime()>Date.now())});if(!a.length)return "";
+  return '<div class="okcz"><div class="okczh"><b>Do sprawdzenia</b><small>'+a.length+'</small><span>Widzisz to tylko Ty. Otwórz grę w Epic i zobacz, czy da się ją odebrać w Polsce.</span></div>'+a.map(function(r){var d=r.dane||{},id=+r.produkt,b=OKCZB[id],im=okUrl(d.img),dd=r.do_kiedy?new Date(r.do_kiedy).toLocaleDateString("pl-PL",{day:"numeric",month:"long"}):"";
+    return '<div class="okczr"><span class="okczi">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span><span class="okczn"><b>'+esc(r.tytul)+'</b><small>'+[r.sklep?esc(r.sklep):"",dd?"do "+esc(dd):"",d.cena?"zwykle "+esc(d.cena):""].filter(Boolean).join(" · ")+'</small></span>'+
+      '<span class="okczb"><a class="okczo" href="'+esc(okUrl(d.link))+'" target="_blank" rel="noopener">Otwórz w Epic ↗</a><button type="button" class="okczd" data-okcz="zatwierdz" data-okczi="'+id+'"'+(b?' disabled':'')+' title="Pokaż wszystkim na stronie i ogłoś na Discordzie">'+(b==="zatwierdz"?'Dodaję…':'✓ Dodaj')+'</button>'+
+      '<button type="button" class="okczx" data-okcz="odrzuc" data-okczi="'+id+'"'+(b?' disabled':'')+' title="Niedostępna w Polsce – nie pokazuj jej więcej">'+(b==="odrzuc"?'Odrzucam…':'✕ Odrzuć')+'</button></span></div>'}).join("")+'</div>'}
+function okCzKlik(id,ak){if(!sb||!isAdmin()||OKCZB[id])return;var g=OKCZ.filter(function(r){return +r.produkt===id})[0];if(!g)return;OKCZB[id]=ak;okDarmoRys();
+  sb.functions.invoke("darmowe-gry",{body:{akcja:ak,produkt:id}}).then(fnBlad).then(function(d){delete OKCZB[id];OKCZ=OKCZ.filter(function(r){return +r.produkt!==id});okCzZap();okDarmoRys();
+      toast(ak==="odrzuc"?"Odrzucono „"+g.tytul+"”.":"Dodano „"+g.tytul+"”"+(d&&d.discord?" i ogłoszono na Discordzie.":". Ogłoszenie na Discordzie się nie udało."));if(ak==="zatwierdz"){OKDRT=0;okDarmoLad()}})
+    .catch(function(e){delete OKCZB[id];okDarmoRys();toast("Nie udało się: "+plErr(e));OKCZT=0;okCzLad()})}
 function okDarmoRys(){var el=$("okdr");if(!el)return;var a=okDarmoLista();if(OKDR)okDarmoLP();
-  put(el,'<div class="oksec okfh">'+oki("gift")+'<b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span>'+(isAdmin()?'<button type="button" class="okfadd" data-okadd="1" title="Bot nie znalazł darmowej gry? Dodaj ją ręcznie (widzi tylko admin)">+ Dodaj darmową grę</button>':'')+'</div>'+
+  put(el,'<div class="oksec okfh">'+oki("gift")+'<b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span>'+(isAdmin()?'<button type="button" class="okfadd" data-okadd="1" title="Bot nie znalazł darmowej gry? Dodaj ją ręcznie (widzi tylko admin)">+ Dodaj darmową grę</button>':'')+'</div>'+okCzHtml()+
     (a.length?'<div class="okfr">'+a.map(okDarmoKafel).join("")+'</div>':OKDR?'<p class="okfnone">Teraz nie ma darmowych gier. Gdy jakaś się pojawi, zobaczysz ją tutaj.</p>':OKDRB?'<div class="okfr"><div class="okfsk okfzle">Nie udało się wczytać darmowych gier. Za chwilę spróbuję jeszcze raz.</div></div>':'<div class="okfr"><div class="twsk okfsk"></div><div class="twsk okfsk"></div><div class="twsk okfsk"></div></div>'))}
 // (16.12 wieczorem, prośba właściciela) admin dodaje darmową grę ręcznie, gdy bot FreeStuff jej nie znalazł (np. Skull and Bones) – funkcja darmowe-gry v6
 // {akcja:"podglad"} = nazwa i obrazek ze strony sklepu (podpowiedź), {akcja:"dodaj"} = zapis + ew. ogłoszenie na #gorące-okazje, {akcja:"usun"} = koniec daty
@@ -1649,6 +1664,7 @@ function okDarmoUsun(id,n){if(!isAdmin()||!sb)return;var o=document.createElemen
       .catch(function(e2){b.disabled=false;var x=$("okue");x.textContent="Nie udało się: "+plErr(e2);x.hidden=false})};
   document.addEventListener("keydown",kd);document.body.appendChild(o)}
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest("[data-okadd]")){e.preventDefault();okDarmoForm();return}
+  var c=t.closest("[data-okcz]");if(c){e.preventDefault();okCzKlik(+c.getAttribute("data-okczi"),c.getAttribute("data-okcz"));return}
   var d=t.closest("[data-okdel]");if(d){e.preventDefault();e.stopPropagation();okDarmoUsun(+d.getAttribute("data-okdel"),d.getAttribute("data-okdn")||"")}},true);
 function okUZap(){try{localStorage.setItem("ok.u",JSON.stringify(OKU))}catch(e){}}
 var OKSK={steam:["Steam","#171a21","#fff","S"],gog:["GOG","#fff","#86328a","G"],epic:["Epic Games","#2b2b2b","#fff","E"],microsoft:["Microsoft","#262626","#fff","M"],ea:["EA","#ff4747","#fff","EA"],ubisoft:["Ubisoft","#0070ff","#fff","U"],battle:["Battle.net","#148eff","#fff","B"]};
@@ -1871,11 +1887,11 @@ function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazj
   .subscribe(function(st){var by=OKRTOK;OKRTOK=st==="SUBSCRIBED";if(OKRTOK&&!by&&okJest())okCzatLaduj(true)})}catch(e){OKRT=null}}   // po (ponownym) połączeniu dociągamy, co mogło umknąć
 function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=null;OKRTOK=false}
 function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}okWypTik();if($("okcn")&&!okCzatOd())okCzatRys();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
-  if(document.hidden)return;if(!OKDR)okDarmoLad();if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
-function okStart(){okDarmoRys();okDarmoLad();okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
+  if(document.hidden)return;if(!OKDR)okDarmoLad();okCzLad();if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
+function okStart(){okDarmoRys();okDarmoLad();okCzLad();okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
   if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();okFLaduj();okUlLaduj();okZapLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}
 document.addEventListener("gp-auth",function(){if(!G.ready)return;var u=me();if(!u&&OKF.u){OKF.u="";OKF.m=Object.keys(OKF.m).reduce(function(z,k){z[k]=[OKF.m[k][0],false];return z},{});okFZap()}
-  if(okJest()){okFLaduj();okUlLaduj();okZapLaduj();okFRys()}});
+  if(okJest()){okFLaduj();okUlLaduj();okZapLaduj();okFRys();okCzLad()}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&okJest())okTik()});
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!$("okz"))return;
   var tb=t.closest("[data-okt]");if(tb){e.preventDefault();okZakladka(tb.getAttribute("data-okt"));return}

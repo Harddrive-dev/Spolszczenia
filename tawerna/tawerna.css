@@ -799,6 +799,18 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okfadd:hover,.okfadd:focus-visible{background:color-mix(in srgb,#2fb463 16%,transparent);border-color:var(--accent);transform:translateY(-1px);outline:none}
 .okfdel{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;font-weight:900;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
 .okfdel:hover,.okfdel:focus-visible{background:#d93b3b;transform:scale(1.08);outline:none}
+/* (29.12) „Do sprawdzenia” – darmowe gry z Epic czekające na admina */
+.okcz{margin:12px 0 4px;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--muted) 60%,var(--line));border-radius:14px;background:var(--surface)}
+.okczh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-bottom:4px}.okczh small{font-size:12px;font-weight:800;background:#c2410c;color:#fff;border-radius:999px;padding:1px 8px}.okczh span{color:var(--muted);font-size:13px}
+.okczr{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.okczh+.okczr{border-top:0}
+.okczi{flex:0 0 92px;aspect-ratio:460/215;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#1f3d2b,#14241b)}.okczi img{width:100%;height:100%;object-fit:cover;display:block}
+.okczn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.okczn b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.okczn small{color:var(--muted);font-size:13px}
+.okczb{display:flex;gap:8px;flex-wrap:wrap}
+.okczb>*{font:inherit;font-size:13.5px;font-weight:800;line-height:1.2;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s,border-color .15s}
+.okczb>*:hover,.okczb>*:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
+.okczb .okczd{background:#1d8044;border-color:#1d8044;color:#fff}.okczb .okczd:hover{background:#239a52}.okczb .okczx:hover{background:color-mix(in srgb,#d93b3b 22%,transparent);border-color:#d93b3b}
+.okczb>:disabled{opacity:.6;cursor:default;transform:none}
+@media (max-width:760px){.okczr{flex-wrap:wrap}.okczn{flex:1 1 150px}.okczb{flex:1 0 100%}.okczb>*{flex:1 1 auto;text-align:center;padding:10px 8px}}
 .okfdlg{max-width:560px;width:100%;max-height:92vh;overflow:auto}.okfdlg small{color:var(--muted);font-weight:400}
 .okfdlg .okfsel{flex:0 0 190px}.okfdlg select.twin{padding:8px 10px}
 .okfrz{display:flex;flex-direction:column;gap:6px;margin:10px 0}.okfrz label{display:flex;align-items:baseline;gap:8px;cursor:pointer;font-size:14px}

@@ -4,12 +4,12 @@
 // Tylko DOKŁADNE daty (dzień), bez „Q1 2027” / „2027”. Tylko gry z zainteresowaniem (hypes) – bez tysięcy drobnych wydań.
 // Uruchamiany przez sync.yml co 30 min, ale pobiera dane najwyżej co 6 godzin (albo PREMIERY_TERAZ=1; albo gdy zmienił się zapis – pole „w”). Bez sekretów – nic nie robi.
 import fs from "node:fs";
-import {szeroki,kolor} from "./premiery-tlo.mjs";
+import {szerokie,kolor} from "./premiery-tlo.mjs";
 const OUT="aktualnosci/premiery.json",STEAMC="scripts/premiery-steam.json",DNI=90,MIN_HYPE=+(process.env.PREMIERY_HYPE||3);
 const ID=process.env.IGDB_CLIENT_ID,SEC=process.env.IGDB_CLIENT_SECRET;
 if(!ID||!SEC){console.log("Premiery: brak sekretów IGDB_CLIENT_ID / IGDB_CLIENT_SECRET – pomijam.");process.exit(0)}
 let stare=null;try{stare=JSON.parse(fs.readFileSync(OUT,"utf8"))}catch(e){}
-if(stare&&stare.t&&Date.now()-Date.parse(stare.t)<6*36e5&&!process.env.PREMIERY_TERAZ&&stare.w===2){console.log("Premiery: dane świeże (",stare.t,") – pomijam.");process.exit(0)}
+if(stare&&stare.t&&Date.now()-Date.parse(stare.t)<6*36e5&&!process.env.PREMIERY_TERAZ&&stare.w===3){console.log("Premiery: dane świeże (",stare.t,") – pomijam.");process.exit(0)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function igdb(tok,ep,q){
   const r=await fetch("https://api.igdb.com/v4/"+ep,{method:"POST",headers:{"Client-ID":ID,Authorization:"Bearer "+tok,Accept:"application/json"},body:q});
@@ -52,7 +52,7 @@ try{
     const top=[...gry.values()].map(x=>x.g).sort((a,b)=>(b.hypes||0)-(a.hypes||0)).slice(0,14).filter(g=>!recz[g.id]).map(g=>g.id);
     if(top.length){const od="artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,screenshots.image_id,screenshots.width,screenshots.height",kon=" where id=("+top.join(",")+"); limit 50;";
       let w=null;for(const t of ["artworks.image_type.name","artworks.artwork_type.name",""]){try{w=await igdb(tok,"games","fields "+od+(t?","+t:"")+";"+kon);break}catch(e){console.log("IGDB obrazki:",e.message.slice(0,160));await sleep(300)}}
-      for(const g of w||[]){const b=szeroki(g);if(b)TLA.set(g.id,{tlo:b.id,kol:await kolor(b.id),rodz:b.r})}
+      for(const g of w||[])for(const b of szerokie(g)){const k=await kolor(b.id);if(k===null)continue;TLA.set(g.id,{tlo:b.id,kol:k,rodz:b.r});break}
       console.log("Szerokie obrazki:",[...TLA].map(([id,o])=>(gry.get(id)?gry.get(id).g.name:id)+" → "+o.tlo+" ("+o.rodz+", "+o.kol+")").join("; ")||"brak")}
   }catch(e){console.log("Szerokie obrazki – pominięte:",e.message)}
   const wynik=[];
@@ -61,6 +61,6 @@ try{
     wynik.push({n:x.g.name.slice(0,100),d:x.d,p:plat.filter(p=>!MOB.test(p)).join(" · "),pl,gat:gatunek(x.g),img:x.g.cover&&x.g.cover.image_id?"https://images.igdb.com/igdb/image/upload/t_cover_small/"+x.g.cover.image_id+".jpg":"",id:x.g.id,h:x.g.hypes||0,...(TLA.has(x.g.id)?{tlo:TLA.get(x.g.id).tlo,kol:TLA.get(x.g.id).kol}:{})})}
   wynik.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.h-a.h);
   fs.writeFileSync(STEAMC,JSON.stringify(sc));
-  fs.writeFileSync(OUT,JSON.stringify({t:new Date().toISOString(),w:2,gry:wynik}));
+  fs.writeFileSync(OUT,JSON.stringify({t:new Date().toISOString(),w:3,gry:wynik}));
   console.log("Premiery: zapisano",wynik.length,"gier (po polsku:",wynik.filter(g=>g.pl==="dub"||g.pl==="nap").length+", bez polskiego:",wynik.filter(g=>g.pl==="brak").length+")");
 }catch(e){console.log("⚠ Premiery – błąd (zostają poprzednie dane):",e.message)}

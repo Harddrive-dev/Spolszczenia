@@ -1,10 +1,13 @@
 // (29.12.2026) Szerokie obrazki do kalendarza premier – pomocnicze funkcje dla scripts/premiery.mjs
 import zlib from "node:zlib";
 // wybór szerokiego obrazka: najpierw „key art” bez logo, potem zwykła grafika, grafika z logo, szkic, na końcu zrzut ekranu
-export function szeroki(g){const oc=t=>{t=String(t||"").toLowerCase();return /without logo/.test(t)?5:/logo|infographic|historical/.test(t)&&!/with logo/.test(t)?-1:/with logo/.test(t)?2:/concept/.test(t)?1:/key art/.test(t)?5:3};
+// zwraca listę kandydatów od najlepszego (premiery.mjs bierze pierwszy, który nie jest pusty – np. State of Decay 3 miał w IGDB samą czerń)
+export function szerokie(g){const oc=t=>{t=String(t||"").toLowerCase();return /without logo/.test(t)?5:/logo|infographic|historical/.test(t)&&!/with logo/.test(t)?-1:/with logo/.test(t)?2:/concept/.test(t)?1:/key art/.test(t)?5:3};
   const dobry=a=>a&&a.image_id&&!a.alpha_channel&&!a.animated&&a.width>=1200&&a.width/a.height>=1.5&&a.width/a.height<=3.6;
   const A=(g.artworks||[]).filter(dobry).map((a,i)=>{const r=(a.image_type||a.artwork_type||{}).name||"";return {id:a.image_id,r:r||"grafika",o:oc(r)-i/100}}).filter(a=>a.o>0).sort((a,b)=>b.o-a.o);
-  if(A[0])return A[0];const s=(g.screenshots||[]).filter(dobry)[0];return s?{id:s.image_id,r:"zrzut"}:null}
+  return A.slice(0,4).concat((g.screenshots||[]).filter(dobry).slice(0,2).map(s=>({id:s.image_id,r:"zrzut"})))}
+// obrazek bez treści: prawie wszystkie punkty tej samej jasności (cały czarny / biały / sam napis na pustym tle)
+export function pusty(P){const J=P.map(([r,g,b])=>Math.round((r*3+g*6+b)/10)).sort((a,b)=>a-b);return !J.length||J[Math.floor(J.length*.95)]-J[Math.floor(J.length*.05)]<10}
 // główny (najbardziej nasycony z częstych) kolor obrazka – z miniatury PNG 90×90, bez dodatkowych bibliotek
 export function pngPiksele(b){let p=8,w=0,h=0,bd=0,ct=0,pal=null;const id=[];
   while(p<b.length){const n=b.readUInt32BE(p),t=b.toString("latin1",p+4,p+8),d=b.subarray(p+8,p+8+n);if(t==="IHDR"){w=d.readUInt32BE(0);h=d.readUInt32BE(4);bd=d[8];ct=d[9];if(d[12])throw new Error("PNG z przeplotem")}else if(t==="PLTE")pal=d;else if(t==="IDAT")id.push(d);else if(t==="IEND")break;p+=12+n}
@@ -16,4 +19,5 @@ export function pngPiksele(b){let p=8,w=0,h=0,bd=0,ct=0,pal=null;const id=[];
   return o}
 export function glownyKolor(P){const K=new Map();for(const [r,g,b] of P){const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<28)continue;const s=mx?(mx-mn)/mx:0,k=(r>>5)+","+(g>>5)+","+(b>>5),x=K.get(k)||[0,0,0,0,0];x[0]+=r;x[1]+=g;x[2]+=b;x[3]++;x[4]+=.02+s*s*Math.min(1,mx/140);K.set(k,x)}
   const m=[...K.values()].sort((a,b)=>b[4]-a[4])[0];return m?"#"+[0,1,2].map(i=>Math.round(m[i]/m[3]).toString(16).padStart(2,"0")).join(""):"#3a312a"}
-export async function kolor(id){try{const r=await fetch("https://images.igdb.com/igdb/image/upload/t_thumb/"+id+".png");if(!r.ok)return "";return glownyKolor(pngPiksele(Buffer.from(await r.arrayBuffer())))}catch(e){return ""}}
+// null = obrazek pusty, "" = nie udało się sprawdzić
+export async function kolor(id){try{const r=await fetch("https://images.igdb.com/igdb/image/upload/t_thumb/"+id+".png");if(!r.ok)return "";const P=pngPiksele(Buffer.from(await r.arrayBuffer()));return pusty(P)?null:glownyKolor(P)}catch(e){return ""}}

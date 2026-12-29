@@ -8,10 +8,22 @@ const keyOf=g=>g.id||slug(g.game||"");
 const R2MAP=fs.existsSync("scripts/okladki-r2-mapa.json")?JSON.parse(fs.readFileSync("scripts/okladki-r2-mapa.json","utf8")):{};
 // (28.12) mapa bywa piętrowa: stary adres → stara okładka na R2 → nowa okładka (wymiana okładek z ramkami Steam/GOG/VHS na oryginalne) – idziemy do końca
 const r2img=v=>{for(let i=0;i<6&&R2MAP[v]&&R2MAP[v]!==v;i++)v=R2MAP[v];return v};
-const res=await fetch(URL_+"/rest/v1/rpc/approved_changes",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"});
-if(!res.ok){console.error("Błąd Supabase",res.status,await res.text());process.exit(1)}
+// (29.12) Supabase oddaje najwyżej 1000 wierszy na jedno zapytanie. Gdy zatwierdzonych zmian zrobiło się 1005, pięć NAJNOWSZYCH przepadało
+// (Queen's Domain: „nowa aktualizacja” na liście, a na stronie gry stara data) – dlatego czytamy partiami, aż mamy tyle, ile podaje baza (content-range).
+const zBazy=new Map();
+for(let ile=1,od=0;od<ile;){
+  const res=await fetch(URL_+"/rest/v1/rpc/approved_changes?order=created_at.asc,id.asc&limit=1000&offset="+od,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"count=exact"},body:"{}"});
+  if(!res.ok){console.error("Błąd Supabase",res.status,await res.text());process.exit(1)}
+  const cz=await res.json();ile=Number(String(res.headers.get("content-range")||"").split("/")[1]);
+  if(!Number.isFinite(ile)){console.error("Błąd Supabase: brak liczby zmian w odpowiedzi");process.exit(1)}
+  if(!cz.length)break;
+  for(const r of cz)zBazy.set(r.id,r);
+  od+=cz.length;
+}
+console.log("Zatwierdzone zmiany z bazy:",zBazy.size);
+if(zBazy.size>=3000){console.error("Funkcja approved_changes ma w środku „limit 3000” – najnowsze zmiany by przepadły. Trzeba podnieść limit w bazie.");process.exit(1)}
 // (19.12) pliki spolszczeń są teraz na pliki.grypopolsku.pl – stare adresy cdn w zmianach z bazy zamieniamy od razu (inaczej ta sama paczka liczyła się jako drugie spolszczenie, np. Carmageddon II)
-const rows=JSON.parse(JSON.stringify(await res.json()).split("https://cdn.grypopolsku.pl/spolszczenia/").join("https://pliki.grypopolsku.pl/spolszczenia/"));
+const rows=JSON.parse(JSON.stringify([...zBazy.values()]).split("https://cdn.grypopolsku.pl/spolszczenia/").join("https://pliki.grypopolsku.pl/spolszczenia/"));
 const CZAS=new Date().toISOString(); // do tej chwili zmiany z bazy są przerobione – strona (index.html) pokazuje od razu tylko nowsze zmiany okładek
 // opis gry: najwyżej 1500 znaków; dłuższy kończymy na ostatnim pełnym zdaniu (wcześniej ucinało w pół słowa na 500 znakach)
 // + stare opisy ucięte na dokładnie ~500 znakach (w pół słowa, także te nanoszone co przebieg ze starych edycji) kończymy na ostatnim pełnym zdaniu

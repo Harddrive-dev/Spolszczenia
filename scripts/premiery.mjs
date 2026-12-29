@@ -5,6 +5,7 @@
 // Uruchamiany przez sync.yml co 30 min, ale pobiera dane najwyżej co 6 godzin (albo PREMIERY_TERAZ=1; albo gdy zmienił się zapis – pole „w”). Bez sekretów – nic nie robi.
 import fs from "node:fs";
 import {szerokie,kolor} from "./premiery-tlo.mjs";
+import {gatunek} from "./igdb-gatunek.mjs";
 const OUT="aktualnosci/premiery.json",STEAMC="scripts/premiery-steam.json",DNI=90,MIN_HYPE=+(process.env.PREMIERY_HYPE||3);
 const ID=process.env.IGDB_CLIENT_ID,SEC=process.env.IGDB_CLIENT_SECRET;
 if(!ID||!SEC){console.log("Premiery: brak sekretów IGDB_CLIENT_ID / IGDB_CLIENT_SECRET – pomijam.");process.exit(0)}
@@ -41,11 +42,6 @@ try{
       if(!d){return null}const s=String(d.supported_languages||""),m=/Polish(<strong>\*<\/strong>)?/i.exec(s);const pl=!s?"?":!m?"brak":m[1]?"dub":"nap";sc[app]={pl,t:Date.now()};await sleep(1600);return pl}catch(e){return null}}
   const igdbPl=g=>{const L=(g.language_supports||[]).filter(x=>x.language&&x.language.locale);if(!L.length)return "?";const p=L.filter(x=>/^pl/i.test(x.language.locale)).map(x=>(x.language_support_type&&x.language_support_type.name||"").toLowerCase());
     return !p.length?"brak":p.includes("audio")?"dub":"nap"};
-  // gatunek po polsku (nazwy jak w katalogu) z gatunków i motywów IGDB; pierwszy pasujący wygrywa, brak = pusty (nie zgadujemy)
-  const GAT=[["Role-playing (RPG)","RPG"],["Horror","Horror"],["Shooter","Strzelanka"],["Fighting","Bijatyka"],["Racing","Wyścigi"],["Sport","Sportowa"],["Real Time Strategy (RTS)","Strategia"],["Turn-based strategy (TBS)","Strategia"],["Tactical","Strategia"],["MOBA","Strategia"],
-    ["Platform","Platformówka"],["Simulator","Symulacja"],["Strategy","Strategia"],["Visual Novel","Visual novel"],["Card & Board Game","Karciana / planszowa"],["Music","Muzyczna"],["Puzzle","Logiczna"],["Hack and slash/Beat 'em up","Akcja"],["Point-and-click","Przygodowa"],["Action","Akcja"],["Adventure","Przygodowa"],["Arcade","Zręcznościowa"]];
-  const GAT_R={"Metro 2039":"Strzelanka"}; // (29.12, wątek Discord) wszystkie części Metro są w katalogu jako strzelanki
-  const gatunek=g=>{if(GAT_R[g.name])return GAT_R[g.name];const m=new Set([...(g.genres||[]),...(g.themes||[])].map(x=>x&&x.name));const w=GAT.find(x=>m.has(x[0]));return w?w[1]:""};
   // (29.12) szeroki obrazek dla najgłośniejszych gier (#premiery: „Najbliższa głośna premiera” i kafelki): grafika z IGDB bez logo, a gdy jej nie ma – zrzut ekranu;
   // kolor do dużej ramki liczony z małej miniatury (PNG). Ręcznie wybrane obrazki (dane/premiery-tla.json) mają pierwszeństwo – tych tu nie pobieramy.
   const TLA=new Map();try{let recz={};try{recz=JSON.parse(fs.readFileSync("dane/premiery-tla.json","utf8"))}catch(e){}

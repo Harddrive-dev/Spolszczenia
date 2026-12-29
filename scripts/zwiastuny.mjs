@@ -1,8 +1,9 @@
 // (6.12.2026) Zwiastuny gier do Aktualności: automat (sync.yml) co 30 min czyta kanały YouTube z zwiastuny-kanaly.json
 // (darmowa lista nowych filmów kanału – feeds/videos.xml, bez klucza i limitów), zostawia same zwiastuny gier
 // i dopisuje je do aktualnosci/zwiastuny.json (ostatnie 30 dni, najwyżej 150). Filmów nie pobieramy – na stronie są osadzane z YouTube.
-// Błąd jednego kanału nie psuje reszty; plik zmienia się tylko, gdy są nowe zwiastuny.
+// Błąd jednego kanału nie psuje reszty; plik zmienia się tylko, gdy są nowe zwiastuny (albo dochodzą gatunki – pole gat z IGDB).
 import fs from "node:fs";
+import {uzupelnijGatunki} from "./igdb-gatunek.mjs";
 const OUT="aktualnosci/zwiastuny.json",DNI=30,MAX=150;
 const KAN=JSON.parse(fs.readFileSync("dane/zwiastuny-kanaly.json","utf8")).kanaly||[];
 let stare=[];try{stare=JSON.parse(fs.readFileSync(OUT,"utf8"))}catch(e){}
@@ -50,7 +51,7 @@ for(const r of RECZ){if(!r||!/^[A-Za-z0-9_-]{11}$/.test(r.id||""))continue;const
   let t=r.t||(by&&by.t),k=r.k||(by&&by.k);
   if(!t||!k){try{const o=await (await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+r.id))).json();t=t||o.title;k=k||o.author_name}catch(e){console.log("⚠ ręczny",r.id,"–",e.message)}}
   if(!t)continue;const d=/^\d{4}-\d{2}-\d{2}$/.test(r.d||"")?r.d+"T12:00:00+00:00":(by&&by.d)||new Date().toISOString();
-  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1})}
+  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1,...(by&&by.gat!==undefined?{gat:by.gat}:{})})}
 if(RECZ.length)console.log("✓ ręczne – zwiastunów:",reczne.length);
 const granica=Date.now()-DNI*864e5,byId=new Map();
 for(const z of reczne)if(Date.parse(z.d)>granica)byId.set(z.id,z);
@@ -61,6 +62,8 @@ const kol=n=>{const i=KAN.findIndex(k=>k.nazwa===n);return i<0?99:i};   // ręcz
 let lista=[...byId.values()].sort((a,b)=>kol(a.k)-kol(b.k)||Date.parse(b.d)-Date.parse(a.d)),juz=[],wynik=[];
 for(const z of lista){const kk=norm(z.g)+"|"+rodz(z.t),t=Date.parse(z.d);if(z.r){wynik.push(z);continue}if(juz.some(j=>j.k===kk&&Math.abs(j.t-t)<864e5))continue;juz.push({k:kk,t});wynik.push(z)}
 wynik=wynik.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,MAX);
+const byloJson=JSON.stringify(stare);   // przed gatunkami, bo wpisy to te same obiekty
+await uzupelnijGatunki(wynik);   // (29.12) pole gat: gatunek gry po polsku z IGDB („” = nie znaleziono)
 const s=JSON.stringify(wynik);
-if(s!==JSON.stringify(stare)){fs.writeFileSync(OUT,s);console.log("Zapisano",wynik.length,"zwiastunów (nowych w tym przebiegu:",nowe.filter(z=>!stare.some(o=>o.id===z.id)).length+")")}
+if(s!==byloJson){fs.writeFileSync(OUT,s);console.log("Zapisano",wynik.length,"zwiastunów (nowych w tym przebiegu:",nowe.filter(z=>!stare.some(o=>o.id===z.id)).length+")")}
 else console.log("Bez zmian (",wynik.length,"zwiastunów)");

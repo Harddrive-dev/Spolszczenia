@@ -1536,6 +1536,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 #profview .pgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}#profview .pgo p{flex:1 1 260px;margin:0;color:var(--muted);line-height:1.5}
 /* (28.12) osiągnięcia i wykres punktów */
 #profview .pgm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 16px}
+#profview .pgm.t3{grid-template-columns:repeat(auto-fill,minmax(max(210px,(100% - 32px)/3),1fr))}
 #profview .pgm li{display:flex;align-items:center;gap:13px;min-width:0}#profview .pgm .tx{min-width:0;flex:1}
 #profview .pgm .md{flex:none;display:grid;place-items:center;width:54px;height:54px;box-sizing:border-box;border-radius:50%;font-size:25px;color:#33230a;background:linear-gradient(145deg,#ffdd78,#eda200);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
 #profview .pgm .md i{margin:0;color:inherit}#profview .pgm .k2 .md{color:#1f252d;background:linear-gradient(145deg,#eef1f5,#98a2b0)}#profview .pgm .k1 .md{color:#2b1404;background:linear-gradient(145deg,#eeb184,#b0672f)}
@@ -1561,7 +1562,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
  #profview .pgk,#profview .pgl,#profview .pgp{gap:14px}#profview .pgl,#profview .pgp{flex:1 1 100%}#profview .pgk .pfc{padding:20px 16px}
  #profview .pgd{grid-template-columns:repeat(3,minmax(0,1fr))}#profview .pgd .m{display:none}
  #profview .pgk .pfug{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#profview .pgk .pfug.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
- #profview .pgm{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#profview .pgm li{flex-direction:column;align-items:center;gap:8px;text-align:center}#profview .pgm .tx{width:100%;flex:none}#profview .pgm .pb{max-width:110px;margin-inline:auto}
+ #profview .pgm:is(.pgm,.t3){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#profview .pgm li:last-child:nth-child(odd){grid-column:1/-1}#profview .pgm li{flex-direction:column;align-items:center;gap:8px;text-align:center}#profview .pgm .tx{width:100%;flex:none}#profview .pgm .pb{max-width:110px;margin-inline:auto}
  #profview .pgk h3.pgtw .pfall{flex:0 1 auto;white-space:normal;text-align:right;line-height:1.35}
 }
 @media(max-width:389px){#profview .pgr .pftb a{padding:0 8px;font-size:14px;gap:5px}#profview .pgk .pfug:not(.k4) .t2{font-size:12.5px}}
@@ -4206,9 +4207,10 @@ function pgOs(d){var x=pfDod(d).os||null,L=[],SL=["","brąz","srebro","złoto"];
   m("chat","Głos Tawerny",d.komentarze,[1,25,100],["wpis lub odpowiedź","wpisy i odpowiedzi","wpisów i odpowiedzi"],"napisz coś w Tawernie");
   m("heart","Lubiany w Tawernie",d.lajki,[5,25,100],["serduszko","serduszka","serduszek"],"zbierz 5 serduszek");
   if(x)m("shield","Pomocna dłoń",x.rozw,[1,5,15],["rozwiązany problem","rozwiązane problemy","rozwiązanych problemów"],"pomóż komuś w Tawernie");
+  if(x&&x.zgad!=null)m("eye","Odkrywca",x.zgad,[1,10,30],["odgadnięta gra","odgadnięte gry","odgadniętych gier"],"odgadnij grę na naszym Discordzie"); // (29.12) „Zgadnij grę”: punkty typu „zgadnij”
   if(d.dolaczyl&&new Date(d.dolaczyl).getFullYear()===2026)L.push({ik:"flame",t:"Pierwsza ekipa",k:4,o:"konto z 2026 roku",pr:-1});
   if(!L.length)return "";var W=[3,4,2,1,0],ile=L.filter(function(a){return a.k}).length;L=L.map(function(a,i){a.i=i;return a}).sort(function(a,b){return W.indexOf(a.k)-W.indexOf(b.k)||a.i-b.i});
-  return '<div class="pfc"><h3><i class=ik-cup></i> Osiągnięcia<span class="pfall">'+ile+' '+rgOdm(ile,"zdobyte","zdobyte","zdobytych")+(d.wlasny?' z '+L.length:'')+'</span></h3><ul class="pgm">'+L.map(function(a){
+  return '<div class="pfc"><h3><i class=ik-cup></i> Osiągnięcia<span class="pfall">'+ile+' '+rgOdm(ile,"zdobyte","zdobyte","zdobytych")+(d.wlasny?' z '+L.length:'')+'</span></h3><ul class="pgm'+(/^[3569]$/.test(L.length)?" t3":"")+'">'+L.map(function(a){
     return '<li class="k'+a.k+'"><span class="md" aria-hidden="true"><i class="ik-'+a.ik+'"></i></span><span class="tx"><b>'+a.t+'</b><small>'+a.o+'</small>'+(a.pr>=0?'<span class="pb" aria-hidden="true"><i style="width:'+a.pr+'%"></i></span>':'')+'</span></li>'}).join("")+'</ul></div>'}
 // (28.12) „Punkty co tydzień”: ostatnie tygodnie (najwyżej 8, od poniedziałku), ostatni słupek = bieżący tydzień
 function pgTyg(d){var T=(pfDod(d).os||{}).tyg||[],mx=0;T.forEach(function(t){mx=Math.max(mx,+t.pkt||0)});if(T.length<2||!mx)return "";

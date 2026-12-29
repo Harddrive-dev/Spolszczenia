@@ -2693,7 +2693,7 @@ if(CM){
     }catch(e){cmsg("Błąd: "+((e&&e.message)||e),1)}
   });
   loadCounts();loadOceny();loadWiesci();loadKom();
-  sb.auth.getSession().then(function(r){session=r.data.session;authReady=true;updateAuth();refreshView();glosSesja();loadRole();loginFromLink();steamBoot();logPonow();ovPoLog();setTimeout(sessCheck,1500)});
+  sb.auth.getSession().then(function(r){session=r.data.session;authReady=true;updateAuth();if(me()&&dcKod()&&!onKonto)goView(KHASH);refreshView();glosSesja();loadRole();loginFromLink();steamBoot();logPonow();ovPoLog();setTimeout(sessCheck,1500)});
   sb.auth.onAuthStateChange(function(ev,s){var wasIn=!!(session&&session.user),wasId=wasIn?session.user.id:null;session=s;authReady=true;
     // Po powrocie do karty Supabase odświeża sesję (SIGNED_IN / TOKEN_REFRESHED) – to ta sama osoba, więc nie rysujemy
     // niczego od nowa (inaczej znikało to, co ktoś zaczął wpisywać: komentarz, zgłoszenie, moderator, wpis…). Tylko pasek u góry.
@@ -3840,7 +3840,7 @@ function htmlGuard(e){if(!e||e.__g)return;var d=Object.getOwnPropertyDescriptor(
 function snapCzysc(h){return String(h).split(STUNR).join("").replace(/ncard unr"/g,'ncard"').replace(/<span class="tnew">[^<]*<\/span>/g,"").replace(/<div class="fvnote">[\s\S]*?<\/div>/g,"")}
 function snapPut(v,h){if(v.__vs&&/class="spn"/.test(h))return; /* (5.12) na ekranie jest zapamiętany widok – nie podmieniamy go na kręciołek */if(v.__sn===h&&v.innerHTML)return;v.innerHTML=h;v.__sn=h} // ta sama migawka nie jest wstawiana drugi raz (bez mignięcia okładek)
 function snapSet(n,h){var u=me();if(!u)return;try{localStorage.setItem("snap."+n,JSON.stringify({uid:u.id,h:snapCzysc(h)}))}catch(e){}}
-function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","pgt.c","nz.c","ln.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","dst.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","ov.c","view.snap"].forEach(function(k){localStorage.removeItem(k)});
+function snapClear(){try{["ul.c","snap.steam","snap.fav","wm.c","av.c","pul.c","pgt.c","nz.c","ln.c","tw.me","ocm","hdr.snap","hdr.h","tw.cp","pd.p","pd.m","side.h","home.snap","snap.nwv","zn.c","zn.s","ja.c","dst.c","prof.snap","pfa.c","pfh.c","rk.c","gl.c","ov.c","view.snap","dc.c"].forEach(function(k){localStorage.removeItem(k)});
   // (2.12) z pamięci Tawerny i rozmów pod grami znikają tylko części z kontem (moje głosy/❤️, własny profil) – publiczne zostają
   var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))})}catch(e){}}
@@ -4084,7 +4084,7 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
   // punkty i awanse
   (h||[]).forEach(function(x){var przed=lvInfo(sum).lv;sum+=+x.pkt||0;var t=new Date(x.created_at).getTime(),g=gra(x.gra);
     if((x.typ==="like"||x.typ==="podbicie"||x.typ==="trafne")&&x.wpis_id)g={t:g.t||"zobacz w Tawernie",h:"/tawerna/"+(+x.wpis_id)+"/"+(x.odp_id?"#odp-"+(+x.odp_id):"")};   // (3.12) ▲ i ❤️ prowadzą do wpisu w Tawernie, nie do opisu gry
-    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod "+(x.odp_id?"Twoją odpowiedzią":"Twoim wpisem"):x.typ==="podbicie"?"▲ Ktoś podbił "+(x.odp_id?"Twoją odpowiedź":"Twój wpis"):x.typ==="glos"?"Głos na grę tygodnia":x.typ==="zgloszenie"?"✅ Przyjęte zgłoszenie":x.typ==="rozwiazanie"?"✓ Rozwiązanie w Tawernie":x.typ==="trafne"?"🏅 Trafne zgłoszenie w Tawernie":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
+    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod "+(x.odp_id?"Twoją odpowiedzią":"Twoim wpisem"):x.typ==="podbicie"?"▲ Ktoś podbił "+(x.odp_id?"Twoją odpowiedź":"Twój wpis"):x.typ==="glos"?"Głos na grę tygodnia":x.typ==="zgloszenie"?"✅ Przyjęte zgłoszenie":x.typ==="rozwiazanie"?"✓ Rozwiązanie w Tawernie":x.typ==="trafne"?"🏅 Trafne zgłoszenie w Tawernie":x.typ==="zgadnij"?"🎮 Zgadnij grę na Discordzie":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
     var po=lvInfo(sum).lv;if(po>przed)pk.push({t:t+1,h:item('Lv '+po,'pu','<b>Awans na '+po+' poziom!</b>',"","",t+1)})});
   // ❤️ (zgrupowane po komentarzu) i odpowiedzi
   // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12) → strona wpisu w Tawernie (od 3.12 też przy grach)
@@ -4211,6 +4211,7 @@ function pgZdob(d){var a=PRF.akt||{},z=a.oc==null?null:Math.max(0,3-a.oc),g=a.gl
     (z===0?'<div class="pgz ok"><b>✓</b><span>Oceny spolszczeń<small>dzisiejszy limit wykorzystany, wróć jutro</small></span></div>'
       :'<div class="pgz"><b>+2</b><span>Oceń spolszczenie na stronie gry<small>'+(z==null?"do 3 dziennie":"dziś zostało: "+z+" z 3")+'</small></span></div>')+
     '<a class="pgz" href="#/dodaj"><b>+10</b><span>Zgłoś nową grę albo poprawkę<small>punkty po zatwierdzeniu</small></span></a>'+
+    '<a class="pgz" href="https://discord.gg/XUC3zP7C6Q" target="_blank" rel="noopener"><b>+4</b><span>Zgadnij grę na naszym Discordzie<small>codziennie o 18:00, im szybciej, tym więcej (1–4 pkt)</small></span></a>'+
     '<p class="pgn">W Tawernie: +3 za każde ▲ i +1 za każde serduszko pod Twoim wpisem.</p></div>'}
 function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez „← Wróć do katalogu” na profilach – do katalogu prowadzi „Katalog gier” w pasku u góry
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
@@ -4889,7 +4890,7 @@ var KWYL=0;   // (2.12) „Wyloguj ze wszystkich urządzeń” – komunikat po 
 function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2><i class=ik-gear></i> Ustawienia konta</h2>';
   if(!CM){v.innerHTML=hd+'<p class="msg">Funkcja jest chwilowo niedostępna.</p>';return}
   if(authWait()){if(!v.__vs)v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam logowanie…</p>';return}
-  if(!me()){v.innerHTML=hd+(KWYL?'<p class="msg" style="color:var(--ok,#4cc38a)">✔ Wylogowano ze wszystkich urządzeń. Na innych urządzeniach strona wyloguje się najpóźniej w ciągu godziny.</p>':'')+'<p class="msg dsub">Zaloguj się, aby zmienić swój nick na stronie albo hasło.</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p>';return}
+  if(!me()){v.innerHTML=hd+(KWYL?'<p class="msg" style="color:var(--ok,#4cc38a)">✔ Wylogowano ze wszystkich urządzeń. Na innych urządzeniach strona wyloguje się najpóźniej w ciągu godziny.</p>':'')+'<p class="msg dsub">'+(dcKod()?"Zaloguj się, aby połączyć konto na stronie z Discordem. Nie masz konta? Załóż je w tym samym okienku.":"Zaloguj się, aby zmienić swój nick na stronie albo hasło.")+'</p><p><button class="btn on" type="button" id="gologin">Zaloguj się</button></p>';return}
   var u=me(),pv=kProv(),ns;
   var P0=PROF,pc0=PROF.ok===null?profCache():null;if(pc0&&pc0.r)PROF={ok:true,row:pc0.r,u:P0.u}; // (5.12) nick z pamięci („prof.c”) zamiast kręciołka
   if(PROF.ok===null)ns='<p class="msg"><span class="spn"></span>Wczytywanie…</p>';
@@ -4902,13 +4903,44 @@ function renderKonto(){var v=$("kontoview");if(!v)return;var hd=VBACK+'<h2><i cl
   var ps=pv.indexOf("email")>-1
     ?'<label>Obecne hasło<input type="password" id="kp0" maxlength="72" autocomplete="current-password"></label><label>Nowe hasło (min. 8 znaków)<input type="password" id="kp1" maxlength="72" autocomplete="new-password"></label><label>Powtórz nowe hasło<input type="password" id="kp2" maxlength="72" autocomplete="new-password"></label><p class="btns"><button class="btn on" type="button" id="kpsave">Zmień hasło</button></p><p class="msg" id="kpmsg"></p>'
     :'<p class="msg">Logujesz się przez '+esc(pv.map(function(x){return PNM[x]||x}).join(", ")||"zewnętrzne konto")+' – hasło zmieniasz na tamtej stronie, u nas nie ma osobnego hasła.</p>';
-  v.innerHTML=hd+'<p class="msg dsub">Tu zmienisz nick widoczny na stronie i hasło do konta.</p>'+
+  if(DC.u!==u.id)dcLoad();var dcs='<div id="dcsec">'+dcSec()+'</div>',dcT=dcKod()||DC.msg;   // pytanie „Połączyć?” i potwierdzenie na samej górze
+  v.innerHTML=hd+(dcKod()?"":'<p class="msg dsub">Tu zmienisz nick widoczny na stronie i hasło do konta.</p>')+(dcT?dcs:"")+
     '<div class="ksec"><h3>Nick na stronie</h3>'+ns+'</div>'+
     rolaSec()+
+    (dcT?"":dcs)+
     '<div class="ksec"><h3>Hasło</h3>'+ps+'</div>'+
     '<div class="ksec"><h3>Konto</h3><div class="kinfo"><span>E-mail</span><span>'+esc(u.email||"—")+'</span><span>Logowanie</span><span>'+esc(pv.map(function(x){return PNM[x]||x}).join(", ")||"—")+'</span></div></div>'+
     '<div class="ksec"><h3>Bezpieczeństwo</h3><p class="msg">Zalogowałeś się na cudzym komputerze albo telefonie i zapomniałeś się wylogować? Ten przycisk wyloguje Cię wszędzie – na tym urządzeniu też.</p>'+
       '<p id="kwylb"><button class="btn" type="button" id="kwyl"><i class=ik-lock></i> Wyloguj ze wszystkich urządzeń</button></p></div>'}
+// (29.12) Discord: połączenie konta na stronie z kontem Discord (punkty za „Zgadnij grę”). Kod z komendy /polacz czeka w przeglądarce 15 minut,
+// więc przetrwa logowanie przez Google / Discorda. „dc.c” = stan z pamięci (prywatne, kasowane po wylogowaniu), baza w tle.
+var DC={u:"",d:undefined,p:undefined,msg:""},DCURL="https://discord.gg/XUC3zP7C6Q";
+function dcKod(n){try{if(n===0){localStorage.removeItem("dc.kod");return ""}if(n){localStorage.setItem("dc.kod",JSON.stringify({k:n,t:Date.now()}));DC.p=undefined;DC.u="";DC.msg="";return n}
+  var c=JSON.parse(localStorage.getItem("dc.kod")||"null");return c&&Date.now()-c.t<9e5?c.k:""}catch(e){return ""}}
+function dcStan(){if(DC.d!==undefined&&me()&&DC.u===me().id)return DC.d;try{var c=JSON.parse(localStorage.getItem("dc.c")||"null");if(c&&me()&&c.u===me().id)return c.d}catch(e){}return undefined}
+function dcPo(){var e=$("dcsec");if(!e)return;var d=document.createElement("div");d.innerHTML=dcSec();if(d.innerHTML!==e.innerHTML)e.innerHTML=d.innerHTML}
+async function dcLoad(){var u=me(),k=dcKod();if(!CM||!sb||!u)return;DC.u=u.id;DC.d=undefined;
+  var r=await Promise.all([sb.rpc("discord_moje"),k?sb.rpc("discord_podglad",{p_kod:k}):null]);if(!me()||me().id!==u.id)return;
+  if(!r[0].error){DC.d=r[0].data||null;try{localStorage.setItem("dc.c",JSON.stringify({u:u.id,d:DC.d}))}catch(e){}}
+  if(k)DC.p=r[1].error?false:(r[1].data==null?null:String(r[1].data||"Twoje konto"));dcPo()}
+function dcSec(){var d=dcStan(),k=dcKod(),h="",m=DC.msg?'<p class="msg" style="color:var(--ok,#4cc38a)">'+esc(DC.msg)+'</p>':"";
+  if(k){if(DC.p===undefined)h='<p class="msg"><span class="spn"></span>Sprawdzam link…</p>';
+    else if(DC.p===false)h='<p class="msg err">Nie udało się sprawdzić linku. Odśwież stronę za chwilę.</p>';
+    else if(DC.p===null)h='<p class="msg err">Ten link już nie działa (jest ważny 15 minut). Wpisz na Discordzie /polacz jeszcze raz.</p>';
+    else h='<p>Połączyć konto <b>'+esc(nick()||"na stronie")+'</b> z kontem Discord <b>'+esc(DC.p)+'</b>?</p><p class="msg">Punkty za „Zgadnij grę” będą dopisywać się do Twojego poziomu na stronie. Potwierdź tylko wtedy, gdy to Twoje konto Discord.</p>'+
+      '<p class="btns"><button class="btn on" type="button" id="dcpol">Połącz</button><button class="btn" type="button" id="dcnie">Anuluj</button></p><p class="msg" id="dcmsg"></p>'}
+  else if(d&&d.logowanie||(!d&&kProv().indexOf("discord")>-1))h='<p>✓ Połączone'+(d&&d.nick?' z kontem <b>'+esc(d.nick)+'</b>':'')+'</p><p class="msg">Logujesz się Discordem, więc punkty za „Zgadnij grę” dopisują się same.</p>';
+  else if(d)h='<p>✓ Połączone z kontem <b>'+esc(d.nick||"Discord")+'</b></p><p class="msg">Punkty za „Zgadnij grę” dopisują się do Twojego poziomu na stronie.</p><p class="btns"><button class="btn" type="button" id="dcodl">Odłącz</button></p><p class="msg" id="dcmsg"></p>';
+  else if(d===null)h='<p class="msg">Połącz konto, a punkty za „Zgadnij grę” z naszego Discorda dopiszą się do Twojego poziomu. Na serwerze wpisz <b>/polacz</b> i kliknij link.</p><p class="btns"><a class="btn" href="'+DCURL+'" target="_blank" rel="noopener">Otwórz Discorda</a></p>';
+  else if(!m)return "";   // jeszcze nie wiadomo (pierwsze wejście) albo baza nie odpowiada
+  return '<div class="ksec"><h3>Discord</h3>'+m+h+'</div>'}
+document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("#dcpol,#dcnie,#dcodl");if(!t||!me())return;
+  if(t.id==="dcnie"){dcKod(0);DC.msg="";renderKonto();return}
+  if(t.id==="dcodl"){busy(t,"Odłączam…");var o=await sb.rpc("discord_odlacz");if(o.error){busy(t,0);kMsg("dcmsg")("Nie udało się odłączyć. Spróbuj za chwilę.",1);return}DC.msg="Odłączono konto Discord.";dcLoad();return}
+  busy(t,"Łączę…");var r=await sb.rpc("discord_polacz",{p_kod:dcKod()});
+  if(r.error){busy(t,0);kMsg("dcmsg")("Nie udało się połączyć. Spróbuj za chwilę.",1);return}
+  if(!r.data||!r.data.ok){DC.p=null;dcPo();return}
+  dcKod(0);var n=+r.data.pkt||0;DC.u=me().id;DC.d={nick:r.data.nick,logowanie:false};DC.msg="Gotowe, konta są połączone."+(n?" Dopisaliśmy zaległe punkty: "+n+".":"");try{localStorage.setItem("dc.c",JSON.stringify({u:DC.u,d:DC.d}))}catch(x){}renderKonto()});
 // Sekcja „Twoja rola” w Ustawieniach konta: admin / moderator / opiekun sekcji (z listą jego gier).
 function rolaSec(){if(!roleLoaded||!myRole)return "";
   if(myRole==="opiekun"){var pl=myPlat.join("/")||"sekcji",gry=items.filter(wSekcji).sort(function(a,b){return String(a.game).localeCompare(String(b.game),"pl")});
@@ -4916,7 +4948,7 @@ function rolaSec(){if(!roleLoaded||!myRole)return "";
       '<p class="msg">Możesz poprawiać wpisy i dodawać zrzuty ekranu gier z platformy <b>'+esc(myPlat.join(", ")||"—")+'</b>. W katalogu przy tych grach w menu ⋯ masz „Edytuj wpis” i „Zrzuty ekranu”. Twoje zmiany pojawiają się na stronie gry w ciągu ok. 3 minut, podpisane Twoim nickiem.</p>'+
       (gry.length?'<p class="msg" style="margin-bottom:4px">Twoje gry ('+gry.length+'):</p><p class="kgry">'+gry.slice(0,60).map(function(g){return '<a href="/gra/'+esc(keyOf(g))+'/">'+esc(g.game)+'</a>'}).join(" · ")+(gry.length>60?' · i '+(gry.length-60)+' więcej':'')+'</p>':'<p class="msg">W katalogu nie ma jeszcze gier z tej platformy.</p>')+'</div>'}
   return '<div class="ksec"><h3>Twoja rola</h3><p><span class="'+(myRole==="dev"?"devb":"modb")+'" style="margin:0">'+(myRole==="admin"?"Administrator":myRole==="dev"?"DEV"+(myGrp.length?" · "+esc(myGrp.join(", ")):""):myRole==="opiekun"?"Opiekun":"Moderator")+'</span></p><p class="msg">'+(myRole==="admin"?"Masz pełny dostęp: zgłoszenia, edycja wszystkich gier, Aktualności i lista moderatorów.":"Widzisz zgłoszenia, poprawiasz wpisy wszystkich gier i usuwasz komentarze.")+'</p></div>'}
-function showKonto(){enterView("konto","Ustawienia konta – GryPoPolsku.pl");if(me()&&PROF.u!==me().id)loadProfile();renderKonto()}
+function showKonto(){DC.msg="";enterView("konto","Ustawienia konta – GryPoPolsku.pl");if(me()&&PROF.u!==me().id)loadProfile();renderKonto()}
 function kMsg(id){return function(t,err){var m=$(id);if(m){m.textContent=t;m.className="msg"+(err?" err":"")}}}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("#ukonto,#knsave,#kpsave");if(!t)return;
   if(t.id==="ukonto"){$("umenu").className="umenu";goView(KHASH);return}
@@ -5390,6 +5422,7 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="dstq")
 function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":onNz?"nz":onDst?"dst":""}
 var PEND=null;
 function route(){var h=location.hash,hq=h.indexOf("?");
+  var dk=/^#\/polacz\/([0-9a-f]{32})$/.exec(h);if(dk){dcKod(dk[1]);history.replaceState(null,"",KHASH);h=KHASH}   // (29.12) link z komendy /polacz na Discordzie: kod znika z adresu, pytanie „Połączyć?” w Ustawieniach konta
   // stary adres „#/dyskusje” (linki z Discorda itp.) → nowy „#/ostatnie-komentarze”, bez nowego wpisu w historii
   // (2.12) komentarze połączone z Tawerną: „#/ostatnie-komentarze” i stary „#/dyskusje” prowadzą do Tawerny
   if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h===OLD_STATHASH){history.replaceState(null,"",STATHASH);h=STATHASH}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH||h===AHASH+"/dev"){FDEV=h!==AHASH;showAdd()}else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===LNHASH)showLn();else if(h===NZHASH)showNz();else if(h===STATHASH)showDst();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
@@ -5685,7 +5718,7 @@ document.addEventListener("click",async function(ev){
 async function loadLeader(){try{var r=await sb.rpc("vote_counts",{w:0});var nl=(!r.error&&r.data)?r.data.slice(0,3).map(function(x){return{k:x.game_key,v:+x.votes}}):leadRows;if(!r.error)weekC({lead:nl});var zm=JSON.stringify(nl)!==JSON.stringify(leadRows)||!leadReady;leadRows=nl;leadReady=true;if(zm)renderLeader()}catch(e){leadReady=true;renderLeader()}}
 if(CM){loadLeader();setTimeout(function(){leadReady=true;markWeek();renderLeader()},3000);sb.rpc("vote_counts",{w:-1}).then(function(r){if(!r.error&&r.data&&r.data.length){var nk=r.data[0].game_key;weekC({win:nk});if(nk!==winnerKey){winnerKey=nk;if(weekReady&&items.length)renderHome()}}markWeek()}).catch(function(){markWeek()})}
 // ====== KONIEC KOMENTARZY ======
-if(location.hash.indexOf(VHASH)===0||(location.hash===AHASH||location.hash===AHASH+"/dev")||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===LNHASH||location.hash===NZHASH||location.hash===STATHASH||location.hash===OLD_STATHASH||location.hash.indexOf("#/profil")===0){RT0=true;try{route()}finally{RT0=false}}
+if(location.hash.indexOf(VHASH)===0||location.hash.indexOf("#/polacz/")===0||(location.hash===AHASH||location.hash===AHASH+"/dev")||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===LNHASH||location.hash===NZHASH||location.hash===STATHASH||location.hash===OLD_STATHASH||location.hash.indexOf("#/profil")===0){RT0=true;try{route()}finally{RT0=false}}
 
 var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie

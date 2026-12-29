@@ -12605,7 +12605,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
+    "ver": "1.0",
     "author": "Bazarowe Spolszczenia",
     "link": "https://bazarowespolszczenia.pl/gra/batman_the_enemy_within",
     "dodano": "2026-10-31",
@@ -12615,7 +12615,11 @@
     "steam": 675260,
     "tworcy": [
       "bearded1305"
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-29"
+    }
   },
   {
     "game": "Astral Chain",

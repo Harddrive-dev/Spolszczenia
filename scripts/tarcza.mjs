@@ -25,9 +25,15 @@ const tzIk=k=>'<svg class="tzi" viewBox="0 0 24 24" width="17" height="17" aria-
 // plakietka 🛡️ przy spolszczeniu + ukryta treść okienka; zwraca też, czy wstrzymać przycisk „Pobierz” (🔴)
 function tarcza(sp){
   const k=skanKlucz(sp.link);
-  const akt=x=>x&&!x.blad&&x.werdykt&&x.werdykt!=="✗"&&(!x.wersja||!sp.ver||sp.ver==="—"||verNorm(x.wersja)===verNorm(sp.ver));
+  // (29.12) Bazarowe nie podają numeru wersji – w wyniku skanu jest data ich pliku („2026-12-29 16:50:14”). Gdy w katalogu jest numer (np. 1.0),
+  // porównujemy daty: plik nie starszy niż „Ostatnia aktualizacja” w katalogu albo pobrany przez chmurę później niż ta data (Batman: The Enemy Within)
+  const bzD=x=>/^bz:/.test(k)&&/^\d{4}-\d\d-\d\d/.test(x&&x.wersja||"");
+  const dzien=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleDateString("sv-SE",{timeZone:"Europe/Warsaw"})};
+  const naCzas=(x,ch)=>/^\d{4}-\d\d-\d\d$/.test(sp.upd||"")&&(dzien(x.wersja.slice(0,19).replace(" ","T")+"Z")>=sp.upd||(ch&&dzien(x.sprawdzono||"")>sp.upd));
+  const akt=(x,ch)=>x&&!x.blad&&x.werdykt&&x.werdykt!=="✗"&&(!x.wersja||!sp.ver||sp.ver==="—"||verNorm(x.wersja)===verNorm(sp.ver)||(bzD(x)&&naCzas(x,ch)));
   // (2.12) chmura (ClamAV + czujnik) i komputer właściciela (ClamAV + Microsoft Defender + czujnik): gorszy wynik wygrywa
-  const rc=akt(SKAN[k])?SKAN[k]:null,rp=akt(SKANPC[k])?SKANPC[k]:null,ZLE={"🔴":3,"🟡":2,"🟢":1};
+  let rc=akt(SKAN[k],true)?SKAN[k]:null,rp=akt(SKANPC[k])?SKANPC[k]:null;const ZLE={"🔴":3,"🟡":2,"🟢":1};
+  if(rc&&rp&&bzD(rc)&&bzD(rp)&&rc.wersja!==rp.wersja){if(rc.wersja<rp.wersja)rc=null;else rp=null}   // (29.12) dwa różne pliki – liczy się nowszy
   let r=rc||rp?{...(rp||{}),...(rc||{}),werdykt:[rc&&rc.werdykt,rp&&rp.werdykt].filter(Boolean).sort((a,b)=>(ZLE[b]||0)-(ZLE[a]||0))[0],
     clam:(rc&&rc.clam)||(rp&&rp.clam),defender:rp&&rp.defender,czujnik:(rc&&rc.czujnik)||(rp&&rp.czujnik),
     sprawdzono:[rc&&rc.sprawdzono,rp&&rp.sprawdzono].filter(Boolean).sort().pop()}:null;

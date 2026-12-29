@@ -15,7 +15,7 @@ export function poNazwie(nazwa,wyniki,teraz=Date.now()){
 export async function uzupelnijGatunki(lista,ile=60){
   const ID=process.env.IGDB_CLIENT_ID,SEC=process.env.IGDB_CLIENT_SECRET,bez=lista.filter(z=>z.gat===undefined);
   if(!bez.length||!ID||!SEC)return 0;
-  const pam=new Map(lista.filter(z=>z.gat!==undefined).map(z=>[norm(z.g),{gat:z.gat,h:z.h||0}]));let n=0;
+  const pam=new Map(lista.filter(z=>z.gat!==undefined&&!z.film).map(z=>[norm(z.g),{gat:z.gat,h:z.h||0}]));let n=0;
   try{
     const tr=await fetch("https://id.twitch.tv/oauth2/token?client_id="+encodeURIComponent(ID)+"&client_secret="+encodeURIComponent(SEC)+"&grant_type=client_credentials",{method:"POST",signal:AbortSignal.timeout(20000)});
     if(!tr.ok)throw new Error("Twitch token "+tr.status);

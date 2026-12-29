@@ -4194,7 +4194,7 @@ function pgDroga(d,li,pr,pan){var a=Math.max(1,li.lv-2),h="",br=li["do"]-d.punkt
 function pgStat(d){function w(t,n){return '<div class="pfl"><span>'+t+'</span><b>'+n+'</b></div>'}
   return '<div class="pfc"><h3><i class=ik-chart></i> Statystyki</h3>'+w("Punkty w tym tygodniu",d.tydzien)+w("Punkty z 30 dni",d.miesiac)+w("Głosy na grę tygodnia",d.glosy)+w("Ocenione spolszczenia",d.oceny)+(d.wlasny&&d.ulubione!=null?w("Gry w ulubionych",d.ulubione):"")+'</div>'}
 // (28.12) „Osiągnięcia”: brąz / srebro / złoto. Liczby z funkcji „profil” i z pola „os” (SQL punkty/profil-osiagniecia.sql w repo bota; bez niego po prostu
-// nie ma Mistrza tygodnia, Pomocnej dłoni i wykresu). Na własnym profilu widać też jeszcze niezdobyte, u innych tylko zdobyte. Oceny: sama liczba, nigdy które gry.
+// nie ma Mistrza tygodnia, Pomocnej dłoni i wykresu). Licznik na własnym profilu = ukończone (złoto albo medal bez stopni), u innych = zdobyte od brązu. Na własnym profilu widać też jeszcze niezdobyte, u innych tylko zdobyte. Oceny: sama liczba, nigdy które gry.
 function pgOs(d){var x=pfDod(d).os||null,L=[],SL=["","brąz","srebro","złoto"];
   function m(ik,t,n,P,f,p){n=+n||0;var k=n>=P[2]?3:n>=P[1]?2:n>=P[0]?1:0,nx=P[k];if(!k&&!d.wlasny)return;
     L.push({ik:ik,t:t,k:k,o:(k?SL[k]+" · ":"")+(d.wlasny&&k<3?(!n&&p?p:n+" z "+nx+" "+f[2]):n+" "+rgOdm(n,f[0],f[1],f[2])),pr:d.wlasny&&k<3&&n?Math.round(n*100/nx):-1})}
@@ -4209,8 +4209,8 @@ function pgOs(d){var x=pfDod(d).os||null,L=[],SL=["","brąz","srebro","złoto"];
   if(x)m("shield","Pomocna dłoń",x.rozw,[1,5,15],["rozwiązany problem","rozwiązane problemy","rozwiązanych problemów"],"pomóż komuś w Tawernie");
   if(x&&x.zgad!=null)m("eye","Odkrywca",x.zgad,[1,10,30],["odgadnięta gra","odgadnięte gry","odgadniętych gier"],"odgadnij grę na naszym Discordzie"); // (29.12) „Zgadnij grę”: punkty typu „zgadnij”
   if(d.dolaczyl&&new Date(d.dolaczyl).getFullYear()===2026)L.push({ik:"flame",t:"Pierwsza ekipa",k:4,o:"konto z 2026 roku",pr:-1});
-  if(!L.length)return "";var W=[3,4,2,1,0],ile=L.filter(function(a){return a.k}).length;L=L.map(function(a,i){a.i=i;return a}).sort(function(a,b){return W.indexOf(a.k)-W.indexOf(b.k)||a.i-b.i});
-  return '<div class="pfc"><h3><i class=ik-cup></i> Osiągnięcia<span class="pfall">'+ile+' '+rgOdm(ile,"zdobyte","zdobyte","zdobytych")+(d.wlasny?' z '+L.length:'')+'</span></h3><ul class="pgm'+(/^[3569]$/.test(L.length)?" t3":"")+'">'+L.map(function(a){
+  if(!L.length)return "";var W=[3,4,2,1,0],ile=L.filter(function(a){return d.wlasny?a.k>2:a.k}).length;L=L.map(function(a,i){a.i=i;return a}).sort(function(a,b){return W.indexOf(a.k)-W.indexOf(b.k)||a.i-b.i});
+  return '<div class="pfc"><h3><i class=ik-cup></i> Osiągnięcia<span class="pfall">'+(d.wlasny?'ukończone '+ile+' z '+L.length:ile+' '+rgOdm(ile,"zdobyte","zdobyte","zdobytych"))+'</span></h3><ul class="pgm'+(/^[3569]$/.test(L.length)?" t3":"")+'">'+L.map(function(a){
     return '<li class="k'+a.k+'"><span class="md" aria-hidden="true"><i class="ik-'+a.ik+'"></i></span><span class="tx"><b>'+a.t+'</b><small>'+a.o+'</small>'+(a.pr>=0?'<span class="pb" aria-hidden="true"><i style="width:'+a.pr+'%"></i></span>':'')+'</span></li>'}).join("")+'</ul></div>'}
 // (28.12) „Punkty co tydzień”: ostatnie tygodnie (najwyżej 8, od poniedziałku), ostatni słupek = bieżący tydzień
 function pgTyg(d){var T=(pfDod(d).os||{}).tyg||[],mx=0;T.forEach(function(t){mx=Math.max(mx,+t.pkt||0)});if(T.length<2||!mx)return "";

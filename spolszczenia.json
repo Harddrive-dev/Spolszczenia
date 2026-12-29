@@ -32416,6 +32416,57 @@
     }
   },
   {
+    "game": "Revenant",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7.17",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAr29y3ZSZ0SrpNsV3-HWQcAWmWwPgwIUC4J0eAItzv194",
+    "genre": "RPG",
+    "dodano": "2026-12-29",
+    "opis": "Locke D’Averam wraca do życia po wielu latach, ale nie pamięta, kim był ani jak zginął. Przywołano go, by ocalił wyspę Ahkuilon przed tajemniczym kultem. W trakcie poszukiwań wojownik zaczyna odkrywać również własną przeszłość.\n\nRevenant to RPG akcji z 1999 roku. W walce liczą się wyczucie czasu, bloki i łączenie ciosów w serie. Locke potrafi też rzucać zaklęcia, a nowe czary odkrywa, łącząc ze sobą znalezione talizmany.",
+    "upd": "2026-12-29",
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/revenant/1.webp?v=615a2b6f",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/revenant/1-miniatura.webp?v=5b9d89ca"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
+  },
+  {
+    "game": "Dark Vengeance",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.03",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQCm4hGN6JgVTZEeC42yDjyFAVJOC9WfhDIkdSYtFQGm5Hc",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "opis": "Dark Vengeance to nieco zapomniana produkcja z 1998 roku, pochodząca z czasów, gdy twórcy gier dopiero odkrywali możliwości trójwymiarowych światów. Łączy klimat mrocznego fantasy, dynamiczną walkę i eksplorację niebezpiecznych podziemi z elementami gier przygodowych oraz RPG.\n\nKiedy krainę Amagar spowija tajemnicze zaćmienie, mroczne elfy rozpoczynają inwazję. Do walki z nadciągającym zagrożeniem możemy stanąć jako jeden z trzech bohaterów, różniących się umiejętnościami, stylem walki oraz przebiegiem przygody. Każda z postaci pozwala spojrzeć na grę z innej perspektywy.",
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "Drakan: Order of the Flame",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "6.1",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA66t36I5R6RbuyYqDPx_CkATj5vX1sFcqQ2AN7AV8Yy9o",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "opis": "Drakan: Order of the Flame to wyjątkowa przygodowa gra akcji z 1999 roku, która pozwoliła graczom spełnić jedno z największych marzeń miłośników fantasy – dosiąść smoka i wzbić się w przestworza.\n\nMłoda wojowniczka Rynn oraz pradawny smok Arokh wyruszają w niebezpieczną podróż przez świat pełen magii, zapomnianych ruin i fantastycznych stworzeń. Swobodne przemierzanie rozległych krain na grzbiecie smoka, widowiskowe starcia w powietrzu oraz przygody na ziemi tworzą niezwykłe połączenie, które do dziś wyróżnia Drakana na tle innych gier fantasy.",
+    "upd": "2026-12-29"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32482,45 +32533,35 @@
     }
   },
   {
-    "game": "Revenant",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.7.17",
-    "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAr29y3ZSZ0SrpNsV3-HWQcAWmWwPgwIUC4J0eAItzv194",
-    "genre": "RPG",
-    "dodano": "2026-12-29",
-    "opis": "Locke D’Averam wraca do życia po wielu latach, ale nie pamięta, kim był ani jak zginął. Przywołano go, by ocalił wyspę Ahkuilon przed tajemniczym kultem. W trakcie poszukiwań wojownik zaczyna odkrywać również własną przeszłość.\n\nRevenant to RPG akcji z 1999 roku. W walce liczą się wyczucie czasu, bloki i łączenie ciosów w serie. Locke potrafi też rzucać zaklęcia, a nowe czary odkrywa, łącząc ze sobą znalezione talizmany.",
-    "upd": "2026-12-29"
-  },
-  {
-    "game": "Dark Vengeance",
+    "game": "Prince of Persia (1989) – Macintosh Remastered",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
     "ver": "1.03",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQCm4hGN6JgVTZEeC42yDjyFAVJOC9WfhDIkdSYtFQGm5Hc",
-    "genre": "Akcja",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC3smBV2T-DT4Te2ettxuYxAUcvRb38UEo_TVaBRocQrNc",
+    "genre": "Platformówka",
     "dodano": "2026-12-29",
-    "opis": "Dark Vengeance to nieco zapomniana produkcja z 1998 roku, pochodząca z czasów, gdy twórcy gier dopiero odkrywali możliwości trójwymiarowych światów. Łączy klimat mrocznego fantasy, dynamiczną walkę i eksplorację niebezpiecznych podziemi z elementami gier przygodowych oraz RPG.\n\nKiedy krainę Amagar spowija tajemnicze zaćmienie, mroczne elfy rozpoczynają inwazję. Do walki z nadciągającym zagrożeniem możemy stanąć jako jeden z trzech bohaterów, różniących się umiejętnościami, stylem walki oraz przebiegiem przygody. Każda z postaci pozwala spojrzeć na grę z innej perspektywy.",
+    "opis": "Są gry, których nie trzeba przedstawiać. Prince of Persia z 1989 roku to bez wątpienia jedna z nich. Dzieło Jordana Mechnera zachwycało niezwykle płynną animacją, atmosferą baśniowej Persji oraz rozgrywką, która na zawsze zapisała się w historii gier komputerowych.\n\nCharakterystyczne pułapki, pojedynki na miecze i nieustannie upływający czas to wspomnienia całego pokolenia graczy. Dzięki fanowskiemu projektowi Remastered możemy ponownie przeżyć tę legendarną przygodę, tym razem z odświeżoną oprawą graficzną i w polskiej wersji językowej.",
     "upd": "2026-12-29"
   },
   {
-    "game": "Drakan: Order of the Flame",
+    "game": "Nox",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "6.1",
+    "ver": "1.3.9",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA66t36I5R6RbuyYqDPx_CkATj5vX1sFcqQ2AN7AV8Yy9o",
-    "genre": "Akcja",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAxg8NlEf6LQbeqbx361VlDAcXTZnjtunkP8YEifQtPYdI",
+    "genre": "RPG",
     "dodano": "2026-12-29",
-    "opis": "Drakan: Order of the Flame to wyjątkowa przygodowa gra akcji z 1999 roku, która pozwoliła graczom spełnić jedno z największych marzeń miłośników fantasy – dosiąść smoka i wzbić się w przestworza.\n\nMłoda wojowniczka Rynn oraz pradawny smok Arokh wyruszają w niebezpieczną podróż przez świat pełen magii, zapomnianych ruin i fantastycznych stworzeń. Swobodne przemierzanie rozległych krain na grzbiecie smoka, widowiskowe starcia w powietrzu oraz przygody na ziemi tworzą niezwykłe połączenie, które do dziś wyróżnia Drakana na tle innych gier fantasy.",
-    "upd": "2026-12-29"
+    "opis": "Jack siedzi przed telewizorem, gdy za sprawą czaru nekromantki trafia wraz z odbiornikiem do świata Nox. Zanim znajdzie drogę do domu, będzie musiał zmierzyć się ze sprawczynią całego zamieszania.\n\nW tej grze RPG akcji studia Westwood wybór klasy zmienia także przebieg przygody. Wojownik walczy w zwarciu, zaklinacz przywołuje stworzenia, a czarodziej potrafi zniknąć przeciwnikom z oczu i zastawić na nich magiczną pułapkę.",
+    "upd": "2026-12-29",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-01"
+    }
   }
 ]

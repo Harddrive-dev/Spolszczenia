@@ -32378,7 +32378,7 @@
   },
   {
     "game": "killzone",
-    "platform": "PC",
+    "platform": "PC, Sony PS2, Sony PS3",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
@@ -32395,7 +32395,11 @@
       "Vetix",
       "Misstgun",
       "pavlikdc"
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-29"
+    }
   },
   {
     "game": "The Seven Deadly Sins: Origin",

@@ -32168,15 +32168,6 @@
       "kto": "Na100procent",
       "dzien": "2026-12-29"
     },
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/blackthorne/1.webp?v=47b12000",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/blackthorne/1-miniatura.webp?v=f618a7b9"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ],
     "img": "https://cdn.grypopolsku.pl/zrzuty/blackthorne/1.webp?v=47b12000"
   },
   {
@@ -32428,15 +32419,6 @@
     "dodano": "2026-12-29",
     "opis": "Locke D’Averam wraca do życia po wielu latach, ale nie pamięta, kim był ani jak zginął. Przywołano go, by ocalił wyspę Ahkuilon przed tajemniczym kultem. W trakcie poszukiwań wojownik zaczyna odkrywać również własną przeszłość.\n\nRevenant to RPG akcji z 1999 roku. W walce liczą się wyczucie czasu, bloki i łączenie ciosów w serie. Locke potrafi też rzucać zaklęcia, a nowe czary odkrywa, łącząc ze sobą znalezione talizmany.",
     "upd": "2026-12-29",
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/revenant/1.webp?v=615a2b6f",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/revenant/1-miniatura.webp?v=5b9d89ca"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ],
     "img": "https://cdn.grypopolsku.pl/zrzuty/revenant/1.webp?v=e12c36ad24",
     "instr": "Spolszczenie 1.7.17 przygotowałem do gry Revenant w wydaniu GOG. Obejmuje polskie teksty i dialogi. W trakcie rozmowy możesz wrócić do wcześniejszych wypowiedzi, naciskając klawisz H.\n\nWykorzystałem projekt Revenant Revisited, który opracował benjcooley wraz ze współtwórcami.\n\n## Instalacja\n\nZainstaluj własną kopię gry z GOG i zamknij ją. Przed aktualizacją zachowaj kopię zapisów. Rozpakuj archiwum do osobnego folderu, uruchom Revenant_GOG_PL_1.7.17.exe i wskaż instalatorowi folder z grą.",
     "zmiana": {
@@ -32462,16 +32444,7 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-29"
-    },
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/dark-vengeance/1.webp?v=d582012f",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/dark-vengeance/1-miniatura.webp?v=038d16f4"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    }
   },
   {
     "game": "Drakan: Order of the Flame",
@@ -32511,16 +32484,39 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-29"
-    },
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/prince-of-persia-1989-macintosh-remastered/1.webp?v=0d86837f",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/prince-of-persia-1989-macintosh-remastered/1-miniatura.webp?v=a76d8a1c"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    }
+  },
+  {
+    "game": "Sniper Ghost Warrior Contracts 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-ghost-warrior-contracts-2",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-ghost-warrior-contracts-2-484f6e58.webp",
+    "opis": "Sniper Ghost Warrior Contracts 2 to taktyczna strzelanka z elementami skradania, wydana w 2021 roku przez studio CI Games. Gracz wciela się w Ravena, snajpera-zabójcę do wynajęcia, i wykonuje kontrakty w kampanii dla jednego gracza osadzonej na Bliskim Wschodzie, przy granicy Libanu i Syrii. Gra wprowadza strzały na dystanse przekraczające 1000 metrów.",
+    "steam": 1338770,
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "Sniper Ghost Warrior Contracts",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/sniper-ghost-warrior-contracts",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/sniper-ghost-warrior-contracts-364a206b.webp",
+    "opis": "Sniper: Ghost Warrior Contracts to strzelanka taktyczna od studia CI Games, piąta część serii Sniper: Ghost Warrior. Gracz wciela się w płatnego zabójcę-snajpera, który wykonuje zlecenia na dużych, otwartych mapach. Premiera gry odbyła się 22 listopada 2019 roku.",
+    "steam": 973580,
+    "upd": "2026-12-29"
   },
   {
     "game": "The Seven Deadly Sins: Origin",
@@ -32589,38 +32585,6 @@
     }
   },
   {
-    "game": "Sniper Ghost Warrior Contracts 2",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/sniper-ghost-warrior-contracts-2",
-    "genre": "Akcja",
-    "dodano": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/sniper-ghost-warrior-contracts-2-484f6e58.webp",
-    "opis": "Sniper Ghost Warrior Contracts 2 to taktyczna strzelanka z elementami skradania, wydana w 2021 roku przez studio CI Games. Gracz wciela się w Ravena, snajpera-zabójcę do wynajęcia, i wykonuje kontrakty w kampanii dla jednego gracza osadzonej na Bliskim Wschodzie, przy granicy Libanu i Syrii. Gra wprowadza strzały na dystanse przekraczające 1000 metrów.",
-    "steam": 1338770,
-    "upd": "2026-12-29"
-  },
-  {
-    "game": "Sniper Ghost Warrior Contracts",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/sniper-ghost-warrior-contracts",
-    "genre": "Akcja",
-    "dodano": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/sniper-ghost-warrior-contracts-364a206b.webp",
-    "opis": "Sniper: Ghost Warrior Contracts to strzelanka taktyczna od studia CI Games, piąta część serii Sniper: Ghost Warrior. Gracz wciela się w płatnego zabójcę-snajpera, który wykonuje zlecenia na dużych, otwartych mapach. Premiera gry odbyła się 22 listopada 2019 roku.",
-    "steam": 973580,
-    "upd": "2026-12-29"
-  },
-  {
     "game": "Nox",
     "platform": "PC",
     "type": "Napisy",
@@ -32638,15 +32602,6 @@
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-29"
-    },
-    "zrzuty": [
-      {
-        "d": "https://cdn.grypopolsku.pl/zrzuty/nox/1.webp?v=7c3f2ca9",
-        "m": "https://cdn.grypopolsku.pl/zrzuty/nox/1-miniatura.webp?v=eb5c67ba"
-      }
-    ],
-    "zrzutyOd": [
-      "Na100procent"
-    ]
+    }
   }
 ]

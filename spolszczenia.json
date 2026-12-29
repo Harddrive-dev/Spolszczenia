@@ -5830,6 +5830,19 @@
     "tworcy": [
       "Marek Grzyb",
       "S3rafin"
+    ],
+    "spolszczenia": [
+      {
+        "id": "quantum-break--dykugierkuje",
+        "author": "DykuGierkuje",
+        "link": "https://dykugierkuje.pl/spolszczenie/quantum-break",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.0",
+        "upd": "2026-12-29",
+        "dodano": "2026-12-29"
+      }
     ]
   },
   {

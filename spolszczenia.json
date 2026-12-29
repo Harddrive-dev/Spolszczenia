@@ -32268,72 +32268,6 @@
     ]
   },
   {
-    "game": "The Seven Deadly Sins: Origin",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "2.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
-    "genre": "RPG",
-    "dodano": "2026-12-11",
-    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
-    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
-    "steam": 3679080,
-    "instrPaczka": 1,
-    "upd": "2026-12-29",
-    "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-10"
-    },
-    "tworcy": [
-      "Misstgun",
-      "Vetix"
-    ]
-  },
-  {
-    "game": "Kult: Heretic Kingdoms",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Beta",
-    "prog": 100,
-    "ver": "1.01 (GOG 1.5)",
-    "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC7UhftgNyMRqXL-3sA4FYVAfJ-nDRx7Wk8wGVir8mhe6M",
-    "genre": "RPG",
-    "dodano": "2026-12-17",
-    "img": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1.webp?v=acb116933c",
-    "opis": "W świecie, w którym Bóg nie żyje, a wiara jest herezją, młoda inkwizytorka ma zniszczyć niebezpieczną relikwię. Trop prowadzi ją do dwóch tajnych stowarzyszeń. Magowie walczą o władzę, a wyznawcy dawnego kultu próbują wskrzesić martwego boga. To ty zdecydujesz, komu zaufać i czy dochować wierności Inkwizycji.\n\nNa GOG grę znajdziesz pod tytułem Heretic Kingdoms: The Inquisition.",
-    "steam": 277650,
-    "upd": "2026-12-21",
-    "linki": [
-      {
-        "t": "🔗 Moje spolszczenia",
-        "u": "https://grypopolsku.pl/tworca/na100procent/"
-      },
-      {
-        "t": "💬 Zgłoś problem w Tawernie",
-        "u": "https://grypopolsku.pl/tawerna/"
-      },
-      {
-        "t": "🎮 Heretic Kingdoms: The Inquisition na GOG",
-        "u": "https://www.gog.com/en/game/heretic_kingdoms_the_inquisition"
-      }
-    ],
-    "instrPaczka": 1,
-    "instr": "## Spolszczenie 1.01 do KULT na GOG\n\nTeksty i interfejs gry są po polsku, a głosy bohaterów pozostają w oryginalnej angielskiej wersji. W starterze dopasujesz rozdzielczość, skalę interfejsu i widok kamery.\n\n## Wymagania\n\nWybierz angielską wersję **Heretic Kingdoms: The Inquisition** z GOG, wydanie **1.5 (12276)**. Potrzebujesz 64-bitowego systemu Windows 10 lub 11 i około 250 MB wolnego miejsca na dysku z grą.\n\n## Instalacja i aktualizacja\n\nWersję 1.01 możesz zainstalować bezpośrednio na angielskiej grze lub na spolszczeniu 1.0.\n\n1. Zamknij grę, konfigurator i starter. Wypakuj całe archiwum ZIP do osobnego folderu.\n2. Uruchom **Kult_PL_1.01_GOG.exe** i sprawdź folder gry. Jeśli chcesz go zmienić, kliknij **„Wybierz…”** i wskaż **kult.exe**.\n3. Kliknij **„Zainstaluj / napraw”** i potwierdź wybraną lokalizację.\n4. Po zakończeniu instalacji otwórz **Kult_Starter.exe** w folderze gry.\n\n## Naprawa i powrót do poprzedniej wersji\n\nZachowaj instalator i folder **Kult_PL_Kopia**. Opcja **„Sprawdź pliki”** pozwala skontrolować instalację, a **„Zainstaluj / napraw”** uzupełnia braki. Opcja **„Odinstaluj”** przywraca wersję sprzed instalacji, czyli grę po angielsku lub spolszczenie 1.0. Dodatkowe wskazówki i zasady bezpiecznej instalacji znajdziesz w pliku **CZYTAJ_MNIE.txt**.\n\n## Zgłaszanie błędów\n\nW Tawernie wyszukaj **Kult: Heretic Kingdoms**. W zgłoszeniu podaj „Na100procent · 1.01 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
-    "tworcy": [
-      "Na100procent"
-    ],
-    "zmiany": "Poprawiłem dialogi, opisy zadań i przedmiotów oraz ujednoliciłem nazwy w dzienniku i na mapie. Korekty objęły 431 plików. Nowy instalator pozwala sprawdzić pliki, naprawić instalację i cofnąć zmiany. Zachowałem ustawienia startera. Wymagana angielska wersja GOG 1.5.",
-    "zmianyV": "1.01 (GOG 1.5)",
-    "zmiana": {
-      "kto": "Na100procent",
-      "dzien": "2026-12-28"
-    }
-  },
-  {
     "game": "The Crimson Maid",
     "platform": "PC",
     "type": "Napisy",
@@ -32400,6 +32334,90 @@
     "upd": "2026-12-29",
     "tworcy": [
       "kofii12345"
+    ]
+  },
+  {
+    "game": "The Seven Deadly Sins: Origin",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "2.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=the-seven-deadly-sins-origin",
+    "genre": "RPG",
+    "dodano": "2026-12-11",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-seven-deadly-sins-origin-e408da11.webp",
+    "opis": "The Seven Deadly Sins: Origin to darmowa (free-to-play) gra akcji RPG z otwartym światem, stworzona i wydana przez południowokoreańską firmę Netmarble. Produkcja zadebiutowała w marcu 2026 roku (najpierw we wczesnym dostępie na PC i PS5, a 23 marca 2026 roku w pełnej wersji na wszystkich platformach).",
+    "steam": 3679080,
+    "instrPaczka": 1,
+    "upd": "2026-12-29",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-10"
+    },
+    "tworcy": [
+      "Misstgun",
+      "Vetix"
+    ]
+  },
+  {
+    "game": "Kult: Heretic Kingdoms",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Beta",
+    "prog": 100,
+    "ver": "1.01 (GOG 1.5)",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC7UhftgNyMRqXL-3sA4FYVAfJ-nDRx7Wk8wGVir8mhe6M",
+    "genre": "RPG",
+    "dodano": "2026-12-17",
+    "img": "https://cdn.grypopolsku.pl/zrzuty/kult-heretic-kingdoms/1.webp?v=acb116933c",
+    "opis": "W świecie, w którym Bóg nie żyje, a wiara jest herezją, młoda inkwizytorka ma zniszczyć niebezpieczną relikwię. Trop prowadzi ją do dwóch tajnych stowarzyszeń. Magowie walczą o władzę, a wyznawcy dawnego kultu próbują wskrzesić martwego boga. To ty zdecydujesz, komu zaufać i czy dochować wierności Inkwizycji.\n\nNa GOG grę znajdziesz pod tytułem Heretic Kingdoms: The Inquisition.",
+    "steam": 277650,
+    "upd": "2026-12-21",
+    "linki": [
+      {
+        "t": "🔗 Moje spolszczenia",
+        "u": "https://grypopolsku.pl/tworca/na100procent/"
+      },
+      {
+        "t": "💬 Zgłoś problem w Tawernie",
+        "u": "https://grypopolsku.pl/tawerna/"
+      },
+      {
+        "t": "🎮 Heretic Kingdoms: The Inquisition na GOG",
+        "u": "https://www.gog.com/en/game/heretic_kingdoms_the_inquisition"
+      }
+    ],
+    "instrPaczka": 1,
+    "instr": "## Spolszczenie 1.01 do KULT na GOG\n\nTeksty i interfejs gry są po polsku, a głosy bohaterów pozostają w oryginalnej angielskiej wersji. W starterze dopasujesz rozdzielczość, skalę interfejsu i widok kamery.\n\n## Wymagania\n\nWybierz angielską wersję **Heretic Kingdoms: The Inquisition** z GOG, wydanie **1.5 (12276)**. Potrzebujesz 64-bitowego systemu Windows 10 lub 11 i około 250 MB wolnego miejsca na dysku z grą.\n\n## Instalacja i aktualizacja\n\nWersję 1.01 możesz zainstalować bezpośrednio na angielskiej grze lub na spolszczeniu 1.0.\n\n1. Zamknij grę, konfigurator i starter. Wypakuj całe archiwum ZIP do osobnego folderu.\n2. Uruchom **Kult_PL_1.01_GOG.exe** i sprawdź folder gry. Jeśli chcesz go zmienić, kliknij **„Wybierz…”** i wskaż **kult.exe**.\n3. Kliknij **„Zainstaluj / napraw”** i potwierdź wybraną lokalizację.\n4. Po zakończeniu instalacji otwórz **Kult_Starter.exe** w folderze gry.\n\n## Naprawa i powrót do poprzedniej wersji\n\nZachowaj instalator i folder **Kult_PL_Kopia**. Opcja **„Sprawdź pliki”** pozwala skontrolować instalację, a **„Zainstaluj / napraw”** uzupełnia braki. Opcja **„Odinstaluj”** przywraca wersję sprzed instalacji, czyli grę po angielsku lub spolszczenie 1.0. Dodatkowe wskazówki i zasady bezpiecznej instalacji znajdziesz w pliku **CZYTAJ_MNIE.txt**.\n\n## Zgłaszanie błędów\n\nW Tawernie wyszukaj **Kult: Heretic Kingdoms**. W zgłoszeniu podaj „Na100procent · 1.01 · GOG 1.5” i opisz, gdzie pojawił się problem. Przy błędzie w dialogu przyda mi się zrzut ekranu lub poprzednia kwestia rozmówcy.",
+    "tworcy": [
+      "Na100procent"
+    ],
+    "zmiany": "Poprawiłem dialogi, opisy zadań i przedmiotów oraz ujednoliciłem nazwy w dzienniku i na mapie. Korekty objęły 431 plików. Nowy instalator pozwala sprawdzić pliki, naprawić instalację i cofnąć zmiany. Zachowałem ustawienia startera. Wymagana angielska wersja GOG 1.5.",
+    "zmianyV": "1.01 (GOG 1.5)",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-28"
+    }
+  },
+  {
+    "game": "Lost Odyssey",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Pawelclub",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=lost-odyssey",
+    "genre": "RPG",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/lost-odyssey-b1c74c3d.webp",
+    "opis": "Lost Odyssey to gra fabularna (RPG) wydana w 2007 roku w Japonii i w 2008 roku na Zachodzie, stworzona przez studia Mistwalker i Feelplus. Bohaterem jest Kaim, jeden z grupy nieśmiertelnych, który stracił pamięć i musi stawić czoła zagrożeniom wynikającym z magiczno-przemysłowej rewolucji w świecie gry. Rozgrywka obejmuje nawigację po mapie świata, losowe walki i system walki turowej.",
+    "upd": "2026-12-28",
+    "tworcy": [
+      "Pawelclub"
     ]
   }
 ]

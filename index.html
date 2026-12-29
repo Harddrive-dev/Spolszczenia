@@ -1989,13 +1989,21 @@ function spTyp(g,t){if(t==="Oficjalna PL")return g.pl==="of";if(spExtra(g).some(
 function spHas(g,f,v){return g[f]===v||spExtra(g).some(function(s){return s[f]===v})}
 // (20.12) „Link zapasowy” (link2) – drugi adres tego samego pliku; pusty albo taki sam jak główny = brak (jak L2 w sync.mjs)
 function L2(u,l){u=String(u||"").trim().slice(0,500);return /^https?:\/\/\S+$/i.test(u)&&u!==String(l||"").trim()?u:""}
-function spNorm(a){var seen={};return (Array.isArray(a)?a:[]).map(function(s){return{id:String(s.id||""),author:String(s.author||"—").slice(0,100),link:String(s.link||"").trim(),type:TYPY.indexOf(s.type)>-1?s.type:"Napisy",status:["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"].indexOf(s.status)>-1?s.status:"Gotowe",prog:Math.max(0,Math.min(100,+s.prog||0)),ver:String(s.ver||"—").slice(0,40),upd:String(s.upd||"").slice(0,10),dodano:String(s.dodano||"").slice(0,10),zmiany:String(s.zmiany||"").slice(0,800),zmianyV:String(s.zmianyV||"").slice(0,30),instr:String(s.instr||"").replace(/\r/g,"").trim().slice(0,3000),paczka:!!s.paczka,lnd:String(s.lnd||""),link2:L2(s.link2,s.link)}}).map(function(s){if(!s.lnd||s.lnd!==s.link)delete s.lnd;if(!s.link2)delete s.link2;if(!s.zmiany)delete s.zmiany;if(!s.zmianyV)delete s.zmianyV;if(!s.instr)delete s.instr;if(!s.paczka)delete s.paczka;return s}).filter(function(s){if(!/^https?:\/\//i.test(s.link)||seen[s.link])return false;seen[s.link]=1;return true})}
+function spNorm(a){var seen={};return (Array.isArray(a)?a:[]).map(function(s){return{id:String(s.id||""),author:String(s.author||"—").slice(0,100),link:String(s.link||"").trim(),type:TYPY.indexOf(s.type)>-1?s.type:"Napisy",status:["Gotowe","W trakcie","Korekta","Beta","Testy","Premiera","Zapowiedź"].indexOf(s.status)>-1?s.status:"Gotowe",prog:Math.max(0,Math.min(100,+s.prog||0)),ver:String(s.ver||"—").slice(0,40),upd:String(s.upd||"").slice(0,10),dodano:String(s.dodano||"").slice(0,10),zmiany:String(s.zmiany||"").slice(0,800),zmianyV:String(s.zmianyV||"").slice(0,30),instr:String(s.instr||"").replace(/\r/g,"").trim().slice(0,3000),paczka:!!s.paczka,lnd:String(s.lnd||""),link2:L2(s.link2,s.link),tworcy:tworcyNorm(s.tworcy)}}).map(function(s){if(!s.tworcy.length)delete s.tworcy;if(!s.lnd||s.lnd!==s.link)delete s.lnd;if(!s.link2)delete s.link2;if(!s.zmiany)delete s.zmiany;if(!s.zmianyV)delete s.zmianyV;if(!s.instr)delete s.instr;if(!s.paczka)delete s.paczka;return s}).filter(function(s){if(!/^https?:\/\//i.test(s.link)||seen[s.link])return false;seen[s.link]=1;return true})}
 // (28.12) klucz linku: ta sama strona spolszczenia pod innym adresem = to samo spolszczenie (Vet: projekt.html?id=<id> i /gra/<id>; http/https, www, ukośnik na końcu) – jak w sync.mjs
 function lnKl(u){var v=String(u||"").trim().replace(/^https?:\/\/(www\.)?/i,"").replace(/\/+$/,""),m=/^vetspolszczenia\.pl\/(?:projekt(?:\.html)?\?id=|gra\/)([^&#?\/\s]+)/i.exec(v);return m?"vet:"+m[1].toLowerCase():v}
 function spMa(g,l){var k=lnKl(l);return lnKl(g.link)===k||spExtra(g).some(function(s){return lnKl(s.link)===k})}
 function spAdd(g,d,link,day,kf){if(spMa(g,link))return;var a=Array.isArray(g.spolszczenia)?g.spolszczenia:(g.spolszczenia=[]),base=kf(g)+"--"+(kf({game:d.author||""})||"autor"),id=base,n=2;
   while(a.some(function(s){return s.id===id}))id=base+"-"+(n++);
-  a.push(spNorm([{id:id,author:d.author,link:link,type:d.type,status:d.status,prog:d.prog,ver:d.ver,upd:d.upd&&d.upd>day?d.upd:day,dodano:day}])[0])}
+  a.push(spNorm([{id:id,author:d.author,link:link,type:d.type,status:d.status,prog:d.prog,ver:d.ver,upd:d.upd&&d.upd>day?d.upd:day,dodano:day,tworcy:d.tworcy}])[0])}
+// (29.12, prośba właściciela) Spolszczenie z linkiem do strony grupy ma w „Autor” nazwę grupy (Bazarowe Spolszczenia, tak jak VetSpolszczenia), a osoba, która je zrobiła, jest w „Twórcach”.
+// Ten sam spis co „nazwa” i „domena” w dane/tworcy.json – automat robi to samo (grAut w scripts/sync.mjs). Id dodatkowych spolszczeń zostają (oceny).
+var GRUPY_L=[{n:"Bazarowe Spolszczenia",d:"bazarowespolszczenia.pl"}];
+function grAut(x){var l=String(x&&x.link||"").toLowerCase(),gr=null,i;for(i=0;i<GRUPY_L.length;i++)if(l.indexOf(GRUPY_L[i].d)>0){var h="";try{h=new URL(l).hostname.replace(/^www\./,"")}catch(e){}if(h===GRUPY_L[i].d)gr=GRUPY_L[i]}
+  if(!gr)return x;var au=String(x.author||"").trim();if(au===gr.n)return x;
+  var os=tworcyNorm(au.replace(/\s+i (inni|in\.)$/i,"")).filter(function(y){return y!=="—"&&y.toLowerCase()!==gr.n.toLowerCase()}),tw=tworcyNorm(os.concat(x.tworcy||[]).join(","));
+  x.author=gr.n;if(tw.length)x.tworcy=tw;return x}
+function grOsoby(g){return [g].concat(spExtra(g)).map(function(x){return x.tworcy&&GRUPY_L.some(function(y){return y.n===x.author})?x.tworcy.join(" "):""}).join(" ").trim()} // wyszukiwarka: gra Bazarowych dalej znajduje się po nicku osoby
 function hasDub(g){return /^https?:\/\//i.test(g.dub||"")||(hasSp(g)&&isDubT(g.type))||spExtra(g).some(function(s){return isDubT(s.type)})} // także dubbing dopisany jako dodatkowe spolszczenie (np. MediEvil)
 function dubPill(g){var glowny=hasSp(g)&&isDubT(g.type);return !glowny&&(/^https?:\/\//i.test(g.dub||"")||spExtra(g).some(function(s){return isDubT(s.type)}))?' <span class="pill dub">Dubbing</span>':""} // także dubbing dopisany jako drugie spolszczenie (np. MediEvil: Napisy + Dubbing)
 function hasLk(g){return !!(g.lore||g.gamereader)}
@@ -2059,7 +2067,7 @@ function srchWords(t){return srchNorm(t).split(" ").filter(Boolean)}
 // Skróty z pierwszych liter tytułu (liczby w całości): „wow” → World of Warcraft, „gta” → Grand Theft Auto, „rdr2” → Red Dead Redemption 2, „kcd” → Kingdom Come: Deliverance. Od 3 znaków.
 function srchInit(g){var w=srchWords(g.game);if(w[0]==="the"&&w.length>2)w=w.slice(1);return w.map(function(x){return /^\d+$/.test(x)?x:x.charAt(0)}).join("")}
 function srchIniHit(g,x){return x.length>=3&&/^[a-z0-9]+$/.test(x)&&srchInit(g).indexOf(x)===0}
-function srchHit(g,w){if(!w.length)return true;var h=srchNorm((g.game||"")+" "+(g.author||"")+" "+authorsOf(g).join(" "));return w.every(function(x){return h.indexOf(x)>-1||srchIniHit(g,x)})}
+function srchHit(g,w){if(!w.length)return true;var h=srchNorm((g.game||"")+" "+(g.author||"")+" "+authorsOf(g).join(" ")+" "+grOsoby(g));return w.every(function(x){return h.indexOf(x)>-1||srchIniHit(g,x)})}
 function filtered(){
   var q=srchWords($("q").value),p=$("fp").value,t=$("ft").value,gn=$("fg").value,s=$("fs").value,so=$("sort").value,fz=$("fz").value;
   var r=items.filter(function(g){return(VIEW==="all"||(VIEW==="lk"?hasLk(g):VIEW==="du"?hasDub(g):hasSp(g)))&&(!p||pcats(g).indexOf(p)>-1)&&(!t||spTyp(g,t))&&(!gn||g.genre===gn)&&(!s||spHas(g,"status",s))&&fzOk(g,fz)&&srchHit(g,q)});
@@ -3201,7 +3209,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(slug(nv.game)!==slug(g.game)&&items.some(function(x){return slug(x.game)===slug(nv.game)}))return bad("Gra o takiej nazwie już jest w katalogu.");
   var spRows=spRead();if(spRows.some(function(s){return !/^https?:\/\//i.test(s.link)}))return bad("Każde dodatkowe spolszczenie musi mieć link zaczynający się od https://");
   if(spRows.some(function(s){return s.link2&&!L2(s.link2,s.link)}))return bad("Link zapasowy dodatkowego spolszczenia musi zaczynać się od https:// i różnić się od głównego.");
-  var spOld=spNorm(spExtra(g)),spNew=spNorm(spRows).map(function(s){if(s.id){var o=spOld.filter(function(x){return x.id===s.id})[0];if(o&&o.zmiany&&o.link===s.link){s.zmiany=o.zmiany;s.zmianyV=o.zmianyV}if(o&&o.instr)s.instr=o.instr;if(o&&o.paczka)s.paczka=true;return s}var b=keyOf(g)+"--"+(slug(s.author==="—"?"":s.author)||"autor"),id=b,n=2,all=spOld.concat(spRows);while(all.some(function(x){return x.id===id}))id=b+"-"+(n++);s.id=id;s.upd=s.dodano=new Date().toISOString().slice(0,10);spRows.push(s);return s});
+  var spOld=spNorm(spExtra(g)),spNew=spNorm(spRows).map(function(s){if(s.id){var o=spOld.filter(function(x){return x.id===s.id})[0];if(o&&o.zmiany&&o.link===s.link){s.zmiany=o.zmiany;s.zmianyV=o.zmianyV}if(o&&o.instr)s.instr=o.instr;if(o&&o.paczka)s.paczka=true;if(o&&o.tworcy&&o.author===s.author)s.tworcy=o.tworcy;return s}var b=keyOf(g)+"--"+(slug(s.author==="—"?"":s.author)||"autor"),id=b,n=2,all=spOld.concat(spRows);while(all.some(function(x){return x.id===id}))id=b+"-"+(n++);s.id=id;s.upd=s.dodano=new Date().toISOString().slice(0,10);spRows.push(s);return s});
   var changes=[];Object.keys(nv).forEach(function(k){var old=g[k]==null?"":String(g[k]);if(nv[k]!==old)changes.push({field:k,from:old,to:nv[k]})});
   if(esteam.join(", ")!==steamStr(g))changes.push({field:"steam",from:steamStr(g),to:esteam.join(", ")});
   if(JSON.stringify(spNew)!==JSON.stringify(spOld))changes.push({field:"spolszczenia",from:JSON.stringify(spOld),to:JSON.stringify(spNew)});
@@ -5790,6 +5798,7 @@ function mergeApproved(rows){
         if(f==="author"||f==="ver"){gm[f]=v||"—";return} // puste pole = brak autora / wersji (wcześniej puste pole nic nie zmieniało)
         if(v)gm[f]=v});if(day&&!(d.changes||[]).some(function(c){return c.field==="upd"})&&spUpdKey(przedM,gm))gm.upd=day;if(gm._usun){list.splice(list.indexOf(gm),1);KI=null}}
     else if(r.kind==="link"){var g2=find(d.key);var nl=String(d.newLink||"");if(!g2||!/^https?:\/\//i.test(nl))return;if(d.sp&&d.sp!=="main"){var x2=spExtra(g2).filter(function(o){return o.id===d.sp})[0];if(x2)x2.link=nl}else g2.link=nl}});
+  list.forEach(function(g){grAut(g);if(Array.isArray(g.spolszczenia))g.spolszczenia.forEach(function(s,i){if(s&&String(s.link||"").indexOf(GRUPY_L[0].d)>0)g.spolszczenia[i]=grAut(Object.assign({},s))})}); // (29.12) kopia wpisu listy: baseItems zostaje bez zmian
   list.forEach(function(g){if(g.platform)g.platform=platJedna(g.platform)}); // (10.12) NES i Famicom = jedna platforma „NES / Famicom” (jak w sync.mjs)
   return list}
 // (10.12) Ta sama konsola pod kilkoma nazwami → jedna platforma w katalogu (ten sam spis w scripts/sync.mjs: PLAT_ALIAS)

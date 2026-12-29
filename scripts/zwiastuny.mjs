@@ -51,7 +51,7 @@ for(const r of RECZ){if(!r||!/^[A-Za-z0-9_-]{11}$/.test(r.id||""))continue;const
   let t=r.t||(by&&by.t),k=r.k||(by&&by.k);
   if(!t||!k){try{const o=await (await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+r.id))).json();t=t||o.title;k=k||o.author_name}catch(e){console.log("⚠ ręczny",r.id,"–",e.message)}}
   if(!t)continue;const d=/^\d{4}-\d{2}-\d{2}$/.test(r.d||"")?r.d+"T12:00:00+00:00":(by&&by.d)||new Date().toISOString();
-  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1,...(by&&by.gat!==undefined?{gat:by.gat}:{})})}
+  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1,...(by&&by.gat!==undefined?{gat:by.gat}:{}),...(by&&by.h?{h:by.h}:{})})}
 if(RECZ.length)console.log("✓ ręczne – zwiastunów:",reczne.length);
 const granica=Date.now()-DNI*864e5,byId=new Map();
 for(const z of reczne)if(Date.parse(z.d)>granica)byId.set(z.id,z);
@@ -63,7 +63,7 @@ let lista=[...byId.values()].sort((a,b)=>kol(a.k)-kol(b.k)||Date.parse(b.d)-Date
 for(const z of lista){const kk=norm(z.g)+"|"+rodz(z.t),t=Date.parse(z.d);if(z.r){wynik.push(z);continue}if(juz.some(j=>j.k===kk&&Math.abs(j.t-t)<864e5))continue;juz.push({k:kk,t});wynik.push(z)}
 wynik=wynik.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,MAX);
 const byloJson=JSON.stringify(stare);   // przed gatunkami, bo wpisy to te same obiekty
-await uzupelnijGatunki(wynik);   // (29.12) pole gat: gatunek gry po polsku z IGDB („” = nie znaleziono)
+await uzupelnijGatunki(wynik);   // (29.12) pola gat (gatunek po polsku z IGDB, „” = nie znaleziono) i h (ile osób czeka na grę; bot na Discordzie poznaje po tym głośne gry)
 const s=JSON.stringify(wynik);
 if(s!==byloJson){fs.writeFileSync(OUT,s);console.log("Zapisano",wynik.length,"zwiastunów (nowych w tym przebiegu:",nowe.filter(z=>!stare.some(o=>o.id===z.id)).length+")")}
 else console.log("Bez zmian (",wynik.length,"zwiastunów)");

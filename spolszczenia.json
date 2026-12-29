@@ -32376,6 +32376,27 @@
     ]
   },
   {
+    "game": "killzone",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=killzone",
+    "genre": "Strzelanka",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/killzone-f8be5eda.webp",
+    "opis": "Killzone to futurystyczna strzelanka pierwszoosobowa osadzona w wojnie między siłami ISA a militarystycznym imperium Helghastów. Konflikt wybucha na kolonii Vekta, gdy Helghastowie rozpoczynają zmasowaną inwazję. Gracz wciela się w członków elitarnego oddziału ISA, którzy próbują powstrzymać wroga i ocalić kolonię.",
+    "instrPaczka": 1,
+    "upd": "2026-12-29",
+    "tworcy": [
+      "Vetix",
+      "Misstgun",
+      "pavlikdc"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32440,26 +32461,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     }
-  },
-  {
-    "game": "killzone",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=killzone",
-    "genre": "Strzelanka",
-    "dodano": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/killzone-f8be5eda.webp",
-    "opis": "Killzone to futurystyczna strzelanka pierwszoosobowa osadzona w wojnie między siłami ISA a militarystycznym imperium Helghastów. Konflikt wybucha na kolonii Vekta, gdy Helghastowie rozpoczynają zmasowaną inwazję. Gracz wciela się w członków elitarnego oddziału ISA, którzy próbują powstrzymać wroga i ocalić kolonię.",
-    "instrPaczka": 1,
-    "upd": "2026-12-29",
-    "tworcy": [
-      "Vetix",
-      "Misstgun",
-      "pavlikdc"
-    ]
   }
 ]

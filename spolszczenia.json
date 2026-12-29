@@ -32355,6 +32355,27 @@
     ]
   },
   {
+    "game": "Overlooting",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=overlooting",
+    "genre": "RPG",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/overlooting-d6168c91.webp",
+    "opis": "Overlooting to gra fantasy roguelike z elementami RPG, w której głównym zadaniem jest zbieranie i zakładanie przedmiotów. Bohaterami są Maximilian, szlachetny heros, Liz, legendarna złodziejka, oraz tajemniczy Cień, a ich celem jest powstrzymanie mrocznej siły psującej świat. Przedmioty należą do zestawów, których komplet daje specjalne bonusy, a umiejętności pochodzą z drzewka zmieniającego się w każdej rozgrywce.",
+    "steam": 3410180,
+    "instrPaczka": 1,
+    "upd": "2026-12-29",
+    "tworcy": [
+      "Vetix",
+      "Rogal"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32419,26 +32440,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     }
-  },
-  {
-    "game": "Overlooting",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=overlooting",
-    "genre": "RPG",
-    "dodano": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/overlooting-d6168c91.webp",
-    "opis": "Overlooting to gra fantasy roguelike z elementami RPG, w której głównym zadaniem jest zbieranie i zakładanie przedmiotów. Bohaterami są Maximilian, szlachetny heros, Liz, legendarna złodziejka, oraz tajemniczy Cień, a ich celem jest powstrzymanie mrocznej siły psującej świat. Przedmioty należą do zestawów, których komplet daje specjalne bonusy, a umiejętności pochodzą z drzewka zmieniającego się w każdej rozgrywce.",
-    "steam": 3410180,
-    "instrPaczka": 1,
-    "upd": "2026-12-29",
-    "tworcy": [
-      "Vetix",
-      "Rogal"
-    ]
   }
 ]

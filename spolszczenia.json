@@ -32438,7 +32438,7 @@
       "Na100procent"
     ],
     "img": "https://cdn.grypopolsku.pl/zrzuty/revenant/1.webp?v=e12c36ad24",
-    "instr": "Spolszczenie 1.7.17 przygotowałem do gry Revenant w wydaniu GOG. Obejmuje polskie teksty i dialogi. W trakcie rozmowy możesz wrócić do wcześniejszych wypowiedzi, naciskając klawisz H.\n\nWykorzystałem projekt Revenant Revisited, który opracował benjcooley wraz ze współtwórcami.\n\n## Instalacja\nZainstaluj własną kopię gry z GOG i zamknij ją. Przed aktualizacją zachowaj kopię zapisów. Rozpakuj archiwum do osobnego folderu, uruchom Revenant_GOG_PL_1.7.17.exe i wskaż instalatorowi folder z grą.",
+    "instr": "Spolszczenie 1.7.17 przygotowałem do gry Revenant w wydaniu GOG. Obejmuje polskie teksty i dialogi. W trakcie rozmowy możesz wrócić do wcześniejszych wypowiedzi, naciskając klawisz H.\n\nWykorzystałem projekt Revenant Revisited, który opracował benjcooley wraz ze współtwórcami.\n\n## Instalacja\n\nZainstaluj własną kopię gry z GOG i zamknij ją. Przed aktualizacją zachowaj kopię zapisów. Rozpakuj archiwum do osobnego folderu, uruchom Revenant_GOG_PL_1.7.17.exe i wskaż instalatorowi folder z grą.",
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-29"
@@ -32458,7 +32458,7 @@
     "opis": "Dark Vengeance to nieco zapomniana produkcja z 1998 roku, pochodząca z czasów, gdy twórcy gier dopiero odkrywali możliwości trójwymiarowych światów. Łączy klimat mrocznego fantasy, dynamiczną walkę i eksplorację niebezpiecznych podziemi z elementami gier przygodowych oraz RPG.\n\nKiedy krainę Amagar spowija tajemnicze zaćmienie, mroczne elfy rozpoczynają inwazję. Do walki z nadciągającym zagrożeniem możemy stanąć jako jeden z trzech bohaterów, różniących się umiejętnościami, stylem walki oraz przebiegiem przygody. Każda z postaci pozwala spojrzeć na grę z innej perspektywy.",
     "upd": "2026-12-29",
     "img": "https://cdn.grypopolsku.pl/zrzuty/dark-vengeance/1.webp?v=2591c10816",
-    "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog oraz wypowiedzi postaci podczas rozgrywki. Zachowano oryginalną angielską ścieżkę głosową, uzupełniając ją polskimi napisami.\n\nDo wydania dołączyłem dedykowany starter oraz polską instrukcję obsługi.\n\n## Uruchomienie\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
+    "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog oraz wypowiedzi postaci podczas rozgrywki. Zachowano oryginalną angielską ścieżkę głosową, uzupełniając ją polskimi napisami.\n\nDo wydania dołączyłem dedykowany starter oraz polską instrukcję obsługi.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-29"
@@ -32611,6 +32611,7 @@
     "opis": "Jack siedzi przed telewizorem, gdy za sprawą czaru nekromantki trafia wraz z odbiornikiem do świata Nox. Zanim znajdzie drogę do domu, będzie musiał zmierzyć się ze sprawczynią całego zamieszania.\n\nW tej grze RPG akcji studia Westwood wybór klasy zmienia także przebieg przygody. Wojownik walczy w zwarciu, zaklinacz przywołuje stworzenia, a czarodziej potrafi zniknąć przeciwnikom z oczu i zastawić na nich magiczną pułapkę.",
     "upd": "2026-12-29",
     "img": "https://cdn.grypopolsku.pl/zrzuty/nox/1.webp?v=b3faf416e1",
+    "instr": "Przygotowałem polskie teksty kampanii, napisy do wypowiedzi fabularnych i filmów oraz starter do wydania Nox z GOG. Możesz wybrać widok klasyczny lub panoramiczny.\n\nWydanie wykorzystuje silnik i grafikę HD z projektu NoX Core, którego autorem jest mordentral.\n\n## Instalacja\n\nZainstaluj własną kopię Noxa z GOG. Rozpakuj archiwum do osobnego folderu i uruchom instalator Nox_GOG_PL_1.3.9.exe. Po instalacji otwórz starter, wskaż folder Noxa z GOG, wybierz język polski i kliknij „Uruchom grę”.",
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2026-12-29"

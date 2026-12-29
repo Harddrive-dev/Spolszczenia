@@ -1582,9 +1582,11 @@ if(!/^[docw]$/.test(OKU.tab))OKU.tab="d";
 // (16.12 wieczorem) „🎁 Za darmo teraz” – osobno od Tawerny (prośba właściciela: wpisy bota zaśmiecały Tawernę). Bot FreeStuff (funkcja darmowe-gry v5)
 // zapisuje gry tylko w tabeli darmowe_gry (pole dane: link, img, cena, s = gra u nas, pl), strona czyta je przez RPC darmowe_gry_teraz; pamięć ok.dr2
 var OKDR=null,OKDRT=0,OKDRB=false,OKCB=false;try{OKDR=JSON.parse(localStorage.getItem("ok.dr2")||"null")}catch(e){}
+// (29.12) lista wpisana w stronę przez automat (#okdr0, tawerna.mjs) – gdy przeglądarka nie ma swojej albo ma starszą (ok.drt = kiedy zapisana); bez tego strona zjeżdżała po odpowiedzi bazy
+try{var okd0=$("okdr0");if(okd0&&(!OKDR||+(localStorage.getItem("ok.drt")||0)<Date.parse(document.lastModified)-6e5)){okd0=JSON.parse(okd0.textContent);if(Array.isArray(okd0))OKDR=okd0}}catch(e){}
 function okDarmoLad(){if(!sb||Date.now()-OKDRT<60000)return;OKDRT=Date.now();
   var zle=function(){OKDRT=Date.now()-45000;OKDRB=true;if(!OKDR)okDarmoRys()};   // (28.12) komunikat zamiast pustych ramek, ponowna próba po 15 s (okTik)
-  sb.rpc("darmowe_gry_teraz").then(function(r){if(r.error||!Array.isArray(r.data))return zle();OKDRB=false;var s=JSON.stringify(r.data);if(s===JSON.stringify(OKDR))return;OKDR=r.data;try{localStorage.setItem("ok.dr2",s)}catch(e){}okDarmoRys();okTabsRys()},zle)}
+  sb.rpc("darmowe_gry_teraz").then(function(r){if(r.error||!Array.isArray(r.data))return zle();OKDRB=false;var s=JSON.stringify(r.data);try{localStorage.setItem("ok.dr2",s);localStorage.setItem("ok.drt",Date.now())}catch(e){}if(s===JSON.stringify(OKDR))return;OKDR=r.data;okDarmoRys();okTabsRys()},zle)}
 var OKLP={};
 function okDarmoSk(u,t){var x=okBez((u||"")+" "+(t||""));return /s\.team|steam/.test(x)?"Steam":/epic/.test(x)?"Epic Games":/gog/.test(x)?"GOG":/ubisoft/.test(x)?"Ubisoft":/xbox|microsoft/.test(x)?"Microsoft":/prime|amazon/.test(x)?"Prime Gaming":/itch\.io/.test(x)?"itch.io":""}
 function okDarmoLista(){var teraz=Date.now(),a=(OKDR||[]).map(function(r){var d=r&&r.dane||{},u=okUrl(d.link)||"",x={id:+r.produkt||0,n:String(r.tytul||""),u:u,cena:String(d.cena||""),chw:!!r.chwila,ts:r.do_kiedy?new Date(r.do_kiedy).getTime():0,

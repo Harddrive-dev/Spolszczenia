@@ -20,8 +20,8 @@ const newsSrc=fs.readFileSync(path.join("scripts","news.mjs"),"utf8");
 const THEMES_HTML=JSON.parse(newsSrc.match(/const THEMES_HTML=("(?:[^"\\]|\\.)*");/)[1]);
 const DC=newsSrc.match(/<a class="btn dc"[\s\S]*?Discord<\/a>/)[0];
 
-let wpisy=[],odp=[],dzialy=[];
-if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWERNA_FILE,"utf8"));wpisy=d.wpisy||[];odp=d.odp||[];dzialy=d.dzialy||[]}
+let wpisy=[],odp=[],dzialy=[],darmo=null;   // darmo = lista „Za darmo teraz” wpisana w stronę /okazje/ (29.12)
+if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWERNA_FILE,"utf8"));wpisy=d.wpisy||[];odp=d.odp||[];dzialy=d.dzialy||[];darmo=d.darmo||null}
 else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
@@ -29,6 +29,7 @@ else{
   wpisy=await wq(",pj")||await wq("")||[];   // (22.12) pj = dane projektu twórcy; brak kolumny w bazie nie może wyczyścić stron wpisów
   odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,glosy,created_at,typ,stan&order=created_at.asc&limit=20000")||[]):[];
   dzialy=await get("tawerna_dzialy?select=slug,nazwa,ikona,opis,kolejnosc&ukryty=eq.false&order=kolejnosc.asc,nazwa.asc").catch(e=>{console.log("Tawerna: działy niedostępne ("+e.message.slice(0,80)+")");return null})||[];
+  darmo=await get("rpc/darmowe_gry_teraz").catch(e=>{console.log("Okazje: darmowe gry niedostępne ("+e.message.slice(0,80)+")");return null});
 }
 // (10.12) działy Tawerny (jak subreddity): wpis w dziale ma gra = „d:<adres>”, dział ma stronę /tawerna/d/<adres>/
 dzialy=dzialy.filter(d=>d&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug||""));
@@ -168,8 +169,10 @@ const przekieruj=(dir,cel)=>{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync
 for(const sl of Object.keys(OKZ))przekieruj(path.join(DZDIR,sl),OKZ[sl]);
 {const OKDESC="Darmowe gry do odebrania (Epic, Steam, GOG…) i promocje na gry z naszego katalogu spolszczeń – tylko oficjalne sklepy, ceny w złotówkach, odświeżane co 30 minut.";
   fs.mkdirSync("okazje",{recursive:true});
+  // (29.12) gość bez pamięci przeglądarki widział 3 puste ramki, a po sekundzie np. 4 gry w dwóch rzędach – strona zjeżdżała (alert strażnika). Lista jest więc od razu w stronie
+  const D0=Array.isArray(darmo)?'<script id="okdr0" type="application/json">'+JSON.stringify(darmo).replace(/</g,"\\u003c")+'</script>':"";
   fs.writeFileSync(path.join("okazje","index.html"),page({title:"Okazje – darmowe gry i promocje – GryPoPolsku.pl",desc:OKDESC,url:SITE+"/okazje/",mcls:"okp",image:SITE+"/icon-192.png",
-    main:'<section class="twc" id="twc"><div class="okph"><h1><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-.22em;margin-right:6px;flex:none"><path d="M12 1.8c.9 3.4 4.3 5.6 5.6 8.9 1.4 3.6-.2 8-4 9.3-3.6 1.3-7.8-.8-8.6-4.6-.5-2.4.3-4.6 1.8-6.2.2 1.5 1 2.6 2.2 3C8.6 8.3 10 4.6 12 1.8z" fill="#f0431f" stroke="rgba(0,0,0,.3)" stroke-width=".8"/><path d="M12.4 11.2c.5 1.7 2.6 3 2.6 5.3 0 1.9-1.4 3.4-3.2 3.4s-3.1-1.3-3.1-3.1c0-1.4.8-2.4 1.6-3.1.1 1 .6 1.7 1.3 1.9-.2-1.6.2-3.2.8-4.4z" fill="#ffd23f"/></svg>Okazje</h1><p>Darmowe gry do odebrania i promocje na gry z naszego katalogu – tylko oficjalne sklepy.</p></div></section>',
+    main:'<section class="twc" id="twc"><div class="okph"><h1><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" style="vertical-align:-.22em;margin-right:6px;flex:none"><path d="M12 1.8c.9 3.4 4.3 5.6 5.6 8.9 1.4 3.6-.2 8-4 9.3-3.6 1.3-7.8-.8-8.6-4.6-.5-2.4.3-4.6 1.8-6.2.2 1.5 1 2.6 2.2 3C8.6 8.3 10 4.6 12 1.8z" fill="#f0431f" stroke="rgba(0,0,0,.3)" stroke-width=".8"/><path d="M12.4 11.2c.5 1.7 2.6 3 2.6 5.3 0 1.9-1.4 3.4-3.2 3.4s-3.1-1.3-3.1-3.1c0-1.4.8-2.4 1.6-3.1.1 1 .6 1.7 1.3 1.9-.2-1.6.2-3.2.8-4.4z" fill="#ffd23f"/></svg>Okazje</h1><p>Darmowe gry do odebrania i promocje na gry z naszego katalogu – tylko oficjalne sklepy.</p></div></section>'+D0,
     ld:{"@context":"https://schema.org","@type":"CollectionPage",name:"Okazje – darmowe gry i promocje",url:SITE+"/okazje/",inLanguage:"pl"}}))}
 for(const k of Object.keys(DZ)){const d=DZ[k],url=SITE+"/tawerna/d/"+d.slug+"/";if(d.slug in OKZ)continue;
   listaStrona({dir:path.join(DZDIR,d.slug),url,h1:d.ik+" "+d.n+" – dział Tawerny",opis:d.opis,title:d.n+" – dział Tawerny – GryPoPolsku.pl",desc:d.opis||("Dział „"+d.n+"” w Tawernie GryPoPolsku.pl – rozmowy graczy."),wd:wpisyO(k)})}

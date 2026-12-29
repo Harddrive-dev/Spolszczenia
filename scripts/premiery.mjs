@@ -1,6 +1,6 @@
 // (6.12.2026) Kalendarz premier do Aktualności: dane z IGDB (Twitch; sekrety IGDB_CLIENT_ID / IGDB_CLIENT_SECRET),
 // polska wersja ze Steama (lista języków; dubbing = „Polish” z gwiazdką pełnego audio) albo z IGDB (language_supports).
-// Wynik: aktualnosci/premiery.json {t, gry:[{n, d:"RRRR-MM-DD", p:"PC · PS5", pl:"dub|nap|brak|?", img, id}]} – następne 90 dni.
+// Wynik: aktualnosci/premiery.json {t, gry:[{n, d:"RRRR-MM-DD", p:"PC · PS5", pl:"dub|nap|brak|?", gat:"RPG" (gatunek z IGDB, może być pusty), img, id}]} – następne 90 dni.
 // Tylko DOKŁADNE daty (dzień), bez „Q1 2027” / „2027”. Tylko gry z zainteresowaniem (hypes) – bez tysięcy drobnych wydań.
 // Uruchamiany przez sync.yml co 30 min, ale pobiera dane najwyżej co 6 godzin (albo PREMIERY_TERAZ=1). Bez sekretów – nic nie robi.
 import fs from "node:fs";
@@ -8,7 +8,7 @@ const OUT="aktualnosci/premiery.json",STEAMC="scripts/premiery-steam.json",DNI=9
 const ID=process.env.IGDB_CLIENT_ID,SEC=process.env.IGDB_CLIENT_SECRET;
 if(!ID||!SEC){console.log("Premiery: brak sekretów IGDB_CLIENT_ID / IGDB_CLIENT_SECRET – pomijam.");process.exit(0)}
 let stare=null;try{stare=JSON.parse(fs.readFileSync(OUT,"utf8"))}catch(e){}
-if(stare&&stare.t&&Date.now()-Date.parse(stare.t)<6*36e5&&!process.env.PREMIERY_TERAZ){console.log("Premiery: dane świeże (",stare.t,") – pomijam.");process.exit(0)}
+if(stare&&stare.t&&Date.now()-Date.parse(stare.t)<6*36e5&&!process.env.PREMIERY_TERAZ&&(stare.gry||[]).some(g=>"gat" in g)){console.log("Premiery: dane świeże (",stare.t,") – pomijam.");process.exit(0)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function igdb(tok,ep,q){
   const r=await fetch("https://api.igdb.com/v4/"+ep,{method:"POST",headers:{"Client-ID":ID,Authorization:"Bearer "+tok,Accept:"application/json"},body:q});
@@ -18,7 +18,7 @@ try{
   if(!tr.ok)throw new Error("Twitch token "+tr.status+": "+(await tr.text()).slice(0,200));
   const tok=(await tr.json()).access_token;
   const od=Math.floor(Date.now()/1000)-86400,doo=od+DNI*86400;
-  const F="fields date,human,platform.abbreviation,platform.name,game.id,game.name,game.hypes,game.cover.image_id,game.external_games.url,game.external_games.uid,"+
+  const F="fields date,human,platform.abbreviation,platform.name,game.id,game.name,game.hypes,game.cover.image_id,game.external_games.url,game.external_games.uid,game.genres.name,game.themes.name,"+
     "game.language_supports.language.locale,game.language_supports.language_support_type.name;";
   let rd=[];
   for(let off=0;off<2000;off+=500){
@@ -40,10 +40,14 @@ try{
       if(!d){return null}const s=String(d.supported_languages||""),m=/Polish(<strong>\*<\/strong>)?/i.exec(s);const pl=!s?"?":!m?"brak":m[1]?"dub":"nap";sc[app]={pl,t:Date.now()};await sleep(1600);return pl}catch(e){return null}}
   const igdbPl=g=>{const L=(g.language_supports||[]).filter(x=>x.language&&x.language.locale);if(!L.length)return "?";const p=L.filter(x=>/^pl/i.test(x.language.locale)).map(x=>(x.language_support_type&&x.language_support_type.name||"").toLowerCase());
     return !p.length?"brak":p.includes("audio")?"dub":"nap"};
+  // gatunek po polsku (nazwy jak w katalogu) z gatunków i motywów IGDB; pierwszy pasujący wygrywa, brak = pusty (nie zgadujemy)
+  const GAT=[["Horror","Horror"],["Role-playing (RPG)","RPG"],["Shooter","Strzelanka"],["Fighting","Bijatyka"],["Racing","Wyścigi"],["Sport","Sportowa"],["Real Time Strategy (RTS)","Strategia"],["Turn-based strategy (TBS)","Strategia"],["Tactical","Strategia"],["MOBA","Strategia"],
+    ["Platform","Platformówka"],["Simulator","Symulacja"],["Strategy","Strategia"],["Visual Novel","Visual novel"],["Card & Board Game","Karciana / planszowa"],["Music","Muzyczna"],["Puzzle","Logiczna"],["Hack and slash/Beat 'em up","Akcja"],["Point-and-click","Przygodowa"],["Action","Akcja"],["Adventure","Przygodowa"],["Arcade","Zręcznościowa"]];
+  const gatunek=g=>{const m=new Set([...(g.genres||[]),...(g.themes||[])].map(x=>x&&x.name));const w=GAT.find(x=>m.has(x[0]));return w?w[1]:""};
   const wynik=[];
   for(const x of gry.values()){const plat=[...x.pl];if(plat.length&&plat.every(p=>MOB.test(p)))continue;
     const app=steamId(x.g);let pl=app?await steamPl(app):null;if(!pl||pl==="?")pl=igdbPl(x.g);
-    wynik.push({n:x.g.name.slice(0,100),d:x.d,p:plat.filter(p=>!MOB.test(p)).join(" · "),pl,img:x.g.cover&&x.g.cover.image_id?"https://images.igdb.com/igdb/image/upload/t_cover_small/"+x.g.cover.image_id+".jpg":"",id:x.g.id,h:x.g.hypes||0})}
+    wynik.push({n:x.g.name.slice(0,100),d:x.d,p:plat.filter(p=>!MOB.test(p)).join(" · "),pl,gat:gatunek(x.g),img:x.g.cover&&x.g.cover.image_id?"https://images.igdb.com/igdb/image/upload/t_cover_small/"+x.g.cover.image_id+".jpg":"",id:x.g.id,h:x.g.hypes||0})}
   wynik.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.h-a.h);
   fs.writeFileSync(STEAMC,JSON.stringify(sc));
   fs.writeFileSync(OUT,JSON.stringify({t:new Date().toISOString(),gry:wynik}));

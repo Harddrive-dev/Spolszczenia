@@ -32480,5 +32480,47 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     }
+  },
+  {
+    "game": "Revenant",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.7.17",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAr29y3ZSZ0SrpNsV3-HWQcAWmWwPgwIUC4J0eAItzv194",
+    "genre": "RPG",
+    "dodano": "2026-12-29",
+    "opis": "Locke D’Averam wraca do życia po wielu latach, ale nie pamięta, kim był ani jak zginął. Przywołano go, by ocalił wyspę Ahkuilon przed tajemniczym kultem. W trakcie poszukiwań wojownik zaczyna odkrywać również własną przeszłość.\n\nRevenant to RPG akcji z 1999 roku. W walce liczą się wyczucie czasu, bloki i łączenie ciosów w serie. Locke potrafi też rzucać zaklęcia, a nowe czary odkrywa, łącząc ze sobą znalezione talizmany.",
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "Dark Vengeance",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.03",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQCm4hGN6JgVTZEeC42yDjyFAVJOC9WfhDIkdSYtFQGm5Hc",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "opis": "Dark Vengeance to nieco zapomniana produkcja z 1998 roku, pochodząca z czasów, gdy twórcy gier dopiero odkrywali możliwości trójwymiarowych światów. Łączy klimat mrocznego fantasy, dynamiczną walkę i eksplorację niebezpiecznych podziemi z elementami gier przygodowych oraz RPG.\n\nKiedy krainę Amagar spowija tajemnicze zaćmienie, mroczne elfy rozpoczynają inwazję. Do walki z nadciągającym zagrożeniem możemy stanąć jako jeden z trzech bohaterów, różniących się umiejętnościami, stylem walki oraz przebiegiem przygody. Każda z postaci pozwala spojrzeć na grę z innej perspektywy.",
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "Drakan: Order of the Flame",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "6.1",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA66t36I5R6RbuyYqDPx_CkATj5vX1sFcqQ2AN7AV8Yy9o",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "opis": "Drakan: Order of the Flame to wyjątkowa przygodowa gra akcji z 1999 roku, która pozwoliła graczom spełnić jedno z największych marzeń miłośników fantasy – dosiąść smoka i wzbić się w przestworza.\n\nMłoda wojowniczka Rynn oraz pradawny smok Arokh wyruszają w niebezpieczną podróż przez świat pełen magii, zapomnianych ruin i fantastycznych stworzeń. Swobodne przemierzanie rozległych krain na grzbiecie smoka, widowiskowe starcia w powietrzu oraz przygody na ziemi tworzą niezwykłe połączenie, które do dziś wyróżnia Drakana na tle innych gier fantasy.",
+    "upd": "2026-12-29"
   }
 ]

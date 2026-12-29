@@ -32165,7 +32165,7 @@
     "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, dialogi, plansze fabularne oraz informacje dotyczące sterowania. Do gry dołączyłem również polski poradnik w formacie PDF oraz interaktywny atlas zawierający mapy wszystkich 17 etapów i poziomu treningowego, z możliwością zaznaczania postępów.\n\nDedykowany starter umożliwia wybór ustawień graficznych, w tym klasycznego obrazu pikselowego, wygładzania oraz efektu monitora CRT.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-28"
+      "dzien": "2026-12-29"
     },
     "zrzuty": [
       {
@@ -32175,7 +32175,8 @@
     ],
     "zrzutyOd": [
       "Na100procent"
-    ]
+    ],
+    "img": "https://cdn.grypopolsku.pl/zrzuty/blackthorne/1.webp?v=47b12000"
   },
   {
     "game": "Murdered: Soul Suspect",

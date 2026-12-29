@@ -32339,7 +32339,7 @@
   },
   {
     "game": "Lost Odyssey",
-    "platform": "PC",
+    "platform": "PC, Xbox, Android",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
@@ -32353,7 +32353,11 @@
     "upd": "2026-12-28",
     "tworcy": [
       "Pawelclub"
-    ]
+    ],
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-29"
+    }
   },
   {
     "game": "Overlooting",

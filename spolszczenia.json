@@ -27917,14 +27917,14 @@
     "type": "Napisy",
     "status": "Beta",
     "prog": 0,
-    "ver": "1.1",
+    "ver": "1.2",
     "author": "Piopal1",
     "link": "https://www.nexusmods.com/warcraft1remastered/mods/3",
     "genre": "Strategia",
     "dodano": "2026-11-18",
     "img": "https://cdn.grypopolsku.pl/okladki/warcraft-i-remastered-441e9bed.webp",
     "opis": "Warcraft I: Remastered to odświeżona edycja klasycznej strategii czasu rzeczywistego (RTS) Warcraft: Orcs & Humans studia Blizzard Entertainment (oryginalnie wydanej w listopadzie 1994 roku). Remaster zadebiutował 13 listopada 2024 roku z okazji 30-lecia marki Warcraft, przywracając początki całego uniwersum w unowocześnionej oprawie i z poprawkami wygody rozgrywki.",
-    "upd": "2026-12-18",
+    "upd": "2026-12-28",
     "linki": [
       {
         "t": "GitHub",
@@ -32332,5 +32332,74 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     }
+  },
+  {
+    "game": "The Crimson Maid",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Gothic Rock Jesus",
+    "link": "https://www.nexusmods.com/thecrimsonmaid/mods/13",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-28",
+    "img": "https://cdn.grypopolsku.pl/okladki/the-crimson-maid-302f5a62.webp",
+    "opis": "Gra przygodowa, w której Marius, młody kleryk, wraca do rodzinnego domu, by być przy ciężko chorym ojcu. Akcja toczy się w szlacheckiej rezydencji, a bohater odkrywa tajemniczą śmierć i romans z nową służącą Ireną.",
+    "steam": 2695260,
+    "upd": "2026-12-28"
+  },
+  {
+    "game": "Sea of Stars: Sunset Edition",
+    "platform": "PC, Nintendo Switch",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Bazarowe Spolszczenia",
+    "link": "https://bazarowespolszczenia.pl/gra/sea_of_stars_sunset_edition",
+    "genre": "RPG",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/sea-of-stars-sunset-edition-7635b981.webp",
+    "opis": "Sea of Stars to turowa gra RPG inspirowana klasycznymi tytułami tego gatunku, z pikselową grafiką 2D. Dwoje Dzieci Przesilenia łączy moce słońca i księżyca, by używać Magii Zaćmienia, jedynej siły zdolnej powstrzymać potwory stworzone przez złego alchemika zwanego Fleshmancerem. Grę wydało studio Sabotage Studio w 2023 roku.",
+    "steam": 1244090,
+    "upd": "2026-12-29",
+    "tworcy": [
+      "kofii12345"
+    ]
+  },
+  {
+    "game": "Snatcher",
+    "platform": "Sony PSX",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Cuba z RetroFajne",
+    "link": "https://retrofajne.pl/spolszczenia/playstation-1/snatcher/",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/snatcher-84f647b7.webp",
+    "opis": "Snatcher to cyberpunkowa gra przygodowa wydana przez Konami na kilka platform, wyreżyserowana i napisana przez Hideo Kojimę. Akcja toczy się w Neo Kobe, a główny bohater, Gillian Seed, należy do oddziału JUNKER i tropi maszyny podszywające się pod ludzi.",
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "In Stars and Time",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "—",
+    "author": "Bazarowe Spolszczenia",
+    "link": "https://bazarowespolszczenia.pl/gra/in_stars_and_time",
+    "genre": "RPG",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/in-stars-and-time-75c0a392.webp",
+    "opis": "Gra RPG turowa, w której bohater Siffrin uwięziony jest w pętli czasowej i powtarza te same dwa dni. Akcja toczy się w fikcyjnym kraju Vaugarde, gdzie drużyna próbuje pokonać tyrana, a walki opierają się na zasadzie papier, kamień, nożyce.",
+    "steam": 1677310,
+    "upd": "2026-12-29",
+    "tworcy": [
+      "kofii12345"
+    ]
   }
 ]

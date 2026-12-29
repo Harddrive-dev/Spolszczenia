@@ -1,6 +1,6 @@
 # Wgrywa na Cloudflare R2 pliki z folderu do-r2/ w repozytorium (ta sama ścieżka: do-r2/aktualnosci/x.png -> aktualnosci/x.png,
 # adres https://cdn.grypopolsku.pl/aktualnosci/x.png), a potem usuwa folder do-r2/ (workflow zapisuje usunięcie w repozytorium).
-# Dozwolone foldery na R2: aktualnosci/ (obrazki do wpisów w Aktualnościach) oraz (24.12) steam-deck/ (instalatory na SteamOS / Bazzite –
+# Dozwolone foldery na R2: aktualnosci/ (obrazki do wpisów w Aktualnościach), premiery/ (kalendarz premier) oraz (24.12) steam-deck/ (instalatory na SteamOS / Bazzite –
 # osobny bucket, adres https://pliki.grypopolsku.pl/steam-deck/). Uruchamia go krok w sync.yml, gdy do-r2/ istnieje.
 import os, sys, shutil, mimetypes
 import boto3
@@ -9,6 +9,7 @@ from botocore.config import Config
 # folder na R2 -> (bucket, adres, pamięć podręczna); instalatory krótko w pamięci, żeby poprawka działała od razu
 CELE = {
     "aktualnosci/": ("grypopolsku", "https://cdn.grypopolsku.pl/", "public, max-age=86400"),
+    "premiery/": ("grypopolsku", "https://cdn.grypopolsku.pl/", "public, max-age=31536000, immutable"),   # (29.12) szerokie obrazki kalendarza premier (dane/premiery-tla.json); nowy obrazek = nowa nazwa pliku
     "steam-deck/": ("grypopolsku-pliki", "https://pliki.grypopolsku.pl/", "public, max-age=300"),
 }
 ZRODLO = "do-r2"

@@ -23,7 +23,7 @@ Większość plików w tym repozytorium tworzy **automat** – nie trzeba ich ed
 | `archiwum/` | „Archiwum spolszczeń” – lista plików w kopii offline | automat |
 | `img/` | obrazki strony (logo, paski platform) | człowiek |
 | `lib/` | gotowe biblioteki trzymane u nas, żeby strona nie zależała od obcych serwerów (`supabase-js` – połączenie z bazą) | człowiek |
-| `dane/` | ustawienia automatu: twórcy, kanały zwiastunów, ręczne blokady plików | człowiek / automat |
+| `dane/` | ustawienia automatu: twórcy, szerokie obrazki premier (`premiery-tla.json`), kanały zwiastunów, ręczne blokady plików | człowiek / automat |
 | `scripts/` | skrypty automatu (Node.js i Python) | człowiek |
 | `.github/workflows/` | zadania automatu na GitHubie | człowiek |
 | `sitemap.xml`, `robots.txt` | dla Google i innych wyszukiwarek | automat / człowiek |

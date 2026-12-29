@@ -2,7 +2,10 @@
 // i aktualnosci/premiery.json (scripts/premiery.mjs, dane IGDB + języki ze Steama). Wszystko generowane statycznie
 // (bez zapytań w przeglądarce = bez migania). Komputer: boczna kolumna; telefon: mała ramka pod filtrami;
 // filtry „🎬 Zwiastuny” / „📅 Premiery” pokazują pełne widoki zamiast listy wpisów (news.js, data-v).
+// (29.12) „Kalendarz premier” (#premiery): Odliczanie + Kalendarz miesięczny – wzory i skrypt w scripts/premiery-wzor.mjs, styl w scripts/premiery.css,
+// ręcznie wybrane szerokie obrazki (cdn premiery/) w dane/premiery-tla.json, reszta sama z IGDB (pole „tlo” z scripts/premiery.mjs).
 import fs from "node:fs";
+import {WZ,START} from "./premiery-wzor.mjs";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const norm=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"");
@@ -50,13 +53,74 @@ export function premieryHtml(dir,katalogPlik){
     :'<h2><i class=ik-film></i> Nowe zwiastuny <a href="#zwiastuny">Wszystkie →</a></h2><div class="zwrow">'+zw.slice(0,6).map(z=>zwk(z,"zwk zwr")).join("")+'</div>')+'</section>';
   // pełne widoki (pokazywane filtrami)
   const zwAll=zw.length?'<div class="akv h" data-v="1" data-c="Zwiastuny" data-t=""><h2 class="akvt"><i class=ik-film></i> Zwiastuny gier <small>z ostatnich 30 dni</small></h2><div class="zwgrid">'+zw.map(z=>{const k=nasza(z.g);return '<div class="zwc">'+zwk(z,"zwk")+(k&&mamy(z.g)?'<a class="zwpl" href="/gra/'+esc(k)+'/">'+mamy(z.g)+'</a>':'')+'</div>'}).join("")+'</div></div>':'';
-  let prAll='';
-  if(przyszle.length){let m0="",d0="",h='';
-    for(const g of przyszle.slice(0,200)){const p=String(g.d).split("-"),mk=p[0]+"-"+p[1];
-      if(mk!==m0){h+='<h3 class="prmies">'+MN[+p[1]-1]+' '+p[0]+'</h3>';m0=mk;d0=""}
-      if(g.d!==d0){const wd=TYG[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];h+='<div class="prdz">'+(+p[2])+' '+MD[+p[1]-1]+' <span>· '+wd+'</span></div>';d0=g.d}
-      h+=link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small></span><span class="prpl">'+plb(g.pl)+naszaPl(g)+'</span>'+hp(g),"prw p-"+(PLB[g.pl]?PLB[g.pl][0]:"nie"))}
-    prAll='<div class="akv h" data-v="1" data-c="Premiery" data-t=""><h2 class="akvt"><i class=ik-cal></i> Kalendarz premier <small>z informacją, czy gra wyjdzie po polsku</small></h2><div class="prtabs" role="group" aria-label="Pokaż"><button type="button" class="chip on" data-pf="">Wszystkie</button><button type="button" class="chip" data-pf="pl">Po polsku</button><button type="button" class="chip" data-pf="brak">Bez polskiego</button></div>'+h+IGDB+'</div>'}
+  const prAll=przyszle.length?kalendarz(przyszle,dzis,g=>nasza(g.n)||"",g=>mamy(g.n)):'';
   const chips=(prem.length?'<button type="button" class="chip chv" data-c="Premiery"><i class=ik-cal></i> Premiery</button>':'')+(zw.length?'<button type="button" class="chip chv" data-c="Zwiastuny"><i class=ik-film></i> Zwiastuny</button>':'');
   return {aside,mini,widoki:prAll+zwAll,chips,jestPr:!!prAll,jestZw:!!zwAll};
 }
+
+// ---- (29.12) Kalendarz premier: Odliczanie + Kalendarz miesięczny ----
+const DISCORD="https://discord.gg/XUC3zP7C6Q",GLOSNA=12,NA_START=24;
+const IK_DC='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.3 18.3 0 0 0-5.5 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.7 9 -.1 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2-1.9-.9.5-.4a14.2 14.2 0 0 0 12 0l.5.4-1.9.9 1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.8-13.7zM8.1 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7.8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>';
+const strz=d=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+// kontrast liter w dużej ramce: jasne albo ciemne litery, a gdy kolor jest pośrodku – kolor przyciemniony
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const kontr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function kolory(k){if(!/^#[0-9a-f]{6}$/i.test(k||""))k="#3a312a";const ciem="#1a0800",jas="#ffffff";
+  if(kontr(k,ciem)>=4.5&&kontr(k,ciem)>=kontr(k,jas)*.9)return [k,ciem];
+  for(let i=0;i<20&&kontr(k,jas)<5;i++)k="#"+[1,3,5].map(j=>Math.round(parseInt(k.slice(j,j+2),16)*.93).toString(16).padStart(2,"0")).join("");return [k,jas]}
+
+function kalendarz(L,dz,adres,plak){
+  const W=WZ(),e=W.e,z2=n=>String(n).padStart(2,"0"),dzis=dz.y+"-"+z2(dz.m)+"-"+z2(dz.d),tla=czytaj("dane/premiery-tla.json")||{};
+  const G=L.map(g=>{const r=tla[g.id],o={id:g.id,n:g.n,d:g.d,p:g.p||"",pl:g.pl||"?",img:/^https:\/\/images\.igdb\.com\//.test(g.img||"")?g.img:"",h:+g.h||0,a:adres(g)||"",t:plak(g)||""};
+    if(o.t)o.t='<span class="pxt">'+o.t+'</span>';
+    const T="https://cdn.grypopolsku.pl/premiery/",I="https://images.igdb.com/igdb/image/upload/";
+    if(r&&r.f)o.o={u:T+r.f+".webp",uw:1920,m:T+r.f+"-m.webp",mw:960,k:r.k,p:r.p,pm:r.pm};
+    else if(/^[a-z0-9]+$/.test(g.tlo||""))o.o={u:I+"t_1080p/"+g.tlo+".webp",uw:1920,m:I+"t_screenshot_big/"+g.tlo+".webp",mw:889,k:g.kol};
+    if(o.o)o.w=o.o.m+(o.o.p?"|"+o.o.p:"");
+    return o});
+  const pol=G.filter(W.po).length,kon=G[G.length-1].d;
+  const seg=(op,l)=>'<div class="pxsg" role="group" aria-label="'+op+'">'+l.map(x=>'<button type="button" '+x[0]+' aria-pressed="'+!!x[2]+'">'+x[1]+'</button>').join("")+'</div>';
+  const dc=k=>'<a class="pxbt" href="'+DISCORD+'" target="_blank" rel="noopener">'+IK_DC+'Premiery na Discordzie</a>';
+  const DCTX='<div><strong>Nie chcesz zaglądać codziennie?</strong><br><span>W poniedziałek na Discordzie zobaczysz premiery całego tygodnia.</span></div>';
+  const styl=(g,f)=>{const w=g.o||{},s=[];if(f){const c=kolory(w.k);s.push("--k:"+c[0],"--kt:"+c[1])}else if(w.k)s.push("--k:"+w.k);if(w.p)s.push("--p:"+w.p);if(w.pm)s.push("--pm:"+w.pm);return s.length?' style="'+e(s.join(";"))+'"':''};
+  const tlo=(g,sizes,kl,lazy)=>g.o?'<img class="'+kl+'" src="'+e(g.o.u)+'" srcset="'+e(g.o.m)+' '+g.o.mw+'w, '+e(g.o.u)+' '+g.o.uw+'w" sizes="'+sizes+'" alt=""'+(lazy?' loading="lazy"':'')+' decoding="async">':g.img?'<img class="'+kl+'" src="'+e(W.img(g.img,"_2x"))+'" alt=""'+(lazy?' loading="lazy"':'')+' decoding="async">':'';
+  // najgłośniejsze: 7 gier, na które czeka najwięcej osób (IGDB); najbliższa z nich = duża ramka
+  const top=[...G].filter(g=>g.img||g.o).sort((a,b)=>b.h-a.h).slice(0,7).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.h-a.h),H=top[0],resz=top.slice(1);
+  const duza=H?'<section class="pxh'+(H.o?'':' cv')+'" data-dz="'+H.d+'"'+styl(H,1)+'>'+tlo(H,"(max-width:760px) 100vw, 76vw","pxhi",1)+'<div class="pxht"><div><p>Najbliższa głośna premiera</p><h3'+(H.n.length>26?' class="dl"':'')+'>'+(H.a?'<a href="/gra/'+e(H.a)+'/">'+e(H.n)+'</a>':e(H.n))+'</h3></div>'+
+    '<div class="pxhl"><span data-za="'+H.d+'" data-zf="h">'+W.zaH(W.za(H.d,dzis),"h")+'</span><p><span data-za="'+H.d+'" data-zf="o">'+W.zaH(W.za(H.d,dzis),"o")+'</span><br>'+W.dl(H.d)+'<br>'+W.pt(H.p)+'<br>'+W.jez(H.pl)+'</p></div>'+
+    W.serce(H,"pxhs",'<span class="t0">Czekam na tę grę</span><span class="t1">Czekasz na tę grę</span>')+'</div></section>':'';
+  const kaf=(g,i)=>'<div class="pxka'+(g.o?'':' cv')+'" data-dz="'+g.d+'"'+styl(g)+'>'+W.link(g,'<span class="ob">'+(g.o?'':'<img class="tl" src="'+e(W.img(g.img))+'" alt="" loading="lazy">')+tlo(g,i===0||i===4?"(max-width:760px) 100vw, 50vw":"(max-width:760px) 50vw, 25vw","ok",1)+
+    '<span class="zl" data-za="'+g.d+'" data-zf="k">'+W.zaH(W.za(g.d,dzis),"k")+'</span></span><span class="op"><strong>'+e(g.n)+'</strong><small>'+W.dl(g.d)+', '+W.pt(g.p)+'</small>'+W.jez(g.pl)+'</span>',"lk")+W.serce(g,"na")+'</div>';
+  // dzień po dniu: wszystkie gry są w stronie, na start widać 24 głośniejsze (reszta: przyciski i filtry)
+  const GL=G.filter(g=>g.h>=GLOSNA),il=j=>GL.filter(g=>j==="pl"?W.po(g):j==="brak"?g.pl==="brak":true).length;let n=0,pd="";
+  const karty=G.map(g=>{const w=g.h>=GLOSNA&&++n<=NA_START,nd=w&&g.d!==pd;if(w)pd=g.d;
+    return '<div class="pxc'+(nd?' n':'')+'" data-h="'+g.h+'"'+(g.w?' data-w="'+e(g.w)+'"':'')+(w?'':' hidden')+'><div class="da"><b>'+W.sk(g.d)+'</b> <span>'+W.dk(g.d)+'</span></div>'+W.link(g,'<span class="ob">'+W.okl(g)+'</span>',"okl")+(g.a?'<a class="nz" href="/gra/'+e(g.a)+'/">'+e(g.n)+'</a>':'<span class="nz">'+e(g.n)+'</span>')+'<div class="pxjw">'+W.jez(g.pl)+W.serce(g)+'</div>'+g.t+'</div>'}).join("");
+  const odl='<div class="pxo1">'+duza+(resz.length>2?'<h3 class="pxx pxxr">Potem czekamy na</h3><div class="pxks">'+resz.map(kaf).join("")+'</div>':'')+
+    '<div class="pxxr"><h3 class="pxx">Dzień po dniu</h3><div class="pxfl">'+seg("Język",[['data-pj=""','Wszystkie<span> '+il("")+'</span>',1],['data-pj="pl"','Po polsku<span> '+il("pl")+'</span>'],['data-pj="brak"','Bez polskiego<span> '+il("brak")+'</span>']])+
+    seg("Ile gier pokazać",[['data-pg="1"','Głośniejsze '+GL.length,1],['data-pg="0"','Każda gra '+G.length]])+'</div></div>'+
+    '<div class="pxp">'+karty+'</div><p class="pxn" hidden>Brak takich premier w najbliższych miesiącach.</p><div class="pxwr"><button type="button" class="pxbt pxw"'+(GL.length>NA_START?'':' hidden')+'>'+strz("M5.5 9.5L12 16l6.5-6.5")+'Pokaż dalsze dni</button></div>'+
+    '<div class="pxdc">'+DCTX+dc()+'</div></div>';
+  // kalendarz: miesiące od bieżącego do ostatniego z premierą; gdy bieżący się kończy (mniej niż 7 dni), na start następny
+  const M=[];for(let y=dz.y,m=dz.m;y+"-"+z2(m)<=kon.slice(0,7);m===12?(y++,m=1):m++)M.push(y+"-"+z2(m));
+  const wDniu=new Map();G.forEach(g=>{const a=wDniu.get(g.d)||[];a.push(g);wDniu.set(g.d,a)});wDniu.forEach(a=>a.sort((x,y)=>y.h-x.h));
+  const wM=m=>G.filter(g=>g.d.slice(0,7)===m),ost=new Date(Date.UTC(dz.y,dz.m,0)).getUTCDate();
+  const mi=M.length>1&&ost-dz.d<7?1:0,m0=M[mi],L0=wM(m0),D0=((L0.find(g=>g.h>=GLOSNA)||L0[0]||G[0]).d);
+  const iso=d=>d.toISOString().slice(0,10),siatka=m=>{const p=m.split("-"),pier=new Date(Date.UTC(+p[0],p[1]-1,1)),osta=new Date(Date.UTC(+p[0],+p[1],0));let d=new Date(pier);d.setUTCDate(1-(pier.getUTCDay()+6)%7);let h='';
+    while(d<=osta){const kt=[];for(let i=0;i<7;i++){kt.push(iso(d));d.setUTCDate(d.getUTCDate()+1)}
+      if(kt[6]<dzis)continue; // tygodnie, które już minęły, pomijamy
+      h+=kt.map(k=>W.kratka(k,wDniu.get(k)||[],k===D0,k.slice(0,7)!==m)).join("")}
+    return h};
+  const opM=m=>{const l=wM(m);return l.length+" "+W.lm(l.length,"premiera","premiery","premier")+", "+l.filter(W.po).length+" po polsku"};
+  let pask=0;const paski=M.map(m=>{const l=wM(m).filter(g=>g.img).sort((a,b)=>b.h-a.h).slice(0,6).sort((a,b)=>a.d<b.d?-1:1);if(!l.length)return"";const w=m>m0&&pask<2;if(w)pask++;
+    return '<section class="pxs" data-m="'+m+'"'+(w?'':' hidden')+'><h3>'+W.mc(m).split(" ")[0]+'</h3><span>'+opM(m)+'</span><div>'+l.map(g=>'<button type="button" class="pxz" data-dz2="'+g.d+'" title="'+e(g.n)+'" aria-label="'+e(g.n+", "+W.kr(g.d))+'"><span class="ob">'+W.okl(g)+'</span>'+W.sk(g.d)+'</button>').join("")+'</div></section>'}).join("");
+  const kal='<div class="pxk"><div class="pxk2"><div><div class="pxkh"><div><button type="button" class="pxbt pxik" data-pm="-1" aria-label="Poprzedni miesiąc"'+(mi?'':' disabled')+'>'+strz("M14.5 5.5L8 12l6.5 6.5")+'</button><h3 class="pxmn" aria-live="polite">'+W.mc(m0)+'</h3><button type="button" class="pxbt pxik" data-pm="1" aria-label="Następny miesiąc"'+(mi<M.length-1?'':' disabled')+'>'+strz("M9.5 5.5L16 12l-6.5 6.5")+'</button><span class="pxml">'+opM(m0)+'</span></div>'+
+    seg("Język",[['data-pk=""','Wszystkie',1],['data-pk="pl"','Po polsku']])+'</div><div class="pxtg" aria-hidden="true">'+["pon","wt","śr","czw","pt","sob","ndz"].map(x=>'<span>'+x+'</span>').join("")+'</div>'+
+    M.map((m,i)=>'<div class="pxm" data-m="'+m+'"'+(i===mi?'':' hidden')+'>'+siatka(m)+'</div>').join("")+'</div>'+
+    '<aside class="pxkb" aria-label="Premiery wybranego dnia"><div class="pxo" aria-live="polite">'+W.dzien(D0,wDniu.get(D0)||[],dzis)+'</div><div class="pxkd">'+DCTX+dc()+'</div></aside></div>'+
+    '<div class="pxss"'+(pask?'':' hidden')+'>'+paski+'</div></div>';
+  const css=fs.readFileSync(new URL("./premiery.css",import.meta.url),"utf8").replace(/\/\*[^]*?\*\//g,"").replace(/\n\s*/g,"").trim();
+  const js=x=>x.toString().replace(/^\s*\/\/.*$/gm,"").replace(/\n\s*/g,"\n");
+  return '<div class="akv prx h" data-v="1" data-c="Premiery" data-t="" data-dzis="'+dzis+'" data-dzien="'+D0+'"><style>'+css+'</style>'+
+    '<div class="pxhd"><div><h2>Kalendarz premier</h2><p>'+G.length+' '+W.lm(G.length,"gra","gry","gier")+' z dokładną datą, od '+W.kr(G[0].d)+' do '+W.kr(kon)+'. '+pol+' z nich po polsku.</p></div><div>'+
+    seg("Widok",[['data-pw="o"','Odliczanie',1],['data-pw="k"','Kalendarz']])+dc()+'</div></div>'+odl+kal+
+    '<script>('+js(START)+')(('+js(WZ)+')())</script></div>'}

@@ -357,6 +357,7 @@ function initList(){
   var SEG=[].slice.call(document.querySelectorAll(".akseg button[data-w]")),TABS=[].slice.call(document.querySelectorAll(".akbar [data-c]")),MORE=document.querySelector(".akmore"),POP=$("akpop"),TB=document.querySelector(".aktabs");
   function jestWidok(c){return c==="Premiery"||c==="Zwiastuny"}
   function stan(){var w=jestWidok(cat),wm=null;
+    var pd=document.documentElement;if(pd.hasAttribute("data-prem")!==(cat==="Premiery"))pd.toggleAttribute("data-prem",cat==="Premiery"); // (29.12) kalendarz premier na całą szerokość (premiery.css)
     SEG.forEach(function(b){var o=b.getAttribute("data-w")===(w?cat:"");if(b.classList.contains("on")!==o)b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
     TABS.forEach(function(b){var o=!w&&b.getAttribute("data-c")===cat;if(b.classList.contains("on")!==o)b.classList.toggle("on",o);if(b.classList.contains("akt"))b.setAttribute("aria-pressed",o);if(o&&b.classList.contains("akpi"))wm=b});
     if(MORE){var kl="akt akmore"+(MORE.classList.contains("otw")?" otw":"")+(wm?" on "+((wm.className.match(/c-[a-z]+/)||[""])[0]):""),t=wm?wm.getAttribute("data-l"):"Więcej";if(MORE.className!==kl)MORE.className=kl;if(MORE.firstChild.textContent!==t)MORE.firstChild.textContent=t}
@@ -385,6 +386,7 @@ function initList(){
     addEventListener("scroll",pozO,{passive:true});addEventListener("resize",pozO)}
   // #premiery / #zwiastuny / #<kategoria> – od razu właściwy widok (linki „Pełny kalendarz →”, „Wszystkie zwiastuny →”, link do kategorii z Discorda)
   function zHash(){var h=location.hash.slice(1),c=null;
+    if(h==="premiery-kalendarz"){if(window.__prw)__prw("k");h="premiery"} // (29.12) link prosto do kalendarza miesięcznego
     if(h==="premiery"||h==="zwiastuny"){var w=h==="premiery"?"Premiery":"Zwiastuny";if(SEG.some(function(b){return b.getAttribute("data-w")===w}))c=w}
     else if(h)TABS.forEach(function(b){if(b.getAttribute("data-k")===h)c=b.getAttribute("data-c")});
     if(c!==null){if(c!==cat||zHash.o===undefined)wybierz(c);if(jestWidok(c)&&zHash.o!==undefined&&location.hash!==zHash.o)window.scrollTo(0,0)} // (6.12) widoki: strona zawsze od góry (prośba właściciela)
@@ -399,10 +401,6 @@ function initList(){
       pg.innerHTML=(n>1?'<button type="button" class="btn" data-zp="'+(n-1)+'" aria-label="Poprzednia strona">←</button>':'')+nr(n).map(function(i){return i==="…"?'<span class="gap">…</span>':'<button type="button" class="btn'+(i===n?' on':'')+'" data-zp="'+i+'"'+(i===n?' aria-current="page"':'')+'>'+i+'</button>'}).join("")+(n<ile?'<button type="button" class="btn" data-zp="'+(n+1)+'" aria-label="Następna strona">→</button>':'');
       if(przewin){var t=g.closest(".akv")||g;t.scrollIntoView({block:"start",behavior:"smooth"})}}
     pg.addEventListener("click",function(e){var b=e.target.closest("[data-zp]");if(b)idz(+b.getAttribute("data-zp"),true)});idz(1)})();
-  // kalendarz: Wszystkie / Po polsku / Bez polskiego
-  document.querySelectorAll("[data-pf]").forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-pf");document.querySelectorAll("[data-pf]").forEach(function(x){x.classList.toggle("on",x===b)});
-    document.querySelectorAll(".prw").forEach(function(r){var pl=r.classList.contains("p-dub")||r.classList.contains("p-nap"),ok=!f||(f==="pl"?pl:r.classList.contains("p-brak"));r.classList.toggle("h",!ok)});
-    document.querySelectorAll(".prdz").forEach(function(d){var e=d.nextElementSibling,jest=false;while(e&&e.classList.contains("prw")){if(!e.classList.contains("h"))jest=true;e=e.nextElementSibling}d.classList.toggle("h",!jest)})}});
   // zwiastun: okienko z odtwarzaczem YouTube (youtube-nocookie), Esc / klik obok = zamknij
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-yt].zwk");if(!b)return;e.preventDefault();
     var o=document.createElement("div");o.className="zwov";o.innerHTML='<div class="zwbox"><button type="button" class="zwx" aria-label="Zamknij">✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.getAttribute("data-yt"))+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Zwiastun"></iframe></div>';

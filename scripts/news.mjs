@@ -28,15 +28,16 @@ rows=rows.filter(r=>r&&SLUG.test(r.slug||"")&&r.title&&r.body&&r.published!==fal
 
 // (6.12) #premiery / #zwiastuny bez migania: widok wybrany ZANIM strona się narysuje (znacznik na <html> + CSS w news.css),
 // przyciski filtrów poprawione zaraz po ich wczytaniu; news.js po starcie zdejmuje znacznik i dalej działa jak zwykle
+// (29.12) data-prem = otwarty kalendarz premier (cała szerokość, bez bocznej kolumny), data-prw="k" = wybrany widok „Kalendarz” (pamięć pr.w)
 // (11.12) + kategorie: /aktualnosci/#zapowiedz, #za-darmo… – wybrana kategoria od pierwszej klatki (data-akk + styl chowający resztę wpisów)
 function kslug(c){return String(c).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function akvHead(){const m={};cats.forEach(c=>{m[kslug(c)]=c});
-  return '<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m='+JSON.stringify(m).replace(/</g,"\\u003c")+';if(h==="premiery"||h==="zwiastuny")d.setAttribute("data-akv",h);else if(m.hasOwnProperty(h)){d.setAttribute("data-akk",h);var s=document.createElement("style");s.id="akkst";s.textContent="[data-t][data-c]:not([data-v]):not([data-c=\\""+m[h]+"\\"]),.akpg{display:none!important}";document.head.appendChild(s)}})()</script>'}
+  return '<script>(function(){var d=document.documentElement,h=location.hash.slice(1),m='+JSON.stringify(m).replace(/</g,"\\u003c")+';try{if(h==="premiery-kalendarz"||localStorage.getItem("pr.w")==="k")d.setAttribute("data-prw","k")}catch(e){}if(/^premiery(-kalendarz)?$/.test(h)){d.setAttribute("data-akv","premiery");d.setAttribute("data-prem","")}else if(h==="zwiastuny")d.setAttribute("data-akv",h);else if(m.hasOwnProperty(h)){d.setAttribute("data-akk",h);var s=document.createElement("style");s.id="akkst";s.textContent="[data-t][data-c]:not([data-v]):not([data-c=\\""+m[h]+"\\"]),.akpg{display:none!important}";document.head.appendChild(s)}})()</script>'}
 // przyciski paska poprawione zaraz po jego wczytaniu (przed resztą strony); news.js po starcie zdejmuje znaczniki i dalej działa sam
 const AKV_CHIPS='<script>(function(){var d=document.documentElement,v=d.getAttribute("data-akv"),k=d.getAttribute("data-akk");if(!v&&!k)return;var q=function(s){return [].slice.call(document.querySelectorAll(s))},w=v==="premiery"?"Premiery":v==="zwiastuny"?"Zwiastuny":"";'+
   'q(".akseg [data-w]").forEach(function(b){var o=b.getAttribute("data-w")===w;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});'+
   'if(k)q(".akbar [data-k]").forEach(function(b){var o=b.getAttribute("data-k")===k;b.classList.toggle("on",o);if(b.classList.contains("akt"))b.setAttribute("aria-pressed",o);if(o&&b.classList.contains("akpi")&&window.__akMore)__akMore(b)})})()</script>';
-// (11.12) pasek jak w dużych serwisach: u góry widok (Wiadomości / Kalendarz premier / Wideo) + szukajka, pod spodem zakładki głównych kategorii,
+// (11.12) pasek jak w dużych serwisach: u góry widok (Wiadomości / Premiery / Wideo) + szukajka, pod spodem zakładki głównych kategorii,
 // rzadsze kategorie w menu „Więcej” (popover; na telefonie wysuwane od dołu). Etykieta przy wpisie zostaje w liczbie pojedynczej (Zapowiedź), zakładka w mnogiej (Zapowiedzi).
 const KAT_GL=[["Newsy","Newsy"],["Zapowiedź","Zapowiedzi"],["Zwiastun","Zwiastuny"],["Wydarzenie","Wydarzenia"],["Za darmo","Za darmo"],["Plotka","Plotki"]];
 const KAT_WIEC=[["Ze świata gier",[["Premiera","Premiery","daty wydania gier"]]],
@@ -47,7 +48,7 @@ function navHtml(p1){const jest=new Set(cats),cc=c=>CATS[c]||"c-ogl",wiec=new Se
   const sek=KAT_WIEC.map(s=>[s[0],s[1].filter(k=>jest.has(k[0]))]).filter(s=>s[1].length);
   const seg=(w,inner)=>w===""?'<button type="button" class="on" data-w="" aria-pressed="true">'+inner+'</button>':p1?'<button type="button" data-w="'+w+'" aria-pressed="false">'+inner+'</button>':'<a href="/aktualnosci/#'+(w==="Premiery"?"premiery":"zwiastuny")+'">'+inner+'</a>';
   return '<nav class="akbar" aria-label="Aktualności"><div class="akr1"><div class="akseg" role="group" aria-label="Widok">'+seg("",'<i class=ik-news></i>Wiadomości')+
-    (PW&&PW.jestPr?seg("Premiery",'<i class=ik-cal></i><span class="dl">Kalendarz premier</span><span class="kr">Kalendarz</span>'):'')+(PW&&PW.jestZw?seg("Zwiastuny",'<i class=ik-film></i>Wideo'):'')+'</div>'+
+    (PW&&PW.jestPr?seg("Premiery",'<i class=ik-cal></i>Premiery'):'')+(PW&&PW.jestZw?seg("Zwiastuny",'<i class=ik-film></i>Wideo'):'')+'</div>'+
     '<label class="aks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Szukaj w aktualnościach…" aria-label="Szukaj w aktualnościach" autocomplete="off"></label></div>'+
     '<div class="aktabs" role="group" aria-label="Kategorie"><button type="button" class="akt on" data-c="" aria-pressed="true">Wszystko</button>'+
     gl.map(k=>'<button type="button" class="akt '+cc(k[0])+'" data-c="'+esc(k[0])+'" data-k="'+kslug(k[0])+'" aria-pressed="false"><i></i>'+esc(k[1])+'</button>').join("")+

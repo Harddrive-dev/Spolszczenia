@@ -32436,7 +32436,13 @@
     ],
     "zrzutyOd": [
       "Na100procent"
-    ]
+    ],
+    "img": "https://cdn.grypopolsku.pl/zrzuty/revenant/1.webp?v=e12c36ad24",
+    "instr": "Spolszczenie 1.7.17 przygotowałem do gry Revenant w wydaniu GOG. Obejmuje polskie teksty i dialogi. W trakcie rozmowy możesz wrócić do wcześniejszych wypowiedzi, naciskając klawisz H.\n\nWykorzystałem projekt Revenant Revisited, który opracował benjcooley wraz ze współtwórcami.\n\n## Instalacja\nZainstaluj własną kopię gry z GOG i zamknij ją. Przed aktualizacją zachowaj kopię zapisów. Rozpakuj archiwum do osobnego folderu, uruchom Revenant_GOG_PL_1.7.17.exe i wskaż instalatorowi folder z grą.",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-29"
+    }
   },
   {
     "game": "Dark Vengeance",
@@ -32450,7 +32456,22 @@
     "genre": "Akcja",
     "dodano": "2026-12-29",
     "opis": "Dark Vengeance to nieco zapomniana produkcja z 1998 roku, pochodząca z czasów, gdy twórcy gier dopiero odkrywali możliwości trójwymiarowych światów. Łączy klimat mrocznego fantasy, dynamiczną walkę i eksplorację niebezpiecznych podziemi z elementami gier przygodowych oraz RPG.\n\nKiedy krainę Amagar spowija tajemnicze zaćmienie, mroczne elfy rozpoczynają inwazję. Do walki z nadciągającym zagrożeniem możemy stanąć jako jeden z trzech bohaterów, różniących się umiejętnościami, stylem walki oraz przebiegiem przygody. Każda z postaci pozwala spojrzeć na grę z innej perspektywy.",
-    "upd": "2026-12-29"
+    "upd": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/zrzuty/dark-vengeance/1.webp?v=2591c10816",
+    "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog oraz wypowiedzi postaci podczas rozgrywki. Zachowano oryginalną angielską ścieżkę głosową, uzupełniając ją polskimi napisami.\n\nDo wydania dołączyłem dedykowany starter oraz polską instrukcję obsługi.\n\n## Uruchomienie\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-29"
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/dark-vengeance/1.webp?v=d582012f",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/dark-vengeance/1-miniatura.webp?v=038d16f4"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
   },
   {
     "game": "Drakan: Order of the Flame",
@@ -32464,6 +32485,34 @@
     "genre": "Akcja",
     "dodano": "2026-12-29",
     "opis": "Drakan: Order of the Flame to wyjątkowa przygodowa gra akcji z 1999 roku, która pozwoliła graczom spełnić jedno z największych marzeń miłośników fantasy – dosiąść smoka i wzbić się w przestworza.\n\nMłoda wojowniczka Rynn oraz pradawny smok Arokh wyruszają w niebezpieczną podróż przez świat pełen magii, zapomnianych ruin i fantastycznych stworzeń. Swobodne przemierzanie rozległych krain na grzbiecie smoka, widowiskowe starcia w powietrzu oraz przygody na ziemi tworzą niezwykłe połączenie, które do dziś wyróżnia Drakana na tle innych gier fantasy.",
+    "upd": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/zrzuty/drakan-order-of-the-flame/1.webp?v=7ebdf448a2",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-29"
+    },
+    "zrzuty": [
+      {
+        "d": "https://cdn.grypopolsku.pl/zrzuty/drakan-order-of-the-flame/1.webp?v=0e0f763d",
+        "m": "https://cdn.grypopolsku.pl/zrzuty/drakan-order-of-the-flame/1-miniatura.webp?v=31c06246"
+      }
+    ],
+    "zrzutyOd": [
+      "Na100procent"
+    ]
+  },
+  {
+    "game": "Prince of Persia (1989) – Macintosh Remastered",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.03",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC3smBV2T-DT4Te2ettxuYxAUcvRb38UEo_TVaBRocQrNc",
+    "genre": "Platformówka",
+    "dodano": "2026-12-29",
+    "opis": "Są gry, których nie trzeba przedstawiać. Prince of Persia z 1989 roku to bez wątpienia jedna z nich. Dzieło Jordana Mechnera zachwycało niezwykle płynną animacją, atmosferą baśniowej Persji oraz rozgrywką, która na zawsze zapisała się w historii gier komputerowych.\n\nCharakterystyczne pułapki, pojedynki na miecze i nieustannie upływający czas to wspomnienia całego pokolenia graczy. Dzięki fanowskiemu projektowi Remastered możemy ponownie przeżyć tę legendarną przygodę, tym razem z odświeżoną oprawą graficzną i w polskiej wersji językowej.",
     "upd": "2026-12-29"
   },
   {
@@ -32531,20 +32580,6 @@
       "kto": "Na100procent",
       "dzien": "2026-12-28"
     }
-  },
-  {
-    "game": "Prince of Persia (1989) – Macintosh Remastered",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.03",
-    "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC3smBV2T-DT4Te2ettxuYxAUcvRb38UEo_TVaBRocQrNc",
-    "genre": "Platformówka",
-    "dodano": "2026-12-29",
-    "opis": "Są gry, których nie trzeba przedstawiać. Prince of Persia z 1989 roku to bez wątpienia jedna z nich. Dzieło Jordana Mechnera zachwycało niezwykle płynną animacją, atmosferą baśniowej Persji oraz rozgrywką, która na zawsze zapisała się w historii gier komputerowych.\n\nCharakterystyczne pułapki, pojedynki na miecze i nieustannie upływający czas to wspomnienia całego pokolenia graczy. Dzięki fanowskiemu projektowi Remastered możemy ponownie przeżyć tę legendarną przygodę, tym razem z odświeżoną oprawą graficzną i w polskiej wersji językowej.",
-    "upd": "2026-12-29"
   },
   {
     "game": "Nox",

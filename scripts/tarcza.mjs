@@ -29,7 +29,9 @@ function tarcza(sp){
   // porównujemy daty: plik nie starszy niż „Ostatnia aktualizacja” w katalogu albo pobrany przez chmurę później niż ta data (Batman: The Enemy Within)
   const bzD=x=>/^bz:/.test(k)&&/^\d{4}-\d\d-\d\d/.test(x&&x.wersja||"");
   const dzien=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleDateString("sv-SE",{timeZone:"Europe/Warsaw"})};
-  const naCzas=(x,ch)=>/^\d{4}-\d\d-\d\d$/.test(sp.upd||"")&&(dzien(x.wersja.slice(0,19).replace(" ","T")+"Z")>=sp.upd||(ch&&dzien(x.sprawdzono||"")>sp.upd));
+  // gra dodana i od tego czasu niezmieniana (data = dzień dodania, nie pliku): wystarczy ten sam numer w nazwie pliku, np. „…_1.1.1.zip” (Final Fantasy III 3D)
+  const wNazwie=x=>{const v=verNorm(sp.ver);return /^\d+(\.\d+)+$/.test(v)&&new RegExp("(^|[^0-9.])"+v.replace(/\./g,"\\.")+"(?![0-9]|\\.[0-9])").test(x.plik||"")};
+  const naCzas=(x,ch)=>/^\d{4}-\d\d-\d\d$/.test(sp.upd||"")&&(dzien(x.wersja.slice(0,19).replace(" ","T")+"Z")>=sp.upd||(ch&&dzien(x.sprawdzono||"")>sp.upd)||(sp.dodano===sp.upd&&wNazwie(x)));
   const akt=(x,ch)=>x&&!x.blad&&x.werdykt&&x.werdykt!=="✗"&&(!x.wersja||!sp.ver||sp.ver==="—"||verNorm(x.wersja)===verNorm(sp.ver)||(bzD(x)&&naCzas(x,ch)));
   // (2.12) chmura (ClamAV + czujnik) i komputer właściciela (ClamAV + Microsoft Defender + czujnik): gorszy wynik wygrywa
   let rc=akt(SKAN[k],true)?SKAN[k]:null,rp=akt(SKANPC[k])?SKANPC[k]:null;const ZLE={"🔴":3,"🟡":2,"🟢":1};

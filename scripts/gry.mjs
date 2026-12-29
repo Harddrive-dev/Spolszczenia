@@ -240,7 +240,7 @@ for(const g of games){
   const typ=hasSp?({Napisy:"polskie napisy","Dubbing + napisy":"polski dubbing i napisy",Dubbing:"polski dubbing"}[g.type]||"polskie spolszczenie"):(dub?"polski dubbing":hasLk?"polski lektor":"polska wersja");
   const exSp=Array.isArray(g.spolszczenia)?g.spolszczenia.filter(s=>s&&/^https?:\/\//.test(s.link||"")):[],multi=exSp.length>0;
   const spTxt=s=>{const p=Math.round(+s.prog);return (s.status==="W trakcie"||s.status==="Korekta"||s.status==="Testy")&&isFinite(p)&&p<100?s.status+" · "+Math.max(0,p)+"%":(s.status||"Gotowe")};
-  const spList=(hasSp?[{author:g.author,link:g.link,link2:g.link2,type:g.type,status:g.status,prog:g.prog,ver:g.ver,upd:g.upd,zm:g.zmiany&&g.zmianyV&&g.zmianyV===g.ver?g.zmiany:""}]:[]).concat(exSp.map(s=>({...s,zm:s.zmiany&&s.zmianyV&&s.zmianyV===s.ver?s.zmiany:""}))).sort((a,b)=>(a.status==="Gotowe"?0:1)-(b.status==="Gotowe"?0:1)||String(b.upd||"").localeCompare(String(a.upd||"")));
+  const spList=(hasSp?[{author:g.author,link:g.link,link2:g.link2,type:g.type,status:g.status,prog:g.prog,ver:g.ver,upd:g.upd,dodano:g.dodano,zm:g.zmiany&&g.zmianyV&&g.zmianyV===g.ver?g.zmiany:""}]:[]).concat(exSp.map(s=>({...s,zm:s.zmiany&&s.zmianyV&&s.zmianyV===s.ver?s.zmiany:""}))).sort((a,b)=>(a.status==="Gotowe"?0:1)-(b.status==="Gotowe"?0:1)||String(b.upd||"").localeCompare(String(a.upd||"")));
   const spAut=s=>s.author&&s.author!=="—"?s.author:"—",spAll=[...new Set(spList.map(spAut))].join(", ");
   // (17.12, prośba właściciela) „Link do pobrania nie działa”: lnd = link, który nie działa (okno „Informacje o spolszczeniu”); nowy link = znak znika.
   // Przy każdym spolszczeniu „Link nie działa?” – zgłoszenie jednym oknem (/link-zglos.js, ładowany dopiero po kliknięciu) → Zgłoszenia.

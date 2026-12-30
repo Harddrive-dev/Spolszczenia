@@ -1,1 +1,49 @@
-{}
+{
+ "vetspolszczenia": {
+  "opis": "dfssdfdsfdsfdssdsadsadsaffsdfdsafasddsadsadsadsa",
+  "logo": "https://cdn.grypopolsku.pl/tworcy/vetspolszczenia-e2db20d2.webp",
+  "linki": [
+   "https://vetspolszczenia.pl/",
+   "https://discord.com/invite/2Cmvk45tXW",
+   "https://www.youtube.com/@VetSpolszczenia"
+  ],
+  "ekipa": [
+   {
+    "k": "https://buycoffee.to/vetix",
+    "n": "Vetix",
+    "r": "Założyciel · tłumacz"
+   },
+   {
+    "k": "",
+    "n": "MH Kage",
+    "r": "Tester / marketing"
+   },
+   {
+    "k": "https://buycoffee.to/misstgun",
+    "n": "Misstgun",
+    "r": "Tłumacz / tester"
+   },
+   {
+    "k": "",
+    "n": "Undertaker",
+    "r": "Tester / moderator"
+   },
+   {
+    "k": "",
+    "n": "Kamilek005",
+    "r": "Tester / moderator"
+   },
+   {
+    "k": "",
+    "n": "Rogal",
+    "r": "Tester / moderator"
+   },
+   {
+    "k": "",
+    "n": "Lisa_",
+    "r": "Tester / moderator"
+   }
+  ],
+  "zmieniono": "2026-12-30T17:43:50.012645+00:00"
+ }
+}

@@ -21,6 +21,70 @@ for (const s of fs.readdirSync("gra")) {
   const m = fs.readFileSync(p, "utf8").slice(0, 1500).match(/http-equiv="refresh" content="0;url=https:\/\/grypopolsku\.pl(\/[^"]*)"/);
   if (m) przek.push(`/gra/${s}/ ${m[1]} 301`, `/gra/${s} ${m[1]} 301`);
 }
+
+// ---- (30.12) Prawdziwe adresy widoków: /oceny/ zamiast /#/oceny ----
+// Kod strony (gpTR w index.html) umie oba sposoby. Tu włączamy nowe adresy: na podglądach (gałąź podglad/…) zawsze, na żywo dopiero, gdy NA_ZYWO = true.
+// Powrót do starych: NA_ZYWO = false (nowe adresy zapisane przez ludzi dalej działają, 404.html kieruje je na /#/…).
+const NA_ZYWO = false;
+const TRASY = NA_ZYWO || process.argv.includes("--trasy") || /^podglad\//.test(process.env.GITHUB_REF_NAME || "");
+const DOM = "https://grypopolsku.pl";
+// Publiczne = do Google (tytuł taki sam jak w enterView w index.html). Reszta: konta, profile graczy, panele – działa z linku, ale nie dla wyszukiwarek.
+const PUBLICZNE = {
+  glosowanie: ["Głosowanie na grę tygodnia – GryPoPolsku.pl", "Która gra ze spolszczeniem zasługuje na tytuł gry tygodnia? Zobacz aktualny ranking i oddaj głos, nowe głosowanie rusza w każdy poniedziałek."],
+  oceny: ["Oceny spolszczeń – GryPoPolsku.pl", "Oceny spolszczeń gier od graczy: które tłumaczenia są najlepsze, co ostatnio oceniono i które przekłady czekają na pierwszą ocenę."],
+  nowosci: ["Nowości i aktualizacje – GryPoPolsku.pl", "Najnowsze spolszczenia gier i aktualizacje tłumaczeń, ułożone według daty dodania."],
+  dodaj: ["Dodaj spolszczenie – GryPoPolsku.pl", "Znasz spolszczenie, którego brakuje w katalogu? Zgłoś grę albo poprawkę, sprawdzimy ją i dodamy do GryPoPolsku.pl."],
+};
+const UKRYTE = ["ranking", "lektor", "ulubione", "steam", "konto", "profil", "panel", "pulpit", "zgloszenia", "moderacja", "moderatorzy", "linki", "newsy", "wpisy", "stan-konta", "polacz", "statystyki"];
+const WIDOKI = [...Object.keys(PUBLICZNE), ...UKRYTE];
+const blad = (t) => { console.error("Adresy widoków: " + t); process.exit(1) };
+const raz = (s, a, b) => { const c = s.split(a); if (c.length !== 2) blad(`„${String(a).slice(0, 80)}” jest w index.html ${c.length - 1} razy, ma być 1`); return c.join(b) };
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const ustaw = (s, re, w) => { if (!re.test(s)) blad("w index.html nie ma " + re); return s.replace(re, (_, p, k) => p + w + k) };
+if (TRASY) {
+  const LISTA = [...WIDOKI, "dyskusje", "ostatnie-komentarze"].join("|");
+  // linki w gotowych stronach i skryptach: /#/oceny → /oceny/ (w plikach w repo zostają po staremu, bo działają na obu hostingach)
+  const link = (s) => s.replace(new RegExp(`/#/(${LISTA})(["'?/])`, "g"), (_, w, z) => `/${w}/${z === "/" ? "" : z}`);
+  let zmienione = 0;
+  (function idz(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { if (e.name !== "lib") idz(p); continue }
+      if (!/\.(html|js)$/.test(e.name)) continue;
+      const s = fs.readFileSync(p, "utf8"), n = link(s);
+      if (n !== s) { fs.writeFileSync(p, n); zmienione++ }
+    }
+  })(OUT);
+  const G = path.join(OUT, "index.html");
+  let glowna = fs.readFileSync(G, "utf8").replace(new RegExp(`href="#/(${LISTA})(["?/])`, "g"), (_, w, z) => `href="/${w}/${z === "/" ? "" : z}`);
+  glowna = raz(glowna, "window.gpTR=0;", "window.gpTR=1;");
+  const W = /W=\/\^\\\/\(([a-z|-]+)\)/.exec(glowna);
+  if (!W || W[1].split("|").sort().join() !== LISTA.split("|").sort().join()) blad("lista widoków w index.html (W) różni się od WIDOKI tutaj");
+  fs.writeFileSync(G, glowna);
+  const tytul = /<title>([^<]*)<\/title>/.exec(glowna)[1];
+  const wspolna = raz(glowna, "homeTitle=document.title", "homeTitle=" + JSON.stringify(tytul));   // po powrocie na główną tytuł karty jest z głównej
+  const ukryta = ustaw(wspolna, /(<meta name="robots" content=")[^"]*(")/, "noindex,follow").replace(/<link rel="canonical"[^>]*>\n?/, "");
+  for (const w of WIDOKI) {
+    let s = ukryta;
+    if (PUBLICZNE[w]) {
+      const [t, o] = PUBLICZNE[w].map(esc), u = `${DOM}/${w}/`;
+      if (!glowna.includes(`"${PUBLICZNE[w][0]}"`)) console.log(`::warning title=Adresy widoków::Tytuł „${PUBLICZNE[w][0]}” nie zgadza się z enterView w index.html – popraw PUBLICZNE w scripts/cf-buduj.mjs`);
+      s = ustaw(wspolna, /(<title>)[^<]*(<\/title>)/, t);
+      for (const [re, v] of [[/(<meta name="description" content=")[^"]*(")/, o], [/(<link rel="canonical" href=")[^"]*(")/, u], [/(<meta property="og:url" content=")[^"]*(")/, u],
+        [/(<meta property="og:title" content=")[^"]*(")/, t], [/(<meta property="og:description" content=")[^"]*(")/, o], [/(<meta name="twitter:title" content=")[^"]*(")/, t], [/(<meta name="twitter:description" content=")[^"]*(")/, o]]) s = ustaw(s, re, v);
+    }
+    if (fs.existsSync(path.join(OUT, w))) blad(`w repo jest już folder ${w}/`);
+    fs.mkdirSync(path.join(OUT, w));
+    fs.writeFileSync(path.join(OUT, w, "index.html"), s);
+  }
+  // adresy z dalszym ciągiem (nick, numer rozmowy, zakładka) dostają tę samą stronę, resztę robi skrypt
+  for (const w of ["profil", "moderacja", "panel", "polacz"]) przek.push(`/${w}/* /${w}/ 200`);
+  przek.push("/dodaj/dev /dodaj/ 200", "/dodaj/dev/ /dodaj/ 200");
+  for (const w of ["dyskusje", "ostatnie-komentarze"]) przek.push(`/${w} /tawerna/ 301`, `/${w}/ /tawerna/ 301`);
+  const M = path.join(OUT, "sitemap.xml");
+  fs.writeFileSync(M, raz(fs.readFileSync(M, "utf8"), "</urlset>", Object.keys(PUBLICZNE).map((w) => `<url><loc>${DOM}/${w}/</loc></url>\n`).join("") + "</urlset>"));
+  console.log(`Prawdziwe adresy: ${WIDOKI.length} widoków, linki poprawione w ${zmienione} plikach`);
+}
 fs.writeFileSync(path.join(OUT, "_redirects"), przek.join("\n") + "\n");
 
 // HTML i dane: przeglądarka zawsze pyta o nową wersję (na GitHubie stara wisiała do 10 min).

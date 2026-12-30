@@ -172,11 +172,11 @@
     if(!L||!L.length){try{var c=JSON.parse(localStorage.getItem("side.h")||"null");if(c&&c.l)L=c.l.map(function(x){return [x[0],String(x[1]).replace(/<span class="bd"([^>]*)>[^<]*<\/span>/g,function(_,a){var k=a.match(/data-licz="[^"]*"(?: data-lf="[^"]*")?/);return k?'<span class="bd" '+k[0]+' style="display:none"></span>':""}),x[2]]})}catch(e){}}
     if(!L||!L.length)L=[["uprof","Mój profil","#/profil"],["ufav","♥ Moje ulubione","#/ulubione"],["usteam","Gry ze Steam","#/steam"],["ukonto","Ustawienia konta","#/konto"],["ulogout","Wyloguj się",""]];
     return L}
-  function kmOtworz(b){kmZamknij();zamknij();var dom=!!window.sideList,h=location.hash||"";
+  function kmOtworz(b){kmZamknij();zamknij();var dom=!!window.sideList,h=(window.gpH?gpH():location.hash)||"";
     var m=document.createElement("nav");m.id="kmenu";m.setAttribute("aria-label","Menu konta");
     m.innerHTML=kmLista().map(function(x){var on=dom&&x[2]&&(h===x[2]||(x[0]==="uprof"&&/^#\/profil\/?$/.test(h)))?" on":"";
       if(x[0]==="ulogout")return '<hr><button type="button" data-km="ulogout">'+x[1]+'</button>';
-      return '<a class="'+on.trim()+'" href="'+(dom?"":"/")+x[2]+'" data-km="'+x[0]+'">'+x[1]+'</a>'}).join("");
+      return '<a class="'+on.trim()+'" href="'+(dom?window.gpU?gpU(x[2]):x[2]:"/"+x[2])+'" data-km="'+x[0]+'">'+x[1]+'</a>'}).join("");
     document.body.appendChild(m);try{if(window.liczRysuj)window.liczRysuj()}catch(e){} // (6.12) liczby w menu od razu aktualne (wspólne liczby strony, data-licz)
     var r=b.getBoundingClientRect();m.style.top=Math.round(Math.max(8,r.bottom+8))+"px";b.setAttribute("aria-expanded","true")}
   document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;

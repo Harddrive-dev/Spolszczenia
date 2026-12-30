@@ -2,6 +2,7 @@
 // index.html wczytuje ten plik dopiero przy wejściu w edycję (tylko DEV z grupą i ADMIN). Uprawnień pilnuje baza: tworca_strona_zapisz, tworca_strona_historia (repo bota: pulpit/strona-tworcy.sql),
 // logo wgrywa funkcja „zrzuty” (akcja „logo”). Zapis idzie od razu, bez zatwierdzania (decyzja właściciela); stronę przebudowuje automat (sync.mjs → dane/tworcy-strony.json → gry.mjs).
 // Pamięć (kasowana przy wylogowaniu – snapClear): stw.c = ostatnio wczytane dane, stw.d = niezapisane zmiany, stw.z = świeży zapis (pasek na /tworca/<klucz>/).
+if(!window.gpH){window.gpH=function(){return location.hash};window.gpGo=function(w){location.hash=w}}   // (30.12) karta otwarta jeszcze przed wgraniem prawdziwych adresów (gpH/gpGo są w index.html)
 (function(){"use strict";
 if(window.GPSTW)return;
 var MAKS={opis:400,linki:10,ekipa:40,n:40,r:60,u:300},S=null,V=null,T0=0,ODST=0;
@@ -167,7 +168,7 @@ async function zapisz(){var s=S;if(!s.b||s.zap||s.wgr)return;s.msg="";s.msgZ=0;i
 
 // ---------- klikanie i pisanie ----------
 document.addEventListener("click",function(e){if(!V||!S||!e.target.closest||!onDst)return;var t=e.target.closest("#dstview .stw [data-sa],#dstview .stw [data-sg]");if(!t)return;
-  if(t.dataset.sg){location.hash=H+"/"+t.dataset.sg;return}
+  if(t.dataset.sg){gpGo(H+"/"+t.dataset.sg);return}
   var a=t.dataset.sa,d=S.d,w=t.closest("[data-li],[data-oi]"),i=w?+(w.dataset.li||w.dataset.oi||0):0;
   if(a==="zapisz")zapisz();
   else if(a==="ponow"){S.err="";S.ld=0;rysuj();wczytaj()}
@@ -197,12 +198,12 @@ document.addEventListener("change",function(e){if(!V||!S||!onDst)return;var t=e.
 
 var H="#/panel/strona";
 // wołane przez renderDst (index.html) przy każdym odświeżeniu widoku: rysuje tylko przy wejściu, zmianie strony albo uprawnień
-function pokaz(){V=$("dstview");var m=moje(),G=grupy(),h=location.hash.split("?")[0].slice(H.length+1),k="";try{k=decodeURIComponent(h)}catch(e){}if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(k))k="";
+function pokaz(){V=$("dstview");var m=moje(),G=grupy(),h=gpH().split("?")[0].slice(H.length+1),k="";try{k=decodeURIComponent(h)}catch(e){}if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(k))k="";
   if(!k)k=slug(m===null&&DST.gr||G[0]||"");
   if(!k||(m!==null&&!G.some(function(g){return slug(g)===k}))){S=null;V._h="";V.innerHTML='<div class="stw"><p class="msg">'+(roleLoaded?(m===null?'Wybierz twórcę w <a href="#/panel">Panelu twórcy</a>.':'To nie jest strona Twojej grupy. <a href="#/panel">Wróć do Panelu twórcy</a>'):'<span class="spn"></span>Sprawdzam uprawnienia…')+'</p></div>';return}
   if(!S||S.k!==k||!V.querySelector(".stw")){var c=pam("stw.c")[k];if(S&&S.k===k&&S.b){S.i=info(k);S.byl=0;S.hist=null;S.pv=0}else{S={k:k,i:info(k),b:null,d:null,z:null,start:null};if(c&&c.b){S.b=c.b;S.z=c.z;S.start=c.s;S.d=kop(c.b);szkic()}}rysuj()}
   else{var i=info(k);if(JSON.stringify(i)!==JSON.stringify(S.i)){S.i=i;if(S.b)podglad();var x=V.querySelector(".stw-hd small");if(x&&x.lastChild)x.lastChild.textContent=" · "+i.nazwa}}
   if(me()&&(!S.wt||Date.now()-S.wt>30000)&&!S.zap){S.wt=Date.now();wczytaj()}}
 window.GPSTW={pokaz:pokaz};
-if(onDst&&location.hash.indexOf(H)===0)pokaz();
+if(onDst&&gpH().indexOf(H)===0)pokaz();
 })();

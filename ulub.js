@@ -33,7 +33,7 @@
   function mapa(typ){return S[typ]||S.z}
   function czy(typ,k){return !!mapa(typ)[String(k)]}
   // (9.12) zapamiętany wygląd „Moje ulubione” (view.snap) jest po zmianie nieaktualny – usuwamy, chyba że widok jest na ekranie (zapisze się sam)
-  function vsUsun(){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(c&&c["#/ulubione"]&&!(location.pathname==="/"&&location.hash==="#/ulubione")){delete c["#/ulubione"];localStorage.setItem("view.snap",JSON.stringify(c))}}catch(e){}}
+  function vsUsun(){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(c&&c["#/ulubione"]&&!(window.gpH&&gpH()==="#/ulubione")){delete c["#/ulubione"];localStorage.setItem("view.snap",JSON.stringify(c))}}catch(e){}}
   // (23.12) sesja jeszcze się sprawdza (jest zapisane logowanie) – serduszko czeka zamiast otwierać okno logowania
   var CZ=null;
   function sesja(){return window.__gp?!!window.__gp.ready:!!window.authReady}

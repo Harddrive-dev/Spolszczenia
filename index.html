@@ -2,9 +2,37 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<script>/* lista gier zaczyna się pobierać od razu, równolegle z resztą strony */try{window.__SPJ=fetch("spolszczenia.json",{cache:"no-cache"});window.__KCZ=fetch("katalog-czas.json",{cache:"no-cache"})}catch(e){}
+<script>/* (30.12) ADRESY WIDOKÓW. gpTR=0: adresy po staremu, /#/oceny (GitHub Pages inaczej nie umie). gpTR=1: prawdziwe, /oceny/ (włącza je scripts/cf-buduj.mjs, gdy składa stronę na Cloudflare).
+W kodzie widok ma zawsze starą nazwę, np. "#/oceny" (też w pamięci view.snap / prof.snap): gpH() = widok z adresu, gpU(w) = adres widoku do linku, gpGo(w) = przejdź (Wstecz działa), gpRep(w) = podmień adres bez wpisu w historii.
+Nowy widok = dopisać nazwę do W tutaj, w WIDOKI w scripts/cf-buduj.mjs i w 404.html. */
+window.gpTR=0;(function(){
+var L=location,H=history,ost,W=/^\/(glosowanie|oceny|ranking|nowosci|dodaj|lektor|ulubione|steam|konto|profil|panel|pulpit|zgloszenia|moderacja|moderatorzy|linki|newsy|wpisy|stan-konta|polacz|statystyki|dyskusje|ostatnie-komentarze)(?:\/(.*?))?\/?$/;
+function widok(p,q){var m=W.exec(p),g;if(!m)return "";g=m[1]==="glosowanie"&&/[?&]g=([^&]+)/.exec(q||"");return "#/"+m[1]+(m[2]?"/"+m[2]:"")+(g?"?g="+g[1]:"")}
+window.gpH=function(){return gpTR&&L.hash.indexOf("#/")!==0&&widok(L.pathname,L.search)||L.hash};
+window.gpU=function(w){if(!gpTR)return w;if(w.indexOf("#/")!==0)return "/"+(w==="#"?"":w);var i=w.indexOf("?"),p=(i<0?w:w.slice(0,i)).slice(1);return W.test(p)?p.replace(/\/*$/,"/")+(i<0?"":w.slice(i)):p==="/"?"/":"/"+w};
+window.gpGo=function(w){if(!gpTR){L.hash=w;return}H.pushState(null,"",gpU(w));setTimeout(zm,0)};
+window.gpRep=function(w){H.replaceState(null,"",gpTR?gpU(w):w==="#/"?L.pathname+L.search:w);ost=gpH()};
+/* zmiana widoku bez „#” nie budzi zdarzenia hashchange, na które czeka reszta kodu, więc wysyłamy je sami */
+function zm(){dispatchEvent(new HashChangeEvent("hashchange"))}
+/* stary adres (/#/oceny z zakładek, Discorda, Google) albo link "#/…" wewnątrz strony → nowy adres */
+function norm(){if(gpTR&&L.hash.indexOf("#/")===0){var u=gpU(L.hash);if(u.indexOf("/#")!==0)H.replaceState(H.state,"",u+(u.indexOf("?")<0?L.search:""))}ost=gpH()}
+norm();addEventListener("hashchange",norm);
+if(!gpTR){ost=gpH();return}
+addEventListener("popstate",function(){setTimeout(function(){if(gpH()!==ost)zm()},0)});
+function odn(e){var t=e.target;return t&&t.closest?t.closest("a[href]"):null}
+/* pod kursorem i przy kopiowaniu adresu widać już prawdziwy adres */
+["pointerover","focusin"].forEach(function(z){addEventListener(z,function(e){var a=odn(e),h=a&&a.getAttribute("href");if(h&&/^\/?#\//.test(h)){var u=gpU(h.replace(/^\//,""));if(u.indexOf("/#")!==0)a.setAttribute("href",u)}},true)});
+/* klik w adres widoku nie przeładowuje strony */
+addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=odn(e);if(!a||a.target||a.hasAttribute("download")||a.origin!==L.origin)return;
+var w=a.hash.indexOf("#/")===0?(a.pathname==="/"||a.pathname===L.pathname?a.hash:""):a.hash?"":widok(a.pathname,a.search)||(a.pathname==="/"&&!a.search&&widok(L.pathname)?"#/":"");if(!w)return;
+e.preventDefault();if(w!==gpH())gpGo(w)});
+})();
+/* statystyki: nick z adresu profilu, numer gracza i kod łączenia konta nie trafiają do Umami */
+window.gpUm=function(t,d){try{["url","referrer"].forEach(function(k){if(d&&typeof d[k]==="string")d[k]=d[k].replace(/^(https?:\/\/[^\/]*grypopolsku[^\/]*)?\/(#\/)?(profil|moderacja|polacz|panel)\/.*$/,"$1/$2$3/")});if(gpTR&&d&&!d.name&&t==="event"){if(d.url===gpUm.o)return null;gpUm.o=d.url}}catch(e){}return d};   // adres profilu dopisuje nick po chwili: bez tego jedno wejście liczyłoby się 2 razy
+</script>
+<script>/* lista gier zaczyna się pobierać od razu, równolegle z resztą strony */try{window.__SPJ=fetch("/spolszczenia.json",{cache:"no-cache"});window.__KCZ=fetch("/katalog-czas.json",{cache:"no-cache"})}catch(e){}
 /* (5.12) adres widoku (#/profil, #/ulubione…): strona główna i jej wyszukiwarka są ukryte od pierwszej chwili – po odświeżeniu nie mignie katalog */
-try{var h0=location.hash;if(h0.indexOf("#/")===0&&h0.length>2)document.documentElement.className+=" prevw"}catch(e){}</script>
+try{var h0=gpH();if(h0.indexOf("#/")===0&&h0.length>2)document.documentElement.className+=" prevw"}catch(e){}</script>
 <style>.prevw #homeview,.prevw .hero{display:none!important}/* (17.12) Odpowiedzi na wiadomości (jak w WhatsAppie): ↩ obok reakcji, cytat w dymku, pasek „Odpowiadasz” nad polem */
 .odpq{display:flex;align-items:center;gap:8px;margin:-2px -4px 6px;padding:6px 10px;border-left:3px solid #5fb3ff;border-radius:10px;background:rgba(0,0,0,.18);color:inherit;text-decoration:none;white-space:normal;cursor:pointer;min-width:0;transition:background .15s}
 .odpq:hover{background:rgba(0,0,0,.28)}
@@ -36,10 +64,10 @@ try{var h0=location.hash;if(h0.indexOf("#/")===0&&h0.length>2)document.documentE
 .odpgo::before{color:var(--accent);opacity:1}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Spolszczenia gier i polski lektor – katalog | GryPoPolsku.pl</title>
 <meta name="description" content="Ponad 1600 gier z polską wersją: fanowskie spolszczenia, oficjalne PL, polski lektor i dubbing. Linki, instrukcje i statusy tłumaczeń w jednym miejscu.">
 <meta name="keywords" content="spolszczenia gier, polskie napisy do gier, polonizacje, spolszczenia PC, dubbing PL, patch PL, katalog spolszczeń">
@@ -1617,7 +1645,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 <div class="wrap">
 <header class="hbar">
   <canvas id="jcozy" aria-hidden="true"></canvas><canvas id="jlvs" aria-hidden="true"></canvas>
-  <div class="hlogo"><h1><a href="./" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></h1><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>
+  <div class="hlogo"><h1><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></h1><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>
   <div class="btns">
     <a class="btn navkat" id="navKat" href="/">Katalog gier</a>
     <a class="btn" id="navNews" href="/aktualnosci/">Aktualności</a>
@@ -1627,7 +1655,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
     <a class="btn" id="navOc" href="/#/oceny">Oceny</a>
     <a class="btn" id="openForm" href="/#/dodaj">Dodaj spolszczenie</a>
     <a class="btn dc" href="https://discord.gg/XUC3zP7C6Q" target="_blank" rel="noopener" title="Dołącz do serwera GryPoPolsku.pl na Discordzie"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
-  </div><script>(function(){var h=location.hash,v=/^#\/glosowanie/.test(h),d=/^#\/dodaj/.test(h),o=h==="#/oceny";if(!v&&!d&&!o)return;document.getElementById("navKat").classList.remove("navkat");document.getElementById(v?"navVote":o?"navOc":"openForm").classList.add("navkat","on")})()</script>
+  </div><script>(function(){var h=gpH(),v=/^#\/glosowanie/.test(h),d=/^#\/dodaj/.test(h),o=h==="#/oceny";if(!v&&!d&&!o)return;document.getElementById("navKat").classList.remove("navkat");document.getElementById(v?"navVote":o?"navOc":"openForm").classList.add("navkat","on")})()</script>
   <div class="hright"><div class="uchip" id="uchip" style="display:none"><span class="hicons" id="hicons"></span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav" id="uav"></span><span class="unm" id="unm"></span><span class="ulv hv" id="ulv" style="display:none"></span><span class="bn" id="ubn" data-licz="ubn" style="display:none"></span></button><button class="sbtn" id="steambtn" type="button" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.98 0C5.67 0 .5 4.86.02 11.04l6.43 2.66a3.4 3.4 0 0 1 1.92-.59l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91.01.16a3.4 3.4 0 0 1-6.73.66L.33 15.6A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.47l1.52.63a1.88 1.88 0 1 1-1.45 3.45zm11.4-9.28a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 0 0 6.04 0zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 0 1-4.54 0z"/></svg><span class="st" id="steamlbl"></span><span class="sn" id="steamn" data-licz="steam" data-lf="all" style="display:none"></span><span class="snew" id="steamu" data-licz="steamun" style="display:none"></span></button><div class="stip" id="steamtip" style="display:none" role="dialog" aria-label="Nowość: Twoje gry ze Steam"><b>Nowość: Twoje gry ze Steam</b>Połącz konto Steam, a pokażemy, które z Twoich gier mają polską wersję.<div class="r"><button type="button" class="y" id="steamtipgo">Połącz Steam</button><button type="button" class="n" id="steamtipno">Nie teraz</button></div></div><div class="umenu" id="umenu"><button class="btn" id="uprof" type="button" style="margin-bottom:6px"><i class=ik-user></i> Mój profil<span class="bd" id="upbd" data-licz="pow" style="display:none"></span></button><button class="btn" id="umsg" type="button" style="margin-bottom:6px"><i class=ik-mail></i> Wiadomości<span class="bd" id="umsgbd" data-licz="msg" style="display:none"></span></button><button class="btn" id="uznaj" type="button" style="margin-bottom:6px"><i class=ik-users></i> Znajomi<span class="bd" id="uznbd" data-licz="znaj" style="display:none"></span></button><button class="btn" id="ufav" type="button" style="display:none;margin-bottom:6px">♥ Moje ulubione</button><button class="btn" id="usteam" type="button" style="display:none;margin-bottom:6px"></button><button class="btn" id="umodt" type="button" style="display:none;margin-bottom:6px"><i class=ik-chart></i> <span id="umodn">Pulpit</span><span class="bd" id="ubd2" data-licz="pul" style="display:none"></span></button><div class="umgrp" id="umgrp" style="display:none!important"><button class="btn" id="uadd" type="button" style="display:none;margin-bottom:6px"><i class=ik-plus></i> Dodaj spolszczenie</button><button class="btn" id="umod" type="button" style="display:none;margin-bottom:6px"><i class=ik-inbox></i> Zgłoszenia<span class="bd" id="ubd" data-licz="sub" style="display:none"></span></button><button class="btn" id="utaw" type="button" style="display:none;margin-bottom:6px"><i class=ik-shield></i> Moderacja</button><button class="btn" id="unews" type="button" style="display:none;margin-bottom:6px"><i class=ik-news></i> Aktualności (wpisy)</button><button class="btn" id="umods" type="button" style="display:none;margin-bottom:6px"><i class=ik-users></i> Moderatorzy</button><button class="btn" id="upul" type="button" style="display:none;margin-bottom:6px"><i class=ik-chart></i> Pulpit</button></div><button class="btn" id="ukonto" type="button" style="margin-bottom:6px"><i class=ik-gear></i> Ustawienia konta</button><button class="btn" id="ulogout" type="button">Wyloguj się</button></div></div>
 <div class="themes" role="group" aria-label="Motyw strony">
   <button type="button" class="tb" data-t="light" aria-label="Motyw jasny" title="Jasny"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c97a00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#f5b83d"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
@@ -1658,7 +1686,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
 <div id="steamview" style="display:none" aria-live="polite"></div>
 <div id="ocview" style="display:none"></div>
 <div id="rankview" style="display:none"></div>
-<div id="pulview" style="display:none"></div><script>if(location.hash==="#/pulpit")document.getElementById("pulview").style.cssText="min-height:100vh"/* (30.12) miejsce na Pulpit od pierwszej klatki – inaczej stopka na chwilę stała u góry */</script><div id="dstview" style="display:none"></div><div id="nzview" style="display:none"></div><div id="lnview" style="display:none"></div><div id="mdview" style="display:none;min-height:80vh"></div><div id="skview" style="display:none;min-height:70vh"></div>
+<div id="pulview" style="display:none"></div><script>if(gpH()==="#/pulpit")document.getElementById("pulview").style.cssText="min-height:100vh"/* (30.12) miejsce na Pulpit od pierwszej klatki – inaczej stopka na chwilę stała u góry */</script><div id="dstview" style="display:none"></div><div id="nzview" style="display:none"></div><div id="lnview" style="display:none"></div><div id="mdview" style="display:none;min-height:80vh"></div><div id="skview" style="display:none;min-height:70vh"></div>
 <div id="nwview" style="display:none"></div>
 <div id="favview" style="display:none"></div>
 <div id="kontoview" style="display:none"></div>
@@ -1666,7 +1694,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
 <script>/* (5.12) profil (#/profil…): zapamiętany wygląd od razu na ekranie – wstawiany tuż za #profview, ZANIM przeglądarka pobierze supabase.js
    (wcześniej przez 1 klatkę było widać pustą stronę ze stopką). Dopóki katalog się nie wczyta, profil nie jest przerysowywany (window.__PSNON),
    bo bez katalogu brakowało „Teraz gram w”, ulubionych itd. – strona skakała. Po 4 s rysujemy i tak. */
-(function(){try{var hs=location.hash;if(hs.indexOf("#/profil")!==0)return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview");
+(function(){try{var hs=gpH();if(hs.indexOf("#/profil")!==0)return;var c=JSON.parse(localStorage.getItem("prof.snap")||"null"),tok=false,v=document.getElementById("profview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   var x=c&&c[hs];if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
   if(hs==="#/glosowanie"){var pn=new Date();pn.setHours(0,0,0,0);pn.setDate(pn.getDate()-((pn.getDay()+6)%7));if(x.t<pn.getTime())return}/* (15.12) głosowanie: tylko migawka z tego tygodnia */
@@ -1675,7 +1703,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   var m=document.getElementById("wmmsgs");if(m)m.scrollTop=m.scrollHeight}catch(e){}})();</script>
 <script>/* (5.12) Ulubione, Gry ze Steam, Ranking: zapamiętany wygląd całego widoku („view.snap”) od razu na ekranie, zanim przeglądarka pobierze supabase.js
    (jak profil i strona główna). Przez pierwsze 4 s widok nie jest wstawiany drugi raz, jeśli nowa treść jest taka sama (bez mrugnięcia okładek). */
-(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/oceny":"ocview","#/glosowanie":"voteview","#/konto":"kontoview"},hs=location.hash,id=M[hs];if(!id)return;
+(function(){try{var M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/oceny":"ocview","#/glosowanie":"voteview","#/konto":"kontoview"},hs=gpH(),id=M[hs];if(!id)return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null"),x=c&&c[hs],v=document.getElementById(id),tok=false;
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
@@ -1881,7 +1909,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 (function(){var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();if(!d||!d.set)return;
   HSNAP.forEach(function(id){var e=document.getElementById(id);if(!e)return;
     try{Object.defineProperty(e,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}})}catch(x){}});
-  try{if(location.hash&&location.hash!=="#/")return;var sn=JSON.parse(localStorage.getItem("home.snap")||"null"),tok=false;
+  try{if(gpH()&&gpH()!=="#/")return;var sn=JSON.parse(localStorage.getItem("home.snap")||"null"),tok=false;
     for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
     // (17.12) brak migawki (pierwsza wizyta): katalog pod „Nowościami” niewidoczny (miejsce zostaje), aż strona główna narysuje się z danymi –
     // inaczej katalog stał wyżej i zjeżdżał w dół, gdy pojawiały się „Nowości” (renderHome zdejmuje klasę; na wszelki wypadek po 10 s)
@@ -1896,7 +1924,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
     var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],sy=+sessionStorage.getItem("home.sy");if(nv&&nv.type==="reload"&&sy>0)window.scrollTo(0,sy)}catch(x){}})();
 </script>
 <script>document.documentElement.classList.remove("hcz")</script>
-<footer><!--fpl--><nav class="fpl" aria-label="Spolszczenia według platformy">Spolszczenia na: <a href="/platforma/pc/">PC</a> · <a href="/platforma/nes/">NES</a> · <a href="/platforma/psx/">PSX</a> · <a href="/platforma/switch/">Switch</a> · <a href="/platforma/nds/">NDS</a> · <a href="/platforma/quest/">Quest</a> · <a href="/platforma/gba/">GBA</a> · <a href="/platforma/ps2/">PS2</a> · <a href="/platforma/snes/">SNES</a> · <a href="/platforma/vr/">VR</a> · <a href="/platforma/psp/">PSP</a> · <a href="/platforma/gbc/">GBC</a></nav><!--/fpl-->Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/aktualnosci/">Aktualności</a> · <a href="/tawerna/">Tawerna</a> · <a href="/okazje/">Okazje</a> · <a href="/gra/">Katalog gier A–Z</a> · <a href="/tworca/">Twórcy spolszczeń</a> · <a href="/archiwum/">Archiwum</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="https://www.youtube.com/@GryPoPolskuPL" target="_blank" rel="noopener" style="white-space:nowrap"><svg width="15" height="11" viewBox="0 0 28 20" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Nasz kanał YouTube</a></footer>
+<footer><!--fpl--><nav class="fpl" aria-label="Spolszczenia według platformy">Spolszczenia na: <a href="/platforma/pc/">PC</a> · <a href="/platforma/nes/">NES</a> · <a href="/platforma/psx/">PSX</a> · <a href="/platforma/switch/">Switch</a> · <a href="/platforma/nds/">NDS</a> · <a href="/platforma/quest/">Quest</a> · <a href="/platforma/gba/">GBA</a> · <a href="/platforma/ps2/">PS2</a> · <a href="/platforma/snes/">SNES</a> · <a href="/platforma/vr/">VR</a> · <a href="/platforma/psp/">PSP</a> · <a href="/platforma/gbc/">GBC</a></nav><!--/fpl-->Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/aktualnosci/">Aktualności</a> · <a href="/tawerna/">Tawerna</a> · <a href="/okazje/">Okazje</a> · <a href="/gra/">Katalog gier A–Z</a> · <a href="/tworca/">Twórcy spolszczeń</a> · <a href="/archiwum/">Archiwum</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a> · <a href="https://www.youtube.com/@GryPoPolskuPL" target="_blank" rel="noopener" style="white-space:nowrap"><svg width="15" height="11" viewBox="0 0 28 20" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Nasz kanał YouTube</a></footer>
 </div>
 
 <div class="rmenu" id="rmenu" role="menu"><button type="button" data-ra="modedit" id="rmed" style="display:none" role="menuitem"><i class=ik-tool></i> Edytuj wpis (moderator)</button><button type="button" data-ra="zrzuty" id="rzrz" style="display:none" role="menuitem"><i class=ik-img></i> Zrzuty ekranu (moderator)</button><button type="button" data-ra="info" id="rinfo" style="display:none" role="menuitem"><i class=ik-clip></i> Informacje o spolszczeniu</button><button type="button" data-ra="edit" role="menuitem"><i class=ik-pencil></i> Zaproponuj zmianę</button><button type="button" data-ra="link" role="menuitem"><i class=ik-link></i> Zgłoś zepsuty link</button><button type="button" data-ra="bug" role="menuitem"><i class=ik-alert></i> Zgłoś błąd</button></div>
@@ -1945,7 +1973,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="/lib/supabase-js-2.58.0/supabase.js"></script>
-<script src="/powiad.js?v=21" defer></script><script src="/ulub.js?v=5" defer></script>
+<script src="/powiad.js?v=22" defer></script><script src="/ulub.js?v=6" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -1959,7 +1987,7 @@ var PROVIDERS=["discord","google"];   // włączone w Supabase (Authentication �
 // (4.12/5.12) migawka strony głównej („home.snap”) – teraz w osobnym skrypcie tuż przed <footer>, zanim przeglądarka pobierze supabase.js
 if(window.__PSNON){var hv0=document.getElementById("homeview");if(hv0)hv0.style.display="none"}
 // widok „Nowości i aktualizacje” (#/nowosci): zapamiętana lista od razu na ekranie (rysuje ją potem renderNw, zostawiając tę listę do czasu przyjścia danych)
-(function(){try{if(location.hash!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
+(function(){try{if(gpH()!=="#/nowosci")return;var c=JSON.parse(localStorage.getItem("snap.nwv")||"null"),tok=false,v=document.getElementById("nwview");
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   if(c&&c.v===1&&v&&(!!c.u)===tok&&Date.now()-c.t<7*864e5)v.innerHTML='<div id="nwlist">'+c.h+'</div>'}catch(x){}})();
 var $=function(i){return document.getElementById(i)};
@@ -2108,7 +2136,7 @@ function pagerHtml(pages){
   return h+'<button class="btn" data-pg="'+(page+1)+'"'+(page>=pages?' disabled':'')+'>›</button>'}
 // filtry katalogu pamiętane w obrębie karty przeglądarki (po wejściu w grę i powrocie nic się nie resetuje)
 var FLT_OK=false,FLT_POS=null,FLT_POS_SAVED=null;
-var onCat=function(){var h=location.hash;return !h||h==="#"||h==="#/"};
+var onCat=function(){var h=gpH();return !h||h==="#"||h==="#/"};
 try{if(onCat()&&"scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
 // zapamiętujemy element z id na górze ekranu i jego przesunięcie, a nie same piksele: treść nad nim (głosowanie, wieści, logowanie)
 // doczytuje się po chwili i zmienia wysokość strony
@@ -2255,10 +2283,10 @@ function clearFlt(){$("q").value="";$("fp").value="";$("fg").value="";$("ft").va
 function catTop(){var o=$("stats");return o?Math.max(0,o.getBoundingClientRect().top+window.pageYOffset-12):0}
 function goCat(view,smooth){FLT_POS=null;clearFlt();setView(view);window.scrollTo({top:view==="all"?0:catTop(),behavior:smooth?"smooth":"auto"})}
 function slideCat(view,d0){FLT_POS=null;clearFlt();setView(view);if(view==="all"){window.scrollTo(0,0);return}var stop=false,q=function(){stop=true;["wheel","touchstart","keydown"].forEach(function(ev){window.removeEventListener(ev,q,true)})},go=function(last){if(stop)return;var t=catTop();if(Math.abs(window.pageYOffset-t)>4)window.scrollTo(last?{top:t}:{top:t,behavior:"smooth"})};setTimeout(function(){["wheel","touchstart","keydown"].forEach(function(ev){window.addEventListener(ev,q,true)})},50);setTimeout(function(){go()},d0);setTimeout(function(){go()},d0+950);setTimeout(function(){go(1)},d0+2050);setTimeout(q,d0+2650)}
-function goKatalog(){var h=location.hash;if(h!=="#katalog"&&h!=="#/lektor")return;var view=h==="#/lektor"?"lk":"all";history.replaceState(null,"",location.pathname+location.search);slideCat(view,350)}
+function goKatalog(){var h=gpH();if(h!=="#katalog"&&h!=="#/lektor")return;var view=h==="#/lektor"?"lk":"all";gpRep("#/");slideCat(view,350)}
 // dawne nazwy gatunków (z wcześniejszych edycji w panelu, nanoszonych także w przeglądarce) -> obecne
 var GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","Survival":"Akcja"};
-function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(location.hash==="#katalog"||location.hash==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
+function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(gpH()==="#katalog"||gpH()==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
 function say(t,err){$("fmsg").textContent=t;$("fmsg").className="msg"+(err?" err":"")}
 $("openForm").onclick=function(){$("fmsg").textContent="";openAddView()};
 var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_link2","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note","f_opis","f_img","f_steam"];
@@ -2413,7 +2441,7 @@ var SBO={auth:{lock:function(n,t,f){return f()}},global:{fetch:function(u,o){
   if(!ms||!window.AbortController||(o&&o.signal))return fetch(u,o);
   var c=new AbortController(),t=setTimeout(function(){c.abort(new TypeError("Failed to fetch"))},ms),k=function(){clearTimeout(t)},p=fetch(u,Object.assign({},o,{signal:c.signal}));p.then(k,k);return p}}};
 var sb=CM?supabase.createClient(SUPABASE_URL,SUPABASE_KEY,SBO):null;
-var session=null,REDIR=location.origin+location.pathname;
+var session=null,REDIR=location.origin+"/";
 var PNAME={github:"GitHub",discord:"Discord",google:"Google"};
 var PICON={
 discord:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#5865F2" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>',
@@ -2575,7 +2603,7 @@ function soon(t,m){openModal('<h2>'+t+'</h2><p>'+m+'</p><p class="msg">Ta sekcja
 // zwykły klik działa jak dotąd (bez przeładowania strony), a klik „do nowej karty” zostawiamy przeglądarce
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#navKat,#navNews,#navVote,#openForm");if(!t)return;if(e.ctrlKey||e.metaKey||e.shiftKey||e.button){e.stopPropagation();return}e.preventDefault()},true);
 $("navNews").onclick=function(){location.href="/aktualnosci/"};
-$("navKat").onclick=function(){if(typeof curViewName==="function"&&curViewName()){location.hash="#/";setTimeout(function(){slideCat("all",150)},80)}else goCat("all",1)};
+$("navKat").onclick=function(){if(typeof curViewName==="function"&&curViewName()){gpGo("#/");setTimeout(function(){slideCat("all",150)},80)}else goCat("all",1)};
 // (29.11) przycisk „Polski Lektor” zastąpiła Tawerna; widok gier z lektorem dalej działa pod adresem /#/lektor
 function busy(t,txt){if(txt){t._o=t.textContent;t.textContent=txt;t.disabled=true;t.classList.add("busy")}else{t.disabled=false;if(t._o!=null)t.textContent=t._o;t.classList.remove("busy")}}
 var TS_KEY="0x4AAAAAAFlm4-HEqU2giO-W",tsTok="",tsId=null;
@@ -3001,7 +3029,7 @@ function addFormHtml(){
    '</div><p class="msg" id="a_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="a_go">Dodaj do katalogu</button><button class="btn nob" type="button" id="a_close">Wróć do katalogu</button></p>')}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
   if(t.id==="uadd"){$("umenu").className="umenu";openAdd();return}
-  if(t.id==="a_close"){if(onAdd)location.hash="#/";else closeModal();return}
+  if(t.id==="a_close"){if(onAdd)gpGo("#/");else closeModal();return}
   if(t.id!=="a_go")return;
   var v=function(i){return $(i).value.trim()},m=$("a_msg"),bad=function(x){m.textContent=x;m.className="msg err"};
   var game=v("a_game"),link=v("a_link"),img=v("a_img");
@@ -3534,7 +3562,7 @@ var VBACK='<a class="vback" href="#/">← Wróć do katalogu</a>';
 // i zapisuje SteamID w tabeli steam_links. Lista gier: GetOwnedGames (wymaga publicznych „Szczegółów gier” w profilu Steam).
 var STHASH="#/steam",onSteam=false,steamBooted=false,DHASH="#/ostatnie-komentarze",OLD_DHASH="#/dyskusje",NWHASH="#/nowosci",onNw=false,FHASH="#/ulubione",onFav=false,KHASH="#/konto",onKonto=false,OHASH="#/oceny",onOc=false,RHASH="#/ranking",onRank=false;
 var STEAM={st:null,row:null,loading:false,msg:null,tab:"all",more:false,armed:false,q:"",list:[]};
-var STEAM_CB=(function(){try{var u=new URLSearchParams(location.search);if(u.get("steam")!=="cb")return null;var p={};u.forEach(function(v,k){if(k.indexOf("openid.")===0)p[k]=v});history.replaceState(null,"",location.pathname+STHASH);return{n:u.get("n")||"",p:p}}catch(e){return null}})();
+var STEAM_CB=(function(){try{var u=new URLSearchParams(location.search);if(u.get("steam")!=="cb")return null;var p={};u.forEach(function(v,k){if(k.indexOf("openid.")===0)p[k]=v});history.replaceState(null,"",gpTR?gpU(STHASH):location.pathname+STHASH);return{n:u.get("n")||"",p:p}}catch(e){return null}})();
 function stNorm(t){return String(t||"").toLowerCase().replace(/[™®©]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()}
 function stNorm2(t){return stNorm(t).replace(/ (game of the year|goty|definitive|complete|enhanced|deluxe|ultimate|gold|premium|standard)( edition)?$/,"").trim()}
 // (18.12, gracz AnonPL) spolszczenie tylko do wersji GOG (w nazwie albo wersji „GOG” bez „Steam”) – na Steamie nie zadziała, więc nie trafia do „Moich gier Steam”
@@ -3606,7 +3634,7 @@ function is401(r){return !!(r&&r.error&&((r.error.context&&r.error.context.statu
 async function steamBoot(){steamBooted=true;
   if(!STEAM_CB){steamLoad();return}
   var cb=STEAM_CB;STEAM_CB=null;var n0="";try{n0=sessionStorage.getItem("steam.n")||"";sessionStorage.removeItem("steam.n")}catch(e){}
-  if(location.hash!==STHASH)goView(STHASH);
+  if(gpH()!==STHASH)goView(STHASH);
   if(cb.p["openid.mode"]==="cancel"){STEAM.msg={t:"Anulowano łączenie z kontem Steam."};steamLoad();return}
   if(!me()){STEAM.msg={t:"Zaloguj się na stronie (lewy górny róg), a potem jeszcze raz kliknij „Połącz Steam”.",err:1};steamLoad();return}
   if(!cb.n||cb.n!==n0){STEAM.msg={t:"Łączenie z kontem Steam wygasło albo zostało przerwane. Spróbuj jeszcze raz.",err:1};steamLoad();return}
@@ -3862,7 +3890,7 @@ function ovPara(x){return [x.gra+"|"+x.sp,+x.ocena]}
 function ovAuth(){var id=me()?me().id:"";if(id&&id===OV.uid)return;if(!id){OV.uid="";OV.moje={};OV.kol=null}ovMemC();ovCzeka();renderOc();ovMoje()}
 // ocena wybrana przed zalogowaniem czeka 15 min (logowanie przez Google / Discorda przeładowuje stronę)
 function ovCzeka(){if(!me())return;try{var c=JSON.parse(sessionStorage.getItem("ov.cz")||"null");sessionStorage.removeItem("ov.cz");if(c&&Date.now()-c.d<9e5&&c.k){OV.k=c.k;OV.o=c.o||0;OV.t=[]}}catch(e){}}
-function ovPoLog(){try{var c=JSON.parse(sessionStorage.getItem("ov.cz")||"null");if(me()&&c&&Date.now()-c.d<9e5&&!curViewName()&&!location.hash)goView(OHASH)}catch(e){}}
+function ovPoLog(){try{var c=JSON.parse(sessionStorage.getItem("ov.cz")||"null");if(me()&&c&&Date.now()-c.d<9e5&&!curViewName()&&!gpH())goView(OHASH)}catch(e){}}
 async function ovLoad(){if(!CM)return;
   if(!OV.rows)try{var c=JSON.parse(localStorage.getItem("ocv.c")||"null");if(Array.isArray(c)&&c.length){OV.rows=c;OV.done=c.length<OV_ILE}}catch(e){}
   if(OV.st===undefined)OV.st=hC("ocp")||undefined;renderOc();
@@ -3917,7 +3945,7 @@ function favUnr(g){var f=FAV.m[keyOf(g)];if(!f)return false;var b=f.s&&f.s>f.c?f
 // zanim wczyta się katalog gier (spolszczenia.json, ok. 1 MB). Osobno dla konta, czyszczony po wylogowaniu.
 function snapGet(n){var u=me();if(!u&&!authWait())return "";try{var c=JSON.parse(localStorage.getItem("snap."+n)||"null");return c&&(u?c.uid===u.id:true)?c.h:""}catch(e){return ""}} // (4.12) zaraz po odświeżeniu strony (sesja wraca po chwili) też pokazujemy zapamiętany widok – jest kasowany przy wylogowaniu
 // zapis migawki strony głównej (3,5 s po wejściu i przy wychodzeniu ze strony); tabela katalogu tylko w widoku domyślnym (bez szukania i filtrów)
-function homeSnapSave(){try{var naGl=!curViewName()&&(!location.hash||location.hash==="#/");try{sessionStorage.setItem("home.sy",naGl?String(Math.round(window.scrollY||0)):"0")}catch(e0){}if(!items.length||!naGl)return;var u=me();if(!u&&authWait())return;
+function homeSnapSave(){try{var naGl=!curViewName()&&(!gpH()||gpH()==="#/");try{sessionStorage.setItem("home.sy",naGl?String(Math.round(window.scrollY||0)):"0")}catch(e0){}if(!items.length||!naGl)return;var u=me();if(!u&&authWait())return;
   var def=["q","fp","ft","fg","fs","fz"].every(function(i){var e=$(i);return !e||!e.value}),o={};
   HSNAP.forEach(function(id){if((id==="tb"||id==="cards"||id==="pager")&&!def)return;var e=$(id);if(e)o[id]={h:e.innerHTML,d:e.style.display,r:typeof e.__h==="string"&&!e.querySelector("[data-bl]")?e.__h:null}}); /* (23.12) data-bl = okładka, która się nie wczytała (litera): bez „r” tabela rysuje się od nowa i okładka wraca – wcześniej litera zostawała na stałe */ // r = treść, z której powstała tabela (setHtml) – identyczna nie jest rysowana ponownie
   localStorage.setItem("home.snap",JSON.stringify({v:W2?3:2,b:1,u:u?u.id:"",t:Date.now(),s:o,fr:$("featrow")?$("featrow").className:"",hn:$("heron")?$("heron").textContent:"",ho:$("home")?$("home").style.display:"",cn:def&&$("count")?$("count").textContent:"",sel:def?{fp:$("fp").innerHTML,fs:$("fs").innerHTML,fg:$("fg").innerHTML,ft:$("ft").innerHTML}:null}))}catch(e){}}
@@ -4499,15 +4527,15 @@ function pfCache(v){var u=me();try{if(v===undefined){var c=JSON.parse(localStora
   if(v&&u)localStorage.setItem("prof.d",JSON.stringify({uid:u.id,nick:v.data.profilnick?String(v.data.profilnick).toLowerCase():"",data:v.data,hist:v.hist,pow:v.pow,seen:v.seen}));else localStorage.removeItem("prof.d")}catch(e){}return null}
 var PSNT=null;
 // (9.12) po zmianie ulubionych zapamiętany wygląd innych widoków jest nieaktualny – usuwamy go (widok, który jest na ekranie, zapisze się sam od nowa)
-function vsUsun(hs){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(!c)return;var z=false;hs.forEach(function(h){if(c[h]&&location.hash!==h){delete c[h];z=true}});if(z)localStorage.setItem("view.snap",JSON.stringify(c))}catch(e){}}
+function vsUsun(hs){try{var c=JSON.parse(localStorage.getItem("view.snap")||"null");if(!c)return;var z=false;hs.forEach(function(h){if(c[h]&&gpH()!==h){delete c[h];z=true}});if(z)localStorage.setItem("view.snap",JSON.stringify(c))}catch(e){}}
 // (5.12) zapis „view.snap” – gdy widok Ulubione / Gry ze Steam / Ranking jest gotowy (sesja, pełny katalog), po chwili spokoju; max 3 widoki
 var VSN_T=null,VSN_M={"#/ulubione":"favview","#/steam":"steamview","#/ranking":"rankview","#/oceny":"ocview","#/glosowanie":"voteview","#/konto":"kontoview"};
 function viewSnapPlan(){clearTimeout(VSN_T);VSN_T=setTimeout(viewSnapSave,600)}
-function viewSnapSave(){try{var hs=location.hash,id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(hs==="#/steam"&&(!STEAM.seenOk||(STEAM.fresh&&STEAM.fresh.length)))return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
+function viewSnapSave(){try{var hs=gpH(),id=VSN_M[hs],v=id&&$(id);if(!v||v.style.display==="none"||!authReady||!items.length||!KAT_PEL)return;if(hs==="#/steam"&&(!STEAM.seenOk||(STEAM.fresh&&STEAM.fresh.length)))return;if(/Wczytywanie|Wczytuję|class="spn"/.test(v.innerHTML))return;
   var c=JSON.parse(localStorage.getItem("view.snap")||"null")||{},sd=$("pfsideg"),vh=hs==="#/oceny"?ovSnap():v.innerHTML;if(!vh)return;c[hs]={h:vh,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var s=JSON.stringify(c);if(s.length<1500000)localStorage.setItem("view.snap",s)}catch(e){}}
 (function(){try{var mo=new MutationObserver(viewSnapPlan);["favview","steamview","rankview","ocview","voteview","kontoview"].forEach(function(id){var e=$(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})})}catch(e){}})();
-function profSnapSave(){try{var v=$("profview"),hs=location.hash;if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0||!items.length||window.__PSNON)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
+function profSnapSave(){try{var v=$("profview"),hs=gpH();if(!onProf||!PRF.data||PRF.data===null||!v||hs.indexOf("#/profil")!==0||!items.length||window.__PSNON)return;if(PRF.sub==="wiadomosci"){v.__h=v.innerHTML;var pk0=v.querySelector(".rkpick");if(pk0)return}if(typeof v.__h!=="string")return;
   var h=v.__h.replace(/class="pfbar an" style="--pd:-?\d+ms"/,'class="pfbar an" style="--pd:0ms"').replace(/class="pfbar"/,'class="pfbar an" style="--pd:0ms"');
   var c=JSON.parse(localStorage.getItem("prof.snap")||"null")||{};var sd=$("pfsideg");c[hs]={h:h,k:PFBAR.k,u:authTok()?1:0,t:Date.now(),sd:sd&&sd.style.display!=="none"?sd.outerHTML:""};
   var ks=Object.keys(c).sort(function(a,b){return c[b].t-c[a].t});ks.slice(6).forEach(function(k){delete c[k]});localStorage.setItem("prof.snap",JSON.stringify(c))}catch(e){}}
@@ -4532,7 +4560,7 @@ async function showProf(key,sub){if(!onProf)PFBAR={};enterView("prof","Profil �
     if(D&&!D.wlasny&&key)pfoSet(key,D);
     if(D&&D.wlasny&&!PRF.sub)pfAktLoad();
     // ładny adres: #/profil/<nick> zamiast długiego kodu (bez nowego wpisu w historii)
-    if(D&&(PRF.key||PRF.sub)){var want=pfUrl(D,PRF.sub)+(PRF.sub==="wiadomosci"&&WM.z?"/"+WM.z:"");if(location.hash!==want)try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}}
+    if(D&&(PRF.key||PRF.sub)){var want=pfUrl(D,PRF.sub)+(PRF.sub==="wiadomosci"&&WM.z?"/"+WM.z:"");if(gpH()!==want)try{gpRep(want)}catch(e){}}
     if(D)document.title=(D.nick||"Profil")+(PRF.sub==="wpisy"?" – wpisy":PRF.sub==="znajomi"?" – znajomi":" – profil")+" – GryPoPolsku.pl";
     if(D&&(PRF.sub==="wpisy"||!PRF.sub))pfKomLoad(D.id);
     if(D&&PRF.sub==="wiadomosci"&&D.wlasny){wmLoad(true);wmZnLoad()}
@@ -5082,7 +5110,7 @@ function pulPam(zap){try{var u=me(),z=PUL.zakres;if(zap){if(u&&PUL.baza)localSto
 function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},10000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
 // Pulpit odświeża się sam: „teraz” co 10 s, konta i rozmowy co minutę, odwiedziny co 2 min, i od razu po powrocie do karty; liczba gier – gdy automat zmieni katalog
 function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();if(Date.now()-(PUL.sOst||0)>=115000)pulStat();pulRuch();
-  fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).then(function(k){var t=k&&k.t;if(!t)return;if(PUL.katT&&PUL.katT!==t)loadCatalog();PUL.katT=t}).catch(function(){})}
+  fetch("/katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).then(function(k){var t=k&&k.t;if(!t)return;if(PUL.katT&&PUL.katT!==t)loadCatalog();PUL.katT=t}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&onPul&&Date.now()-(PUL.ost||0)>20000)pulOdswiez()});
 function pulLaduj(){if(!CM||!me()||!isAdmin())return;PUL.zal=1;try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();pulTeraz();pulBaza();pulStat();pulDevLaduj()}
 // „Teraz na stronie” na żywo: osoby z ostatnich 5 min z Umami, bez przeglądarki admina (umami.disabled)
@@ -5161,7 +5189,7 @@ function pulZr(L){var m={};(L||[]).forEach(function(x){var n=String(x[0]||"").to
 function pulKraj(id){var n="nieznany",f=/^[A-Z]{2}$/.test(id||"")?String.fromCodePoint.apply(null,id.split("").map(function(c){return 127397+c.charCodeAt(0)})):"";
   try{if(f)n=new Intl.DisplayNames(["pl"],{type:"region"}).of(id)||id}catch(e){n=id}return n}
 function pulStrona(p){var m;if(p==="/")return "Strona główna";if((m=/^\/gra\/([^/?#]+)/.exec(p))){var g=pulGra(m[1]);return g?g.game:m[1]}if((m=/^\/platforma\/([^/]+)/.exec(p)))return "Gry na "+m[1].toUpperCase();
-  var T={"/gra":"Katalog gier A–Z","/tawerna":"Tawerna","/aktualnosci":"Aktualności","/okazje":"Okazje","/polityka-prywatnosci.html":"Polityka prywatności"};if(T[p])return T[p];
+  var T={"/gra":"Katalog gier A–Z","/tawerna":"Tawerna","/aktualnosci":"Aktualności","/okazje":"Okazje","/polityka-prywatnosci.html":"Polityka prywatności","/glosowanie":"Głosowanie","/oceny":"Oceny","/ranking":"Ranking","/nowosci":"Nowości","/dodaj":"Dodaj spolszczenie","/ulubione":"Moje ulubione","/steam":"Gry ze Steam","/konto":"Ustawienia konta","/profil":"Profile graczy","/panel":"Panel twórcy","/stan-konta":"Stan konta"};if(T[p])return T[p];
   if((m=/^\/(aktualnosci|tawerna)\/(.+)$/.exec(p))){var s=m[2].replace(/^d\//,"dział ").replace(/^gra\//,"").replace(/^\d+-/,"").replace(/-/g," ");return (m[1]==="tawerna"?"Tawerna: ":"News: ")+s}return p}
 // ---- wyszukiwarka statystyk: gra albo autor (stan w PUL.sz, wynik zostaje przy odświeżaniu) ----
 PUL.sz={q:"",w:null};
@@ -5406,11 +5434,11 @@ function umodtHash(){return isAdmin()?PUHASH:isMod()?SHASH:STATHASH}
 function dstPam(zap){try{var u=me()||jaId();if(!u)return;if(zap){localStorage.setItem("dst.c",JSON.stringify({u:u.id,d:DST.d}));return}
   var c=JSON.parse(localStorage.getItem("dst.c")||"null");if(c&&c.u===u.id&&c.d&&!Object.keys(DST.d).length)DST.d=c.d}catch(e){}}
 // (30.12) „Edytuj stronę”: #/panel/strona[/<klucz>] – formularz w osobnym pliku /strona-tworcy.js, wczytywanym dopiero przy wejściu
-var STWV="1";
+var STWV="2";
 function stwJs(){if(window.GPSTW||$("stwjs"))return;var s=document.createElement("script");s.id="stwjs";s.src="/strona-tworcy.js?v="+STWV;s.onerror=function(){s.remove();if(onDst)$("dstview").innerHTML='<p class="msg err">Nie udało się wczytać formularza. Odśwież stronę.</p>'};document.head.appendChild(s)}
-function onStw(){return onDst&&location.hash.indexOf(STATHASH+"/strona")===0}
+function onStw(){return onDst&&gpH().indexOf(STATHASH+"/strona")===0}
 function stwMaStrone(D){if((D.gry||[]).length>1)return true;try{var c=JSON.parse(localStorage.getItem("stw.c")||"null");return !!(c&&c.k&&c.k[slug(D.grupa)]&&c.k[slug(D.grupa)].z)}catch(e){return false}}   // strona /tworca/ powstaje od 2 gier albo po zapisaniu jej w Panelu
-function showDst(){enterView("dst",location.hash.indexOf(STATHASH+"/strona")===0?"Edytuj stronę twórcy – GryPoPolsku.pl":"Panel twórcy – GryPoPolsku.pl");dstPam();renderDst();if(!onStw())dstLaduj()}
+function showDst(){enterView("dst",gpH().indexOf(STATHASH+"/strona")===0?"Edytuj stronę twórcy – GryPoPolsku.pl":"Panel twórcy – GryPoPolsku.pl");dstPam();renderDst();if(!onStw())dstLaduj()}
 function dstKl(){return (DST.gr||"")+"|"+DST.okres}
 async function dstLaduj(){var z=dstKl(),ok=DST.okres,gr=DST.gr||"";if(!CM||!me()||DST.ld[z])return;if(roleLoaded&&!dstMa())return;DST.ld[z]=1;
   try{try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();   // przeglądarka twórcy nie nabija sobie wejść
@@ -5559,12 +5587,12 @@ document.addEventListener("change",async function(e){if(!e.target||e.target.id!=
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="dstq"){DST.q=e.target.value;renderDst()}});
 function curViewName(){return onVote?"vote":onAdd?"add":onSubs?"subs":onMods?"mods":onNews?"news":onSteam?"steam":onNw?"nw":onFav?"fav":onKonto?"konto":onOc?"oc":onProf?"prof":onRank?"rank":onPul?"pul":onNz?"nz":onDst?"dst":onLn?"ln":onMd?"md":onSk?"sk":""}
 var PEND=null;
-function route(){var h=location.hash,hq=h.indexOf("?");
-  var dk=/^#\/polacz\/([0-9a-f]{32})$/.exec(h);if(dk){dcKod(dk[1]);history.replaceState(null,"",KHASH);h=KHASH}   // (29.12) link z komendy /polacz na Discordzie: kod znika z adresu, pytanie „Połączyć?” w Ustawieniach konta
+function route(){var h=gpH(),hq=h.indexOf("?");
+  var dk=/^#\/polacz\/([0-9a-f]{32})$/.exec(h);if(dk){dcKod(dk[1]);gpRep(KHASH);h=KHASH}   // (29.12) link z komendy /polacz na Discordzie: kod znika z adresu, pytanie „Połączyć?” w Ustawieniach konta
   // stary adres „#/dyskusje” (linki z Discorda itp.) → nowy „#/ostatnie-komentarze”, bez nowego wpisu w historii
   // (2.12) komentarze połączone z Tawerną: „#/ostatnie-komentarze” i stary „#/dyskusje” prowadzą do Tawerny
-  if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h===OLD_STATHASH){history.replaceState(null,"",STATHASH);h=STATHASH}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH||h===AHASH+"/dev"){FDEV=h!==AHASH;showAdd()}else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===LNHASH)showLn();else if(h===MDHASH||h.indexOf(MDHASH+"/")===0)showMd(h);else if(h===SKHASH)showSk();else if(h===NZHASH)showNz();else if(h===STATHASH||h.indexOf(STATHASH+"/strona")===0)showDst();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
-function goView(h){if(!curViewName())homeScroll=window.scrollY||0;if(location.hash===h)route();else location.hash=h}
+  if(h===OLD_DHASH||h===DHASH){location.replace("/tawerna/");return}if(h===OLD_STATHASH){gpRep(STATHASH);h=STATHASH}if(h.indexOf(VHASH+"?")===0){var mm=h.slice(hq+1).match(/(?:^|&)g=([^&]+)/);if(mm){try{PEND=decodeURIComponent(mm[1])}catch(e){}}h=VHASH}if(h===VHASH)showVote();else if(h===AHASH||h===AHASH+"/dev"){FDEV=h!==AHASH;showAdd()}else if(h===SHASH)showSubs();else if(h===MHASH)showMods();else if(h===NHASH)showNews();else if(h===STHASH)showSteam();else if(h===NWHASH)showNw();else if(h===FHASH)showFav();else if(h===KHASH)showKonto();else if(h===OHASH)showOc();else if(h===RHASH)showRank();else if(h===PUHASH)showPul();else if(h===LNHASH)showLn();else if(h===MDHASH||h.indexOf(MDHASH+"/")===0)showMd(h);else if(h===SKHASH)showSk();else if(h===NZHASH)showNz();else if(h===STATHASH||h.indexOf(STATHASH+"/strona")===0)showDst();else if(h===PHASH||h.indexOf(PHASH+"/")===0){var pk="",ps="";try{var pp=h.slice(PHASH.length+1).split("/");pk=decodeURIComponent(pp[0]||"");ps=pp[1]==="komentarze"?"wpisy":pp[1]==="wpisy"||pp[1]==="wiadomosci"||pp[1]==="powiadomienia"||pp[1]==="znajomi"?pp[1]:"";WM.z=ps==="wiadomosci"&&/^[0-9a-f-]{36}$/i.test(pp[2]||"")?pp[2]:null}catch(e){}showProf(pk,ps)}else showHome()}
+function goView(h){if(!curViewName())homeScroll=window.scrollY||0;if(gpH()===h)route();else gpGo(h)}
 function openVote(){if(!CM)return soon("Głosowanie","Głosowanie jest chwilowo niedostępne.");goView(VHASH)}
 function openAddView(){goView(AHASH)}
 function openSubsView(){goView(SHASH)}
@@ -5584,7 +5612,7 @@ function modBar(){var b=$("modbar");if(!b)return;var mj=modJa(),on=mj.mod&&(onAd
 var MDHASH="#/moderacja",SKHASH="#/stan-konta",onMd=false,onSk=false;
 // (30.12) MODERACJA (#/moderacja): skargi, kary, odwołania – osobny plik /moderacja.js, wczytywany tylko ADMINOWI i moderatorom; STAN KONTA gracza (#/stan-konta): /stan-konta.js.
 // Kary i uprawnienia pilnuje baza (repo bota: moderatorzy/kary.sql). Po zmianie w moderacja.js albo stan-konta.js podnieść numer ?v= (MDV tutaj, SKV w powiad.js).
-var MDV="2";
+var MDV="3";
 function mdJs(){if(window.GPMOD||$("mdjs"))return;var s=document.createElement("script");s.id="mdjs";s.src="/moderacja.js?v="+MDV;s.onerror=function(){s.remove();if(onMd)$("mdview").innerHTML='<p class="msg err">Nie udało się wczytać panelu. Odśwież stronę.</p>'};document.head.appendChild(s)}
 function showMd(h){enterView("md","Moderacja – GryPoPolsku.pl");if(window.GPMOD)GPMOD.pokaz(h);else mdJs()}
 function showSk(){enterView("sk","Stan konta – GryPoPolsku.pl");if(window.GPSTAN)GPSTAN.ekran()}
@@ -5792,7 +5820,7 @@ async function loadVote(proba){
     vState={rows:(rr.data||[]).map(function(x){return{k:x.game_key,v:+x.votes}}),mine:pewne?(u?m.data||null:null):vState.mine};
     if(pewne){vCzyj=u;glZap()}
     else if(u){if(vCzyj!==u){vCzyj=null;vState.mine=null}proba=proba||0;if(proba<3)setTimeout(function(){if(onVote&&nr===vNr)loadVote(proba+1)},1000*(proba+1));else vBlad=true}
-    var q0=$("vq")?$("vq").value:"";vLoaded=true;if(vStan()!==vRys)renderVote(q0);if(PEND){var pk=PEND;PEND=null;try{history.replaceState(null,"",VHASH)}catch(e){}autoVote(pk)}
+    var q0=$("vq")?$("vq").value:"";vLoaded=true;if(vStan()!==vRys)renderVote(q0);if(PEND){var pk=PEND;PEND=null;try{gpRep(VHASH)}catch(e){}autoVote(pk)}
   }catch(e){if(onVote&&nr===vNr)$("voteview").innerHTML=VBACK+'<h2>Głosowanie</h2><p class="msg err">Głosowanie nie jest jeszcze skonfigurowane albo wystąpił błąd.</p>'}
 }
 function renderVote(q0){
@@ -5837,7 +5865,7 @@ function renderVote(q0){
 $("navVote").onclick=function(){if(onVote){window.scrollTo(0,0);return}openVote()};
 $("navOc").onclick=function(e){if(onOc&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)window.scrollTo(0,0)};
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="leadgo")openVote();
-  var lg=e.target&&e.target.closest&&e.target.closest("a.logo");if(lg&&curViewName()&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();location.hash="#/"}});
+  var lg=e.target&&e.target.closest&&e.target.closest("a.logo");if(lg&&curViewName()&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();gpGo("#/")}});
 window.addEventListener("hashchange",route);
 async function castVote(key){
   var prev={rows:vState.rows.map(function(r){return{k:r.k,v:r.v}}),mine:vState.mine},czyj0=vCzyj,uV=me()?me().id:"",q=$("vq")?$("vq").value:"";
@@ -5870,7 +5898,8 @@ document.addEventListener("click",async function(ev){
 async function loadLeader(){try{var r=await sb.rpc("vote_counts",{w:0});var nl=(!r.error&&r.data)?r.data.slice(0,3).map(function(x){return{k:x.game_key,v:+x.votes}}):leadRows;if(!r.error)weekC({lead:nl});var zm=JSON.stringify(nl)!==JSON.stringify(leadRows)||!leadReady;leadRows=nl;leadReady=true;if(zm)renderLeader()}catch(e){leadReady=true;renderLeader()}}
 if(CM){loadLeader();setTimeout(function(){leadReady=true;markWeek();renderLeader()},3000);sb.rpc("vote_counts",{w:-1}).then(function(r){if(!r.error&&r.data&&r.data.length){var nk=r.data[0].game_key;weekC({win:nk});if(nk!==winnerKey){winnerKey=nk;if(weekReady&&items.length)renderHome()}}markWeek()}).catch(function(){markWeek()})}
 // ====== KONIEC KOMENTARZY ======
-if(location.hash.indexOf(VHASH)===0||location.hash.indexOf("#/polacz/")===0||(location.hash===AHASH||location.hash===AHASH+"/dev")||location.hash===SHASH||location.hash===MHASH||location.hash===NHASH||location.hash===STHASH||location.hash===DHASH||location.hash===OLD_DHASH||location.hash===NWHASH||location.hash===FHASH||location.hash===KHASH||location.hash===OHASH||location.hash===RHASH||location.hash===PUHASH||location.hash===LNHASH||location.hash.indexOf(MDHASH)===0||location.hash===SKHASH||location.hash===NZHASH||location.hash.indexOf(STATHASH)===0||location.hash===OLD_STATHASH||location.hash.indexOf("#/profil")===0){RT0=true;try{route()}finally{RT0=false}}
+if(gpH().indexOf(VHASH)===0||gpH().indexOf("#/polacz/")===0||(gpH()===AHASH||gpH()===AHASH+"/dev")||gpH()===SHASH||gpH()===MHASH||gpH()===NHASH||gpH()===STHASH||gpH()===DHASH||gpH()===OLD_DHASH||gpH()===NWHASH||gpH()===FHASH||gpH()===KHASH||gpH()===OHASH||gpH()===RHASH||gpH()===PUHASH||gpH()===LNHASH||gpH().indexOf(MDHASH)===0||gpH()===SKHASH||gpH()===NZHASH||gpH().indexOf(STATHASH)===0||gpH()===OLD_STATHASH||gpH().indexOf("#/profil")===0){RT0=true;try{route()}finally{RT0=false}}
+else document.documentElement.classList.remove("prevw");   // (30.12) #/lektor albo nieznany widok = strona główna (wcześniej zostawała ukryta)
 
 var baseItems=[];
 var JSON_T=Infinity; // do kiedy automat przerobił zmiany z bazy (katalog-czas.json, zapisuje go sync.mjs); brak pliku = stare zachowanie
@@ -5966,13 +5995,13 @@ function katUse(d,kt){
   if(CM)Promise.resolve(kt).then(function(v){ktv=+v||0;return ktv?sb.rpc("approved_changes_od",{p_od:new Date(ktv-7200000).toISOString()}):sb.rpc("approved_changes")}).then(function(r){return r.error&&ktv?sb.rpc("approved_changes"):r}).then(function(r){if(my!==KAT_SEQ)return; /* w międzyczasie przyszła nowsza wersja katalogu – ona sama dociągnie zmiany */JSON_T=ktv||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);if(my===KAT_SEQ)katPel()})}
 var KAT_SEQ=0;
 // czas wersji katalogu z katalog-czas.json (pobierany od razu w <head>, jak spolszczenia.json); 0 = brak pliku / błąd
-function katCzas(){var p=window.__KCZ;window.__KCZ=null;return (p||fetch("katalog-czas.json",{cache:"no-cache"})).then(function(x){return x.ok?x.json():null}).then(function(k){return (k&&Date.parse(k.t))||0}).catch(function(){return 0})}
+function katCzas(){var p=window.__KCZ;window.__KCZ=null;return (p||fetch("/katalog-czas.json",{cache:"no-cache"})).then(function(x){return x.ok?x.json():null}).then(function(k){return (k&&Date.parse(k.t))||0}).catch(function(){return 0})}
 // (5.12) katalog razem z zatwierdzonymi zmianami (nowe wersje) – dopiero wtedy liczymy „nowe” przy grach ze Steama.
 // Wcześniej licznik liczył na starszych wersjach: mignęło np. „2”, które znikało po doczytaniu zmian.
 var KAT_PEL=false;function katPel(){KAT_PEL=true;if(typeof steamUI==="function"){steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}if(typeof favUI==="function"&&me())favUI()}
 function loadCatalog(){
   var pre=window.__SPJ,shown=null;window.__SPJ=null;
-  var net=(pre||fetch("spolszczenia.json",{cache:"no-cache"})).then(function(r){if(!r.ok)throw 0;return r.text()});
+  var net=(pre||fetch("/spolszczenia.json",{cache:"no-cache"})).then(function(r){if(!r.ok)throw 0;return r.text()});
   var ktNet=katCzas(); // czas świeżej wersji; zapamiętana wersja ma swój czas w nagłówku x-kt (9.12)
   var cached=Promise.resolve(null);try{if(window.caches)cached=caches.open(KAT_CACHE).then(function(c){return c.match(KAT_URL)}).then(function(r){return r?r.text().then(function(t){return {t:t,kt:+(r.headers.get("x-kt")||0)||0}}):null}).catch(function(){return null})}catch(e){}
   cached.then(function(c){var t=c&&c.t;if(t&&shown===null){try{var d=JSON.parse(t);if(Array.isArray(d)&&d.length){shown=t;katUse(d,c.kt)}}catch(e){}}});
@@ -5988,7 +6017,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=18" defer></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
+<script src="/licznik.js?v=19" defer></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl" data-before-send="gpUm"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

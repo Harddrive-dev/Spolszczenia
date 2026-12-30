@@ -5,7 +5,7 @@ name: Test skoków i telefonu
 on:
   push:
     branches: [main]
-    paths: ["index.html", "*.js", "*.css", "tawerna/*.js", "tawerna/*.css", "aktualnosci/*.js", "aktualnosci/*.css", ".github/testy/**", ".github/workflows/test-skokow.yml"]
+    paths: ["index.html", "*.js", "*.css", "tawerna/*.js", "tawerna/*.css", "aktualnosci/*.js", "aktualnosci/*.css", "404.html", "scripts/cf-buduj.mjs", ".github/testy/**", ".github/workflows/test-skokow.yml"]
   workflow_dispatch:
 concurrency: { group: test-skokow, cancel-in-progress: true }
 permissions: { contents: read }
@@ -26,6 +26,26 @@ jobs:
           python3 -m http.server 8770 >/dev/null 2>&1 &
           sleep 2
           python3 .github/testy/skoki.py --port 8770 --szer 1400,390
+  adresy:
+    # (30.12) Test adresów: strona złożona jak dla Cloudflare z prawdziwymi adresami widoków (/oceny/ zamiast /#/oceny); .github/testy/adresy.py
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Playwright
+        run: |
+          pip install -q playwright
+          [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium
+      - name: Test adresów
+        run: |
+          node scripts/cf-buduj.mjs --trasy
+          npx --yes wrangler@4.177.0 pages dev _site --port 8799 --ip 127.0.0.1 >/tmp/wr.log 2>&1 &
+          for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8799/ && break; sleep 1; done
+          python3 .github/testy/adresy.py --port 8799
   telefon:
     # (19.12) Test telefonu: strony na 360 i 412 px – nic nie wychodzi za ekran ani poza ramkę, napisy nie nachodzą na siebie (.github/testy/telefon.py)
     runs-on: ubuntu-latest

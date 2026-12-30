@@ -34,6 +34,9 @@ else{
 // (10.12) działy Tawerny (jak subreddity): wpis w dziale ma gra = „d:<adres>”, dział ma stronę /tawerna/d/<adres>/
 dzialy=dzialy.filter(d=>d&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug||""));
 const DZ={};for(const d of dzialy)DZ["d:"+d.slug]={n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",slug:d.slug};
+// (30.12) dział „Poradniki” = wszystkie wpisy rodzaju „Poradnik”, także te przy grach (nie ma go w tabeli działów; to samo co PRK w tawerna.js)
+const PRK="d:poradniki";DZ[PRK]={n:"Poradniki",ik:"📖",opis:"Instalacja spolszczeń, ustawienia i obejścia problemów krok po kroku. Trafia tu każdy wpis rodzaju „Poradnik”, także ten napisany przy grze.",slug:"poradniki"};
+const wDziale=(w,k)=>k===PRK?w.rodzaj==="poradnik":w.gra===k;
 const gaNazwa=k=>/^news:/.test(k)?"📰 Aktualności":DZ[k]?DZ[k].ik+" "+DZ[k].n:/^d:/.test(k)?"Tawerna":GRY[k]?GRY[k].n:k;
 wpisy=wpisy.filter(w=>w&&Number.isInteger(+w.id)&&w.tytul);
 const odpW={};for(const o of odp)(odpW[o.wpis_id]=odpW[o.wpis_id]||[]).push(o);
@@ -165,7 +168,7 @@ function listaStrona({dir,url,h1,opis,title,desc,wd,robots}){
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,"index.html"),page({title,desc,url,main:kolumny(main),image:SITE+"/icon-192.png",
     ld:{"@context":"https://schema.org","@type":"CollectionPage",name:title,url,inLanguage:"pl"},robots:robots||(wd.length?null:"noindex,follow")}))}
-const wpisyO=k=>wpisy.filter(w=>w.gra===k).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,40);
+const wpisyO=k=>wpisy.filter(w=>wDziale(w,k)).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,40);
 const sprzataj=(d,zostaw)=>{if(fs.existsSync(d))for(const e of fs.readdirSync(d,{withFileTypes:true}))if(e.isDirectory()&&!zostaw.has(e.name))fs.rmSync(path.join(d,e.name),{recursive:true,force:true})};
 const DZDIR=path.join(OUT,"d"),GRDIR=path.join(OUT,"gra"),ARDIR=path.join(OUT,"artykul");
 const OKZ={okazje:"",["darmowe-gry"]:"#za-darmo"};   // (16.12) te działy mają osobną stronę /okazje/
@@ -234,7 +237,7 @@ sm=sm.replace(/<url>\s*<loc>[^<]*\/(tawerna|okazje)\/[^<]*<\/loc>[\s\S]*?<\/url>
 const lm=iso=>String(iso||new Date().toISOString()).slice(0,10);
 sm=sm.replace("</urlset>",'<url><loc>'+SITE+'/tawerna/</loc><lastmod>'+lm(wpisy.map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>\n'+
   '<url><loc>'+SITE+'/okazje/</loc><lastmod>'+lm()+'</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>\n'+
-  Object.keys(DZ).filter(k=>!(DZ[k].slug in OKZ)&&wpisy.some(w=>w.gra===k)).concat(GRYZ).map(k=>'<url><loc>'+SITE+'/tawerna/'+(DZ[k]?'d/'+DZ[k].slug:'gra/'+k)+'/</loc><lastmod>'+lm(wpisy.filter(w=>w.gra===k).map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n').join("")+
+  Object.keys(DZ).filter(k=>!(DZ[k].slug in OKZ)&&wpisy.some(w=>wDziale(w,k))).concat(GRYZ).map(k=>'<url><loc>'+SITE+'/tawerna/'+(DZ[k]?'d/'+DZ[k].slug:'gra/'+k)+'/</loc><lastmod>'+lm(wpisy.filter(w=>wDziale(w,k)).map(w=>w.ostatnia_akt||w.created_at).sort().pop())+'</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n').join("")+
   wpisy.filter(w=>(w.tresc||"").length>=20||(odpW[w.id]||[]).length).map(w=>'<url><loc>'+SITE+'/tawerna/'+wSlug(w)+'/</loc><lastmod>'+lm(w.ostatnia_akt||w.edited_at||w.created_at)+'</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n').join("")+"</urlset>");
 fs.writeFileSync(SITEMAP,sm);
 console.log("Tawerna: "+wpisy.length+" wpisów, "+odp.length+" odpowiedzi");

@@ -32711,5 +32711,35 @@
       "kto": "Na100procent",
       "dzien": "2026-12-29"
     }
+  },
+  {
+    "game": "Need for Speed: Hot Pursuit 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.03",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDb7taTCOT_SoA8DDrr7Xe1AcJSmEXMjtW1egTvFUiXH_g?e=hd0Dfk",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/need-for-speed-hot-pursuit-2-6b92f11b.webp",
+    "opis": "Masz 3 minuty i 15 sekund, żeby dowieźć Lamborghini Murciélago do mety na trasie Autumn Crossing i zdobyć złoto. W innym wyzwaniu przesiadasz się do radiowozu na trasie Wine Country. Tym razem złoty medal dostaniesz za wystawienie ośmiu mandatów w pięć minut.",
+    "upd": "2026-12-30"
+  },
+  {
+    "game": "Prince of Persia 3D",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA7lEkcPB_iTp9JZ3oYEHVUAUe4dDE3_wtyMkhvvvotMR0?e=jTJ5PQ",
+    "genre": "Platformówka",
+    "dodano": "2026-12-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-3d-3d0c7671.webp",
+    "opis": "Na długo przed premierą Piasków Czasu książę Persji po raz pierwszy wkroczył do trójwymiarowego świata. W wydanym w 1999 roku Prince of Persia 3D ucieczka z pałacowych lochów to dopiero początek pościgu za porywaczami księżniczki. W drodze z dachów miasta na pokład sterowca czekają cię akrobatyczne skoki, pojedynki na miecze, zagadki i dobrze znane z poprzednich części śmiertelne pułapki.",
+    "upd": "2026-12-30"
   }
 ]

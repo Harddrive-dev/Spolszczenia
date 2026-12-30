@@ -36,7 +36,8 @@ export function WZ(){
   function kratka(d,L,on,inny){var nr=dt(d).getUTCDate()+(inny?"<span> "+MS[dt(d).getUTCMonth()]+"</span>":""),k=inny?" in":"";
     if(!L.length)return '<div class="pxd ps'+k+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+'><b class="nr">'+nr+'</b></div>';
     var g=L[0];return '<button type="button" class="pxd'+k+(on?" on":"")+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+' aria-pressed="'+!!on+'" aria-label="'+e(kr(d)+": "+L.length+" "+lm(L.length,"premiera","premiery","premier")+", "+g.n)+'"><span class="ob">'+obr(g)+'<b class="nr">'+nr+'</b>'+(L.length>1?'<i class="wi">+'+(L.length-1)+'</i>':'')+'</span><span class="nz">'+e(g.n)+'</span><span class="pxdi">'+gt(g)+jez(g.pl)+'</span></button>'}
-  function yt(g){return g.y?'<button type="button" class="pxyt" data-yt="'+e(g.y)+'" aria-label="'+e("Zwiastun: "+g.n)+'"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 .8v10.4L10.4 6z"/></svg>Zwiastun</button>':""}
+  // przycisk „Zwiastun” (film otwiera news.js); kl: "h" = w dużej ramce, "i" = samo kółko na okładce
+  function yt(g,kl){return g.y?'<button type="button" class="pxyt'+(kl?" "+kl:"")+'"'+(kl==="i"?' title="Zwiastun"':"")+' data-yt="'+e(g.y)+'" aria-label="'+e("Zwiastun: "+g.n)+'"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 .8v10.4L10.4 6z"/></svg>'+(kl==="i"?"":"Zwiastun")+'</button>':""}
   // okładka pod kalendarzem (kolejne miesiące): klik = ten dzień w kalendarzu
   function mini(g){return '<button type="button" class="pxz" data-dz2="'+g.d+'"><span class="ob">'+okl(g)+'</span><span class="da">'+sk(g.d)+'</span><span class="nz">'+e(g.n)+'</span>'+gt(g)+jez(g.pl)+'</button>'}
   // 6 najbardziej wyczekiwanych gier miesiąca, od najbliższej
@@ -44,7 +45,7 @@ export function WZ(){
   function opM(L){return L.length+" "+lm(L.length,"premiera","premiery","premier")+", "+L.filter(po).length+" po polsku"}
   function dzien(d,L,dzis){var t=dl(d);return '<div class="pxg"><h3>'+t.charAt(0).toUpperCase()+t.slice(1)+'</h3><p><span data-za="'+d+'" data-zf="t">'+zaT(za(d,dzis))+'</span>, '+L.length+' '+lm(L.length,"premiera","premiery","premier")+'</p></div>'+
     L.map(function(g){return '<div class="pxr">'+link(g,'<span class="ob">'+okl(g)+'</span>',"okl")+'<div>'+link(g,e(g.n),"nz")+gt(g)+'<small>'+pt(g.p)+'</small>'+jez(g.pl)+(g.t||"")+yt(g)+'</div>'+serce(g)+'</div>'}).join("")}
-  return {e:e,dt:dt,za:za,lm:lm,kr:kr,sk:sk,dl:dl,dk:dk,mc:mc,zaT:zaT,zaH:zaH,jez:jez,gt:gt,pt:pt,img:img,okl:okl,serce:serce,link:link,po:po,kratka:kratka,dzien:dzien,mini:mini,szesc:szesc,opM:opM}}
+  return {e:e,dt:dt,za:za,lm:lm,kr:kr,sk:sk,dl:dl,dk:dk,mc:mc,zaT:zaT,zaH:zaH,jez:jez,gt:gt,pt:pt,img:img,okl:okl,serce:serce,link:link,po:po,kratka:kratka,dzien:dzien,yt:yt,mini:mini,szesc:szesc,opM:opM}}
 
 // ---- skrypt strony (wklejany za widokiem, działa przed pierwszym narysowaniem; news.js nie jest potrzebny) ----
 export function START(W){

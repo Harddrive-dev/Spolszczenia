@@ -1,9 +1,11 @@
 // (6.12.2026) Zwiastuny gier do Aktualności: automat (sync.yml) co 30 min czyta kanały YouTube z zwiastuny-kanaly.json
 // (darmowa lista nowych filmów kanału – feeds/videos.xml, bez klucza i limitów), zostawia same zwiastuny gier
 // i dopisuje je do aktualnosci/zwiastuny.json (ostatnie 30 dni, najwyżej 150). Filmów nie pobieramy – na stronie są osadzane z YouTube.
+// (30.12) pole pl = polska wersja (dub/nap/brak, ze Steama – scripts/steam-gra.mjs).
 // Błąd jednego kanału nie psuje reszty; plik zmienia się tylko, gdy są nowe zwiastuny (albo dochodzą gatunki – pole gat z IGDB).
 import fs from "node:fs";
 import {uzupelnijGatunki} from "./igdb-gatunek.mjs";
+import {uzupelnijJezyki} from "./steam-gra.mjs";
 import {WIKI,klucz,ocen,tytulOk,tytulyZWiki} from "./film-z-gry.mjs";
 const OUT="aktualnosci/zwiastuny.json",DNI=30,MAX=150;
 const KAN=JSON.parse(fs.readFileSync("dane/zwiastuny-kanaly.json","utf8")).kanaly||[];
@@ -50,7 +52,7 @@ zKan.forEach((z,i)=>{if(oc[i]==="film")console.log("   film na podstawie gry:",z
 // bez listy filmów (Wikipedia nie odpowiedziała) nic nie zdejmujemy ze strony – nowe nieznane filmy tylko czekają
 const nieFilm=new Set(zKan.filter((z,i)=>filmy.tytuly.length&&oc[i]==="film-nie").map(z=>z.id)),film=new Set(zKan.filter((z,i)=>oc[i]==="film").map(z=>z.id));
 // film na podstawie gry: film:1 i „Film” w miejscu gatunku (bez szukania w IGDB, bo znalazłoby się tam grę o tej samej nazwie)
-const jakoFilm=z=>{const {h,...r}=z;return {...r,gat:"Film",film:1}};
+const jakoFilm=z=>{const {h,pl,...r}=z;return {...r,gat:"Film",film:1}};
 const nowe=zKan.filter((z,i)=>/^(gra|film)$/.test(oc[i])).map(({o,m,...z})=>film.has(z.id)?jakoFilm(z):z);
 // (6.12) zwiastuny dodane ręcznie (zwiastuny-reczne.json) – bez filtra, zawsze na liście przez 30 dni od daty dodania;
 // tytuł i kanał z YouTube (oEmbed), gdy nie są wpisane
@@ -60,7 +62,7 @@ for(const r of RECZ){if(!r||!/^[A-Za-z0-9_-]{11}$/.test(r.id||""))continue;const
   let t=r.t||(by&&by.t),k=r.k||(by&&by.k);
   if(!t||!k){try{const o=await (await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+r.id))).json();t=t||o.title;k=k||o.author_name}catch(e){console.log("⚠ ręczny",r.id,"–",e.message)}}
   if(!t)continue;const d=/^\d{4}-\d{2}-\d{2}$/.test(r.d||"")?r.d+"T12:00:00+00:00":(by&&by.d)||new Date().toISOString();
-  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1,...(by&&by.gat!==undefined?{gat:by.gat}:{}),...(by&&by.h?{h:by.h}:{})})}
+  reczne.push({id:r.id,t:String(t).slice(0,160),g:String(r.g||gra(t)).slice(0,90),k:String(k||"YouTube").slice(0,60),d,r:1,...(by&&by.gat!==undefined?{gat:by.gat}:{}),...(by&&by.h?{h:by.h}:{}),...(by&&by.pl?{pl:by.pl}:{})})}
 if(RECZ.length)console.log("✓ ręczne – zwiastunów:",reczne.length);
 const granica=Date.now()-DNI*864e5,byId=new Map();
 for(const z of reczne)if(Date.parse(z.d)>granica)byId.set(z.id,z);
@@ -73,6 +75,7 @@ for(const z of lista){const kk=norm(z.g)+"|"+rodz(z.t),t=Date.parse(z.d);if(z.r)
 wynik=wynik.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d)).slice(0,MAX);
 const byloJson=JSON.stringify(stare);   // przed gatunkami, bo wpisy to te same obiekty
 await uzupelnijGatunki(wynik);   // (29.12) pola gat (gatunek po polsku z IGDB, „” = nie znaleziono) i h (ile osób czeka na grę; bot na Discordzie poznaje po tym głośne gry)
+await uzupelnijJezyki(wynik);   // (30.12) pole pl (polska wersja: dub|nap|brak, brak pola = nie wiadomo) i brakujące gatunki ze Steama
 const s=JSON.stringify(wynik);
 if(s!==byloJson){fs.writeFileSync(OUT,s);console.log("Zapisano",wynik.length,"zwiastunów (nowych w tym przebiegu:",nowe.filter(z=>!stare.some(o=>o.id===z.id)).length+")")}
 else console.log("Bez zmian (",wynik.length,"zwiastunów)");

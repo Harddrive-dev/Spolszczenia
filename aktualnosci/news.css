@@ -443,6 +443,8 @@ a.prr:hover,a.mr:hover{border-color:var(--accent);transform:translateY(-1px)}
 .zwth{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}.zwth img{width:100%;height:100%;object-fit:cover;display:block}
 .zwth i{position:absolute;inset:0;margin:auto;width:34px;height:24px;border-radius:7px;background:#ff0033;color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center}
 .zwtx{min-width:0;font-size:12.5px;line-height:1.3;color:var(--muted)}.zwtx b{display:block;font-size:13.5px;color:var(--text)}.zwtx small{white-space:nowrap}
+.zwdi{display:flex;flex-wrap:wrap;gap:1px 12px;margin-top:3px;font-weight:600;color:color-mix(in srgb,var(--text) 82%,var(--bg))}.zwdi .zwbr{font-weight:400;color:var(--muted)}.zwdi .zwpo{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text)}
+.zwpo:before{content:"";width:16px;height:11px;border-radius:3px;flex:none;background:linear-gradient(#fff 50%,#dc143c 50%);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 .akmini{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:12px 14px;margin:12px 0}
 .akmini .mr{display:flex;align-items:center;gap:8px;padding:6px 4px;border-top:1px solid var(--line);font-size:14px;color:inherit;text-decoration:none;border-radius:8px;transition:.15s}.akmini h2+.mr{border-top:0}
 .akmini .mr em{font-style:normal;color:var(--accent);font-weight:800;width:48px;flex:none}.akmini .mr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

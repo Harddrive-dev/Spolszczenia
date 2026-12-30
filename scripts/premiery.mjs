@@ -11,7 +11,7 @@ const OUT="aktualnosci/premiery.json",STEAMC="scripts/premiery-steam.json",DNI=9
 const ID=process.env.IGDB_CLIENT_ID,SEC=process.env.IGDB_CLIENT_SECRET;
 if(!ID||!SEC){console.log("Premiery: brak sekretów IGDB_CLIENT_ID / IGDB_CLIENT_SECRET – pomijam.");process.exit(0)}
 let stare=null;try{stare=JSON.parse(fs.readFileSync(OUT,"utf8"))}catch(e){}
-if(stare&&stare.t&&Date.now()-Date.parse(stare.t)<6*36e5&&!process.env.PREMIERY_TERAZ&&stare.w===4){console.log("Premiery: dane świeże (",stare.t,") – pomijam.");process.exit(0)}
+if(stare&&stare.t&&Date.now()-Date.parse(stare.t)<6*36e5&&!process.env.PREMIERY_TERAZ&&stare.w===5){console.log("Premiery: dane świeże (",stare.t,") – pomijam.");process.exit(0)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function igdb(tok,ep,q){
   const r=await fetch("https://api.igdb.com/v4/"+ep,{method:"POST",headers:{"Client-ID":ID,Authorization:"Bearer "+tok,Accept:"application/json"},body:q});
@@ -53,12 +53,15 @@ try{
       console.log("Szerokie obrazki:",[...TLA].map(([id,o])=>(gry.get(id)?gry.get(id).g.name:id)+" → "+o.tlo+" ("+o.rodz+", "+o.kol+")").join("; ")||"brak")}
   }catch(e){console.log("Szerokie obrazki – pominięte:",e.message)}
   const WID=await zwiastuny([...gry.values()].map(x=>x.g)).catch(()=>new Map());
+  // (30.12) daty poprawione ręcznie: dane/premiery-daty.json {"<id IGDB>":{n,d}} – np. gdy IGDB podaje dzień wcześniejszego dostępu zamiast premiery
+  let DATY={};try{DATY=JSON.parse(fs.readFileSync("dane/premiery-daty.json","utf8"))}catch(e){}
+  const data=(g,d)=>{const r=DATY[g.id];return r&&/^\d{4}-\d{2}-\d{2}$/.test(r.d||"")?r.d:d};
   const wynik=[];
   for(const x of gry.values()){const plat=[...x.pl];if(plat.length&&plat.every(p=>MOB.test(p)))continue;
     const app=steamId(x.g);let pl=app?await steamPl(app):null;if(!pl||pl==="?")pl=igdbPl(x.g);
-    wynik.push({n:x.g.name.slice(0,100),d:x.d,p:plat.filter(p=>!MOB.test(p)).join(" · "),pl,gat:gatunek(x.g),img:x.g.cover&&x.g.cover.image_id?"https://images.igdb.com/igdb/image/upload/t_cover_small/"+x.g.cover.image_id+".jpg":"",id:x.g.id,h:x.g.hypes||0,...(WID.has(x.g.id)?{y:WID.get(x.g.id)}:{}),...(TLA.has(x.g.id)?{tlo:TLA.get(x.g.id).tlo,kol:TLA.get(x.g.id).kol}:{})})}
+    wynik.push({n:x.g.name.slice(0,100),d:data(x.g,x.d),p:plat.filter(p=>!MOB.test(p)).join(" · "),pl,gat:gatunek(x.g),img:x.g.cover&&x.g.cover.image_id?"https://images.igdb.com/igdb/image/upload/t_cover_small/"+x.g.cover.image_id+".jpg":"",id:x.g.id,h:x.g.hypes||0,...(WID.has(x.g.id)?{y:WID.get(x.g.id)}:{}),...(TLA.has(x.g.id)?{tlo:TLA.get(x.g.id).tlo,kol:TLA.get(x.g.id).kol}:{})})}
   wynik.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.h-a.h);
   fs.writeFileSync(STEAMC,JSON.stringify(sc));
-  fs.writeFileSync(OUT,JSON.stringify({t:new Date().toISOString(),w:4,gry:wynik}));
+  fs.writeFileSync(OUT,JSON.stringify({t:new Date().toISOString(),w:5,gry:wynik}));
   console.log("Premiery: zapisano",wynik.length,"gier (po polsku:",wynik.filter(g=>g.pl==="dub"||g.pl==="nap").length+", bez polskiego:",wynik.filter(g=>g.pl==="brak").length+", ze zwiastunem:",wynik.filter(g=>g.y).length+")");
 }catch(e){console.log("⚠ Premiery – błąd (zostają poprzednie dane):",e.message)}

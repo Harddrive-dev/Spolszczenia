@@ -50,7 +50,7 @@ if (TRASY) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) { if (e.name !== "lib") idz(p); continue }
-      if (!/\.(html|js)$/.test(e.name)) continue;
+      if (!/\.(html|js|css)$/.test(e.name)) continue;   // css: nowy.css rozpoznaje „Dodaj spolszczenie” po adresie
       const s = fs.readFileSync(p, "utf8"), n = link(s);
       if (n !== s) { fs.writeFileSync(p, n); zmienione++ }
     }

@@ -90,9 +90,14 @@ async def main():
       c,g=await karta();await g.goto(B+adr,wait_until="domcontentloaded");await g.wait_for_timeout(1500)
       h=await g.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))");st=[x for x in h if "#/" in x]
       ok("%s: linki do widoków bez #"%adr,not st and "/glosowanie/" in h and "/oceny/" in h,st[:5]);await c.close()
+    # style w .css też rozpoznają linki po adresie (30.12: „Dodaj spolszczenie” straciło kolor i miejsce po prawej)
+    async def styl(adr):
+      c,g=await karta();await g.goto(B+adr,wait_until="domcontentloaded");await g.wait_for_timeout(1500)
+      k=await g.evaluate("(()=>{const a=document.querySelector('.hbar .btns a[href=\"/dodaj/\"]');if(!a)return null;const p=a.previousElementSibling.getBoundingClientRect(),d=document.createElement('i');d.style.color='var(--accent)';document.body.appendChild(d);return [getComputedStyle(a).color===getComputedStyle(d).color,Math.round(a.getBoundingClientRect().left-p.right)]})()")
+      ok("%s: „Dodaj spolszczenie” na pasku w kolorze i po prawej"%adr,k and k[0] and k[1]>20,k);await c.close()
     kod=open(os.path.join(TU,"..","..","index.html"),encoding="utf8").read();kod=kod[kod.index("</script>",kod.index("window.gpTR=0;")):];n=kod.count("location.hash")
     ok("index.html: widoki czytane przez gpH(), nie przez location.hash",n==ZOSTAJE,"location.hash jest %d razy, ma być %d – użyj gpH() / gpGo() / gpRep() (opis na początku index.html)"%(n,ZOSTAJE))
-    await asyncio.gather(*[wejscie(w) for w in W],chodzenie(False),chodzenie(True),mail(),*[inne(x) for x in ("/gra/hades/","/tawerna/","/okazje/","/aktualnosci/","/polityka-prywatnosci/","/nie-ma-takiej/")],
+    await asyncio.gather(*[wejscie(w) for w in W],chodzenie(False),chodzenie(True),mail(),*[styl(x) for x in ("/oceny/","/aktualnosci/","/gra/hades/")],*[inne(x) for x in ("/gra/hades/","/tawerna/","/okazje/","/aktualnosci/","/polityka-prywatnosci/","/nie-ma-takiej/")],
       stare("/#/glosowanie?g=hades","/glosowanie/","voteview"),stare("/glosowanie/?g=hades","/glosowanie/","voteview"),stare("/#/polacz/0123456789abcdef0123456789abcdef","/konto/","kontoview"),stare("/polacz/0123456789abcdef0123456789abcdef","/konto/","kontoview"),
       stare("/#/dyskusje","/tawerna/",None),stare("/ostatnie-komentarze/","/tawerna/",None),stare("/#/statystyki","/panel/","dstview"),stare("/statystyki/","/panel/","dstview"),stare("/#/lektor","/","homeview",2500),stare("/lektor/","/","homeview",2500),stare("/#katalog","/","homeview",2500),
       stare("/#/profil//znajomi","/profil//znajomi/","profview"),stare("/profil","/profil/","profview"),stare("/#/profil/harddrive/wpisy","/profil/harddrive/wpisy/","profview"),stare("/oceny","/oceny/","ocview"))

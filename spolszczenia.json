@@ -19512,7 +19512,11 @@
     "opis": "Taktyczne RPG o fikcyjnej wojnie w Europie, z oprawą stylizowaną na akwarelę. Oddział Welkina Guntera broni księstwa Gallia przed Imperium.",
     "steam": 294860,
     "instrPaczka": 1,
-    "ukonczono": "2026-12-29"
+    "ukonczono": "2026-12-29",
+    "tworcy": [
+      "Vetix",
+      "Tygrysek"
+    ]
   },
   {
     "game": "Vigil: The Longest Night",

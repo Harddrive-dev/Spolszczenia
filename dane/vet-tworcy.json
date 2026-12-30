@@ -1,5 +1,5 @@
 {
- "t": 1798566554111,
+ "t": 1798609966240,
  "p": {
   "1": [
    "Vetix"
@@ -568,7 +568,10 @@
   "unknown-9-awakening": [
    "Vetix"
   ],
-  "valkyria-chronicles": [],
+  "valkyria-chronicles": [
+   "Vetix",
+   "Tygrysek"
+  ],
   "vigil-the-longest-night": [
    "Misstgun"
   ],

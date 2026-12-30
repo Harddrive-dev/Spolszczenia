@@ -14,6 +14,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write   # (30.12) uruchomienie cloudflare.yml po zapisaniu zmian
 # Nigdy dwa automaty naraz: kolejne uruchomienia czekają w kolejce (GitHub trzyma najwyżej jedno oczekujące).
 concurrency:
   group: aktualizacja-katalogu
@@ -145,6 +146,12 @@ jobs:
               git pull --rebase -X theirs || { git rebase --abort; exit 1; }
             done
           fi
+      - name: Strona na Cloudflare (cloudflare.yml)
+        if: always() && env.PUSHED == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/cloudflare.yml/dispatches" -f ref=main
       - name: Ogłoszenia na Discordzie
         if: always()
         continue-on-error: true

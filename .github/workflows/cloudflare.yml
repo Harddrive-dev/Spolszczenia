@@ -1,0 +1,46 @@
+# (30.12) Wysyła gotową stronę na Cloudflare Pages (projekt „grypopolsku”).
+# main → https://grypopolsku.pages.dev, gałąź podglad/<nazwa> → https://podglad-<nazwa>.grypopolsku.pages.dev (podgląd przed „wgraj”).
+# Do czasu przepięcia domeny grypopolsku.pl działa na GitHub Pages; to jest tylko kopia obok.
+# Potrzebny sekret CLOUDFLARE_API_TOKEN (prawo „Cloudflare Pages: Edit”); numer konta jest ten sam co przy R2.
+name: Strona na Cloudflare
+on:
+  push:
+    branches: [main, "podglad/**"]
+  workflow_dispatch:   # tak woła automat (sync.yml): jego własny push nie uruchamia innych zadań
+permissions:
+  contents: read
+# Jedno wysyłanie naraz na gałąź; z czekających zostaje najnowsze
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  wyslij:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+      GALAZ: ${{ github.ref_name }}
+    steps:
+      - name: Czy jest klucz
+        id: klucz
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "jest=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Brak sekretu CLOUDFLARE_API_TOKEN – nic nie wysyłam."; fi
+      - uses: actions/checkout@v4
+        if: steps.klucz.outputs.jest == '1'
+        with:
+          ref: ${{ github.ref_name }}   # najnowszy stan gałęzi, nie stan z chwili uruchomienia
+      - uses: actions/setup-node@v4
+        if: steps.klucz.outputs.jest == '1'
+        with:
+          node-version: 22
+      - name: Złożenie strony
+        if: steps.klucz.outputs.jest == '1'
+        run: node scripts/cf-buduj.mjs
+      - name: Wysłanie
+        if: steps.klucz.outputs.jest == '1'
+        run: |
+          W="npx --yes wrangler@4.177.0"
+          $W pages project list 2>/dev/null | grep -qw grypopolsku || $W pages project create grypopolsku --production-branch=main
+          $W pages deploy _site --project-name=grypopolsku --branch="$GALAZ" --commit-dirty=true

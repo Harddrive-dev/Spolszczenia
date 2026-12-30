@@ -1,5 +1,6 @@
 // Pobiera zatwierdzone zgłoszenia z Supabase i dopisuje je do spolszczenia.json
 import fs from "node:fs";
+import {pobierzStrony,wczytajTworcow} from "./tworcy.mjs";
 const URL_="https://qbozpokxgtspwdxvbevv.supabase.co", KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
 const slug=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const keyOf=g=>g.id||slug(g.game||"");
@@ -228,6 +229,8 @@ for(const g of list){const tw=Array.isArray(g.tworcy)?g.tworcy:[];if(!tw.length)
 // (13.12) Linki twórców są w tworcy.json (klucz = adres strony twórcy /tworca/<klucz>/, np. "ogrod-balamb"). Do „Informacji o spolszczeniu”
 // trafiają TYLKO, gdy twórca jest jedynym autorem głównego spolszczenia gry (prośba właściciela); przy wspólnych pracach są zdejmowane.
 {let TWL={};try{TWL=JSON.parse(fs.readFileSync("dane/tworcy.json","utf8"))}catch(e){}
+ await pobierzStrony(URL_,KEY);   // (30.12) strony zapisane przez twórców w Panelu → dane/tworcy-strony.json (robi je potem gry.mjs)
+ TWL={...Object.fromEntries(Object.entries(TWL).map(([k,v])=>["stare "+k,v])),...wczytajTworcow()};   // linki dawne i obecne
  const sl=t=>String(t).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const nu=u=>String(u||"").toLowerCase().replace(/#.*$/,"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/+$/,"");   // (14.12) ten sam adres mimo #start, www, ukośnika na końcu
  const wszystkie=new Set();for(const v of Object.values(TWL))for(const x of (v&&v.linki)||[])if(x&&x.u)wszystkie.add(nu(x.u));

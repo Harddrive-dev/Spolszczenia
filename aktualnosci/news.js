@@ -420,11 +420,11 @@ function initList(){
 // ---- ROZMOWY (2.12): pod grą i pod wpisem w Aktualnościach są wpisy z Tawerny (tawerna_wpisy z gra = klucz strony).
 // Wpis napisany tutaj trafia też do Tawerny (bez tytułu – „krótki wpis”). Odpowiedzi i ❤️ wspólne z Tawerną. Stare komentarze = archiwum.
 var KEY="",armed=null,W=[],O=[],MS={},openT={},drafts={},RP={},RZS="nowe",RZF={},RZA={},RZC={},RZH=null;   // RZF = otwarte pole odpowiedzi, RZA = pokazane wszystkie odpowiedzi, RZC = rozwinięty długi wpis, RZH = ostatnio narysowana lista
-function can(c){var u=me();return !!u&&(c.user_id===u.id||myRole==="mod"||myRole==="admin")}
+function can(c){var u=me();var r=u&&rolaZ(u.id);return !!u&&(c.user_id===u.id||r==="mod"||r==="admin")}
 // serduszko (1.12: zamiast 👍 – takie samo jak w Tawernie)
 var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"');
 var RZM=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
-function rzKiedy(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min";if(m<1440)return Math.floor(m/60)+" godz.";if(m<2880)return "wczoraj";return d.getDate()+" "+RZM[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
+function rzKiedy(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min";if(m<1440)return Math.floor(m/60)+" godz.";if(m<2880)return "wczoraj";if(m<10080)return Math.floor(m/1440)+" dni";return d.getDate()+" "+RZM[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
 var RZFM=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|\[zdj[eę]cie[ \t]+\d|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
 // (26.12) okno do kopiowania („```”) – jak kodHtml() / kodOk() / kodKop() w tawerna.js; „Kopiuj” tylko pod wpisami ekipy strony i twórców (rolę wpisuje baza)
 var KODROLE={admin:1,mod:1,dev:1,opiekun:1};
@@ -455,7 +455,11 @@ function rzTx(t,rola,z,href){t=String(t==null?"":t);if(!RZFM.test(t))return rzTx
   if(kod)out+=kodHtml(kod,kop);
   fp();fl();while(zw-->0)out+='</details>';
   return '<div class="rzf">'+out+'</div>'}
-function rzTx0(t){return esc(t).replace(/https?:\/\/[^\s<]+/g,function(u){var c=u.replace(/[.,;:!?)\]]+$/,"");return '<a href="'+c+'" target="_blank" rel="nofollow ugc noopener">'+c+'</a>'+u.slice(c.length)})}
+var RZTAG=/https?:\/\/[^\s<]+|(^|[\s(])#([\p{L}\p{N}_]{2,40})|(^|[\s(])@([\p{L}\p{N}_.\-]{2,31})/gu;   // (30.12) #tagi i @wzmianki klikalne jak w Tawernie (tx() w tawerna.js)
+function rzTx0(t){return esc(t).replace(RZTAG,function(u,p1,tag,p2,nk){
+  if(tag!==undefined)return /^\d+$/.test(tag)?u:p1+'<a class="rzhs" href="/tawerna/?szukaj='+encodeURIComponent("#"+tag)+'">#'+tag+'</a>';
+  if(nk!==undefined){var og=(nk.match(/[.\-]+$/)||[""])[0];nk=nk.slice(0,nk.length-og.length);return nk.length<2?u:p2+'<a class="rzhs" href="/#/profil/'+encodeURIComponent(nk)+'">@'+nk+'</a>'+og}
+  var c=u.replace(/[.,;:!?)\]]+$/,"");return '<a href="'+c+'" target="_blank" rel="nofollow ugc noopener">'+c+'</a>'+u.slice(c.length)})}
 function rzUrl(w){var s=stSlug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}   // tak samo jak wUrl() w tawerna.js
 function rzOdpN(n){return n===1?"odpowiedź":"odpowiedzi"}
 function rzBadge(x){var r=x.rola;if(r==="admin")return '<span class="modb">Admin</span>';if(r==="mod")return '<span class="modb">Moderator</span>';if(r==="dev"||x.ranga==="DEV")return '<span class="devb">DEV</span>';if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ''}
@@ -684,7 +688,9 @@ function boot(){
   sb.auth.getSession().then(function(r){session=r.data.session;sesOk=true;renderUser();favCheck();ocMine();
     // sesja zamknięta na serwerze (np. „Wyloguj” na innym urządzeniu) → wylogowanie tylko tutaj, żeby strona nie udawała zalogowania
     if(session)setTimeout(function(){sb.auth.getUser(session&&session.access_token).then(function(u){var m=String(u.error&&(u.error.code||u.error.message)||"");if(u.error&&/session|jwt|not.found|expired|missing|invalid/i.test(m))sb.auth.signOut({scope:"local"})}).catch(function(){})},1500);
-    return loadRole()}).then(function(){if(pg==="post"){initPost()}else renderUser();gpAuth()},function(){renderUser();if(pg==="post")initPost();gpAuth()});
+    // (30.12) rozmowy od razu (z pamięci przeglądarki), nie dopiero po odpowiedzi bazy o roli – po F5 strona była na chwilę krótsza i wracała w inne miejsce; rola z pamięci (rolaZ), lista rysowana drugi raz tylko, gdy się zmieniła
+    var u0=me(),r0=u0?rolaZ(u0.id):null;if(pg==="post")initPost();
+    return loadRole().then(function(){if(pg!=="post")renderUser();else if(W.length&&(myRole||null)!==(r0||null))renderList()})}).then(gpAuth,function(){renderUser();if(pg==="post"&&!KEY)initPost();gpAuth()});
   sb.auth.onAuthStateChange(function(ev,s){var was=me(),wasId=was&&was.id,rolaPrzed=myRole;session=s;if(s&&s.user)setTimeout(rejZ,0);if(s&&s.user){try{sessionStorage.removeItem("wroc")}catch(e){}}setTimeout(function(){renderUser();if(!!was!==!!me()){favCheck();ocMine()}
   // ta sama osoba (np. odświeżenie sesji po powrocie do karty) – nie rysujemy od nowa pola komentarza i listy (wpisany tekst zostaje)
   if(wasId&&me()&&me().id===wasId)return;loadRole().then(function(){if(pg==="post"&&KEY){renderForm();renderList()}gpAuth()})},0)});

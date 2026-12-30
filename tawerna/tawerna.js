@@ -1073,7 +1073,10 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
         (o.stan!=="otwarty"?'<button type="button" data-act="pjbl" data-s="otwarty" data-id="'+o.id+'">↩ Otwórz ponownie</button>':'')+'<button type="button" data-act="pjbl" data-s="" data-id="'+o.id+'">✕ To nie błąd</button>'):'')+
         (canEdit(o)?'<button type="button" data-act="edo" data-id="'+o.id+'">'+IC.ed+'Edytuj</button><button type="button" data-act="delo" data-id="'+o.id+'">'+IC.del+'Usuń</button>':pjMod?'<button type="button" data-act="delo" data-id="'+o.id+'">'+IC.del+'Usuń (Twój temat)</button>':'')+
       trBtn("o",o,u)+(u&&o.user_id!==u.id?'<button type="button" data-act="zglos" data-o="o" data-id="'+o.id+'">'+IC.flag+'Zgłoś</button>':''))+
-      '</div><div id="rf-'+o.id+'"></div></div></div>'+(kids[o.id]||[]).map(function(k){return one(k,true)}).join("")}
+      '</div><div id="rf-'+o.id+'"></div></div></div>'}
+  // (30.12, właściciel) jak karty na stronie gry: odpowiedź = karta (.twog), a odpowiedzi na nią w ciemniejszym bloku w środku (.twod); to samo w scripts/tawerna.mjs
+  function grp(o){var k=kids[o.id]||[];return '<div class="twog'+(o.typ==="wydanie"||o.typ==="nowosc"?" rel":"")+'">'+one(o,false)+(k.length?'<div class="twod">'+k.map(function(x){return one(x,true)}).join("")+'</div>':'')+'</div>'}
+  var samo=!!solO&&!pj&&!top.length;   // wszystko pod rozwiązaniem – nagłówek „Odpowiedzi” nad nim, nie pusty pod spodem
   var g=w.gra?gra(w.gra):null,ped=t.querySelector(".pjed");   // (22.12) otwarta edycja projektu zostaje z wpisanym tekstem
   t.innerHTML=(pj&&w.pj?pjCardT(w):pj&&w.gra?pjCard(w):w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+(w.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne zgłoszenie</span>':'')+'</div>'+
@@ -1087,9 +1090,9 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
       '<button type="button" data-act="pin" data-p="2">'+IC.pin+'Przypnij na górze</button>'):'')+   // (2.12) przypinanie przy grze albo wszędzie
     trBtn("w",w,u)+(u&&!mineW?'<button type="button" data-act="zglos" data-o="w" data-id="'+w.id+'">'+IC.flag+'Zgłoś</button>':''))+'</div></div></article>'+
     '<div id="twrf0" class="twrf twbox twrfx"></div>'+   // (2.12) pole odpowiedzi jak na X: od razu pod wpisem, nad odpowiedziami
-    (solO?'<div class="twbox twsolbox" id="rozwiazanie"><div class="twsolh">'+IC.ok+'Rozwiązanie · ta odpowiedź pomogła</div>'+one(solO,false)+'</div>':'')+
-    '<div class="twbox twans" id="odpowiedzi"><h3>Odpowiedzi ('+S.odp.length+')</h3>'+(pj?pjChips():'')+(mineW&&!w.rozwiazanie_id&&S.odp.length&&w.rodzaj==="pomoc"?'<p style="margin:6px 0 0">Któraś odpowiedź pomogła? Kliknij przy niej <b style="color:var(--ok)">✓ To rozwiązanie</b> – inni od razu ją zobaczą.</p>':'')+
-    topW.map(function(o){return one(o,false)}).join("")+(pj&&S.pjf&&!topW.length?'<p class="pjnic">Nic tu jeszcze nie ma.</p>':'')+'</div>';
+    (samo?'<div class="twbox twans" id="odpowiedzi"><h3>Odpowiedzi ('+S.odp.length+')</h3></div>':'')+(solO?'<div class="twbox twsolbox" id="rozwiazanie"><div class="twsolh">'+IC.ok+'Rozwiązanie · ta odpowiedź pomogła</div>'+grp(solO)+'</div>':'')+
+    (samo?'':'<div class="twbox twans" id="odpowiedzi"><h3>Odpowiedzi ('+S.odp.length+')</h3>'+(pj?pjChips():'')+(mineW&&!w.rozwiazanie_id&&S.odp.length&&w.rodzaj==="pomoc"?'<p style="margin:6px 0 0">Któraś odpowiedź pomogła? Kliknij przy niej <b style="color:var(--ok)">✓ To rozwiązanie</b> – inni od razu ją zobaczą.</p>':'')+
+    topW.map(grp).join("")+(pj&&S.pjf&&!topW.length?'<p class="pjnic">Nic tu jeszcze nie ma.</p>':'')+'</div>');
   if(ped&&ped._w===w.id)pjWstaw(ped);
   replyForm($("twrf0"),null);
   var h=location.hash.match(/^#odp-(\d+)$/);if(h){var el=$("odp-"+h[1]);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}}else if(location.hash==="#odpowiedzi"){var o=$("odpowiedzi");if(o)o.scrollIntoView()}}

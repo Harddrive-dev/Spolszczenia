@@ -5,7 +5,7 @@
 // DRY=1 – nic nie wysyła, tylko wypisuje, co by wysłało.
 import fs from "node:fs";
 import { execSync } from "node:child_process";
-import { karta } from "./discord-karta.mjs";
+import { karta, zapowiedz } from "./discord-karta.mjs";
 
 const SITE = "https://grypopolsku.pl";
 const HOOK = process.env.DISCORD_WEBHOOK || "";               // kanał z katalogiem (#nowe-spolszczenia)
@@ -27,7 +27,7 @@ const recent = d => d === today || d === yesterday;
 const onlyZap = g => g.status === "Zapowiedź" && !(g.spolszczenia || []).some(x => x && x.status && x.status !== "Zapowiedź");
 const authors = g => [g.author, ...(g.spolszczenia || []).map(x => x && x.author)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
 const kind = g => (g.pl === "of" ? "Oficjalna PL" : g.type || "Napisy");
-const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, aktualizacja: 0x4fb3ff, wpis: 0xb57cff, test: 0xe8905f };
+const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, zapowiedz: 0x6fa8dc, aktualizacja: 0x4fb3ff, wpis: 0xb57cff, test: 0xe8905f };
 
 function gameEmbed(g, typ, extra) {
   const fields = [];
@@ -40,7 +40,7 @@ function gameEmbed(g, typ, extra) {
   if (g.status && g.pl !== "of") fields.push({ name: "Status", value: g.status + ((g.status === "W trakcie" || g.status === "Korekta") && g.prog ? ` (${g.prog}%)` : ""), inline: true });
   if (g.ver && g.ver !== "—") fields.push({ name: "Wersja", value: String(g.ver).slice(0, 40), inline: true });
   if (g.platform) fields.push({ name: "Platforma", value: String(g.platform).slice(0, 80), inline: true });
-  const head = { nowa: "🆕 Nowe w katalogu", sp: "🆕 Nowe spolszczenie", dub: "🎭 Nowy dubbing", aktualizacja: "🔄 Aktualizacja", test: "🧪 Test ogłoszeń" }[typ];
+  const head = { nowa: "🆕 Nowe w katalogu", sp: "🆕 Nowe spolszczenie", dub: "🎭 Nowy dubbing", zapowiedz: "🔜 Zapowiedź", aktualizacja: "🔄 Aktualizacja", test: "🧪 Test ogłoszeń" }[typ];
   const e = {
     title: `${head}: ${g.game}`.slice(0, 250),
     url: `${SITE}/gra/${g.osobna && g.id ? g.id : slug(g.game)}/`,
@@ -67,14 +67,14 @@ function catalogEvents() {
   for (const g of newL) {
     if (!g.game || onlyZap(g)) continue;
     const o = O.get(g.id || slug(g.game));
-    if (!o) { if (recent(g.dodano || g.upd || today)) ev.push(gameEmbed(g, "nowa")); continue; }
+    if (!o) { if (recent(g.dodano || g.upd || today)) ev.push(gameEmbed(g, zapowiedz(g) ? "zapowiedz" : "nowa")); continue; }
     const nSp = (g.spolszczenia || []).filter(x => !(o.spolszczenia || []).some(y => y && x && y.id === x.id));
     if (nSp.length && nSp.some(x => x.link)) {
       const s = nSp[0];
       const dub = /^Dubbing/.test(s.type || "");
       // pola (autor, zakres, status, wersja) opisują nowe spolszczenie, a nie główne
-      const gs = { ...g, author: s.author, spolszczenia: [], type: s.type, status: s.status, ver: s.ver, prog: s.prog, pl: undefined };
-      ev.push(gameEmbed(gs, dub ? "dub" : "sp", `${dub ? "Nowy dubbing" : "Kolejne spolszczenie"}${s.author ? ` od **${s.author}**` : ""}${s.status ? ` (${s.status})` : ""}.`));
+      const gs = { ...g, author: s.author, spolszczenia: [], type: s.type, status: s.status, link: s.link, ver: s.ver, prog: s.prog, pl: undefined };
+      ev.push(gameEmbed(gs, zapowiedz(gs) ? "zapowiedz" : dub ? "dub" : "sp", `${dub ? "Nowy dubbing" : "Kolejne spolszczenie"}${s.author ? ` od **${s.author}**` : ""}${s.status ? ` (${s.status})` : ""}.`));
       continue;
     }
     const wasZap = onlyZap(o);

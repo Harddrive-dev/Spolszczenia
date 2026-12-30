@@ -14,8 +14,13 @@ for (const k in LK) { try { LK[k] = "data:image/png;base64," + fs.readFileSync(p
 const CHROME = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => p && fs.existsSync(p));
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const ETYK = { nowa: "NOWE W KATALOGU", sp: "NOWE SPOLSZCZENIE", dub: "NOWY DUBBING", aktualizacja: "AKTUALIZACJA", test: "TEST OGŁOSZEŃ" };
-const KOLOR = { nowa: "#a95dfb", sp: "#a95dfb", dub: "#e8905f", aktualizacja: "#4fb3ff", test: "#e8905f" };
+const ETYK = { nowa: "NOWE W KATALOGU", sp: "NOWE SPOLSZCZENIE", dub: "NOWY DUBBING", zapowiedz: "ZAPOWIEDŹ", aktualizacja: "AKTUALIZACJA", test: "TEST OGŁOSZEŃ" };
+const KOLOR = { nowa: "#a95dfb", sp: "#a95dfb", dub: "#e8905f", zapowiedz: "#6fa8dc", aktualizacja: "#4fb3ff", test: "#e8905f" };
+
+// (30.12) nowa pozycja, której nie da się jeszcze pobrać = „Zapowiedź” – ta sama zasada co plakietka na stronie (nieGot w index.html i gry.mjs)
+export const nieGot = s => /^(W trakcie|Korekta|Testy|Zapowiedź|Premiera)$/.test(s.status || "") && !/^https:\/\/(cdn|pliki)\.grypopolsku\.pl\//.test(s.link || "");
+// gra z kilkoma spolszczeniami jest zapowiedzią tylko wtedy, gdy żadnego nie da się pobrać
+export const zapowiedz = g => [g, ...(g.spolszczenia || []).filter(Boolean)].every(nieGot);
 
 export function kartaHtml(g, typ, o = {}) {
   const pola = (o.pola || []).filter(p => p.value && p.value !== "—").slice(0, 6);

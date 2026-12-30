@@ -7,14 +7,14 @@
 // Potrzebne: DISCORD_WEBHOOK i DISCORD_BOT_TOKEN (bot musi widzieć kanał – czytanie historii).
 // DRY=1 (domyślnie) – nic nie zmienia, tylko liczy i rysuje 3 pierwsze karty do folderu KARTY_DIR (jeśli podany).
 import fs from "node:fs";
-import { karta } from "./discord-karta.mjs";
+import { karta, zapowiedz } from "./discord-karta.mjs";
 
 const HOOK = (process.env.DISCORD_WEBHOOK || "").replace(/\?.*$/, "");
 const BOT = process.env.DISCORD_BOT_TOKEN || "";
 const DRY = process.env.DRY !== "0";
 const API = process.env.DISCORD_API || "https://discord.com/api/v10";
-const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, aktualizacja: 0x4fb3ff, test: 0xe8905f };
-const TYPY = [["🆕 Nowe w katalogu:", "nowa"], ["🆕 Nowe spolszczenie:", "sp"], ["🎭 Nowy dubbing:", "dub"], ["🔄 Aktualizacja:", "aktualizacja"], ["🧪 Test ogłoszeń:", "test"]];
+const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, zapowiedz: 0x6fa8dc, aktualizacja: 0x4fb3ff, test: 0xe8905f };
+const TYPY = [["🆕 Nowe w katalogu:", "nowa"], ["🆕 Nowe spolszczenie:", "sp"], ["🎭 Nowy dubbing:", "dub"], ["🔜 Zapowiedź:", "zapowiedz"], ["🔄 Aktualizacja:", "aktualizacja"], ["🧪 Test ogłoszeń:", "test"]];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const slug = t => String(t).toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const SITE = "https://grypopolsku.pl";
@@ -88,7 +88,7 @@ for (const m of doPodmiany.reverse()) {   // od najstarszych
   const embeds = [];
   let zmiana = false;
   for (const [i, e] of (m.embeds || []).entries()) {
-    const typ = (TYPY.find(([p]) => (e.title || "").startsWith(p)) || [])[1];
+    let typ = (TYPY.find(([p]) => (e.title || "").startsWith(p)) || [])[1];
     const r = { title: e.title, url: e.url, color: e.color, description: e.description, footer: e.footer && { text: e.footer.text } };
     if (e.image) r.image = { url: e.image.url };
     if (e.thumbnail) r.thumbnail = { url: e.thumbnail.url };
@@ -99,12 +99,14 @@ for (const m of doPodmiany.reverse()) {   // od najstarszych
     // opis ogłoszenia (np. „Nowa wersja: **1.0 → 1.1**”) zostaje bez zmian
     const extra = String(e.description || "").split("\n\n")[0].trim();
     let g = { ...g0, game: (e.title || "").replace(/^[^:]*:\s*/, "") || g0.game };
-    if (typ === "sp" || typ === "dub") {
+    if (typ === "sp" || typ === "dub" || (typ === "zapowiedz" && /od \*\*/.test(extra))) {
       const au = (/od \*\*(.+?)\*\*/.exec(extra) || [])[1];
       const s = (g0.spolszczenia || []).find(x => x && au && x.author === au);
-      if (au) g = { ...g, author: au, spolszczenia: [], type: s ? s.type : typ === "dub" ? "Dubbing" : g.type, status: s ? s.status : g.status, ver: s ? s.ver : "", prog: s ? s.prog : undefined, pl: undefined };
+      if (au) g = { ...g, author: au, spolszczenia: [], type: s ? s.type : typ === "dub" ? "Dubbing" : g.type, status: s ? s.status : g.status, link: s ? s.link : g.link, ver: s ? s.ver : "", prog: s ? s.prog : undefined, pl: undefined };
     }
     if (typ === "aktualizacja") { const w = (/→\s*([^*\s]+)\*\*/.exec(extra) || [])[1]; if (w) g.ver = w; }
+    // (30.12) dalej nie da się pobrać = „Zapowiedź” zamiast „Nowe w katalogu” (Submerged, zgłoszenie właściciela)
+    if (/^(nowa|sp|dub)$/.test(typ) && zapowiedz(g)) { typ = "zapowiedz"; r.title = `🔜 Zapowiedź: ${g.game}`.slice(0, 250); }
     const p = pola(g);
     const b = DRY && rys >= 3 ? Buffer.alloc(6000) : await karta(g, typ, { okladka: img(g0.img) || (e.thumbnail && e.thumbnail.url) || "", pola: p });
     if (DRY && rys < 3 && b && process.env.KARTY_DIR) fs.writeFileSync(`${process.env.KARTY_DIR}/${m.id}-${i}.png`, b);

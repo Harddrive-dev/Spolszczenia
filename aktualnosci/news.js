@@ -35,7 +35,7 @@ function hue(n){var h=0;String(n||"?").split("").forEach(function(c){h=(h*31+c.c
 function av(url,name){var l=esc(String(name||"?").charAt(0).toUpperCase());
   return '<span class="cav" style="background:hsl('+hue(name)+',70%,70%)">'+(/^https:\/\//i.test(url||"")?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">':l)+'</span>'}
 function loginUrl(mode){return "/?zaloguj=1"+(mode?"&tryb="+mode:"")+"&wroc="+encodeURIComponent(location.pathname)}
-function plErr(m){m=String(m||"");if(/Zbyt szybko/i.test(m))return "Zbyt szybko, poczekaj chwilę.";if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "Brak połączenia z serwerem.";return m}
+function plErr(m){m=String(m||"");if(window.GPSTAN)GPSTAN.blad(m);if(/Zbyt szybko/i.test(m))return "Zbyt szybko, poczekaj chwilę.";if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "Brak połączenia z serwerem.";return m}
 
 // ---- chip użytkownika (taki sam jak na stronie głównej) ----
 var USER_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z"/></svg>';
@@ -92,14 +92,16 @@ function hdrC(id){try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");re
 // liczniki przy nicku: po powrocie do karty i co minutę (przeczytane na telefonie gaśnie też na komputerze)
 document.addEventListener("visibilitychange",function(){var u=me();if(!document.hidden&&u)powFetch(u.id)});
 setInterval(function(){var u=me();if(!document.hidden&&u)powFetch(u.id)},60000);
-async function powFetch(id){var c=hdrC(id),p0=+c.pow||0,m0=+c.msg||0;POWN={u:id,n:p0,m:m0,s:+c.sub||0,d:+c.nwd||0};if(myRole==="mod"||myRole==="admin")subFetch(id);try{var r=await Promise.all([sb.rpc("powiad_nowe"),sb.rpc("wiadomosci_nowe")]);if(me()&&me().id===id){if(!r[0].error)POWN.n=+r[0].data||0;if(!r[1].error)POWN.m=+r[1].data||0;
+async function powFetch(id){var c=hdrC(id),p0=+c.pow||0,m0=+c.msg||0;POWN={u:id,n:p0,m:m0,s:+c.sub||0,d:+c.nwd||0,k:mdN(c)};if(myRole==="mod"||myRole==="admin")subFetch(id);try{var r=await Promise.all([sb.rpc("powiad_nowe"),sb.rpc("wiadomosci_nowe")]);if(me()&&me().id===id){if(!r[0].error)POWN.n=+r[0].data||0;if(!r[1].error)POWN.m=+r[1].data||0;
   c=hdrC(id);c.pow=POWN.n;c.msg=POWN.m;try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.n!==p0||POWN.m!==m0)renderUser()}}catch(e){}}
 // (2.12) Moderator/admin: nowe zgłoszenia też w czerwonej liczbie przy nicku (jak na stronie głównej – ta sama pamięć hdr.c, klucz „sub”)
 // (8.12) admin: do liczby przy „Pulpit” dochodzą szkice newsów do zatwierdzenia (wpisy bez publikacji i bez godziny) – ta sama pamięć hdr.c, klucz „nwd”
 // (23.12) bez zgłoszeń niedziałających linków (kind „link” – są tylko w Pulpit → Linki), tak samo jak w loadSubCount w index.html; zmieniać oba miejsca
-async function subFetch(id){try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new").neq("kind","link")];if(myRole==="admin")q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));
-  var a=await Promise.all(q),r=a[0];if(r.error||typeof r.count!=="number"||!me()||me().id!==id)return;var c=hdrC(id),s0=+c.sub||0,d0=+c.nwd||0,d=a[1]&&!a[1].error&&typeof a[1].count==="number"?a[1].count:(myRole==="admin"?d0:0);
-  c.sub=r.count;c.nwd=d;try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.u===id){POWN.s=r.count;POWN.d=d}if(r.count!==s0||d!==d0)renderUser()}catch(e){}}
+// (30.12) + skargi i odwołania z zakładki Moderacja (funkcja mod_liczby; pamięć hdr.c „mdq” i „mdo”), tak samo jak mdLicz w index.html
+function mdN(c){return (+c.mdq||0)+(+c.mdo||0)}
+async function subFetch(id){try{var q=[sb.from("submissions").select("id",{count:"exact",head:true}).eq("status","new").neq("kind","link"),sb.rpc("mod_liczby")];if(myRole==="admin")q.push(sb.from("news").select("id",{count:"exact",head:true}).eq("published",false).is("publikuj_o",null));
+  var a=await Promise.all(q),r=a[0];if(r.error||typeof r.count!=="number"||!me()||me().id!==id)return;var c=hdrC(id),s0=+c.sub||0,d0=+c.nwd||0,k0=mdN(c),d=a[2]&&!a[2].error&&typeof a[2].count==="number"?a[2].count:(myRole==="admin"?d0:0);
+  c.sub=r.count;c.nwd=d;if(!a[1].error&&a[1].data){c.mdq=+a[1].data.skargi||0;c.mdo=+a[1].data.odwolania||0}var k=mdN(c);try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.u===id){POWN.s=r.count;POWN.d=d;POWN.k=k}if(r.count!==s0||d!==d0||k!==k0)renderUser()}catch(e){}}
 // ADMIN zamiast „Moderator” przy komentarzach admina (rola z funkcji „profil”, pytamy tylko o autorów z is_mod)
 var ROLM={};
 async function rolFetch(list){var ids=[];(list||[]).forEach(function(c){if(c.is_mod&&c.user_id&&!(c.user_id in ROLM)&&ids.indexOf(c.user_id)<0)ids.push(c.user_id)});if(!sb||!ids.length)return false;
@@ -128,7 +130,7 @@ if(!window.liczUstaw){window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj}
 function pdIk(pn,mn){var B=function(n,k){return liczSpan(k,n,"bn")};
   return '<a class="hic" data-pd="pow" href="/tawerna/?widok=powiadomienia" title="Powiadomienia'+(pn?" – nowe: "+pn:"")+'" aria-label="Powiadomienia'+(pn?", nowe: "+pn:"")+'">'+PD_DZW+B(pn,"pow")+'</a>'+
     '<a class="hic" data-pd="msg" href="/tawerna/?czat=1" title="Wiadomości'+(mn?" – nowe: "+mn:"")+'" aria-label="Wiadomości'+(mn?", nowe: "+mn:"")+'">'+PD_KOP+B(mn,"msg")+'</a>'}
-var PDV="19";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
+var PDV="20";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
 function pdHook(){if(window.GPPD)GPPD.przeczytane=function(k){var u=me();if(k!=="pow"||!u)return;POWN.n=0;try{var c=hdrC(u.id);c.pow=0;localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}renderUser()}}
 document.addEventListener("gppd",pdHook);
 // budowa paska bez liczb i opisów (porównanie: czy trzeba wstawiać od nowa)
@@ -138,15 +140,15 @@ function renderUser(){var c=$("uchip");if(!c)return;var u=me();setTimeout(fitChi
   if(!u){steamChecked=null;try{["hdr.h","pd.p","pd.m"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}c.__k=null;c.innerHTML='<button class="ubtn" id="ulogin" type="button"><span class="uav">'+USER_ICON+'</span><span class="unm">Zaloguj się</span></button>'+steamChip();$("ulogin").onclick=openLogin;return}
   var RL=rolaZ(u.id),n=nick()||"Użytkownik",a=myAvatar(),L=function(h,t){return '<a class="btn" href="'+h+'" style="display:block;text-align:center;margin-bottom:6px">'+t+'</a>'};
   if(!(u.id in LVM)){var lc=0;try{lc=+localStorage.getItem("lv."+u.id)||0}catch(e){}lvFetch([u.id]).then(function(ok){if(ok){try{localStorage.setItem("lv."+u.id,String(LVM[u.id]))}catch(e){}if(LVM[u.id]!==lc)renderUser()}});if(lc>0)LVM[u.id]=lc} // poziom zapamiętany w przeglądarce – „Lv” od razu, w tle sprawdzamy zmianę
-  if(POWN.u!==u.id)powFetch(u.id);var pn=POWN.u===u.id?POWN.n:0,mn=POWN.u===u.id?POWN.m:0,sn=(RL==="mod"||RL==="admin")&&POWN.u===u.id?+POWN.s||0:0,dn=RL==="admin"&&POWN.u===u.id?+POWN.d||0:0;
-  var fc=favC(),fa=fc.n+ulN(),menu=L("/#/profil","<i class=ik-user></i> Mój profil"+liczSpan("pow",pn,"bd"))+L("/#/profil/"+u.id+"/wiadomosci","<i class=ik-mail></i> Wiadomości"+liczSpan("msg",mn,"bd"))+L("/#/ulubione","♥ Moje ulubione "+liczSpan("fav",fa,"","p","opacity:.7;")+liczSpan("favun",fc.un,"bd","nowe"))+L("/#/steam","<i class=ik-pad></i> Moje gry ze Steam")+(RL==="mod"||RL==="admin"?L(RL==="admin"?"/#/pulpit":"/#/zgloszenia","<i class=ik-chart></i> "+(RL==="admin"?"Pulpit":"Moderacja")+liczSpan("pul",sn+dn,"bd")):"")+(RL==="dev"&&statGr(u.id)?L("/#/panel","<i class=ik-chart></i> Panel twórcy"):"")+L("/#/konto","<i class=ik-gear></i> Ustawienia konta");
+  if(POWN.u!==u.id)powFetch(u.id);var pn=POWN.u===u.id?POWN.n:0,mn=POWN.u===u.id?POWN.m:0,sn=(RL==="mod"||RL==="admin")&&POWN.u===u.id?+POWN.s||0:0,kn=(RL==="mod"||RL==="admin")&&POWN.u===u.id?+POWN.k||0:0,dn=RL==="admin"&&POWN.u===u.id?+POWN.d||0:0;
+  var fc=favC(),fa=fc.n+ulN(),menu=L("/#/profil","<i class=ik-user></i> Mój profil"+liczSpan("pow",pn,"bd"))+L("/#/profil/"+u.id+"/wiadomosci","<i class=ik-mail></i> Wiadomości"+liczSpan("msg",mn,"bd"))+L("/#/ulubione","♥ Moje ulubione "+liczSpan("fav",fa,"","p","opacity:.7;")+liczSpan("favun",fc.un,"bd","nowe"))+L("/#/steam","<i class=ik-pad></i> Moje gry ze Steam")+(RL==="mod"||RL==="admin"?L(RL==="admin"?"/#/pulpit":"/#/zgloszenia","<i class=ik-chart></i> "+(RL==="admin"?"Pulpit":"Moderacja")+liczSpan("pul",sn+kn+dn,"bd")):"")+(RL==="dev"&&statGr(u.id)?L("/#/panel","<i class=ik-chart></i> Panel twórcy"):"")+L("/#/konto","<i class=ik-gear></i> Ustawienia konta");
   // (6.12) cały „chip” użytkownika (zdjęcie, nick, 🔔 ✉️) wstawiany tylko, gdy coś się w nim zmieniło – wcześniej po odświeżeniu 7× w kilka sekund
-  var ch='<span class="hicons">'+pdIk(pn,mn)+'</span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav">'+(a?'<img alt="" referrerpolicy="no-referrer" src="'+esc(a)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'</span><span class="unm">'+esc(n)+'</span>'+(LVM[u.id]?'<span class="ulv hv" title="Poziom '+LVM[u.id]+'">'+LVM[u.id]+'</span>':'')+liczSpan("ubn",fc.un+sn+dn,"bn")+'</button><div class="umenu" id="umenu">'+menu+'<button class="btn" id="ulo" type="button">Wyloguj się</button></div>'+steamChip();
+  var ch='<span class="hicons">'+pdIk(pn,mn)+'</span><button class="ubtn" id="ubtn" type="button" aria-haspopup="true"><span class="uav">'+(a?'<img alt="" referrerpolicy="no-referrer" src="'+esc(a)+'" onerror="this.remove()">':esc(n.charAt(0).toUpperCase()))+'</span><span class="unm">'+esc(n)+'</span>'+(LVM[u.id]?'<span class="ulv hv" title="Poziom '+LVM[u.id]+'">'+LVM[u.id]+'</span>':'')+liczSpan("ubn",fc.un+sn+kn+dn,"bn")+'</button><div class="umenu" id="umenu">'+menu+'<button class="btn" id="ulo" type="button">Wyloguj się</button></div>'+steamChip();
   // (6.12) wstawiamy tylko przy zmianie BUDOWY (zdjęcie, nick, poziom, rola, Steam połączony…); same liczby zmienia liczUstaw – bez podmiany paska.
   // Migawka paska (hdr.h) o tej samej budowie jest przyjmowana bez podmiany.
   var kl=chKlucz(ch);if(c.__k!==kl&&c.innerHTML&&chKlucz(c.innerHTML)===kl)c.__k=kl;
   if(c.__k!==kl){c.innerHTML=ch;c.__k=kl}
-  liczUstaw("pow",pn);liczUstaw("msg",mn);liczUstaw("sub",sn);liczUstaw("pul",sn+dn);liczUstaw("ubn",fc.un+sn+dn);liczUstaw("fav",fa);liczUstaw("favun",fc.un);
+  liczUstaw("pow",pn);liczUstaw("msg",mn);liczUstaw("sub",sn);liczUstaw("pul",sn+kn+dn);liczUstaw("ubn",fc.un+sn+kn+dn);liczUstaw("fav",fa);liczUstaw("favun",fc.un);
   [["pow",pn,"Powiadomienia"],["msg",mn,"Wiadomości"]].forEach(function(x){var e=c.querySelector('.hic[data-pd="'+x[0]+'"]');if(!e)return;var t=x[2]+(x[1]?" – nowe: "+x[1]:""),al=x[2]+(x[1]?", nowe: "+x[1]:"");if(e.title!==t)e.title=t;if(e.getAttribute("aria-label")!==al)e.setAttribute("aria-label",al)});
   var sd=steamDane();liczUstaw("steam",+sd.n||0);liczUstaw("steamun",sd.un);
   var sc0=c.querySelector("#steamchip"),scT=steamChipTytul();if(sc0&&sc0.title!==scT)sc0.title=scT;
@@ -634,7 +636,7 @@ window.__gp={sb:sb,me:me,nick:nick,avatar:myAvatar,role:function(){return myRole
   // (6.12) nowe liczby powiadomień / wiadomości od razu w pasku (np. Tawerna po przeczytaniu rozmowy; test „bez odświeżania”)
   ustawLiczby:function(pn,mn){var u=me();if(!u)return;if(POWN.u!==u.id)POWN={u:u.id,n:0,m:0,s:0};if(pn!=null)POWN.n=+pn||0;if(mn!=null)POWN.m=+mn||0;renderUser()}}; // (2.12) czat w Tawernie: po przeczytaniu rozmowy pasek u góry od razu bez starej liczby
 // (2.12) po wylogowaniu: z pamięci znikają moje ❤️ (rozmowy „kr”), wpisy Tawerny z moimi głosami/sercami, własny profil i pulpit admina
-function prywCzysc(){try{if(!localStorage.getItem("sb-qbozpokxgtspwdxvbevv-auth-token"))localStorage.removeItem("ul.c")}catch(e){}try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
+function prywCzysc(){try{if(!localStorage.getItem("sb-qbozpokxgtspwdxvbevv-auth-token"))["ul.c","mod.c","kar.c"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}try{var c=JSON.parse(localStorage.getItem("kr")||"{}")||{},z=false;Object.keys(c).forEach(function(k){if(c[k]&&c[k].u){delete c[k].u;delete c[k].m;z=true}});if(z)localStorage.setItem("kr",JSON.stringify(c));
   ["tw.f","tw.t","tw.pf"].forEach(function(k){var m=JSON.parse(localStorage.getItem(k)||"{}")||{},y=false;Object.keys(m).forEach(function(x){if(m[x]&&m[x].u){delete m[x];y=true}});if(y)localStorage.setItem(k,JSON.stringify(m))});localStorage.removeItem("pul.c");localStorage.removeItem("tw.me");localStorage.removeItem("tw.cp");localStorage.removeItem("ocm");localStorage.removeItem("hdr.h")}catch(e){}}
 // (2.12) konto założone po kliknięciu zachęty w „Bezpieczeństwie pliku” (rej.z = czas kliknięcia) → +1 „tz_rej” na Pulpicie (baza sprawdza świeżość konta i liczy raz)
 function rejZ(){try{var u=me(),t=+localStorage.getItem("rej.z")||0;if(!t)return;if(Date.now()-t>864e5){localStorage.removeItem("rej.z");return}if(!u||!sb)return;

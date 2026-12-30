@@ -86,6 +86,9 @@
     // (14.12) gra z ulubionych w promocji (Super okazje; kom_id = /tawerna/d/okazje/?ok=<id>, moj = gra, tresc = „−90% · 12,99 zł w GOG”, avatar = obrazek)
     (a.pw||[]).forEach(function(x){if(x.typ!=="okazja")return;var t=new Date(x.created_at).getTime(),l=String(x.kom_id||"/");if(!/^\/[^\/]/.test(l)&&l!=="/")l="/";
       items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">🏷️ <b>'+esc(x.moj)+'</b> jest w promocji: '+esc(x.tresc||"")+'<span class="hdt">♥ Ulubione · '+ile(x.created_at)+'</span></span></a>'})});
+    // (30.12) kary: upomnienie, strike, koniec kary, odpowiedź na odwołanie (powiad_sys typ „kara”) – prowadzi do „Stan konta”
+    (a.pw||[]).forEach(function(x){if(x.typ!=="kara")return;var t=new Date(x.created_at).getTime();
+      items.push({t:t,h:'<a class="hdi" href="/#/stan-konta">'+av(null,"","!","#8f2330")+'<span class="hdx"><b>'+esc(x.moj)+'</b>'+(x.tresc?'<span class="hdq">'+esc(cut(x.tresc,220))+'</span>':'')+'<span class="hdt">Stan konta · '+ile(x.created_at)+'</span></span></a>'})});
     // (15.12) DEV: plik jego grupy dostał czerwony wynik – pobieranie wstrzymane (powiad_sys typ „skan”, kom_id = /#/panel)
     (a.pw||[]).forEach(function(x){if(x.typ!=="skan")return;var t=new Date(x.created_at).getTime(),l=String(x.kom_id||"/");if(!/^\/[^\/]/.test(l)&&l!=="/")l="/";
       items.push({t:t,h:'<a class="hdi" href="'+esc(l)+'">'+av(x.avatar||null,x.moj)+'<span class="hdx">⛔ <b>'+esc(x.moj)+'</b> – '+esc(x.tresc||"pobieranie wstrzymane")+'<span class="hdt">🛡️ Panel twórcy · '+ile(x.created_at)+'</span></span></a>'})});
@@ -188,6 +191,25 @@
     if(!t.closest("#kmenu"))kmZamknij()},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")kmZamknij()});
   window.addEventListener("hashchange",kmZamknij);window.addEventListener("resize",function(){if(!KMQ.matches)kmZamknij()});
+
+  // ---------- (30.12) stan konta: wyciszenie i blokada (kary z zakładki Moderacja) ----------
+  // Karę pilnuje baza; tu tylko mówimy o niej graczowi. Pamięć „kar.c” {u,t,s} (kasowana po wylogowaniu): ukarany widzi pasek / ekran od razu po odświeżeniu.
+  // Bazę pytamy rzadko: bez kary raz na 15 min, z karą raz na 2 min, a od razu – gdy baza odrzuci zapis z powodu kary albo na widoku #/stan-konta.
+  var SKV="1",KTR=0,KOST=0;
+  function karC(){try{var c=JSON.parse(localStorage.getItem("kar.c")||"null"),u=uid();if(!u){var j=JSON.parse(localStorage.getItem("ja.c")||"null");u=j&&j.id;if(u&&!Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))u=null}return c&&u&&c.u===u?c:null}catch(e){return null}}
+  function karTrwa(s){return !!(s&&s.skutek&&(s.stale||new Date(s["do"])>Date.now()))}
+  function karRys(){var c=karC(),s=c&&c.s,sk=!!window.onSk,el=sk?document.getElementById("skview"):null;
+    if(!window.GPSK){if(!sk&&!karTrwa(s))return;if(!document.getElementById("skjs")){var j=document.createElement("script");j.id="skjs";j.src="/stan-konta.js?v="+SKV;j.onload=karRys;document.head.appendChild(j)}return}
+    GPSK.rys(s,el,uid()||c?(c?true:null):(window.authWait&&window.authWait()?null:false))}
+  function karSpr(od){var u=uid(),b=db();if(!u||!b||KTR)return;var c=karC();if(!od&&c&&Date.now()-c.t<(karTrwa(c.s)?12e4:9e5))return;KTR=1;
+    b.rpc("moj_stan").then(function(r){KTR=0;if(r.error||uid()!==u)return;try{localStorage.setItem("kar.c",JSON.stringify({u:u,t:Date.now(),s:r.data||null}))}catch(e){}karRys()},function(){KTR=0})}
+  // komunikat z bazy „Nie możesz teraz pisać…” / „Twoje konto jest zablokowane…” → od razu sprawdź stan (najwyżej raz na 5 s)
+  function karBlad(m){if(!/Nie możesz teraz pisać|konto jest zablokowane/i.test(String(m||"")))return false;if(Date.now()-KOST>5000){KOST=Date.now();setTimeout(function(){karSpr(1)},0)}return true}
+  window.GPSTAN={blad:karBlad,spr:karSpr,db:db,ekran:function(){karRys();karSpr(1)}};
+  if(window.onSk||karC())karRys();
+  [1500,5000,15000].forEach(function(t){setTimeout(karSpr,t)});setInterval(function(){if(!document.hidden)karSpr()},6e4);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)karSpr()});
+  window.addEventListener("hashchange",function(){setTimeout(karRys,0)});
 
   window.GPPD={zamknij:zamknij,przeczytane:null};
   try{document.dispatchEvent(new Event("gppd"))}catch(e){}

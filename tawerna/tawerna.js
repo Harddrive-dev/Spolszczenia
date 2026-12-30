@@ -1623,7 +1623,7 @@ function okDarmoRys(){var el=$("okdr");if(!el)return;var a=okDarmoLista();if(OKD
   put(el,'<div class="oksec okfh">'+oki("gift")+'<b>Za darmo teraz</b>'+(a.length?'<small>'+a.length+'</small>':'')+'<span class="okse">– odbierz, zanim się skończy; gry „na zawsze” zostają na koncie</span>'+(isAdmin()?'<button type="button" class="okfadd" data-okadd="1" title="Bot nie znalazł darmowej gry? Dodaj ją ręcznie (widzi tylko admin)">+ Dodaj darmową grę</button>':'')+'</div>'+okCzHtml()+
     (a.length?'<div class="okfr">'+a.map(okDarmoKafel).join("")+'</div>':OKDR?'<p class="okfnone">Teraz nie ma darmowych gier. Gdy jakaś się pojawi, zobaczysz ją tutaj.</p>':OKDRB?'<div class="okfr"><div class="okfsk okfzle">Nie udało się wczytać darmowych gier. Za chwilę spróbuję jeszcze raz.</div></div>':'<div class="okfr"><div class="twsk okfsk"></div><div class="twsk okfsk"></div><div class="twsk okfsk"></div></div>'))}
 // (16.12 wieczorem, prośba właściciela) admin dodaje darmową grę ręcznie, gdy bot FreeStuff jej nie znalazł (np. Skull and Bones) – funkcja darmowe-gry v6
-// {akcja:"podglad"} = nazwa i obrazek ze strony sklepu (podpowiedź), {akcja:"dodaj"} = zapis + ew. ogłoszenie na #gorące-okazje, {akcja:"usun"} = koniec daty
+// {akcja:"podglad"} = nazwa i obrazek ze strony sklepu (podpowiedź), {akcja:"dodaj"} = zapis + ew. ogłoszenie na #gry-za-darmo, {akcja:"usun"} = koniec daty
 var OKDSK=["Steam","Epic Games Store","GOG","Prime Gaming","Ubisoft Store","EA app","Humble Bundle","itch.io"];
 function okDarmoSkF(u){var x=okBez(u||"");return /s\.team|steampowered|steamcommunity/.test(x)?"Steam":/epicgames/.test(x)?"Epic Games Store":/gog\.com/.test(x)?"GOG":/amazon|primegaming|gaming\.amazon/.test(x)?"Prime Gaming":/ubisoft|ubi\.com/.test(x)?"Ubisoft Store":/ea\.com|origin\.com/.test(x)?"EA app":/humblebundle/.test(x)?"Humble Bundle":/itch\.io/.test(x)?"itch.io":""}
 function okDarmoForm(){if(!isAdmin()||!sb)return;var o=document.createElement("div");o.className="twov";
@@ -1638,7 +1638,7 @@ function okDarmoForm(){if(!isAdmin()||!sb)return;var o=document.createElement("d
     '<p class="twdza okfdd">Bez daty gra zniknie z listy sama po 14 dniach.</p>'+
     '<label class="twdzf"><span>Obrazek <small>(adres; dla Steama nie trzeba)</small></span><input class="twin" id="okdi" type="url" maxlength="500" placeholder="https://…"></label>'+
     '<div class="okfpv" id="okdp" hidden></div>'+
-    '<label class="twdzch"><input type="checkbox" id="okdx" checked> Ogłoś na Discordzie (#🔥・gorące-okazje)</label>'+
+    '<label class="twdzch"><input type="checkbox" id="okdx" checked> Ogłoś na Discordzie (#🎁・gry-za-darmo)</label>'+
     '<p class="twerr" id="okde" hidden></p><div class="twrow"><button type="button" class="twsmall" data-k="0">Anuluj</button><button type="button" class="twpub" data-k="1">Dodaj</button></div></div>';
   var ost="";function end(){document.removeEventListener("keydown",kd);o.remove()}function kd(e){if(e.key==="Escape")end()}
   function err(m){var e=$("okde");e.textContent=m;e.hidden=!m}

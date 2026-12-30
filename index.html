@@ -5576,7 +5576,7 @@ function modBar(){var b=$("modbar");if(!b)return;var mj=modJa(),on=mj.mod&&(onAd
 var MDHASH="#/moderacja",SKHASH="#/stan-konta",onMd=false,onSk=false;
 // (30.12) MODERACJA (#/moderacja): skargi, kary, odwołania – osobny plik /moderacja.js, wczytywany tylko ADMINOWI i moderatorom; STAN KONTA gracza (#/stan-konta): /stan-konta.js.
 // Kary i uprawnienia pilnuje baza (repo bota: moderatorzy/kary.sql). Po zmianie w moderacja.js albo stan-konta.js podnieść numer ?v= (MDV tutaj, SKV w powiad.js).
-var MDV="1";
+var MDV="2";
 function mdJs(){if(window.GPMOD||$("mdjs"))return;var s=document.createElement("script");s.id="mdjs";s.src="/moderacja.js?v="+MDV;s.onerror=function(){s.remove();if(onMd)$("mdview").innerHTML='<p class="msg err">Nie udało się wczytać panelu. Odśwież stronę.</p>'};document.head.appendChild(s)}
 function showMd(h){enterView("md","Moderacja – GryPoPolsku.pl");if(window.GPMOD)GPMOD.pokaz(h);else mdJs()}
 function showSk(){enterView("sk","Stan konta – GryPoPolsku.pl");if(window.GPSTAN)GPSTAN.ekran()}

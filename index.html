@@ -5062,6 +5062,9 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
 var PUHASH="#/pulpit",onPul=false,PUL={zakres:"30d",mi:"odw",ka:"zm",gr:"pob",zr:"skad",A:{},U:{},A0:null,U0:null,baza:null,rozm:null,dev:null,mies:null,teraz:null,err:"",umErr:0,tT:null};
 var PUL_MC=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"],PUL_MD=["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
 var PUL_ZK=[["24h","24 godz.","24 godziny"],["7d","7 dni","7 dni"],["30d","30 dni","30 dni"],["12m","12 mies.","12 miesięcy"],["all","Cały czas","Cały czas"]];
+// gra po kluczu z gotowego spisu – gameByKey przegląda za każdym razem cały katalog, a Pulpit pyta o setki gier przy każdym rysowaniu (30.12: przycinało stronę co 10 s)
+function pulGra(k){if(!PUL.ix||PUL.ixI!==items||PUL.ixN!==items.length){var a=PUL.ix=new Map(),b=PUL.ix2=new Map();PUL.ixI=items;PUL.ixN=items.length;items.forEach(function(x){var q=keyOf(x);if(!a.has(q))a.set(q,x);if(x.id&&!x.osobna){q=slug(x.game||"");if(!b.has(q))b.set(q,x)}})}
+  return PUL.ix.get(k)||(k?PUL.ix2.get(k):undefined)}
 function pulDzien(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
 function pulWst(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return pulDzien(d)}   // dzień sprzed n dni (południe – zmiana czasu nie przesuwa daty)
 function pulN(n){return (+n||0).toLocaleString("pl-PL",{useGrouping:"always"})}
@@ -5083,7 +5086,7 @@ function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();i
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&onPul&&Date.now()-(PUL.ost||0)>20000)pulOdswiez()});
 function pulLaduj(){if(!CM||!me()||!isAdmin())return;PUL.zal=1;try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();pulTeraz();pulBaza();pulStat();pulDevLaduj()}
 // „Teraz na stronie” na żywo: osoby z ostatnich 5 min z Umami, bez przeglądarki admina (umami.disabled)
-async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.functions.invoke("pulpit",{body:{umami:"teraz"}});if(!r.error&&r.data&&r.data.teraz){PUL.teraz=r.data.teraz;if(onPul&&PUL.baza)renderPul()}}catch(e){}}
+async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.functions.invoke("pulpit",{body:{umami:"teraz"}});if(!r.error&&r.data&&r.data.teraz){PUL.teraz=r.data.teraz;if(onPul&&PUL.baza&&!pxTeraz())renderPul()}}catch(e){}}
 // konta, wpisy, zgłoszenia z Tawerny, ostatnie rozmowy
 async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTrakcie=1;
   try{var a=await Promise.all([sb.rpc("pulpit_baza"),sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(12)]);
@@ -5107,7 +5110,7 @@ function pulDevL(D){var w=[],ja=(me()||{}).id;(D.z||[]).forEach(function(r){var 
       w.push({t:r.created_at,kto:kto,co:"nowe spolszczenie",g:d.game||r.game||"",h:"/gra/"+gk+"/",na:[d.author,d.platform,d.ver&&d.ver!=="—"?"wersja "+d.ver:"",d.status].filter(Boolean).join(", "),x:d.link&&/^https?:/.test(d.link)?' <a href="'+esc(d.link)+'" target="_blank" rel="noopener">link ↗</a>':""});return}
     (d.changes||[]).forEach(function(c){var od=String(c.from==null?"":c.from),na=String(c.to==null?"":c.to),n=PULDEV_P[c.field]||c.field;
       w.push({t:r.created_at,kto:kto,co:(!od&&na?"dodane: ":od&&!na?"usunięte: ":"zmiana: ")+n,g:r.game||d.key||"",h:"/gra/"+slug(d.key||r.game||"")+"/",od:od?pulDevWart(c.field,od):"",na:na?pulDevWart(c.field,na):""})})});
-  (D.d||[]).forEach(function(r){var g=gameByKey(r.gra);w.push({t:r.created_at,kto:r.kto||"?",co:{"zrzut+":"nowy zrzut ekranu","zrzut-":"usunięty zrzut ekranu","zrzuty~":"nowa kolejność zrzutów"}[r.rodzaj]||r.rodzaj,g:g?g.game:r.gra||"",h:"/gra/"+encodeURIComponent(r.gra||"")+"/",na:r.opis||""})});
+  (D.d||[]).forEach(function(r){var g=pulGra(r.gra);w.push({t:r.created_at,kto:r.kto||"?",co:{"zrzut+":"nowy zrzut ekranu","zrzut-":"usunięty zrzut ekranu","zrzuty~":"nowa kolejność zrzutów"}[r.rodzaj]||r.rodzaj,g:g?g.game:r.gra||"",h:"/gra/"+encodeURIComponent(r.gra||"")+"/",na:r.opis||""})});
   (D.p||[]).forEach(function(r){w.push({t:r.created_at,kto:r.kto||"DEV",co:"wgrany plik",g:r.nazwa||"",h:"https://pliki.grypopolsku.pl/"+r.klucz,zew:1,na:plMB(+r.rozmiar||0)+(r.status==="gotowe"?"":r.status==="blad"?", nie doszedł w całości":", w trakcie")})});
   return w.sort(function(a,b){return a.t<b.t?1:-1})}
 async function pulDevLaduj(){if(!CM||!me()||!isAdmin()||!onPul)return;
@@ -5130,7 +5133,7 @@ function pulOkr(a,u){var z=PUL.zakres,A=PUL.A[z],U=PUL.U[z];if(z==="24h")return 
 function pulKonw(){var z=PUL.zakres,A=PUL.A[z],U=PUL.U[z],m={};if(z==="24h"?!U:!A)return null;
   var dod=function(k,w,p){var x=m[k]||(m[k]=[k,0,0]);x[1]+=w;x[2]+=p},um=function(d){if(!d)return;d.strony.forEach(function(x){var g=/^\/gra\/([a-z0-9-]+)$/.exec(x[0]);if(g)dod(g[1],+x[1],0)});d.pob.forEach(function(x){dod(x[0],0,+x[1])})};
   if(z==="24h")um(U.g24);else{(A.konw||[]).forEach(function(x){dod(x[0],+x[1],+x[2])});var D=U||PUL.U0;if(D&&D.dzis&&(A.dni||{})[D.dzien]===undefined)um(D.dzis)}
-  return Object.keys(m).map(function(k){return m[k]}).filter(function(x){var g=gameByKey(x[0]);return x[1]>0&&g&&(hasSp(g)||(g.spolszczenia||[]).some(function(s){return s&&s.link}))})}
+  return Object.keys(m).map(function(k){return m[k]}).filter(function(x){var g=pulGra(x[0]);return x[1]>0&&g&&(hasSp(g)||(g.spolszczenia||[]).some(function(s){return s&&s.link}))})}
 var PUL_MI=[["odw","Odwiedziny","odwiedzin"],["pob","Pobrania","pobrań"],["kon","Nowe konta","nowych kont"],["wpi","Wpisy i odpowiedzi","wpisów i odpowiedzi"],["gry","Nowe gry","nowych gier"]];
 // jedna miara: v = słupki okresu, p = ten sam okres wcześniej (albo null), s = suma, r = zmiana w % (null = nie ma z czym porównać), l = podpisy
 function pulSeria(k,DN){var z=PUL.zakres,B=PUL.baza||{},A=PUL.A0||{},U=PUL.U["24h"],o=k==="odw"?DN.o:k==="pob"?DN.p:k==="kon"?B.konta_dni||{}:k==="wpi"?B.wpisy_dni||{}:DN.g,v=[],p=[],l=[],i;
@@ -5151,7 +5154,7 @@ function pulZr(L){var m={};(L||[]).forEach(function(x){var n=String(x[0]||"").to
   return Object.keys(m).map(function(k){return {t:k,n:m[k]}}).sort(function(a,b){return b.n-a.n})}
 function pulKraj(id){var n="nieznany",f=/^[A-Z]{2}$/.test(id||"")?String.fromCodePoint.apply(null,id.split("").map(function(c){return 127397+c.charCodeAt(0)})):"";
   try{if(f)n=new Intl.DisplayNames(["pl"],{type:"region"}).of(id)||id}catch(e){n=id}return n}
-function pulStrona(p){var m;if(p==="/")return "Strona główna";if((m=/^\/gra\/([^/?#]+)/.exec(p))){var g=gameByKey(m[1]);return g?g.game:m[1]}if((m=/^\/platforma\/([^/]+)/.exec(p)))return "Gry na "+m[1].toUpperCase();
+function pulStrona(p){var m;if(p==="/")return "Strona główna";if((m=/^\/gra\/([^/?#]+)/.exec(p))){var g=pulGra(m[1]);return g?g.game:m[1]}if((m=/^\/platforma\/([^/]+)/.exec(p)))return "Gry na "+m[1].toUpperCase();
   var T={"/gra":"Katalog gier A–Z","/tawerna":"Tawerna","/aktualnosci":"Aktualności","/okazje":"Okazje","/polityka-prywatnosci.html":"Polityka prywatności"};if(T[p])return T[p];
   if((m=/^\/(aktualnosci|tawerna)\/(.+)$/.exec(p))){var s=m[2].replace(/^d\//,"dział ").replace(/^gra\//,"").replace(/^\d+-/,"").replace(/-/g," ");return (m[1]==="tawerna"?"Tawerna: ":"News: ")+s}return p}
 // ---- wyszukiwarka statystyk: gra albo autor (stan w PUL.sz, wynik zostaje przy odświeżaniu) ----
@@ -5163,9 +5166,9 @@ function pulSzPodp(){if(PUL.sz.w)return "";var q=srchWords(PUL.sz.q),qa=srchNorm
   var a=qa.length>1?pulSzAutorzy(qa).map(function(x){return '<button type="button" data-psa="'+esc(x[0])+'"><span>'+esc(x[0])+'</span><small>autor, gier: '+x[1]+'</small></button>'}).join(""):"";
   return a+g||'<p>Nic nie znaleziono</p>'}
 function pulSzWynik(){var w=PUL.sz.w;if(!w)return "";var kaf=function(t,n){return '<div><b>'+(n==null?'…':n===false?'brak':pulN(n))+'</b><span>'+t+'</span></div>'},ok={"24h":"dziś","7d":"7 dni","30d":"30 dni","12m":"12 miesięcy","all":"cały czas"}[w.z],
-  g=w.gra?gameByKey(w.gra):null,x='<section class="px-k px-wy" aria-label="Wynik wyszukiwania"><div class="t">'+(w.gra?'<a href="/gra/'+encodeURIComponent(w.gra)+'/">'+esc(g?g.game:w.gra)+'</a><span>'+esc(g?[g.author,platSkrot(g.platform)].filter(function(y){return y&&y!=="—"}).join(", "):"")+'</span>':'<b>'+esc(w.autor)+'</b><span>gier w katalogu: '+w.ile+'</span>')+'</div>';
+  g=w.gra?pulGra(w.gra):null,x='<section class="px-k px-wy" aria-label="Wynik wyszukiwania"><div class="t">'+(w.gra?'<a href="/gra/'+encodeURIComponent(w.gra)+'/">'+esc(g?g.game:w.gra)+'</a><span>'+esc(g?[g.author,platSkrot(g.platform)].filter(function(y){return y&&y!=="—"}).join(", "):"")+'</span>':'<b>'+esc(w.autor)+'</b><span>gier w katalogu: '+w.ile+'</span>')+'</div>';
   x+=kaf("pobrania, "+ok,w.pobO)+kaf("pobrania razem",w.pobR)+kaf("odwiedziny stron, "+ok,w.odwO)+kaf("odwiedziny razem",w.odwR)+'<button type="button" class="px-s" id="pusx">Zamknij</button>';
-  if(w.lista&&w.lista.length)x+='<div class="l"><span>Najczęściej pobierane:</span>'+w.lista.map(function(y){var h=gameByKey(y[0]);return '<button type="button" class="px-s" data-psg="'+esc(y[0])+'">'+esc(h?h.game:y[0])+' <b>'+pulN(y[1])+'</b></button>'}).join("")+'</div>';
+  if(w.lista&&w.lista.length)x+='<div class="l"><span>Najczęściej pobierane:</span>'+w.lista.map(function(y){var h=pulGra(y[0]);return '<button type="button" class="px-s" data-psg="'+esc(y[0])+'">'+esc(h?h.game:y[0])+' <b>'+pulN(y[1])+'</b></button>'}).join("")+'</div>';
   return x+(w.blad?'<p class="px-u">'+esc(w.blad)+'</p>':'')+'</section>'}
 function pulSzRys(){pxSet("pxpo",pulSzPodp());pxSet("pxwy",pulSzWynik())}
 // liczby gry / gier: zakończone dni z bazy (pulpit_gry) + dzisiejszy dzień z Umami; adres strony bywa inny niż klucz wpisu, więc pytamy o oba
@@ -5204,10 +5207,11 @@ function pulRozmUrl(w){var m=/^news:(.+)$/.exec(w.gra||"");if(m)return "/aktualn
 function pxSet(id,h){var e=$(id);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}   // ramka zmienia się tylko wtedy, gdy zmieniła się jej treść
 function pxTab(k,L){return '<div class="px-tb">'+L.map(function(x){return '<button type="button" class="px-s" data-px="'+k+':'+x[0]+'" aria-pressed="'+(PUL[k]===x[0])+'"'+(x[2]?' aria-label="'+x[2]+'"':'')+'>'+x[1]+'</button>'}).join("")+'</div>'}
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest(".px-w")){var o=document.createElement("span");o.className="ob";o.textContent=t.getAttribute("data-l")||"?";t.replaceWith(o)}},true);   // okładka się nie wczytała – litera
-function pxGra(k){var g=gameByKey(k);return g&&imgOk(g.img)?'<img alt="" loading="lazy" data-l="'+esc((g.game||"?").charAt(0).toUpperCase())+'" src="'+esc(g.img)+'">':'<span class="ob">'+esc((g?g.game:k||"?").charAt(0).toUpperCase())+'</span>'}
+function pxGra(k){var g=pulGra(k);return g&&imgOk(g.img)?'<img alt="" loading="lazy" data-l="'+esc((g.game||"?").charAt(0).toUpperCase())+'" src="'+esc(g.img)+'">':'<span class="ob">'+esc((g?g.game:k||"?").charAt(0).toUpperCase())+'</span>'}
 // pasek listy: {t, n, h: link, k: klucz gry (okładka), p: udział}
 function pxLista(L,mx,brak){if(L===null)return '<p class="px-u"><span class="spn"></span>Wczytuję…</p>';if(!L.length)return '<p class="px-u">'+(brak||"Brak danych w tym okresie.")+'</p>';mx=mx||Math.max.apply(0,L.map(function(x){return x.n}));
   return '<div class="px-li">'+L.map(function(x){var z=x.h?"a":"div";return '<'+z+(x.h?' href="'+esc(x.h)+'"':'')+' class="px-w'+(x.k?'':' b')+'" style="--w:'+(mx?x.n/mx*100:0).toFixed(1)+'%">'+(x.k?pxGra(x.k):'')+'<span>'+esc(x.t)+'</span>'+(x.p!=null?'<small>'+x.p+'</small>':'')+'<b>'+(x.v||pulN(x.n))+'</b></'+z+'>'}).join("")+'</div>'}
+function pxTeraz(){if(!$("pxte")||!$("pxte")._h)return false;pxSet("pxte",pxTerazHtml());return true}   // co 10 s zmienia się tylko ta jedna ramka
 function pxTerazHtml(){var T=PUL.teraz,n=T?+T.razem||0:null,M=pulMapa((PUL.A0||{}).godz),mx=0,t=new Date(),zw=M[(t.getDay()+6)%7][t.getHours()],U=PUL.U0,g=U&&U.dzis&&+U.dzis.godz[pulDzien(t)+" "+String(t.getHours()).padStart(2,"0")]||0;M.forEach(function(r){r.forEach(function(v){if(v>mx)mx=v})});
   var sp=n===null?zw<=mx*.4:n===0||(n<=2&&zw<=mx*.6)||n<=mx*.2,TG={glowna:"Strona główna",gra:"Strony gier",tawerna:"Tawerna",aktualnosci:"Aktualności",okazje:"Okazje"},w=T&&T.gdzie?Object.keys(T.gdzie).filter(function(k){return +T.gdzie[k]}).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}):[];
   return '<div class="px-te"><i aria-hidden="true"></i><b>'+(n===null?"…":pulN(n))+'</b><span>'+(n===1?"osoba":n%10>1&&n%10<5&&(n%100<12||n%100>14)?"osoby":"osób")+' na stronie teraz</span><em'+(sp?'':' class="t"')+'>'+(n===0?"Nikogo nie ma, dobry moment na zmiany":sp?"Spokojnie, dobry moment na zmiany":"Sporo osób, lepiej wgrywać później")+'</em></div>'+
@@ -5233,14 +5237,14 @@ var PXK=["#ff4d64","#74b895","#f0b04a","#7ca6d8"];
 function pxOs(n){n=String(n||"?");var s=0;for(var i=0;i<n.length;i++)s=(s*31+n.charCodeAt(i))%9973;return '<span class="px-av" aria-hidden="true" style="--c:'+PXK[s%4]+'">'+esc(n.charAt(0).toUpperCase())+'</span>'}
 function pxKanalHtml(){var h=pxTab("ka",[["zm","Zmiany w katalogu"],["ro","Rozmowy"]])+'<div class="px-ka" tabindex="0">',dz="",gd=function(t){var x=new Date(t);return String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")},
     dn=function(t){var d=pulDzien(t);if(d===dz)return "";dz=d;return '<div class="dz">'+(d===pulWst(0)?"Dziś":d===pulWst(1)?"Wczoraj":+d.slice(8)+" "+PUL_MC[+d.slice(5,7)-1])+'</div>'};
-  if(PUL.ka==="ro")h+=PUL.rozm===null?'<p class="px-u"><span class="spn"></span>Wczytuję…</p>':PUL.rozm.map(function(w){var dzi=w.gra&&dzInfo(w.gra),g=w.gra&&!dzi&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
+  if(PUL.ka==="ro")h+=PUL.rozm===null?'<p class="px-u"><span class="spn"></span>Wczytuję…</p>':PUL.rozm.map(function(w){var dzi=w.gra&&dzInfo(w.gra),g=w.gra&&!dzi&&!/^news:/.test(w.gra)?pulGra(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
       return dn(w.created_at)+'<a class="px-r" href="'+esc(pulRozmUrl(w))+'">'+pxOs(w.author)+'<span class="c"><span class="n"><span><b>'+esc(w.author||"Gracz")+'</b> <small>'+esc(gdzie)+'</small></span><time>'+gd(w.created_at)+'</time></span><span class="o">'+esc(twPlain(w.bez_tytulu?w.tresc:w.tytul||"").replace(/\s+/g," ").slice(0,140))+'</span></span></a>'}).join("")||'<p class="px-u">Jeszcze nikt nic nie napisał.</p>';
   else h+=!PUL.dev?'<p class="px-u"><span class="spn"></span>Wczytuję…</p>':pulDevL(PUL.dev).slice(0,60).map(function(x){return dn(x.t)+'<div class="px-r">'+pxOs(x.kto)+'<span class="c"><span class="n"><span><b>'+esc(x.kto)+'</b> <small>'+esc(x.co)+'</small></span><time>'+gd(x.t)+'</time></span><a class="g" href="'+esc(x.h)+'"'+(x.zew?' target="_blank" rel="noopener"':'')+'>'+esc(x.g)+'</a>'+
       (x.od||x.na||x.x?'<span class="o">'+(x.od?'<s>'+esc(x.od)+'</s> ':'')+(x.od&&x.na?'<small>na</small> ':'')+esc(x.na||"")+(x.x||"")+'</span>':'')+'</span></div>'}).join("")||'<p class="px-u">W ostatnich 30 dniach nikt z ekipy nic nie zmieniał.</p>';
   return h+'</div>'}
 function pxKonwHtml(){var K=pulKonw(),h='<div class="hd k"><h3>Od wejścia do pobrania</h3><small>strony gier, które mają u nas plik</small></div>';if(K===null)return h+pxLista(null);var w=0,p=0;K.forEach(function(x){w+=x[1];p+=x[2]});if(!w)return h+'<p class="px-u">Brak danych w tym okresie.</p>';
   var sr=p/w,pr=PUL.zakres==="24h"?8:20,sl=K.filter(function(x){return x[1]>=pr&&x[2]/x[1]<sr*.75}).sort(function(a,b){return (b[1]*sr-b[2])-(a[1]*sr-a[2])}).slice(0,4);
-  return h+'<div class="px-du"><b>'+pulN(Math.round(sr*100))+'</b><span>pobrań na 100 wejść</span></div><div class="px-li"><h4>Dużo wejść, mało pobrań. Warto zajrzeć</h4>'+(sl.map(function(x){var g=gameByKey(x[0]);return '<a class="px-w" href="/gra/'+encodeURIComponent(x[0])+'/">'+pxGra(x[0])+'<span>'+esc(g.game)+'</span><small>'+pulN(x[1])+' wejść</small><b>'+Math.round(x[2]/x[1]*100)+'</b></a>'}).join("")||'<p class="px-u">Żadna gra nie odstaje od średniej.</p>')+'</div>'}
+  return h+'<div class="px-du"><b>'+pulN(Math.round(sr*100))+'</b><span>pobrań na 100 wejść</span></div><div class="px-li"><h4>Dużo wejść, mało pobrań. Warto zajrzeć</h4>'+(sl.map(function(x){var g=pulGra(x[0]);return '<a class="px-w" href="/gra/'+encodeURIComponent(x[0])+'/">'+pxGra(x[0])+'<span>'+esc(g.game)+'</span><small>'+pulN(x[1])+' wejść</small><b>'+Math.round(x[2]/x[1]*100)+'</b></a>'}).join("")||'<p class="px-u">Żadna gra nie odstaje od średniej.</p>')+'</div>'}
 function pxSzukHtml(){var U=PUL.U[PUL.zakres],S=U&&U.okres?U.okres.szukane:null,m={};(S||[]).forEach(function(x){var k=srchNorm(x[0]).trim();if(!k)return;if(!m[k])m[k]={t:x[0],n:0};m[k].n+=+x[1]||0});
   // pomijamy to, co w międzyczasie doszło do katalogu
   var il=(items||[]).length,L=[];if(PUL.jeN!==il){PUL.jeN=il;PUL.je={}}Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).some(function(k){if(!(k in PUL.je)){var w=srchWords(k);PUL.je[k]=items.some(function(g){return srchHit(g,w)})}if(!PUL.je[k])L.push(m[k]);return L.length>=7});
@@ -5249,7 +5253,7 @@ function pxKimHtml(){var U=PUL.U[PUL.zakres],o=U&&U.okres,h='<div class="hd k"><
   var P=[["Pierwszy raz",o.nowi,"Wracają",o.wraca],["Komputer",o.komputer,"Telefon i tablet",o.telefon],["Tylko jedna strona",o.jedna,"Kilka stron",(+o.wizyty||0)-(+o.jedna||0)]].map(function(x){var s=(+x[1]||0)+(+x[3]||0);if(!s)return '<div><p><span>'+x[0]+'</span><span>'+x[2]+'</span></p><small>Brak danych</small></div>';var a=Math.round(x[1]/s*100);
     return '<div><p><span>'+x[0]+' <b>'+a+'%</b></span><span>'+x[2]+' <b>'+(100-a)+'%</b></span></p><div aria-hidden="true"><i style="width:'+a+'%"></i><i></i></div></div>'});
   return h+'<div class="px-kim">'+P.join("")+'</div>'}
-function pxGryHtml(){var L=PUL.gr==="pob"?pulOkr("pob","pob"):pulOkr("strony","strony");if(L)L=PUL.gr==="pob"?L.filter(function(x){return gameByKey(x[0])}).slice(0,8).map(function(x){return {t:gameByKey(x[0]).game,n:x[1],k:x[0],h:"/gra/"+x[0]+"/"}}):L.slice(0,8).map(function(x){var m=/^\/gra\/(.+)$/.exec(x[0]);return {t:pulStrona(x[0]),n:x[1],k:m&&m[1],h:/\.html$|\/$/.test(x[0])?x[0]:x[0]+"/"}});
+function pxGryHtml(){var L=PUL.gr==="pob"?pulOkr("pob","pob"):pulOkr("strony","strony");if(L)L=PUL.gr==="pob"?L.filter(function(x){return pulGra(x[0])}).slice(0,8).map(function(x){return {t:pulGra(x[0]).game,n:x[1],k:x[0],h:"/gra/"+x[0]+"/"}}):L.slice(0,8).map(function(x){var m=/^\/gra\/(.+)$/.exec(x[0]);return {t:pulStrona(x[0]),n:x[1],k:m&&m[1],h:/\.html$|\/$/.test(x[0])?x[0]:x[0]+"/"}});
   return pxTab("gr",[["pob","Najczęściej pobierane"],["odw","Odwiedzane"]])+pxLista(L)}
 function pxZrHtml(){var z=PUL.zr,h=pxTab("zr",[["skad","Skąd przychodzą"],["kraj","Kraje"],["kto","Kto pobiera"]]),U=PUL.U[PUL.zakres],L=null,bo="";
   if(z==="kto"){var kt=U&&U.okres&&U.okres.kto;L=U?pulZr(kt||[]):PUL.umErr?[]:null}else if(z==="kraj"){var K=pulOkr("kraje","kraje");if(K){var sk=pulSum(K),b=K.filter(function(x){return ["AR","BD","PK","IN","ID","VN","BR","NG","EG","PH","SG","CN"].indexOf(x[0])>-1&&x[1]>sk*.01});L=K.map(function(x){return {t:pulKraj(x[0]),n:+x[1]}});
@@ -5264,7 +5268,7 @@ function pxMiesHtml(DN){var MS=[],m=new Date(2026,9,1),t=new Date(),B=PUL.baza||
   if(p)op.push(bz?"Zmiana wobec 1–"+dd+" "+PUL_MC[+p.slice(5)-1]+".":"Zmiana w porównaniu z "+MN[+p.slice(5)-1]+".");if(w==="2026-10"||p==="2026-10")op.push("Październik jest niepełny, odwiedziny liczymy od 23 października.");if(w==="2026-12")op.push("Pobrania liczymy od 2 grudnia.");
   return '<div class="hd"><h3><label for="pumies">Miesiąc</label></h3><select id="pumies">'+MS.slice().reverse().map(function(x){return '<option value="'+x+'"'+(x===w?' selected':'')+'>'+PUL_MD[+x.slice(5)-1]+' '+x.slice(0,4)+'</option>'}).join("")+'</select></div><div class="px-mi">'+
     ws("Odwiedziny",DN.o,"2026-10")+ws("Pobrania",DN.p,"2026-12")+ws("Nowe konta",B.konta_dni)+ws("Wpisy i odpowiedzi",B.wpisy_dni)+ws("Nowe gry",DN.g)+'</div><p class="px-u">'+op.join(" ")+'</p>'+(rek?'<b class="px-re">Rekordowy miesiąc</b>':'')}
-function renderPul(){var v=$("pulview");if(!v)return;var nap=function(t){v.innerHTML='<div class="px"><div class="px-hd"><h2>Pulpit</h2></div><p class="msg">'+t+'</p></div>';v._sz=0};
+function renderPul(){var v=$("pulview");if(!v)return;PUL.ix=null;var nap=function(t){v.innerHTML='<div class="px"><div class="px-hd"><h2>Pulpit</h2></div><p class="msg">'+t+'</p></div>';v._sz=0};
   if(!CM)return nap("Pulpit jest chwilowo niedostępny.");
   pulPam();var zp=!!(PUL.zPam&&me()&&me().id===PUL.zPam);   // pamięć tego samego konta admina – pokazujemy od razu, zanim wczyta się rola
   if(!zp&&(authWait()||(me()&&!roleLoaded)))return nap('<span class="spn"></span>Sprawdzam uprawnienia…');

@@ -52,8 +52,12 @@ html.wyg2 .hbar .themes .tb:hover{border-color:var(--accent)}
 html.wyg2 .hbar .uchip>.ubtn .ulv.hv,html.wyg2 .hbar .twnw{border-color:var(--bg)}
 
 /* mniej miejsca: najpierw znika napis przy Discordzie, potem nick, potem menu schodzi do drugiego rzędu (przesuwane palcem) */
-@media (max-width:1560px){html.wyg2 header.hbar{gap:20px}html.wyg2 .hbar .btns .btn{padding:10px 11px;font-size:15px}html.wyg2 .hbar .btns .btn.dc{font-size:0;gap:0;padding:10px 12px}html.wyg2 .hbar .btns .btn.dc svg{margin:0}}
-@media (max-width:1360px){html.wyg2 .hbar .ubtn:not(:has(.uav svg)) .unm{display:none}html.wyg2 .hbar .ubtn:not(:has(.uav svg)){padding-right:2px}html.wyg2 .hbar .btns .btn{padding:9px 9px}html.wyg2 .wrap{padding-left:32px;padding-right:32px}}
+@media (min-width:1261px) and (max-width:1800px){html.wyg2 .hbar .unm{max-width:96px}}
+@media (max-width:1640px){html.wyg2 header.hbar{gap:20px}html.wyg2 .hbar .btns .btn{padding:10px 11px;font-size:15px}html.wyg2 .hbar .btns .btn.dc{font-size:0;gap:0;padding:10px 12px}html.wyg2 .hbar .btns .btn.dc svg{margin:0}}
+/* (30.12) doszły „Oceny”: długi nick jest ucinany (…), sam Discord bez napisu od 1640 px, nick znika już od 1480 px, a od 1310 px odstępy są jeszcze ciaśniejsze (test: testy/pasek-gorny.py w repo bota) */
+@media (max-width:1480px){html.wyg2 .hbar .ubtn:not(:has(.uav svg)) .unm{display:none}html.wyg2 .hbar .ubtn:not(:has(.uav svg)){padding-right:2px}html.wyg2 .hbar .btns .btn{padding:9px 9px}}
+@media (max-width:1360px){html.wyg2 .wrap{padding-left:32px;padding-right:32px}}
+@media (max-width:1310px){html.wyg2 header.hbar{gap:16px}html.wyg2 .hbar .btns .btn{padding:9px 7px}html.wyg2 .hbar .btns .btn.dc{padding:9px 10px}}
 @media (max-width:1260px){
   html.wyg2{--hh:58px;scroll-padding-top:calc(14px + env(safe-area-inset-top,0px))}
   html.wyg2 header.hbar{position:relative;top:auto;flex-wrap:wrap;gap:0 12px;padding:8px 0 6px;margin-bottom:16px}

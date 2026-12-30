@@ -32607,5 +32607,57 @@
       "kto": "Na100procent",
       "dzien": "2026-12-29"
     }
+  },
+  {
+    "game": "Lord of the Rings: The Return of the King",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "CleverPlayUA",
+    "link": "https://www.nexusmods.com/lordoftheringsthereturnoftheking/mods/3",
+    "genre": "Akcja",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/lord-of-the-rings-the-return-of-the-king-e64e5a84.webp",
+    "opis": "Gra akcji na podstawie filmowej trylogii „Władca Pierścieni”. Jako Gandalf, Aragorn, Legolas, Gimli, Frodo lub Sam przebijasz się przez hordy Saurona, ucząc się nowych ciosów i kombinacji.",
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "Fate stay night REMASTERED",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "VVeasel",
+    "link": "https://www.nexusmods.com/fatesstaynightremastered/mods/11",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-29",
+    "img": "https://cdn.grypopolsku.pl/okladki/fate-stay-night-remastered-02b484cd.webp",
+    "opis": "Fate/stay night REMASTERED to przygodowa powieść wizualna z elementami fantasy i dramatu, wydana po raz pierwszy w 2004 roku przez TYPE-MOON. Bohaterem jest Shirou Emiya, nastolatek marzący o zostaniu Bohaterem Sprawiedliwości, uwikłany w wojnę o Świętego Graala w mieście Fuyuki.",
+    "steam": 2396980,
+    "upd": "2026-12-29"
+  },
+  {
+    "game": "Submerged",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 5,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=submerged",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/submerged-b4a1801b.webp",
+    "opis": "Submerged to trzecioosobowa gra przygodowa o eksploracji, osadzona w zalanym wodą, postapokaliptycznym mieście. Gracz wciela się w Miku, dziewczynę, która przypływa łodzią, aby uratować rannego brata.",
+    "steam": 301860,
+    "instrPaczka": 1,
+    "upd": "2026-12-30",
+    "tworcy": [
+      "Vetix",
+      "Kamilek005"
+    ]
   }
 ]

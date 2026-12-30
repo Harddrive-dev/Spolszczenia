@@ -1156,3 +1156,9 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 .twth:has(.twpr) button:not(.twwt){box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}.twth:has(.twpr){cursor:grab;user-select:none;-webkit-user-select:none}.twth.twprt{opacity:.35;outline:2px dashed var(--accent);outline-offset:-2px}
 .twth.twprd{position:fixed;z-index:9999;margin:0;pointer-events:none;box-shadow:0 10px 28px rgba(0,0,0,.45);border-color:var(--accent)}.twprz,.twprz *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 @media (pointer:coarse){.twth button.twpr{width:32px;height:32px}.twth:has(.twwt){height:122px}.twth:has(.twwt) img{height:88px}.twth button.twwt{height:34px}.twth:has(.twwt) button.twpr{bottom:37px}}
+
+/* (30.12) awatary ostatnich komentujących przy dymku; na telefonie mniejsze, żeby przyciski (na komputerze razem z „Pobierz spolszczenie”) zostały w jednym rzędzie */
+.twkt{display:inline-flex;flex:none}.twkt .cav{width:24px;height:24px;font-size:12px;margin:0;box-shadow:0 0 0 2px var(--rzp,var(--surface))}.twkt .cav+.cav{margin-left:-5px}
+html .twp.kl .twact:has(.twkt) .twab{padding-inline:10px}
+@media (max-width:480px){.twkt .cav{width:20px;height:20px;font-size:10px}.twkt .cav+.cav{margin-left:-6px}html .twp.kl .twact:has(.twkt) .twab{padding-inline:7px;gap:5px}}
+@media (max-width:384px){.twkt .cav:nth-child(3){display:none}html .twp.kl .twact:has(.twkt){column-gap:4px}html .twp.kl .twact:has(.twkt) .twab{padding-inline:6px;gap:4px}}

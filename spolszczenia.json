@@ -32603,13 +32603,18 @@
     "prog": 100,
     "ver": "1.02",
     "author": "niszownik",
-    "link": "https://www.youtube.com/watch?v=3hvTAwPek_Q",
+    "link": "https://www.niszownik.pl/spolszczenia/shadows-of-the-afterland",
     "genre": "Przygodowa",
     "dodano": "2026-12-30",
     "img": "https://cdn.grypopolsku.pl/okladki/shadows-of-the-afterland-73a9bb09.webp",
     "opis": "Gra przygodowa typu point-and-click, osadzona w Madrycie w 1960 roku. Główną bohaterką jest Pilar, służąca, która po śmierci trafia do zaświatów z wspomnieniami Caroliny, policjantki z przyszłości.",
     "steam": 2506100,
-    "upd": "2026-12-30"
+    "upd": "2026-12-30",
+    "yt": "https://www.youtube.com/watch?v=3hvTAwPek_Q",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-30"
+    }
   },
   {
     "game": "The Seven Deadly Sins: Origin",

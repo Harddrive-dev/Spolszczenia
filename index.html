@@ -410,22 +410,40 @@ body:has(.overlay.open){overflow:hidden}
 #voteview{max-width:980px;margin:6px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}#voteview h2{margin-top:6px}.vback{display:inline-block;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;padding:4px 0}.vback:hover{text-decoration:underline}@media(max-width:600px){#voteview{padding:14px 12px;border-radius:12px}}
 .podium{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin:10px 0 14px}
 /* (20.12) Głosowanie – baner + ranking z paskami + boczny panel */
+/* (30.12) podium w banerze: 3 karty (na telefonie 1. miejsce na całą szerokość, 2. i 3. obok siebie) */
+.vgh.vgpo{display:block}.vgpo>.vgpt,.vgpo>.vgks{position:relative;z-index:1}
+.vgpt{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 40px;margin-bottom:24px}.vgpt h2{margin-bottom:0}.vgpt .vgpust{margin:12px 0 0}
+.vgks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) minmax(0,1fr);gap:18px;align-items:end}
+.vgk{--c:#f2c14e;position:relative;overflow:hidden;isolation:isolate;order:2;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:28px;border:2px solid var(--c);border-radius:22px;background:#1d1916;color:#f4efe8;transition:transform .15s}
+.vgk2{--c:#c3c9d4;order:1}.vgk3{--c:#d8945c;order:3}.vgk2,.vgk3{grid-template-columns:150px minmax(0,1fr);gap:22px;padding:22px}
+.vgk:hover{transform:translateY(-4px)}
+.vgkb{position:absolute;inset:-30px;z-index:-1;background-size:cover;background-position:center;filter:blur(26px) saturate(1.3) brightness(.42)}
+.vgkc{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08);color:#d8d1c8;font-size:40px;font-weight:800;text-decoration:none}.vgkc img{display:block;width:100%;height:100%;object-fit:cover}
+.vgkt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.vgkm{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--c)}.vgk1 .vgkm{font-size:19px}.vgkm{white-space:nowrap}.vgkm svg{width:26px;height:auto;margin:0;flex:none;color:inherit}
+.vgkn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:inherit;font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.02em;text-decoration:none;text-wrap:balance;overflow-wrap:anywhere}.vgk1 .vgkn{font-size:30px;letter-spacing:-.03em;-webkit-line-clamp:4}a.vgkn:hover{color:var(--c)}
+.vgkt small{font-size:15.5px;color:#d8d1c8}
+#voteview .vgk .vb{margin-top:8px;border-radius:12px;padding:11px 22px;font-size:15.5px;box-shadow:none}#voteview .vgk .vb.mine{color:#7fe0a3;background:rgba(127,224,163,.16);border-color:transparent}
+.vgk.pu{border-style:dashed;border-color:color-mix(in srgb,var(--c) 60%,transparent)}.vgk.pu .vgkn{font-weight:600;color:#d8d1c8}
+html.wyg2 .vgh.vgpo{padding:24px 0 0;margin-bottom:60px}html.wyg2 .vgpo .vgpt{margin-bottom:34px}html.wyg2 .vgpo .vgpt h2{margin-bottom:0}html.wyg2 .vgh.vgpo .vgbg{filter:blur(60px) saturate(1.25) brightness(.46)}
+@media(max-width:1480px){.vgk1{grid-template-columns:190px minmax(0,1fr);gap:22px;padding:22px}.vgk1 .vgkn{font-size:26px}}
+@media(min-width:601px){html:not(.wyg2) .vgk{grid-template-columns:140px minmax(0,1fr);gap:16px;padding:16px}html:not(.wyg2) .vgk:not(.vgk1){grid-template-columns:90px minmax(0,1fr);gap:12px;padding:12px}html:not(.wyg2) .vgkn{font-size:17px}html:not(.wyg2) #voteview .vgk .vb{padding:9px 14px}}
+@media(max-width:1240px){.vgk{grid-template-columns:170px minmax(0,1fr);gap:20px;padding:20px}.vgk2,.vgk3{grid-template-columns:108px minmax(0,1fr);gap:16px;padding:16px}.vgk1 .vgkn{font-size:23px}.vgkn{font-size:18px}}
+@media(max-width:1040px){.vgks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}.vgk1{order:0;grid-column:1/-1}}
+@media(max-width:600px){.vgk{grid-template-columns:124px minmax(0,1fr);gap:16px;padding:14px;border-radius:18px}.vgk2,.vgk3{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px}.vgks{gap:10px}
+ .vgk1 .vgkn{font-size:20px}.vgkn{font-size:16px}.vgk1 .vgkm{font-size:17px}.vgkm{font-size:14.5px}.vgkt small{font-size:14px}#voteview .vgk .vb{padding:9px 14px;font-size:14.5px}
+ html.wyg2 .vgh.vgpo{padding:20px 0 0;margin-bottom:40px}html.wyg2 .vgpo .vgpt{margin-bottom:26px}}
+@media(max-width:540px){html .vgk.vgk2,html .vgk.vgk3{grid-template-columns:minmax(0,1fr);align-content:start}}
 #voteview{max-width:1120px;background:none;border:0;padding:0 16px}
 .vgh{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center;padding:26px 28px;margin:8px 0 14px;min-height:280px}
 .vgbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) saturate(1.4);opacity:.5}
 .vgh:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--surface) 25%,color-mix(in srgb,var(--surface) 35%,transparent))}
-.vght,.vgbig{position:relative;z-index:1}
 .vgtag{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 .vgh h2{margin:4px 0 14px;font-size:clamp(26px,3.6vw,38px);line-height:1.1}
-.vglead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
 .vgc{width:60px;aspect-ratio:3/4;border-radius:8px;object-fit:cover;flex:none}
-.vglead b{display:block;font-size:20px;line-height:1.2;color:var(--text)}
-.vglead small{color:var(--muted);font-size:14px}
-.vgcr{display:inline-flex;gap:5px;align-items:center;color:#f2c14e;font-weight:800;font-size:13px}.vgcr svg{width:15px;height:15px}
 .vgrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .vgcd{display:flex;gap:8px}.vgcd div{background:color-mix(in srgb,var(--bg) 75%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:58px}.vgcd b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.vgcd small{font-size:11px;color:var(--muted)}
 .vgchip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);background:var(--bg)}.vgchip b{color:#f2c14e}
-.vgbig{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 2px #f2c14e}
 .vgph{display:grid;place-items:center;background:var(--line);font-weight:800;color:var(--muted)}
 .vgpust{color:var(--muted);margin:0 0 16px}
 .vgl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:6px}
@@ -448,7 +466,7 @@ body:has(.overlay.open){overflow:hidden}
 .vgg b{display:block;font-size:14px;line-height:1.25;color:var(--text)}
 .vgok{color:var(--ok);font-size:13px}
 @media(max-width:820px){.vgl{grid-template-columns:minmax(0,1fr)}.vgs{position:static}}
-@media(max-width:600px){#voteview{padding:0 10px;border-radius:0}.vgh{grid-template-columns:minmax(0,1fr);padding:18px 16px;min-height:0;border-radius:16px}.vgbig{display:none}.vgr{grid-template-columns:22px 40px minmax(0,1fr) auto;gap:9px;padding:8px 10px}.vgt{width:40px}.vgi b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vgm2 .vgbar{min-width:36px}.vgcd div{min-width:50px}.vgcd b{font-size:20px}.vgr .vb{padding:7px 10px;font-size:13px}}
+@media(max-width:600px){#voteview{padding:0 10px;border-radius:0}.vgh{grid-template-columns:minmax(0,1fr);padding:18px 16px;min-height:0;border-radius:16px}.vgr{grid-template-columns:22px 40px minmax(0,1fr) auto;gap:9px;padding:8px 10px}.vgt{width:40px}.vgi b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vgm2 .vgbar{min-width:36px}.vgcd div{min-width:50px}.vgcd b{font-size:20px}.vgr .vb{padding:7px 10px;font-size:13px}}
 
 .pod{flex:1 1 0;min-width:0;max-width:200px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .pod.p1{border-color:#ffd23f;box-shadow:0 0 22px rgba(255,210,63,.25);padding-top:14px}
@@ -1667,7 +1685,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
   var c=JSON.parse(localStorage.getItem("view.snap")||"null"),x=c&&c[hs],v=document.getElementById(id),tok=false;
   for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i))){tok=true;break}
   if(!x||!v||(!!x.u)!==tok||Date.now()-x.t>7*864e5||typeof x.h!=="string")return;
-  if(hs==="#/glosowanie"){var pn=new Date();pn.setHours(0,0,0,0);pn.setDate(pn.getDate()-((pn.getDay()+6)%7));if(x.t<pn.getTime())return}/* (15.12) głosowanie: tylko migawka z tego tygodnia */
+  if(hs==="#/glosowanie"){var pn=new Date();pn.setHours(0,0,0,0);pn.setDate(pn.getDate()-((pn.getDay()+6)%7));if(x.t<pn.getTime()||x.h.indexOf('class="vgks"')<0)return}/* (15.12) głosowanie: tylko migawka z tego tygodnia; (30.12) i tylko z podium */
   if(hs==="#/ranking"){var rm=/data-rgo="(\w+)"/.exec(x.h),rd=new Date();if(!rm)return;rd.setHours(0,0,0,0);if(rm[1]==="tydzien")rd.setDate(rd.getDate()-((rd.getDay()+6)%7));else if(rm[1]==="miesiac")rd.setDate(1);else rd=0;if(x.t<+rd)return}/* (27.12) ranking: migawka z bieżącego tygodnia / miesiąca */
   var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),t0=Date.now();
   if(d&&d.set)Object.defineProperty(v,"innerHTML",{configurable:true,get:function(){return d.get.call(this)},set:function(h){h=String(h);if(Date.now()-t0<4000){var t=document.createElement("div");d.set.call(t,h);if(d.get.call(t)===d.get.call(this))return}d.set.call(this,h)}});
@@ -2034,7 +2052,7 @@ function thumbPk(g){var k=platSkrot(g.platform);return k?'<span class="thw">'+th
 function opisCut(t){t=String(t||"").trim();if(t.length<=1500)return t;var c=t.slice(0,1500),i=-1,re=/[.!?…](?=\s|$)/g,m;while((m=re.exec(c)))i=m.index;return i>300?c.slice(0,i+1).trim():c.replace(/\s+\S*$/,"")+"…"}
 function thumb(g){var l=esc((g.game||"?").charAt(0).toUpperCase());
   return imgOk(g.img)?zPaskiem(g,'<img class="thumb" loading="lazy" alt="" data-l="'+l+'" src="'+esc(g.img)+'">'):'<span class="thumb ph">'+l+'</span>'}
-document.addEventListener("error",function(e){var t=e.target;if(!t||!t.classList)return;if(t.tagName==="IMG"&&t.closest&&t.closest(".pod")){var pi=document.createElement("div");pi.className="pimg";pi.textContent=(t.parentNode.querySelector("b")||{textContent:"?"}).textContent.charAt(0).toUpperCase();t.replaceWith(pi);return}if(t.tagName==="IMG"&&t.classList.contains("vth")){var vp=document.createElement("div");vp.className="vth";vp.textContent=t.getAttribute("data-l")||"?";t.replaceWith(vp);return}if(t.tagName==="IMG"&&t.closest&&t.closest(".gtb .cv")){t.parentNode.textContent=t.getAttribute("data-l")||"?";return}if(t.classList.contains("thumb")){var p=document.createElement("span");p.className="thumb ph";p.setAttribute("data-bl","1");p.textContent=t.getAttribute("data-l")||"?";t.replaceWith(p)}else if(t.classList.contains("fimg")){var q=document.createElement("div");q.className="fcover";q.textContent=t.getAttribute("data-l")||"?";t.replaceWith(q)}},true);
+document.addEventListener("error",function(e){var t=e.target;if(!t||!t.classList)return;if(t.tagName==="IMG"&&t.closest&&t.closest(".pod")){var pi=document.createElement("div");pi.className="pimg";pi.textContent=(t.parentNode.querySelector("b")||{textContent:"?"}).textContent.charAt(0).toUpperCase();t.replaceWith(pi);return}if(t.tagName==="IMG"&&t.classList.contains("vth")){var vp=document.createElement("div");vp.className="vth";vp.textContent=t.getAttribute("data-l")||"?";t.replaceWith(vp);return}if(t.tagName==="IMG"&&t.closest&&t.closest(".gtb .cv,.vgkc")){t.parentNode.textContent=t.getAttribute("data-l")||"?";return}if(t.classList.contains("thumb")){var p=document.createElement("span");p.className="thumb ph";p.setAttribute("data-bl","1");p.textContent=t.getAttribute("data-l")||"?";t.replaceWith(p)}else if(t.classList.contains("fimg")){var q=document.createElement("div");q.className="fcover";q.textContent=t.getAttribute("data-l")||"?";t.replaceWith(q)}},true);
 function pct(n){return Math.max(0,Math.min(100,+n||0))}
 // pole „Ukończono (%)” widać tylko przy statusach z licznikiem: „W trakcie”, „Korekta” i „Testy”
 // (przy „Testy” procent jest opcjonalny – 100 = bez procentu; przy dwóch pierwszych wymagany 0–99)
@@ -3469,6 +3487,12 @@ function vgRows(rows,mine,max,pc){
   return rows.map(function(r,i){var g=gameByKey(r.k);if(!g)return "";var w=max?Math.round(r.v/max*100):0;
     return '<div class="vgr'+(i<3?' r'+(i+1):'')+(mine===r.k?' my':'')+'"><span class="vgp">'+(i+1)+'</span>'+vgImg(g,"vgt")+'<div class="vgi"><a class="vlink" href="/gra/'+esc(keyOf(g))+'/"><b>'+esc(g.game)+'</b></a><div class="vgm2"><div class="vgbar"><i style="width:'+w+'%"></i></div><span>'+plVotes(r.v)+' · '+pc(r.v)+'%</span></div></div>'
       +(mine===r.k?'<span class="vb vbs mine">✓ Twój głos</span>':'<button class="vb vbs" data-vote="'+esc(r.k)+'">'+(mine?'Zmień głos':'Głosuj')+'</button>')+'</div>'}).join("")}
+// karta na podium głosowania: okładka, miejsce, nazwa, głosy, przycisk; bez gry = „Wolne miejsce” (przycisk „Wybierz grę” tylko na pierwszym wolnym)
+function vgKarta(r,i,mine,pc,wolne){var g=r&&gameByKey(r.k),m='<span class="vgkm">'+(i?'':RG_KOR)+(i+1)+'. miejsce</span>',k='<div class="vgk vgk'+(i+1);
+  if(!g)return k+' pu"><span class="vgkc">?</span><div class="vgkt">'+m+'<b class="vgkn">Wolne miejsce</b><small>Czeka na głosy</small>'+(wolne?'<button class="vb" type="button" data-vgszukaj>Wybierz grę</button>':'')+'</div></div>';
+  var u='/gra/'+esc(keyOf(g))+'/',l=esc((g.game||"?").charAt(0).toUpperCase()),im=imgOk(g.img);
+  return k+(mine===r.k?' my':'')+'">'+(im?'<div class="vgkb" style="background-image:url(\''+esc(g.img)+'\')"></div>':'')+'<a class="vgkc" href="'+u+'" tabindex="-1" aria-hidden="true">'+(im?'<img alt="" data-l="'+l+'" src="'+esc(g.img)+'">':l)+'</a><div class="vgkt">'+m
+    +'<a class="vgkn" href="'+u+'" title="'+esc(g.game)+'">'+esc(g.game)+'</a><small>'+plVotes(r.v)+' · '+pc(r.v)+'%</small>'+(mine===r.k?'<span class="vb mine">✓ Twój głos</span>':'<button class="vb" type="button" data-vote="'+esc(r.k)+'">'+(mine?'Zmień głos':'Głosuj')+'</button>')+'</div></div>'}
 function vMed(i){return '<span class="vmed m'+(i+1)+'" aria-label="Miejsce '+(i+1)+'">'+(i+1)+'</span>'}
 function renderLeader(){var el=$("leader");if(!el)return;
   var top=leadRows.map(function(r){return{g:gameByKey(r.k),v:r.v}}).filter(function(x){return x.g}).slice(0,1)[0];
@@ -5715,11 +5739,12 @@ function renderVote(q0){
   var rows=vState.rows,mine=wiem?vState.mine:null,max=rows.length?rows[0].v:0,tot=rows.reduce(function(a,r){return a+r.v},0);
   var top=rows.length?gameByKey(rows[0].k):null,pc=function(v){return tot?Math.round(v/tot*100):0};
   var zal=me()||authWait(),mg=mine?gameByKey(mine):null,wg=winnerKey?gameByKey(winnerKey):null;
-  var hero='<section class="vgh">'+(top&&imgOk(top.img)?'<div class="vgbg" style="background-image:url(\''+esc(top.img)+'\')"></div>':'')
-   +'<div class="vght"><span class="vgtag">Gra tygodnia · '+esc(weekRange())+'</span><h2>Wybierz grę tygodnia</h2>'
-   +(top?'<div class="vglead">'+vgImg(top,"vgc")+'<div><span class="vgcr">'+VIK.puchar+' Prowadzi</span><a class="vlink" href="/gra/'+esc(keyOf(top))+'/"><b>'+esc(top.game)+'</b></a><small>'+plVotes(rows[0].v)+' · '+pc(rows[0].v)+'%'+(mine===rows[0].k?' · ✓ Twój głos':'')+'</small></div></div>'
-        :'<p class="vgpust">Nikt jeszcze nie zagłosował w tym tygodniu. Bądź pierwszy!</p>')
-   +'<div class="vgrow">'+vgCdHtml()+'<span class="vgchip">Za głos <b>+5 pkt</b></span></div></div>'+(top?vgImg(top,"vgbig"):'')+'</section>';
+  // (30.12, wybór właściciela „nr 5 – Karty”) podium trzech gier w banerze; wolne miejsca, gdy głosów jest mniej
+  var pod=rows.filter(function(r){return gameByKey(r.k)}).slice(0,3);
+  var hero='<section class="vgh vgpo">'+(top&&imgOk(top.img)?'<div class="vgbg" style="background-image:url(\''+esc(top.img)+'\')"></div>':'')
+   +'<div class="vgpt"><div><span class="vgtag">Gra tygodnia · '+esc(weekRange())+'</span><h2>Wybierz grę tygodnia</h2>'+(rows.length?'':'<p class="vgpust">Nikt jeszcze nie zagłosował w tym tygodniu. Bądź pierwszy!</p>')+'</div>'
+   +'<div class="vgrow">'+vgCdHtml()+'<span class="vgchip">Za głos <b>+5 pkt</b></span></div></div>'
+   +'<div class="vgks">'+[0,1,2].map(function(i){return vgKarta(pod[i],i,mine,pc,i===pod.length)}).join("")+'</div></section>';
   var side='<div class="vgb"><h3>Twój głos</h3>'+(mg?'<div class="vgg">'+vgImg(mg,"vgc")+'<div><a class="vlink" href="/gra/'+esc(keyOf(mg))+'/"><b>'+esc(mg.game)+'</b></a><span class="vgok">✓ +5 pkt za głos w tym tygodniu</span></div></div><p>Możesz zmienić głos do niedzieli 23:59 – kliknij „Zmień głos” przy innej grze.</p>'
      :zal&&!wiem?'<p style="margin-top:0">'+(vBlad?'Nie udało się sprawdzić Twojego głosu. Odśwież stronę.':'Sprawdzam Twój głos…')+'</p>'
      :zal?'<p style="margin-top:0">W tym tygodniu jeszcze nie głosowałeś. Kliknij „Głosuj” przy grze z rankingu albo wyszukaj ją niżej – za głos dostajesz <b style="color:#f2c14e">+5 pkt</b>.</p>'
@@ -5773,6 +5798,7 @@ async function autoVote(key){
   try{var m=await sb.rpc("my_vote");if(m&&!m.error){vState.mine=m.data||null;vCzyj=me().id}}catch(e){}
   var ok=await castVote(key);
   }
+document.addEventListener("click",function(ev){if(!ev.target.closest||!ev.target.closest("[data-vgszukaj]"))return;var q=$("vq");if(q){q.scrollIntoView({behavior:"smooth",block:"center"});q.focus({preventScroll:true})}});
 document.addEventListener("click",function(ev){var b=ev.target&&ev.target.id==="vgorank";if(b){var tp=$("vtop");if(tp)tp.scrollIntoView({behavior:"smooth",block:"start"})}});
 document.addEventListener("click",async function(ev){
   var t=ev.target.closest&&ev.target.closest("button[data-vote]");if(!t)return;

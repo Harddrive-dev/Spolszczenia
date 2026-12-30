@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import {stopkaPlatform} from "./platformy.mjs";
+import {STOPKA} from "./stopka.mjs";
 const FPL=stopkaPlatform();
 const HDR_H='<script>(function(){try{var t=0;for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))t=1;var s=t&&JSON.parse(localStorage.getItem("hdr.h")||"null"),c=document.getElementById("uchip");if(s&&s.h&&c&&!c.innerHTML)c.innerHTML=s.h}catch(e){}})()</script>'; // (2.12) pasek u góry od razu w ostatnim stanie (zapisuje news.js)
 const SB="https://qbozpokxgtspwdxvbevv.supabase.co",KEY="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";
@@ -143,7 +144,7 @@ function page({title,desc,url,main,image,ld,w,robots,mcls}){
   '<body data-page="tawerna"'+(w?' data-w="'+w+'"':'')+'>\n<div class="wrap">\n'+
   '<header class="hbar"><div class="hlogo"><div class="lh"><a href="/" class="logo" aria-label="GryPoPolsku – strona główna">GryPoPolsku<span>.pl</span></a></div><p class="tag">Katalog fanowskich polskich wersji językowych gier</p></div>\n'+btns(url)+'<div class="hright"><div class="uchip" id="uchip"></div>'+HDR_H+THEMES_HTML+'</div></header>\n'+
   '<main class="main tw'+(mcls?' '+mcls:'')+'" id="tw">'+main+'</main>\n'+
-  '<footer>'+FPL+'Do każdego spolszczenia potrzebna jest własna, legalnie nabyta kopia gry. <a href="/aktualnosci/">Aktualności</a> · <a href="/tawerna/">Tawerna</a> · <a href="/okazje/">Okazje</a> · <a href="/#/glosowanie">Głosowanie</a> · <a href="/#/oceny">Oceny</a> · <a href="/gra/">Katalog gier A–Z</a> · <a href="/tworca/">Twórcy spolszczeń</a> · <a href="/archiwum/">Archiwum</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a> · <a href="https://www.youtube.com/@GryPoPolskuPL" target="_blank" rel="noopener" style="white-space:nowrap"><svg width="15" height="11" viewBox="0 0 28 20" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Nasz kanał YouTube</a></footer>\n</div>\n'+
+  '<footer>'+FPL+STOPKA+'</footer>\n</div>\n'+
   '<script src="/lib/supabase-js-2.58.0/supabase.js"></script><script src="/aktualnosci/news.js?v='+V.js+'"></script><script src="/tawerna/tawerna.js?v='+V.tjs+'"></script><script src="/aktualnosci/decor.js?v='+V.decor+'"></script><script src="/licznik.js?v='+V.licz+'" defer></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>\n</body></html>\n'}
 
 const kolumny=srodek=>'<aside class="twl" id="twl"></aside><section class="twc" id="twc">'+srodek+'</section><aside class="twr" id="twra"><div class="twrc" id="twr"></div></aside>';

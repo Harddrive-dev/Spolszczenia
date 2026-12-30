@@ -1024,7 +1024,7 @@ textarea.twedta{min-height:120px;resize:vertical;overflow-y:auto}
 .okrst .oki{width:16px;height:16px;margin:0;color:var(--accent)}
 .okrst small{font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#1a0d0d;display:inline-flex;align-items:center;justify-content:center}
 .okrst:hover,.okrst:focus-visible{transform:translateY(-1px);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg));box-shadow:0 3px 12px rgba(0,0,0,.3);outline:none}
-p.okpusto .okrst{margin-top:4px}
+p.okpusto .okrst{margin-top:4px}p.okpusto br+.okrst{margin-top:14px}
 @media (max-width:700px){.okrst{font-size:13px;padding:5px 11px}}
 .okfree+.okwyp{margin:4px 0 18px}
 

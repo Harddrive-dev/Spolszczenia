@@ -303,12 +303,13 @@ function lkGraj(){if(window.__lkb)return;window.__lkb=1;var A=null,B=null;
     if(window.gpZd&&gpZd(c==="K"?"lkl_klik":"lkl_kon"))return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",Authorization:"Bearer sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV","Content-Type":"application/json"},body:JSON.stringify({p_nazwa:c==="K"?"lkl_klik":"lkl_kon"})}).catch(function(){})}catch(e){}}
   function mm(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
   function stop(){if(!B)return;B.classList.remove("gra");B.style.removeProperty("--p");var c=B.querySelector(".lkc");if(c)c.textContent=c.getAttribute("data-c");B.setAttribute("aria-pressed","false")}
+  document.addEventListener("gp-radio",function(){if(A)A.pause()}); // (30.12) włączone radio (radio.js) – lektor z listy milknie, i odwrotnie (gp-lektor)
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lkb");if(!b)return;e.preventDefault();
     if(b===B&&A){if(A.paused)A.play().catch(function(){});else A.pause();return}
     if(A){A.pause();stop()}
     var a=new Audio(b.getAttribute("data-a")),v=1;try{v=parseFloat(localStorage.getItem("lek.v"))||1}catch(x){}if([1,1.25,1.5].indexOf(v)<0)v=1;
     A=a;B=b;a.preload="auto";var sl=b.getAttribute("data-s")||"",kon=0;if(sl)zd(sl,"K");
-    a.addEventListener("play",function(){if(B===b){b.classList.add("gra");b.setAttribute("aria-pressed","true")}});
+    a.addEventListener("play",function(){document.dispatchEvent(new Event("gp-lektor"));if(B===b){b.classList.add("gra");b.setAttribute("aria-pressed","true")}});
     a.addEventListener("pause",function(){if(B===b){b.classList.remove("gra");b.setAttribute("aria-pressed","false")}});
     a.addEventListener("timeupdate",function(){if(B!==b||!a.duration)return;b.style.setProperty("--p",(a.currentTime/a.duration*100).toFixed(1)+"%");var c=b.querySelector(".lkc");if(c)c.textContent="−"+mm(a.duration-a.currentTime);if(!kon&&sl&&a.currentTime>=a.duration*0.8){kon=1;zd(sl,"E")}});
     a.addEventListener("ended",function(){if(B===b){stop();A=null;B=null}});

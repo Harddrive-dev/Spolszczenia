@@ -30335,13 +30335,17 @@
     "prog": 100,
     "ver": "1.1.1",
     "author": "GrandeDios",
-    "link": "https://www.nexusmods.com/pathofexile2/mods/50",
+    "link": "https://github.com/Grande-Dios/Path-of-Exile-2-Polish-Fan-Translation",
     "genre": "RPG",
     "dodano": "2026-12-13",
     "img": "https://cdn.grypopolsku.pl/okladki/path-of-exile-2-fcf7430b.webp",
     "opis": "Path of Exile 2 to akcyjna gra RPG studia Grinding Gear Games, będąca kontynuacją Path of Exile z 2013 roku. Akcja toczy się w mrocznym świecie Wraeclast, gdzie wraca zapomniane zagrożenie rozprzestrzeniające Skażenie. Gra oferuje kooperację dla do sześciu graczy.",
     "steam": 2694490,
-    "upd": "2026-12-22"
+    "upd": "2026-12-22",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2026-12-30"
+    }
   },
   {
     "game": "Persona 5 Royal",

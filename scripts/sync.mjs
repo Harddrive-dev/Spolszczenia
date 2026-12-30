@@ -7,7 +7,9 @@ const keyOf=g=>g.id||slug(g.game||"");
 // inaczej każde uruchomienie przywracałoby starą okładkę ze SteamGridDB (mapa: scripts/okladki-r2-mapa.json).
 const R2MAP=fs.existsSync("scripts/okladki-r2-mapa.json")?JSON.parse(fs.readFileSync("scripts/okladki-r2-mapa.json","utf8")):{};
 // (28.12) mapa bywa piętrowa: stary adres → stara okładka na R2 → nowa okładka (wymiana okładek z ramkami Steam/GOG/VHS na oryginalne) – idziemy do końca
-const r2img=v=>{for(let i=0;i<6&&R2MAP[v]&&R2MAP[v]!==v;i++)v=R2MAP[v];return v};
+// (30.12) okładka = zrzut usunięty z galerii (okladki-r2.py wpisał adres na listę niedziałających) → pusto, czyli gra bez okładki
+const R2ZLE=fs.existsSync("scripts/okladki-r2-bledy.json")?JSON.parse(fs.readFileSync("scripts/okladki-r2-bledy.json","utf8")):{};
+const r2img=v=>{for(let i=0;i<6&&R2MAP[v]&&R2MAP[v]!==v;i++)v=R2MAP[v];return String(v).includes("/zrzuty/")&&R2ZLE[v]?"":v};
 // (29.12) Supabase oddaje najwyżej 1000 wierszy na jedno zapytanie. Gdy zatwierdzonych zmian zrobiło się 1005, pięć NAJNOWSZYCH przepadało
 // (Queen's Domain: „nowa aktualizacja” na liście, a na stronie gry stara data) – dlatego czytamy partiami, aż mamy tyle, ile podaje baza (content-range).
 const zBazy=new Map();
@@ -90,7 +92,7 @@ for(const r of rows){const d=r.data||{},day=dzienPL(r.created_at);
   if(!name||(!URLOK(link)&&!gOf&&!URLOK(d.lore)&&!URLOK(d.gamereader)&&!URLOK(d.dub)))continue;
   const e={game:name,platform:d.platform||"PC",type:TYPES.includes(d.type)?d.type:"Napisy",status:(d.status==="W toku"?"Beta":d.status)||"Gotowe",prog:Math.max(0,Math.min(100,+d.prog||0)),ver:d.ver||"—",author:d.author||"—"};
   if(URLOK(link))e.link=link;if(e.link&&L2(d.link2,e.link))e.link2=L2(d.link2,e.link);if(gOf){e.pl="of";delete e.status}if(URLOK(d.lore))e.lore=d.lore;if(URLOK(d.gamereader))e.gamereader=d.gamereader;if(URLOK(d.dub)){e.dub=d.dub;if(d.dubAuthor)e.dubAuthor=String(d.dubAuthor).slice(0,100);if(DUBST.includes(d.dubStatus))e.dubStatus=d.dubStatus}if(YT(d.yt))e.yt=d.yt;if(d.ytt)e.ytt=String(d.ytt).slice(0,80);
-  if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=dz;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img))e.img=r2img(String(d.img));if(d.opis)e.opis=opisCut(d.opis);{const st=steamParse(d.steam);if(st&&st.length)steamSet(e,st)}if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);if(/vetspolszczenia/i.test(e.author))e.instrPaczka=1;/* 27.11: VetSpolszczenia zawsze ma instrukcję w paczce – nowe gry tej grupy dostają ptaszek same (potem można go odznaczyć) */e.upd=d.upd||day;if(zd){e.dodano=zd;e.upd=zd}
+  if(d.genre)e.genre=d.genre;if(d.premiera&&/^\d{4}-\d{2}-\d{2}$/.test(d.premiera))e.premiera=d.premiera;e.dodano=dz;if(d.img&&/^(https?:\/\/|img\/)/i.test(d.img)){const oi=r2img(String(d.img));if(oi)e.img=oi}if(d.opis)e.opis=opisCut(d.opis);{const st=steamParse(d.steam);if(st&&st.length)steamSet(e,st)}if(d.instr)e.instr=String(d.instr).trim().slice(0,3000);if(/vetspolszczenia/i.test(e.author))e.instrPaczka=1;/* 27.11: VetSpolszczenia zawsze ma instrukcję w paczce – nowe gry tej grupy dostają ptaszek same (potem można go odznaczyć) */e.upd=d.upd||day;if(zd){e.dodano=zd;e.upd=zd}
   {const tw=[];for(let x of (Array.isArray(d.tworcy)?d.tworcy:String(d.tworcy||"").split(","))){x=String(x).trim().slice(0,40);if(x&&!tw.includes(x)&&tw.length<30)tw.push(x)}if(tw.length)e.tworcy=tw}/* (3.12) twórcy i linki ze zgłoszenia (np. z Nexusa) */
   {let a=[];try{a=Array.isArray(d.linki)?d.linki:JSON.parse(d.linki||"[]")}catch{a=[]}const lk=[];for(const x of Array.isArray(a)?a:[]){const t=String(x&&x.t||"").trim().slice(0,60),u=String(x&&x.u||"").trim().slice(0,500);if(t&&/^https:\/\/\S+$/i.test(u)&&lk.length<10)lk.push({t,u})}if(lk.length)e.linki=lk}
   if(nid&&nid!==slug(name)){e.id=nid;e.osobna=true}list.push(e)}
@@ -132,7 +134,7 @@ for(const r of rows){const d=r.data||{},day=dzienPL(r.created_at);
    if(f==="dubStatus"){if(DUBST.includes(v))g.dubStatus=v;else if(!v)delete g.dubStatus;continue}
    if(f==="game"){if(!v)continue;if(!g.id)g.id=keyOf(g);g.game=v;continue}
    if(f==="link"){if(/^https?:\/\//i.test(v))g.link=v;else if(!v&&((d.changes||[]).some(x=>x.field==="pl"&&x.to==="of")||g.pl==="of"))delete g.link;continue}
-   if(f==="img"){if(!v)delete g.img;else if(/^(https?:\/\/|img\/)/i.test(v))g.img=r2img(v);continue}
+   if(f==="img"){if(!v)delete g.img;else if(/^(https?:\/\/|img\/)/i.test(v)){const oi=r2img(v);if(oi)g.img=oi;else delete g.img}continue}
    if(f==="premiera"){if(/^\d{4}-\d{2}-\d{2}$/.test(v))g.premiera=v;else if(!v)delete g.premiera;continue}
    if(f==="genre"||f==="opis"){if(v)g[f]=f==="opis"?opisCut(v):v;else delete g[f];continue}
    if(f==="type"){if(TYPES.includes(v))g.type=v;continue}

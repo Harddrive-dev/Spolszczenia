@@ -3,17 +3,21 @@
 # - pobiera obrazek, zmniejsza do szerokości maks. 480 px i zapisuje jako WebP (jakość 88; można zmienić: SZER, JAKOSC),
 # - wgrywa na R2 jako okladki/<klucz-gry>-<8 znaków skrótu>.webp (nazwa zmienia się razem z obrazkiem,
 #   więc przeglądarki mogą trzymać plik w pamięci na zawsze),
+# - (30.12) okładka ustawiona na zrzut z galerii (cdn…/zrzuty/<gra>/1.webp?v=…) też dostaje własną kopię w okladki/ –
+#   inaczej po usunięciu zrzutu z galerii znikała też okładka (13 gier Na100procent, alert strażnika 30.12); gdy zrzutu już nie ma,
+#   adres trafia na listę niedziałających (okladki-r2-bledy.json) i gra zostaje bez okładki zamiast z zepsutym obrazkiem,
 # - zapisuje mapę stary adres -> nowy adres (scripts/okladki-r2-mapa.json), żeby dało się cofnąć.
 # Tryby (zmienna TRYB): "proba" – tylko wgrywa i zapisuje raport na R2 (okladki/_raport.json), katalogu nie zmienia;
 #                       "wgraj" – wgrywa i podmienia adresy w spolszczenia.json (krok zapisu robi workflow).
 # LIMIT – ile gier (0 = wszystkie). GRY – opcjonalnie nazwy gier rozdzielone „;” (wtedy tylko te).
 # Klucze R2 tylko w sekretach GitHuba: R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID.
-import os, io, json, re, sys, time, hashlib, unicodedata, urllib.request
+import os, io, json, re, sys, time, hashlib, unicodedata, urllib.request, urllib.parse
 from PIL import Image
 import boto3
 from botocore.config import Config
 
 CDN = "https://cdn.grypopolsku.pl/"
+ZRZUTY = CDN + "zrzuty/"
 BUCKET = "grypopolsku"
 TRYB = os.environ.get("TRYB", "proba")
 LIMIT = int(os.environ.get("LIMIT", "10") or 0)
@@ -45,7 +49,7 @@ gry = json.load(open("spolszczenia.json", encoding="utf-8"))
 kand, widziane = [], set()
 for g in gry:
     img = g.get("img") or ""
-    if not re.match(r"^https?://", img) or img.startswith(CDN) or img in BLEDY:
+    if not re.match(r"^https?://", img) or (img.startswith(CDN) and not img.startswith(ZRZUTY)) or img in BLEDY:
         continue
     if GRY and (g.get("game") or "").lower() not in GRY:
         continue
@@ -67,8 +71,14 @@ if os.path.exists(MAPA_F):
 raport, bledy, przed, po = [], [], 0, 0
 for i, (k, nazwa, url) in enumerate(kand, 1):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (GryPoPolsku.pl okladki)"})
-        dane = urllib.request.urlopen(req, timeout=30).read()
+        if url.startswith(ZRZUTY):   # zrzut z galerii – prosto z R2 (na cdn może jeszcze leżeć stara kopia)
+            try:
+                dane = s3.get_object(Bucket=BUCKET, Key=urllib.parse.unquote(url[len(CDN):].split("?")[0]))["Body"].read()
+            except s3.exceptions.NoSuchKey:
+                raise RuntimeError("404 – zrzut usunięty z galerii")
+        else:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (GryPoPolsku.pl okladki)"})
+            dane = urllib.request.urlopen(req, timeout=30).read()
         im = Image.open(io.BytesIO(dane))
         im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
         w0, h0 = im.size

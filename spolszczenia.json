@@ -32627,6 +32627,46 @@
     }
   },
   {
+    "game": "Need for Speed: Hot Pursuit 2",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.03",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDb7taTCOT_SoA8DDrr7Xe1AcJSmEXMjtW1egTvFUiXH_g?e=hd0Dfk",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/need-for-speed-hot-pursuit-2-6b92f11b.webp",
+    "opis": "Masz 3 minuty i 15 sekund, żeby dowieźć Lamborghini Murciélago do mety na trasie Autumn Crossing i zdobyć złoto. W innym wyzwaniu przesiadasz się do radiowozu na trasie Wine Country. Tym razem złoty medal dostaniesz za wystawienie ośmiu mandatów w pięć minut.",
+    "upd": "2026-12-30",
+    "instr": "Pobierasz pełną wersję Need for Speed: Hot Pursuit 2 z 2002 roku na PC z polskimi tekstami. Wydanie 1.03 działa bez instalacji w 64-bitowym systemie Windows.\n\nPrzetłumaczyłem menu, opisy wyzwań i komunikaty podczas wyścigów. Zachowałem angielskie głosy, oryginalne filmy i muzykę.\n\nPoprawiłem wybrane tekstury dróg, zabudowy i roślinności. Zmieniłem odległości, przy których gra przełącza modele aut na mniej szczegółowe. Na sześciu odcinkach tras śródziemnomorskich wcześniej widać dodatkowe elementy otoczenia.\n\nRozpakuj całe archiwum RAR do osobnego folderu z prawem zapisu. Zostaw Starter.exe obok folderu gra. Uruchom starter, wybierz „Auto” lub rozdzielczość monitora i kliknij „Graj”. Jeśli pojawi się pytanie o język, wybierz angielski. Polskie teksty zastępują angielskie.\n\nDomyślnie ustawiłem 60 kl./s, wygładzanie krawędzi MSAA 4× i filtrowanie anizotropowe AF 16×. W menu „Opcje” wybierz „Dostosuj grafikę” i przesuń trzy suwaki maksymalnie w prawo. Po wyścigu zamknij grę i naciśnij F1 w starterze, żeby sprawdzić odczyt MSAA i AF.\n\nPrzed przeniesieniem zapisów zrób kopię folderu gra\\save. Szczegóły znajdziesz w gra\\START.txt. Przy zgłaszaniu błędów nie wysyłaj pliku HP2FrameFix_registry.ini, bo może zawierać klucz gry.\n\nAutorem HP2FrameFix jest PlayNeth. Rozszerzyłem dodatek o obsługę MSAA oraz filtrowanie AF na kolejnych warstwach tekstur. Kod i licencję GPL-3.0 dołączyłem w gra\\Na100\\HP2FrameFix-0.19.1.",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-30"
+    }
+  },
+  {
+    "game": "Prince of Persia 3D",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Na100procent",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA7lEkcPB_iTp9JZ3oYEHVUAUe4dDE3_wtyMkhvvvotMR0?e=jTJ5PQ",
+    "genre": "Platformówka",
+    "dodano": "2026-12-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-3d-3d0c7671.webp",
+    "opis": "Na długo przed premierą Piasków Czasu książę Persji po raz pierwszy wkroczył do trójwymiarowego świata. W wydanym w 1999 roku Prince of Persia 3D ucieczka z pałacowych lochów to dopiero początek pościgu za porywaczami księżniczki. W drodze z dachów miasta na pokład sterowca czekają cię akrobatyczne skoki, pojedynki na miecze, zagadki i dobrze znane z poprzednich części śmiertelne pułapki.",
+    "upd": "2026-12-30",
+    "instr": "Przygotowałem pełną wersję Prince of Persia 3D po polsku na 64-bitowe systemy Windows 10 i 11. Gra działa bez instalacji i połączenia z internetem.\n\nSpolszczenie obejmuje menu, komunikaty, planszę sterowania pod klawiszem F1 oraz napisy do rozmów w grze i scen filmowych z dialogami. Zachowałem oryginalne głosy i wszystkie 14 filmów.\n\nW starterze możesz wybrać rozdzielczość i tryb ekranu, ustawić jeden z trzech rozmiarów napisów oraz przyciemnić tło pod tekstem. Zmiana wielkości liter nie zmienia rozdzielczości gry. Dodałem też opcje wygładzania animacji i prowadzenia kamery podczas ruchu.\n\nRozpakuj całe archiwum RAR do pustego folderu z prawem zapisu. Uruchom Starter.exe obok folderu Gra i kliknij „Graj”. W razie problemów z wyświetlaniem menu przytrzymaj Shift podczas klikania „Graj”, aby uruchomić grę w oknie 960 × 540. Przy kolejnym zwykłym uruchomieniu starter wróci do Twoich ustawień.\n\nZapisy znajdziesz w folderze Gra, a ustawienia w pliku Ustawienia_Na100.ini obok startera. Aby przenieść grę razem z postępami, zamknij grę i starter, a następnie skopiuj cały folder. Szczegóły znajdziesz w plikach Instrukcja.html i Autorzy.html.\n\nJeśli zauważysz błąd, zgłoś go w Tawernie. Podaj wersję 1.0, ustawienia obrazu i miejsce, w którym wystąpił problem.",
+    "zmiana": {
+      "kto": "Na100procent",
+      "dzien": "2026-12-30"
+    }
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32711,35 +32751,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-29"
     }
-  },
-  {
-    "game": "Need for Speed: Hot Pursuit 2",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.03",
-    "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDb7taTCOT_SoA8DDrr7Xe1AcJSmEXMjtW1egTvFUiXH_g?e=hd0Dfk",
-    "genre": "Sportowa / wyścigi",
-    "dodano": "2026-12-30",
-    "img": "https://cdn.grypopolsku.pl/okladki/need-for-speed-hot-pursuit-2-6b92f11b.webp",
-    "opis": "Masz 3 minuty i 15 sekund, żeby dowieźć Lamborghini Murciélago do mety na trasie Autumn Crossing i zdobyć złoto. W innym wyzwaniu przesiadasz się do radiowozu na trasie Wine Country. Tym razem złoty medal dostaniesz za wystawienie ośmiu mandatów w pięć minut.",
-    "upd": "2026-12-30"
-  },
-  {
-    "game": "Prince of Persia 3D",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA7lEkcPB_iTp9JZ3oYEHVUAUe4dDE3_wtyMkhvvvotMR0?e=jTJ5PQ",
-    "genre": "Platformówka",
-    "dodano": "2026-12-30",
-    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-3d-3d0c7671.webp",
-    "opis": "Na długo przed premierą Piasków Czasu książę Persji po raz pierwszy wkroczył do trójwymiarowego świata. W wydanym w 1999 roku Prince of Persia 3D ucieczka z pałacowych lochów to dopiero początek pościgu za porywaczami księżniczki. W drodze z dachów miasta na pokład sterowca czekają cię akrobatyczne skoki, pojedynki na miecze, zagadki i dobrze znane z poprzednich części śmiertelne pułapki.",
-    "upd": "2026-12-30"
   }
 ]

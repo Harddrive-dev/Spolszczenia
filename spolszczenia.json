@@ -32445,9 +32445,10 @@
     "upd": "2026-12-29",
     "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog oraz wypowiedzi postaci podczas rozgrywki. Zachowano oryginalną angielską ścieżkę głosową, uzupełniając ją polskimi napisami.\n\nDo wydania dołączyłem dedykowany starter oraz polską instrukcję obsługi.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
     "zmiana": {
-      "kto": "Na100procent",
-      "dzien": "2026-12-29"
-    }
+      "kto": "Harddrive",
+      "dzien": "2026-12-30"
+    },
+    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-9423a91d.webp"
   },
   {
     "game": "Drakan: Order of the Flame",

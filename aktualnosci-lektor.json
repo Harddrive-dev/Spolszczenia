@@ -533,5 +533,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/killzone-po-polsku-vetspolszczenia.mp3",
   "czas": 85,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "szesc-klasykow-po-polsku-od-na100procent": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/szesc-klasykow-po-polsku-od-na100procent.mp3",
+  "czas": 107,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

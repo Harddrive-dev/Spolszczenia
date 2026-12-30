@@ -32227,7 +32227,7 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.0",
+    "ver": "1.1",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=nocturnal-2",
     "genre": "Przygodowa",
@@ -32236,7 +32236,7 @@
     "opis": "Nocturnal 2 to akcyjna gra przygodowa, w której gracz zwiedza mroczne miasto Ytash. Bohater używa płonącego miecza do walki z przeciwnikami i odkrywa ukryte przejścia oraz nowe ścieżki, zdobywając nowe zdolności.",
     "steam": 2847780,
     "instrPaczka": 1,
-    "upd": "2026-12-28",
+    "upd": "2026-12-30",
     "tworcy": [
       "Vetix",
       "Misstgun"

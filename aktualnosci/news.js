@@ -611,13 +611,19 @@ async function ocMine(){if(!document.querySelector(".ocn[data-sp]"))return;var u
 // (2.12) moje oceny zapamiętane (localStorage „ocm”, z numerem konta, 200 gier) – na stronie gry „Twoja ocena” od razu; po wylogowaniu znika
 function ocmZapisz(){var u=me();try{if(!u){localStorage.removeItem("ocm");return}var c=JSON.parse(localStorage.getItem("ocm")||"null");if(!c||c.u!==u.id)c={u:u.id,g:{}};var k=ocGra(),m=window.__ocMoje||{};
   delete c.g[k];if(Object.keys(m).length)c.g[k]=m;var ks=Object.keys(c.g);ks.slice(0,Math.max(0,ks.length-200)).forEach(function(x){delete c.g[x]});localStorage.setItem("ocm",JSON.stringify(c))}catch(e){}}
+// (30.12) strona ocen (#/oceny): „Twoje oceny” i licznik dnia w pamięci „ov.c” zmieniają się od razu, zapamiętany wygląd idzie do kosza
+function ovPamiec(sp,v,prev){try{var u=me(),c=JSON.parse(localStorage.getItem("ov.c")||"null"),k=ocGra()+"|"+sp,vs=JSON.parse(localStorage.getItem("view.snap")||"null");
+  if(c&&u&&c.u===u.id){if(c.j&&Array.isArray(c.j.o))c.j={n:c.j.n+(prev?0:1),s:c.j.s+v-(prev||0),o:[[k,v]].concat(c.j.o.filter(function(x){return x[0]!==k})).slice(0,12)};
+    if(Array.isArray(c.d)&&c.dz===new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Warsaw"}).format(new Date())){var d=c.d.filter(function(x){return x[0]===k})[0];if(d)d[1]=v;else if(!prev)c.d.push([k,v])}
+    localStorage.setItem("ov.c",JSON.stringify(c))}
+  if(vs&&vs["#/oceny"]){delete vs["#/oceny"];localStorage.setItem("view.snap",JSON.stringify(vs))}}catch(e){}}
 async function ocRate(){var p=window.__ocPending;if(!p)return;var u=me();
   if(!sb){window.__ocPending=null;favToast("Ocenianie jest chwilowo niedostępne.",true);return}
   if(!u){openLogin();return}   // ocena czeka na zalogowanie (onAuthStateChange → ocMine → ocRate)
   window.__ocPending=null;var my=window.__ocMoje||(window.__ocMoje={}),prev=my[p.sp];if(prev===p.v)return;
   my[p.sp]=p.v;if(window.__ocDraw)window.__ocDraw();ocmZapisz();
   try{var r=await sb.from("oceny").upsert({user_id:u.id,gra:ocGra(),sp:p.sp,ocena:p.v,updated_at:new Date().toISOString()},{onConflict:"user_id,gra,sp"});
-    if(r.error)throw r.error;
+    if(r.error)throw r.error;ovPamiec(p.sp,p.v,prev);
     favToast(prev?"Zmieniono ocenę na "+p.v+"/5.":"Dzięki za ocenę ("+p.v+"/5)!");if(window.__ocRefresh)window.__ocRefresh()}
   catch(e){if(prev)my[p.sp]=prev;else delete my[p.sp];if(window.__ocDraw)window.__ocDraw();var em=String(e&&e.message||"");favToast(/limit/i.test(em)?"Możesz ocenić najwyżej 3 spolszczenia dziennie. Wróć jutro! (Zmiana swojej oceny nie liczy się do limitu.)":"Nie udało się zapisać oceny: "+esc(plErr(em)),true)}}
 window.__ocRate=ocRate;

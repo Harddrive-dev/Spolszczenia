@@ -5,7 +5,7 @@
 // DRY=1 – nic nie wysyła, tylko wypisuje, co by wysłało.
 import fs from "node:fs";
 import { execSync } from "node:child_process";
-import { karta, zapowiedz } from "./discord-karta.mjs";
+import { karta, nieGot } from "./discord-karta.mjs";
 
 const SITE = "https://grypopolsku.pl";
 const HOOK = process.env.DISCORD_WEBHOOK || "";               // kanał z katalogiem (#nowe-spolszczenia)
@@ -24,10 +24,17 @@ const dzienPL = t => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw
 const today = dzienPL(new Date());
 const yesterday = dzienPL(new Date(Date.now() - 864e5));
 const recent = d => d === today || d === yesterday;
-const onlyZap = g => g.status === "Zapowiedź" && !(g.spolszczenia || []).some(x => x && x.status && x.status !== "Zapowiedź");
+// (30.12, właściciel) zapowiedzi (W trakcie / Korekta / Testy – nie da się jeszcze pobrać) NIE trafiają na Discorda;
+// gra jest ogłaszana dopiero, gdy spolszczenie da się pobrać. gotowe(g) = gra tylko z gotowymi spolszczeniami albo null (sama zapowiedź)
+const jakoGlowne = (g, s) => ({ ...g, author: s.author, spolszczenia: [], type: s.type, status: s.status, link: s.link, ver: s.ver, prog: s.prog, pl: undefined });
+const gotowe = g => {
+  const sp = (g.spolszczenia || []).filter(x => x && !nieGot(x));
+  if (!nieGot(g)) return { ...g, spolszczenia: sp };
+  return sp.length ? { ...jakoGlowne(g, sp[0]), spolszczenia: sp.slice(1) } : null;
+};
 const authors = g => [g.author, ...(g.spolszczenia || []).map(x => x && x.author)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
 const kind = g => (g.pl === "of" ? "Oficjalna PL" : g.type || "Napisy");
-const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, zapowiedz: 0x6fa8dc, aktualizacja: 0x4fb3ff, wpis: 0xb57cff, test: 0xe8905f };
+const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, aktualizacja: 0x4fb3ff, wpis: 0xb57cff, test: 0xe8905f };
 
 function gameEmbed(g, typ, extra) {
   const fields = [];
@@ -40,7 +47,7 @@ function gameEmbed(g, typ, extra) {
   if (g.status && g.pl !== "of") fields.push({ name: "Status", value: g.status + ((g.status === "W trakcie" || g.status === "Korekta") && g.prog ? ` (${g.prog}%)` : ""), inline: true });
   if (g.ver && g.ver !== "—") fields.push({ name: "Wersja", value: String(g.ver).slice(0, 40), inline: true });
   if (g.platform) fields.push({ name: "Platforma", value: String(g.platform).slice(0, 80), inline: true });
-  const head = { nowa: "🆕 Nowe w katalogu", sp: "🆕 Nowe spolszczenie", dub: "🎭 Nowy dubbing", zapowiedz: "🔜 Zapowiedź", aktualizacja: "🔄 Aktualizacja", test: "🧪 Test ogłoszeń" }[typ];
+  const head = { nowa: "🆕 Nowe w katalogu", sp: "🆕 Nowe spolszczenie", dub: "🎭 Nowy dubbing", aktualizacja: "🔄 Aktualizacja", test: "🧪 Test ogłoszeń" }[typ];
   const e = {
     title: `${head}: ${g.game}`.slice(0, 250),
     url: `${SITE}/gra/${g.osobna && g.id ? g.id : slug(g.game)}/`,
@@ -65,24 +72,31 @@ function catalogEvents() {
   const O = new Map(oldL.map(g => [g.id || slug(g.game || ""), g]));
   const ev = [];
   for (const g of newL) {
-    if (!g.game || onlyZap(g)) continue;
+    if (!g.game) continue;
+    const got = gotowe(g);
+    if (!got) continue; // sama zapowiedź
     const o = O.get(g.id || slug(g.game));
-    if (!o) { if (recent(g.dodano || g.upd || today)) ev.push(gameEmbed(g, zapowiedz(g) ? "zapowiedz" : "nowa")); continue; }
-    const nSp = (g.spolszczenia || []).filter(x => !(o.spolszczenia || []).some(y => y && x && y.id === x.id));
+    if (!o) { if (recent(g.dodano || g.upd || today)) ev.push(gameEmbed(got, "nowa")); continue; }
+    // główne spolszczenie było zapowiedzią, a teraz da się pobrać = pierwsze ogłoszenie tej gry
+    if (nieGot(o) && !nieGot(g)) {
+      ev.push(gameEmbed({ ...g, spolszczenia: [] }, /^Dubbing/.test(g.type || "") ? "dub" : "sp", g.status === "Gotowe" ? "Spolszczenie ukończone – można już pobrać!" : "Spolszczenie już dostępne!"));
+      continue;
+    }
+    // nowe dodatkowe spolszczenie albo takie, które przestało być zapowiedzią
+    const nSp = (g.spolszczenia || []).filter(x => x && !nieGot(x) && !(o.spolszczenia || []).some(y => y && y.id === x.id && !nieGot(y)));
     if (nSp.length && nSp.some(x => x.link)) {
       const s = nSp[0];
       const dub = /^Dubbing/.test(s.type || "");
       // pola (autor, zakres, status, wersja) opisują nowe spolszczenie, a nie główne
-      const gs = { ...g, author: s.author, spolszczenia: [], type: s.type, status: s.status, link: s.link, ver: s.ver, prog: s.prog, pl: undefined };
-      ev.push(gameEmbed(gs, zapowiedz(gs) ? "zapowiedz" : dub ? "dub" : "sp", `${dub ? "Nowy dubbing" : "Kolejne spolszczenie"}${s.author ? ` od **${s.author}**` : ""}${s.status ? ` (${s.status})` : ""}.`));
+      ev.push(gameEmbed(jakoGlowne(g, s), dub ? "dub" : "sp", `${dub ? "Nowy dubbing" : "Kolejne spolszczenie"}${s.author ? ` od **${s.author}**` : ""}${s.status ? ` (${s.status})` : ""}.`));
       continue;
     }
-    const wasZap = onlyZap(o);
+    if (nieGot(g)) continue; // nowa wersja robocza zapowiedzi – bez ogłoszenia
     const verUp = g.ver && o.ver && g.ver !== o.ver;
     const ready = g.status === "Gotowe" && o.status && o.status !== "Gotowe";
-    if ((g.upd || "") > (o.upd || "") && recent(g.upd) && (verUp || ready || wasZap)) {
-      const why = wasZap ? "Spolszczenie już dostępne!" : verUp ? `Nowa wersja: **${o.ver} → ${g.ver}**` : "Status zmieniony na **Gotowe**.";
-      ev.push(gameEmbed(g, "aktualizacja", why));
+    if ((g.upd || "") > (o.upd || "") && recent(g.upd) && (verUp || ready)) {
+      const why = verUp ? `Nowa wersja: **${o.ver} → ${g.ver}**` : "Status zmieniony na **Gotowe**.";
+      ev.push(gameEmbed(got, "aktualizacja", why));
     }
   }
   return ev;
@@ -158,7 +172,7 @@ async function send(embeds, content, hook = HOOK) {
 if (!HOOK && !DRY) { console.log("Brak sekretu DISCORD_WEBHOOK – pomijam ogłoszenia."); process.exit(0); }
 
 if (TEST) {
-  const list = JSON.parse(fs.readFileSync("spolszczenia.json", "utf8")).filter(g => !onlyZap(g));
+  const list = JSON.parse(fs.readFileSync("spolszczenia.json", "utf8")).filter(g => gotowe(g));
   const last = list.slice().sort((a, b) => String(b.upd || b.dodano || "").localeCompare(String(a.upd || a.dodano || "")))[0];
   await send([gameEmbed(last, "test", "To jest wiadomość testowa dla kanału z katalogiem. Jeśli ją widzisz, ogłoszenia działają.")]);
   if (HOOK_NEWS !== HOOK) await send([{ title: "🧪 Test ogłoszeń: Aktualności", url: SITE + "/aktualnosci/", color: COLORS.wpis, description: "To jest wiadomość testowa dla kanału z Aktualnościami. Jeśli ją widzisz, nowe wpisy będą trafiać tutaj.", footer: { text: "GryPoPolsku.pl – Aktualności" } }], null, HOOK_NEWS);

@@ -7,14 +7,14 @@
 // Potrzebne: DISCORD_WEBHOOK i DISCORD_BOT_TOKEN (bot musi widzieć kanał – czytanie historii).
 // DRY=1 (domyślnie) – nic nie zmienia, tylko liczy i rysuje 3 pierwsze karty do folderu KARTY_DIR (jeśli podany).
 import fs from "node:fs";
-import { karta, zapowiedz } from "./discord-karta.mjs";
+import { karta } from "./discord-karta.mjs";
 
 const HOOK = (process.env.DISCORD_WEBHOOK || "").replace(/\?.*$/, "");
 const BOT = process.env.DISCORD_BOT_TOKEN || "";
 const DRY = process.env.DRY !== "0";
 const API = process.env.DISCORD_API || "https://discord.com/api/v10";
-const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, zapowiedz: 0x6fa8dc, aktualizacja: 0x4fb3ff, test: 0xe8905f };
-const TYPY = [["🆕 Nowe w katalogu:", "nowa"], ["🆕 Nowe spolszczenie:", "sp"], ["🎭 Nowy dubbing:", "dub"], ["🔜 Zapowiedź:", "zapowiedz"], ["🔄 Aktualizacja:", "aktualizacja"], ["🧪 Test ogłoszeń:", "test"]];
+const COLORS = { nowa: 0xa95dfb, sp: 0xa95dfb, dub: 0xe8905f, aktualizacja: 0x4fb3ff, test: 0xe8905f };
+const TYPY = [["🆕 Nowe w katalogu:", "nowa"], ["🆕 Nowe spolszczenie:", "sp"], ["🎭 Nowy dubbing:", "dub"], ["🔄 Aktualizacja:", "aktualizacja"], ["🧪 Test ogłoszeń:", "test"]];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const slug = t => String(t).toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const SITE = "https://grypopolsku.pl";
@@ -80,6 +80,21 @@ const juzNowa = e => e.image && new RegExp(WERSJA + "-karta\\d+\\.png").test(e.i
 const TYLKO = new Set(String(process.env.GRY || "").split(",").map(x => x.trim()).filter(Boolean));
 const adrE = e => (/\/gra\/([^/]+)\//.exec(e.url || "") || [])[1];
 const doPodmiany = wiad.filter(m => m.webhook_id === wh.id && (m.embeds || []).some(e => TYPY.some(([p]) => (e.title || "").startsWith(p)) && !juzNowa(e) && (!TYLKO.size || TYLKO.has(adrE(e)))));
+// USUN=1 (tylko razem z GRY) – zamiast podmieniać, usuwa ogłoszenia tych gier (30.12: Submerged – zapowiedź ogłoszona jako „Nowe w katalogu”).
+// Tylko wiadomości z jedną grą i typu „Nowe w katalogu”; aktualizacje i ogłoszenia gotowych spolszczeń zostają.
+if (process.env.USUN === "1") {
+  if (!TYLKO.size) { console.log("USUN wymaga podania gier (GRY)."); process.exit(1); }
+  const lista = wiad.filter(m => m.webhook_id === wh.id && (m.embeds || []).length === 1 && (m.embeds[0].title || "").startsWith("🆕 Nowe w katalogu:") && TYLKO.has(adrE(m.embeds[0])));
+  for (const m of lista) {
+    console.log(`${DRY ? "PRÓBA – do usunięcia" : "Usuwam"}: ${m.id} ${m.timestamp} ${m.embeds[0].title}`);
+    if (DRY) continue;
+    const r = await api(`${HOOK}/messages/${m.id}`, { method: "DELETE" });
+    console.log(r.ok ? "  usunięte" : `  błąd ${r.status}`);
+    await sleep(1200);
+  }
+  console.log(`Ogłoszeń do usunięcia: ${lista.length}`);
+  process.exit(0);
+}
 console.log(`Ogłoszeń do podmiany: ${doPodmiany.length}`);
 
 let ok = 0, bez = 0, bl = 0, rys = 0, brakGry = 0;
@@ -88,7 +103,7 @@ for (const m of doPodmiany.reverse()) {   // od najstarszych
   const embeds = [];
   let zmiana = false;
   for (const [i, e] of (m.embeds || []).entries()) {
-    let typ = (TYPY.find(([p]) => (e.title || "").startsWith(p)) || [])[1];
+    const typ = (TYPY.find(([p]) => (e.title || "").startsWith(p)) || [])[1];
     const r = { title: e.title, url: e.url, color: e.color, description: e.description, footer: e.footer && { text: e.footer.text } };
     if (e.image) r.image = { url: e.image.url };
     if (e.thumbnail) r.thumbnail = { url: e.thumbnail.url };
@@ -99,14 +114,12 @@ for (const m of doPodmiany.reverse()) {   // od najstarszych
     // opis ogłoszenia (np. „Nowa wersja: **1.0 → 1.1**”) zostaje bez zmian
     const extra = String(e.description || "").split("\n\n")[0].trim();
     let g = { ...g0, game: (e.title || "").replace(/^[^:]*:\s*/, "") || g0.game };
-    if (typ === "sp" || typ === "dub" || (typ === "zapowiedz" && /od \*\*/.test(extra))) {
+    if (typ === "sp" || typ === "dub") {
       const au = (/od \*\*(.+?)\*\*/.exec(extra) || [])[1];
       const s = (g0.spolszczenia || []).find(x => x && au && x.author === au);
-      if (au) g = { ...g, author: au, spolszczenia: [], type: s ? s.type : typ === "dub" ? "Dubbing" : g.type, status: s ? s.status : g.status, link: s ? s.link : g.link, ver: s ? s.ver : "", prog: s ? s.prog : undefined, pl: undefined };
+      if (au) g = { ...g, author: au, spolszczenia: [], type: s ? s.type : typ === "dub" ? "Dubbing" : g.type, status: s ? s.status : g.status, ver: s ? s.ver : "", prog: s ? s.prog : undefined, pl: undefined };
     }
     if (typ === "aktualizacja") { const w = (/→\s*([^*\s]+)\*\*/.exec(extra) || [])[1]; if (w) g.ver = w; }
-    // (30.12) dalej nie da się pobrać = „Zapowiedź” zamiast „Nowe w katalogu” (Submerged, zgłoszenie właściciela)
-    if (/^(nowa|sp|dub)$/.test(typ) && zapowiedz(g)) { typ = "zapowiedz"; r.title = `🔜 Zapowiedź: ${g.game}`.slice(0, 250); }
     const p = pola(g);
     const b = DRY && rys >= 3 ? Buffer.alloc(6000) : await karta(g, typ, { okladka: img(g0.img) || (e.thumbnail && e.thumbnail.url) || "", pola: p });
     if (DRY && rys < 3 && b && process.env.KARTY_DIR) fs.writeFileSync(`${process.env.KARTY_DIR}/${m.id}-${i}.png`, b);

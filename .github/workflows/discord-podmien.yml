@@ -12,6 +12,10 @@ on:
         description: "Tylko te gry (adresy z /gra/<adres>/, po przecinku) – puste = wszystkie"
         type: string
         default: ""
+      usun:
+        description: "USUŃ ogłoszenia „Nowe w katalogu” tych gier zamiast podmieniać (wymaga pola wyżej)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -30,6 +34,7 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DRY: ${{ inputs.proba && '1' || '0' }}
           GRY: ${{ inputs.gry }}
+          USUN: ${{ inputs.usun && '1' || '0' }}
           KARTY_DIR: /tmp/karty
         run: mkdir -p /tmp/karty && node scripts/discord-podmien.mjs
       - uses: actions/upload-artifact@v4

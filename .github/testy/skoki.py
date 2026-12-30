@@ -66,7 +66,7 @@ async def main():
           if getattr(pg,"_wolno",False):await asyncio.sleep(1.0)
           await r.continue_()
         await pg.route("**/supabase-js*/**",stub);await pg.route("**/spolszczenia.json*",wolno)
-        for u in ["**/cdn.grypopolsku.pl/**","**/gc.zgo.at/**","**/*.goatcounter.com/**","**/images.igdb.com/**","**/i.ytimg.com/**","**/www.youtube*.com/**"]:await pg.route(u,lambda r:r.abort())
+        for u in ["**/cdn.grypopolsku.pl/**","**/images.igdb.com/**","**/i.ytimg.com/**","**/www.youtube*.com/**"]:await pg.route(u,lambda r:r.abort())
         await pg.route("**/statystyki.grypopolsku.pl/**",lambda r:r.fulfill(body=POP,content_type="application/json") if "popularne" in r.request.url else r.abort())
         await pg.add_init_script(init(path))
         try:

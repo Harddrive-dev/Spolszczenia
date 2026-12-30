@@ -388,7 +388,6 @@ body:has(.overlay.open){overflow:hidden}
 .msg.ok{color:var(--ok)}
 .dsta{white-space:nowrap;padding-left:18px!important}.dsta .mini+.mini{margin-left:6px}.okpl{display:flex;align-items:center;gap:12px;min-width:0}.okpl>img{flex:none;width:56px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.okpl>img[hidden]{display:none}.okpl>div{min-width:0}.okpl input[type=file]{display:none!important}.okpl small{display:block;margin-top:6px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}.okpl small.err{color:var(--err,#e0566b)}.okpl small.ok{color:var(--text)}#f_okl{margin-top:10px}.plup.plblysk{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 @media(max-width:600px){.dstt td.dsta{display:block;text-align:left;padding-top:4px}.dstt th.dsta{display:none}}
-.pudev{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.pudev h4{margin:0 0 8px;font-size:14px}.pudev ul{list-style:none;margin:0;padding:0 8px 0 0;max-height:236px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;}.pudev ul::-webkit-scrollbar{width:6px}.pudev ul::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}.pudev ul{font-size:13.5px;line-height:1.5}.pudev li{padding:3px 0;border-top:1px solid rgba(255,255,255,.05);overflow-wrap:anywhere}.pudev time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}.pudev ins{color:var(--ok);text-decoration:none}.pudev del{color:var(--bad)}.pudz{display:inline-block;width:16px;text-align:center;font-weight:700}.pudz.p{color:var(--ok)}.pudz.m{color:var(--bad)}.pudz.z{color:var(--warn)}
 .rhint{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1px solid var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;color:var(--accent);font-size:14px;line-height:1.4}
 .rolling{display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 0 24px;text-align:center}
 .stage{perspective:700px;height:120px;display:flex;align-items:center;justify-content:center}
@@ -730,9 +729,46 @@ html{-webkit-tap-highlight-color:transparent}
 .vbox .vfoot .vfl{flex:none;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}.vbox .vfoot .vfl:hover{text-decoration:underline}}
 #rankview{max-width:1160px;margin:6px auto 40px;padding:0 16px}
 /* Pulpit admina (2.12) */
-#pulview,#nzview,#dstview{max-width:1240px;margin:6px auto 40px}
+/* Pulpit admina (przebudowa 30.12): klasy px-*, wszystko w #pulview */
+#nzview,#dstview{max-width:1240px;margin:6px auto 40px}#pulview{max-width:1360px;margin:6px auto 40px}
+.px{--pi:color-mix(in srgb,var(--bg) 60%,var(--surface));--ph:color-mix(in srgb,var(--text) 6%,var(--surface));--pa:color-mix(in srgb,var(--text) 14%,var(--surface));--ps:color-mix(in srgb,var(--text) 82%,var(--surface));--pb:color-mix(in srgb,var(--accent) 15%,var(--surface));--pd:color-mix(in srgb,#e5383b 82%,var(--text));display:flex;flex-direction:column;gap:16px;color:var(--text);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.px>div:empty{display:none}.px a{color:var(--text);text-decoration:none}.px :is(a,button,input,select,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}.px small{font-size:13.5px;color:var(--muted);font-weight:400}.px b{font-weight:600}.px p{margin:0}
+.px h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}.px-u{color:var(--muted);font-size:13.5px;padding:4px 0}.px-u.wa{color:var(--warn)}
+.px-k{background:var(--surface);border:1px solid var(--line);border-radius:18px;min-width:0;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;gap:14px}
+.px-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}.px-33{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.px .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px}.px .hd.k{flex-direction:column;align-items:flex-start;gap:0}
+.px-hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.px-hd h2{margin:0 auto 0 0;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.px-sz{position:relative;flex:0 1 300px;color:var(--muted)}.px-sz svg{position:absolute;left:14px;top:13px}.px-sz input{width:100%;box-sizing:border-box;min-height:44px;margin:0;padding:0 14px 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;transition:border-color .15s}.px-sz input:hover{border-color:var(--accent)}
+#pxpo{position:absolute;z-index:20;top:50px;left:0;right:0;background:var(--ph);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35)}#pxpo:empty{display:none}#pxpo p{padding:8px 10px}
+#pxpo button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;min-height:42px;padding:0 10px;border-radius:9px;cursor:pointer;color:var(--text)}#pxpo button:hover{background:var(--pa)}#pxpo button:focus-visible{outline:2px solid var(--accent)}#pxpo span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pxpo small{flex:none}
+.px-tb{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}#pxok .px-tb{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:3px}
+.px-s{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}.px-s:hover{color:var(--text);background:var(--ph)}.px-s[aria-pressed="true"]{background:var(--pa);color:var(--text)}
+.px-wy{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 36px;border-color:var(--accent)}.px-wy>div:not(.l){display:flex;flex-direction:column}.px-wy .t{margin-right:auto;max-width:100%}.px-wy .t :is(a,b){font-size:18px;font-weight:600}.px-wy .t a:hover{color:var(--accent)}.px-wy span{color:var(--muted);font-size:13.5px}.px-wy>div:not(.t,.l) b{font-size:24px;line-height:1.2}.px-wy .l{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-top:1px solid var(--line);padding-top:10px}.px-wy .l b{color:var(--text);margin-left:4px}.px-wy .px-u{flex:1 0 100%}
+.px-t{justify-content:space-between}.px-te{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.px-te>i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 22%,transparent)}.px-te>b{font-size:40px;line-height:1;letter-spacing:-.03em}.px-te>span{color:var(--muted)}
+.px-te em{font-style:normal;margin-left:auto;border-radius:9px;padding:5px 11px;font-weight:600;font-size:13.5px;color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface))}.px-te em.t{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,var(--surface))}
+.px-gd{display:flex;flex-direction:column;gap:8px}.px-gd>div{display:flex;gap:2px;height:8px}.px-gd i{border-radius:4px;background:color-mix(in srgb,var(--accent) var(--o),var(--surface))}.px-gd p{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted)}.px-gd b{color:var(--text)}
+.px-z>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1}.px-z a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:var(--pi);border:1px solid transparent;transition:border-color .15s,background .15s,transform .15s}.px-z a:hover{border-color:var(--accent);background:var(--ph);transform:translateY(-1px)}.px-z a b{font-size:28px;line-height:1.15}.px-z a.n{color:var(--muted)}.px-z a span{line-height:1.3}
+.px-st{padding:0;gap:0;overflow:hidden}.px-mt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.px-m{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:18px 20px 15px;border-bottom:3px solid transparent;cursor:pointer;min-width:0;transition:background .15s}.px-m:hover{background:var(--ph)}.px-m[aria-pressed="true"]{border-bottom-color:var(--accent);background:var(--ph)}.px .px-m:focus-visible{outline-offset:-3px;border-radius:14px}.px-m>span:first-child{color:var(--muted);font-size:14px;font-weight:500}.px-m .l{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.px-m b{font-size:30px;line-height:1.2;letter-spacing:-.025em}.px-m small{font-size:13px}
+.px em{font-style:normal}.px em:is(.up,.dn){font-size:14px;font-weight:600}.px em.up{color:var(--ok)}.px em.dn{color:var(--pd)}
+.px-wk{padding:20px 20px 16px}.px-pu{min-height:311px;display:grid;place-items:center;text-align:center}.px-lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:var(--muted);margin-bottom:14px}.px-lg span{display:inline-flex;align-items:center;gap:8px}.px-lg i{width:18px;border-top:3px solid var(--accent)}.px-lg i.p{border-top:2px solid var(--muted)}.px-lg i.d{border-top-style:dotted}
+.px-ch{display:flex;gap:10px}.px-ch .y{display:flex;flex-direction:column;justify-content:space-between;height:260px;margin:-9px 0;font-size:12.5px;color:var(--muted);text-align:right;min-width:32px}.px-ch .y span{line-height:18px}.px-ch .w{position:relative;flex:1;min-width:0;height:242px;touch-action:pan-y;border-radius:4px}.px-ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.px-ch path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.px-ch .s{stroke:var(--line)}.px-ch .f{fill:var(--accent);fill-opacity:.1;stroke:none}.px-ch .p{stroke:var(--muted);stroke-width:1.5;opacity:.75}.px-ch .v,.px-ch .d{stroke:var(--accent);stroke-width:2.25}.px-ch .d{stroke-dasharray:3 5}
+.px-st .x{display:flex;justify-content:space-between;margin:12px 0 0 42px;font-size:12.5px;color:var(--muted)}#pxtp{position:absolute;inset:0;pointer-events:none}#pxtp .l{position:absolute;top:0;bottom:0;width:1px;background:var(--muted)}#pxtp .k{position:absolute;width:10px;height:10px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+#pxtp div{position:absolute;top:6px;background:color-mix(in srgb,var(--text) 12%,var(--surface));border:1px solid var(--line);border-radius:12px;padding:10px 14px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:2}#pxtp b{display:block;font-size:20px;line-height:1.3}#pxtp small{display:block;font-size:13px;color:var(--ps)}
+#pxka,#pxgr,#pxzr{padding:16px 14px;gap:8px}.px-ka{height:340px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.px-ka .dz{padding:10px 8px 2px;font-size:13px;font-weight:600;color:var(--muted)}.px-ka>.px-u{padding:12px 8px}
+.px-r{display:flex;gap:12px;padding:12px 8px;border-radius:12px;transition:background .15s}.px-r:hover{background:var(--ph)}.px-r .c{flex:1;min-width:0;display:flex;flex-direction:column}.px-r .n{display:flex;gap:10px}.px-r .n>span{flex:1;min-width:0;overflow-wrap:anywhere}.px-r time{color:var(--muted);font-size:13px}.px-r .g{font-weight:500;align-self:flex-start;overflow-wrap:anywhere}.px-r a:hover{color:var(--accent)}.px-r .o{font-size:14px;color:var(--ps);overflow-wrap:anywhere}.px-r s{color:var(--muted)}
+.px-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:color-mix(in srgb,var(--c) 32%,var(--surface))}
+.px-ma{justify-content:space-between}.px-hm{display:grid;grid-template-columns:26px repeat(24,minmax(0,1fr));gap:3px;align-items:center;font-size:12px;color:var(--muted)}.px-hm i{border-radius:4px;aspect-ratio:1/1;min-height:14px;background:color-mix(in srgb,var(--accent) var(--v),var(--pi))}.px-hm i:hover{box-shadow:0 0 0 2px var(--text)}.px-hm i.on{outline:2px solid var(--ok);outline-offset:1px}.px-hm .g{grid-column:span 3}
+.px-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px}.px-3 :is(small,b){display:block}.px-3 small{font-size:13px}
+.px-du{display:flex;align-items:baseline;gap:10px}.px-du b{font-size:40px;line-height:1;letter-spacing:-.03em}.px-du span{color:var(--muted)}
+.px-li{display:flex;flex-direction:column;gap:4px}.px-li h4{margin:0;font-size:13px;font-weight:600;color:var(--muted);padding:4px 0}.px-w{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px 0 6px;border-radius:10px;overflow:hidden;transition:background .15s}.px-w.b{padding-left:12px}.px-w:hover{background:var(--ph)}.px-w::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0);background:var(--pb);border-radius:10px}.px-w>*{position:relative}.px a.px-w:hover>span{color:var(--accent)}
+.px-w>span:not(.ob){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.px-w b{min-width:42px;text-align:right}.px-w :is(img,.ob){width:28px;height:36px;object-fit:cover;border-radius:5px;flex:none;background:var(--pa)}.px-w .ob{display:grid;place-items:center;font-weight:600;font-size:13px}
+.px-kim{display:flex;flex-direction:column;gap:22px;padding-top:8px}.px-kim>div{display:flex;flex-direction:column;gap:8px}.px-kim p{display:flex;justify-content:space-between;gap:12px}.px-kim p span+span{color:var(--muted);text-align:right}.px-kim p b{color:var(--text)}.px-kim div div{display:flex;gap:2px;height:8px}.px-kim i{background:var(--accent);border-radius:4px}.px-kim i+i{flex:1;background:color-mix(in srgb,var(--accent) 40%,var(--surface))}
+#pxmi select{width:auto;margin:0;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--ph);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}#pxmi select:hover{border-color:var(--accent)}#pxmi label{font:inherit;color:inherit;margin:0}.px-mi>div{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.px-mi span{flex:1;color:var(--ps)}.px-mi b{font-size:19px}.px-mi em{min-width:62px;text-align:right}.px-re{align-self:flex-start;background:color-mix(in srgb,var(--warn) 15%,var(--surface));color:var(--warn);border-radius:9px;padding:5px 11px;font-size:13.5px}
+@media(max-width:1020px){.px-2,.px-33{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.px-k{padding:16px}.px-st{padding:0}.px-hd h2{font-size:28px}.px-sz,#pxok{flex:1 0 100%;min-width:0}#pxok .px-s{flex:1;padding:0 6px}.px-mt,.px-z>div{grid-template-columns:repeat(2,minmax(0,1fr))}.px-mt>:last-child{grid-column:1/-1}.px-m{padding:14px 16px 11px}.px-m b{font-size:26px}.px-wk{padding:16px 14px 14px}.px-hm{gap:2px}.px-hm i{aspect-ratio:auto;height:22px;border-radius:3px}.px-te em{margin-left:0}.px-wy{gap:12px 24px}}
 #dstview .dsto{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}#dstview .dsto .btn.on{border-color:var(--accent);color:var(--accent)}
-#dstview .pukpi.dstk{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){#dstview .pukpi.dstk{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#dstview .pukpi.dstk{grid-template-columns:repeat(2,minmax(0,1fr))}#dstview .dstk .puk:last-child{grid-column:span 2}#dstview .puhd h2{font-size:24px}}
 .dstw,.dstt{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}.dstw h3,.dstt h3{margin:0 0 10px;font-size:17px}.dstw h3 small{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
 .dstwb{display:flex;align-items:stretch;gap:3px;height:150px;padding-bottom:20px}.dstc{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.dstc i{display:block;background:linear-gradient(#7ccf98,color-mix(in srgb,#7ccf98 55%,transparent));border-radius:4px 4px 0 0;transition:filter .15s}.dstc:hover i{filter:brightness(1.25)}
 .dstc b{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:var(--text);font-weight:600}
@@ -793,25 +829,6 @@ html{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.dstt thead,.dstt tbody,.dstt table{display:block}.dstt thead tr{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.dstt thead tr::before{content:"Sortuj:";color:var(--muted);font-size:12.5px;margin-right:2px}.dstt th,.dstt th.nu{border:0;width:auto}.dstt th button,.dstt th.nu button{width:auto;padding:5px 8px;border:1px solid var(--line);border-radius:999px;text-transform:none;letter-spacing:0}.dstt tbody{margin-top:6px}.dstt tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.dstt td{border:0;padding:2px 4px}.dstt td:first-child{grid-column:1/-1;padding-bottom:6px}.dstt td.nu{text-align:left}.dstt td.nu::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted)}.dstt td[colspan]{grid-column:1/-1}}.dstn{color:var(--muted);font-size:13px;margin:14px 4px 0;line-height:1.5}
 #lnview .lnsec{margin:0 0 22px}#lnview h3{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}#lnview .lnc{font-size:13px;background:var(--line);border-radius:999px;padding:1px 9px}#lnview .lnr{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;transition:border-color .15s}#lnview .lnr:hover{border-color:var(--accent)}#lnview .lnt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}#lnview .lng{font-weight:700;font-size:15.5px;color:var(--text);text-decoration:none;border-bottom:1px dashed var(--muted)}#lnview .lng:hover{color:var(--accent);border-color:var(--accent)}#lnview .lns{color:var(--muted);font-size:13px}#lnview .lnd{font-size:13.5px;margin-top:4px;overflow-wrap:anywhere}#lnview .lnd a{color:var(--accent)}#lnview .lnw{color:#e8a24a}#lnview .lnm{font-size:12.5px;color:var(--muted);margin-top:3px}#lnview .lnb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}#lnview .lnin{flex:1 1 240px;max-width:420px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13.5px}#lnview .lnmsg{font-size:13px;color:var(--muted)}#lnview .lnmsg.err{color:#ff8a7a}
 .puhd{text-align:center;margin:4px 0 18px}.puhd small{color:var(--muted)}.puhd h2{margin:0;font-size:28px}.puhd p{margin:2px 0 0;color:var(--muted);font-size:14px}
-.pukpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.puk{position:relative;display:block;border:1px solid var(--c);border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--surface)),var(--surface) 60%);color:var(--text);text-decoration:none;overflow:hidden;transition:transform .15s,box-shadow .15s}
-a.puk:hover,a.puk:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35);outline:0}
-.puic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 30%,transparent)}
-.puk b{display:block;font-size:30px;line-height:1.1;margin-top:10px;font-variant-numeric:tabular-nums}.puk>span:not(.puic){display:block;color:var(--muted);font-size:13px}
-.puk em{display:block;font-style:normal;font-size:12.5px;margin-top:8px;color:var(--c)}
-.pumb{position:absolute;right:14px;top:16px;display:flex;align-items:flex-end;gap:2px;height:44px}.pumb i{width:3px;border-radius:2px;opacity:.75}
-.purow2{display:grid;grid-template-columns:280px minmax(0,1fr);margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-.punow{padding-right:18px;border-right:1px solid var(--line)}.punow h4{margin:0;font-size:12.5px;letter-spacing:.08em;color:var(--muted)}.punow h4::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:7px}
-.punow b{display:block;font-size:46px;line-height:1.05;margin-top:4px}.punow b small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
-.pucalm{display:block;margin:10px 0;background:color-mix(in srgb,var(--ok) 18%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13.5px}
-.pucalm.tlok{background:color-mix(in srgb,var(--warn) 16%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn)}
-.punow p{margin:6px 0 0;color:var(--muted);font-size:12.5px}.puchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pucp{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px}.pusm{font-weight:400;color:var(--muted);font-size:12px}
-.puhm{padding-left:18px;min-width:0}.puhm h3{margin:0 0 8px;font-size:15.5px}.puhm h3 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
-.puhg{display:grid;grid-template-columns:28px repeat(24,minmax(0,1fr));gap:3px;font-size:11px;color:var(--muted);align-items:center}
-.puhg i{height:18px;border-radius:4px;background:var(--accent);cursor:default}.puhg i:hover,.puhg i:focus-visible{outline:2px solid var(--text);outline-offset:-1px}.puhg i.teraz{outline:2px solid var(--ok);outline-offset:-1px}
-.pubar{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}.pubar span{color:var(--muted)}.pubar b.t{color:#7ccf98}.puhz{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}.puhz b{color:var(--ok)}.puhz b.t{color:#ff8a8a}
-.purow3{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:14px;margin-top:14px;align-items:start}
-.pucard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
 /* (8.12) Pulpit → zakładka „Newsy” (#/newsy) */
 .pnwbar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:14px}.pnwbar a{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}.pnwbar a:hover{text-decoration:underline}
 .pnw{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--text) 3%,transparent)}.pnw+.pnw{margin-top:12px}.pnw.plan{border-style:dashed;border-color:color-mix(in srgb,#7cc4ff 60%,var(--line))}
@@ -832,27 +849,7 @@ a.puk:hover,a.puk:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px
 .pnw-i{margin:0 0 12px;padding:8px 12px;border-radius:10px;font-size:13.5px;background:color-mix(in srgb,#7ccf98 12%,transparent);border:1px solid color-mix(in srgb,#7ccf98 45%,var(--line))}.pnw-i.err{background:color-mix(in srgb,#ff8a8a 12%,transparent);border-color:color-mix(in srgb,#ff8a8a 45%,var(--line))}
 .pnw-e{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
 @media(max-width:600px){.pnw{grid-template-columns:1fr;gap:10px;padding:12px}.pnw-img{width:100%;aspect-ratio:16/9}.pnw-b{display:grid;grid-template-columns:1fr 1fr}.pnw-b button{padding:10px 8px}.pnwbar a{margin-left:0}}
-.pucard h3{margin:14px 0 10px;font-size:16px}.pucard h3:first-child{margin-top:0}
-.pukm{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:var(--text);font-size:13.5px;transition:border-color .15s,transform .15s}
-.pukm:hover,.pukm:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:0}.pukm b{display:block}.pukm small{display:block;color:var(--muted)}.pukm span{display:block;margin-top:2px;overflow-wrap:anywhere}
-.putabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.putabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
-.putabs button:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}.putabs button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#1f1513)}
-.put4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.put4 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.put4 small{color:var(--muted);font-size:12px;display:block}.put4 b{font-size:24px;font-variant-numeric:tabular-nums}
-.pubars{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line)}.pubars span{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:1px;opacity:.9;cursor:default}
-.pubars span:hover,.pubars span:focus-visible{opacity:1;outline:2px solid var(--text);outline-offset:1px}
-.pubx{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin:4px 0 4px}
-.putop{display:flex;flex-direction:column;gap:6px}.putp{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;color:var(--text);text-decoration:none}
-.putp::before{content:"";position:absolute;inset:0;width:var(--w);background:color-mix(in srgb,var(--accent) 22%,transparent)}.putp span,.putp b{position:relative}.putp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.putp b{font-variant-numeric:tabular-nums}
-a.putp{transition:border-color .15s}a.putp:hover{border-color:var(--accent)}
-.puwarn{margin:10px 0 0;font-size:12.5px;color:var(--warn)}
-.pums select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;margin-bottom:12px}
-.pumr{display:grid;grid-template-columns:38px minmax(0,1fr) auto 64px;gap:10px;align-items:center;margin-bottom:12px}.pumr .puic{width:38px;height:38px;font-size:18px}
-.pumr>span:nth-child(2){min-width:0;font-size:14px;line-height:1.25}.pumr b{font-variant-numeric:tabular-nums;font-size:17px}.pumr i{font-style:normal;font-size:12.5px;font-weight:700;text-align:right}
-.pumr .up{color:var(--ok)}.pumr .dn{color:#ff8a8a}
-.purek{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--warn);font-size:12.5px;font-weight:800;letter-spacing:.05em}
 .putip{position:absolute;z-index:300;display:none;pointer-events:none;background:var(--text);color:var(--bg);font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-@media(max-width:1100px){.pukpi{grid-template-columns:repeat(3,minmax(0,1fr))}.purow3{grid-template-columns:1fr 1fr}.purow3>.pucard:nth-child(2){grid-column:1/3;grid-row:1}}
-@media(max-width:700px){.pukpi{grid-template-columns:repeat(2,minmax(0,1fr))}.puk b{font-size:24px}.pumb{display:none}.purow2{grid-template-columns:1fr}.punow{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}.puhm{padding:12px 0 0;overflow-x:auto}.puhg{min-width:560px}.purow3{grid-template-columns:1fr}.purow3>.pucard:nth-child(2){grid-column:auto;grid-row:auto}}
 /* (27.12, makieta „1 + 2” wybrana przez właściciela) RANKING GRACZY: podium + liga tygodnia. rg* = nowy ranking, rk* = reakcje w czacie */
 #rankview{--rg1:#f5b301;--rg2:#aeb5c0;--rg3:#cd8c52;--rg1t:#7d5a00;--rg2t:#565d69;--rg3t:#8a4f1c}
 :root:is([data-theme="dark"],.hw,.jes,.swi) #rankview{--rg2:#c3c9d4;--rg1t:#f5b301;--rg2t:#c3c9d4;--rg3t:#d8945c}
@@ -1139,9 +1136,6 @@ button.pfgra0:hover,button.pfgra0:focus-visible{color:var(--accent)}
 .rkpick button:hover,.rkpick button:focus-visible{transform:scale(1.25);background:rgba(255,255,255,.08);outline:none}.rkpick button.on{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 
 /* (4.12) Pulpit – wyszukiwarka statystyk gry / autora */
-.pusz{margin:18px 0 6px}.pusz input.t{display:block;width:100%;box-sizing:border-box}
-.puszw{margin-top:10px;padding:14px 16px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
-.puszw h4{margin:0 0 10px;font-size:17px}.puszw h4 a{color:var(--text);text-decoration:none}.puszw h4 a:hover{color:var(--accent)}.puszw h4 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
 /* (4.12) widoki konta bez „← Wróć do katalogu” (jest „Katalog gier” w pasku u góry); dotyczy też zapamiętanych kopii widoków */
 #favview .vback,#steamview .vback,#kontoview .vback,#pulview .vback,#nzview .vback,#dstview .vback{display:none}
 /* (4.12) „Moje gry ze Steam”: karty jak w „Moich ulubionych” + serduszko (puste = dodaj do ulubionych, pełne = jest w ulubionych) */
@@ -1664,7 +1658,7 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
 <div id="steamview" style="display:none" aria-live="polite"></div>
 <div id="ocview" style="display:none"></div>
 <div id="rankview" style="display:none"></div>
-<div id="pulview" style="display:none"></div><div id="dstview" style="display:none"></div><div id="nzview" style="display:none"></div><div id="lnview" style="display:none"></div><div id="mdview" style="display:none;min-height:80vh"></div><div id="skview" style="display:none;min-height:70vh"></div>
+<div id="pulview" style="display:none"></div><script>if(location.hash==="#/pulpit")document.getElementById("pulview").style.cssText="min-height:100vh"/* (30.12) miejsce na Pulpit od pierwszej klatki – inaczej stopka na chwilę stała u góry */</script><div id="dstview" style="display:none"></div><div id="nzview" style="display:none"></div><div id="lnview" style="display:none"></div><div id="mdview" style="display:none;min-height:80vh"></div><div id="skview" style="display:none;min-height:70vh"></div>
 <div id="nwview" style="display:none"></div>
 <div id="favview" style="display:none"></div>
 <div id="kontoview" style="display:none"></div>
@@ -2164,11 +2158,18 @@ function katKaf(g){var u="/gra/"+esc(keyOf(g))+"/",of=g.pl==="of"&&!hasSp(g),au=
 // przełącznik „Okładki / Lista” – klasa „katl” na <html> (skrypt w <head> ustawia ją przed pierwszym rysowaniem), wybór w pamięci „kat.w”
 function katWyg(){var l=document.documentElement.classList.contains("katl");document.querySelectorAll("#kath [data-kw]").forEach(function(b){var on=(b.getAttribute("data-kw")==="l")===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
 $("kath").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kw]");if(!b)return;var l=b.getAttribute("data-kw")==="l";document.documentElement.classList.toggle("katl",l);try{localStorage.setItem("kat.w",l?"l":"o")}catch(x){}katWyg();if(l)fitAuPlan()});katWyg();
+// (30.12) „Szukane, a nieznalezione” na Pulpicie: fraza, dla której w całym katalogu nie ma nic (nie tylko przy wybranych filtrach), idzie do Umami jako zdarzenie „szukane0” – sama fraza, bez konta.
+// Dopiero po 1,5 s bez pisania, raz na wizytę; bez e-maili, adresów i długich numerów. Przeglądarka admina się nie liczy (umami.disabled).
+var SZ0={t:0,b:{}};
+function szukZero(ile){clearTimeout(SZ0.t);if(ile||!$("q"))return;var q=$("q").value,f=q.toLowerCase().replace(/\s+/g," ").trim();
+  if(f.length<3||f.length>40||/[@/\\]|https?:|www\.|\d{6}|\d[\d -]{7}/.test(f)||SZ0.b[f])return;
+  SZ0.t=setTimeout(function(){var w=srchWords(f);if($("q").value!==q||!items.length||!w.length||SZ0.b[f]||items.some(function(g){return srchHit(g,w)}))return;SZ0.b[f]=1;if(window.gpZd)gpZd("szukane0",{q:f})},1500)}
 function render(){
   syncBar();var all=filtered(),pages=Math.max(1,Math.ceil(all.length/PS));if(page>pages)page=pages;if(page<1)page=1;saveF();
   var r=all.slice((page-1)*PS,page*PS);
   $("count").textContent=all.length?"Wyświetlono "+((page-1)*PS+1)+"–"+((page-1)*PS+r.length)+" z "+all.length+(all.length!==items.length?" (wszystkich: "+items.length+")":"")+" gier":"Wyświetlono 0 z "+items.length+" gier";
   $("pager").innerHTML=pagerHtml(pages);
+  szukZero(all.length);
   if(!all.length){setHtml($("tb"),'<tr><td colspan="7" class="empty">Brak wyników.</td></tr>');setHtml($("cards"),'<div class="empty">Brak wyników.</div>');return}
   setHtml($("tb"),r.map(function(g){return '<tr><td><div class="gcell">'+thumb(g)+gName(g)+cbtn(g)+hrtBtn(g)+rowBtn(g)+'</div></td><td class="au" title="'+esc(authorsOf(g).join(", "))+'">'+authorsCell(g)+'</td><td>'+esc(g.platform)+'</td><td>'+(dubPill(g)?'<span class="pls">':'')+(g.pl==="of"?'<span class="pill ofi">Oficjalna PL</span>':g.type?'<span class="pill">'+esc(g.type)+'</span>':'—')+dubPill(g)+(dubPill(g)?'</span>':'')+'</td><td>'+lkHtml(g)+'</td><td class="vr">'+versionsCell(g)+'</td><td>'+(g.genre?'<span class="pill gen">'+esc(g.genre)+'</span>':'—')+'</td></tr>'}).join(""));
   setHtml($("cards"),r.map(katKaf).join(""))}
@@ -2643,7 +2644,7 @@ function updateAuth(){var u=me(),c=$("uchip"),box=$("uav");if(u)rejZ();c.style.d
   if(typeof FAV!=="undefined"&&FAV)favLoad();
   if(!u){$("ulv").style.display="none";MYLV=null;avFor=null;try{if(!authTok()){localStorage.removeItem("prof.d");snapClear()}}catch(e){}if(typeof POWN!=="undefined"){POWN=0;MSGN=0;powUI()}if(typeof onProf!=="undefined"&&onProf&&!PRF.key){PRF.data=null;PRF.hist=null;renderProf()}PROF={ok:null,row:null,u:null};NICKASKED=false;$("fz").style.display="none";$("fz").value="";$("unm").textContent="Zaloguj się";box.innerHTML=USER_ICON;$("umenu").className="umenu";if(typeof steamUI==="function")steamUI();return}
   if(PROF.u!==u.id)loadProfile();
-  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}if(typeof onNz!=="undefined"&&onNz){renderNz();nzLaduj()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) – GoatCounter odmawiał przy zbyt wielu zapytaniach */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()||dstMa()?"":"none";$("umodn").textContent=isAdmin()?"Pulpit":isMod()?"Moderacja":"Panel twórcy";if(typeof onDst!=="undefined"&&onDst){renderDst();dstLaduj()}modBar();
+  if(isMod()){loadMod();loadSubCount()}else{subCnt=0;if(typeof showSubCount==="function")showSubCount()}$("umod").style.display=isMod()?"":"none";$("utaw").style.display=isMod()?"":"none";$("uadd").style.display=isMod()?"":"none";$("umods").style.display=isAdmin()?"":"none";$("upul").style.display=isAdmin()?"":"none";if(typeof onPul!=="undefined"&&onPul){renderPul();if(!PUL.zal)pulLaduj();else pulBaza()}if(typeof onNz!=="undefined"&&onNz){renderNz();nzLaduj()}   /* (2.12) nie przy każdym zdarzeniu logowania (np. powrót do karty) */$("unews").style.display=isAdmin()?"":"none";$("umodt").style.display=isMod()||dstMa()?"":"none";$("umodn").textContent=isAdmin()?"Pulpit":isMod()?"Moderacja":"Panel twórcy";if(typeof onDst!=="undefined"&&onDst){renderDst();dstLaduj()}modBar();
   var n=nick()||"Użytkownik",av=myAvatar()||"";
   $("unm").textContent=n;var im0=box.querySelector("img");
   if(/^https:\/\//i.test(av)&&im0&&im0.getAttribute("src")===av&&box.childNodes.length===1){}
@@ -5054,234 +5055,242 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
     busy(t,"Zapisuję…");var r=await sb.auth.updateUser({password:p1,current_password:p0});busy(t,0); // obecne hasło sprawdza Supabase (ustawienie „Require current password when updating”)
     if(r.error){var em=String(r.error.message||"");return m(/current password|invalid.*password|password.*(incorrect|invalid)/i.test(em)&&!/different from the old/i.test(em)?"Obecne hasło jest nieprawidłowe.":/different from the old/i.test(em)?"Nowe hasło musi być inne niż obecne.":/reauthenticat|recent/i.test(em)?"Ze względów bezpieczeństwa wyloguj się, zaloguj ponownie i od razu zmień hasło.":/weak|pwned|characters/i.test(em)?"To hasło jest za słabe – wybierz dłuższe lub trudniejsze.":"Nie udało się zmienić hasła: "+plMsg(em),1)}
     $("kp0").value="";$("kp1").value="";$("kp2").value="";m("Hasło zostało zmienione.");return}});
-// ====== PULPIT ADMINA (#/pulpit, 2.12): kafelki, „Kiedy ludzie są na stronie”, ostatnie rozmowy, statystyki odwiedzin, statystyki miesięczne ======
-// Odwiedziny: GoatCounter przez funkcję Supabase „pulpit” (klucz tylko w Supabase, odpowiada tylko adminowi); liczby strony: SQL „pulpit_baza”.
-// GoatCounter liczy odwiedzających (jedno wejście na stronę na osobę dziennie), od 23.10.2026. Dane trzymamy tylko w pamięci karty.
-var PUHASH="#/pulpit",onPul=false,PUL={zakres:"30d",gc:{},baza:null,rozm:null,mies:null,t:0,err:"",teraz:null,pob:null,tT:null};
-var PUL_START="2026-10-01T00:00:00Z";
-function pulIso(d){return new Date(d).toISOString().slice(0,19)+"Z"}
+// ====== PULPIT ADMINA (#/pulpit, 2.12; przebudowa 30.12): osoby teraz, „Do załatwienia”, pięć miar z wykresem, zmiany i rozmowy, godziny, pobrania, źródła, miesiąc ======
+// Skąd liczby: zakończone dni – z naszej bazy (tabela „odwiedziny”, SQL „pulpit_odwiedziny”), dzisiejszy dzień i dane o odwiedzających – na żywo z Umami
+// (funkcja Supabase „pulpit”, klucz tylko w Supabase, odpowiada tylko adminowi), konta i wpisy – SQL „pulpit_baza”. GoatCountera już nie ma: jego dni (23.10–13.12) są przepisane do bazy.
+// Odwiedziny = ile osób było danego dnia na każdej ze stron, razem. Każda ramka rysuje się osobno i tylko, gdy coś się w niej zmieniło (pxSet).
+var PUHASH="#/pulpit",onPul=false,PUL={zakres:"30d",mi:"odw",ka:"zm",gr:"pob",zr:"skad",A:{},U:{},A0:null,U0:null,baza:null,rozm:null,dev:null,mies:null,teraz:null,err:"",umErr:0,tT:null};
+var PUL_MC=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"],PUL_MD=["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+var PUL_ZK=[["24h","24 godz.","24 godziny"],["7d","7 dni","7 dni"],["30d","30 dni","30 dni"],["12m","12 mies.","12 miesięcy"],["all","Cały czas","Cały czas"]];
 function pulDzien(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
-function pulN(n){return (+n||0).toLocaleString("pl-PL")}
-function pulZakres(z){var t=Date.now();return {"24h":t-864e5,"7d":t-7*864e5,"30d":t-30*864e5,"12m":t-365*864e5,"all":Date.parse(PUL_START)}[z]}
-// (2.12) pulpit z pamięci przeglądarki („pul.c”, konto admina, kasowane po wylogowaniu) – liczby od razu, świeże dochodzą w tle
-function pulPam(zap){try{var u=me();if(zap){if(u&&PUL.baza&&!PUL.err)localStorage.setItem("pul.c",JSON.stringify({u:u.id,z:PUL.zakres,gc:PUL.gc,baza:PUL.baza,rozm:PUL.rozm,pob:PUL.pob,teraz:PUL.teraz,zd:PUL.zd}));return}
-  if(PUL.baza||!u)return;var c=JSON.parse(localStorage.getItem("pul.c")||"null");if(!c||c.u!==u.id||!c.baza)return;
-  PUL.zakres=c.z||PUL.zakres;PUL.gc=c.gc||{};PUL.baza=c.baza;PUL.rozm=c.rozm;PUL.pob=c.pob;PUL.zd=c.zd||null;PUL.teraz=PUL.teraz||c.teraz;PUL.zPam=u.id}catch(e){}}
-async function pulGC(zap){var r=await sb.functions.invoke("pulpit",{body:{zapytania:zap}});if(r.error)throw new Error(r.error.message||"Błąd funkcji pulpit");return r.data.wyniki||[]}
-function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();pulTeraz();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},10000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
-// (2.12) Pulpit odświeża się sam co minutę (wcześniej co 5 min) i od razu po powrocie do karty; liczba gier – gdy automat zmieni katalog (mały plik katalog-czas.json)
-function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();
-  if(!PUL.wTrakcie&&Date.now()-(PUL.gcOst||0)>=300000&&Date.now()>=(PUL.gcStop||0))pulLaduj(true);   // GoatCounter (odwiedziny) co 5 min – ma ostry limit zapytań
+function pulWst(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return pulDzien(d)}   // dzień sprzed n dni (południe – zmiana czasu nie przesuwa daty)
+function pulN(n){return (+n||0).toLocaleString("pl-PL",{useGrouping:"always"})}
+function pulOd(z){return {"24h":pulWst(0),"7d":pulWst(6),"30d":pulWst(29),"12m":pulWst(364),"all":"2026-10-01"}[z]}
+// zmiana w %: przy kilku sztukach procent nic nie mówi (z 1 na 75 to „7400%”), wtedy null
+function pulZm(a,b){return b>=5?Math.round((a-b)/b*100):null}
+function pulSum(L){return (L||[]).reduce(function(a,x){return a+(+x[1]||0)},0)}
+function pulSuma(o,od,doo){var n=0;Object.keys(o||{}).forEach(function(k){if(k>=od&&k<=doo)n+=+o[k]||0});return n}
+function pulMies(o,ym,doDnia){var n=0;Object.keys(o||{}).forEach(function(k){if(k.slice(0,7)===ym&&(!doDnia||+k.slice(8,10)<=doDnia))n+=+o[k]||0});return n}
+function pulGryDni(){var o={};items.forEach(function(g){var d=String(g.dodano||"").slice(0,10);if(/^\d{4}-\d\d-\d\d$/.test(d))o[d]=(o[d]||0)+1});return o}
+// Pamięć przeglądarki „pul.c” (konto admina, kasowana po wylogowaniu): liczby od razu, świeże dochodzą w tle
+function pulPam(zap){try{var u=me(),z=PUL.zakres;if(zap){if(u&&PUL.baza)localStorage.setItem("pul.c",JSON.stringify({w:2,u:u.id,z:z,mi:PUL.mi,A:PUL.A[z]||null,U:PUL.U[z]||null,baza:PUL.baza,rozm:PUL.rozm,dev:PUL.dev,teraz:PUL.teraz}));return}
+  if(PUL.baza||!u)return;var c=JSON.parse(localStorage.getItem("pul.c")||"null");if(!c||c.w!==2||c.u!==u.id||!c.baza)return;
+  PUL.zakres=z=c.z||z;PUL.mi=c.mi||PUL.mi;if(c.A)PUL.A[z]=PUL.A0=c.A;if(c.U)PUL.U[z]=PUL.U0=c.U;PUL.baza=c.baza;PUL.rozm=c.rozm;PUL.dev=c.dev||null;PUL.teraz=PUL.teraz||c.teraz;PUL.zPam=u.id}catch(e){}}
+function showPul(){enterView("pul","Pulpit – GryPoPolsku.pl");renderPul();pulLaduj();clearInterval(PUL.tT);PUL.tT=setInterval(function(){if(!onPul){clearInterval(PUL.tT);return}if(!document.hidden)pulTeraz()},10000);clearInterval(PUL.tP);PUL.tP=setInterval(function(){if(!onPul){clearInterval(PUL.tP);return}if(!document.hidden)pulOdswiez()},60000)}
+// Pulpit odświeża się sam: „teraz” co 10 s, konta i rozmowy co minutę, odwiedziny co 2 min, i od razu po powrocie do karty; liczba gier – gdy automat zmieni katalog
+function pulOdswiez(){if(!onPul)return;PUL.ost=Date.now();pulBaza();pulTeraz();if(Date.now()-(PUL.sOst||0)>=115000)pulStat();
   fetch("katalog-czas.json",{cache:"no-cache"}).then(function(x){return x.ok?x.json():null}).then(function(k){var t=k&&k.t;if(!t)return;if(PUL.katT&&PUL.katT!==t)loadCatalog();PUL.katT=t}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&onPul&&Date.now()-(PUL.ost||0)>20000)pulOdswiez()});
-// „Teraz na stronie” na żywo: (13.12) z Umami przez funkcję „pulpit” – osoby z ostatnich 5 min (wcześniej sygnał „jestem” co 45 s do Supabase), bez przeglądarki admina (umami.disabled)
-async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.functions.invoke("pulpit",{body:{umami:"teraz"}});if(!r.error&&r.data&&r.data.teraz){r={data:r.data.teraz};var zm=JSON.stringify(r.data)!==JSON.stringify(PUL.teraz);PUL.teraz=r.data;if(zm&&onPul&&PUL.baza)renderPul()}}catch(e){}}
-// (13.12) suma: stare liczby z Supabase (tabele zdarzenia / pobrania – też zapas, gdy Umami zablokowany) + nowe z Umami
-function pulZdSum(a,b){var r={};[a||{},b||{}].forEach(function(o){Object.keys(o).forEach(function(n){var d=o[n]||{};r[n]=r[n]||{};Object.keys(d).forEach(function(k){r[n][k]=(r[n][k]||0)+(+d[k]||0)})})});return r}
-function pulPobSum(a,b){if(!b)return a;a=a||{};var dni={},m={};[a.dni||{},b.dni||{}].forEach(function(o){Object.keys(o).forEach(function(k){dni[k]=(dni[k]||0)+(+o[k]||0)})});
-  (a.top||[]).concat(b.top||[]).forEach(function(x){m[x.gra]=(m[x.gra]||0)+(+x.n||0)});
-  return{dni:dni,top:Object.keys(m).map(function(g){return{gra:g,n:m[g]}}).sort(function(x,y){return y.n-x.n}).slice(0,10)}}
-// (2.12) dane z bazy (Pobierz, wpisy, zgłoszenia, konta, ostatnie rozmowy) – osobno, szybko, nie czekają na GoatCountera
-async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTrakcie=1;var z=PUL.zakres;
-  try{var a=await Promise.all([sb.rpc("pulpit_pobrania",{p_od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}),sb.rpc("pulpit_baza"),
-      sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(6),sb.rpc("pulpit_zdarzenia"),
-      sb.functions.invoke("pulpit",{body:{umami:"zd",od:pulDzien(Math.max(pulZakres(z),Date.parse("2026-12-01")))}}).catch(function(){return{error:1}})]);
-    var um=a[4]&&!a[4].error&&a[4].data&&!a[4].data.error?a[4].data:null;   // (13.12) nowe liczby z Umami – dodajemy do starych z Supabase
-    if(a[3]&&!a[3].error)PUL.zd=pulZdSum(a[3].data||{},um&&um.zd);
-    if(!a[0].error&&z===PUL.zakres)PUL.pob=pulPobSum(a[0].data,um&&um.pob);if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
-    if(a[2]&&a[2].data)PUL.rozm=a[2].data;else if(!PUL.rozm)PUL.rozm=[]}catch(er){if(!PUL.baza)PUL.err=String(er&&er.message||er)}
-  PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
+function pulLaduj(){if(!CM||!me()||!isAdmin())return;PUL.zal=1;try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();pulTeraz();pulBaza();pulStat();pulDevLaduj()}
+// „Teraz na stronie” na żywo: osoby z ostatnich 5 min z Umami, bez przeglądarki admina (umami.disabled)
+async function pulTeraz(){if(!CM||!me()||!isAdmin())return;try{var r=await sb.functions.invoke("pulpit",{body:{umami:"teraz"}});if(!r.error&&r.data&&r.data.teraz){PUL.teraz=r.data.teraz;if(onPul&&PUL.baza)renderPul()}}catch(e){}}
+// konta, wpisy, zgłoszenia z Tawerny, ostatnie rozmowy
+async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTrakcie=1;
+  try{var a=await Promise.all([sb.rpc("pulpit_baza"),sb.from("tawerna_wpisy").select("id,author,tytul,tresc,bez_tytulu,gra,created_at").order("created_at",{ascending:false}).limit(12)]);
+    if(a[0].error)PUL.err=a[0].error.message||"Błąd bazy";else{PUL.baza=a[0].data;PUL.err=""}
+    if(a[1]&&a[1].data)PUL.rozm=a[1].data}catch(er){PUL.err=String(er&&er.message||er)}
+  PUL.bTrakcie=0;if(!onPul)return;pulPam(1);renderPul()}
+// odwiedziny i pobrania wybranego okresu: baza i Umami równolegle, każde rysuje się, gdy przyjdzie; odpowiedź dla innego okresu też się zapamiętuje
+async function pulStat(){if(!CM||!me()||!isAdmin())return;var z=PUL.zakres;PUL.trw=PUL.trw||{};if(PUL.trw[z])return;PUL.trw[z]=1;PUL.sOst=Date.now();
+  var rys=function(){if(!onPul)return;pulPam(1);renderPul()};
+  await Promise.all([
+    (async function(){try{var r=await sb.rpc("pulpit_odwiedziny",{p_od:pulOd(z)});if(r.error||!r.data)throw r.error;PUL.A[z]=PUL.A0=r.data;PUL.aErr=0}catch(e){PUL.aErr=1}rys()})(),
+    (async function(){try{var r=await sb.functions.invoke("pulpit",{body:{umami:"pulpit",od:z==="24h"?z:pulOd(z)}});if(r.error||!r.data||!r.data.dzis)throw 1;PUL.U[z]=PUL.U0=r.data;PUL.umErr=0}catch(e){PUL.umErr=1}rys()})()]);
+  delete PUL.trw[z]}
+// ---- zmiany DEV-ów i moderatorów (30 dni) ----
 var PULDEV_P={game:"nazwa gry",zmiany:"co nowego",zmianyV:"co nowego (wersja)",ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",gamereader2:"druga paczka GameReader",gamereader2a:"autor drugiej paczki",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
 function pulDevWart(f,v){v=String(v==null?"":v);if(f==="spolszczenia"||f==="linki"){try{var a=JSON.parse(v||"[]");return Array.isArray(a)?a.length+" szt.":"—"}catch(e){return "—"}}return v.length>90?v.slice(0,87)+"…":(v||"—")}
-function pulDevHtml(D){var w=[],ja=(me()||{}).id;(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", ");
+// lista {t: kiedy, kto, co, g: gra lub plik, h: link, od, na: wartość przed i po, x: dopisek (HTML)}
+function pulDevL(D){var w=[],ja=(me()||{}).id;(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", "),kto=r.user_name||gr||"DEV";
     if(r.kind==="new"&&!d.grupy)return;if(r.kind==="modedit"&&(d.bot||(ja&&r.user_id===ja)))return;   // (20.12) też moderatorzy i opiekunowie; bez bota i bez moich zmian
     if(r.kind==="new"){var gk=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(d.id||""))?d.id:slug(d.game||r.game||"");   // (15.12) DEV dodał spolszczenie od razu, bez akceptacji
-      w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.user_name||gr||"DEV")+'</b> · dodał spolszczenie <a href="/gra/'+esc(gk)+'/">'+esc(d.game||r.game||"")+'</a> <ins>'+esc([d.author,d.platform,d.ver&&d.ver!=="—"?"wersja "+d.ver:"",d.status].filter(Boolean).join(" · "))+'</ins>'+(d.link?' <a href="'+esc(d.link)+'" target="_blank" rel="noopener">link ↗</a>':'')});return}
-    (d.changes||[]).forEach(function(c){
-    var od=String(c.from==null?"":c.from),na=String(c.to==null?"":c.to),zn=!od&&na?"+":od&&!na?"−":"~";
-    w.push({t:r.created_at,h:'<span class="pudz '+(zn==="+"?"p":zn==="−"?"m":"z")+'">'+zn+'</span><b>'+esc(r.user_name||gr||"DEV")+'</b> · <a href="/gra/'+esc(slug(d.key||r.game||""))+'/">'+esc(r.game||d.key||"")+'</a>: '+esc(PULDEV_P[c.field]||c.field)+' '+(zn==="+"?'<ins>'+esc(pulDevWart(c.field,na))+'</ins>':zn==="−"?'<del>'+esc(pulDevWart(c.field,od))+'</del>':'<del>'+esc(pulDevWart(c.field,od))+'</del> → <ins>'+esc(pulDevWart(c.field,na))+'</ins>')})})});
-  (D.d||[]).forEach(function(r){var g=gameByKey(r.gra),co={"zrzut+":"wgrał zrzut","zrzut-":"usunął zrzut","zrzuty~":"zmienił kolejność zrzutów"}[r.rodzaj]||r.rodzaj;   // (20.12) dziennik: zrzuty ekranu (funkcja „zrzuty” v21)
-    w.push({t:r.created_at,h:'<span class="pudz '+(r.rodzaj==="zrzut-"?"m":r.rodzaj==="zrzut+"?"p":"z")+'">'+(r.rodzaj==="zrzut-"?"−":r.rodzaj==="zrzut+"?"+":"~")+'</span><b>'+esc(r.kto||"?")+'</b> · <a href="/gra/'+esc(r.gra||"")+'/">'+esc(g?g.game:r.gra||"")+'</a>: '+esc(co)+(r.opis?' <ins>'+esc(r.opis)+'</ins>':'')})});
-  (D.p||[]).forEach(function(r){w.push({t:r.created_at,h:'<span class="pudz p">+</span><b>'+esc(r.kto||"DEV")+'</b> · wgrał plik <a href="https://pliki.grypopolsku.pl/'+esc(r.klucz)+'" target="_blank" rel="noopener">'+esc(r.nazwa)+'</a> ('+plMB(+r.rozmiar||0)+')'+(r.status!=="gotowe"?' <span class="cvmuted">· '+(r.status==="blad"?"nie doszedł w całości":"w trakcie")+'</span>':'')})});
-  w.sort(function(a,b){return a.t<b.t?1:-1});
-  var dt=function(t){var x=new Date(t);return String(x.getDate()).padStart(2,"0")+"."+String(x.getMonth()+1).padStart(2,"0")+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")};
-  return '<div class="pudev"><h4><i class=ik-users></i> Zmiany DEV-ów i moderatorów <span class="cvmuted">(na żywo, ostatnie 30 dni)</span></h4>'+(w.length?'<ul>'+w.slice(0,60).map(function(x){return '<li><time>'+dt(x.t)+'</time> '+x.h+'</li>'}).join("")+'</ul>':'<p class="cvmuted" style="margin:0">Na razie żaden DEV nic nie zmieniał.</p>')+'</div>'}
+      w.push({t:r.created_at,kto:kto,co:"nowe spolszczenie",g:d.game||r.game||"",h:"/gra/"+gk+"/",na:[d.author,d.platform,d.ver&&d.ver!=="—"?"wersja "+d.ver:"",d.status].filter(Boolean).join(", "),x:d.link&&/^https?:/.test(d.link)?' <a href="'+esc(d.link)+'" target="_blank" rel="noopener">link ↗</a>':""});return}
+    (d.changes||[]).forEach(function(c){var od=String(c.from==null?"":c.from),na=String(c.to==null?"":c.to),n=PULDEV_P[c.field]||c.field;
+      w.push({t:r.created_at,kto:kto,co:(!od&&na?"dodane: ":od&&!na?"usunięte: ":"zmiana: ")+n,g:r.game||d.key||"",h:"/gra/"+slug(d.key||r.game||"")+"/",od:od?pulDevWart(c.field,od):"",na:na?pulDevWart(c.field,na):""})})});
+  (D.d||[]).forEach(function(r){var g=gameByKey(r.gra);w.push({t:r.created_at,kto:r.kto||"?",co:{"zrzut+":"nowy zrzut ekranu","zrzut-":"usunięty zrzut ekranu","zrzuty~":"nowa kolejność zrzutów"}[r.rodzaj]||r.rodzaj,g:g?g.game:r.gra||"",h:"/gra/"+encodeURIComponent(r.gra||"")+"/",na:r.opis||""})});
+  (D.p||[]).forEach(function(r){w.push({t:r.created_at,kto:r.kto||"DEV",co:"wgrany plik",g:r.nazwa||"",h:"https://pliki.grypopolsku.pl/"+r.klucz,zew:1,na:plMB(+r.rozmiar||0)+(r.status==="gotowe"?"":r.status==="blad"?", nie doszedł w całości":", w trakcie")})});
+  return w.sort(function(a,b){return a.t<b.t?1:-1})}
 async function pulDevLaduj(){if(!CM||!me()||!isAdmin()||!onPul)return;
   try{var od=new Date(Date.now()-30*864e5).toISOString(),r=await Promise.all([sb.from("submissions").select("id,kind,game,data,user_name,user_id,created_at").in("kind",["modedit","new"]).or("kind.eq.modedit,data->grupy.not.is.null").is("data->bot",null).neq("user_id",me().id).gte("created_at",od).order("created_at",{ascending:false}).limit(200),
     sb.from("pliki_dev").select("kto,nazwa,klucz,rozmiar,status,created_at").gte("created_at",od).order("created_at",{ascending:false}).limit(60),
     sb.from("dziennik").select("kto,rodzaj,gra,opis,created_at").gte("created_at",od).order("created_at",{ascending:false}).limit(60)]);
-    if(r[0].error)return;var nowe={z:r[0].data||[],p:(r[1]&&!r[1].error&&r[1].data)||[],d:(r[2]&&!r[2].error&&r[2].data)||[]};if(JSON.stringify(nowe)===JSON.stringify(PUL.dev))return;PUL.dev=nowe;if(onPul)renderPul()}catch(e){}}
+    if(r[0].error)return;var nowe={z:(r[0].data||[]).map(function(x){var d=x.data||{};return {kind:x.kind,game:x.game,user_name:x.user_name,user_id:x.user_id,created_at:x.created_at,data:{grupy:d.grupy,bot:d.bot,id:d.id,game:d.game,author:d.author,platform:d.platform,ver:d.ver,status:d.status,link:d.link,key:d.key,
+        changes:(d.changes||[]).map(function(c){return {field:c.field,from:c.field==="spolszczenia"||c.field==="linki"?c.from:String(c.from==null?"":c.from).slice(0,100),to:c.field==="spolszczenia"||c.field==="linki"?c.to:String(c.to==null?"":c.to).slice(0,100)}})}}}),p:(r[1]&&!r[1].error&&r[1].data)||[],d:(r[2]&&!r[2].error&&r[2].data)||[]};
+    if(JSON.stringify(nowe)===JSON.stringify(PUL.dev))return;PUL.dev=nowe;pulPam(1);if(onPul)renderPul()}catch(e){}}
 setInterval(function(){if(onPul&&!document.hidden)pulDevLaduj()},30000);
-async function pulLaduj(sw){if(!CM||!me()||!isAdmin())return;pulDevLaduj();pulBaza();if(PUL.wTrakcie===PUL.zakres)return;   // ten sam zakres już się wczytuje – bez podwójnych zapytań (GoatCounter: 4 na sekundę)
-  try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();if(!PUL.teraz)pulTeraz();
-  if(PUL.zPam&&!PUL.sw0){sw=true;PUL.sw0=1}   // (2.12) dane z pamięci – pierwsze wczytanie odświeża wszystko
-  PUL.wTrakcie=PUL.zakres;PUL.gcOst=Date.now();PUL.zal=1;var t=++PUL.t,z=PUL.zakres,s=pulIso(pulZakres(z)),e=pulIso(Date.now());
-  try{
-    var zap=[{p:"stats/hits",q:{start:s,end:e,limit:10}},{p:"stats/toprefs",q:{start:s,end:e,limit:6}},{p:"stats/locations",q:{start:s,end:e,limit:6}}];
-    if(!PUL.gc.all||sw)zap.push({p:"stats/total",q:{start:PUL_START,end:e}});   // sw = odświeżenie: wszystko od nowa, stare zostaje do czasu odpowiedzi
-    var w=await pulGC(zap);if(t!==PUL.t){if(PUL.wTrakcie===z)PUL.wTrakcie=null;return}
-    var lim=w.filter(function(x){return x&&x.error&&/429|limit|nie odpowiada/i.test(x.error)})[0];   // GoatCounter odmówił (limit) – kolejna próba dopiero po przerwie
-    if(lim)PUL.gcStop=Date.now()+Math.min(Math.max(+lim.reset||60,30),600)*1000;
-    if(!(sw&&w[0]&&w[0].error))PUL.gc.hits=w[0];if(!(sw&&w[1]&&w[1].error))PUL.gc.refs=w[1];if(!(sw&&w[2]&&w[2].error))PUL.gc.loc=w[2];if(w[3]&&!(w[3].error&&PUL.gc.all))PUL.gc.all=w[3];
-    if(PUL.gc.all&&PUL.gc.all.error){var bl=PUL.gc.all.error;PUL.gc.all=null;if(!PUL.ponow&&!lim){PUL.ponow=1;setTimeout(function(){if(onPul)pulLaduj()},4000)}PUL.err="GoatCounter: "+bl}else if(/GoatCounter/.test(PUL.err||""))PUL.err="";
-  }catch(er){if(t===PUL.t&&!PUL.gc.all)PUL.err="GoatCounter: "+String(er&&er.message||er)}
-  if(PUL.wTrakcie===z)PUL.wTrakcie=null;if(t!==PUL.t||!onPul)return;
-  pulPam(1);renderPul()}
-// dzienne odwiedziny z GoatCountera: {"2026-11-25":103,...} i godzinowe [[dzien, [24]]]
-function pulDni(){var o={},h=[];((PUL.gc.all||{}).stats||[]).forEach(function(s){o[s.day]=+s.daily||0;h.push([s.day,s.hourly||[]])});return {d:o,h:h}}
-function pulSuma(o,od,doo){var n=0;Object.keys(o).forEach(function(k){if(k>=od&&k<=doo)n+=+o[k]||0});return n}
-function pulMies(o,ym,doDnia){var n=0;Object.keys(o).forEach(function(k){if(k.slice(0,7)===ym&&(!doDnia||+k.slice(8,10)<=doDnia))n+=+o[k]||0});return n}
-function pulSpark(arr,kol){var mx=Math.max.apply(0,arr.concat([1]));return '<div class="pumb" aria-hidden="true">'+arr.map(function(v){return '<i style="height:'+Math.max(2,Math.round(v/mx*40))+'px;background:'+kol+'"></i>'}).join("")+'</div>'}
-function pulOst(o,n){var r=[];for(var i=n-1;i>=0;i--)r.push(+o[pulDzien(Date.now()-i*864e5)]||0);return r}
-function pulGryDni(){var o={};items.forEach(function(g){var d=String(g.dodano||"").slice(0,10);if(/^\d{4}-\d\d-\d\d$/.test(d))o[d]=(o[d]||0)+1});return o}
-function pulTytul(h){var p=String(h.path||""),m;if(p==="/"||p==="")return "Strona główna";
-  if((m=/^\/gra\/([^/?#]+)/.exec(p))){var g=gameByKey(decodeURIComponent(m[1]));if(g)return g.game}
-  if(/^\/tawerna\/?$/.test(p))return "Tawerna";if(/^\/aktualnosci\/?$/.test(p))return "Aktualności";
-  var t=String(h.title||"").replace(/\s*[|–-]\s*GryPoPolsku\.pl\s*$/,"").replace(/\s*–\s*(spolszczenie|polski lektor).*$/i,"");return t||p}
-function pulKraj(id,nm){var f=/^[A-Z]{2}$/.test(id||"")?String.fromCodePoint.apply(null,id.split("").map(function(c){return 127397+c.charCodeAt(0)})):"🌐";
-  var n=nm||"nieznany";try{if(id)n=new Intl.DisplayNames(["pl"],{type:"region"}).of(id)||n}catch(e){}return f+" "+n}
-function pulLista(L,pokaz){if(!L||!L.length)return '<p class="msg">Brak danych w tym okresie.</p>';var mx=Math.max.apply(0,L.map(function(x){return x.n}).concat([1]));
-  return '<div class="putop">'+L.map(function(x){return '<'+(x.href?'a href="'+esc(x.href)+'"':'div')+' class="putp" style="--w:'+(x.n/mx*100).toFixed(1)+'%"><span>'+esc(x.t)+'</span><b>'+pulN(x.n)+'</b></'+(x.href?'a':'div')+'>'}).join("")+'</div>'}
-// (4.12) Pulpit: wyszukiwarka statystyk – wpisz grę albo autora. Gra: pobrania (tabela „pobrania”) i odwiedziny jej strony (GoatCounter, po adresie strony).
-// Autor: pobrania wszystkich jego spolszczeń. Wynik zostaje na ekranie przy odświeżaniu Pulpitu (stan w PUL.sz).
+// ---- dane do ramek ----
+// dzień po dniu: archiwum z bazy + dzisiejszy dzień z Umami (gdy archiwum już go ma, np. tuż po północy, nie liczymy drugi raz)
+function pulDni(){var A=PUL.A0||{},U=PUL.U0||{},o=Object.assign({},A.dni),p=Object.assign({},A.pob_dni);
+  if(U.dzis&&o[U.dzien]===undefined){o[U.dzien]=pulSum(U.dzis.strony);p[U.dzien]=(+p[U.dzien]||0)+pulSum(U.dzis.pob)}return {o:o,p:p}}
+// lista [klucz, liczba] za wybrany okres; null = jeszcze się wczytuje. a = nazwa w bazie, u = nazwa w odpowiedzi z Umami
+function pulOkr(a,u){var z=PUL.zakres,A=PUL.A[z],U=PUL.U[z];if(z==="24h")return U?(U.g24?U.g24[u]:[]):null;if(!A)return null;
+  var m={},D=U||PUL.U0;(A[a]||[]).forEach(function(x){m[x[0]]=+x[1]||0});if(D&&D.dzis&&(A.dni||{})[D.dzien]===undefined)D.dzis[u].forEach(function(x){m[x[0]]=(m[x[0]]||0)+(+x[1]||0)});
+  return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(x,y){return y[1]-x[1]||(x[0]<y[0]?-1:1)})}
+// wejścia na stronę gry i „Pobierz” za okres: [klucz gry, wejścia, pobrania] – tylko gry, które mają u nas co pobrać
+function pulKonw(){var z=PUL.zakres,A=PUL.A[z],U=PUL.U[z],m={};if(z==="24h"?!U:!A)return null;
+  var dod=function(k,w,p){var x=m[k]||(m[k]=[k,0,0]);x[1]+=w;x[2]+=p},um=function(d){if(!d)return;d.strony.forEach(function(x){var g=/^\/gra\/([a-z0-9-]+)$/.exec(x[0]);if(g)dod(g[1],+x[1],0)});d.pob.forEach(function(x){dod(x[0],0,+x[1])})};
+  if(z==="24h")um(U.g24);else{(A.konw||[]).forEach(function(x){dod(x[0],+x[1],+x[2])});var D=U||PUL.U0;if(D&&D.dzis&&(A.dni||{})[D.dzien]===undefined)um(D.dzis)}
+  return Object.keys(m).map(function(k){return m[k]}).filter(function(x){var g=gameByKey(x[0]);return x[1]>0&&g&&(hasSp(g)||(g.spolszczenia||[]).some(function(s){return s&&s.link}))})}
+var PUL_MI=[["odw","Odwiedziny","odwiedzin"],["pob","Pobrania","pobrań"],["kon","Nowe konta","nowych kont"],["wpi","Wpisy i odpowiedzi","wpisów i odpowiedzi"],["gry","Nowe gry","nowych gier"]];
+// jedna miara: v = słupki okresu, p = ten sam okres wcześniej (albo null), s = suma, r = zmiana w % (null = nie ma z czym porównać), l = podpisy
+function pulSeria(k,DN){var z=PUL.zakres,B=PUL.baza||{},A=PUL.A0||{},U=PUL.U["24h"],o=k==="odw"?DN.o:k==="pob"?DN.p:k==="kon"?B.konta_dni||{}:k==="wpi"?B.wpisy_dni||{}:DN.g,v=[],p=[],l=[],i;
+  if(z==="24h"){var g=k==="odw"?U&&U.g24&&U.g24.godz:k==="pob"?U&&U.g24&&U.g24.pobG:k==="kon"?A.konta_g:k==="wpi"?A.wpisy_g:null,dz=pulDzien(Date.now());
+    if(k==="gry")return {v:null,p:null,l:[],s:+o[dz]||0,r:null,pow:"Przy grach znamy dzień dodania, bez godziny."};if(!g)return {v:null,p:null,l:[],s:null,r:null};
+    for(i=47;i>=0;i--){var d=new Date(Date.now()-i*36e5),n=+g[pulDzien(d)+" "+String(d.getHours()).padStart(2,"0")]||0;if(i>23)p.push(n);else{v.push(n);l.push(d.getHours()+":00")}}
+    var su=function(a){return a.reduce(function(x,y){return x+y},0)},s=k==="odw"?pulSum(U.g24.strony):su(v),ps=k==="odw"?U.g24.pop:su(p);
+    if(k==="pob")s=pulSum(U.g24.pob);if(ps==null)p=null;return {v:v,p:p,l:l,s:s,r:pulZm(s,ps),kon:", ta godzina trwa"}}
+  if(z==="7d"||z==="30d"){var N=z==="7d"?7:30,kl=Object.keys(o).filter(function(x){return +o[x]}).sort()[0],brak=(k==="odw"||k==="pob")&&(+A.brak_um||(k==="odw"&&+A.brak_gc)),ma=!!kl&&kl<=pulWst(2*N-1)&&!brak;
+    for(i=N-1;i>=0;i--){var a=pulWst(i),q=+a.slice(8)+" "+PUL_MC[+a.slice(5,7)-1];v.push(+o[a]||0);p.push(+o[pulWst(i+N)]||0);l.push(q)}
+    // zmiana w %: bez dnia, który jeszcze trwa (i bez jego odpowiednika) – inaczej rano zawsze byłoby „spada”
+    var x1=pulSuma(o,pulWst(N-1),pulWst(1)),x0=pulSuma(o,pulWst(2*N-1),pulWst(N+1));return {v:v,p:ma?p:null,l:l,s:pulSuma(o,pulWst(N-1),pulWst(0)),r:ma?pulZm(x1,x0):null,kon:", dzień jeszcze trwa"}}
+  var m=new Date(2026,9,1),t=new Date(),r0=z==="12m"?new Date(t.getFullYear(),t.getMonth()-11,1):m;if(r0>m)m=r0;
+  while(m<=t){var ym=pulDzien(m).slice(0,7);v.push(pulMies(o,ym));l.push(PUL_MC[m.getMonth()]+" "+m.getFullYear());m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+  return {v:v,p:null,l:l,s:pulSuma(o,pulOd(z),pulWst(0)),r:null,kon:", miesiąc trwa"}}
+// źródła wejść: różne zapisy tej samej strony razem, z ludzką nazwą
+function pulZr(L){var m={};(L||[]).forEach(function(x){var n=String(x[0]||"").toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"").replace(/^www\./,""),t=!n?"Bezpośrednio lub brak źródła":/(^|\.)google\.|^google$|googlequicksearch/.test(n)?"Google":/chatgpt|openai/.test(n)?"ChatGPT":/bing/.test(n)?"Bing":/duckduckgo/.test(n)?"DuckDuckGo":/discord/.test(n)?"Discord":/youtube|youtu\.be/.test(n)?"YouTube":/facebook|(^|\.)fb\./.test(n)?"Facebook":/reddit/.test(n)?"Reddit":/steam/.test(n)?"Steam":/(^|\.)yahoo\./.test(n)?"Yahoo":/^(t\.co|x\.com|twitter\.com)$/.test(n)?"X":n;m[t]=(m[t]||0)+(+x[1]||0)});
+  return Object.keys(m).map(function(k){return {t:k,n:m[k]}}).sort(function(a,b){return b.n-a.n})}
+function pulKraj(id){var n="nieznany",f=/^[A-Z]{2}$/.test(id||"")?String.fromCodePoint.apply(null,id.split("").map(function(c){return 127397+c.charCodeAt(0)})):"";
+  try{if(f)n=new Intl.DisplayNames(["pl"],{type:"region"}).of(id)||id}catch(e){n=id}return n}
+function pulStrona(p){var m;if(p==="/")return "Strona główna";if((m=/^\/gra\/([^/?#]+)/.exec(p))){var g=gameByKey(m[1]);return g?g.game:m[1]}if((m=/^\/platforma\/([^/]+)/.exec(p)))return "Gry na "+m[1].toUpperCase();
+  var T={"/gra":"Katalog gier A–Z","/tawerna":"Tawerna","/aktualnosci":"Aktualności","/okazje":"Okazje","/polityka-prywatnosci.html":"Polityka prywatności"};if(T[p])return T[p];
+  if((m=/^\/(aktualnosci|tawerna)\/(.+)$/.exec(p))){var s=m[2].replace(/^d\//,"dział ").replace(/^gra\//,"").replace(/^\d+-/,"").replace(/-/g," ");return (m[1]==="tawerna"?"Tawerna: ":"News: ")+s}return p}
+// ---- wyszukiwarka statystyk: gra albo autor (stan w PUL.sz, wynik zostaje przy odświeżaniu) ----
 PUL.sz={q:"",w:null};
 function pulSzAutorzy(q){var m={};(items||[]).forEach(function(g){[String(g.author||"")].concat(g.tworcy||[]).forEach(function(a){a=String(a||"").trim();if(a&&a!=="—"&&srchNorm(a).indexOf(q)>-1)m[a]=(m[a]||0)+1})});
   return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,3).map(function(a){return [a,m[a]]})}
-function pulSzPodp(){var q=srchWords(PUL.sz.q),qa=srchNorm(PUL.sz.q||"").trim();if(!q.length)return "";
+function pulSzPodp(){if(PUL.sz.w)return "";var q=srchWords(PUL.sz.q),qa=srchNorm(PUL.sz.q||"").trim();if(!q.length)return "";
   var g=(items||[]).filter(function(x){return srchHit(x,q)}).slice(0,6).map(function(x){return '<button type="button" data-psg="'+esc(keyOf(x))+'"><span>'+esc(x.game)+'</span><small>'+esc(platSkrot(x.platform))+'</small></button>'}).join("");
-  var a=qa.length>1?pulSzAutorzy(qa).map(function(x){return '<button type="button" data-psa="'+esc(x[0])+'"><span>Autor: <b>'+esc(x[0])+'</b></span><small>'+x[1]+' gier</small></button>'}).join(""):"";
-  return a+g||'<small>Nic nie znaleziono.</small>'}
-function pulSzWynik(){var w=PUL.sz.w;if(!w)return "";var kaf=function(t,n){return '<div><small>'+t+'</small><b>'+(n==null?'…':n===false?'–':pulN(n))+'</b></div>'};
-  var x='<button type="button" class="lnk" id="pusx" style="float:right">Zamknij</button>';
-  if(w.gra){var g=gameByKey(w.gra);return '<div class="puszw">'+x+'<h4><a href="/gra/'+encodeURIComponent(w.gra)+'/">'+esc(g?g.game:w.gra)+'</a> <small>'+esc(g?platSkrot(g.platform):"")+'</small></h4><div class="put4">'+
-    kaf('Pobrania (wybrany okres)',w.pobO)+kaf('Pobrania (od 2 grudnia)',w.pobR)+kaf('Odwiedziny strony (wybrany okres)',w.odwO)+kaf('Odwiedziny strony (cały czas)',w.odwR)+'</div>'+
-    (w.blad?'<p class="msg" style="font-size:12.5px;margin:8px 0 0">'+esc(w.blad)+'</p>':'')+'</div>'}
-  return '<div class="puszw">'+x+'<h4>Autor: '+esc(w.autor)+' <small>'+w.ile+' gier w katalogu</small></h4><div class="put4">'+kaf('Pobrania (wybrany okres)',w.pobO)+kaf('Pobrania (od 2 grudnia)',w.pobR)+'</div>'+
-    (w.lista&&w.lista.length?'<p class="msg" style="font-size:12.5px;margin:10px 0 6px">Najczęściej pobierane spolszczenia tego autora (od 2 grudnia) – kliknij grę, żeby zobaczyć też odwiedziny:</p><div class="omsg">'+w.lista.map(function(y){var g=gameByKey(y[0]);return '<button type="button" data-psg="'+esc(y[0])+'"><span>'+esc(g?g.game:y[0])+'</span><small>'+pulN(y[1])+'</small></button>'}).join("")+'</div>':(w.pobR===0?'<p class="msg" style="font-size:12.5px;margin:8px 0 0">Nikt jeszcze nie kliknął „Pobierz” przy spolszczeniach tego autora.</p>':''))+
-    (w.blad?'<p class="msg" style="font-size:12.5px;margin:8px 0 0">'+esc(w.blad)+'</p>':'')+'</div>'}
-function pulSzHtml(){return '<div class="pusz"><h3><i class=ik-glass></i> Statystyki gry lub autora</h3><input type="search" id="pusq" class="t" autocomplete="off" placeholder="Szukaj gry lub autora…" value="'+esc(PUL.sz.q||"")+'"><div class="omsg" id="pusl">'+(PUL.sz.w?"":pulSzPodp())+'</div><div id="pusw">'+pulSzWynik()+'</div></div>'}
-function pulSzRys(){var a=$("pusw"),b=$("pusl");if(a)a.innerHTML=pulSzWynik();if(b)b.innerHTML=PUL.sz.w?"":pulSzPodp()}
-async function pulSzPobrania(klucze){var od=new Date(pulZakres(PUL.zakres)),odS=od.getFullYear()+"-"+String(od.getMonth()+1).padStart(2,"0")+"-"+String(od.getDate()).padStart(2,"0"),o=0,r=0,per={};
-  if(klucze.length){var q=await sb.rpc("pulpit_pobrania_gier",{p_gry:klucze});if(q.error)throw q.error;
-    (q.data||[]).forEach(function(x){var n=+x.n||0;r+=n;per[x.gra]=(per[x.gra]||0)+n;if(String(x.dzien)>=odS)o+=n})}
-  return {o:o,r:r,per:per}}
-async function pulSzGra(k){var w=PUL.sz.w={gra:k,z:PUL.zakres};pulSzRys();
-  try{var pb=await pulSzPobrania([k]);if(PUL.sz.w!==w)return;w.pobO=pb.o;w.pobR=pb.r}catch(e){w.pobO=w.pobR=false;w.blad="Nie udało się wczytać pobrań."}pulSzRys();
-  try{var sc="/gra/"+k,e2=pulIso(Date.now()),s1=pulIso(pulZakres(PUL.zakres)),zq=function(st,pa){return {p:"stats/hits",q:{start:st,end:e2,limit:5,path_by_name:true,include_paths:pa}}},
-      wy=await pulGC([zq(s1,sc),zq(s1,sc+"/"),zq(PUL_START,sc),zq(PUL_START,sc+"/")]);if(PUL.sz.w!==w)return;   // GoatCounter zapisuje adres bez końcowego „/” – pytamy o oba zapisy
-    var licz=function(x){if(!x||x.error)throw new Error(x&&x.error||"brak");var n=0;(x.hits||[]).forEach(function(y){if(String(y.path||"").replace(/\/+$/,"")===sc)n+=+y.count||0});return n};
-    w.odwO=licz(wy[0])+licz(wy[1]);w.odwR=licz(wy[2])+licz(wy[3])}
-  catch(e){if(PUL.sz.w!==w)return;w.odwO=w.odwR=false;w.blad="Odwiedzin nie udało się wczytać (GoatCounter chwilowo nie odpowiedział albo ma limit zapytań) – spróbuj za minutę."}
+  var a=qa.length>1?pulSzAutorzy(qa).map(function(x){return '<button type="button" data-psa="'+esc(x[0])+'"><span>'+esc(x[0])+'</span><small>autor, gier: '+x[1]+'</small></button>'}).join(""):"";
+  return a+g||'<p>Nic nie znaleziono</p>'}
+function pulSzWynik(){var w=PUL.sz.w;if(!w)return "";var kaf=function(t,n){return '<div><b>'+(n==null?'…':n===false?'brak':pulN(n))+'</b><span>'+t+'</span></div>'},ok={"24h":"dziś","7d":"7 dni","30d":"30 dni","12m":"12 miesięcy","all":"cały czas"}[w.z],
+  g=w.gra?gameByKey(w.gra):null,x='<section class="px-k px-wy" aria-label="Wynik wyszukiwania"><div class="t">'+(w.gra?'<a href="/gra/'+encodeURIComponent(w.gra)+'/">'+esc(g?g.game:w.gra)+'</a><span>'+esc(g?[g.author,platSkrot(g.platform)].filter(function(y){return y&&y!=="—"}).join(", "):"")+'</span>':'<b>'+esc(w.autor)+'</b><span>gier w katalogu: '+w.ile+'</span>')+'</div>';
+  x+=kaf("pobrania, "+ok,w.pobO)+kaf("pobrania razem",w.pobR)+kaf("odwiedziny stron, "+ok,w.odwO)+kaf("odwiedziny razem",w.odwR)+'<button type="button" class="px-s" id="pusx">Zamknij</button>';
+  if(w.lista&&w.lista.length)x+='<div class="l"><span>Najczęściej pobierane:</span>'+w.lista.map(function(y){var h=gameByKey(y[0]);return '<button type="button" class="px-s" data-psg="'+esc(y[0])+'">'+esc(h?h.game:y[0])+' <b>'+pulN(y[1])+'</b></button>'}).join("")+'</div>';
+  return x+(w.blad?'<p class="px-u">'+esc(w.blad)+'</p>':'')+'</section>'}
+function pulSzRys(){pxSet("pxpo",pulSzPodp());pxSet("pxwy",pulSzWynik())}
+// liczby gry / gier: zakończone dni z bazy (pulpit_gry) + dzisiejszy dzień z Umami; adres strony bywa inny niż klucz wpisu, więc pytamy o oba
+async function pulSzDane(w,gs){w.z=PUL.zakres;pulSzRys();var kl={};gs.forEach(function(g){[keyOf(g),slug(g.game||"")].forEach(function(k){if(k===keyOf(g)||!g.osobna)kl[k]=keyOf(g)})});var lista=Object.keys(kl);
+  var a=await Promise.all([sb.rpc("pulpit_gry",{p_gry:lista,p_od:pulOd(w.z)}).then(function(x){return x.error?null:x.data},function(){return null}),sb.functions.invoke("pulpit",{body:{umami:"gra",gry:lista}}).then(function(x){return x.error||!x.data||x.data.error?null:x.data},function(){return null})]);
+  if(PUL.sz.w!==w)return;if(!a[0]){w.pobO=w.pobR=w.odwO=w.odwR=false;w.blad="Nie udało się wczytać liczb. Spróbuj jeszcze raz za chwilę."}
+  else{var per={};w.pobO=w.pobR=w.odwO=w.odwR=0;a[0].forEach(function(x){w.pobO+=+x.pob_o||0;w.pobR+=+x.pob_r||0;w.odwO+=+x.odw_o||0;w.odwR+=+x.odw_r||0;var k=kl[x.gra]||x.gra;per[k]=(per[k]||0)+(+x.pob_r||0)});
+    if(a[1]){w.pobO+=a[1].pob;w.pobR+=a[1].pob;w.odwO+=a[1].odw;w.odwR+=a[1].odw;Object.keys(a[1].per||{}).forEach(function(x){var k=kl[x]||x;per[k]=(per[k]||0)+a[1].per[x]})}else w.blad="Dzisiejszych liczb nie udało się doliczyć (Umami nie odpowiada).";
+    if(w.autor)w.lista=Object.keys(per).map(function(k){return [k,per[k]]}).filter(function(x){return x[1]}).sort(function(x,y){return y[1]-x[1]}).slice(0,8)}
   pulSzRys()}
-async function pulSzAutor(a){var al=a.toLowerCase(),gs=(items||[]).filter(function(g){return [String(g.author||"")].concat(g.tworcy||[]).some(function(x){return String(x||"").trim().toLowerCase()===al})}),w=PUL.sz.w={autor:a,ile:gs.length,z:PUL.zakres};pulSzRys();
-  try{var pb=await pulSzPobrania(gs.map(keyOf));if(PUL.sz.w!==w)return;w.pobO=pb.o;w.pobR=pb.r;w.lista=Object.keys(pb.per).map(function(k){return [k,pb.per[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,10)}
-  catch(e){w.pobO=w.pobR=false;w.blad="Nie udało się wczytać pobrań."}pulSzRys()}
+function pulSzGra(k){var g=gameByKey(k);PUL.sz.w={gra:k};pulSzDane(PUL.sz.w,g?[g]:[{id:k,osobna:true,game:k}])}
+function pulSzAutor(a){var al=a.toLowerCase(),gs=(items||[]).filter(function(g){return [String(g.author||"")].concat(g.tworcy||[]).some(function(x){return String(x||"").trim().toLowerCase()===al})});PUL.sz.w={autor:a,ile:gs.length};pulSzDane(PUL.sz.w,gs)}
 document.addEventListener("input",function(e){var t=e.target;if(t&&t.id==="pusq"){PUL.sz.q=t.value;PUL.sz.w=null;pulSzRys()}});
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-psg],[data-psa],#pusx");if(!t||typeof onPul==="undefined"||!onPul)return;
-  if(t.id==="pusx"){PUL.sz.w=null;PUL.sz.q="";var i=$("pusq");if(i)i.value="";pulSzRys();return}
-  if(t.hasAttribute("data-psa"))pulSzAutor(t.getAttribute("data-psa"));else pulSzGra(t.getAttribute("data-psg"))});
-function pulBlad(x){return x&&x.error?'<p class="msg">GoatCounter chwilowo nie odpowiedział – kliknij zakres jeszcze raz.</p>':''}
-function pulBars(dane){ // dane: [[etykieta, liczba, podpis-dymka]]
-  var mx=Math.max.apply(0,dane.map(function(x){return x[1]}).concat([1])),n=dane.length;
-  return '<div class="pubars" role="img" aria-label="Wykres odwiedzin">'+dane.map(function(x){return '<span tabindex="0" data-tip="'+esc(x[2])+'" style="height:'+Math.max(1,x[1]/mx*100).toFixed(1)+'%"></span>'}).join("")+'</div>'+
-    '<div class="pubx"><span>'+esc(dane[0]?dane[0][0]:"")+'</span><span>'+esc(dane[Math.floor(n/2)]?dane[Math.floor(n/2)][0]:"")+'</span><span>'+esc(dane[n-1]?dane[n-1][0]:"")+'</span></div>'}
-var PUL_MC=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"],PUL_MD=["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
-function pulWykres(o,hh){var z=PUL.zakres,out=[];
-  if(z==="24h"){var teraz=new Date();for(var i=23;i>=0;i--){var d=new Date(teraz.getTime()-i*36e5),k=pulDzien(d),h=d.getHours(),row=hh.filter(function(x){return x[0]===k})[0],v=row?(+row[1][h]||0):0;out.push([h+":00",v,h+":00 – "+pulN(v)+" odwiedzających"])}return out}
-  if(z==="7d"||z==="30d"){var n=z==="7d"?7:30;for(var j=n-1;j>=0;j--){var dd=new Date(Date.now()-j*864e5),kk=pulDzien(dd),vv=+o[kk]||0;out.push([dd.getDate()+" "+PUL_MC[dd.getMonth()],vv,dd.getDate()+" "+PUL_MC[dd.getMonth()]+" – "+pulN(vv)+" odwiedzających"])}return out}
-  var od=new Date(pulZakres(z)),m=new Date(od.getFullYear(),od.getMonth(),1),kon=new Date();
-  while(m<=kon){var ym=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0"),v2=pulMies(o,ym);out.push([PUL_MC[m.getMonth()]+" "+String(m.getFullYear()).slice(2),v2,PUL_MD[m.getMonth()]+" "+m.getFullYear()+" – "+pulN(v2)+" odwiedzających"]);m=new Date(m.getFullYear(),m.getMonth()+1,1)}
-  return out}
-// „Kiedy ludzie są na stronie”: średnio odwiedzających na godzinę w danym dniu tygodnia, ostatnie 4 pełne tygodnie
-function pulMapa(hh){var S=[],C=[];for(var i=0;i<7;i++){S.push(new Array(24).fill(0));C.push(0)}
-  var od=pulDzien(Date.now()-28*864e5),dzis=pulDzien(Date.now());
-  hh.forEach(function(x){if(x[0]<od||x[0]>=dzis)return;var wd=(new Date(x[0]+"T12:00:00").getDay()+6)%7;C[wd]++;for(var h=0;h<24;h++)S[wd][h]+=+x[1][h]||0});
+document.addEventListener("keydown",function(e){var t=e.target;if(!t||t.id!=="pusq")return;if(e.key==="Escape"){PUL.sz.q=t.value="";pulSzRys()}else if(e.key==="Enter"){var b=$("pxpo").querySelector("button");if(b)b.click()}});
+document.addEventListener("click",function(e){if(typeof onPul==="undefined"||!onPul||!e.target.closest)return;var t=e.target.closest("[data-psg],[data-psa],#pusx,[data-px]");if(!t)return;
+  if(t.id==="pusx"){PUL.sz.w=null;PUL.sz.q="";var i=$("pusq");if(i){i.value="";i.focus({preventScroll:true})}pulSzRys();return}
+  if(t.hasAttribute("data-psa")){pulSzAutor(t.getAttribute("data-psa"));return}if(t.hasAttribute("data-psg")){pulSzGra(t.getAttribute("data-psg"));return}
+  var a=t.getAttribute("data-px"),k=a.split(":");if(PUL[k[0]]===k[1])return;PUL[k[0]]=k[1];pulPam(1);renderPul();var n=document.querySelector('#pulview [data-px="'+a+'"]');if(n&&document.activeElement!==n)n.focus({preventScroll:true});
+  if(k[0]==="zakres"){pulStat();if(PUL.sz.w){if(PUL.sz.w.gra)pulSzGra(PUL.sz.w.gra);else pulSzAutor(PUL.sz.w.autor)}}});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="pumies"){PUL.mies=e.target.value;renderPul()}});
+// ---- „Kiedy ludzie są na stronie”: średnio osób na godzinę w danym dniu tygodnia, z ostatnich 4 tygodni ----
+function pulMapa(G){var S=[],C=[],i;for(i=0;i<7;i++){S.push(new Array(24).fill(0));C.push(0)}
+  Object.keys(G||{}).forEach(function(d){var wd=(new Date(d+"T12:00:00").getDay()+6)%7;C[wd]++;for(var h=0;h<24;h++)S[wd][h]+=+G[d][h]||0});
   for(var a=0;a<7;a++)for(var b=0;b<24;b++)S[a][b]=C[a]?S[a][b]/C[a]:0;return S}
-function pulMapaHtml(S){var DN=["Pn","Wt","Śr","Cz","Pt","So","Nd"],DL=["poniedziałek","wtorek","środa","czwartek","piątek","sobota","niedziela"],mx=0,teraz=new Date(),tw=(teraz.getDay()+6)%7,th=teraz.getHours();
-  S.forEach(function(r){r.forEach(function(v){if(v>mx)mx=v})});
-  var h='<div class="puhg"><span></span>';for(var g=0;g<24;g++)h+='<span>'+(g%3?'':g)+'</span>';
-  S.forEach(function(r,d){h+='<span>'+DN[d]+'</span>';r.forEach(function(v,g){h+='<i tabindex="0" data-tip="'+esc(DL[d]+", "+g+":00–"+(g+1)+":00 – średnio "+v.toFixed(1).replace(".",",")+" os./godz.")+'" style="opacity:'+(mx?(.1+.9*v/mx):.1).toFixed(2)+'"'+(d===tw&&g===th?' class="teraz"':'')+'></i>'})});
-  h+='</div>';
-  // najciszej w nocy (0–6), najciszej za dnia (8–20), największy tłok – okna 3-godzinne / godzina
-  function okno(od,doo){var best=null;for(var d=0;d<7;d++)for(var g=od;g+3<=doo;g++){var s=S[d][g]+S[d][g+1]+S[d][g+2];if(!best||s<best.s)best={s:s,d:d,g:g}}return best}
-  var n1=okno(0,7),n2=okno(8,21),top={v:-1};S.forEach(function(r,d){r.forEach(function(v,g){if(v>top.v)top={v:v,d:d,g:g}})});
-  if(mx)h+='<div class="puhz"><i class=ik-moon></i> Najciszej w nocy: <b>'+DL[n1.d]+' '+n1.g+':00–'+(n1.g+3)+':00</b> <i class=ik-gear></i> Najciszej za dnia: <b>'+DL[n2.d]+' '+n2.g+':00–'+(n2.g+3)+':00</b> <i class=ik-flame></i> Największy tłok: <b class="t">'+DL[top.d]+' '+top.g+':00</b></div>';
-  return {html:h,teraz:S[tw][th],mx:mx}}
+function pulMapaHtml(S,G){var DN=["Pn","Wt","Śr","Cz","Pt","So","Nd"],DL=["poniedziałek","wtorek","środa","czwartek","piątek","sobota","niedziela"],mx=0,t=new Date(),tw=(t.getDay()+6)%7,th=t.getHours(),h='<div class="hd"><h3>Kiedy ludzie są na stronie</h3><small>',od=Object.keys(G||{}).sort()[0];
+  S.forEach(function(r){r.forEach(function(v){if(v>mx)mx=v})});if(!mx)return h+'</small></div><p class="px-u">Za mało danych.</p>';
+  h+="średnio osób na godzinę, "+(od<=pulWst(27)?"ostatnie 4 tygodnie":"od "+ +od.slice(8)+" "+PUL_MC[+od.slice(5,7)-1])+'</small></div><div class="px-hm">';
+  S.forEach(function(r,d){h+='<span>'+DN[d]+'</span>';r.forEach(function(v,g){var te=d===tw&&g===th;h+='<i data-tip="'+esc(DL[d]+", "+g+":00–"+(g+1)+":00: średnio "+v.toFixed(1).replace(".",",")+" os."+(te?" (teraz)":""))+'" style="--v:'+Math.round(6+94*Math.pow(v/mx,1.5))+'%"'+(te?' class="on"':'')+'></i>'})});
+  h+='<span></span>';for(var g=0;g<24;g+=3)h+='<span class="g">'+g+'</span>';
+  function okno(od,doo){var b=null;for(var d=0;d<7;d++)for(var g=od;g+3<=doo;g++){var s=S[d][g]+S[d][g+1]+S[d][g+2];if(!b||s<b.s)b={s:s,d:d,g:g}}return DL[b.d]+", "+b.g+":00–"+(b.g+3)+":00"}
+  var top={v:-1};S.forEach(function(r,d){r.forEach(function(v,g){if(v>top.v)top={v:v,d:d,g:g}})});
+  return h+'</div><div class="px-3"><div><small>Najciszej w nocy</small><b>'+okno(0,7)+'</b></div><div><small>Najciszej za dnia</small><b>'+okno(8,21)+'</b></div><div><small>Największy tłok</small><b>'+DL[top.d]+", "+top.g+':00</b></div></div>'}
 function pulRozmUrl(w){var m=/^news:(.+)$/.exec(w.gra||"");if(m)return "/aktualnosci/"+m[1]+"/#wpis-"+w.id;if(w.gra&&!dzInfo(w.gra))return "/gra/"+encodeURIComponent(w.gra)+"/#wpis-"+w.id;
   var s=slug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.slice(0,s.lastIndexOf("-"))||s.slice(0,60)}return "/tawerna/"+w.id+(s?"-"+s:"")+"/"}
-function renderPul(){var v=$("pulview");if(!v)return;var hd=VBACK+'<div class="puhd"><small>Moderacja</small><h2><i class=ik-chart></i> Pulpit</h2><p>Przegląd strony i aktywności – widzisz go tylko Ty</p></div>';
-  if(!CM){v.innerHTML=hd+'<p class="msg">Pulpit jest chwilowo niedostępny.</p>';return}
+// ---- rysowanie ----
+function pxSet(id,h){var e=$(id);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}   // ramka zmienia się tylko wtedy, gdy zmieniła się jej treść
+function pxTab(k,L){return '<div class="px-tb">'+L.map(function(x){return '<button type="button" class="px-s" data-px="'+k+':'+x[0]+'" aria-pressed="'+(PUL[k]===x[0])+'"'+(x[2]?' aria-label="'+x[2]+'"':'')+'>'+x[1]+'</button>'}).join("")+'</div>'}
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest(".px-w")){var o=document.createElement("span");o.className="ob";o.textContent=t.getAttribute("data-l")||"?";t.replaceWith(o)}},true);   // okładka się nie wczytała – litera
+function pxGra(k){var g=gameByKey(k);return g&&imgOk(g.img)?'<img alt="" loading="lazy" data-l="'+esc((g.game||"?").charAt(0).toUpperCase())+'" src="'+esc(g.img)+'">':'<span class="ob">'+esc((g?g.game:k||"?").charAt(0).toUpperCase())+'</span>'}
+// pasek listy: {t, n, h: link, k: klucz gry (okładka), p: udział}
+function pxLista(L,mx,brak){if(L===null)return '<p class="px-u"><span class="spn"></span>Wczytuję…</p>';if(!L.length)return '<p class="px-u">'+(brak||"Brak danych w tym okresie.")+'</p>';mx=mx||Math.max.apply(0,L.map(function(x){return x.n}));
+  return '<div class="px-li">'+L.map(function(x){var z=x.h?"a":"div";return '<'+z+(x.h?' href="'+esc(x.h)+'"':'')+' class="px-w'+(x.k?'':' b')+'" style="--w:'+(mx?x.n/mx*100:0).toFixed(1)+'%">'+(x.k?pxGra(x.k):'')+'<span>'+esc(x.t)+'</span>'+(x.p!=null?'<small>'+x.p+'</small>':'')+'<b>'+(x.v||pulN(x.n))+'</b></'+z+'>'}).join("")+'</div>'}
+function pxTerazHtml(){var T=PUL.teraz,n=T?+T.razem||0:null,M=pulMapa((PUL.A0||{}).godz),mx=0,t=new Date(),zw=M[(t.getDay()+6)%7][t.getHours()],U=PUL.U0,g=U&&U.dzis&&+U.dzis.godz[pulDzien(t)+" "+String(t.getHours()).padStart(2,"0")]||0;M.forEach(function(r){r.forEach(function(v){if(v>mx)mx=v})});
+  var sp=n===null?zw<=mx*.4:n===0||(n<=2&&zw<=mx*.6)||n<=mx*.2,TG={glowna:"Strona główna",gra:"Strony gier",tawerna:"Tawerna",aktualnosci:"Aktualności",okazje:"Okazje"},w=T&&T.gdzie?Object.keys(T.gdzie).filter(function(k){return +T.gdzie[k]}).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}):[];
+  return '<div class="px-te"><i aria-hidden="true"></i><b>'+(n===null?"…":pulN(n))+'</b><span>'+(n===1?"osoba":n%10>1&&n%10<5&&(n%100<12||n%100>14)?"osoby":"osób")+' na stronie teraz</span><em'+(sp?'':' class="t"')+'>'+(n===0?"Nikogo nie ma, dobry moment na zmiany":sp?"Spokojnie, dobry moment na zmiany":"Sporo osób, lepiej wgrywać później")+'</em></div>'+
+    (w.length?'<div class="px-gd"><div aria-hidden="true">'+w.map(function(k,i){return '<i style="flex:'+T.gdzie[k]+';--o:'+Math.max(30,100-i*26)+'%"></i>'}).join("")+'</div><p>'+w.map(function(k){return '<span>'+esc(TG[k]||k)+' <b>'+pulN(T.gdzie[k])+'</b></span>'}).join("")+'</p></div>':'')+
+    '<small>'+(mx?"Zwykle o tej porze: "+zw.toFixed(zw<10?1:0).replace(".",",")+" na godzinę. ":"")+(U&&U.dzis?"W tej godzinie było już: "+pulN(g)+".":"")+' Ciebie nie liczymy.</small>'}
+function pxStatHtml(DN){var se={},h='<div class="px-mt">',B=PUL.baza||{},dz=pulDzien(Date.now()),A=PUL.A0||{},ma=!!PUL.A0;
+  PUL_MI.forEach(function(m){var k=m[0],s=se[k]=pulSeria(k,DN),o=k==="odw"?DN.o:k==="pob"?DN.p:k==="kon"?B.konta_dni:k==="wpi"?B.wpisy_dni:DN.g,st=k==="odw"||k==="pob",cz=(st&&!ma)||s.s===null;
+    var raz=k==="kon"?pulN(B.konta)+" kont razem":k==="wpi"?pulN(B.wpisy)+" razem":k==="gry"?pulN(items.length)+" w katalogu":pulN(pulSuma(o,"2026-01-01",dz))+(k==="odw"?" od 23 paź":" od 2 gru");
+    h+='<button type="button" class="px-m" data-px="mi:'+k+'" aria-pressed="'+(PUL.mi===k)+'"><span>'+m[1]+'</span><span class="l"><b>'+(cz?"…":pulN(s.s))+'</b>'+(s.r===null||cz?'':'<em class="'+(s.r>=0?"up":"dn")+'">'+(s.r>=0?"↑ ":"↓ ")+Math.abs(s.r)+'%</em>')+'</span><small>'+(cz?"wczytuję":"dziś "+pulN((o||{})[dz])+", "+raz)+'</small></button>'});
+  var S=se[PUL.mi]||se.odw,mi=PUL_MI.filter(function(x){return x[0]===PUL.mi})[0]||PUL_MI[0],og=PUL.zakres==="24h"&&mi[0]==="odw";h+='</div><div class="px-wk">';PUL.ser=null;
+  if(!S.v||((mi[0]==="odw"||mi[0]==="pob")&&!ma))h+='<div class="px-pu"><p class="px-u">'+(S.pow||(PUL.umErr||PUL.aErr?"Umami albo baza chwilowo nie odpowiada. Pulpit sam spróbuje jeszcze raz.":'<span class="spn"></span>Wczytuję wykres…'))+'</p></div>';
+  else{var n=S.v.length,m0=Math.max.apply(0,S.v.concat(S.p||[])),kr=[1,2,5,10,20,25,50,100,150,200,250,500,1000,2000,2500,4000,5000,10000,20000,25000,50000].filter(function(x){return x*4>=m0})[0]||Math.ceil(m0/4),mx=kr*4,
+      X=function(i){return +((n>1?i/(n-1):.5)*1000).toFixed(1)},Y=function(v){return +(242-v/mx*242).toFixed(1)},dl=function(a,p){return a.map(function(v,i){return (i?"L":"M")+X(i+(p||0))+" "+Y(v)}).join("")},pe=S.v.slice(0,-1),os=[];
+    PUL.ser={v:S.v,p:S.p,l:S.l,kon:S.kon,j:og?"osób w tej godzinie":mi[2],mx:mx};
+    var il=n<=7?n:6;for(var i=0;i<il;i++)os.push(S.l[Math.round(i*(n-1)/(il-1||1))]);
+    h+='<div class="px-lg"><span><i></i>'+(og?"Osoby na stronie, godzina po godzinie":mi[1])+'</span>'+(S.p?'<span><i class="p"></i>Poprzedni taki sam okres</span>':'')+(n>1?'<span><i class="d"></i>'+({"24h":"Trwająca godzina","7d":"Dzisiaj, dzień trwa","30d":"Dzisiaj, dzień trwa"}[PUL.zakres]||"Trwający miesiąc")+'</span>':'')+'</div><div class="px-ch"><div class="y" aria-hidden="true">'+[4,3,2,1,0].map(function(q){return '<span>'+pulN(kr*q)+'</span>'}).join("")+'</div>'+
+      '<div class="w" id="pxw" tabindex="0" role="img" aria-label="'+esc(mi[1]+", "+S.l[0]+" do "+S.l[n-1]+", razem "+pulN(S.s)+". Strzałki w lewo i w prawo pokazują kolejne liczby.")+'"><svg viewBox="0 0 1000 242" preserveAspectRatio="none" aria-hidden="true"><path class="s" d="M0 0H1000M0 60.5H1000M0 121H1000M0 181.5H1000M0 242H1000"/>'+
+      (pe.length>1?'<path class="f" d="'+dl(pe)+'L'+X(n-2)+' 242L0 242Z"/>':'')+(S.p?'<path class="p" d="'+dl(S.p)+'"/>':'')+(pe.length?'<path class="v" d="'+dl(pe)+'"/><path class="d" d="'+dl(S.v.slice(-2),n-2)+'"/>':'')+'</svg><div id="pxtp" aria-hidden="true"></div></div></div><div class="x" aria-hidden="true">'+os.map(function(q){return '<span>'+esc(q)+'</span>'}).join("")+'</div>'}
+  var br=(+A.brak_gc||0)+(+A.brak_um||0),uw=[];if(PUL.umErr)uw.push("Umami chwilowo nie odpowiada, więc dzisiejsze liczby mogą być niepełne.");if(PUL.aErr&&ma)uw.push("Baza chwilowo nie odpowiada, liczby są z poprzedniego wczytania.");
+  if(br)uw.push("Dopisuję do bazy starsze dni, zostało "+br+". Do tego czasu odwiedziny są zaniżone.");
+  return h+(uw.length?'<p class="px-u wa">'+uw.join(" ")+'</p>':'')+'</div>'}
+var PXK=["#ff4d64","#74b895","#f0b04a","#7ca6d8"];
+function pxOs(n){n=String(n||"?");var s=0;for(var i=0;i<n.length;i++)s=(s*31+n.charCodeAt(i))%9973;return '<span class="px-av" aria-hidden="true" style="--c:'+PXK[s%4]+'">'+esc(n.charAt(0).toUpperCase())+'</span>'}
+function pxKanalHtml(){var h=pxTab("ka",[["zm","Zmiany w katalogu"],["ro","Rozmowy"]])+'<div class="px-ka" tabindex="0">',dz="",gd=function(t){var x=new Date(t);return String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")},
+    dn=function(t){var d=pulDzien(t);if(d===dz)return "";dz=d;return '<div class="dz">'+(d===pulWst(0)?"Dziś":d===pulWst(1)?"Wczoraj":+d.slice(8)+" "+PUL_MC[+d.slice(5,7)-1])+'</div>'};
+  if(PUL.ka==="ro")h+=PUL.rozm===null?'<p class="px-u"><span class="spn"></span>Wczytuję…</p>':PUL.rozm.map(function(w){var dzi=w.gra&&dzInfo(w.gra),g=w.gra&&!dzi&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
+      return dn(w.created_at)+'<a class="px-r" href="'+esc(pulRozmUrl(w))+'">'+pxOs(w.author)+'<span class="c"><span class="n"><span><b>'+esc(w.author||"Gracz")+'</b> <small>'+esc(gdzie)+'</small></span><time>'+gd(w.created_at)+'</time></span><span class="o">'+esc(twPlain(w.bez_tytulu?w.tresc:w.tytul||"").replace(/\s+/g," ").slice(0,140))+'</span></span></a>'}).join("")||'<p class="px-u">Jeszcze nikt nic nie napisał.</p>';
+  else h+=!PUL.dev?'<p class="px-u"><span class="spn"></span>Wczytuję…</p>':pulDevL(PUL.dev).slice(0,60).map(function(x){return dn(x.t)+'<div class="px-r">'+pxOs(x.kto)+'<span class="c"><span class="n"><span><b>'+esc(x.kto)+'</b> <small>'+esc(x.co)+'</small></span><time>'+gd(x.t)+'</time></span><a class="g" href="'+esc(x.h)+'"'+(x.zew?' target="_blank" rel="noopener"':'')+'>'+esc(x.g)+'</a>'+
+      (x.od||x.na||x.x?'<span class="o">'+(x.od?'<s>'+esc(x.od)+'</s> ':'')+(x.od&&x.na?'<small>na</small> ':'')+esc(x.na||"")+(x.x||"")+'</span>':'')+'</span></div>'}).join("")||'<p class="px-u">W ostatnich 30 dniach nikt z ekipy nic nie zmieniał.</p>';
+  return h+'</div>'}
+function pxKonwHtml(){var K=pulKonw(),h='<div class="hd k"><h3>Od wejścia do pobrania</h3><small>strony gier, które mają u nas plik</small></div>';if(K===null)return h+pxLista(null);var w=0,p=0;K.forEach(function(x){w+=x[1];p+=x[2]});if(!w)return h+'<p class="px-u">Brak danych w tym okresie.</p>';
+  var sr=p/w,pr=PUL.zakres==="24h"?8:20,sl=K.filter(function(x){return x[1]>=pr&&x[2]/x[1]<sr*.75}).sort(function(a,b){return (b[1]*sr-b[2])-(a[1]*sr-a[2])}).slice(0,4);
+  return h+'<div class="px-du"><b>'+pulN(Math.round(sr*100))+'</b><span>pobrań na 100 wejść</span></div><div class="px-li"><h4>Dużo wejść, mało pobrań. Warto zajrzeć</h4>'+(sl.map(function(x){var g=gameByKey(x[0]);return '<a class="px-w" href="/gra/'+encodeURIComponent(x[0])+'/">'+pxGra(x[0])+'<span>'+esc(g.game)+'</span><small>'+pulN(x[1])+' wejść</small><b>'+Math.round(x[2]/x[1]*100)+'</b></a>'}).join("")||'<p class="px-u">Żadna gra nie odstaje od średniej.</p>')+'</div>'}
+function pxSzukHtml(){var U=PUL.U[PUL.zakres],S=U&&U.okres?U.okres.szukane:null,m={};(S||[]).forEach(function(x){var k=srchNorm(x[0]).trim();if(!k)return;if(!m[k])m[k]={t:x[0],n:0};m[k].n+=+x[1]||0});
+  // pomijamy to, co w międzyczasie doszło do katalogu
+  var il=(items||[]).length,L=[];if(PUL.jeN!==il){PUL.jeN=il;PUL.je={}}Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).some(function(k){if(!(k in PUL.je)){var w=srchWords(k);PUL.je[k]=items.some(function(g){return srchHit(g,w)})}if(!PUL.je[k])L.push(m[k]);return L.length>=7});
+  return '<div class="hd k"><h3>Szukane, a nieznalezione</h3><small>czego gracze szukają, a my jeszcze nie mamy</small></div>'+(!U&&!PUL.umErr?pxLista(null):S===null?'<p class="px-u">Umami chwilowo nie odpowiada.</p>':pxLista(L,0,"Na razie nikt nie szukał gry, której nie mamy. Liczymy od 30 grudnia."))}
+function pxKimHtml(){var U=PUL.U[PUL.zakres],o=U&&U.okres,h='<div class="hd k"><h3>Kim są odwiedzający</h3><small>same liczby, bez nazwisk i kont</small></div>';if(!U)return h+(PUL.umErr?'<p class="px-u">Umami chwilowo nie odpowiada.</p>':pxLista(null));
+  var P=[["Pierwszy raz",o.nowi,"Wracają",o.wraca],["Komputer",o.komputer,"Telefon i tablet",o.telefon],["Tylko jedna strona",o.jedna,"Kilka stron",(+o.wizyty||0)-(+o.jedna||0)]].map(function(x){var s=(+x[1]||0)+(+x[3]||0);if(!s)return '<div><p><span>'+x[0]+'</span><span>'+x[2]+'</span></p><small>Brak danych</small></div>';var a=Math.round(x[1]/s*100);
+    return '<div><p><span>'+x[0]+' <b>'+a+'%</b></span><span>'+x[2]+' <b>'+(100-a)+'%</b></span></p><div aria-hidden="true"><i style="width:'+a+'%"></i><i></i></div></div>'});
+  return h+'<div class="px-kim">'+P.join("")+'</div>'}
+function pxGryHtml(){var L=PUL.gr==="pob"?pulOkr("pob","pob"):pulOkr("strony","strony");if(L)L=PUL.gr==="pob"?L.filter(function(x){return gameByKey(x[0])}).slice(0,8).map(function(x){return {t:gameByKey(x[0]).game,n:x[1],k:x[0],h:"/gra/"+x[0]+"/"}}):L.slice(0,8).map(function(x){var m=/^\/gra\/(.+)$/.exec(x[0]);return {t:pulStrona(x[0]),n:x[1],k:m&&m[1],h:/\.html$|\/$/.test(x[0])?x[0]:x[0]+"/"}});
+  return pxTab("gr",[["pob","Najczęściej pobierane"],["odw","Odwiedzane"]])+pxLista(L)}
+function pxZrHtml(){var z=PUL.zr,h=pxTab("zr",[["skad","Skąd przychodzą"],["kraj","Kraje"],["kto","Kto pobiera"]]),U=PUL.U[PUL.zakres],L=null,bo="";
+  if(z==="kto"){var kt=U&&U.okres&&U.okres.kto;L=U?pulZr(kt||[]):PUL.umErr?[]:null}else if(z==="kraj"){var K=pulOkr("kraje","kraje");if(K){var sk=pulSum(K),b=K.filter(function(x){return ["AR","BD","PK","IN","ID","VN","BR","NG","EG","PH","SG","CN"].indexOf(x[0])>-1&&x[1]>sk*.01});L=K.map(function(x){return {t:pulKraj(x[0]),n:+x[1]}});
+      if(b.length)bo='<p class="px-u wa">Duża część wejść z tych krajów to mogą być boty: '+b.map(function(x){return esc(pulKraj(x[0]))}).join(", ")+'.</p>'}}
+  else{var R=pulOkr("skad","skad");L=R?pulZr(R):null}
+  if(L){var s=L.reduce(function(a,x){return a+x.n},0);L=L.slice(0,8).map(function(x){var q=x.n/s*100;x.p=(q<1?"<1":Math.round(q))+"%";return x})}
+  return h+pxLista(L)+bo+(z==="kto"&&L&&L.length?'<p class="px-u">Skąd przyszły osoby, które kliknęły „Pobierz”.</p>':'')}
+function pxMiesHtml(DN){var MS=[],m=new Date(2026,9,1),t=new Date(),B=PUL.baza||{};while(m<=t){MS.push(pulDzien(m).slice(0,7));m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+  var w=PUL.mies&&MS.indexOf(PUL.mies)>-1?PUL.mies:MS[MS.length-1],p=MS[MS.indexOf(w)-1]||null,bz=w===MS[MS.length-1],dd=bz?t.getDate():0,cz=!PUL.A0;   // trwający miesiąc porównujemy z tymi samymi dniami poprzedniego
+  var ws=function(n,o,od){var a=pulMies(o,w),b=p&&(!od||p>=od)?pulMies(o,p,dd):null,r=pulZm(a,b);return '<div><span>'+n+'</span><b>'+(cz&&od?"…":pulN(a))+'</b><em class="'+(r===null?'':r>=0?'up':'dn')+'">'+(r===null||(cz&&od)?'':(r>=0?'↑ ':'↓ ')+Math.abs(r)+'%')+'</em></div>'};
+  var rek=!cz&&!bz&&MS.length>1&&MS.every(function(x){return x===w||pulMies(DN.o,x)<pulMies(DN.o,w)}),MN=["styczniem","lutym","marcem","kwietniem","majem","czerwcem","lipcem","sierpniem","wrześniem","październikiem","listopadem","grudniem"],op=[];
+  if(p)op.push(bz?"Zmiana wobec 1–"+dd+" "+PUL_MC[+p.slice(5)-1]+".":"Zmiana w porównaniu z "+MN[+p.slice(5)-1]+".");if(w==="2026-10"||p==="2026-10")op.push("Październik jest niepełny, odwiedziny liczymy od 23 października.");if(w==="2026-12")op.push("Pobrania liczymy od 2 grudnia.");
+  return '<div class="hd"><h3><label for="pumies">Miesiąc</label></h3><select id="pumies">'+MS.slice().reverse().map(function(x){return '<option value="'+x+'"'+(x===w?' selected':'')+'>'+PUL_MD[+x.slice(5)-1]+' '+x.slice(0,4)+'</option>'}).join("")+'</select></div><div class="px-mi">'+
+    ws("Odwiedziny",DN.o,"2026-10")+ws("Pobrania",DN.p,"2026-12")+ws("Nowe konta",B.konta_dni)+ws("Wpisy i odpowiedzi",B.wpisy_dni)+ws("Nowe gry",DN.g)+'</div><p class="px-u">'+op.join(" ")+'</p>'+(rek?'<b class="px-re">Rekordowy miesiąc</b>':'')}
+function renderPul(){var v=$("pulview");if(!v)return;var nap=function(t){v.innerHTML='<div class="px"><div class="px-hd"><h2>Pulpit</h2></div><p class="msg">'+t+'</p></div>';v._sz=0};
+  if(!CM)return nap("Pulpit jest chwilowo niedostępny.");
   pulPam();var zp=!!(PUL.zPam&&me()&&me().id===PUL.zPam);   // pamięć tego samego konta admina – pokazujemy od razu, zanim wczyta się rola
-  if(!zp&&(authWait()||(me()&&!roleLoaded))){v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Sprawdzam uprawnienia…</p>';v._h=null;return}
-  if(!me()||((roleLoaded||!zp)&&!isAdmin())){v.innerHTML=hd+'<p class="msg">Pulpit jest tylko dla administratora.</p>';v._h=null;return}
-  if(!PUL.baza&&!PUL.err){v._h=null;v.innerHTML=hd+'<p class="msg"><span class="spn"></span>Wczytuję statystyki…</p>';return}
-  var B=PUL.baza||{konta:0,konta_dni:{},wpisy:0,wpisy_dni:{},zgloszenia:0,zgloszenia_tawerna:0},D=pulDni(),o=D.d,ym=pulDzien(Date.now()).slice(0,7),GD=pulGryDni(),dzis=pulDzien(Date.now());
-  var razem=0,ND=isAdmin()||zp?nwdN():0,ZG=subCnt||hdrC("sub")||0;   // (23.12) ZG = zgłoszenia bez niedziałających linków, ta sama liczba co przy nicku (pulpit_baza liczy też linki); ND = szkice newsów (zakładka „Newsy”)
-  Object.keys(o).forEach(function(k){razem+=o[k]});var PD=(PUL.pob&&PUL.pob.dni)||{},pobRazem=0;Object.keys(PD).forEach(function(k){pobRazem+=+PD[k]||0});var tyg7=pulSuma(o,pulDzien(Date.now()-7*864e5),pulDzien(Date.now()-864e5))/7;
-  var K=[["#c99bff","<i class=ik-pad></i>",pulN(items.length),"Gier w katalogu","dziś +"+(+GD[dzis]||0)+" · ↑ +"+pulMies(GD,ym)+" w tym miesiącu",pulOst(GD,14),"/#katalog"],
-    ["#7cc4ff","<i class=ik-eye></i>",pulN(razem),"Odwiedzin (od 23 paź)","dziś "+pulN(o[dzis]||0)+" · ↑ +"+pulN(pulMies(o,ym))+" w tym miesiącu",pulOst(o,14),null],
-    ["#7ccf98","⬇",pulN(pobRazem),"Kliknięć „Pobierz”","dziś +"+pulN(+PD[dzis]||0)+" · ↑ +"+pulN(pulMies(PD,ym))+" w tym miesiącu",pulOst(PD,14),null],
-    ["#f2c14e","<i class=ik-chat></i>",pulN(B.wpisy),"Wpisów i odpowiedzi","dziś +"+(+(B.wpisy_dni||{})[dzis]||0)+" · ↑ +"+pulMies(B.wpisy_dni,ym)+" w tym miesiącu",pulOst(B.wpisy_dni,14),"/tawerna/"],
-    ["#ff8a8a","<i class=ik-inbox></i>",pulN(ZG+(+B.zgloszenia_tawerna||0)+ND),"Do załatwienia",ZG+" zgłoszeń · "+(+B.zgloszenia_tawerna||0)+" z Tawerny"+(ND?" · "+ND+" "+pnwOdm(ND):""),null,(ZG?SHASH:ND&&!+B.zgloszenia_tawerna?NZHASH:MDHASH)],
-    ["#7cc4ff","<i class=ik-user></i>",pulN(B.konta),"Kont","dziś +"+(+(B.konta_dni||{})[dzis]||0)+" · ↑ +"+pulMies(B.konta_dni,ym)+" w tym miesiącu",pulOst(B.konta_dni,14),null]];
-  var h=hd+(PUL.err?'<p class="msg err">Nie wszystko się wczytało: '+esc(PUL.err)+'</p>':'')+'<div class="pukpi">'+K.map(function(k){return '<'+(k[6]?'a href="'+esc(k[6])+'"':'div')+' class="puk" style="--c:'+k[0]+'">'+(k[5]?pulSpark(k[5],k[0]):'')+'<span class="puic" aria-hidden="true">'+k[1]+'</span><b>'+k[2]+'</b><span>'+k[3]+'</span><em>'+esc(k[4])+'</em></'+(k[6]?'a':'div')+'>'}).join("")+'</div>';
-  // (2.12) zachęta do konta w „Bezpieczeństwie pliku” – ile otwarć (niezalogowani), kliknięć i nowych kont
-  if(PUL.zd){var ZS=function(n,d){var o=PUL.zd[n]||{},r=0;Object.keys(o).forEach(function(k){if(!d||k===d)r+=+o[k]||0});return r};
-    h+='<div class="pubar"><i class=ik-shield></i> <b>Zachęta w „Bezpieczeństwie pliku”</b> <span>(od 2 grudnia)</span>: otwarć <b>'+pulN(ZS("tz_otw"))+'</b> → kliknięć „Załóż konto” <b>'+pulN(ZS("tz_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("tz_rej"))+'</b> <span>· dziś: '+ZS("tz_otw",dzis)+' → '+ZS("tz_klik",dzis)+' → '+ZS("tz_rej",dzis)+'</span></div>';
-    h+='<div class="pubar"><i class=ik-bell></i> <b>„Powiadom mnie” pod listą spolszczeń</b> <span>(od 3 grudnia; od 4 grudnia liczone osoby, wcześniej każde pokazanie)</span>: zobaczyło <b>'+pulN(ZS("pb_pok"))+'</b> → kliknięć „Powiadom mnie” <b>'+pulN(ZS("pb_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("pb_rej"))+'</b> <span>· dziś: '+ZS("pb_pok",dzis)+' → '+ZS("pb_klik",dzis)+' → '+ZS("pb_rej",dzis)+'</span></div>';
-    h+='<div class="pubar"><i class=ik-pad></i> <b>Podpowiedź „Twoje gry ze Steam”</b> <span>(od 3 grudnia; strona główna liczona od 4 grudnia)</span>: zobaczyło <b>'+pulN(ZS("st_pok"))+'</b> → kliknięć <b>'+pulN(ZS("st_klik"))+'</b> → nowych kont <b class="t">'+pulN(ZS("st_rej"))+'</b> <span>· dziś: '+ZS("st_pok",dzis)+' → '+ZS("st_klik",dzis)+' → '+ZS("st_rej",dzis)+'</span></div>';
-    // (5.12) pasek „Ostatnio w Tawernie” (u góry stron) i kółko z liczbą nowych wpisów przy przycisku Tawerna
-    var twP=ZS("tw_pok"),twK=ZS("tw_klik");
-    h+='<div class="pubar"><i class=ik-chat></i> <b>Pasek „Ostatnio w Tawernie”</b> <span>(od 5 grudnia, od 12 grudnia tylko w Aktualnościach; „zobaczyło” = przeglądarka raz na dobę)</span>: zobaczyło <b>'+pulN(twP)+'</b> → kliknięć w pasek <b class="t">'+pulN(twK)+'</b>'+(twP?' <span>('+(Math.round(twK*1000/twP)/10).toString().replace(".",",")+'%)</span>':'')+' · kliknięć w przycisk Tawerna z kółkiem <b>'+pulN(ZS("tw_kol"))+'</b> <span>· dziś: '+ZS("tw_pok",dzis)+' → '+ZS("tw_klik",dzis)+' · kółko '+ZS("tw_kol",dzis)+'</span></div>';
-    // (12.12) pasek „📰 Aktualności” u góry stron (twtk.js poza Aktualnościami): ak_pok = przeglądarka raz na dobę, ak_klik = klik w news / „Aktualności”
-    var akP=ZS("ak_pok"),akK=ZS("ak_klik");
-    h+='<div class="pubar"><i class=ik-news></i> <b>Pasek „📰 Aktualności”</b> <span>(od 12 grudnia; zastąpił pasek Tawerny poza Aktualnościami; „zobaczyło” = przeglądarka raz na dobę)</span>: zobaczyło <b>'+pulN(akP)+'</b> → kliknięć w pasek <b class="t">'+pulN(akK)+'</b>'+(akP?' <span>('+(Math.round(akK*1000/akP)/10).toString().replace(".",",")+'%)</span>':'')+' <span>· dziś: '+ZS("ak_pok",dzis)+' → '+ZS("ak_klik",dzis)+'</span></div>';
-    // (11.12) lektor w newsach: lk_pok = otwarty wpis z lektorem, lk_klik = kliknięte „Posłuchaj”, lk_kon = dosłuchane do końca (każde raz na wpis na przeglądarkę na dzień)
-    var lkP=ZS("lk_pok"),lkK=ZS("lk_klik"),lkE=ZS("lk_kon"),lkPr=function(a,b){return b?' <span>('+(Math.round(a*1000/b)/10).toString().replace(".",",")+'%)</span>':''};
-    h+='<div class="pubar"><i class=ik-mic></i> <b>Lektor w newsach „🎧 Posłuchaj”</b> <span>(od 11 grudnia; liczone osoby – raz na wpis na dobę)</span>: otworzyło wpis z lektorem <b>'+pulN(lkP)+'</b> → kliknęło „Posłuchaj” <b class="t">'+pulN(lkK)+'</b>'+lkPr(lkK,lkP)+' → dosłuchało do końca <b>'+pulN(lkE)+'</b>'+lkPr(lkE,lkK)+' <span>· dziś: '+ZS("lk_pok",dzis)+' → '+ZS("lk_klik",dzis)+' → '+ZS("lk_kon",dzis)+'</span>'+
-      // (12.12) przycisk ▶ na liście Aktualności (news.js lkGraj): lkl_klik = włączone z listy, lkl_kon = dosłuchane ≥ 80% (raz na wpis na dobę)
-      '<br><span>Z listy Aktualności (od 12 grudnia):</span> kliknęło ▶ <b class="t">'+pulN(ZS("lkl_klik"))+'</b> → dosłuchało do końca <b>'+pulN(ZS("lkl_kon"))+'</b>'+lkPr(ZS("lkl_kon"),ZS("lkl_klik"))+' <span>· dziś: '+ZS("lkl_klik",dzis)+' → '+ZS("lkl_kon",dzis)+'</span></div>'}
-  // (15.12) zmiany DEV-ów na żywo: każda poprawka wpisu od DEV-a (data.grupy) i wgrane pliki – „wartość przed → po” (pulDevLaduj co 30 s, gdy Pulpit otwarty)
-  if(PUL.dev)h+=pulDevHtml(PUL.dev);
-  // dziś + mapa godzin
-  var M=pulMapa(D.h),M2=pulMapaHtml(M),teraz=new Date(),hNow=teraz.getHours(),row=D.h.filter(function(x){return x[0]===dzis})[0],tejGodz=row?(+row[1][hNow]||0):0;
-  var T=PUL.teraz,tn=T?+T.razem||0:null,
-    // (2.12) najpierw to, ile osób jest teraz; zwykły ruch o tej porze tylko gdy „teraz” jeszcze nie wczytane albo 1–2 osoby
-    spok=tn===null?M2.teraz<=M2.mx*.4:(tn===0||(tn<=2&&M2.teraz<=M2.mx*.6)),TG={glowna:"Strona główna",gra:"Strony gier",tawerna:"Tawerna",aktualnosci:"Aktualności"};
-  h+='<div class="purow2"><div class="punow"><h4>TERAZ NA STRONIE</h4><b>'+(tn===null?'…':pulN(tn))+'<small>'+(tn===1?'osoba':'osób')+'</small></b>'+
-    '<span class="pucalm'+(spok?'':' tlok')+'">'+(tn===0?'Nikogo teraz nie ma – dobry moment na zmiany':spok?'Spokojnie – dobry moment na zmiany':'Sporo osób – lepiej wgrywać zmiany później')+'</span>'+
-    '<p>Zwykle o tej porze: ok. '+M2.teraz.toFixed(1).replace(".",",")+' os. na godzinę · w tej godzinie już '+pulN(tejGodz)+' · dziś '+pulN(o[dzis]||0)+' (średnio '+pulN(Math.round(tyg7))+')</p>'+
-    (T&&T.gdzie?'<div class="puchips">'+Object.keys(T.gdzie).sort(function(a,b){return T.gdzie[b]-T.gdzie[a]}).map(function(g){return '<span class="pucp">'+esc(TG[g]||g)+' · '+T.gdzie[g]+'</span>'}).join("")+'</div>':'')+
-    '<p>„Teraz” = osoby z ostatnich 5 min (Umami), bez Ciebie – ta przeglądarka się nie liczy. „Teraz” odświeża się co 10 s, reszta pulpitu co 5 min.</p></div>'+
-    '<div class="puhm"><h3>Kiedy ludzie są na stronie <small>średnio osób na godzinę · ostatnie 4 tygodnie · zielona ramka = teraz</small></h3>'+(M2.mx?M2.html:'<p class="msg">Za mało danych.</p>')+'</div></div>';
-  // ostatnie rozmowy | statystyki odwiedzin | miesięczne
-  var R=(PUL.rozm||[]).map(function(w){var g=w.gra&&!/^news:/.test(w.gra)?gameByKey(w.gra):null,gdzie=g?g.game:/^news:/.test(w.gra||"")?"Aktualności":"Tawerna";
-    return '<a class="pukm" href="'+esc(pulRozmUrl(w))+'"><b>'+esc(w.author||"Gracz")+'</b><small>'+esc(gdzie)+' · '+esc(komAgo(w.created_at))+'</small><span>'+esc(twPlain(w.bez_tytulu?w.tresc:w.tytul||"").replace(/\s+/g," ").slice(0,110))+'</span></a>'}).join("")||'<p class="msg">Jeszcze nikt nic nie napisał.</p>';
-  var zs=pulDzien(pulZakres(PUL.zakres)),okres=PUL.zakres==="24h"?(function(){var s=0;pulWykres(o,D.h).forEach(function(x){s+=x[1]});return s})():pulSuma(o,zs,dzis);
-  var hits=((PUL.gc.hits||{}).hits||[]).filter(function(x){return !x.event}).slice(0,8).map(function(x){return {t:pulTytul(x),n:+x.count||0,href:x.path}});
-  var refs=((PUL.gc.refs||{}).stats||[]).map(function(x){var n=x.name||"";return {t:!n?"Bezpośrednio / brak źródła":/chatgpt/i.test(n)?"ChatGPT":/bing/i.test(n)?"Bing":/discord/i.test(n)?"Discord":/youtube|youtu\.be/i.test(n)?"YouTube":/facebook|fb\./i.test(n)?"Facebook":n.replace(/^www\./,""),n:+x.count||0}}).reduce(function(a,x){var j=a.filter(function(y){return y.t===x.t})[0];if(j)j.n+=x.n;else a.push(x);return a},[]).sort(function(a,b){return b.n-a.n});
-  var locs=((PUL.gc.loc||{}).stats||[]).map(function(x){return {t:pulKraj(x.id,x.name),n:+x.count||0,id:x.id}}),sumL=locs.reduce(function(a,x){return a+x.n},0);
-  var boty=locs.filter(function(x){return ["AR","BD","PK","IN","ID","VN","BR","NG","EG","PH"].indexOf(x.id)>-1&&x.n>sumL*.01});
-  var pobTop=((PUL.pob&&PUL.pob.top)||[]).map(function(x){var g=gameByKey(x.gra);return g?{t:g.game,n:+x.n||0,href:"/gra/"+x.gra+"/"}:null}).filter(Boolean);
-  var tabs=[["24h","24 godziny"],["7d","7 dni"],["30d","30 dni"],["12m","12 miesięcy"],["all","Cały czas"]];
-  var stat='<div class="pucard"><h3><i class=ik-trend></i> Statystyki odwiedzin</h3><div class="putabs">'+tabs.map(function(t){return '<button type="button" data-pz="'+t[0]+'" class="'+(PUL.zakres===t[0]?'on':'')+'">'+t[1]+'</button>'}).join("")+'</div>'+
-    '<div class="put4"><div><small>Odwiedzający (okres)</small><b>'+pulN(okres)+'</b></div><div><small>Odwiedzający (cały czas)</small><b>'+pulN(razem)+'</b></div></div>'+pulBars(pulWykres(o,D.h))+pulSzHtml()+
-    '<h3>Najczęściej pobierane <small class="pusm">(kliknięcia „Pobierz”, od 2 grudnia)</small></h3>'+(pobTop.length?pulLista(pobTop):'<p class="msg">Jeszcze nikt nie kliknął „Pobierz” w tym okresie.</p>')+'<h3>Najczęściej odwiedzane</h3>'+(pulBlad(PUL.gc.hits)||pulLista(hits))+'<h3>Skąd przychodzą</h3>'+(pulBlad(PUL.gc.refs)||pulLista(refs))+'<h3>Kraje</h3>'+(pulBlad(PUL.gc.loc)||pulLista(locs))+
-    (boty.length?'<p class="puwarn"><i class=ik-alert></i> Wejścia z: '+boty.map(function(x){return esc(x.t)}).join(", ")+' – mogą to być w dużej części boty.</p>':'')+
-    '<p class="msg" style="font-size:12.5px;margin:10px 0 0">GoatCounter liczy odwiedzających (jedno wejście na stronę na osobę dziennie) i odrzuca boty, które rozpozna. Dane od 23 października 2026.</p></div>';
-  // miesięczne
-  var MS=[],m0=new Date(2026,9,1),kon=new Date();while(m0<=kon){MS.push(m0.getFullYear()+"-"+String(m0.getMonth()+1).padStart(2,"0"));m0=new Date(m0.getFullYear(),m0.getMonth()+1,1)}
-  var wyb=PUL.mies&&MS.indexOf(PUL.mies)>-1?PUL.mies:MS[MS.length-1],pi=MS.indexOf(wyb)-1,pop=pi>=0?MS[pi]:null;
-  var biez=wyb===MS[MS.length-1],dd=biez?new Date().getDate():0;   // bieżący miesiąc: porównanie z 1..dziś poprzedniego
-  function wiersz(kol,ic,nazwa,a,b){var z=b===null?'<i></i>':b===0?(a?'<i class="up">nowość</i>':'<i></i>'):(function(){var p=Math.round((a-b)/b*100);return '<i class="'+(p>=0?'up':'dn')+'">'+(p>=0?'↑ +':'↓ ')+p+'%</i>'})();
-    return '<div class="pumr" style="--c:'+kol+'"><span class="puic" aria-hidden="true">'+ic+'</span><span>'+nazwa+'</span><b>'+pulN(a)+'</b>'+z+'</div>'}
-  var rekord=!biez&&MS.filter(function(x){return x!==wyb}).every(function(x){return pulMies(o,x)<pulMies(o,wyb)})&&MS.length>1;
-  var mies='<div class="pucard pums"><h3>Statystyki miesięczne</h3><select id="pumies" aria-label="Miesiąc">'+MS.slice().reverse().map(function(x){return '<option value="'+x+'"'+(x===wyb?' selected':'')+'>'+PUL_MD[+x.slice(5)-1]+' '+x.slice(0,4)+'</option>'}).join("")+'</select>'+
-    wiersz("#7cc4ff","<i class=ik-eye></i>","Odwiedzający",pulMies(o,wyb),pop?pulMies(o,pop,dd):null)+wiersz("#7ccf98","⬇","Pobrania",pulMies(PD,wyb),pop&&pop>="2026-12"?pulMies(PD,pop,dd):null)+wiersz("#7cc4ff","<i class=ik-user></i>","Nowi użytkownicy",pulMies(B.konta_dni,wyb),pop?pulMies(B.konta_dni,pop,dd):null)+
-    wiersz("#ff8a8a","<i class=ik-chat></i>","Wpisy i odpowiedzi",pulMies(B.wpisy_dni,wyb),pop?pulMies(B.wpisy_dni,pop,dd):null)+wiersz("#c99bff","<i class=ik-pad></i>","Nowe gry",pulMies(GD,wyb),pop?pulMies(GD,pop,dd):null)+
-    (biez&&pop?'<p class="msg" style="font-size:12.5px;margin:0">Zmiana: porównanie z 1–'+dd+' '+PUL_MC[+pop.slice(5)-1]+'.</p>':'')+(wyb==="2026-10"?'<p class="msg" style="font-size:12.5px">Październik niepełny – GoatCounter liczy od 23.10.</p>':'')+(rekord?'<div class="purek"><i class=ik-cup></i> REKORDOWY MIESIĄC</div>':'')+'</div>';
-  h+='<div class="purow3"><div class="pucard"><h3>Ostatnie rozmowy</h3>'+R+'</div>'+stat+mies+'</div>';
-  if(v._h===h&&v.firstElementChild)return;v.innerHTML=h;v._h=h}   // (2.12) bez zmian = bez przerysowania (dane z pamięci zostają)
+  if(!zp&&(authWait()||(me()&&!roleLoaded)))return nap('<span class="spn"></span>Sprawdzam uprawnienia…');
+  if(!me()||((roleLoaded||!zp)&&!isAdmin()))return nap("Pulpit jest tylko dla administratora.");
+  if(!PUL.baza&&!PUL.err)return nap('<span class="spn"></span>Wczytuję statystyki…');
+  if(!v._sz||!$("pxok")){v.innerHTML='<div class="px"><div class="px-hd"><h2>Pulpit</h2><div class="px-sz"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" id="pusq" autocomplete="off" aria-label="Szukaj gry lub autora" placeholder="Statystyki gry lub autora"><div id="pxpo"></div></div><div id="pxok"></div></div>'+
+      '<div id="pxer"></div><div id="pxwy"></div><div class="px-2"><section class="px-k px-t" id="pxte"></section><section class="px-k px-z" id="pxza"></section></div><section class="px-k px-st" id="pxst" aria-label="Statystyki"></section><div class="px-2"><section class="px-k" id="pxka"></section><section class="px-k px-ma" id="pxma"></section></div>'+
+      '<div class="px-33"><section class="px-k" id="pxko"></section><section class="px-k" id="pxsn"></section><section class="px-k" id="pxki"></section></div><div class="px-33"><section class="px-k" id="pxgr"></section><section class="px-k" id="pxzr"></section><section class="px-k" id="pxmi"></section></div>'+
+      '<p class="px-u px-st0">Odwiedziny to osoby na poszczególnych stronach w ciągu dnia. Od 14 grudnia liczy je Umami na naszym serwerze, starsze dni są przepisane z GoatCountera (od 23 października). Twoja przeglądarka się nie liczy.</p></div>';v._sz=1;$("pusq").value=PUL.sz.q||"";pulSzRys()}
+  var DN=pulDni(),B=PUL.baza||{};DN.g=pulGryDni();
+  var ZG=subCnt||hdrC("sub")||0,ND=nwdN(),LN_=lnN(),TW=mdrN();   // (23.12) te same liczby co przy nicku i na pasku Moderacji
+  pxSet("pxok",pxTab("zakres",PUL_ZK));pxSet("pxer",PUL.err?'<p class="px-u wa">Nie wszystko się wczytało: '+esc(PUL.err)+'</p>':"");
+  pxSet("pxte",pxTerazHtml());
+  pxSet("pxza",'<h3>Do załatwienia</h3><div>'+[[ZG,"Zgłoszenia",SHASH],[ND,"Newsy do sprawdzenia",NZHASH],[LN_,"Niedziałające linki",LNHASH],[TW,"Moderacja, do sprawdzenia",MDHASH]].map(function(x){return '<a href="'+x[2]+'"'+(x[0]?'':' class="n"')+'><b>'+pulN(x[0])+'</b><span>'+x[1]+'</span></a>'}).join("")+'</div>');
+  var i=PUL.hi;pxSet("pxst",pxStatHtml(DN));if(i!=null&&$("pxtp")&&!$("pxtp").innerHTML)pxHov(i);
+  var ka=document.querySelector("#pxka .px-ka"),sc=ka&&PUL.kaB===PUL.ka?ka.scrollTop:0;pxSet("pxka",pxKanalHtml());PUL.kaB=PUL.ka;ka=document.querySelector("#pxka .px-ka");if(ka&&sc&&ka.scrollTop!==sc)ka.scrollTop=sc;
+  var G=(PUL.A0||{}).godz;pxSet("pxma",PUL.A0?pulMapaHtml(pulMapa(G),G):'<div class="hd"><h3>Kiedy ludzie są na stronie</h3></div>'+pxLista(null));
+  pxSet("pxko",pxKonwHtml());pxSet("pxsn",pxSzukHtml());pxSet("pxki",pxKimHtml());pxSet("pxgr",pxGryHtml());pxSet("pxzr",pxZrHtml());pxSet("pxmi",pxMiesHtml(DN))}
+// dymek wykresu: mysz, palec albo strzałki na klawiaturze
+function pxHov(i){var S=PUL.ser,t=$("pxtp");if(!t)return;if(i==null||!S||i<0||i>=S.v.length){PUL.hi=null;t.innerHTML="";return}PUL.hi=i;var n=S.v.length,x=n>1?i/(n-1)*100:50;
+  t.innerHTML='<i class="l" style="left:'+x+'%"></i><i class="k" style="left:'+x+'%;top:'+(100-S.v[i]/S.mx*100)+'%"></i><div style="left:'+x+'%;transform:translateX('+(x>50?"calc(-100% - 14px)":"14px")+')"><small>'+esc(S.l[i]+(i===n-1?S.kon||"":""))+'</small><b>'+pulN(S.v[i])+' '+S.j+'</b>'+(S.p?'<small>poprzednio '+pulN(S.p[i])+'</small>':'')+'</div>';
+  var d=t.lastChild,a=d.getBoundingClientRect(),w=t.getBoundingClientRect(),q=a.right>w.right?w.right-a.right:a.left<w.left-40?w.left-40-a.left:0;if(q)d.style.marginLeft=q+"px"}   // wąski ekran: dymek nie wychodzi poza wykres
+document.addEventListener("pointermove",function(e){if(!onPul)return;var w=e.target.closest&&e.target.closest("#pxw");if(!w){if(PUL.hi!=null&&e.pointerType==="mouse"&&document.activeElement!==$("pxw"))pxHov(null);return}if(!PUL.ser)return;var r=w.getBoundingClientRect(),i=Math.round((e.clientX-r.left)/r.width*(PUL.ser.v.length-1));if(i!==PUL.hi)pxHov(Math.max(0,Math.min(PUL.ser.v.length-1,i)))});
+document.addEventListener("pointerdown",function(e){if(!onPul||e.pointerType==="mouse"||!PUL.ser)return;var w=e.target.closest&&e.target.closest("#pxw");if(!w){pxHov(null);return}var r=w.getBoundingClientRect();pxHov(Math.max(0,Math.min(PUL.ser.v.length-1,Math.round((e.clientX-r.left)/r.width*(PUL.ser.v.length-1)))))});
+document.addEventListener("keydown",function(e){if(!onPul||!PUL.ser||e.target.id!=="pxw")return;var n=PUL.ser.v.length,i=PUL.hi;if(e.key==="ArrowRight")i=i==null?0:Math.min(n-1,i+1);else if(e.key==="ArrowLeft")i=i==null?n-1:Math.max(0,i-1);else if(e.key==="Escape")i=null;else return;e.preventDefault();pxHov(i)});
+document.addEventListener("focusout",function(e){if(e.target&&e.target.id==="pxw")pxHov(null)});
 // ====== (8.12) NEWSY – zakładka w Pulpicie (#/newsy) ======
 // Szkic = wpis z published=false i bez godziny (publikuj_o); zaplanowany = published=false z godziną – wypuszcza go zegar w Supabase
 // (cron „newsy-zaplanowane-co-10-min” → funkcja „odswiez” {zaplanowane:true}). Szkice pisze wątek „Aktualności” (Claude) z raportu bota (repo spolszczenia-newsy).
@@ -5357,8 +5366,6 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="pnw_in
 document.addEventListener("focusout",function(e){if(!e.target||e.target.id!=="pnw_inna"||!NZ.odl)return;if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(".pnw-h"))return;NZ.odl=0;setTimeout(function(){if(onNz)renderNz()},250)});
 window.addEventListener("hashchange",function(){setTimeout(function(){if(!onNz&&NZ.au&&!NZ.au.paused)NZ.au.pause()},0)});   // nagranie nie gra dalej po wyjściu z zakładki
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&onNz)nzLaduj()});
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pz]");if(!t||!onPul)return;PUL.zakres=t.getAttribute("data-pz");renderPul();pulLaduj()});
-document.addEventListener("change",function(e){if(e.target&&e.target.id==="pumies"){PUL.mies=e.target.value;renderPul()}});
 // dymek przy słupkach i polach mapy (najechanie myszką albo Tab)
 (function(){var tip=null;function pokaz(el){if(!tip){tip=document.createElement("div");tip.className="putip";document.body.appendChild(tip)}tip.textContent=el.getAttribute("data-tip");var r=el.getBoundingClientRect();tip.style.display="block";
   var x=r.left+r.width/2-tip.offsetWidth/2;tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,x))+"px";tip.style.top=(r.top+scrollY-tip.offsetHeight-8)+"px"}
@@ -5946,7 +5953,7 @@ if(/error_code=otp_expired|error=access_denied/.test(location.hash||"")){history
 loadCatalog();
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/licznik.js?v=18" defer></script><script data-goatcounter="https://hardzik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
+<script src="/licznik.js?v=18" defer></script><script defer src="https://statystyki.grypopolsku.pl/licznik.js" data-website-id="6a87bf5d-7914-402e-b88f-2857f499931e" data-domains="grypopolsku.pl"></script>
 <script>
 /* Motyw „Jesień”: animowany jeż pod jabłonią (pixel art) + liście przy logo. Uruchamia się tylko przy włączonym motywie. */
 /* Cozy pixel art: jeż szykuje się do zimowania pod jabłonią. Canvas 84x46 „pikseli”, skalowany CSS-em.

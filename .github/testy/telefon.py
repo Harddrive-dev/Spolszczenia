@@ -89,7 +89,7 @@ async def main():
         pg=await ctx.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)[:150]))
         async def stub(r): await r.fulfill(body=STUB,content_type="application/javascript")
         await pg.route("**/supabase-js*/**",stub)
-        for u in ["**/cdn.grypopolsku.pl/**","**/pliki.grypopolsku.pl/**","**/gc.zgo.at/**","**/*.goatcounter.com/**","**/images.igdb.com/**","**/i.ytimg.com/**","**/www.youtube*.com/**","**/challenges.cloudflare.com/**"]:await pg.route(u,lambda r:r.abort())
+        for u in ["**/cdn.grypopolsku.pl/**","**/pliki.grypopolsku.pl/**","**/images.igdb.com/**","**/i.ytimg.com/**","**/www.youtube*.com/**","**/challenges.cloudflare.com/**"]:await pg.route(u,lambda r:r.abort())
         await pg.route("**/statystyki.grypopolsku.pl/**",lambda r:r.fulfill(body=POP,content_type="application/json") if "popularne" in r.request.url else r.abort())
         await pg.add_init_script(init(path))
         try:

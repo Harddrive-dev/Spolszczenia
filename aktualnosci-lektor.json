@@ -528,5 +528,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/nowosci-na-discordzie-zagadka-radio-i-premiery.mp3",
   "czas": 92,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "killzone-po-polsku-vetspolszczenia": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/killzone-po-polsku-vetspolszczenia.mp3",
+  "czas": 85,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

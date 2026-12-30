@@ -1162,3 +1162,9 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 html .twp.kl .twact:has(.twkt) .twab{padding-inline:10px}
 @media (max-width:480px){.twkt .cav{width:20px;height:20px;font-size:10px}.twkt .cav+.cav{margin-left:-6px}html .twp.kl .twact:has(.twkt) .twab{padding-inline:7px;gap:5px}}
 @media (max-width:384px){.twkt .cav:nth-child(3){display:none}html .twp.kl .twact:has(.twkt){column-gap:4px}html .twp.kl .twact:has(.twkt) .twab{padding-inline:6px;gap:4px}}
+
+/* (30.12) dział „Poradniki” jako tabela; pole do pisania pokazuje się dopiero po „Napisz poradnik” */
+.potab .pjth,.potab .pjrw{grid-template-columns:minmax(0,1fr) 36px 36px 92px}.potab .pjth span:nth-child(2){text-align:center}.potab .pjth span:last-child{text-align:right}
+.pogr{flex:1 1 140px;min-width:0;max-width:max-content;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.poau{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.poau .modb,.poau .devb{font-size:9.5px;padding:1px 7px;margin:0}
+.prkc:not(:has(.twcomp.on)){display:none}
+@media (max-width:700px){.potab .pjrw{grid-template-columns:minmax(0,1fr)}.potab .pjtel{flex-basis:100%}}

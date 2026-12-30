@@ -558,5 +558,10 @@
   "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/grudzien-2026-w-spolszczeniach.mp3",
   "czas": 92,
   "glos": "Newsy GryPoPolsku 2"
+ },
+ "premiery-stycznia-2027-po-polsku": {
+  "plik": "https://cdn.grypopolsku.pl/aktualnosci/audio/premiery-stycznia-2027-po-polsku.mp3",
+  "czas": 108,
+  "glos": "Newsy GryPoPolsku 2"
  }
 }

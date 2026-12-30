@@ -409,8 +409,8 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twtgo.on,.twtgo:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 /* Serduszka obok strzałek i pasek jak na X (1.12): ♥ = osobne „lubię to”, liczby przy ikonach, menu „Udostępnij” */
 .twser b{font-size:13px;font-weight:600}
-.twact .twser:hover,.twact .twser:focus-visible{color:#f91880;background:rgba(249,24,128,.12)}
-.twser.on{color:#f91880}
+.twact .twser:hover,.twact .twser:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.twser.on{color:var(--accent)}
 .twser.on svg{animation:twserce .3s ease-out}
 @keyframes twserce{40%{transform:scale(1.3)}}
 .twact{align-items:center}

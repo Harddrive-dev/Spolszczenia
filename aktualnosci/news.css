@@ -613,7 +613,7 @@ html.rdon body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .act button{all:unset;box-sizing:border-box;height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;background:var(--rzp);color:var(--text);font-size:15.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s,transform .15s}
 .act button:hover{background:var(--rzh);transform:translateY(-1px)}.act button svg{flex:none}
-.act button.lkh svg{width:19px;height:19px}.act button.lkh:hover{color:#f91880;background:rgba(249,24,128,.14)}.act button.lkh.liked{color:#f91880}.act button.lkh.liked svg{animation:lkh .3s ease-out}
+.act button.lkh svg{width:19px;height:19px}.act button.lkh:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}.act button.lkh.liked{color:var(--accent)}.act button.lkh.liked svg{animation:lkh .3s ease-out}
 @keyframes lkh{40%{transform:scale(1.3)}}
 .rzkt{display:inline-flex}.rzkt .cav{width:24px;height:24px;font-size:12px;box-shadow:0 0 0 3px var(--rzp)}.rzkt .cav+.cav{margin-left:-6px}
 .rztw{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--muted);text-decoration:none}.rztw:hover{color:var(--accent)}
@@ -624,7 +624,7 @@ html.rdon body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .thread{display:flex;flex-direction:column;gap:18px;padding:24px 24px 14px;border-radius:20px;background:var(--bg)}.thread>.msg{margin:0 0 10px;font-size:16px}
 .rzo{display:flex;gap:16px;min-width:0;border-radius:14px}.rzo>.cav{width:44px;height:44px;font-size:18px}.rzo .cmain{display:flex;flex-direction:column;gap:8px}
 .rzo .rzg{min-height:28px}.rzo .cmeta b,.rzo .cbody{font-size:17px}.rzo .rzme{margin:-8px 0}.rzo .act{margin-left:-10px}.rzo .act button{height:40px;padding:0 12px;background:transparent;color:var(--muted)}.rzo .act button:hover{background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text)}
-.rzo .act button.lkh:is(:hover,.liked){color:#f91880}.rform{padding:4px 0 10px}
+.rzo .act button.lkh:is(:hover,.liked){color:var(--accent)}.rform{padding:4px 0 10px}
 .chl{outline:2px solid var(--accent);outline-offset:4px;transition:outline-color 1s}
 @container rz (max-width:640px){
   #komentarze .rzh h2.ch{font-size:25px}

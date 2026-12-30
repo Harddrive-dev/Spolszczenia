@@ -130,7 +130,7 @@ if(!window.liczUstaw){window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj}
 function pdIk(pn,mn){var B=function(n,k){return liczSpan(k,n,"bn")};
   return '<a class="hic" data-pd="pow" href="/tawerna/?widok=powiadomienia" title="Powiadomienia'+(pn?" – nowe: "+pn:"")+'" aria-label="Powiadomienia'+(pn?", nowe: "+pn:"")+'">'+PD_DZW+B(pn,"pow")+'</a>'+
     '<a class="hic" data-pd="msg" href="/tawerna/?czat=1" title="Wiadomości'+(mn?" – nowe: "+mn:"")+'" aria-label="Wiadomości'+(mn?", nowe: "+mn:"")+'">'+PD_KOP+B(mn,"msg")+'</a>'}
-var PDV="20";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
+var PDV="21";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
 function pdHook(){if(window.GPPD)GPPD.przeczytane=function(k){var u=me();if(k!=="pow"||!u)return;POWN.n=0;try{var c=hdrC(u.id);c.pow=0;localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}renderUser()}}
 document.addEventListener("gppd",pdHook);
 // budowa paska bez liczb i opisów (porównanie: czy trzeba wstawiać od nowa)
@@ -421,8 +421,8 @@ function initList(){
 // Wpis napisany tutaj trafia też do Tawerny (bez tytułu – „krótki wpis”). Odpowiedzi i ❤️ wspólne z Tawerną. Stare komentarze = archiwum.
 var KEY="",armed=null,W=[],O=[],MS={},openT={},drafts={},RP={},RZS="nowe",RZF={},RZA={},RZC={},RZH=null;   // RZF = otwarte pole odpowiedzi, RZA = pokazane wszystkie odpowiedzi, RZC = rozwinięty długi wpis, RZH = ostatnio narysowana lista
 function can(c){var u=me();var r=u&&rolaZ(u.id);return !!u&&(c.user_id===u.id||r==="mod"||r==="admin")}
-// serduszko (1.12: zamiast 👍 – takie samo jak w Tawernie)
-var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-9.3-9.2C1.4 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.3 4.3 6.8-1.8 4.8-9.3 9.2-9.3 9.2z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"');
+// „Lubię to” pod rozmową (30.12, właściciel: znowu kciuk zamiast serduszka z 1.12 – serduszko na stronie znaczy „zapisz do ulubionych”; ten sam obrazek w tawerna.js)
+var SERCE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',SERCE_ON=SERCE.replace('fill="none"','fill="currentColor"').replace('<path d="M7 10v12"/>','');
 var RZM=["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
 function rzKiedy(t){var d=new Date(t),m=Math.floor((Date.now()-d.getTime())/6e4);if(m<1)return "przed chwilą";if(m<60)return m+" min";if(m<1440)return Math.floor(m/60)+" godz.";if(m<2880)return "wczoraj";if(m<10080)return Math.floor(m/1440)+" dni";return d.getDate()+" "+RZM[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():"")}
 var RZFM=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|\[zdj[eę]cie[ \t]+\d|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;

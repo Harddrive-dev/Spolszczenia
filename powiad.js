@@ -69,7 +69,7 @@
   function szkielet(n){var s="";for(var i=0;i<n;i++)s+='<div class="hdsk"></div>';return s}
 
   // ---------- 🔔 powiadomienia ----------
-  function powHtml(items,seen){return '<h4>Powiadomienia</h4><div class="hdl">'+(items===null?szkielet(4):items.length?items.slice(0,8).map(function(o){return o.h.replace('class="hdi','class="hdi'+(seen&&o.t>seen?' nw':''))}).join(""):'<div class="hde">Na razie cisza. Tu zobaczysz odpowiedzi, ❤️ i @wzmianki.</div>')+'</div><a class="hdf" href="/tawerna/?widok=powiadomienia">Zobacz wszystkie w Tawernie →</a>'}
+  function powHtml(items,seen){return '<h4>Powiadomienia</h4><div class="hdl">'+(items===null?szkielet(4):items.length?items.slice(0,8).map(function(o){return o.h.replace('class="hdi','class="hdi'+(seen&&o.t>seen?' nw':''))}).join(""):'<div class="hde">Na razie cisza. Tu zobaczysz odpowiedzi, 👍 i @wzmianki.</div>')+'</div><a class="hdf" href="/tawerna/?widok=powiadomienia">Zobacz wszystkie w Tawernie →</a>'}
   function wpisUrl(w,o){return "/tawerna/"+(+w||0)+"/"+(o?"#odp-"+(+o):"")}
   function zbierz(a){var items=[],odp={};
     // odpowiedzi na moje wpisy i odpowiedzi
@@ -97,7 +97,7 @@
     // ❤️ – kilka serduszek pod tym samym wpisem = jedno powiadomienie
     var g={};(a.serca||[]).forEach(function(x){var k=x.obiekt+x.obiekt_id,t=new Date(x.created_at).getTime(),o=g[k];if(o){o.n++;if(t>o.t){o.t=t;o.x=x}return}g[k]={t:t,n:1,x:x}});
     Object.keys(g).forEach(function(k){var o=g[k],x=o.x,ile2=o.n-1,inni=ile2===1?"inna osoba":(ile2%10>=2&&ile2%10<=4&&(ile2%100<10||ile2%100>=20)?"inne osoby":"innych osób");
-      items.push({t:o.t,h:'<a class="hdi" href="'+wpisUrl(x.wpis_id,x.obiekt==="o"?x.obiekt_id:0)+'">'+av(x.avatar_url,x.author)+'<span class="hdx"><b>'+esc(x.author||"Gracz")+'</b>'+(ile2?' i <b>'+ile2+' '+inni+'</b> dają':' daje')+' ❤️ '+(x.obiekt==="o"?"Twojej odpowiedzi w":"Twojemu wpisowi")+' <b>„'+esc(cut(x.tytul||"wpis",60))+'”</b><span class="hdt">❤️ Tawerna · '+ile(new Date(o.t).toISOString())+'</span></span></a>'})});
+      items.push({t:o.t,h:'<a class="hdi" href="'+wpisUrl(x.wpis_id,x.obiekt==="o"?x.obiekt_id:0)+'">'+av(x.avatar_url,x.author)+'<span class="hdx"><b>'+esc(x.author||"Gracz")+'</b>'+(ile2?' i <b>'+ile2+' '+inni+'</b> dają':' daje')+' 👍 '+(x.obiekt==="o"?"Twojej odpowiedzi w":"Twojemu wpisowi")+' <b>„'+esc(cut(x.tytul||"wpis",60))+'”</b><span class="hdt">👍 Tawerna · '+ile(new Date(o.t).toISOString())+'</span></span></a>'})});
     // @wzmianki (bez tych, które są już odpowiedzią do mnie)
     (a.wzm||[]).forEach(function(x){if(x.odp_id&&odp[x.odp_id])return;var t=new Date(x.created_at).getTime();
       items.push({t:t,h:'<a class="hdi" href="'+wpisUrl(x.wpis_id,x.odp_id)+'">'+av(x.avatar_url,x.author)+'<span class="hdx"><b>'+esc(x.author||"Gracz")+'</b> wspomina o Tobie '+(x.odp_id?"w odpowiedzi we wpisie":"we wpisie")+' <b>„'+esc(cut(x.tytul||"wpis",60))+'”</b>'+(x.tresc?'<span class="hdq">„'+esc(cut(x.tresc,120))+'”</span>':'')+'<span class="hdt">@ Tawerna · '+ile(x.created_at)+'</span></span></a>'})});

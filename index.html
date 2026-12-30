@@ -1041,8 +1041,8 @@ html.wyg2 #ocview:not(#x){max-width:1200px;padding-inline:0}
 .pfavw{display:grid;justify-items:center;gap:10px}
 .pfhs{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700;line-height:1.4}
 button.pfhs{cursor:pointer;transition:transform .15s,border-color .15s,color .15s,background .15s}
-button.pfhs:hover,button.pfhs:focus-visible{border-color:#f91880;color:#f91880;background:rgba(249,24,128,.1);transform:translateY(-1px);outline:none}
-.pfhs .ik-heart{background:var(--muted)}.pfhs.on,.pfhs.own{border-color:rgba(249,24,128,.5);color:#f91880}.pfhs.on .ik-heart,.pfhs.own .ik-heart,button.pfhs:hover .ik-heart{background:#f91880}
+button.pfhs:hover,button.pfhs:focus-visible{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);transform:translateY(-1px);outline:none}
+.pfhs .ik-kciuk{background:var(--muted)}.pfhs.on,.pfhs.own{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent)}.pfhs.on .ik-kciuk,.pfhs.own .ik-kciuk,button.pfhs:hover .ik-kciuk{background:var(--accent)}
 .pfom{margin:0 0 12px}.pfbio{margin:0 0 10px;line-height:1.5;max-width:620px;overflow-wrap:anywhere}
 .pfomr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
 .pfpl{display:inline-block;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:12px;font-weight:700;text-decoration:none;transition:border-color .15s,transform .15s,color .15s}
@@ -1460,7 +1460,7 @@ h2>i[class^=ik-],h3>i[class^=ik-],.umenu i[class^=ik-]{background:var(--accent)}
 .ik-lock{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%225%22%20y=%2211%22%20width=%2214%22%20height=%229%22%20rx=%222%22/%3E%3Cpath%20d=%22M8%2011V8a4%204%200%200%201%208%200v3%22/%3E%3C/svg%3E')}
 .ik-trash{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%207h16M9%207V4h6v3M6%207l1%2013h10l1-13M10%2011v6M14%2011v6%22/%3E%3C/svg%3E')}
 .ik-pad{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%222%22%20y=%227%22%20width=%2220%22%20height=%2210%22%20rx=%225%22/%3E%3Cpath%20d=%22M7%2010v4M5%2012h4M15.500%2011h.01M18%2013h.01%22/%3E%3C/svg%3E')}
-.ik-star{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m12%203.500%202.600%205.300%205.900.9-4.250%204.100%201%205.800L12%2016.900l-5.250%202.700%201-5.800L3.500%209.700l5.900-.9z%22/%3E%3C/svg%3E')}.ik-heart{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23000%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%2020.5s-7.5-4.4-9.300-9.200C1.400%207.800%203.600%204.500%207%204.500c2.100%200%203.600%201.200%205%203%201.400-1.800%202.900-3%205-3%203.400%200%205.600%203.300%204.300%206.800-1.800%204.800-9.300%209.200-9.300%209.200z%22/%3E%3C/svg%3E');color:#f91880}
+.ik-star{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m12%203.500%202.600%205.300%205.900.9-4.250%204.100%201%205.800L12%2016.900l-5.250%202.700%201-5.800L3.500%209.700l5.900-.9z%22/%3E%3C/svg%3E')}.ik-kciuk{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23000%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M15%205.88%2014%2010h5.83a2%202%200%200%201%201.92%202.56l-2.33%208A2%202%200%200%201%2017.5%2022H4a2%202%200%200%201-2-2v-8a2%202%200%200%201%202-2h2.76a2%202%200%200%200%201.79-1.11L12%202a3.13%203.13%200%200%201%203%203.88Z%22/%3E%3C/svg%3E');color:var(--accent)}.ik-heart{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23000%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%2020.5s-7.5-4.4-9.300-9.200C1.400%207.800%203.600%204.500%207%204.500c2.100%200%203.600%201.200%205%203%201.400-1.800%202.900-3%205-3%203.400%200%205.600%203.300%204.300%206.800-1.800%204.800-9.300%209.200-9.300%209.200z%22/%3E%3C/svg%3E');color:#f91880}
 .ik-bell{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M6%2016v-5a6%206%200%200%201%2012%200v5l2%202H4zM10%2021h4%22/%3E%3C/svg%3E')}
 .ik-clock{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%229%22/%3E%3Cpath%20d=%22M12%207v5l3%202%22/%3E%3C/svg%3E')}
 .ik-cup{--i:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%204h8v5a4%204%200%200%201-8%200z%22/%3E%3Cpath%20d=%22M8%206H5a3%203%200%200%200%203%204M16%206h3a3%203%200%200%201-3%204M12%2013v4M8%2020h8M9%2017h6%22/%3E%3C/svg%3E')}
@@ -1522,7 +1522,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 #profview .pgr .pftb a i{display:none}#profview .pgr .pftb a span{position:static;margin:0;font-size:12px}
 #profview .pgr .pfa{margin:0;gap:10px;justify-content:flex-end}#profview .pgr .pfa .btn{min-height:44px;box-sizing:border-box}
 #profview .pgr .pfhs{min-height:44px;box-sizing:border-box;border-radius:12px;padding:0 16px;font-size:15px;font-weight:600;color:var(--text)}
-#profview .pgr .pfhs.on{color:#f91880}
+#profview .pgr .pfhs.on{color:var(--accent)}
 #profview .pgr .pfai{flex-basis:100%;margin:0;text-align:right}
 #profview .pgh .pfhs.own{align-self:center}
 /* zakładki Wpisy, Powiadomienia, Wiadomości, Znajomi: niski nagłówek, żeby treść była od razu na ekranie */
@@ -1945,7 +1945,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="/lib/supabase-js-2.58.0/supabase.js"></script>
-<script src="/powiad.js?v=20" defer></script><script src="/ulub.js?v=5" defer></script>
+<script src="/powiad.js?v=21" defer></script><script src="/ulub.js?v=5" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -4177,7 +4177,7 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
   // punkty i awanse
   (h||[]).forEach(function(x){var przed=lvInfo(sum).lv;sum+=+x.pkt||0;var t=new Date(x.created_at).getTime(),g=gra(x.gra);
     if((x.typ==="like"||x.typ==="podbicie"||x.typ==="trafne")&&x.wpis_id)g={t:g.t||"zobacz w Tawernie",h:"/tawerna/"+(+x.wpis_id)+"/"+(x.odp_id?"#odp-"+(+x.odp_id):"")};   // (3.12) ▲ i ❤️ prowadzą do wpisu w Tawernie, nie do opisu gry
-    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"❤️ pod "+(x.odp_id?"Twoją odpowiedzią":"Twoim wpisem"):x.typ==="podbicie"?"▲ Ktoś podbił "+(x.odp_id?"Twoją odpowiedź":"Twój wpis"):x.typ==="glos"?"Głos na grę tygodnia":x.typ==="zgloszenie"?"✅ Przyjęte zgłoszenie":x.typ==="rozwiazanie"?"✓ Rozwiązanie w Tawernie":x.typ==="trafne"?"🏅 Trafne zgłoszenie w Tawernie":x.typ==="zgadnij"?"🎮 Zgadnij grę na Discordzie":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
+    pk.push({t:t,h:item('+'+(+x.pkt),'pp',(x.typ==="like"?"👍 pod "+(x.odp_id?"Twoją odpowiedzią":"Twoim wpisem"):x.typ==="podbicie"?"▲ Ktoś podbił "+(x.odp_id?"Twoją odpowiedź":"Twój wpis"):x.typ==="glos"?"Głos na grę tygodnia":x.typ==="zgloszenie"?"✅ Przyjęte zgłoszenie":x.typ==="rozwiazanie"?"✓ Rozwiązanie w Tawernie":x.typ==="trafne"?"🏅 Trafne zgłoszenie w Tawernie":x.typ==="zgadnij"?"🎮 Zgadnij grę na Discordzie":"Ocena spolszczenia")+gl(g,"· "),"","",t,false,g.h)});
     var po=lvInfo(sum).lv;if(po>przed)pk.push({t:t+1,h:item('Lv '+po,'pu','<b>Awans na '+po+' poziom!</b>',"","",t+1)})});
   // ❤️ (zgrupowane po komentarzu) i odpowiedzi
   // (2.12) kom_id z Tawerny: „w12” (wpis 12) albo „o5-12” (odpowiedź 5 we wpisie 12) → strona wpisu w Tawernie (od 3.12 też przy grach)
@@ -4199,13 +4199,13 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
     if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;o.pkt+=x.pkt?1:0;o.nw=o.nw||nw;return}
       o=grp[x.kom_id]={like:1,n:1,pkt:x.pkt?1:0,t:t,nw:nw,q:x.moj,meta:meta,l:l};km.push(o)}
     else km.push({t:t,nw:nw,h:item('<i class=ik-chat></i>','po','<b>'+esc(x.kto||"Gracz")+'</b> odpowiada na Twój wpis',cyt(x.tresc,110),'<span class="pfgr">do '+esc(cyt(x.moj,40))+'</span>'+meta,t,nw,l)})});
-  km.forEach(function(o){if(o.like)o.h=item('<i class=ik-heart></i>','pl','Twój wpis '+(o.n>1?'dostał <b>'+o.n+' × <i class=ik-heart></i></b>':'dostał <i class=ik-heart></i>')+(o.pkt?' <span class="pfpk">+'+o.pkt+' pkt</span>':''),cyt(o.q),o.meta,o.t,o.nw,o.l)});
+  km.forEach(function(o){if(o.like)o.h=item('<i class=ik-kciuk></i>','pl','Twój wpis '+(o.n>1?'dostał <b>'+o.n+' × <i class=ik-kciuk></i></b>':'dostał <i class=ik-kciuk></i>')+(o.pkt?' <span class="pfpk">+'+o.pkt+' pkt</span>':''),cyt(o.q),o.meta,o.t,o.nw,o.l)});
   km.sort(function(a,b){return b.t-a.t});pk.sort(function(a,b){return b.t-a.t});
   var nk=km.filter(function(e){return e.nw}).length,tab=PRF.tab||(km.length||!pk.length?"k":"p"),lim=PRF.lim||5;
   function lista(a,pusty,dwa){if(!a.length)return '<p class="msg">'+pusty+'</p>';var lim2=dwa?lim*2:lim,ile=Math.min(a.length,lim2),wi=a.slice(0,lim2).map(function(e){return e.h}).join("");
     return '<div class="pflist'+(dwa?' pfl2':'')+'">'+(dwa?'<div class="pfk2" style="--r:'+Math.ceil(ile/2)+'">'+wi+'</div>':wi)+(a.length>lim2?'<button type="button" class="pfmore" data-pfmore="1">Pokaż starsze ('+(a.length-lim2)+')</button>':'')+'</div>'}
-  return '<div class="pftabs"><button type="button" class="'+(tab==="k"?"on":"")+'" data-pftab="k">❤️ Reakcje'+(nk?' <span class="bd">'+nk+'</span>':'')+'</button><button type="button" class="'+(tab==="p"?"on":"")+'" data-pftab="p"><i class=ik-star></i> Punkty</button></div>'+
-    (tab==="k"?lista(km,"Tu zobaczysz ❤️ i odpowiedzi innych osób pod Twoimi wpisami."):lista(pk,"Tu zobaczysz zdobyte punkty i awanse. Zagłosuj na grę tygodnia albo oceń spolszczenie!",true))}
+  return '<div class="pftabs"><button type="button" class="'+(tab==="k"?"on":"")+'" data-pftab="k">👍 Reakcje'+(nk?' <span class="bd">'+nk+'</span>':'')+'</button><button type="button" class="'+(tab==="p"?"on":"")+'" data-pftab="p"><i class=ik-star></i> Punkty</button></div>'+
+    (tab==="k"?lista(km,"Tu zobaczysz 👍 i odpowiedzi innych osób pod Twoimi wpisami."):lista(pk,"Tu zobaczysz zdobyte punkty i awanse. Zagłosuj na grę tygodnia albo oceń spolszczenie!",true))}
 // Licznik nowych powiadomień (czerwona kropka przy nicku i w menu „Mój profil”)
 var POWN=0;
 async function loadPowN(){POWN=me()?hdrC("pow"):0;ZNN=me()?hdrC("zn"):0;powUI();if(!CM||!me())return;var przed=POWN;try{var r=await sb.rpc("powiad_nowe");if(!r.error&&me()){POWN=+r.data||0;hdrC("pow",POWN)}}catch(e){}
@@ -4265,7 +4265,7 @@ function pgGora(d,li,pr,pan,n,av,dl){var rg=pfRanga(d),nz='<div class="pfn"><h2>
   var om=pgOmnie(d,dl),zg=+d.zgloszenia||0,o=2*Math.PI*47.6;
   return '<div class="pfc pgh">'+pgSciana(d)+'<div class="pgt"><div class="pgav"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-width="4.200"><circle cx="50" cy="50" r="47.6" stroke="var(--line)"/><circle cx="50" cy="50" r="47.6" stroke="var(--pgz)" stroke-linecap="round" stroke-dasharray="'+(o*Math.max(2,pr)/100).toFixed(1)+' 400"/></svg>'+pgAv(d,n,av,li.lv,d.wlasny)+'</div>'+
     '<div class="pgi">'+nz+(d.wlasny?pfSerce(d):'')+'</div>'+om.h+'</div>'+om.gra+'</div>'+
-    '<div class="pgs">'+pgLiczba(d.ranking?d.ranking+".":"—","miejsce w rankingu","#/ranking","pfrk","Zobacz ranking graczy")+pgLiczba(d.punkty,rgPkt(d.punkty))+pgLiczba(zg,rgOdm(zg,"przyjęte zgłoszenie","przyjęte zgłoszenia","przyjętych zgłoszeń"))+pgLiczba(d.komentarze,rgOdm(d.komentarze,"wpis","wpisy i odpowiedzi","wpisów i odpowiedzi"),pfUrl(d,"wpisy"))+pgLiczba(d.lajki,rgOdm(d.lajki,"serduszko","serduszka","serduszek"),"","","")+'</div>'+
+    '<div class="pgs">'+pgLiczba(d.ranking?d.ranking+".":"—","miejsce w rankingu","#/ranking","pfrk","Zobacz ranking graczy")+pgLiczba(d.punkty,rgPkt(d.punkty))+pgLiczba(zg,rgOdm(zg,"przyjęte zgłoszenie","przyjęte zgłoszenia","przyjętych zgłoszeń"))+pgLiczba(d.komentarze,rgOdm(d.komentarze,"wpis","wpisy i odpowiedzi","wpisów i odpowiedzi"),pfUrl(d,"wpisy"))+pgLiczba(d.lajki,rgOdm(d.lajki,"kciuk","kciuki","kciuków"),"","","")+'</div>'+
     '<div class="pgr">'+zk+(d.wlasny?'<div class="pfa"><button class="btn" type="button" id="pfomed"><i class=ik-pencil></i> Edytuj profil</button><button class="btn" type="button" id="pfkonto"><i class=ik-gear></i> Ustawienia</button></div>':pfAkcje(d))+'</div></div>'}
 // „Droga do poziomu”: dwa poprzednie poziomy, obecny i dwa następne (na telefonie bez poprzednich). Progi jak w lvInfo.
 function pgProg(l){if(l<6)return [0,30,80,150,250][l-1];var od=250,gap=150;for(var i=5;i<l;i++){od+=gap;gap+=50}return od}
@@ -4288,7 +4288,7 @@ function pgOs(d){var x=pfDod(d).os||null,L=[],SL=["","brąz","srebro","złoto"];
   m("vote","Stały wyborca",d.glosy,[1,10,25],["głos na grę tygodnia","głosy na grę tygodnia","głosów na grę tygodnia"],"zagłosuj na grę tygodnia");
   m("star","Recenzent",d.oceny,[3,25,75],["ocena","oceny","ocen"],"oceń 3 spolszczenia");
   m("chat","Głos Tawerny",d.komentarze,[1,25,100],["wpis lub odpowiedź","wpisy i odpowiedzi","wpisów i odpowiedzi"],"napisz coś w Tawernie");
-  m("heart","Lubiany w Tawernie",d.lajki,[5,25,100],["serduszko","serduszka","serduszek"],"zbierz 5 serduszek");
+  m("kciuk","Lubiany w Tawernie",d.lajki,[5,25,100],["kciuk","kciuki","kciuków"],"zbierz 5 kciuków");
   if(x)m("shield","Pomocna dłoń",x.rozw,[1,5,15],["rozwiązany problem","rozwiązane problemy","rozwiązanych problemów"],"pomóż komuś w Tawernie");
   if(x&&x.zgad!=null)m("eye","Odkrywca",x.zgad,[1,10,30],["odgadnięta gra","odgadnięte gry","odgadniętych gier"],"odgadnij grę na naszym Discordzie"); // (29.12) „Zgadnij grę”: punkty typu „zgadnij”
   if(d.dolaczyl&&new Date(d.dolaczyl).getFullYear()===2026)L.push({ik:"flame",t:"Pierwsza ekipa",k:4,o:"konto z 2026 roku",pr:-1});
@@ -4308,7 +4308,7 @@ function pgZdob(d){var a=PRF.akt||{},z=a.oc==null?null:Math.max(0,3-a.oc),g=a.gl
       :'<div class="pgz"><b>+2</b><span>Oceń spolszczenie na stronie gry<small>'+(z==null?"do 3 dziennie":"dziś zostało: "+z+" z 3")+'</small></span></div>')+
     '<a class="pgz" href="#/dodaj"><b>+10</b><span>Zgłoś nową grę albo poprawkę<small>punkty po zatwierdzeniu</small></span></a>'+
     '<a class="pgz" href="https://discord.gg/XUC3zP7C6Q" target="_blank" rel="noopener"><b>+4</b><span>Zgadnij grę na naszym Discordzie<small>codziennie o 18:00, im szybciej, tym więcej (1–4 pkt)</small></span></a>'+
-    '<p class="pgn">W Tawernie: +3 za każde ▲ i +1 za każde serduszko pod Twoim wpisem.</p></div>'}
+    '<p class="pgn">W Tawernie: +3 za każde ▲ i +1 za każdy kciuk pod Twoim wpisem.</p></div>'}
 function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez „← Wróć do katalogu” na profilach – do katalogu prowadzi „Katalog gier” w pasku u góry
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
   if(window.__PSNON){if(!items.length||!PRF.data)return;window.__PSNON=0} // (5.12) na ekranie jest migawka – czekamy na katalog i dane, żeby nie rysować profilu „bez połowy” (skakało)
@@ -4339,7 +4339,7 @@ function pfKomRow(c,K){var dz=dzInfo(c.game_key);if(dz){c=Object.assign({},c,{_t
       kot=wo?(wo[1]==="w"&&(m||g)?"#wpis-"+wo[2]:wo[1]==="o"?"#odp-"+wo[2]:""):"",cel=dz&&wo?"/tawerna/"+(wo[1]==="w"?wo[2]:(+c._w||0))+"/"+(wo[1]==="o"?"#odp-"+wo[2]:""):href?href+kot:"";
     return '<div class="pfkm'+(cel?' lk" tabindex="0" role="link" data-href="'+esc(cel)+'"':'"')+'>'+(g?thumb(g):c._th||'<span class="thumb ph">'+(m?"<i class=ik-news></i>":"🍺")+'</span>')+
       '<div class="pfkb"><div class="pfkh">'+(href?'<a class="pfgl" href="'+esc(href)+'">'+esc(t)+'</a>':esc(t||"Usunięta gra"))+(c.parent_id?'<span class="pfrep">↪ odpowiedź</span>':'')+'<small>'+esc(komAgo(c.created_at))+'</small></div>'+
-      '<p>'+esc(c.body)+'</p><div class="pfkf"><span><i class=ik-heart></i> '+lk+'</span>'+(c.parent_id?'':'<span><i class=ik-chat></i> '+od+' '+(od===1?"odpowiedź":"odpowiedzi")+'</span>')+(cel?'<a class="pfbtn" href="'+esc(cel)+'">Zobacz</a>':'')+'</div></div></div>'}
+      '<p>'+esc(c.body)+'</p><div class="pfkf"><span><i class=ik-kciuk></i> '+lk+'</span>'+(c.parent_id?'':'<span><i class=ik-chat></i> '+od+' '+(od===1?"odpowiedź":"odpowiedzi")+'</span>')+(cel?'<a class="pfbtn" href="'+esc(cel)+'">Zobacz</a>':'')+'</div></div></div>'}
 // (4.12) pierwszy ekran profilu: 3 ostatnie wpisy i ulubione gry (te drugie tylko, gdy właściciel profilu je pokaże)
 function pfOstatnie(d){var K=PRF.kom;if(!K||K.err||!K.rows||!K.rows.length)return "";if(!items.length&&K.rows.slice(0,3).some(function(c){return c.game_key&&!c._t}))return ""; // bez katalogu – tylko gdy w pamięci są nazwy gier
   return '<div class="pfc"><h3><i class=ik-chat></i> Ostatnie wpisy<a class="pfall" href="'+esc(pfUrl(d,"wpisy"))+'">Wszystkie ('+d.komentarze+') →</a></h3><div class="pfkl">'+K.rows.slice(0,3).map(function(c){return pfKomRow(c,K)}).join("")+'</div></div>'}
@@ -4878,8 +4878,8 @@ function pgOmnie(d,dl){var o=pfDod(d).omnie||{},h="",r="",od=dl?'<small>na stron
   // (5.12) „Teraz gram w” zmieniane od razu tutaj (ołówek / „+ Teraz gram w…”), bez okienka „Edytuj profil”
   return {h:h,gra:d.wlasny&&CM?pfGraW(chip):chip?'<span class="pfgraw">'+chip+'</span>':""}}
 function pfSerce(d){var x=pfDod(d),n=+x.serca||0;
-  if(d.wlasny)return n?'<span class="pfhs own" title="Serduszka od innych graczy"><i class=ik-heart></i> '+n+'</span>':'';
-  return '<button type="button" class="pfhs'+(x.moje_serce?' on':'')+'" id="pfhs" aria-pressed="'+!!x.moje_serce+'" title="'+(x.moje_serce?'Zabierz serduszko':'Daj serduszko temu profilowi')+'"><i class=ik-heart></i> '+(x.moje_serce?'Serduszko dane':'Daj serduszko')+(n?' · '+n:'')+'</button>'}
+  if(d.wlasny)return n?'<span class="pfhs own" title="Tylu graczy lubi Twój profil"><i class=ik-kciuk></i> '+n+'</span>':'';
+  return '<button type="button" class="pfhs'+(x.moje_serce?' on':'')+'" id="pfhs" aria-pressed="'+!!x.moje_serce+'" title="'+(x.moje_serce?'Cofnij polubienie':'Polub ten profil')+'"><i class=ik-kciuk></i> '+(x.moje_serce?'Lubisz ten profil':'Polub profil')+(n?' · '+n:'')+'</button>'}
 function pfDodZapisz(){var d=PRF.data;if(!d)return;if(d.wlasny)pfCache({data:d,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen});else pfoSet(PRF.key||d.id,d)}
 function omCnt(){var t=$("omopis"),n=$("omn");if(t&&n)n.textContent=t.value.length+" / 200"}
 function omSug(){var box=$("omsg"),inp=$("omgra");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
@@ -4949,7 +4949,7 @@ function rgMoje(){var R=RK.rows,m=(R||[]).filter(function(r){return r.ja})[0],k=
   if(!R)return h+'<div class="rgmj"><span class="wmav skb"></span><div><b><span class="skb">0. miejsce</span></b><small><span class="skb">0 pkt</span></small></div></div><span class="rgbar"></span><p class="rgce"><span class="skb">Jeszcze 0 pkt</span></p></section>';
   return h+'<p>'+(RK.okres==="all"?'Nie masz jeszcze punktów.':'Nie masz jeszcze punktów '+k+'.')+' Najszybciej zdobędziesz je, głosując na grę tygodnia.</p><a class="btn on" href="#/glosowanie">Zagłosuj, +5 pkt</a></section>'}
 function rgPop(){if(RK.okres!=="tydzien"||!RK.pop||!RK.pop.length)return '';return '<section class="rgb" data-rgs="pop"><h3>Poprzednie tygodnie</h3>'+RK.pop.map(function(r){return '<a class="rgz" href="'+rgWpis(r)+'">'+wmAv(r.avatar,r.nick)+'<span><b>'+esc(r.nick||"Gracz")+'</b><small>'+rgZakres(r.od,r["do"])+'</small></span><b>'+(+r.punkty||0)+' pkt</b></a>'}).join("")+'</section>'}
-var RG_JAK=[["Przyjęte zgłoszenie",10,"#/dodaj"],["Rozwiązanie problemu w Tawernie",10,"/tawerna/"],["Głos na grę tygodnia",5,"#/glosowanie"],["Podbicie Twojego wpisu",3,"/tawerna/"],["Ocena spolszczenia",2,"#/oceny"],["Serduszko od gracza",1,"/tawerna/"]];
+var RG_JAK=[["Przyjęte zgłoszenie",10,"#/dodaj"],["Rozwiązanie problemu w Tawernie",10,"/tawerna/"],["Głos na grę tygodnia",5,"#/glosowanie"],["Podbicie Twojego wpisu",3,"/tawerna/"],["Ocena spolszczenia",2,"#/oceny"],["Kciuk od gracza",1,"/tawerna/"]];
 function rgHtml(){var R=RK.rows,o=RK.okres,d=rgDzis(),T={tydzien:"Liga tygodnia",miesiac:"Liga miesiąca",all:"Wszech czasów"}[o],od=rgKlucz(o),op;
   if(o==="tydzien"){var kon=new Date(od+"T00:00:00Z");kon.setUTCDate(kon.getUTCDate()+6);op=rgZakres(od,rgIso(kon))+". W poniedziałek wszyscy zaczynają od zera."}
   else if(o==="miesiac")op=NWMC[d.getUTCMonth()].replace(/^./,function(x){return x.toUpperCase()})+" "+d.getUTCFullYear()+". 1 "+MONTHS[(d.getUTCMonth()+1)%12]+" wszyscy zaczynają od zera.";

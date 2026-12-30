@@ -32575,6 +32575,22 @@
     ]
   },
   {
+    "game": "Shadows of the afterland",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.02",
+    "author": "niszownik",
+    "link": "https://www.youtube.com/watch?v=3hvTAwPek_Q",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-30",
+    "img": "https://cdn.grypopolsku.pl/okladki/shadows-of-the-afterland-73a9bb09.webp",
+    "opis": "Gra przygodowa typu point-and-click, osadzona w Madrycie w 1960 roku. Główną bohaterką jest Pilar, służąca, która po śmierci trafia do zaświatów z wspomnieniami Caroliny, policjantki z przyszłości.",
+    "steam": 2506100,
+    "upd": "2026-12-30"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32659,21 +32675,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-29"
     }
-  },
-  {
-    "game": "Shadows of the afterland",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.02",
-    "author": "niszownik",
-    "link": "https://www.youtube.com/watch?v=3hvTAwPek_Q",
-    "genre": "Przygodowa",
-    "dodano": "2026-12-30",
-    "img": "https://cdn.grypopolsku.pl/okladki/shadows-of-the-afterland-73a9bb09.webp",
-    "opis": "Gra przygodowa typu point-and-click, osadzona w Madrycie w 1960 roku. Główną bohaterką jest Pilar, służąca, która po śmierci trafia do zaświatów z wspomnieniami Caroliny, policjantki z przyszłości.",
-    "steam": 2506100,
-    "upd": "2026-12-30"
   }
 ]

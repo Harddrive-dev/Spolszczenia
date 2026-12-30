@@ -1,6 +1,6 @@
 // (29.12.2026) Kalendarz premier (/aktualnosci/#premiery): wspólne kawałki HTML – używa ich automat (scripts/premiery-widok.mjs)
 // i ta sama funkcja wklejona do strony (START), żeby okienko dnia i filtry rysowały się dokładnie tak samo. Bez zapytań do bazy.
-// Gra: {id,n,d:"RRRR-MM-DD",p,gat (gatunek, może być pusty),pl:"dub|nap|brak|?",img,h (ile osób czeka w IGDB),a (adres strony gry albo ""),t (plakietki „Mamy…”),w ({u,m,p} – szeroki obrazek)}.
+// Gra: {id,n,d:"RRRR-MM-DD",p,gat (gatunek, może być pusty),y (zwiastun na YouTube albo ""),pl:"dub|nap|brak|?",img,h (ile osób czeka w IGDB),a (adres strony gry albo ""),t (plakietki „Mamy…”),w ({u,m,p} – szeroki obrazek)}.
 export function WZ(){
   var MD="stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split(" "),MS="sty lut mar kwi maj cze lip sie wrz paź lis gru".split(" ");
   var MN="Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień".split(" "),DT="niedziela poniedziałek wtorek środa czwartek piątek sobota".split(" "),DK="ndz pon wt śr czw pt sob".split(" ");
@@ -36,9 +36,15 @@ export function WZ(){
   function kratka(d,L,on,inny){var nr=dt(d).getUTCDate()+(inny?"<span> "+MS[dt(d).getUTCMonth()]+"</span>":""),k=inny?" in":"";
     if(!L.length)return '<div class="pxd ps'+k+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+'><b class="nr">'+nr+'</b></div>';
     var g=L[0];return '<button type="button" class="pxd'+k+(on?" on":"")+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+' aria-pressed="'+!!on+'" aria-label="'+e(kr(d)+": "+L.length+" "+lm(L.length,"premiera","premiery","premier")+", "+g.n)+'"><span class="ob">'+obr(g)+'<b class="nr">'+nr+'</b>'+(L.length>1?'<i class="wi">+'+(L.length-1)+'</i>':'')+'</span><span class="nz">'+e(g.n)+'</span><span class="pxdi">'+gt(g)+jez(g.pl)+'</span></button>'}
+  function yt(g){return g.y?'<button type="button" class="pxyt" data-yt="'+e(g.y)+'" aria-label="'+e("Zwiastun: "+g.n)+'"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M1 .8v10.4L10.4 6z"/></svg>Zwiastun</button>':""}
+  // okładka pod kalendarzem (kolejne miesiące): klik = ten dzień w kalendarzu
+  function mini(g){return '<button type="button" class="pxz" data-dz2="'+g.d+'"><span class="ob">'+okl(g)+'</span><span class="da">'+sk(g.d)+'</span><span class="nz">'+e(g.n)+'</span>'+gt(g)+jez(g.pl)+'</button>'}
+  // 6 najbardziej wyczekiwanych gier miesiąca, od najbliższej
+  function szesc(L){return L.filter(function(g){return g.img}).sort(function(a,b){return b.h-a.h}).slice(0,6).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:b.h-a.h})}
+  function opM(L){return L.length+" "+lm(L.length,"premiera","premiery","premier")+", "+L.filter(po).length+" po polsku"}
   function dzien(d,L,dzis){var t=dl(d);return '<div class="pxg"><h3>'+t.charAt(0).toUpperCase()+t.slice(1)+'</h3><p><span data-za="'+d+'" data-zf="t">'+zaT(za(d,dzis))+'</span>, '+L.length+' '+lm(L.length,"premiera","premiery","premier")+'</p></div>'+
-    L.map(function(g){return '<div class="pxr">'+link(g,'<span class="ob">'+okl(g)+'</span>',"okl")+'<div>'+link(g,e(g.n),"nz")+gt(g)+'<small>'+pt(g.p)+'</small>'+jez(g.pl)+(g.t||"")+'</div>'+serce(g)+'</div>'}).join("")}
-  return {e:e,dt:dt,za:za,lm:lm,kr:kr,sk:sk,dl:dl,dk:dk,mc:mc,zaT:zaT,zaH:zaH,jez:jez,gt:gt,pt:pt,img:img,okl:okl,serce:serce,link:link,po:po,kratka:kratka,dzien:dzien}}
+    L.map(function(g){return '<div class="pxr">'+link(g,'<span class="ob">'+okl(g)+'</span>',"okl")+'<div>'+link(g,e(g.n),"nz")+gt(g)+'<small>'+pt(g.p)+'</small>'+jez(g.pl)+(g.t||"")+yt(g)+'</div>'+serce(g)+'</div>'}).join("")}
+  return {e:e,dt:dt,za:za,lm:lm,kr:kr,sk:sk,dl:dl,dk:dk,mc:mc,zaT:zaT,zaH:zaH,jez:jez,gt:gt,pt:pt,img:img,okl:okl,serce:serce,link:link,po:po,kratka:kratka,dzien:dzien,mini:mini,szesc:szesc,opM:opM}}
 
 // ---- skrypt strony (wklejany za widokiem, działa przed pierwszym narysowaniem; news.js nie jest potrzebny) ----
 export function START(W){
@@ -56,27 +62,36 @@ export function START(W){
   window.__prw=widok;wpis();
   // --- Dzień po dniu ---
   var K=q(".pxc").map(function(x){var g=JSON.parse(x.querySelector("[data-ul]").getAttribute("data-j")),a=x.querySelector("a.nz"),t=x.querySelector(".pxt");
-    return {el:x,id:g.igdb,n:g.n,d:g.d,p:g.p,pl:g.pl,img:g.img,gat:x.getAttribute("data-gt")||"",h:+x.getAttribute("data-h"),w:x.getAttribute("data-w")||"",a:a?a.getAttribute("href").split("/")[2]:"",t:t?t.outerHTML:""}});
+    return {el:x,id:g.igdb,n:g.n,d:g.d,p:g.p,pl:g.pl,img:g.img,gat:x.getAttribute("data-gt")||"",y:x.getAttribute("data-y")||"",h:+x.getAttribute("data-h"),w:x.getAttribute("data-w")||"",a:a?a.getAttribute("href").split("/")[2]:"",t:t?t.outerHTML:""}});
+  var gk="";   // gatunek – jeden wybór dla „Dzień po dniu” i kalendarza
+  function gatOk(g){return !gk||g.gat===gk}
   var jz="",gl=1,ile=24,wiecej=c(".pxw"),pusto=c(".pxn");
   function jezOk(g,j){return !j||(j==="pl"?W.po(g):g.pl==="brak")}
-  function polka(){var n=0,pd="";K.forEach(function(g){var ok=g.d>=dzis&&jezOk(g,jz)&&(!gl||g.h>=12);if(ok)n++;
+  function polka(){var n=0,pd="";K.forEach(function(g){var ok=g.d>=dzis&&gatOk(g)&&jezOk(g,jz)&&(!gl||g.h>=12);if(ok)n++;
       var w=ok&&n<=ile;if(g.el.hidden===w)g.el.hidden=!w;if(w){g.el.classList.toggle("n",g.d!==pd);pd=g.d}});
     wiecej.hidden=n<=ile;pusto.hidden=n>0;
-    q("[data-pj]").forEach(function(b){var j=b.getAttribute("data-pj");b.setAttribute("aria-pressed",j===jz);b.querySelector("span").textContent=" "+K.filter(function(g){return g.d>=dzis&&jezOk(g,j)&&(!gl||g.h>=12)}).length});
-    q("[data-pg]").forEach(function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-pg")===gl)})}
+    q("[data-pj]").forEach(function(b){var j=b.getAttribute("data-pj");b.setAttribute("aria-pressed",j===jz);b.querySelector("span").textContent=" "+K.filter(function(g){return g.d>=dzis&&gatOk(g)&&jezOk(g,j)&&(!gl||g.h>=12)}).length});
+    q("[data-pg]").forEach(function(b){var v=+b.getAttribute("data-pg");b.setAttribute("aria-pressed",v===gl);b.querySelector("span").textContent=" "+K.filter(function(g){return g.d>=dzis&&gatOk(g)&&jezOk(g,jz)&&(!v||g.h>=12)}).length})}
   // --- Kalendarz ---
   var MI=q(".pxm"),mi=0,D=R.getAttribute("data-dzien"),kj="",P=c(".pxo");
   MI.forEach(function(m,i){if(!m.hidden)mi=i});
-  function gry(d){return K.filter(function(g){return g.d===d&&d>=dzis&&jezOk(g,kj)}).sort(function(a,b){return b.h-a.h})}
+  function gry(d){return K.filter(function(g){return g.d===d&&d>=dzis&&gatOk(g)&&jezOk(g,kj)}).sort(function(a,b){return b.h-a.h})}
   function zazn(){q(".pxd[data-k]").forEach(function(b){var o=b.getAttribute("data-k")===D;if(b.tagName==="BUTTON"&&b.classList.contains("on")!==o){b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)}})}
   function wybierz(d,przewin){D=d;zazn();P.innerHTML=W.dzien(d,gry(d),dzis);if(window.UL&&UL.maluj)UL.maluj();
     if(przewin&&matchMedia("(max-width:1100px)").matches){var y=P.getBoundingClientRect();if(y.top>innerHeight*.72)P.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
-  function pierwszy(m){var L=K.filter(function(g){return g.d.slice(0,7)===m&&g.d>=dzis&&jezOk(g,kj)});return (L.filter(function(g){return g.h>=12})[0]||L[0]||{}).d}
-  function opis(){var m=MI[mi].getAttribute("data-m"),L=K.filter(function(g){return g.d.slice(0,7)===m&&g.d>=dzis}),p=L.filter(W.po).length;
-    c(".pxmn").textContent=W.mc(m);c(".pxml").textContent=L.length+" "+W.lm(L.length,"premiera","premiery","premier")+", "+p+" po polsku";
+  function pierwszy(m){var L=K.filter(function(g){return g.d.slice(0,7)===m&&g.d>=dzis&&gatOk(g)&&jezOk(g,kj)});return (L.filter(function(g){return g.h>=12})[0]||L[0]||{}).d}
+  function opis(){var m=MI[mi].getAttribute("data-m"),L=K.filter(function(g){return g.d.slice(0,7)===m&&g.d>=dzis&&gatOk(g)});
+    c(".pxmn").textContent=W.mc(m);c(".pxml").textContent=W.opM(L);
     c('[data-pm="-1"]').disabled=mi===0;c('[data-pm="1"]').disabled=mi===MI.length-1;
-    var n=0;q(".pxs").forEach(function(s){var o=s.getAttribute("data-m")>m&&n<2;if(o)n++;s.hidden=!o});c(".pxss").hidden=!n}
-  function miesiac(i,d){if(i<0||i>=MI.length)return;mi=i;MI.forEach(function(m,j){m.hidden=j!==i});opis();d=d||pierwszy(MI[i].getAttribute("data-m"));if(d)wybierz(d)}
+    var n=0;q(".pxs").forEach(function(s){var o=s.getAttribute("data-m")>m&&n<2&&!s.hasAttribute("data-pu");if(o)n++;s.hidden=!o});c(".pxss").hidden=!n}
+  function miesiac(i,d){if(i<0||i>=MI.length)return;mi=i;MI.forEach(function(m,j){m.hidden=j!==i});opis();d=d||pierwszy(MI[i].getAttribute("data-m"));if(d)wybierz(d);else pustyM()}
+  // żadna gra w tym miesiącu nie pasuje do filtrów: mówimy to wprost i podpowiadamy najbliższy miesiąc, w którym jest
+  function pustyM(){var m=MI[mi].getAttribute("data-m"),L=K.filter(function(g){return g.d>=dzis&&gatOk(g)&&jezOk(g,kj)}),n=L.filter(function(g){return g.d.slice(0,7)>m})[0]||L[L.length-1];
+    D="";zazn();P.innerHTML='<div class="pxg"><h3>Brak takich premier</h3><p class="pxpu">'+W.mc(m)+": żadna gra nie pasuje do wybranych filtrów.</p></div>"+(n?'<button type="button" class="pxbt" data-dz2="'+n.d+'">Zobacz '+W.kr(n.d)+"</button>":"")}
+  function paski(){q(".pxs").forEach(function(s){var m=s.getAttribute("data-m"),L=K.filter(function(g){return g.d.slice(0,7)===m&&g.d>=dzis&&gatOk(g)}),Z=W.szesc(L.filter(function(g){return jezOk(g,kj)}));
+      if(Z.length)s.removeAttribute("data-pu");else s.setAttribute("data-pu","");s.querySelector("h3+span").textContent=W.opM(L);s.querySelector("div").innerHTML=Z.map(W.mini).join("")})}
+  function filtruj(){kratki();paski();opis();if(!gry(D).length)D=pierwszy(MI[mi].getAttribute("data-m"))||"";if(D)wybierz(D);else pustyM()}
+  R.addEventListener("change",function(ev){var s=ev.target;if(!s.hasAttribute("data-pgt"))return;gk=s.value;q("[data-pgt]").forEach(function(x){x.value=gk;x.classList.toggle("on",!!gk)});ile=24;polka();filtruj()});
   function kratki(){q(".pxd[data-k]").forEach(function(b){var d=b.getAttribute("data-k"),t=document.createElement("template");t.innerHTML=W.kratka(d,gry(d),d===D,b.hasAttribute("data-in"));b.replaceWith(t.content)})}
   if(stara){kratki();if(D<dzis){var d0=pierwszy(MI[mi].getAttribute("data-m"));if(d0)wybierz(d0)}opis();polka()}
   R.addEventListener("click",function(ev){var b=ev.target.closest("button,[data-dz2]");if(!b||!R.contains(b))return;var v;
@@ -85,6 +100,6 @@ export function START(W){
     if(b.hasAttribute("data-pg")){gl=+b.getAttribute("data-pg");ile=24;return polka()}
     if(b===wiecej||wiecej.contains(b)){ile+=48;return polka()}
     if(b.hasAttribute("data-pm"))return miesiac(mi+ +b.getAttribute("data-pm"));
-    if(b.hasAttribute("data-pk")){kj=b.getAttribute("data-pk");q("[data-pk]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});kratki();if(!gry(D).length){var d1=pierwszy(MI[mi].getAttribute("data-m"));if(d1)D=d1}return wybierz(D)}
+    if(b.hasAttribute("data-pk")){kj=b.getAttribute("data-pk");q("[data-pk]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});return filtruj()}
     if(v=b.getAttribute("data-dz2")){var j=-1;MI.forEach(function(m,k){if(m.getAttribute("data-m")===v.slice(0,7))j=k});if(j>=0){miesiac(j,v);c(".pxkh").scrollIntoView({block:"start"})}return}
     if(b.classList.contains("pxd"))wybierz(b.getAttribute("data-k"),true)})}

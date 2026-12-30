@@ -405,7 +405,7 @@ function initList(){
       if(przewin){var t=g.closest(".akv")||g;t.scrollIntoView({block:"start",behavior:"smooth"})}}
     pg.addEventListener("click",function(e){var b=e.target.closest("[data-zp]");if(b)idz(+b.getAttribute("data-zp"),true)});idz(1)})();
   // zwiastun: okienko z odtwarzaczem YouTube (youtube-nocookie), Esc / klik obok = zamknij
-  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-yt].zwk");if(!b)return;e.preventDefault();
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-yt].zwk,[data-yt].pxyt");if(!b)return;e.preventDefault();
     var o=document.createElement("div");o.className="zwov";o.innerHTML='<div class="zwbox"><button type="button" class="zwx" aria-label="Zamknij">✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.getAttribute("data-yt"))+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Zwiastun"></iframe></div>';
     function zam(){o.remove();document.removeEventListener("keydown",esc)}function esc(k){if(k.key==="Escape")zam()}
     o.onclick=function(k){if(k.target===o||k.target.closest(".zwx"))zam()};document.addEventListener("keydown",esc);document.body.appendChild(o)});

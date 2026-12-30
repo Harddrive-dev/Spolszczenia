@@ -25,7 +25,7 @@ for (const s of fs.readdirSync("gra")) {
 // ---- (30.12) Prawdziwe adresy widoków: /oceny/ zamiast /#/oceny ----
 // Kod strony (gpTR w index.html) umie oba sposoby. Tu włączamy nowe adresy: na podglądach (gałąź podglad/…) zawsze, na żywo dopiero, gdy NA_ZYWO = true.
 // Powrót do starych: NA_ZYWO = false (nowe adresy zapisane przez ludzi dalej działają, 404.html kieruje je na /#/…).
-const NA_ZYWO = false;
+const NA_ZYWO = true;
 const TRASY = NA_ZYWO || process.argv.includes("--trasy") || /^podglad\//.test(process.env.GITHUB_REF_NAME || "");
 const DOM = "https://grypopolsku.pl";
 // Publiczne = do Google (tytuł taki sam jak w enterView w index.html). Reszta: konta, profile graczy, panele – działa z linku, ale nie dla wyszukiwarek.

@@ -1151,3 +1151,8 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 .twgal.twzt{display:block;width:fit-content;max-width:100%;margin:10px 0 14px}.twgal.n1.twzt .twgi{background:none}.twgal.n1.twzt .twgi img{width:auto;max-width:100%;height:auto;max-height:560px;background:none}.twzt+.twzt{margin-top:-4px}
 .twth:has(.twwt){width:116px;height:104px}.twth:has(.twwt) img{height:76px}.twth button.twwt{top:auto;left:0;right:0;bottom:0;width:100%;height:28px;border-radius:0;background:var(--bg);color:var(--text);border-top:1px solid var(--line);font-family:inherit;font-size:12px;font-weight:600;line-height:1;white-space:nowrap}.twth button.twwt:hover,.twth button.twwt.on{background:var(--accent);color:var(--onacc,#1f1513)}
 .twzh{flex:1 1 100%;color:var(--muted);font-size:13px;line-height:1.45}
+/* (30.12) kolejność zdjęć w polu pisania: strzałki ‹ › na miniaturze i przeciąganie myszką */
+.twth button.twpr{top:auto;bottom:4px;width:26px;height:26px}.twth button.twpr.l{left:4px;right:auto}.twth:has(.twwt) button.twpr{bottom:31px}
+.twth:has(.twpr) button:not(.twwt){box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}.twth:has(.twpr){cursor:grab;user-select:none;-webkit-user-select:none}.twth.twprt{opacity:.35;outline:2px dashed var(--accent);outline-offset:-2px}
+.twth.twprd{position:fixed;z-index:9999;margin:0;pointer-events:none;box-shadow:0 10px 28px rgba(0,0,0,.45);border-color:var(--accent)}.twprz,.twprz *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+@media (pointer:coarse){.twth button.twpr{width:32px;height:32px}.twth:has(.twwt){height:122px}.twth:has(.twwt) img{height:88px}.twth button.twwt{height:34px}.twth:has(.twwt) button.twpr{bottom:37px}}

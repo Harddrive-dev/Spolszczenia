@@ -637,7 +637,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
       '<p class="twerr" id="twe" hidden></p>'+
     '</div></div>'+
     '<div class="twtool">'+
-      '<label class="twic twfile'+(S.imgs.length>=4?' off':'')+'" title="Zdjęcia (do 4)">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=4?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+camBtn()+
+      '<label class="twic twfile'+(S.imgs.length>=MAXW?' off':'')+'" title="Zdjęcia (do '+MAXW+')">'+CI.img+(S.imgs.length?'<b>'+S.imgs.length+'</b>':'')+'<input type="file" id="twfile" accept="image/jpeg,image/png,image/webp" multiple'+(S.imgs.length>=MAXW?' disabled':'')+' aria-label="Dodaj zdjęcia"></label>'+camBtn()+
       '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+kodBtn()+
       '<button type="button" class="twic'+(yt?' on':'')+'" data-act="yt" title="Film YouTube" aria-label="Dodaj film YouTube">'+CI.yt+'</button>'+
       '<button type="button" class="twic'+(S.graSel?' on':'')+'" data-act="cgra" title="Gra" aria-label="Wybierz grę">'+CI.gra+'</button>'+
@@ -653,7 +653,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
   var box=$("twbox"),t=$("twt"),b=$("twb"),g=$("twg"),y=$("twy");
   function save(){var o={t:t.value,b:b.value,y:y?y.value:"",rz:S.rz,g:S.graSel||""};if(!o.t&&!o.b&&!o.y)store(dKey(),null);else store(dKey(),o);$("twn").textContent=b.value.length>9000?b.value.length+" / 10000":"";$("twpub").disabled=t.value.trim().length<3}
   function grow(){b.style.height="auto";b.style.height=Math.min(b.scrollHeight+2,420)+"px"}
-  t.oninput=function(){save();simSoon()};b.oninput=function(){save();grow()};if(y)y.oninput=save;var fi=$("twfile");if(fi)fi.onchange=function(){compOpen();imgsAdd(fi.files);fi.value=""};
+  t.oninput=function(){save();simSoon()};b.oninput=function(){save();grow();zdjStan(box)};if(y)y.oninput=save;var fi=$("twfile");if(fi)fi.onchange=function(){compOpen();imgsAdd(fi.files);fi.value=""};
   t.onfocus=compOpen;b.onfocus=compOpen;
   box.addEventListener("mousedown",function(e){if(!e.target.closest("input,textarea,button,label,a,.twglist")){e.preventDefault();(box.classList.contains("on")&&!t.value?t:(box.classList.contains("on")?b:t)).focus()}});
   t.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();b.focus()}};
@@ -661,7 +661,7 @@ function renderComp(){var c=$("twcomp");if(!c)return;var u=me(),cp=u?null:cpPam(
     if(!t.value.trim()&&!b.value.trim()&&!(y&&y.value.trim())&&!S.imgs.length&&!S.graSel)compClose()},160)});
   if(g){g.oninput=gpick;g.onfocus=gpick;g.onkeydown=gkey;g.onblur=function(){setTimeout(function(){var l=$("twgl");if(l)l.hidden=true},180)}}
   if(S.graSel&&!gs)gryLoad().then(function(){var x=$("twgn");if(x&&S.graSel)x.textContent=graNazwa(S.graSel)});   // (22.12) szkic z grą po F5 – nazwa po wczytaniu katalogu
-  save();if(b.value)grow();if(t.value)simSoon()}
+  save();zdjStan(box);if(b.value)grow();if(t.value)simSoon()}
 function compOpen(){var box=$("twbox");if(!box||box.classList.contains("on"))return;S.comp=true;box.classList.add("on");box.classList.remove("zw");var tt=$("twt");if(tt)tt.placeholder="Tytuł – krótko, o co chodzi?";var x=box.querySelector(".twexp");if(x)x.setAttribute("aria-hidden","false")}
 function compClose(){var box=$("twbox");if(!box)return;S.comp=false;box.classList.remove("on");box.classList.add("zw");var tt=$("twt");if(tt)tt.placeholder="Co słychać w spolszczeniach?";var x=box.querySelector(".twexp");if(x)x.setAttribute("aria-hidden","true");var e=$("twe");if(e)e.hidden=true}
 function openComp(){if(pjD()){navTo("");setTimeout(openComp,60);return}if(S.view!=="feed"||S.tryb){if(S.tryb){S.tryb="";history.pushState({tw:1},"",feedUrl());route(true)}else go(feedUrl(),true);setTimeout(openComp,60);return}if(!me()){login();return}
@@ -689,9 +689,9 @@ function sim(){var t=$("twt"),box=$("twsim");if(!t||!box||!sb)return;var w=slug(
     box.innerHTML='<div class="twsim"><b>Czy chodzi Ci o któryś z tych wpisów?</b>'+r.data.map(function(x){return '<a href="'+wUrl(x)+'" target="_blank">'+esc(x.tytul)+' <span class="d">· '+odpN(x.odpowiedzi)+(x.rozwiazanie_id?' · ✓ rozwiązane':'')+'</span></a>'}).join("")+'</div>'},function(){})}
 function camBtn(){return (matchMedia("(pointer:coarse)").matches?'<button type="button" class="twic twcam" data-cam="1" title="Aparat" aria-label="Zrób zdjęcie aparatem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>':'')}
 // ---------- zdjęcia: przeglądarka zmniejsza (najwyżej 1600 px) i zapisuje jako WebP, funkcja „tawerna-zdjecie” wgrywa na R2 ----------
-var MAXZ=4;
-function imgsHtml(){return S.imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button>'+(x.err?'<i>!</i>':'')+'</span>'}).join("")}
-function imgsPaint(){var b=$("twimgs");if(b)b.innerHTML=imgsHtml();var l=document.querySelector(".twfile");if(l){var n=l.querySelector("b");if(S.imgs.length){if(!n){n=document.createElement("b");l.insertBefore(n,l.querySelector("input"))}n.textContent=S.imgs.length}else if(n)n.remove();l.classList.toggle("off",S.imgs.length>=MAXZ);var f=$("twfile");if(f)f.disabled=S.imgs.length>=MAXZ}}
+var MAXZ=4,MAXW=8;   // (30.12) odpowiedź i projekt: do 4 zdjęć, wpis: do 8 (pilnuje też baza – tawerna_sprawdz_zdjecia)
+function imgsHtml(){return S.imgs.map(function(x,i){return '<span class="twth"><img src="'+x.src+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-act="imgx" data-id="'+i+'" aria-label="Usuń zdjęcie">✕</button>'+zdjBtn(i)+(x.err?'<i>!</i>':'')+'</span>'}).join("")+zdjInfo(S.imgs)}
+function imgsPaint(){var b=$("twimgs");if(b){b.innerHTML=imgsHtml();zdjStan($("twbox"))}var l=document.querySelector(".twfile");if(l){var n=l.querySelector("b");if(S.imgs.length){if(!n){n=document.createElement("b");l.insertBefore(n,l.querySelector("input"))}n.textContent=S.imgs.length}else if(n)n.remove();l.classList.toggle("off",S.imgs.length>=MAXW);var f=$("twfile");if(f)f.disabled=S.imgs.length>=MAXW}}
 // (5.12) Odczyt zdjęcia odporny na telefony: 1) zwykle, 2) od razu zmniejszone (bardzo duże zdjęcia z aparatu 50–200 Mpx, na które telefonowi brakuje pamięci), 3) przez <img>
 function imgDek(f){var C=window.createImageBitmap?function(o){return o?createImageBitmap(f,o):createImageBitmap(f)}:function(){return Promise.reject()};
   return C().catch(function(){return C({resizeWidth:2400,resizeQuality:"high"})}).catch(function(){return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();
@@ -706,8 +706,8 @@ function imgPrep(f){return new Promise(function(ok,no){if(!/^image\/(jpeg|png|we
     var typ="image/webp",u=cv.toDataURL(typ,.82);
     if(u.indexOf("data:image/webp")!==0){var j=document.createElement("canvas");j.width=W;j.height=H;var y=j.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,W,H);y.drawImage(cv,0,0);typ="image/jpeg";u=j.toDataURL(typ,.85)}   // starsze Safari bez WebP
     var dane=u.split(",")[1];ok({typ:typ,dane:dane,src:u,kb:Math.max(1,Math.round(dane.length*3/4/1024)),w:W,h:H})},function(){no(imgDekBlad(f))})})}
-function imgsAdd(files){var a=[].slice.call(files||[]),e=$("twe"),miejsce=MAXZ-S.imgs.length;if(!a.length)return;
-  if(a.length>miejsce){if(e){e.textContent="Najwyżej "+MAXZ+" zdjęcia w jednym wpisie.";e.hidden=false}a=a.slice(0,miejsce)}
+function imgsAdd(files){var a=[].slice.call(files||[]),e=$("twe"),miejsce=MAXW-S.imgs.length;if(!a.length)return;
+  if(a.length>miejsce){if(e){e.textContent="Najwyżej "+MAXW+" zdjęć w jednym wpisie.";e.hidden=false}a=a.slice(0,miejsce)}
   var b=$("twimgs");if(b)b.insertAdjacentHTML("beforeend",'<span class="twcnt" id="twprep">Przygotowuję zdjęcia…</span>');
   a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(x){S.imgs.push(x)},function(err){if(e){e.textContent=err.message;e.hidden=false}})})},Promise.resolve()).then(imgsPaint)}
 function imgUpload(x){return sb.functions.invoke("tawerna-zdjecie",{body:{action:"wgraj",typ:x.typ,dane:x.dane}}).then(function(r){if(r.error){return(r.error.context&&r.error.context.json?r.error.context.json().catch(function(){return{}}):Promise.resolve({})).then(function(j){throw new Error(j&&j.error||r.error.message||"Błąd")})}
@@ -726,17 +726,45 @@ function publish(){var u=me();if(!u){login();return}var t=$("twt"),b=$("twb"),y=
     if(r.error)throw r.error;pmNowy(r.data);store(dKey(),null);S.comp=false;S.graSel="";S.graV=null;S.ytOn=false;S.imgs=[];GRYTOP=null;odswiez();toast("Wpis opublikowany!");go(wUrl(r.data),true)
   }).catch(function(x){btn.disabled=false;btn.textContent="Opublikuj";err("Nie udało się opublikować: "+plErr(x))})}
 // galeria we wpisie: 1 zdjęcie – duże, 2–4 – siatka; kliknięcie – powiększenie (strzałki, Esc)
-function galHtml(z){z=(z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)}).slice(0,4);if(!z.length)return "";
+// (30.12) s = treść: zdjęć wstawionych w tekst („[zdjęcie 2]”) nie powtarzamy pod spodem, a gdy zostało więcej niż 4 – kolejna siatka; bez s (karta na liście) pierwsze 4
+function galHtml(z,s){z=zdjOk(z);if(s!==undefined){var ws=zdjW(s,z);z=z.filter(function(u,i){return !ws[i]});if(z.length>4)return galHtml(z.slice(0,4))+galHtml(z.slice(4),"")}z=z.slice(0,4);if(!z.length)return "";
   return '<div class="twgal n'+z.length+'">'+z.map(function(u,i){return '<button type="button" class="twgi" data-gal="'+i+'" aria-label="Powiększ zdjęcie '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"'+(z.length===1&&GI&&GI[u]?' style="aspect-ratio:'+GI[u]+'"':'')+'></button>'}).join("")+'</div>'}
 // (18.12, strażnik na VPS: Tawerna CLS 0,14 po przewinięciu i F5) pojedyncze zdjęcie we wpisie nie miało wysokości, dopóki się nie wczytało –
 // wpisy pod nim zjeżdżały o ~350 px. Proporcje zdjęcia zapamiętujemy („tw.gi”, 300 ostatnich) i przy następnym rysowaniu miejsce jest od razu.
 var GI={};try{GI=JSON.parse(localStorage.getItem("tw.gi")||"{}")||{}}catch(e){}
 document.addEventListener("load",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!i.naturalWidth||!i.naturalHeight||!i.closest||!i.closest(".twgal.n1"))return;
+  if(i.closest(".twzt")){var gk=Math.min(1,560/i.naturalHeight),gw=Math.round(i.naturalWidth*gk),gh=Math.round(i.naturalHeight*gk),gs=gw+"x"+gh,gn="#"+i.getAttribute("src");if(GI[gn]===gs)return;i.style.width=gw+"px";i.style.aspectRatio=gw+"/"+gh;delete GI[gn];GI[gn]=gs;giZapisz();return}
   var u=i.getAttribute("src"),r=+(i.naturalWidth/i.naturalHeight).toFixed(3);if(!u||!r||GI[u]===r)return;i.style.aspectRatio=String(r);delete GI[u];GI[u]=r;
-  try{var k=Object.keys(GI);k.slice(0,Math.max(0,k.length-300)).forEach(function(x){delete GI[x]});localStorage.setItem("tw.gi",JSON.stringify(GI))}catch(x){}},true);
+  giZapisz()},true);
+function giZapisz(){try{var k=Object.keys(GI);k.slice(0,Math.max(0,k.length-300)).forEach(function(x){delete GI[x]});localStorage.setItem("tw.gi",JSON.stringify(GI))}catch(x){}}
 // (4.12) zdjęcie w rozmowie doczytuje się po narysowaniu czatu i wydłuża listę – wtedy czat zostawał „w połowie”; po wczytaniu zdjęcia dosuwamy na koniec (chyba że ktoś sam przewinął wyżej)
 document.addEventListener("load",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!i.closest)return;var m=i.closest("#twczmsg");if(!m)return;if(m.scrollHeight-m.scrollTop-m.clientHeight<=i.offsetHeight+120)m.scrollTop=m.scrollHeight},true);
-function galOpen(btn){var g=btn.closest(".twgal");lbOpen([].slice.call(g.querySelectorAll("img")).map(function(i){return i.src}),+btn.getAttribute("data-gal"))}
+// powiększenie: wszystkie zdjęcia tego wpisu / odpowiedzi po kolei (także te w środku tekstu)
+function galOpen(btn){var K=".twp,.twa",g=btn.closest(K)||btn.closest(".twgal"),a=[].slice.call(g.querySelectorAll(".twgi")).filter(function(x){return (x.closest(K)||g)===g});
+  lbOpen(a.map(function(x){return x.querySelector("img").src}),Math.max(0,a.indexOf(btn)))}
+// ---------- (30.12, właściciel) zdjęcia w środku tekstu ----------
+// Linia „[zdjęcie 2]” w treści = w tym miejscu 2. zdjęcie wpisu. To samo w scripts/tawerna.mjs (strona dla Google) i aktualnosci/news.js (rozmowy na stronie gry).
+var ZDRE=/^\s*\[zdj[eę]cie\s+(\d{1,2})\]\s*$/i;
+function zdjOk(z){return (z||[]).filter(function(u){return /^https:\/\/cdn\.grypopolsku\.pl\//.test(u)})}
+function zdjW(s,z){var w={},kod=false;String(s||"").split("\n").forEach(function(l){if(/^\s*```\s*$/.test(l)){kod=!kod;return}var m=!kod&&ZDRE.exec(l);if(m&&z[m[1]-1])w[m[1]-1]=1});return w}
+// rozmiar znany z poprzedniej wizyty („tw.gi”, klucz „#adres”) – miejsce na zdjęcie jest od razu
+function zdjHtml(z,n){var u=z&&z[n-1],r=u&&GI&&/^(\d+)x(\d+)$/.exec(GI["#"+u]||"");
+  return u?'<div class="twgal n1 twzt"><button type="button" class="twgi" data-gal="0" aria-label="Powiększ zdjęcie '+n+'"><img src="'+esc(u)+'" alt="Zdjęcie '+n+'" loading="lazy"'+(r?' style="width:'+r[1]+'px;aspect-ratio:'+r[1]+'/'+r[2]+'"':'')+'></button></div>':""}
+// pole pisania: na miniaturze przycisk „W tekst” – wstawia zdjęcie pod linijką, w której stoi kursor (drugi klik przenosi je w nowe miejsce)
+function zdjBtn(i){return '<button type="button" class="twwt" data-zw="'+i+'" title="Wstaw to zdjęcie w tekst, pod linijkę z kursorem">'+(i+1)+' · W tekst</button>'}
+function zdjInfo(a){return a.length?'<span class="twzh">Zdjęcie ma być przy wybranym kroku? Kliknij w tekst na końcu tego kroku, a potem „W tekst” na zdjęciu. Pozostałe pokażą się pod wpisem.</span>':""}
+function zdjPole(el){var b=el&&(el.id==="twbox"?el:el.closest("[data-tx],#twbox"));return b?(b.id==="twbox"?$("twb"):b.querySelector("textarea")):null}
+function zdjStan(box){var ta=zdjPole(box);if(!ta)return;var w=zdjW(ta.value,[1,1,1,1,1,1,1,1]);box.querySelectorAll("[data-zw]").forEach(function(b){var i=+b.getAttribute("data-zw"),t=(i+1)+(w[i]?" · ✓ w tekście":" · W tekst");if(b.textContent!==t)b.textContent=t;b.classList.toggle("on",!!w[i])})}
+function zdjNr(l){var m=ZDRE.exec(l);return m?+m[1]:0}
+function zdjWstaw(btn){var ta=zdjPole(btn);if(!ta)return;var n=+btn.getAttribute("data-zw")+1,v=ta.value,L=v.split("\n"),i=v.slice(0,ta.selectionEnd).split("\n").length-1,tag="[zdjęcie "+n+"]",k=0,j;
+  if(zdjNr(L[i])===n){ta.focus({preventScroll:true});return}
+  for(j=0;j<=i;j++)if(/^\s*```\s*$/.test(L[j]))k++;
+  if(k%2)for(j=i+1;j<L.length;j++)if(/^\s*```\s*$/.test(L[j])){i=j;break}   // kursor w oknie do kopiowania – zdjęcie pod oknem, nie w poleceniu
+  if(!v.trim()){L=[tag];i=-1}else L.splice(i+1,0,tag);
+  var przed=L.slice(0,i+1).filter(function(l){return zdjNr(l)!==n}),po=L.slice(i+2).filter(function(l){return zdjNr(l)!==n}),c=przed.concat(tag).join("\n").length;
+  ta.value=przed.concat(tag,po).join("\n");ta.focus({preventScroll:true});ta.setSelectionRange(c,c);ta.dispatchEvent(new Event("input",{bubbles:true}))}
+// usunięte zdjęcie znika też z tekstu, a numery kolejnych zmniejszają się o 1
+function zdjUsun(ta,i){if(!ta)return;var v=ta.value,n=v.split("\n").filter(function(l){return zdjNr(l)!==i+1}).map(function(l){var m=zdjNr(l);return m>i+1?"[zdjęcie "+(m-1)+"]":l}).join("\n");if(n!==v){ta.value=n;ta.dispatchEvent(new Event("input",{bubbles:true}))}}
 function lbOpen(a,i){var o=document.createElement("div");o.className="twlb";o.setAttribute("role","dialog");o.setAttribute("aria-label","Zdjęcie");
   function show(){o.innerHTML='<img src="'+esc(a[i])+'" alt="">'+(a.length>1?'<button type="button" class="p" aria-label="Poprzednie">‹</button><button type="button" class="n" aria-label="Następne">›</button><span>'+(i+1)+' / '+a.length+'</span>':'')+'<button type="button" class="x" aria-label="Zamknij">✕</button>'}
   function end(){o.remove();document.removeEventListener("keydown",kd)}function kd(e){if(e.key==="Escape")end();else if(e.key==="ArrowLeft"&&a.length>1){i=(i+a.length-1)%a.length;show()}else if(e.key==="ArrowRight"&&a.length>1){i=(i+1)%a.length;show()}}
@@ -749,7 +777,7 @@ function odswiez(){try{if(sb&&sb.functions)sb.functions.invoke("odswiez",{body:{
 // (23.12, właściciel) przyciski formatowania (fmtBar) TYLKO w projektach – w temacie projektu i w formularzu projektu; zwykłe wpisy i odpowiedzi bez nich.
 // Wyświetlanie zostaje wspólne, żeby starsze wpisy z listami wyglądały tak jak dotąd.
 // **pogrubienie**, *kursywa*, „## nagłówek”, listy „- ” i „1. ”, zwijany fragment „[zwijane: Tytuł] … [/zwijane]”. Tekst bez tych znaczków – jak dawniej (tx).
-var FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
+var FMRE=/(^|\n)[ \t]*(#{2,3}[ \t]|[-*•][ \t]|\d{1,2}[.)][ \t]|\[\/?zwijane|\[zdj[eę]cie[ \t]+\d|```)|\*\*[^*\n]+\*\*|(^|[\s(])\*[^*\s][^*\n]*\*/i;
 function fmtIn(h){return h.split(/(<[^>]+>)/).map(function(p,i){if(i%2)return p;return p.replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*\n]*?)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>")}).join("")}
 // (24.12) okno do kopiowania: tekst między liniami „```” – dokładnie tak, jak wpisany (bez skracania linków), z przyciskiem „Kopiuj”.
 // Przycisk tylko pod wpisami ekipy strony i twórców (rolę wpisuje baza) – gracz nie podsunie innym polecenia do Konsoli jednym kliknięciem.
@@ -762,13 +790,14 @@ function kodKop(b){var c=b.parentNode.querySelector("code"),t=c.textContent;
   function ok(){b.textContent="Skopiowano ✓";b.classList.add("ok");clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Kopiuj";b.classList.remove("ok")},1800)}
   function nie(){var s=getSelection(),z=document.createRange();z.selectNodeContents(c);s.removeAllRanges();s.addRange(z);toast("Zaznaczyłem tekst. Skopiuj go przez Ctrl+C.")}
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,nie);else nie()}
-function fmt(s,kop){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
+function fmt(s,kop,z){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
   var out="",par=[],lst=null,zw=0,kod=null;
   function fp(){if(par.length){out+='<p>'+par.map(function(x){return fmtIn(tx(x))}).join("<br>")+'</p>';par=[]}}
   function fl(){if(lst){out+='</'+lst+'>';lst=null}}
   s.replace(/\r/g,"").split("\n").forEach(function(l){var m;
     if(/^\s*```\s*$/.test(l)){if(kod){out+=kodHtml(kod,kop);kod=null}else{fp();fl();kod=[]}return}
     if(kod){kod.push(l);return}
+    if((m=ZDRE.exec(l))){fp();fl();out+=zdjHtml(z,+m[1]);return}
     if((m=l.match(/^\s*\[zwijane:?\s*([^\]]*)\]\s*$/i))){fp();fl();out+='<details class="twzw"><summary>'+fmtIn(tx(m[1].trim()||"Więcej"))+'</summary>';zw++;return}
     if(/^\s*\[\/zwijane\]\s*$/i.test(l)){fp();fl();if(zw){zw--;out+='</details>'}return}
     if((m=l.match(/^\s*#{2,3}\s+(.+)$/))){fp();fl();out+='<h3>'+fmtIn(tx(m[1]))+'</h3>';return}
@@ -779,7 +808,7 @@ function fmt(s,kop){s=String(s==null?"":s);if(!FMRE.test(s))return tx(s);
   if(kod)out+=kodHtml(kod,kop);
   fp();fl();while(zw-->0)out+='</details>';
   return '<div class="twf">'+out+'</div>'}
-function fmtPlain(s){return String(s==null?"":s).replace(/^[ \t]*```[ \t]*$/gm,"").replace(/^[ \t]*\[\/?zwijane[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/\n{3,}/g,"\n\n").trim()}   // podgląd na liście
+function fmtPlain(s){return String(s==null?"":s).replace(/^[ \t]*```[ \t]*$/gm,"").replace(/^[ \t]*\[(\/?zwijane|zdj[eę]cie[ \t]+\d)[^\]\n]*\][ \t]*$/gim,"").replace(/^[ \t]*#{2,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/\n{3,}/g,"\n\n").trim()}   // podgląd na liście
 var FMB=[["b","<b>B</b>","Pogrubienie: **tekst**"],["i","<i>I</i>","Kursywa: *tekst*"],["h","H","Nagłówek: ## Tytuł"],["ul","•","Lista: - punkt"],["ol","1.","Lista numerowana: 1. punkt"],["zw","⊟","Zwijany fragment"]];
 function fmtBar(){return '<span class="twfmt" role="toolbar" aria-label="Formatowanie tekstu">'+FMB.map(function(b){return '<button type="button" class="twfb" data-fmt="'+b[0]+'" title="'+esc(b[2])+'" aria-label="'+esc(b[2])+'">'+b[1]+'</button>'}).join("")+'</span>'}
 function fmtDo(btn){var box=btn.closest("[data-tx],.twrfx,#twbox,.pjfm"),ta=box&&(box.id==="twbox"?$("twb"):box.querySelector("textarea"));if(!ta)return;
@@ -1036,7 +1065,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   function one(o,rep){var sol=o.id===w.rozwiazanie_id;
     return '<div class="twa'+(rep?" rep":"")+(o.typ==="wydanie"||o.typ==="nowosc"?" pjrel":o.typ==="blad"&&o.stan!=="otwarty"?" pjfx":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
       '<div class="twau">'+autor(o)+pjLab(o)+(o.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne</span>':'')+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-      '<div class="twtx" data-tx="o'+o.id+'">'+fmt(o.tresc,kodOk(o))+'</div>'+galHtml(o.zdjecia)+   // (2.12) zdjęcia w odpowiedzi
+      '<div class="twtx" data-tx="o'+o.id+'">'+fmt(o.tresc,kodOk(o),zdjOk(o.zdjecia))+'</div>'+galHtml(o.zdjecia,o.tresc)+   // (2.12) zdjęcia w odpowiedzi
       '<div class="twact">'+pill("o",o,S.mojeG["o"+o.id])+serBtn("o",o,S.mojeS["o"+o.id])+'<button type="button" class="twab" data-act="odpodp" data-id="'+o.id+'">'+IC.odp+'Odpowiedz</button>'+
       (canSol?'<button type="button" class="twab'+(sol?" ok":"")+'" data-act="rozw" data-id="'+o.id+'">'+IC.ok+(sol?"Cofnij rozwiązanie":"To rozwiązanie")+'</button>':'')+
       dd((pjMod&&o.typ!=="wydanie"&&o.typ!=="nowosc"?(o.typ!=="blad"?'<button type="button" data-act="pjbl" data-s="otwarty" data-id="'+o.id+'">🐞 Oznacz jako błąd</button>':
@@ -1049,7 +1078,7 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   t.innerHTML=(pj&&w.pj?pjCardT(w):pj&&w.gra?pjCard(w):w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+(w.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne zgłoszenie</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
-    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+fmt(lkTekst(w),kodOk(w))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
+    (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+fmt(lkTekst(w),kodOk(w),zdjOk(w.zdjecia))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia,w.tresc)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
     '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+serBtn("w",w,S.mojeS["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
     (canEdit(w)?'<button type="button" class="twab" '+(w.pj?'data-act="pjokno" data-t="edycja"':'data-act="edw"')+'>'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
@@ -1173,28 +1202,28 @@ function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=
 
 // ---------- edycja / usuwanie / rozwiązanie / przypięcie / zgłoszenie ----------
 function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id});if(!x)return;var el=document.querySelector('[data-tx="'+(kind==="w"?"w":"o"+id)+'"]');if(!el)return;
-  var h=kind==="w"?document.querySelector('[data-tx="t"]'):null,moje=x.user_id===(me()||{}).id;
+  var h=kind==="w"?document.querySelector('[data-tx="t"]'):null,moje=x.user_id===(me()||{}).id,ILE=kind==="w"?MAXW:MAXZ;
   // (5.12) przy edycji wpisu (z tytułem) można też zmienić rodzaj – np. Dyskusja → Zapowiedzi
   var rzr=h&&!(x.rodzaj==="projekt"&&!isMod())?'<div class="twrow twedrz" role="radiogroup" aria-label="Rodzaj wpisu" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">'+rzKeys(true).map(function(k){return '<button type="button" class="twrb r-'+k+(x.rodzaj===k?" on":"")+'" role="radio" aria-checked="'+(x.rodzaj===k)+'" data-edrz="'+k+'" title="'+esc(RZD[k])+'">'+RZ[k]+'</button>'}).join("")+'</div>':'';
   el.innerHTML=rzr+(h?'<input class="twin t" maxlength="150" value="'+esc(x.tytul)+'" aria-label="Tytuł" style="margin-bottom:8px">':'')+(S.wpis&&S.wpis.rodzaj==="projekt"?'<div class="twfmtw">'+fmtBar()+'</div>':'')+'<textarea class="twin" maxlength="10000" aria-label="Treść">'+esc(x.tresc)+'</textarea><div class="twimgin twedim"></div><p class="twerr" hidden></p>'+
     // (23.12) te same ikonki co w polu odpowiedzi: zdjęcia i aparat (tylko autor – baza przyjmuje zdjęcia wyłącznie z jego folderu) + emoji
-    '<div class="twrow twedb"><span class="twedik">'+(moje?'<label class="twic twfile" title="Zdjęcia (do 4)">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn():'')+
+    '<div class="twrow twedb"><span class="twedik">'+(moje?'<label class="twic twfile" title="Zdjęcia (do '+ILE+')">'+CI.img+'<input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Dodaj zdjęcia"></label>'+camBtn():'')+
     '<button type="button" class="twic twemo" data-act="emoji" title="Emoji" aria-label="Wstaw emoji" aria-haspopup="true">'+CI.emo+'</button>'+kodBtn()+'</span><button type="button" class="twsmall" data-act="edx">Anuluj</button><button type="button" class="twpub" data-act="edsave" data-k="'+kind+'" data-id="'+id+'">Zapisz</button></div>';
   el.style.whiteSpace="normal";if(h)h.style.display="none";
   // zdjęcia przy edycji: obecne jako miniatury z ✕, nowe zmniejszane od razu i wgrywane przy „Zapisz”
   var ga=el.nextElementSibling;if(ga&&ga.classList.contains("twgal"))ga.style.display="none";
   el._imgs=(x.zdjecia||[]).map(function(u){return {src:u,url:u}});var im=el.querySelector(".twedim"),fi=el.querySelector(".twedik .twfile input"),er=el.querySelector(".twerr");
-  el._paint=function(){im.innerHTML=el._imgs.map(function(z,i){return '<span class="twth"><img src="'+esc(z.src)+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-edim="'+i+'" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button></span>'}).join("");if(fi){fi.disabled=el._imgs.length>=MAXZ;fi.parentNode.classList.toggle("off",fi.disabled)}};
-  el._add=moje?function(a){var m=MAXZ-el._imgs.length;if(!a.length||im.querySelector(".twcnt"))return;er.hidden=a.length<=m;if(a.length>m)er.textContent="Najwyżej "+MAXZ+" zdjęcia.";a=a.slice(0,m);if(!a.length)return;
+  el._paint=function(){im.innerHTML=el._imgs.map(function(z,i){return '<span class="twth"><img src="'+esc(z.src)+'" alt="Zdjęcie '+(i+1)+'"><button type="button" data-edim="'+i+'" aria-label="Usuń zdjęcie '+(i+1)+'">✕</button>'+zdjBtn(i)+'</span>'}).join("")+zdjInfo(el._imgs);zdjStan(el);if(fi){fi.disabled=el._imgs.length>=ILE;fi.parentNode.classList.toggle("off",fi.disabled)}};
+  el._add=moje?function(a){var m=ILE-el._imgs.length;if(!a.length||im.querySelector(".twcnt"))return;er.hidden=a.length<=m;if(a.length>m)er.textContent="Najwyżej "+ILE+(ILE>4?" zdjęć.":" zdjęcia.");a=a.slice(0,m);if(!a.length)return;
     im.insertAdjacentHTML("beforeend",'<span class="twcnt">Przygotowuję zdjęcia…</span>');
     a.reduce(function(p,f){return p.then(function(){return imgPrep(f).then(function(z){el._imgs.push(z)},function(e2){er.textContent=e2.message;er.hidden=false})})},Promise.resolve()).then(el._paint)}:null;
   if(fi)fi.onchange=function(){var a=[].slice.call(fi.files||[]);fi.value="";el._add(a)};
   el._paint();
-  el.onclick=function(ev){var ix=ev.target.closest&&ev.target.closest("[data-edim]");if(ix){ev.preventDefault();if(!im.querySelector(".twcnt")){el._imgs.splice(+ix.getAttribute("data-edim"),1);el._paint()}return}
+  el.onclick=function(ev){var ix=ev.target.closest&&ev.target.closest("[data-edim]");if(ix){ev.preventDefault();if(!im.querySelector(".twcnt")){el._imgs.splice(+ix.getAttribute("data-edim"),1);zdjUsun(eta,+ix.getAttribute("data-edim"));el._paint()}return}
     var r=ev.target.closest&&ev.target.closest("[data-edrz]");if(!r)return;el.querySelectorAll("[data-edrz]").forEach(function(q){var on=q===r;q.classList.toggle("on",on);q.setAttribute("aria-checked",on)})};
   // (15.12) pole edycji od razu na całą treść (bez rozciągania), rośnie przy pisaniu; powyżej ~80% ekranu przewijane
   var eta=el.querySelector("textarea");function edGrow(){var y=window.scrollY;eta.style.height="auto";eta.style.height=Math.min(eta.scrollHeight+2,Math.max(240,Math.round(innerHeight*.8)))+"px";if(window.scrollY!==y)window.scrollTo(0,y)}
-  eta.classList.add("twedta");eta.addEventListener("input",edGrow);edGrow();eta.focus({preventScroll:true})}
+  eta.classList.add("twedta");eta.addEventListener("input",function(){edGrow();zdjStan(el)});edGrow();eta.focus({preventScroll:true})}
 function editSave(b){var kind=b.getAttribute("data-k"),id=+b.getAttribute("data-id"),el=b.closest("[data-tx]"),ta=el.querySelector("textarea"),ti=el.querySelector("input.t"),e=el.querySelector(".twerr"),im=el._imgs||[],x0=(kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id}))||{};
   if(el.querySelector(".twedim .twcnt"))return;   // zdjęcia jeszcze się przygotowują
   var upd={tresc:ta.value.trim()},rzb=el.querySelector("[data-edrz].on"),rzOld=kind==="w"&&S.wpis?S.wpis.rodzaj:null;if(rzb&&RZ[rzb.getAttribute("data-edrz")])upd.rodzaj=rzb.getAttribute("data-edrz");
@@ -1253,6 +1282,7 @@ function navTo(spec){S.ptab="w";S.pjd="";if(spec!=="pjt"&&spec!=="pjg")S.pjnowy=
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("tw"))return;
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){return}
   var yt=t.closest(".twyt");if(yt&&!yt.querySelector("iframe")){e.preventDefault();e.stopPropagation();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+yt.getAttribute("data-yt")+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.title="Film YouTube";yt.innerHTML="";yt.appendChild(f);return}
+  var zwb=t.closest("[data-zw]");if(zwb){e.preventDefault();e.stopPropagation();zdjWstaw(zwb);return}
   var gi=t.closest(".twgi");if(gi){e.preventDefault();e.stopPropagation();galOpen(gi);return}
   // zdjęcie w czacie – to samo okienko co zdjęcia we wpisach (strzałki = pozostałe zdjęcia z tej rozmowy)
   var ci=t.closest(".twczmi");if(ci){e.preventDefault();e.stopPropagation();var cw=[].slice.call((ci.closest(".twczp")||document).querySelectorAll(".twczmi"));lbOpen(cw.map(function(x){return x.href}),Math.max(0,cw.indexOf(ci)));return}
@@ -1274,7 +1304,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   if(a&&a.closest(".twddm"))ddClose(null);
   if(a){var act=a.getAttribute("data-act"),id=+a.getAttribute("data-id");if(a.tagName==="A"&&act!=="kopiuj")e.preventDefault();
     switch(act){
-      case "imgx":S.imgs.splice(id,1);imgsPaint();return;
+      case "imgx":S.imgs.splice(id,1);zdjUsun($("twb"),id);imgsPaint();return;
       case "dznowy":dzForm(null);return;
       case "dzedytuj":dzForm(a.getAttribute("data-g"));return;
       case "rimgx":var rb=a.closest(".twrf");if(rb&&rb._imgs){rb._imgs.splice(id,1);rb._paint()}return;

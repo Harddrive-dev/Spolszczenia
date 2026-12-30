@@ -1147,3 +1147,7 @@ html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 @media (max-width:700px){.cztab .pjrw{grid-template-columns:20px minmax(0,1fr)}.cztab .pjtel{flex-basis:100%}}
 /* (23.12) edycja wpisu / odpowiedzi: ikonki zdjęcia, aparatu i emoji po lewej, „Anuluj / Zapisz” po prawej */
 .twedim{margin-top:8px}.twedb{justify-content:flex-end;margin-top:8px}.twedik{display:inline-flex;align-items:center;gap:2px;margin-right:auto}.twedb .twpub{margin-left:0}
+/* (30.12) zdjęcia w środku tekstu wpisu („[zdjęcie 2]”) i przycisk „W tekst” na miniaturze w polu pisania */
+.twgal.twzt{display:block;width:fit-content;max-width:100%;margin:10px 0 14px}.twgal.n1.twzt .twgi{background:none}.twgal.n1.twzt .twgi img{width:auto;max-width:100%;height:auto;max-height:560px;background:none}.twzt+.twzt{margin-top:-4px}
+.twth:has(.twwt){width:116px;height:104px}.twth:has(.twwt) img{height:76px}.twth button.twwt{top:auto;left:0;right:0;bottom:0;width:100%;height:28px;border-radius:0;background:var(--bg);color:var(--text);border-top:1px solid var(--line);font-family:inherit;font-size:12px;font-weight:600;line-height:1;white-space:nowrap}.twth button.twwt:hover,.twth button.twwt.on{background:var(--accent);color:var(--onacc,#1f1513)}
+.twzh{flex:1 1 100%;color:var(--muted);font-size:13px;line-height:1.45}

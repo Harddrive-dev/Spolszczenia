@@ -3,7 +3,7 @@
 // Strona główna ma własne okienko (index.html, #steamtip) – ten sam klucz steam.tip, więc „Nie teraz” działa wszędzie naraz.
 (function(){
   var LS;try{LS=localStorage;if(LS.getItem("steam.tip"))return}catch(e){return}
-  if(location.pathname==="/"||location.pathname==="/index.html"||document.getElementById("steamtip"))return;
+  if(window.gpH||location.pathname==="/"||location.pathname==="/index.html"||document.getElementById("steamtip"))return;
   var zal=false;try{for(var i=0;i<LS.length;i++)if(/^sb-.*-auth-token$/.test(LS.key(i))){zal=true;break}}catch(e){}
   if(zal){try{if(LS.getItem("steam.c")||LS.getItem("steam.row"))return}catch(e){}}   // konto Steam już połączone
   function zd(n){try{if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent)||LS.getItem("gp.ja")==="1")return;var K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV";

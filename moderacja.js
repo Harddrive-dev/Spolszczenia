@@ -2,6 +2,7 @@
 // Tylko dla ADMINA i moderatorów: index.html wczytuje ten plik dopiero przy pasku Moderacji. Uprawnień pilnuje baza (funkcje mod_*, repo bota: moderatorzy/kary.sql),
 // tutaj chowamy tylko przyciski, które i tak by nie zadziałały. Zakładki mają adresy: #/moderacja[/gracze|/odwolania|/dziennik|/zasady|/gracz/<id>].
 // Pamięć „mod.c” (kasowana przy wylogowaniu – snapClear): każda zakładka rysuje się od razu, baza odświeża ją w tle.
+if(!window.gpH){window.gpH=function(){return location.hash};window.gpGo=function(w){location.hash=w}}   // (30.12) karta otwarta jeszcze przed wgraniem prawdziwych adresów (gpH/gpGo są w index.html)
 (function(){"use strict";
 if(window.GPMOD)return;
 var H="#/moderacja",V=null,S={tab:"q",uid:null,szuk:"",filtr:"all",rozw:{},notka:"",odp:{},skad:"q"},D={q:null,o:null,g:null,d:null,k:null},ERR={},NR={},ZAL=null,DLG=null,TT=0;
@@ -163,7 +164,7 @@ function laduj(t){if(!me()||!isMod())return;t=t||S.tab;
 function poZmianie(){laduj();if(S.tab!=="q")laduj("q");if(adm()&&S.tab!=="o")laduj("o")}
 
 // ---------- wejście: adres → zakładka ----------
-function pokaz(h){pamCzyt();var p=String(h||location.hash).slice(H.length+1).split("/"),t=TAB[p[0]]||"q",id=t==="k"&&/^[0-9a-f-]{36}$/i.test(p[1]||"")?p[1].toLowerCase():null;if(t==="k"&&!id)t="g";
+function pokaz(h){pamCzyt();var p=String(h||gpH()).slice(H.length+1).split("/"),t=TAB[p[0]]||"q",id=t==="k"&&/^[0-9a-f-]{36}$/i.test(p[1]||"")?p[1].toLowerCase():null;if(t==="k"&&!id)t="g";
   if(t==="k"&&S.tab!=="k")S.skad=S.tab;if(id!==S.uid)S.notka="";var zm=t!==S.tab||id!==S.uid;S.tab=t;S.uid=id;if(zm){ERR[t]="";if($("mdview"))$("mdview").__zm=1}rys();laduj();if(t!=="q"&&!D.q)laduj("q");if(adm()&&t!=="o"&&!D.o)laduj("o")}
 
 // ---------- komunikat z „Cofnij” ----------
@@ -243,7 +244,7 @@ document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&
 function uzbroj(b,t){if(b.__uz)return true;b.__uz=b.textContent;b.textContent=t;setTimeout(function(){if(b.isConnected&&b.__uz){b.textContent=b.__uz;b.__uz=""}},4000);return false}
 var ST=0;document.addEventListener("input",function(e){var t=e.target;if(!t||!V||!V.contains(t))return;
   if(t.id==="mdnotka")S.notka=t.value;else if(t.getAttribute("data-odp"))S.odp[t.getAttribute("data-odp")]=t.value;
-  else if(t.id==="mdszuk"){S.szuk=t.value.trim();clearTimeout(ST);ST=setTimeout(function(){NR.g=(NR.g||0)+1;if(S.tab!=="g"){location.hash=H+"/gracze"}else laduj("g")},300)}});
+  else if(t.id==="mdszuk"){S.szuk=t.value.trim();clearTimeout(ST);ST=setTimeout(function(){NR.g=(NR.g||0)+1;if(S.tab!=="g"){gpGo(H+"/gracze")}else laduj("g")},300)}});
 // nowe skargi same: co minutę i po powrocie na kartę (tylko gdy panel jest otwarty)
 function odsw(){if(!document.hidden&&onMd&&me()&&isMod()&&!DLG){laduj("q");if(adm())laduj("o");if(S.tab==="k")laduj("k")}}
 setInterval(odsw,6e4);document.addEventListener("visibilitychange",odsw);

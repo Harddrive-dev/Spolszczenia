@@ -5,6 +5,8 @@
 <script>
 // Świeży wpis w Tawernie (jego strona dla Google jeszcze się nie zbudowała) albo stary adres po zmianie tytułu → otwieramy wpis po numerze
 (function(){var m=location.pathname.match(/^\/tawerna\/(\d+)(?:[-\/]|$)/);if(m)location.replace("/tawerna/?w="+m[1]+location.hash)})();
+// (30.12) prawdziwe adresy widoków (/oceny/, /profil/nick/) działają na Cloudflare; na GitHub Pages prowadzą do tych samych widoków po staremu, /#/oceny
+(function(){var m=location.pathname.match(/^\/(glosowanie|oceny|ranking|nowosci|dodaj|lektor|ulubione|steam|konto|profil|panel|pulpit|zgloszenia|moderacja|moderatorzy|linki|newsy|wpisy|stan-konta|polacz|statystyki|dyskusje|ostatnie-komentarze)(\/.+?)?\/?$/);if(m)location.replace("/#/"+m[1]+(m[2]||"")+location.search)})();
 // (10.12) nowy dział Tawerny, którego strona jeszcze się nie zbudowała
 (function(){var m=location.pathname.match(/^\/tawerna\/(d|gra|artykul)\/([a-z0-9-]+)\/?$/);if(m)location.replace("/tawerna/?gra="+(m[1]==="d"?"d:":m[1]==="artykul"?"news:":"")+m[2]+(location.search?"&"+location.search.slice(1):"")+location.hash)})();   // (10.12) ładne adresy list Tawerny (gdy automat jeszcze nie zrobił strony)
 // (15.12) nowa gra, której strony automat jeszcze nie zbudował → /zmiany.js pokazuje tymczasową kartę (do tego czasu bez napisu „Nie ma takiej strony”)

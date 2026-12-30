@@ -45,7 +45,7 @@ export function premieryHtml(dir,katalogPlik){
   const hz=z=>'<span class="ulh" role="button" tabindex="0" aria-pressed="false" aria-label="Dodaj do ulubionych" title="Dodaj do Ulubionych" data-ul="z" data-j="'+esc(JSON.stringify({yt:z.id,t:z.t,g:z.g,k:z.k}))+'">'+HS+'</span>';
   const IGDB='';   // (16.12, właściciel) bez napisu „Daty premier: IGDB.com” (panel boczny i kalendarz)
   const NW='';   // (17.12, właściciel) bez pulsującego „NOWE” przy nagłówkach – było: <span class="aknew">NOWE</span>   // (6.12) pulsujące „NOWE” przy nagłówkach w bocznej ramce
-  const P=najb.length?'<h2><span><i class=ik-cal></i> '+tyt+'</span>'+NW+'</h2>'+najb.map(g=>link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b><small>'+esc(g.p||"")+'</small>'+plb(g.pl)+'</span>'+dzien(g)+hp(g),"prr")).join("")+'<a class="prm-more" href="#premiery">Pełny kalendarz premier →</a>':'';
+  const P=najb.length?'<h2><span><i class=ik-cal></i> '+tyt+'</span>'+NW+'</h2>'+najb.map(g=>link(g,cov(g)+'<span class="prt"><b>'+esc(g.n)+'</b>'+(g.gat?'<small class="prg">'+esc(g.gat)+'</small>':'')+'<small>'+esc(g.p||"")+'</small>'+plb(g.pl)+'</span>'+dzien(g)+hp(g),"prr")).join("")+'<a class="prm-more" href="#premiery">Pełny kalendarz premier →</a>':'';
   const Z=zw.length?'<h2><span><i class=ik-film></i> Nowe zwiastuny</span>'+NW+'</h2>'+zw.slice(0,5).map((z,i)=>zwk(z,"zwk zwm"+(i>2?" zwx5":""))).join("")+'<a class="prm-more" href="#zwiastuny">Wszystkie zwiastuny ('+zw.length+') →</a>':'';
   const aside='<aside class="akside" aria-label="Premiery i zwiastuny">'+P+Z+(P?IGDB:'')+'</aside>';
   // telefon: 3 najbliższe premiery albo (gdy jeszcze brak kalendarza) 3 zwiastuny
@@ -71,7 +71,7 @@ function kolory(k){if(!/^#[0-9a-f]{6}$/i.test(k||""))k="#3a312a";const ciem="#1a
 
 function kalendarz(L,dz,adres,plak){
   const W=WZ(),e=W.e,z2=n=>String(n).padStart(2,"0"),dzis=dz.y+"-"+z2(dz.m)+"-"+z2(dz.d),tla=czytaj("dane/premiery-tla.json")||{};
-  const G=L.map(g=>{const r=tla[g.id],o={id:g.id,n:g.n,d:g.d,p:g.p||"",pl:g.pl||"?",img:/^https:\/\/images\.igdb\.com\//.test(g.img||"")?g.img:"",h:+g.h||0,a:adres(g)||"",t:plak(g)||""};
+  const G=L.map(g=>{const r=tla[g.id],o={id:g.id,n:g.n,d:g.d,p:g.p||"",gat:g.gat||"",pl:g.pl||"?",img:/^https:\/\/images\.igdb\.com\//.test(g.img||"")?g.img:"",h:+g.h||0,a:adres(g)||"",t:plak(g)||""};
     if(o.t)o.t='<span class="pxt">'+o.t+'</span>';
     const T="https://cdn.grypopolsku.pl/premiery/",I="https://images.igdb.com/igdb/image/upload/";
     if(r&&r.f)o.o={u:T+r.f+".webp",uw:1920,m:T+r.f+"-m.webp",mw:960,k:r.k,p:r.p,pm:r.pm};
@@ -87,14 +87,14 @@ function kalendarz(L,dz,adres,plak){
   // najgłośniejsze: 7 gier, na które czeka najwięcej osób (IGDB); najbliższa z nich = duża ramka
   const top=[...G].filter(g=>g.img||g.o).sort((a,b)=>b.h-a.h).slice(0,7).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.h-a.h),H=top[0],resz=top.slice(1);
   const duza=H?'<section class="pxh'+(H.o?'':' cv')+'" data-dz="'+H.d+'"'+styl(H,1)+'>'+tlo(H,"(max-width:760px) 100vw, 76vw","pxhi",1)+'<div class="pxht"><div><p>Najbliższa głośna premiera</p><h3'+(H.n.length>26?' class="dl"':'')+'>'+(H.a?'<a href="/gra/'+e(H.a)+'/">'+e(H.n)+'</a>':e(H.n))+'</h3></div>'+
-    '<div class="pxhl"><span data-za="'+H.d+'" data-zf="h">'+W.zaH(W.za(H.d,dzis),"h")+'</span><p><span data-za="'+H.d+'" data-zf="o">'+W.zaH(W.za(H.d,dzis),"o")+'</span><br>'+W.dl(H.d)+'<br>'+W.pt(H.p)+'<br>'+W.jez(H.pl)+'</p></div>'+
+    '<div class="pxhl"><span data-za="'+H.d+'" data-zf="h">'+W.zaH(W.za(H.d,dzis),"h")+'</span><p><span data-za="'+H.d+'" data-zf="o">'+W.zaH(W.za(H.d,dzis),"o")+'</span><br>'+W.dl(H.d)+'<br>'+(H.gat?W.gt(H)+'<br>':'')+W.pt(H.p)+'<br>'+W.jez(H.pl)+'</p></div>'+
     W.serce(H,"pxhs",'<span class="t0">Czekam na tę grę</span><span class="t1">Czekasz na tę grę</span>')+'</div></section>':'';
   const kaf=(g,i)=>'<div class="pxka'+(g.o?'':' cv')+'" data-dz="'+g.d+'"'+styl(g)+'>'+W.link(g,'<span class="ob">'+(g.o?'':'<img class="tl" src="'+e(W.img(g.img))+'" alt="" loading="lazy">')+tlo(g,i===0||i===4?"(max-width:760px) 100vw, 50vw":"(max-width:760px) 50vw, 25vw","ok",1)+
-    '<span class="zl" data-za="'+g.d+'" data-zf="k">'+W.zaH(W.za(g.d,dzis),"k")+'</span></span><span class="op"><strong>'+e(g.n)+'</strong><small>'+W.dl(g.d)+', '+W.pt(g.p)+'</small>'+W.jez(g.pl)+'</span>',"lk")+W.serce(g,"na")+'</div>';
+    '<span class="zl" data-za="'+g.d+'" data-zf="k">'+W.zaH(W.za(g.d,dzis),"k")+'</span></span><span class="op"><strong>'+e(g.n)+'</strong>'+W.gt(g)+'<small>'+W.dl(g.d)+', '+W.pt(g.p)+'</small>'+W.jez(g.pl)+'</span>',"lk")+W.serce(g,"na")+'</div>';
   // dzień po dniu: wszystkie gry są w stronie, na start widać 24 głośniejsze (reszta: przyciski i filtry)
   const GL=G.filter(g=>g.h>=GLOSNA),il=j=>GL.filter(g=>j==="pl"?W.po(g):j==="brak"?g.pl==="brak":true).length;let n=0,pd="";
   const karty=G.map(g=>{const w=g.h>=GLOSNA&&++n<=NA_START,nd=w&&g.d!==pd;if(w)pd=g.d;
-    return '<div class="pxc'+(nd?' n':'')+'" data-h="'+g.h+'"'+(g.w?' data-w="'+e(g.w)+'"':'')+(w?'':' hidden')+'><div class="da"><b>'+W.sk(g.d)+'</b> <span>'+W.dk(g.d)+'</span></div>'+W.link(g,'<span class="ob">'+W.okl(g)+'</span>',"okl")+(g.a?'<a class="nz" href="/gra/'+e(g.a)+'/">'+e(g.n)+'</a>':'<span class="nz">'+e(g.n)+'</span>')+'<div class="pxjw">'+W.jez(g.pl)+W.serce(g)+'</div>'+g.t+'</div>'}).join("");
+    return '<div class="pxc'+(nd?' n':'')+'" data-h="'+g.h+'"'+(g.gat?' data-gt="'+e(g.gat)+'"':'')+(g.w?' data-w="'+e(g.w)+'"':'')+(w?'':' hidden')+'><div class="da"><b>'+W.sk(g.d)+'</b> <span>'+W.dk(g.d)+'</span></div>'+W.link(g,'<span class="ob">'+W.okl(g)+'</span>',"okl")+(g.a?'<a class="nz" href="/gra/'+e(g.a)+'/">'+e(g.n)+'</a>':'<span class="nz">'+e(g.n)+'</span>')+W.gt(g)+'<div class="pxjw">'+W.jez(g.pl)+W.serce(g)+'</div>'+g.t+'</div>'}).join("");
   const odl='<div class="pxo1">'+duza+(resz.length>2?'<h3 class="pxx pxxr">Potem czekamy na</h3><div class="pxks">'+resz.map(kaf).join("")+'</div>':'')+
     '<div class="pxxr"><h3 class="pxx">Dzień po dniu</h3><div class="pxfl">'+seg("Język",[['data-pj=""','Wszystkie<span> '+il("")+'</span>',1],['data-pj="pl"','Po polsku<span> '+il("pl")+'</span>'],['data-pj="brak"','Bez polskiego<span> '+il("brak")+'</span>']])+
     seg("Ile gier pokazać",[['data-pg="1"','Głośniejsze '+GL.length,1],['data-pg="0"','Każda gra '+G.length]])+'</div></div>'+

@@ -1,6 +1,6 @@
 // (29.12.2026) Kalendarz premier (/aktualnosci/#premiery): wspólne kawałki HTML – używa ich automat (scripts/premiery-widok.mjs)
 // i ta sama funkcja wklejona do strony (START), żeby okienko dnia i filtry rysowały się dokładnie tak samo. Bez zapytań do bazy.
-// Gra: {id,n,d:"RRRR-MM-DD",p,pl:"dub|nap|brak|?",img,h (ile osób czeka w IGDB),a (adres strony gry albo ""),t (plakietki „Mamy…”),w ({u,m,p} – szeroki obrazek)}.
+// Gra: {id,n,d:"RRRR-MM-DD",p,gat (gatunek, może być pusty),pl:"dub|nap|brak|?",img,h (ile osób czeka w IGDB),a (adres strony gry albo ""),t (plakietki „Mamy…”),w ({u,m,p} – szeroki obrazek)}.
 export function WZ(){
   var MD="stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split(" "),MS="sty lut mar kwi maj cze lip sie wrz paź lis gru".split(" ");
   var MN="Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień".split(" "),DT="niedziela poniedziałek wtorek środa czwartek piątek sobota".split(" "),DK="ndz pon wt śr czw pt sob".split(" ");
@@ -20,6 +20,7 @@ export function WZ(){
     if(f==="o")return s?"premiera gry":lm(n,"dzień","dni","dni")+" do premiery";
     return s?'<b>'+s+'</b>':'<b>'+n+'</b> '+lm(n,"dzień","dni","dni")}
   function jez(pl){var t={dub:"Dubbing PL",nap:"Napisy PL",brak:"Bez polskiego"}[pl];return t&&pl!=="brak"?'<span class="pxj ma"><i class="pxf"></i>'+t+'</span>':'<span class="pxj">'+(t||"Język nieznany")+'</span>'}
+  function gt(g){return g.gat?'<span class="pxgt">'+e(g.gat)+'</span>':""}
   function pt(p){return e(String(p||"").split(" · ").join(", "))}
   function img(u,x){return String(u||"").replace("/t_cover_small/","/t_cover_big"+(x||"")+"/").replace(/\.jpg$/,".webp")}
   function okl(g){return g.img?'<img src="'+e(img(g.img))+'" srcset="'+e(img(g.img))+' 1x, '+e(img(g.img,"_2x"))+' 2x" alt="" loading="lazy" decoding="async">'
@@ -34,10 +35,10 @@ export function WZ(){
   // kratka w kalendarzu: L = gry tego dnia od najbardziej wyczekiwanej; inny = dzień z sąsiedniego miesiąca
   function kratka(d,L,on,inny){var nr=dt(d).getUTCDate()+(inny?"<span> "+MS[dt(d).getUTCMonth()]+"</span>":""),k=inny?" in":"";
     if(!L.length)return '<div class="pxd ps'+k+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+'><b class="nr">'+nr+'</b></div>';
-    var g=L[0];return '<button type="button" class="pxd'+k+(on?" on":"")+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+' aria-pressed="'+!!on+'" aria-label="'+e(kr(d)+": "+L.length+" "+lm(L.length,"premiera","premiery","premier")+", "+g.n)+'"><span class="ob">'+obr(g)+'<b class="nr">'+nr+'</b>'+(L.length>1?'<i class="wi">+'+(L.length-1)+'</i>':'')+'</span><span class="nz">'+e(g.n)+'</span></button>'}
+    var g=L[0];return '<button type="button" class="pxd'+k+(on?" on":"")+'" data-k="'+d+'"'+(inny?' data-in="1"':'')+' aria-pressed="'+!!on+'" aria-label="'+e(kr(d)+": "+L.length+" "+lm(L.length,"premiera","premiery","premier")+", "+g.n)+'"><span class="ob">'+obr(g)+'<b class="nr">'+nr+'</b>'+(L.length>1?'<i class="wi">+'+(L.length-1)+'</i>':'')+'</span><span class="nz">'+e(g.n)+'</span><span class="pxdi">'+gt(g)+jez(g.pl)+'</span></button>'}
   function dzien(d,L,dzis){var t=dl(d);return '<div class="pxg"><h3>'+t.charAt(0).toUpperCase()+t.slice(1)+'</h3><p><span data-za="'+d+'" data-zf="t">'+zaT(za(d,dzis))+'</span>, '+L.length+' '+lm(L.length,"premiera","premiery","premier")+'</p></div>'+
-    L.map(function(g){return '<div class="pxr">'+link(g,'<span class="ob">'+okl(g)+'</span>',"okl")+'<div>'+link(g,e(g.n),"nz")+'<small>'+pt(g.p)+'</small>'+jez(g.pl)+(g.t||"")+'</div>'+serce(g)+'</div>'}).join("")}
-  return {e:e,dt:dt,za:za,lm:lm,kr:kr,sk:sk,dl:dl,dk:dk,mc:mc,zaT:zaT,zaH:zaH,jez:jez,pt:pt,img:img,okl:okl,serce:serce,link:link,po:po,kratka:kratka,dzien:dzien}}
+    L.map(function(g){return '<div class="pxr">'+link(g,'<span class="ob">'+okl(g)+'</span>',"okl")+'<div>'+link(g,e(g.n),"nz")+gt(g)+'<small>'+pt(g.p)+'</small>'+jez(g.pl)+(g.t||"")+'</div>'+serce(g)+'</div>'}).join("")}
+  return {e:e,dt:dt,za:za,lm:lm,kr:kr,sk:sk,dl:dl,dk:dk,mc:mc,zaT:zaT,zaH:zaH,jez:jez,gt:gt,pt:pt,img:img,okl:okl,serce:serce,link:link,po:po,kratka:kratka,dzien:dzien}}
 
 // ---- skrypt strony (wklejany za widokiem, działa przed pierwszym narysowaniem; news.js nie jest potrzebny) ----
 export function START(W){
@@ -55,7 +56,7 @@ export function START(W){
   window.__prw=widok;wpis();
   // --- Dzień po dniu ---
   var K=q(".pxc").map(function(x){var g=JSON.parse(x.querySelector("[data-ul]").getAttribute("data-j")),a=x.querySelector("a.nz"),t=x.querySelector(".pxt");
-    return {el:x,id:g.igdb,n:g.n,d:g.d,p:g.p,pl:g.pl,img:g.img,h:+x.getAttribute("data-h"),w:x.getAttribute("data-w")||"",a:a?a.getAttribute("href").split("/")[2]:"",t:t?t.outerHTML:""}});
+    return {el:x,id:g.igdb,n:g.n,d:g.d,p:g.p,pl:g.pl,img:g.img,gat:x.getAttribute("data-gt")||"",h:+x.getAttribute("data-h"),w:x.getAttribute("data-w")||"",a:a?a.getAttribute("href").split("/")[2]:"",t:t?t.outerHTML:""}});
   var jz="",gl=1,ile=24,wiecej=c(".pxw"),pusto=c(".pxn");
   function jezOk(g,j){return !j||(j==="pl"?W.po(g):g.pl==="brak")}
   function polka(){var n=0,pd="";K.forEach(function(g){var ok=g.d>=dzis&&jezOk(g,jz)&&(!gl||g.h>=12);if(ok)n++;

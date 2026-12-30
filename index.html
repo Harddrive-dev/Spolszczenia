@@ -2496,6 +2496,10 @@ function wGrupie(g){if(!g||!myGrp.length)return false;var au=[String(g.author||"
 // To tylko wygoda w przeglądarce – naprawdę pilnują tego baza, funkcja „zrzuty” i automat (scripts/sync.mjs).
 function isOpiekun(){return roleLoaded&&(myRole==="opiekun"||(myRole==="dev"&&myPlat.length>0))} // (19.12) DEV może być też opiekunem platformy (kokos324: DEV + opiekun PSP)
 function wSekcji(g){return !!g&&myPlat.some(function(p){return p&&String(g.platform||"").toLowerCase().indexOf(String(p).toLowerCase())>=0})}
+// (30.12, prośba właściciela) DEV sam zmienia NAZWĘ gry swojej grupy (nie platformę ani autora). Naprawdę pilnują tego: baza (opiekun_zakres) i automat (sync.mjs – tylko gra jego grupy).
+function mozeNazwe(g){return isMod()||(isDev()&&wGrupie(g))}
+// nazwa zajęta = inna gra ma już taki adres strony albo ta sama nazwa na tej samej platformie; osobne karty jednej gry (PC / PS2) mogą mieć tę samą nazwę – tak samo w scripts/sync.mjs
+function nazwaZajeta(g,n,a){var s=slug(n),k=keyOf(g);return (a||items).some(function(x){if(x===g||keyOf(x)===k)return false;return (!g.osobna&&(x.osobna&&x.id?x.id:slug(x.game))===s)||(slug(x.game)===s&&String(x.platform||"")===String(g.platform||""))})}
 function mozeEdytowac(g){return isMod()||(isOpiekun()&&wSekcji(g))||(isDev()&&wGrupie(g))}
 // Znaczki „📷 zrzuty / 📋 info” pod nazwą gry w tabeli i filtr „Uzupełnienie” – tylko admin, moderator i opiekun (u opiekuna: gry z jego sekcji)
 function maInfo(g){return !!(g.instr||g.instrPaczka||(g.linki&&g.linki.length)||(g.tworcy&&g.tworcy.length))}
@@ -3139,7 +3143,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
 var sugT=null;
 document.addEventListener("change",function(e){if(!e.target||e.target.id!=="mod_role")return;var v=e.target.value,o=v==="opiekun"||v==="dev";$("mod_platl").style.display=o?"":"none";$("mod_plath").style.display=o?"":"none";
   if(o){$("mod_platl").firstChild.textContent=v==="dev"?"Grupa (tak jak autor na stronie, np. TalesOfManiac)":"Platforma (fragment nazwy, np. PSP – obejmie „Sony PSP”)";$("mod_plat").placeholder=v==="dev"?"np. TalesOfManiac":"np. PSP";
-    $("mod_plath").textContent=v==="dev"?"DEV ma zieloną odznakę przy nicku i może tylko poprawiać wpisy gier swojej grupy (wersja, status, link, opis…). Nie widzi zgłoszeń, nie usuwa gier ani komentarzy, nie zmienia nazwy, platformy ani autora gry. Kilka grup: wpisz po przecinku.":"Opiekun może tylko poprawiać wpisy i wgrywać zrzuty gier z tej platformy. Nie widzi zgłoszeń, nie dodaje i nie usuwa gier ani cudzych komentarzy. Kilka platform: wpisz po przecinku."}});
+    $("mod_plath").textContent=v==="dev"?"DEV ma zieloną odznakę przy nicku i może tylko poprawiać wpisy gier swojej grupy (wersja, status, link, opis…). Nie widzi zgłoszeń, nie usuwa gier ani komentarzy, nie zmienia platformy ani autora gry. Nazwę gry swojej grupy może zmienić. Kilka grup: wpisz po przecinku.":"Opiekun może tylko poprawiać wpisy i wgrywać zrzuty gier z tej platformy. Nie widzi zgłoszeń, nie dodaje i nie usuwa gier ani cudzych komentarzy. Kilka platform: wpisz po przecinku."}});
 document.addEventListener("input",function(e){if(!e.target||e.target.id!=="mod_email")return;
   var q=e.target.value.trim(),box=$("mod_sug");clearTimeout(sugT);
   if(q.length<2){box.className="usug";return}
@@ -3207,7 +3211,7 @@ function openModEdit(g){
    '</div></details>'+
    '</div><p class="msg" id="e_msg"></p><p class="btns" style="justify-content:flex-start"><button class="btn on okb" type="button" id="e_go">Zapisz zmiany</button><button class="btn nob" type="button" id="e_close">Anuluj</button>'+(isAdmin()?'<button class="btn nob" type="button" id="e_del" style="margin-left:auto"><i class=ik-trash></i> Usuń z katalogu</button>':'')+'</p>');
   // (15.12) pola zablokowane dla opiekuna / DEV-a widać od razu (wyszarzone, kłódka w podpowiedzi) – baza i tak odrzuci zmianę (opiekun_zakres)
-  if(!isMod()){var zab=function(el,t){if(!el)return;el.readOnly=true;el.title=t;el.classList.add("edzab");el.removeAttribute("list")};zab($("e_game"),"Nazwę gry zmienia moderator");var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator";pb.classList.add("edzab")}if(isDev()&&!(isOpiekun()&&wSekcji(editG)))zab($("e_author"),"Autor to Twoja grupa – zmienia go tylko moderator")}
+  if(!isMod()){var zab=function(el,t){if(!el)return;el.readOnly=true;el.title=t;el.classList.add("edzab");el.removeAttribute("list")};if(!mozeNazwe(editG))zab($("e_game"),"Nazwę gry zmienia moderator");else if($("e_game"))$("e_game").insertAdjacentHTML("afterend",'<small class="cvmuted" id="e_gameh" style="display:block;margin-top:4px;line-height:1.4">To gra Twojej grupy, więc możesz zmienić jej nazwę. Zmieni się też adres jej strony, a stary adres przekieruje na nowy.</small>');var pb=document.querySelector('[data-ppt="e_platform"]');if(pb){pb.disabled=true;pb.title="Platformę zmienia moderator";pb.classList.add("edzab")}if(isDev()&&!(isOpiekun()&&wSekcji(editG)))zab($("e_author"),"Autor to Twoja grupa – zmienia go tylko moderator")}
   setTimeout(function(){var f=$("e_game");if(f)f.focus();if(!steamStr(g)&&/pc/i.test(g.platform||"")&&!/emu/i.test(g.platform||""))steamFind("e")},50)}
 document.addEventListener("click",async function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;
   if(t.id==="e_close"){closeModal();return}
@@ -3223,8 +3227,10 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(t.id!=="e_go"||!editG)return;
   var g=editG,val=function(i){return $(i).value.trim()},m=$("e_msg"),bad=function(x){m.textContent=x;m.className="msg err"};
   var nv={game:val("e_game"),platform:platGet("e_platform"),genre:genreNorm(val("e_genre")),type:val("e_type"),status:val("e_status"),prog:String(Math.max(0,Math.min(100,+val("e_prog")||0))),ver:val("e_ver"),author:val("e_author"),link:val("e_link"),link2:val("e_link2"),img:val("e_img"),opis:val("e_opis"),premiera:val("e_premiera"),pl:val("e_pl"),lore:val("e_lore"),gamereader:val("e_gr"),gamereader2:val("e_gr2"),yt:val("e_yt"),ytt:val("e_ytt"),dub:val("e_dub")};nv.gamereader2a=nv.gamereader2?val("e_gr2a"):"";nv.dubAuthor=nv.dub?val("e_dubauthor"):"";nv.dubStatus=nv.dub?val("e_dubstatus"):"";
-  if(!isMod()){nv.game=g.game;nv.platform=g.platform||nv.platform;if(isDev()&&!(isOpiekun()&&wSekcji(g)))nv.author=g.author||nv.author} // opiekun / DEV nie zmienia nazwy ani platformy (DEV też autora)
+  if(!mozeNazwe(g))nv.game=g.game;
+  if(!isMod()){nv.platform=g.platform||nv.platform;if(isDev()&&!(isOpiekun()&&wSekcji(g)))nv.author=g.author||nv.author} // opiekun / DEV nie zmienia platformy (DEV też autora); nazwę DEV zmienia tylko w grze swojej grupy (30.12)
   if(!nv.game)return bad("Podaj nazwę gry.");
+  if(nv.game!==g.game){nv.game=nv.game.replace(/\s+/g," ");if(!slug(nv.game))return bad("Nazwa gry musi mieć choć jedną literę (a–z) albo cyfrę – z niej powstaje adres strony.")}
   if(wymagaProc(nv.status)&&!(+nv.prog<100))return bad("Przy statusie „"+nv.status+"” podaj, ile procent jest ukończone (0–99).");
   if(nv.pl!=="of"&&!/^https?:\/\//i.test(nv.link))return bad("Link musi zaczynać się od https://");
   if(nv.link&&!/^https?:\/\//i.test(nv.link))return bad("Link musi zaczynać się od https://");
@@ -3236,7 +3242,7 @@ document.addEventListener("click",async function(e){var t=e.target.closest&&e.ta
   if(nv.pl==="of"&&!nv.lore&&!nv.gamereader&&!nv.dub)return bad("Gra bez spolszczenia musi mieć choć jeden link do lektora albo dubbingu.");
   if(nv.img&&!/^(https?:\/\/|img\/)/i.test(nv.img))return bad("Okładka musi zaczynać się od https:// albo img/");
   var esteam=steamParse(val("e_steam"));if(esteam===null)return bad("Numer Steam: wpisz sam numer albo link do gry w sklepie Steam (store.steampowered.com/app/…).");
-  if(slug(nv.game)!==slug(g.game)&&items.some(function(x){return slug(x.game)===slug(nv.game)}))return bad("Gra o takiej nazwie już jest w katalogu.");
+  if(slug(nv.game)!==slug(g.game)&&nazwaZajeta(g,nv.game))return bad("Gra o takiej nazwie już jest w katalogu.");
   var spRows=spRead();if(spRows.some(function(s){return !/^https?:\/\//i.test(s.link)}))return bad("Każde dodatkowe spolszczenie musi mieć link zaczynający się od https://");
   if(spRows.some(function(s){return s.link2&&!L2(s.link2,s.link)}))return bad("Link zapasowy dodatkowego spolszczenia musi zaczynać się od https:// i różnić się od głównego.");
   var spOld=spNorm(spExtra(g)),spNew=spNorm(spRows).map(function(s){if(s.id){var o=spOld.filter(function(x){return x.id===s.id})[0];if(o&&o.zmiany&&o.link===s.link){s.zmiany=o.zmiany;s.zmianyV=o.zmianyV}if(o&&o.instr)s.instr=o.instr;if(o&&o.paczka)s.paczka=true;if(o&&o.tworcy&&o.author===s.author)s.tworcy=o.tworcy;return s}var b=keyOf(g)+"--"+(slug(s.author==="—"?"":s.author)||"autor"),id=b,n=2,all=spOld.concat(spRows);while(all.some(function(x){return x.id===id}))id=b+"-"+(n++);s.id=id;s.upd=s.dodano=new Date().toISOString().slice(0,10);spRows.push(s);return s});
@@ -5081,7 +5087,7 @@ async function pulBaza(){if(!CM||!me()||!isAdmin()||PUL.bTrakcie)return;PUL.bTra
     if(!a[0].error&&z===PUL.zakres)PUL.pob=pulPobSum(a[0].data,um&&um.pob);if(a[1].error){if(!PUL.baza)PUL.err=a[1].error.message||"Błąd bazy"}else{PUL.baza=a[1].data;if(PUL.err&&!/GoatCounter/.test(PUL.err))PUL.err=""}
     if(a[2]&&a[2].data)PUL.rozm=a[2].data;else if(!PUL.rozm)PUL.rozm=[]}catch(er){if(!PUL.baza)PUL.err=String(er&&er.message||er)}
   PUL.bTrakcie=0;if(z!==PUL.zakres)setTimeout(pulBaza,0);if(!onPul)return;pulPam(1);renderPul()}
-var PULDEV_P={zmiany:"co nowego",zmianyV:"co nowego (wersja)",ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",gamereader2:"druga paczka GameReader",gamereader2a:"autor drugiej paczki",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
+var PULDEV_P={game:"nazwa gry",zmiany:"co nowego",zmianyV:"co nowego (wersja)",ver:"wersja",link:"link",status:"status",prog:"postęp %",opis:"opis",yt:"film",ytt:"podpis filmu",instr:"instrukcja",instrPaczka:"instrukcja w paczce",linki:"linki",tworcy:"twórcy",type:"zakres",genre:"gatunek",img:"okładka",steam:"Steam",spolszczenia:"dodatkowe spolszczenia",upd:"data aktualizacji",lore:"LoreSpeak",gamereader:"GameReader",gamereader2:"druga paczka GameReader",gamereader2a:"autor drugiej paczki",dub:"dubbing",dubAuthor:"autor dubbingu",dubStatus:"status dubbingu",premiera:"data premiery",pl:"polska wersja",okladkaPasek:"pasek okładki"};
 function pulDevWart(f,v){v=String(v==null?"":v);if(f==="spolszczenia"||f==="linki"){try{var a=JSON.parse(v||"[]");return Array.isArray(a)?a.length+" szt.":"—"}catch(e){return "—"}}return v.length>90?v.slice(0,87)+"…":(v||"—")}
 function pulDevHtml(D){var w=[],ja=(me()||{}).id;(D.z||[]).forEach(function(r){var d=r.data||{},gr=(d.grupy||[]).join(", ");
     if(r.kind==="new"&&!d.grupy)return;if(r.kind==="modedit"&&(d.bot||(ja&&r.user_id===ja)))return;   // (20.12) też moderatorzy i opiekunowie; bez bota i bez moich zmian
@@ -5842,10 +5848,11 @@ function mergeApproved(rows){
       (d.changes||[]).forEach(function(c){if(c.field==="upd"){var u=String(c.to||"").trim();if(/^\d{4}-\d{2}-\d{2}$/.test(u)&&u<=day)updR=u;return}var v=String(c.to==null?"":c.to).trim();if(c.field==="lore"||c.field==="gamereader"){if(/^https:\/\//i.test(v))g[c.field]=v;return}/* (10.12) lektor od bota */if(EDIT.indexOf(c.field)<0)return;
         if(c.field==="link"&&!/^https?:\/\//i.test(v))return;if(c.field==="genre"||v)g[c.field]=v;if(c.field==="genre"&&!v)delete g.genre});
       if(day&&spUpdKey(przedE,g))g.upd=day;if(updR)g.upd=updR}
-    else if(r.kind==="modedit"){var gm=find(d.key);if(!gm)return;if(Array.isArray(d.zakres)&&!d.zakres.some(function(p){return p&&String(gm.platform||"").toLowerCase().indexOf(String(p).toLowerCase())>=0}))return;var przedM={ver:gm.ver,status:gm.status};
+    else if(r.kind==="modedit"){var gm=find(d.key);if(!gm)return;var zP=Array.isArray(d.zakres)&&d.zakres.some(function(p){return p&&String(gm.platform||"").toLowerCase().indexOf(String(p).toLowerCase())>=0});if(Array.isArray(d.zakres)&&!zP&&!Array.isArray(d.grupy))return;var przedM={ver:gm.ver,status:gm.status};
       // (17.12) DEV, który nie jest głównym autorem gry: tylko jego dodatkowe spolszczenia (plik, wersja, „Co nowego”) – jak w scripts/sync.mjs
       var grW=function(t){return Array.isArray(d.grupy)&&d.grupy.some(function(x){return x&&String(t||"").toLowerCase().indexOf(String(x).toLowerCase())>=0})};
-      if(Array.isArray(d.grupy)&&!grW([String(gm.author||"")].concat(gm.tworcy||[]).join(" | "))){var chs=d.changes||[];if(!chs.length||chs.some(function(c){return c.field!=="spolszczenia"}))return;
+      var gP=grW([String(gm.author||"")].concat(gm.tworcy||[]).join(" | "));   // (30.12) DEV + opiekun platformy: wystarczy platforma ALBO grupa (jak wZakresie w sync.mjs)
+      if(Array.isArray(d.grupy)&&!gP&&!zP){var chs=d.changes||[];if(!chs.length||chs.some(function(c){return c.field!=="spolszczenia"}))return;
         chs.forEach(function(c){var nv=[];try{nv=spNorm(JSON.parse(String(c.to||"[]")))}catch(e){return}spExtra(gm).forEach(function(o){if(!grW(o.author))return;var n=nv.filter(function(x){return x.id===o.id&&grW(x.author)})[0];if(!n)return;if(spUpdKey(o,n))o.upd=day;o.link=n.link;o.ver=n.ver;if(n.zmiany){o.zmiany=n.zmiany;o.zmianyV=n.zmianyV}else{delete o.zmiany;delete o.zmianyV}["instr","paczka","lnd","link2"].forEach(function(k){if(n[k])o[k]=n[k];else delete o[k]})})});return}
       (d.changes||[]).forEach(function(c){var f=c.field,v=String(c.to==null?"":c.to).trim();
         if(f==="usun"){if(v==="1")gm._usun=1;return}
@@ -5868,7 +5875,9 @@ function mergeApproved(rows){
         if(f==="gamereader2a"){if(v)gm.gamereader2a=v.slice(0,60);else delete gm.gamereader2a;return}
         if(f==="dubAuthor"){if(v)gm.dubAuthor=v.slice(0,100);else delete gm.dubAuthor;return}
         if(f==="dubStatus"){if(DUBST.indexOf(v)>-1)gm.dubStatus=v;else if(!v)delete gm.dubStatus;return}
-        if(f==="game"){if(!v)return;if(!gm.id)gm.id=keyOf(gm);gm.game=v;return}
+        if(f==="author"&&Array.isArray(d.grupy)&&Array.isArray(d.zakres)&&!zP)return;
+        if(f==="game"){if(!v)return;if(Array.isArray(d.grupy)||Array.isArray(d.zakres)){if(!gP||!slug(v)||(slug(v)!==slug(gm.game)&&nazwaZajeta(gm,v,list)))return}   // (30.12) DEV: tylko gra jego grupy i wolna nazwa
+          if(!gm.id)gm.id=keyOf(gm);gm.game=v;return}
         if(f==="link"){if(/^https?:\/\//i.test(v))gm.link=v;else if(!v&&((d.changes||[]).some(function(x){return x.field==="pl"&&x.to==="of"})||gm.pl==="of"))delete gm.link;return}
         if(f==="img"){if(/^https:\/\/cdn\.grypopolsku\.pl\//.test(gm.img||"")&&!/^https:\/\/cdn\.grypopolsku\.pl\//.test(v)&&!(Date.parse(r.created_at||"")>JSON_T))return; // okładka już na R2 – zmiana, którą automat już przerobił (starsza niż katalog-czas.json), jej nie cofa; nowa okładka moderatora pokazuje się od razu, a automat w ciągu 30 min przenosi ją na R2
           if(!v)delete gm.img;else if(/^(https?:\/\/|img\/)/i.test(v))gm.img=v;return}

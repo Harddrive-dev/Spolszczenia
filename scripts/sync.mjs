@@ -49,6 +49,11 @@ const wZakresie=(g,d)=>{const z=Array.isArray(d.zakres),gr=Array.isArray(d.grupy
 // (17.12, prośba właściciela) DEV może zmienić SWOJE dodatkowe spolszczenie w grze, w której głównym autorem jest ktoś inny
 // („⬆ Nowe wydanie” w Panelu twórcy, np. Na100procent przy System Shock 2): poprawka z samym polem „spolszczenia”;
 // automat bierze z niej tylko wpisy grupy DEV-a (plik, wersja i „Co nowego” tego pliku) – reszty listy nie rusza.
+// (30.12, prośba właściciela) DEV sam zmienia nazwę gry SWOJEJ grupy (baza przepuszcza pole „game”, tu sprawdzamy grupę i czy nazwa jest wolna).
+// Zajęta = inna gra ma już taki adres strony albo ta sama nazwa na tej samej platformie (tak samo nazwaZajeta w index.html).
+const zAdr=x=>x.osobna&&x.id?x.id:slug(x.game||"");
+const nazwaZajeta=(g,n)=>{const s=slug(n);return list.some(x=>x!==g&&((!g.osobna&&zAdr(x)===s)||(slug(x.game||"")===s&&String(x.platform||"")===String(g.platform||""))))};
+const nazwaOk=(g,d,n)=>!Array.isArray(d.grupy)&&!Array.isArray(d.zakres)||!!g&&wGrupieDev(g,d)&&!!slug(n)&&n.length<=150&&(slug(n)===slug(g.game||"")||!nazwaZajeta(g,n));
 const grupaW=(t,d)=>Array.isArray(d.grupy)&&d.grupy.some(x=>x&&String(t||"").toLowerCase().includes(String(x).toLowerCase()));
 const devSwojeSp=(g,d)=>Array.isArray(d.grupy)&&!wZakresie(g,d)&&(d.changes||[]).length>0&&(d.changes||[]).every(c=>c.field==="spolszczenia");
 // Numer gry na Steamie: sam numer, link do sklepu albo kilka po przecinku. Zwraca listę numerów albo null, gdy coś jest nie tak.
@@ -81,7 +86,7 @@ const renames=[];// [stary adres, nowy adres] z każdej zmiany nazwy gry – do 
 // (28.12) dzień zgłoszenia wg czasu polskiego: baza trzyma czas UTC, więc gra wysłana między 0:00 a 1:00 (latem 2:00) miała „dodano” z poprzedniego dnia, a „upd” z dzisiejszego = plakietka „Aktualizacja” przy nowej grze (Duke Nukem 3D)
 const PLD=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Warsaw"}),dzienPL=t=>{const x=new Date(t||"");return isNaN(x)?"":PLD.format(x)};
 for(const r of rows){const d=r.data||{},day=dzienPL(r.created_at);
- if(r.kind==="modedit")for(const c of d.changes||[])if(c.field==="game"&&c.from&&c.to){const a=slug(c.from),b=slug(String(c.to).trim());if(a&&b&&a!==b)renames.push([a,b])}
+ if(r.kind==="modedit")for(const c of d.changes||[])if(c.field==="game"&&c.from&&c.to&&nazwaOk(find(d.key),d,String(c.to).trim())){const a=slug(c.from),b=slug(String(c.to).trim());if(a&&b&&a!==b)renames.push([a,b])}
  if(r.kind==="new"){const name=String(d.game||r.game||"").trim(),link=String(d.link||"");
   const URLOK=u=>/^https?:\/\//i.test(u||""),gOf=d.pl==="of";
   const zd=/^\d{4}-\d{2}-\d{2}$/.test(String(d.zdata||""))&&String(d.zdata)<=day?String(d.zdata):"";/* (3.12) data ze źródła (np. ostatnia aktualizacja na Nexusie) – bez zalewania „Nowości” dzisiejszą datą */
@@ -132,7 +137,7 @@ for(const r of rows){const d=r.data||{},day=dzienPL(r.created_at);
    if(f==="gamereader2a"){if(v)g.gamereader2a=v.slice(0,60);else delete g.gamereader2a;continue}   // (28.12) druga paczka GameReader + od kogo
    if(f==="dubAuthor"){if(v)g.dubAuthor=v.slice(0,100);else delete g.dubAuthor;continue}
    if(f==="dubStatus"){if(DUBST.includes(v))g.dubStatus=v;else if(!v)delete g.dubStatus;continue}
-   if(f==="game"){if(!v)continue;if(!g.id)g.id=keyOf(g);g.game=v;continue}
+   if(f==="game"){if(!v)continue;if(!nazwaOk(g,d,v)){console.log("Pominięto zmianę nazwy od DEV-a:",g.game,"→",v);continue}if(!g.id)g.id=keyOf(g);g.game=v;continue}
    if(f==="link"){if(/^https?:\/\//i.test(v))g.link=v;else if(!v&&((d.changes||[]).some(x=>x.field==="pl"&&x.to==="of")||g.pl==="of"))delete g.link;continue}
    if(f==="img"){if(!v)delete g.img;else if(/^(https?:\/\/|img\/)/i.test(v)){const oi=r2img(v);if(oi)g.img=oi;else delete g.img}continue}
    if(f==="premiera"){if(/^\d{4}-\d{2}-\d{2}$/.test(v))g.premiera=v;else if(!v)delete g.premiera;continue}

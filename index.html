@@ -4909,12 +4909,12 @@ function pfSerce(d){var x=pfDod(d),n=+x.serca||0;
   if(d.wlasny)return n?'<span class="pfhs own" title="Tylu graczy lubi Twój profil"><i class=ik-kciuk></i> '+n+'</span>':'';
   return '<button type="button" class="pfhs'+(x.moje_serce?' on':'')+'" id="pfhs" aria-pressed="'+!!x.moje_serce+'" title="'+(x.moje_serce?'Cofnij polubienie':'Polub ten profil')+'"><i class=ik-kciuk></i> '+(x.moje_serce?'Lubisz ten profil':'Polub profil')+(n?' · '+n:'')+'</button>'}
 function pfDodZapisz(){var d=PRF.data;if(!d)return;if(d.wlasny)pfCache({data:d,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen});else pfoSet(PRF.key||d.id,d)}
-function omCnt(){var t=$("omopis"),n=$("omn");if(t&&n)n.textContent=t.value.length+" / 200"}
+function omCnt(){var t=$("omopis"),n=$("omn");if(t&&n)n.textContent=t.value.length+" / 400"}
 function omSug(){var box=$("omsg"),inp=$("omgra");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
   box.innerHTML=(items||[]).filter(function(g){return srchHit(g,q)}).slice(0,6).map(function(g){return '<button type="button" data-k="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
 function omModal(){var d=PRF.data;if(!me()||!d||!d.wlasny)return;var o=pfDod(d).omnie||{},pl=o.platformy||[],g=o.gra&&gameByKey(o.gra);OMG=o.gra||"";
   openModal('<h2 class="avh"><i class=ik-pencil></i> O mnie</h2><p class="msg dsub">To widzą wszyscy na Twoim profilu. Każde pole możesz zostawić puste.</p>'+
-    '<label class="oml">Opis <small id="omn"></small><textarea class="t" id="omopis" maxlength="200" rows="3" placeholder="Np. w co grasz, na czym i co lubisz">'+esc(o.opis||"")+'</textarea></label>'+
+    '<label class="oml">Opis <small id="omn"></small><textarea class="t" id="omopis" maxlength="400" rows="5" placeholder="Np. w co grasz, na czym i co lubisz">'+esc(o.opis||"")+'</textarea></label>'+
     '<div class="oml">Moje platformy <small>najwyżej 6</small><div class="ompl" id="ompl">'+pfPlLista().map(function(p){var on=pl.indexOf(p)>-1;return '<button type="button" class="pfpl'+(on?" on":"")+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+'</button>'}).join("")+'</div></div>'+
     '<label class="oml">Steam <small>link do profilu</small><input class="t" id="omsteam" inputmode="url" placeholder="https://steamcommunity.com/id/twojanazwa" value="'+esc(o.steam||"")+'"></label>'+
     '<label class="oml">Discord <small>sam nick</small><input class="t" id="omdc" maxlength="37" placeholder="np. harddrive" value="'+esc(o.discord||"")+'"></label>'+

@@ -1,0 +1,61 @@
+name: Discord – jednorazowa wiadomość bota
+# Ręcznie: bot „GryPoPolsku” wysyła na wybrany kanał obrazek z naszego CDN i/albo krótki tekst (31.12, życzenia noworoczne na #ogólny).
+# Nikogo nie oznacza (allowed_mentions puste). „proba” = true tylko sprawdza, czy bot widzi kanał i czy obrazek się pobiera.
+on:
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: "Numer kanału"
+        type: string
+        required: true
+      obrazek:
+        description: "Adres obrazka z https://cdn.grypopolsku.pl/ (puste = bez obrazka)"
+        type: string
+        default: ""
+      tekst:
+        description: "Tekst wiadomości (puste = sam obrazek)"
+        type: string
+        default: ""
+      proba:
+        description: "Próba – nic nie wysyłaj"
+        type: boolean
+        default: true
+permissions: {}
+jobs:
+  wyslij:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wyślij
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          KANAL: ${{ inputs.kanal }}
+          OBRAZEK: ${{ inputs.obrazek }}
+          TEKST: ${{ inputs.tekst }}
+          PROBA: ${{ inputs.proba && '1' || '0' }}
+        run: |
+          cat > w.mjs <<'KOD'
+          const { DISCORD_BOT_TOKEN: T, KANAL, OBRAZEK, TEKST, PROBA } = process.env, API = process.env.API || "https://discord.com/api/v10";
+          const stop = (m) => { console.log(m); process.exit(1); };
+          if (!T) stop("Brak sekretu DISCORD_BOT_TOKEN");
+          if (!/^\d{15,22}$/.test(KANAL)) stop("Zły numer kanału");
+          if (!OBRAZEK && !TEKST) stop("Nie ma czego wysłać");
+          const H = { Authorization: "Bot " + T };
+          const k = await fetch(`${API}/channels/${KANAL}`, { headers: H });
+          if (!k.ok) stop("Bot nie widzi kanału: " + k.status);
+          console.log("Kanał:", (await k.json()).name);
+          const f = new FormData(), tresc = { allowed_mentions: { parse: [] } };
+          if (TEKST) tresc.content = TEKST.slice(0, 2000);
+          if (OBRAZEK) {
+            if (!OBRAZEK.startsWith("https://cdn.grypopolsku.pl/")) stop("Obrazek tylko z cdn.grypopolsku.pl");
+            const o = await fetch(OBRAZEK); if (!o.ok) stop("Obrazek: " + o.status);
+            const b = await o.blob(); console.log("Obrazek:", b.type, b.size);
+            f.append("files[0]", b, OBRAZEK.split("/").pop().split("?")[0]);
+          }
+          f.append("payload_json", JSON.stringify(tresc));
+          if (PROBA === "1") { console.log("Próba – nic nie wysłano"); process.exit(0); }
+          const r = await fetch(`${API}/channels/${KANAL}/messages`, { method: "POST", headers: H, body: f });
+          if (!r.ok) stop("Discord: " + r.status + " " + (await r.text()).slice(0, 200));
+          console.log("Wysłano, wiadomość", (await r.json()).id);
+          KOD
+          node w.mjs

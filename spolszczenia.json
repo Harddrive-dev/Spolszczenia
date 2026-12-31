@@ -32201,9 +32201,9 @@
     "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, dialogi, plansze fabularne oraz informacje dotyczące sterowania. Do gry dołączyłem również polski poradnik w formacie PDF oraz interaktywny atlas zawierający mapy wszystkich 17 etapów i poziomu treningowego, z możliwością zaznaczania postępów.\n\nDedykowany starter umożliwia wybór ustawień graficznych, w tym klasycznego obrazu pikselowego, wygładzania oraz efektu monitora CRT.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-29"
+      "dzien": "2026-12-31"
     },
-    "img": "https://cdn.grypopolsku.pl/okladki/blackthorne-8df9effd.webp"
+    "img": "https://cdn.grypopolsku.pl/okladki/blackthorne-f3cce097.webp"
   },
   {
     "game": "Murdered: Soul Suspect",
@@ -32476,10 +32476,10 @@
     "upd": "2026-12-29",
     "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog oraz wypowiedzi postaci podczas rozgrywki. Zachowano oryginalną angielską ścieżkę głosową, uzupełniając ją polskimi napisami.\n\nDo wydania dołączyłem dedykowany starter oraz polską instrukcję obsługi.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
     "zmiana": {
-      "kto": "Harddrive",
-      "dzien": "2026-12-30"
+      "kto": "Na100procent",
+      "dzien": "2026-12-31"
     },
-    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-9423a91d.webp"
+    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-e5dced39.webp"
   },
   {
     "game": "Drakan: Order of the Flame",
@@ -32494,10 +32494,10 @@
     "dodano": "2026-12-29",
     "opis": "Drakan: Order of the Flame to wyjątkowa przygodowa gra akcji z 1999 roku, która pozwoliła graczom spełnić jedno z największych marzeń miłośników fantasy – dosiąść smoka i wzbić się w przestworza.\n\nMłoda wojowniczka Rynn oraz pradawny smok Arokh wyruszają w niebezpieczną podróż przez świat pełen magii, zapomnianych ruin i fantastycznych stworzeń. Swobodne przemierzanie rozległych krain na grzbiecie smoka, widowiskowe starcia w powietrzu oraz przygody na ziemi tworzą niezwykłe połączenie, które do dziś wyróżnia Drakana na tle innych gier fantasy.",
     "upd": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/drakan-order-of-the-flame-0d30163e.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/drakan-order-of-the-flame-714980bd.webp",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-29"
+      "dzien": "2026-12-31"
     },
     "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje dialogi, nazwy przedmiotów, opisy celów misji oraz oznaczenia na mapach. Poprawiono również rozmieszczenie i czytelność polskich tekstów.\n\nDedykowany starter umożliwia między innymi niezależne dostosowanie wielkości napisów dialogowych, co poprawia komfort rozgrywki na współczesnych monitorach. Do wydania dołączono polską instrukcję zawierającą również objaśnienia angielskich nazw klawiszy.\n\n## Uruchomienie\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji."
   },
@@ -32514,11 +32514,11 @@
     "dodano": "2026-12-29",
     "opis": "Są gry, których nie trzeba przedstawiać. Prince of Persia z 1989 roku to bez wątpienia jedna z nich. Dzieło Jordana Mechnera zachwycało niezwykle płynną animacją, atmosferą baśniowej Persji oraz rozgrywką, która na zawsze zapisała się w historii gier komputerowych.\n\nCharakterystyczne pułapki, pojedynki na miecze i nieustannie upływający czas to wspomnienia całego pokolenia graczy. Dzięki fanowskiemu projektowi Remastered możemy ponownie przeżyć tę legendarną przygodę, tym razem z odświeżoną oprawą graficzną i w polskiej wersji językowej.",
     "upd": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-1989-macintosh-remastered-ad340306.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/prince-of-persia-1989-macintosh-remastered-deb51ec6.webp",
     "instr": "Polska edycja Macintosh Remastered została przygotowana w formie portable z myślą o systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje plansze fabularne, menu, komunikaty oraz ustawienia zaawansowane.\n\nWydanie oferuje pięć wariantów oprawy graficznej, wykorzystujących grafikę w stylu Macintosh, DOS oraz SNES. Wygląd gry można zmieniać również podczas rozgrywki za pomocą klawisza F8, bez konieczności rozpoczynania przygody od nowa.\n\nPolska edycja bazuje na fanowskim projekcie Prince of Persia Remastered autorstwa The-Alok, wykorzystującym silnik SDLPoP.\n\n## Uruchomienie\n\nRozpakuj archiwum, uruchom Starter.exe i kliknij „Graj”. Instalacja nie jest wymagana.",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-29"
+      "dzien": "2026-12-31"
     }
   },
   {
@@ -32745,11 +32745,11 @@
     "dodano": "2026-12-29",
     "opis": "Jack siedzi przed telewizorem, gdy za sprawą czaru nekromantki trafia wraz z odbiornikiem do świata Nox. Zanim znajdzie drogę do domu, będzie musiał zmierzyć się ze sprawczynią całego zamieszania.\n\nW tej grze RPG akcji studia Westwood wybór klasy zmienia także przebieg przygody. Wojownik walczy w zwarciu, zaklinacz przywołuje stworzenia, a czarodziej potrafi zniknąć przeciwnikom z oczu i zastawić na nich magiczną pułapkę.",
     "upd": "2026-12-29",
-    "img": "https://cdn.grypopolsku.pl/okladki/nox-d7625bc6.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/nox-053aae3e.webp",
     "instr": "Przygotowałem polskie teksty kampanii, napisy do wypowiedzi fabularnych i filmów oraz starter do wydania Nox z GOG. Możesz wybrać widok klasyczny lub panoramiczny.\n\nWydanie wykorzystuje silnik i grafikę HD z projektu NoX Core, którego autorem jest mordentral.\n\n## Instalacja\n\nZainstaluj własną kopię Noxa z GOG. Rozpakuj archiwum do osobnego folderu i uruchom instalator Nox_GOG_PL_1.3.9.exe. Po instalacji otwórz starter, wskaż folder Noxa z GOG, wybierz język polski i kliknij „Uruchom grę”.",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-29"
+      "dzien": "2026-12-31"
     }
   }
 ]

@@ -10406,8 +10406,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.7",
-        "upd": "2026-12-26"
+        "ver": "1.8",
+        "upd": "2026-12-31"
       }
     ],
     "opis": "Kolejna odsłona wymagającej serii akcji Team Ninja w Japonii okresu Sengoku. Bohater może przełączać się między stylem samuraja i ninja.",
@@ -12394,7 +12394,8 @@
     "img": "https://cdn.grypopolsku.pl/okladki/assassin-s-creed-unity-0be0c38e.webp",
     "genre": "Akcja",
     "opis": "Odsłona serii z czasów rewolucji francuskiej. Arno Dorian walczy w ogarniętym zamętem Paryżu, a wiele misji można przejść w kooperacji.",
-    "steam": 289650
+    "steam": 289650,
+    "lore": "https://lorespeak.pl/games/assassins-creed-unity"
   },
   {
     "game": "The Stanley Parable",
@@ -32804,5 +32805,54 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
+  },
+  {
+    "game": "Mary Skelter: Nightmares",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/gra/mary-skelter-nightmares",
+    "genre": "RPG",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/mary-skelter-nightmares-b449cdfc.webp",
+    "opis": "Mary Skelter: Nightmares to RPG typu dungeon crawler wydany na PlayStation Vita. Bohaterem jest chłopiec Jack, który wraz z oddziałem Blood Maidens próbuje uciec z żywego więzienia znajdującego się pod miastem. Gracze walczą z potworami zwanymi Marchenami i uciekają przed Koszmarami w labiryntach.",
+    "steam": 837610,
+    "instrPaczka": 1,
+    "upd": "2026-12-31"
+  },
+  {
+    "game": "Dragon Age™: Straż Zasłony",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/dragon-age-straz-zaslony",
+    "genre": "RPG",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/dragon-age-straz-zaslony-6c8e27d1.webp",
+    "opis": "Dragon Age: Straż Zasłony to fabularne RPG akcji dla jednego gracza, w którym wcielamy się w Rooka, przywódcę Straży Zasłony. Gracz w drużynie siedmiu towarzyszy próbuje powstrzymać spaczone elfie bóstwa, które zagrażają światu Thedas. Akcja toczy się na północy kontynentu Thedas, a gra jest czwartą główną częścią serii.",
+    "steam": 1845910,
+    "upd": "2026-12-31"
+  },
+  {
+    "game": "Kena: Bridge of Spirits",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/kena-bridge-of-spirits",
+    "genre": "Przygodowa",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/kena-bridge-of-spirits-1cb8238c.webp",
+    "opis": "Kena: Bridge of Spirits to przygodowa gra akcji z widokiem zza pleców bohaterki. Gracz wciela się w Kenę, młodą przewodniczkę dusz, która szuka Górskiej Świątyni i pomaga uwięzionym duchom w zapomnianej wiosce. Walka opiera się na kosturze i zdolnościach, a pomocą w niej są Roty, małe duchowe towarzysze.",
+    "steam": 1954200,
+    "upd": "2026-12-31"
   }
 ]

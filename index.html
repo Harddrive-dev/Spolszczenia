@@ -33,7 +33,7 @@ window.gpUm=function(t,d){try{["url","referrer"].forEach(function(k){if(d&&typeo
 <script>/* lista gier zaczyna się pobierać od razu, równolegle z resztą strony */try{window.__SPJ=fetch("/spolszczenia.json",{cache:"no-cache"});window.__KCZ=fetch("/katalog-czas.json",{cache:"no-cache"})}catch(e){}
 /* (5.12) adres widoku (#/profil, #/ulubione…): strona główna i jej wyszukiwarka są ukryte od pierwszej chwili – po odświeżeniu nie mignie katalog */
 try{var h0=gpH();if(h0.indexOf("#/")===0&&h0.length>2)document.documentElement.className+=" prevw"}catch(e){}</script>
-<style>.prevw #homeview,.prevw .hero{display:none!important}/* (17.12) Odpowiedzi na wiadomości (jak w WhatsAppie): ↩ obok reakcji, cytat w dymku, pasek „Odpowiadasz” nad polem */
+<style>.prevw #homeview,.prevw .hero{display:none!important}/* (31.12) zanim skrypt narysuje widok, stopka była tuż pod paskiem i zaraz uciekała w dół (alert „skacze układ”) – do tego czasu niewidoczna, ale zajmuje miejsce */.prevw footer{visibility:hidden}/* (17.12) Odpowiedzi na wiadomości (jak w WhatsAppie): ↩ obok reakcji, cytat w dymku, pasek „Odpowiadasz” nad polem */
 .odpq{display:flex;align-items:center;gap:8px;margin:-2px -4px 6px;padding:6px 10px;border-left:3px solid #5fb3ff;border-radius:10px;background:rgba(0,0,0,.18);color:inherit;text-decoration:none;white-space:normal;cursor:pointer;min-width:0;transition:background .15s}
 .odpq:hover{background:rgba(0,0,0,.28)}
 .odpq.ja{border-left-color:var(--accent)}

@@ -1,7 +1,7 @@
 {
  "vetspolszczenia": {
-  "opis": "",
-  "logo": "",
+  "opis": "VetSpolszczenia – grupa zorganizowana\n\nPoszukiwani za uporczywe spolszczanie gier, których nikt nie zamierzał wydać po polsku.\n\nJeden tłumaczy, drugi testuje, trzeci znajduje błąd pięć minut po wydaniu, a do rana nikt nie śpi. Łup w całości oddajemy graczom, za darmo.\n\nZnaki szczególne: podkrążone oczy i zimna kawa.\n\nKtokolwiek nas widział, niech nie dzwoni. Niech gra. 🎮",
+  "logo": "https://cdn.grypopolsku.pl/tworcy/vetspolszczenia-8c06bdd4.webp",
   "linki": [
    "https://vetspolszczenia.pl/",
    "https://discord.com/invite/2Cmvk45tXW",
@@ -44,6 +44,6 @@
     "r": "Tester / moderator"
    }
   ],
-  "zmieniono": "2026-12-30T17:48:51.824455+00:00"
+  "zmieniono": "2026-12-31T18:25:45.534118+00:00"
  }
 }

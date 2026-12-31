@@ -32667,6 +32667,59 @@
     }
   },
   {
+    "game": "Daymare: 1994 Sandcastle",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/daymare-1994-sandcastle",
+    "genre": "Akcja",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/daymare-1994-sandcastle-be793019.webp",
+    "opis": "Daymare: 1994 Sandcastle to trzecioosobowy survival horror z 2023 roku, prequel gry Daymare: 1998. Główną bohaterką jest agentka specjalna Dalila Reyes, dawniej rządowy szpieg, obecnie należąca do jednostki H.A.D.E.S. Akcja toczy się w ciemnych korytarzach wojskowego centrum badawczego, gdzie gracz walczy z potworami i rozwiązuje zagadki.",
+    "steam": 1530470,
+    "upd": "2026-12-31"
+  },
+  {
+    "game": "Enshrouded",
+    "platform": "PC",
+    "type": "Napisy",
+    "prog": 0,
+    "ver": "—",
+    "author": "—",
+    "pl": "of",
+    "lore": "https://lorespeak.pl/games/enshrouded",
+    "genre": "RPG",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/enshrouded-23fe329e.webp",
+    "opis": "Enshrouded to survivalowa gra akcji RPG, w której gracz budzi się jako ostatnia nadzieja upadłego królestwa. Akcja toczy się w Dolinie Żaru, zasnutej Mgłą, która zagraża wszelkiemu życiu. Gracz rozwija postać, eksploruje świat, poluje, uprawia ziemię i buduje własną osadę, samotnie lub w grupie do 16 osób.",
+    "steam": 1203620,
+    "upd": "2026-12-31"
+  },
+  {
+    "game": "Dirt 5",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Testy",
+    "prog": 5,
+    "ver": "—",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=dirt-5",
+    "genre": "Sportowa / wyścigi",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/dirt-5-207d0cd7.webp",
+    "opis": "DIRT 5 to wyścigowa gra komputerowa studia Codemasters, trzynasta odsłona serii Dirt. Gracze ścigają się w wyścigach terenowych i rajdowych na ponad 70 trasach w 10 lokalizacjach na całym świecie, m.in. w Nowym Jorku, Brazylii i Norwegii. Gra zawiera tryb kariery, rozgrywkę na podzielonym ekranie dla czterech graczy oraz tryb online dla 12 osób.",
+    "steam": 1038250,
+    "instrPaczka": 1,
+    "upd": "2026-12-31",
+    "tworcy": [
+      "Vetix",
+      "Kamilek005"
+    ]
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32751,58 +32804,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
-  },
-  {
-    "game": "Daymare: 1994 Sandcastle",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/daymare-1994-sandcastle",
-    "genre": "Akcja",
-    "dodano": "2026-12-31",
-    "img": "https://cdn.grypopolsku.pl/okladki/daymare-1994-sandcastle-be793019.webp",
-    "opis": "Daymare: 1994 Sandcastle to trzecioosobowy survival horror z 2023 roku, prequel gry Daymare: 1998. Główną bohaterką jest agentka specjalna Dalila Reyes, dawniej rządowy szpieg, obecnie należąca do jednostki H.A.D.E.S. Akcja toczy się w ciemnych korytarzach wojskowego centrum badawczego, gdzie gracz walczy z potworami i rozwiązuje zagadki.",
-    "steam": 1530470,
-    "upd": "2026-12-31"
-  },
-  {
-    "game": "Enshrouded",
-    "platform": "PC",
-    "type": "Napisy",
-    "prog": 0,
-    "ver": "—",
-    "author": "—",
-    "pl": "of",
-    "lore": "https://lorespeak.pl/games/enshrouded",
-    "genre": "RPG",
-    "dodano": "2026-12-31",
-    "img": "https://cdn.grypopolsku.pl/okladki/enshrouded-23fe329e.webp",
-    "opis": "Enshrouded to survivalowa gra akcji RPG, w której gracz budzi się jako ostatnia nadzieja upadłego królestwa. Akcja toczy się w Dolinie Żaru, zasnutej Mgłą, która zagraża wszelkiemu życiu. Gracz rozwija postać, eksploruje świat, poluje, uprawia ziemię i buduje własną osadę, samotnie lub w grupie do 16 osób.",
-    "steam": 1203620,
-    "upd": "2026-12-31"
-  },
-  {
-    "game": "Dirt 5",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Testy",
-    "prog": 5,
-    "ver": "—",
-    "author": "VetSpolszczenia",
-    "link": "https://vetspolszczenia.pl/projekt.html?id=dirt-5",
-    "genre": "Sportowa / wyścigi",
-    "dodano": "2026-12-31",
-    "img": "https://cdn.grypopolsku.pl/okladki/dirt-5-207d0cd7.webp",
-    "opis": "DIRT 5 to wyścigowa gra komputerowa studia Codemasters, trzynasta odsłona serii Dirt. Gracze ścigają się w wyścigach terenowych i rajdowych na ponad 70 trasach w 10 lokalizacjach na całym świecie, m.in. w Nowym Jorku, Brazylii i Norwegii. Gra zawiera tryb kariery, rozgrywkę na podzielonym ekranie dla czterech graczy oraz tryb online dla 12 osób.",
-    "steam": 1038250,
-    "instrPaczka": 1,
-    "upd": "2026-12-31",
-    "tworcy": [
-      "Vetix",
-      "Kamilek005"
-    ]
   }
 ]

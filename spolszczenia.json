@@ -9895,7 +9895,14 @@
     "opis": "Chris Redfield trafia do Afryki, by walczyć z nową zarazą. Resident Evil z trybem kooperacji.",
     "gamereader": "https://www.gamereader.pl/biblioteka",
     "steam": 21690,
-    "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-5-0fdda061.webp"
+    "img": "https://cdn.grypopolsku.pl/okladki/resident-evil-5-39dbf4d7.webp",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 0,
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2027-01-01"
+    }
   },
   {
     "game": "A Way Out",

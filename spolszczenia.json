@@ -20980,10 +20980,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.11",
+    "ver": "2.17",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQATz10VSb6dTquqMMw6jgqqAdT02HurF8xxLjlU1fxzn5Q",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDRf2wf3WheTJ-2iPZ5ihhFAVnwv1Sa-P8pK_kV4cwDma8",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-322eadcb.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -20992,12 +20992,12 @@
     ],
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-30"
+      "dzien": "2027-01-01"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2026-12-31",
-    "zmiany": "W GTA 1 i obu dodatkach London dodałem możliwość chodzenia krzyżakiem w ośmiu kierunkach. Opcję włączysz osobno dla każdej kampanii. Poprawiłem też obsługę mapy na padzie. Przyciskiem A ustawisz cel nawet przy krawędzi mapy, a przyciskiem B wrócisz do menu pauzy.\n\nPrzy domyślnych ustawieniach przyciski LB i RB zmieniają broń także w samochodzie. W podstawowym GTA 1 naciśnij krzyżak w górę, żeby zmienić stację radiową. Poprawiłem też filtrowanie dwuliniowe i wygładzanie FXAA w OpenGL przy skali 1:1.",
-    "zmianyV": "2.11",
+    "upd": "2027-01-01",
+    "zmiany": "Poprawiłem obsługę gazu, cofania i ruchu po skosie na padzie w GTA 1 oraz obu dodatkach London. Dodałem osobny przełącznik synchronizacji pionowej dla każdej kampanii. Okna ustawień i sterowania dopasowują się do skali ekranu, a dłuższe listy można przewijać. Poprawiłem też filtrowanie obrazu w OpenGL, w tym w 4K. Starter sprawdza kopię ustawień przed zapisem i wskazuje brakujące pliki. Przed aktualizacją zrób kopię zapisów i rozpakuj całą paczkę do nowego folderu.",
+    "zmianyV": "2.17",
     "linki": [
       {
         "t": "💬 Pomoc i zgłaszanie błędów",
@@ -21009,7 +21009,7 @@
       }
     ],
     "instrPaczka": 1,
-    "instr": "Przygotowałem wydanie PL 2.11, które zawiera GTA 1 oraz oba dodatki, London 1969 i London 1961. Gra i starter domyślnie działają po polsku. W starterze możesz też wybrać język angielski.\n\nRozpakuj całe archiwum do nowego folderu z prawem zapisu. Uruchom GTA1.exe, wybierz kampanię i kliknij „Graj”. Starter wymaga systemu Windows i .NET Framework 4.8.\n\nJeśli masz starsze wydanie, zachowaj je i zrób kopię zapisów każdej kampanii. W GTA 1 znajdziesz je w Data/WINO/Saves, w London 1969 w Data/WINL69/Saves, a w London 1961 w Data/WINL61/Saves.\n\nNa ekranie wyboru kampanii naciśnij F1, aby otworzyć instrukcję. Podziękowania znajdziesz pod przyciskiem „Autorzy”, a licencje w pliku LICENCJE.txt.",
+    "instr": "Przygotowałem wydanie PL 2.17, które zawiera GTA 1 oraz oba dodatki, London 1969 i London 1961. Gra i starter domyślnie działają po polsku. W starterze możesz też wybrać język angielski.\n\nRozpakuj całe archiwum do nowego folderu z prawem zapisu. Uruchom GTA1.exe, wybierz kampanię i kliknij „Graj”. Starter wymaga systemu Windows i .NET Framework 4.8.\n\nJeśli masz starsze wydanie, zachowaj je i zrób kopię zapisów każdej kampanii. W GTA 1 znajdziesz je w Data/WINO/Saves, w London 1969 w Data/WINL69/Saves, a w London 1961 w Data/WINL61/Saves. Po rozpakowaniu przenieś kopię każdego folderu Saves do odpowiedniego katalogu nowego wydania.\n\nNa ekranie wyboru kampanii naciśnij F1, aby otworzyć instrukcję. Podziękowania znajdziesz pod przyciskiem „Autorzy”, a licencje w pliku LICENCJE.txt.",
     "zrzuty": [
       {
         "d": "https://cdn.grypopolsku.pl/zrzuty/gta-1-definitive-retro-edition-gta-1-london-69-london-61/1.webp?v=7b2533a0",
@@ -27239,18 +27239,18 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.39",
+    "ver": "1.41",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQAzlXwxhxbLSICdifi708p-AciFPGwtmAW6Kw6EiPhF-j4",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDOAA6YbXZ8QYxEFfJTHdMqAc39uyaqhsbiD_5x4rSJe2Q",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-312c9d81.webp",
     "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
-    "upd": "2026-12-31",
+    "upd": "2027-01-01",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-30"
+      "dzien": "2027-01-01"
     },
     "linki": [
       {
@@ -27259,8 +27259,8 @@
       }
     ],
     "instr": "Przygotowałem wydanie PL 1.39 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest język polski. W ustawieniach dźwięku możesz włączyć archiwalne polskie głosy komentatora. Ta opcja dotyczy komunikatów w grze. Film i radio zachowują oryginalną ścieżkę dźwiękową.\n\nRozpakuj całe archiwum do nowego folderu z prawem zapisu. Uruchom GTA2_DRE_Starter.exe i kliknij „Graj”. Gra wymaga 64-bitowego systemu Windows. W starterze F1 otwiera instrukcję, a F2 wyświetla podziękowania. Licencje znajdziesz w pliku LICENCJE.txt.\n\nAby przenieść postępy, zamknij grę i starter. Zachowaj starsze wydanie, zrób kopię folderu player i przenieś zapisy do nowej instalacji. Pozostaw nowe pliki konfiguracyjne.",
-    "zmiany": "W wersji 1.39 poprawiłem widoczność żetonów przy krawędziach mapy. Po zamknięciu mapy klawiszem M minimapa wraca, jeśli była wcześniej włączona. W ustawieniach pada możesz przypisać otwieranie mapy bez pauzy do przycisku Back lub Share albo do kliknięcia panelu dotykowego. Towarzysze w misjach w pierwszej kolejności wybierają wolne drzwi pasażera.\n\nUwzględniłem też zmiany z wersji 1.38. Poprawiłem wjazd czołgiem do garażu w misji „Army Base Alert!” oraz działanie gazu i hamulca po zamknięciu koła radia. Po oznaczeniu zaparkowanego auta klawiszem K zobaczysz na mapie niebieską literę P. Do listy aut dostępnych pod klawiszem O dodałem siedem modeli.",
-    "zmianyV": "1.39"
+    "zmiany": "Poprawiłem wyznaczanie trasy przy ogrodzeniach, m.in. w pobliżu Mobile RV Park. Kiedy jesteś już na tym samym podwórku co cel, przerywana linia może wskazać dojście pieszo. Odległość uwzględnia zakręty. W misji „Sink or Swim!” dźwig może ponowić próbę podniesienia taksówki. Dopóki hak jej nie zaczepi, możesz poprawić ustawienie auta. Przed aktualizacją zrób kopię folderu player i rozpakuj paczkę do nowego folderu.",
+    "zmianyV": "1.41"
   },
   {
     "game": "Dino Crisis 2",

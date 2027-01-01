@@ -32468,19 +32468,22 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.03",
+    "ver": "1.07",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQCm4hGN6JgVTZEeC42yDjyFAVJOC9WfhDIkdSYtFQGm5Hc",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQA7a8bd2ZU5RKhBWj2mRYH9ATBFlzRJy1Qm2UjhmPHc81c",
     "genre": "Akcja",
     "dodano": "2026-12-29",
     "opis": "Dark Vengeance to nieco zapomniana produkcja z 1998 roku, pochodząca z czasów, gdy twórcy gier dopiero odkrywali możliwości trójwymiarowych światów. Łączy klimat mrocznego fantasy, dynamiczną walkę i eksplorację niebezpiecznych podziemi z elementami gier przygodowych oraz RPG.\n\nKiedy krainę Amagar spowija tajemnicze zaćmienie, mroczne elfy rozpoczynają inwazję. Do walki z nadciągającym zagrożeniem możemy stanąć jako jeden z trzech bohaterów, różniących się umiejętnościami, stylem walki oraz przebiegiem przygody. Każda z postaci pozwala spojrzeć na grę z innej perspektywy.",
-    "upd": "2026-12-29",
-    "instr": "Wydanie zawiera pełną grę po polsku w wersji portable, przygotowaną do działania na systemach Windows 10 i 11 (64-bit).\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog oraz wypowiedzi postaci podczas rozgrywki. Zachowano oryginalną angielską ścieżkę głosową, uzupełniając ją polskimi napisami.\n\nDo wydania dołączyłem dedykowany starter oraz polską instrukcję obsługi.\n\n## Uruchomienie\n\nWystarczy rozpakować archiwum, uruchomić Starter.exe i kliknąć „Graj”. Gra nie wymaga instalacji.",
+    "upd": "2027-01-01",
+    "instr": "Przygotowałem pełną polską wersję Dark Vengeance na 64-bitowe systemy Windows 10 i 11. Gra działa bez instalacji.\n\nSpolszczenie obejmuje menu, komunikaty, dialogi, prologi wszystkich trzech bohaterów, epilog i wypowiedzi postaci podczas gry. Oryginalnym angielskim głosom towarzyszą polskie napisy.\n\n## Pierwsze uruchomienie i aktualizacja\n\n1. Rozpakuj całe archiwum do nowego folderu, w którym możesz zapisywać pliki.\n2. Jeśli wracasz do rozpoczętej gry, zachowaj kopię zapisów. Do folderu **Gra** w nowym wydaniu przenieś tylko kopie plików DVSAVE*.SAV ze starego folderu **Gra**. Ustawienia skonfiguruj ponownie w Starterze.\n3. Uruchom **Starter.exe**, wybierz ustawienia i kliknij **Graj**. Pełną instrukcję otworzysz w Starterze przyciskiem „Instrukcja” lub klawiszem F1.\n\n## Jak uzyskać obraz 4:3\n\nWybierz **Pełny ekran bez ramek** i rozdzielczość swojego pulpitu. Przy 1920 × 1080 gra wyświetli obraz 1440 × 1080 z czarnymi pasami po bokach. Dzięki temu postacie i napisy zachowają właściwe proporcje. Możesz też wybrać rozdzielczość 1024 × 768.\n\nJeśli wolisz grać w oknie, wybierz **Okno**. Starter dopasuje jego wielkość do wybranej rozdzielczości i miejsca na pulpicie.\n\n## Płynność i jakość obrazu\n\nW polu „Limit klatek” zostaw **Auto (monitor)**. Gra odczyta odświeżanie ustawione w Windows. Przykładowo, jeśli monitor 165 Hz pracuje w trybie 120 Hz, gra będzie dążyła do 120 kl./s.\n\nPrzy limicie powyżej 60 kl./s gra wygładza ruch kamery i części modeli w kampanii. Rzeczywista płynność zależy od wydajności komputera. Jeśli odczuwasz opóźnienie sterowania, wybierz ręcznie **60 kl./s**. Gdy obraz przycina się podczas obracania kamery, w zakładce „Grafika” zmniejsz skalę renderowania do 1×.\n\n## Zgłaszanie problemów\n\nW zgłoszeniu w Tawernie podaj wersję gry, rozdzielczość, tryb ekranu i odświeżanie ustawione w Windows. Przy problemach z obrazem dołącz zrzut całego ekranu.",
     "zmiana": {
       "kto": "Na100procent",
-      "dzien": "2026-12-31"
+      "dzien": "2027-01-01"
     },
-    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-e5dced39.webp"
+    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-e5dced39.webp",
+    "zmiany": "Przywróciłem oryginalne proporcje 4:3. Na szerokim monitorze obraz wypełnia wysokość ekranu, a czarne pasy pozostają po bokach. Poprawiłem też tryb okienkowy. Rozmiar okna zależy od wybranej rozdzielczości, a kliknięcie w obszar gry nie przełącza jej na pełny ekran.\n\nW Starterze 2.5 dodałem opcję „Auto (monitor)”, która dopasowuje limit klatek do odświeżania wybranego w Windows. Powyżej 60 kl./s gra wygładza ruch kamery i części modeli w kampanii bez przyspieszania walki. Poprawiłem też skalowanie obrazu i filtrowanie tekstur.\n\nRozpakuj wydanie do nowego folderu. Ze starej wersji przenieś tylko zapisy z folderu Gra (DVSAVE*.SAV). Uruchom Starter.exe.",
+    "zmianyV": "1.07",
+    "instrPaczka": 1
   },
   {
     "game": "Drakan: Order of the Flame",

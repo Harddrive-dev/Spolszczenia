@@ -211,6 +211,12 @@ textarea{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--lin
 .ngame .gb a.p{background:var(--accent);color:var(--onacc,#fff)}
 .ngame .gb a{transition:transform .15s,box-shadow .15s,filter .15s,background-color .15s,border-color .15s}.ngame .gb a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}.ngame .gb a.p:hover{filter:brightness(1.08)}.ngame .gb a:not(.p):hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 @media(max-width:520px){.ngc{align-items:flex-start;gap:14px}.ngi{flex-basis:72px;width:72px;height:108px;font-size:30px}.ngn{font-size:18px}.ngame .gb a{flex:1 1 100%}}
+/* (1.01.2027) wpis o trzech i więcej grach: dwie kolumny mniejszych kafelków */
+.ngame.wiele .ngl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px 26px}
+.ngame.wiele .ngc{align-items:flex-start;gap:14px}.ngame.wiele .ngc+.ngc{margin-top:0;padding-top:0;border-top:0}
+.ngame.wiele .ngi{flex-basis:84px;width:84px;height:126px}.ngame.wiele .ngn{font-size:17px}.ngame.wiele .ngt{flex:1;gap:7px}
+.ngame.wiele .gb a{flex:0 1 auto;min-height:40px;padding:0 14px;font-size:15px}
+@media(max-width:520px){.ngame.wiele .gb{gap:8px;flex-wrap:nowrap}.ngame.wiele .gb a{flex:1 1 0;padding:0 6px;font-size:14px;white-space:nowrap}}
 .nwl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .nwl a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;transition:border-color .15s}
 .nwl a:hover,.nwl a:focus-visible{border-color:var(--accent)}

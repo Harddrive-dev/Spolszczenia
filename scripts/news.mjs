@@ -3,7 +3,7 @@
 // Uruchamiany przez GitHub Action razem z sync.mjs. Zmienna NEWS_FILE (test): czyta wpisy z pliku JSON zamiast z Supabase.
 import fs from "node:fs";
 import path from "node:path";
-import {gryWTytule} from "./powiazania.mjs";
+import {gryWpisu} from "./powiazania.mjs";
 import {stopkaPlatform} from "./platformy.mjs";
 import {STOPKA} from "./stopka.mjs";
 import {premieryHtml} from "./premiery-widok.mjs";
@@ -190,18 +190,18 @@ fs.writeFileSync(path.join(OUT,"spis.json"),JSON.stringify(SPIS)+"\n");
 // (9.12) 10 najnowszych wpisów: lista doczytuje je przy każdym wejściu (przeglądarka trzyma stronę do 10 min – nowy wpis był widoczny dopiero po F5)
 fs.writeFileSync(path.join(OUT,"najnowsze.json"),JSON.stringify(SPIS.slice(0,10))+"\n");
 // wpisy
-// gry z katalogu wymienione w tytule wpisu (ramka „Gra z tego wpisu” + plik dla stron gier)
+// gry z katalogu, których dotyczy wpis: z linków w treści (scripts/powiazania.mjs) (ramka „Gra z tego wpisu” + plik dla stron gier)
 let KAT=[];try{const d=JSON.parse(fs.readFileSync(process.env.NEWS_DATA||"spolszczenia.json","utf8"));KAT=Array.isArray(d)?d:(d.items||[])}catch(e){console.log("Brak katalogu do powiązań:",e.message)}
 const POW=Object.create(null);
 const ofi=g=>g.pl==="of";
-function gameBox(list){if(!list.length)return"";
-  return '<div class="panel ngame"><h2 class="ch">'+(list.length>1?"Gry z tego wpisu":"Gra z tego wpisu")+'</h2>'+list.map(({s,g})=>{
+function gameBox(list){if(!list.length)return"";const wiele=list.length>2;
+  return '<div class="panel ngame'+(wiele?" wiele":"")+'"><h2 class="ch">'+(list.length>1?"Gry z tego wpisu":"Gra z tego wpisu")+'</h2><div class="ngl">'+list.map(({s,g})=>{
     const img=g.img&&/^https:\/\//.test(g.img)?g.img:"",u="/gra/"+s+"/",hasSp=!!(g.link&&g.status),dl=hasSp&&/^https?:\/\//i.test(g.link)?g.link:"";
     const tags=(g.genre?'<span class="etag c-strona">'+esc(g.genre)+'</span>':'')+(hasSp?'<span class="etag c-akt">'+esc(g.type||"Napisy")+'</span><span class="etag c-nowe">'+esc(g.status)+'</span>':'')+(ofi(g)?'<span class="etag c-akt">Oficjalna PL</span>':'');
     const meta=[g.author&&g.author!=="—"?"Autor: "+g.author:"",g.platform||"PC"].filter(Boolean).join(" · ");
-    return '<div class="ngc"><a class="ngi" href="'+u+'" tabindex="-1" aria-hidden="true">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" width="96" height="144">':'<span>'+esc(g.game.charAt(0).toUpperCase())+'</span>')+'</a><div class="ngt"><a class="ngn" href="'+u+'">'+esc(g.game)+'</a><div class="gp">'+tags+'</div><p class="ngm">'+esc(meta)+'</p><div class="gb"><a class="p" href="'+u+'">Zobacz stronę gry</a>'+(dl?'<a href="'+esc(dl)+'" target="_blank" rel="noopener">'+(g.type==="Dubbing"?"Pobierz dubbing":"Pobierz spolszczenie")+' ↗</a>':'')+'</div></div></div>'}).join("")+'</div>'}
+    return '<div class="ngc"><a class="ngi" href="'+u+'" tabindex="-1" aria-hidden="true">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" width="96" height="144">':'<span>'+esc(g.game.charAt(0).toUpperCase())+'</span>')+'</a><div class="ngt"><a class="ngn" href="'+u+'">'+esc(g.game)+'</a><div class="gp">'+tags+'</div><p class="ngm">'+esc(meta)+'</p><div class="gb"><a class="p" href="'+u+'">'+(wiele?"Strona gry":"Zobacz stronę gry")+'</a>'+(dl?'<a href="'+esc(dl)+'" target="_blank" rel="noopener">'+(wiele?"Pobierz":g.type==="Dubbing"?"Pobierz dubbing":"Pobierz spolszczenie")+' ↗</a>':'')+'</div></div></div>'}).join("")+'</div></div>'}
 for(const r of rows){
-  const gry=gryWTytule(r.title,KAT);
+  const gry=gryWpisu(r,KAT);
   for(const {s} of gry)(POW[s]=POW[s]||[]).push({slug:r.slug,title:r.title,category:r.category||"",date:String(r.created_at||"").slice(0,10)});
   const dir=path.join(OUT,r.slug);fs.mkdirSync(dir,{recursive:true});
   const url=SITE+"/aktualnosci/"+r.slug+"/",cc=CATS[r.category]||"c-ogl",c=imgOf(r),th=cover(r);

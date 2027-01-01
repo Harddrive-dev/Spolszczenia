@@ -20,16 +20,18 @@
   function zapisz(){try{if(S.u)localStorage.setItem(K,JSON.stringify({u:S.u,p:S.p,z:S.z,n:S.n}))}catch(e){}}
   function pow(){maluj();sluch.forEach(function(f){try{f()}catch(e){}})}
   (function(){var u=tokUid();if(!u)return;try{var c=JSON.parse(localStorage.getItem(K)||"null");if(c&&c.u===u){S.u=u;S.p=c.p||{};S.z=c.z||{};S.n=c.n||{}}}catch(e){}})();
-  var ladT=0;
-  function wczytaj(){var g=G(),u=g.me(),t=++ladT;
+  var ladT=0,ruch=0; // ruch = ile razy kliknięto tu serduszko (1.01.2027)
+  function wczytaj(){var g=G(),u=g.me(),t=++ladT,ru=ruch;
     if(!u){if(CZ&&sesja()){CZ=null;g.login()}if(!tokUid()){S={u:null,p:{},z:{},n:{},ok:true};try{localStorage.removeItem(K)}catch(e){}pow()}return}
     if(!g.sb)return;
     // (9.12) trzy tabele równolegle; błąd = nic nie zmieniamy (zostaje pamięć), następne gp-auth ponowi
     var T=["p","z","n"];
     Promise.all(T.map(function(x){return g.sb.from(TB[x][0]).select(TB[x][2]).limit(500)})).then(function(r){
-      if(t!==ladT||r.some(function(x){return x.error}))return;var N={u:u.id,p:{},z:{},n:{},ok:true};
+      if(t!==ladT||r.some(function(x){return x.error}))return;if(ru!==ruch){setTimeout(wczytaj,1500);return}var N={u:u.id,p:{},z:{},n:{},ok:true};
       T.forEach(function(x,i){(r[i].data||[]).forEach(function(y){N[x][klucz(x,y)]=y})});
-      S=N;zapisz();pow();dokoncz()},function(){})}
+      // (1.01.2027) lista sprawdzana też po powrocie na kartę – rysujemy tylko, gdy coś doszło albo zniknęło (np. serduszko kliknięte na telefonie)
+      var byl=S.ok&&S.u===N.u,zm=T.some(function(x){var a=Object.keys(S[x]),b=N[x];return a.length!==Object.keys(b).length||a.some(function(k){return !b[k]})});
+      S=N;zapisz();if(!byl||zm)pow();if(byl&&zm)vsUsun();dokoncz()},function(){})}
   function mapa(typ){return S[typ]||S.z}
   function czy(typ,k){return !!mapa(typ)[String(k)]}
   // (9.12) zapamiętany wygląd „Moje ulubione” (view.snap) jest po zmianie nieaktualny – usuwamy, chyba że widok jest na ekranie (zapisze się sam)
@@ -40,7 +42,7 @@
   function dokoncz(){var q=CZ;CZ=null;if(q&&czy(q.t,klucz(q.t,q.d))===q.b)przelacz(q.t,q.d)}
   function przelacz(typ,d){var g=G(),u=g.me();if(!u){if(tokUid()&&!sesja()&&TB[typ]){CZ={t:typ,d:d,b:czy(typ,klucz(typ,d))};return}g.login();return}
     if(!g.sb||!TB[typ])return;if(S.u!==u.id){S={u:u.id,p:{},z:{},n:{},ok:false}}
-    var m=mapa(typ),k=klucz(typ,d),bylo=m[k],t=TB[typ][0],kol=TB[typ][1];
+    var m=mapa(typ),k=klucz(typ,d),bylo=m[k],t=TB[typ][0],kol=TB[typ][1];ruch++;
     if(bylo)delete m[k];else m[k]=Object.assign({dodano:new Date().toISOString()},d);zapisz();pow();vsUsun();
     var q=bylo?g.sb.from(t).delete().eq(kol,typ==="p"?+k:k):g.sb.from(t).upsert(d,{onConflict:"user_id,"+kol,ignoreDuplicates:true});
     q.then(function(r){if(r&&r.error){if(bylo)m[k]=bylo;else delete m[k];zapisz();pow();g.toast("Nie udało się zapisać – spróbuj za chwilę.",true)}

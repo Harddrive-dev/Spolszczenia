@@ -60,10 +60,11 @@ function stN(t){return String(t||"").toLowerCase().replace(/[™®©]/g,"").norm
 function stN2(t){return stN(t).replace(/ (game of the year|goty|definitive|complete|enhanced|deluxe|ultimate|gold|premium|standard)( edition)?$/,"").trim()}
 // (18.12, gracz AnonPL) spolszczenie tylko do wersji GOG (w nazwie albo wersji „GOG” bez „Steam”) – na Steamie nie zadziała, więc nie trafia do „Moich gier Steam”
 function stTylkoGog(g){var t=String(g.game||"")+" "+String(g.ver||"");return /\bGOG\b/.test(t)&&!/steam/i.test(t)}
+// katalog z pamięci przeglądarki (zapisuje go strona główna, Cache Storage „gp-katalog-v1”), a gdy go nie ma – z serwera
+async function katPam(){var items=null;try{if(window.caches){var cr=await caches.open("gp-katalog-v1").then(function(c){return c.match("/spolszczenia.json")});if(cr)items=await cr.json()}}catch(e){}
+  if(!Array.isArray(items))items=await fetch("/spolszczenia.json").then(function(x){return x.json()});return items}
 async function steamCount(){var u=me();if(!u)return;try{var r=await sb.from("steam_links").select("games").maybeSingle();if(r.error||!r.data||!Array.isArray(r.data.games))return;
-  // katalog z pamięci przeglądarki (zapisuje go strona główna, Cache Storage „gp-katalog-v1”), a gdy go nie ma – z serwera
-  var items=null;try{if(window.caches){var cr=await caches.open("gp-katalog-v1").then(function(c){return c.match("/spolszczenia.json")});if(cr)items=await cr.json()}}catch(e){}
-  if(!Array.isArray(items))items=await fetch("/spolszczenia.json").then(function(x){return x.json()});if(!Array.isArray(items)||!me()||me().id!==u.id)return;
+  var items=await katPam();if(!Array.isArray(items)||!me()||me().id!==u.id)return;
   var byId=Object.create(null),idx=Object.create(null);items.forEach(function(g){if(!g||!/pc/i.test(g.platform||"PC"))return;if(stTylkoGog(g))return;if(g.status==="Zapowiedź"&&!(g.spolszczenia||[]).some(function(x){return x&&x.status&&x.status!=="Zapowiedź"}))return;
     var sid=g.steam;sid=Array.isArray(sid)?sid:(sid?[sid]:[]);if(sid.length){sid.forEach(function(i){(byId[i]=byId[i]||[]).push(g)});return}
     var a=stN(g.game),b=stN2(g.game);if(a&&!idx[a])idx[a]=g;if(b&&!idx[b])idx[b]=g});
@@ -92,6 +93,34 @@ function hdrC(id){try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");re
 // liczniki przy nicku: po powrocie do karty i co minutę (przeczytane na telefonie gaśnie też na komputerze)
 document.addEventListener("visibilitychange",function(){var u=me();if(!document.hidden&&u)powFetch(u.id)});
 setInterval(function(){var u=me();if(!document.hidden&&u)powFetch(u.id)},60000);
+// ====== POWRÓT NA KARTĘ BEZ F5 (1.01.2027, prośba właściciela) – to samo co odsWroc() w index.html ======
+// Najwyżej raz na minutę: liczby przy „Moje gry Steam” i „Moje ulubione”, serduszko gry, ♡ przy premierach, zwiastunach i newsach. Lista Aktualności: najwyżej raz na 10 minut (nowszeNewsy).
+// Zmieniamy tylko to, co się zmieniło. Błąd albo brak sieci = nic nie ruszamy, próbujemy przy następnym powrocie.
+var ODS={k:Date.now(),b:0,a:Date.now()},nowszeNewsy=null;
+// bez ważnego logowania baza odpowiada jak gościowi: pusta lista bez błędu (wyglądałoby to jak „wszystko usunięte”)
+async function odsSesja(u){var r=await sb.auth.getSession(),s=r.data&&r.data.session;return !!(s&&s.user&&s.user.id===u.id&&(!s.expires_at||s.expires_at*1000>Date.now()+5000)&&me()&&me().id===u.id)}
+// Steam: pełne liczenie tylko, gdy ma to sens – liczba starsza niż 30 minut albo na koncie przybyły przeczytane nowości (np. na telefonie)
+async function odsSteam(u){if(steamChecked===false){steamChecked=null;return steamCheck()}if(!steamChecked)return;
+  var c=null;try{c=JSON.parse(localStorage.getItem("steam.c")||"null")}catch(e){}if(!c||c.uid!==u.id||!c.t||Date.now()-c.t>30*60e3)return steamCount();if(!(c.u>0))return;
+  var r=await sb.from("steam_seen").select("keys").maybeSingle();if(r.error)throw r.error;var k=[];try{var o=JSON.parse(localStorage.getItem("steam.seen")||"null");if(o&&o.u===u.id&&Array.isArray(o.k))k=o.k}catch(e){}
+  if(r.data&&Array.isArray(r.data.keys)&&r.data.keys.some(function(x){return k.indexOf(x)<0}))return steamCount()}
+// Ulubione: lista z konta porównana z pamięcią przeglądarki („fav.k”); przy zmianie liczymy gry i nowości tak jak favGames() / favUnread() w index.html
+async function odsFav(u){if(favBusy)return;var p0=localStorage.getItem("fav.k"),r=await sb.from("favorites").select("game_key,created_at,seen").limit(2000);if(r.error||!r.data)throw r.error||0;
+  if(favBusy||!me()||me().id!==u.id||localStorage.getItem("fav.k")!==p0)return;
+  var kc=favKRead(),o=Object.assign(Object.create(null),kc?kc.m:{}),m=Object.create(null),zm=!kc; /* bez Object.prototype: w katalogu jest gra „Constructor” */r.data.forEach(function(x){var p=o[x.game_key],s=x.seen||"",d=new Date(x.created_at);if(p&&p.s>s)s=p.s;
+    m[x.game_key]={c:isNaN(d)?"":d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),t:x.created_at,s:s};if(!p||(p.s||"")!==s)zm=true});
+  Object.keys(o).forEach(function(k){if(!m[k])zm=true});if(!zm)return;
+  var items=await katPam();if(!Array.isArray(items)||favBusy||!me()||me().id!==u.id||localStorage.getItem("fav.k")!==p0)return;
+  var n=0,un=0;items.forEach(function(g){var f=g&&m[g.id||stSlug(g.game||"")];if(!f)return;n++;if(stEvDate(g)>(f.s>f.c?f.s:f.c))un++});
+  try{localStorage.setItem("fav.k",JSON.stringify({u:u.id,m:m}));localStorage.setItem("fav.c",JSON.stringify({u:u.id,n:n,un:un}));var vs=JSON.parse(localStorage.getItem("view.snap")||"null");if(vs){delete vs["#/ulubione"];delete vs["#/steam"];localStorage.setItem("view.snap",JSON.stringify(vs))}}catch(e){}
+  renderUser();var gk=document.body.getAttribute("data-key")||"";if($("gfav")&&gk&&favReady&&favOn!==!!m[gk]){favOn=!!m[gk];favBtn()}}
+function odsWroc(){if(document.hidden)return;var t=Date.now(),u=me();
+  if(nowszeNewsy&&t-ODS.a>=6e5){ODS.a=t;nowszeNewsy()}
+  if(!sb||!sesOk||!u||ODS.b)return;renderUser(); // liczby zapisane przez inną kartę tej przeglądarki – od razu, bez bazy
+  if(t-ODS.k<6e4)return;ODS.k=t;ODS.b=1;
+  odsSesja(u).then(function(ok){if(!ok)throw 0;if(window.UL)UL.wczytaj();return Promise.all([odsSteam(u),odsFav(u)])}).catch(function(){ODS.k=0}).then(function(){ODS.b=0})}
+document.addEventListener("visibilitychange",odsWroc);
+window.addEventListener("pageshow",function(e){if(e.persisted){ODS.k=0;odsWroc()}});
 async function powFetch(id){var c=hdrC(id),p0=+c.pow||0,m0=+c.msg||0;POWN={u:id,n:p0,m:m0,s:+c.sub||0,d:+c.nwd||0,k:mdN(c)};if(myRole==="mod"||myRole==="admin")subFetch(id);try{var r=await Promise.all([sb.rpc("powiad_nowe"),sb.rpc("wiadomosci_nowe")]);if(me()&&me().id===id){if(!r[0].error)POWN.n=+r[0].data||0;if(!r[1].error)POWN.m=+r[1].data||0;
   c=hdrC(id);c.pow=POWN.n;c.msg=POWN.m;try{localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}if(POWN.n!==p0||POWN.m!==m0)renderUser()}}catch(e){}}
 // (2.12) Moderator/admin: nowe zgłoszenia też w czerwonej liczbie przy nicku (jak na stronie głównej – ta sama pamięć hdr.c, klucz „sub”)
@@ -347,14 +376,16 @@ function initList(){
   q.addEventListener("input",apply);q.addEventListener("focus",spisLaduj);
   // (9.12) przeglądarka trzyma stronę Aktualności do 10 min (GitHub Pages) – po przejściu z innej karty nowego wpisu nie było widać bez F5.
   // Na pierwszej stronie listy sprawdzamy małą listę 10 najnowszych i dopisujemy na górze to, czego tu jeszcze nie ma.
-  if(!/\/strona\/\d+\/?$/.test(location.pathname))fetch("/aktualnosci/najnowsze.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  // (1.01.2027) to samo po powrocie na kartę (najwyżej co 10 minut); kto czyta listę niżej, temu niczego nie przesuwamy – wpis dojdzie przy następnym powrocie
+  function nowsze(wroc){if(wroc&&window.pageYOffset>300){ODS.a=0;return}fetch("/aktualnosci/najnowsze.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
     var pierwszy=document.querySelector(".panel .hero, .panel .it[data-t]");if(!Array.isArray(d)||!pierwszy)return;var jest={},nowe="";
     document.querySelectorAll(".panel .hero h3 a, .panel .it[data-t] h3 a").forEach(function(a){jest[a.getAttribute("href")]=1});
     for(var i=0;i<d.length;i++){if(jest["/aktualnosci/"+d[i].s+"/"])break;nowe+=wynItem(d[i],true)}
     if(!nowe)return;var przed=pierwszy.previousElementSibling;pierwszy.insertAdjacentHTML("beforebegin",nowe);
     // (10.12) wyróżniony (złota ramka) ma być najnowszy wpis – jak po F5: stary „hero” staje się zwykłym wpisem, pierwszy dopisany dostaje „hero”
     var nw1=przed?przed.nextElementSibling:pierwszy.parentNode.firstElementChild;if(pierwszy.classList.contains("hero")&&nw1&&nw1!==pierwszy&&nw1.classList.contains("it")){pierwszy.classList.remove("hero");pierwszy.classList.add("it");nw1.classList.remove("it");nw1.classList.add("hero")}
-    apply();if(window.UL&&UL.maluj)UL.maluj()}).catch(function(){});
+    apply();if(window.UL&&UL.maluj)UL.maluj()}).catch(function(){if(wroc)ODS.a=0})}
+  if(!/\/strona\/\d+\/?$/.test(location.pathname)){nowsze();nowszeNewsy=function(){nowsze(1)}}
   // (11.12) nowy pasek: widoki (.akseg [data-w]: "" = Wiadomości, Premiery, Zwiastuny = wideo) + zakładki kategorii i menu „Więcej” (.akbar [data-c]).
   // Jedna zmienna „cat” jak wcześniej: widok albo kategoria. Adres: #premiery, #zwiastuny, #<kategoria> (np. #zapowiedz, #za-darmo).
   var SEG=[].slice.call(document.querySelectorAll(".akseg button[data-w]")),TABS=[].slice.call(document.querySelectorAll(".akbar [data-c]")),MORE=document.querySelector(".akmore"),POP=$("akpop"),TB=document.querySelector(".aktabs");

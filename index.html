@@ -2286,7 +2286,7 @@ function slideCat(view,d0){FLT_POS=null;clearFlt();setView(view);if(view==="all"
 function goKatalog(){var h=gpH();if(h!=="#katalog"&&h!=="#/lektor")return;var view=h==="#/lektor"?"lk":"all";gpRep("#/");slideCat(view,350)}
 // dawne nazwy gatunków (z wcześniejszych edycji w panelu, nanoszonych także w przeglądarce) -> obecne
 var GENRE_ALIAS={"Survival Horror":"Horror","FPS":"Strzelanka","MMORPG":"RPG","Survival":"Akcja"};
-function refresh(){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(gpH()==="#katalog"||gpH()==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
+function refresh(cicho){(items||[]).forEach(function(g){if(g&&GENRE_ALIAS[g.genre])g.genre=GENRE_ALIAS[g.genre]});if(typeof fillGenreDl==="function")setTimeout(fillGenreDl,0);fillSel("fp","platform","Platforma");fillSel("fg","genre","Gatunek");fillSel("ft","type","Zakres tłumaczenia");fillSel("fs","status","Status");if(!FLT_OK)loadF();stats();render();if(gpH()==="#katalog"||gpH()==="#/lektor")goKatalog();else if(FLT_POS)restoreScroll();renderHome();if(!cicho&&typeof onVote!=="undefined"&&onVote&&vLoaded)renderVote($("vq")?$("vq").value:"");if(typeof steamUI==="function"&&STEAM.row)steamUI()}
 function say(t,err){$("fmsg").textContent=t;$("fmsg").className="msg"+(err?" err":"")}
 $("openForm").onclick=function(){$("fmsg").textContent="";openAddView()};
 var FDRAFT="gp_adddraft",FIDS=["f_game","f_link","f_link2","f_author","f_type","f_status","f_ver","f_prog","f_prem","f_platform","f_genre","f_lore","f_gr","f_note","f_opis","f_img","f_steam"];
@@ -3668,7 +3668,7 @@ function steamUI(){
   var un=0;
   if(!me()){lbl="Twoje gry ze Steam"}else if(early){lbl="Moje gry Steam";cnt=sc.n?String(sc.n):"";un=+sc.u||0}else if(STEAM.st==="linked"){lbl="Moje gry Steam";cnt=STEAM.row&&STEAM.row.games&&items.length?String(m.length):"";if(cnt&&!KAT_PEL&&sc&&sc.n)cnt=String(sc.n); /* (5.12) przed zatwierdzonymi zmianami katalogu liczba z pamięci – bez skoku 78 ↔ 79 */if(cnt&&!STEAM.row.is_private){if(STEAM.seenOk&&KAT_PEL)un=stUnread(m).length;else if(sc)un=+sc.u||0}}else{lbl="Połącz Steam"}
   try{if(me()&&STEAM.st==="linked"){if(STEAM.seenOk&&KAT_PEL&&items.length&&!early)localStorage.setItem("steam.c",JSON.stringify({n:cnt,u:un,uid:me().id,t:Date.now(),z:"i"}))}else if(STEAM.st==="none"||(!me()&&!authTok()))localStorage.removeItem("steam.c")}catch(e){}
-  $("steamlbl").textContent=lbl;liczUstaw("steam",+cnt||0);
+  if($("steamlbl").textContent!==lbl)$("steamlbl").textContent=lbl;liczUstaw("steam",+cnt||0);
   liczUstaw("steamun",un);
   if($("pfsideg"))setTimeout(sideUI,0);
   b.title=lbl+(cnt?" ("+cnt+")":"")+(un?" – "+un+" "+(un===1?"nowość":(un%10>=2&&un%10<=4&&(un%100<10||un%100>=20)?"nowości":"nowości"))+" do Twoich gier":"");b.setAttribute("aria-label",b.title);
@@ -3736,7 +3736,8 @@ function renderSteam(){
   h+='<p class="msg" style="margin-top:12px">Gry dopasowujemy po numerze gry na Steamie, a te bez numeru po nazwie (tylko wersje na PC). Jeśli brakuje gry, która u nas jest, daj znać w komentarzu.</p></div>';
   // (4.12) gdy lista gier jest ta sama, a zmienia się tylko nagłówek (np. „Odświeżanie…”), stare kafelki zostają na miejscu – okładki nie migają
   var nt=document.createElement("div");nt.innerHTML=back+h;var ng=nt.querySelector("#stgrid"),og=box.querySelector("#stgrid");
-  if(og&&ng&&og.innerHTML===ng.innerHTML&&box.replaceChildren){ng.replaceWith(og);box.replaceChildren.apply(box,[].slice.call(nt.childNodes))}else box.innerHTML=back+h;
+  if(nt.innerHTML!==box.innerHTML){ // (1.01.2027) ten sam widok = nic nie wstawiamy (wcześniej sam nagłówek był wstawiany drugi raz)
+  if(og&&ng&&og.innerHTML===ng.innerHTML&&box.replaceChildren){ng.replaceWith(og);box.replaceChildren.apply(box,[].slice.call(nt.childNodes))}else box.innerHTML=back+h;}
   if(STEAM.tab==="all"&&!STEAM.q&&!STEAM.msg&&!(STEAM.fresh&&STEAM.fresh.length))snapSet("steam",box.innerHTML)} // (5.12) bez zapisu, gdy „świeżo przeczytane” są na górze tylko na tę wizytę
 function showSteam(){if(!onSteam)STEAM.fresh=null;enterView("steam","Twoje gry ze Steam – GryPoPolsku.pl");try{localStorage.setItem("steam.tip","1")}catch(e){}steamUI();renderSteam()}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("button");if(!t)return;var id=t.id;
@@ -4025,7 +4026,46 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   if(!w||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==="_blank")return;
   e.preventDefault();var href=a.href,go=function(){go=function(){};location.href=href};w.then(function(){go()},function(){go()});setTimeout(function(){go()},800)});
 // Powrót przyciskiem „Wstecz” może pokazać starą kopię strony z pamięci przeglądarki – odświeżamy wtedy oznaczenia.
-window.addEventListener("pageshow",function(e){if(!e.persisted)return;try{steamUI();favUI();if(onSteam)renderSteam();else if(onFav)renderFav()}catch(x){}});
+window.addEventListener("pageshow",function(e){if(!e.persisted)return;try{steamUI();favUI();if(onSteam)renderSteam();else if(onFav)renderFav()}catch(x){}ODS.k=0;odsWroc()});
+// ====== POWRÓT NA KARTĘ BEZ F5 (1.01.2027, prośba właściciela) ======
+// Karta otwarta od rana sama pokazuje to, co w tym czasie zmieniło się na koncie (np. serduszko kliknięte na telefonie, przeczytana nowość ze Steama) i w katalogu.
+// Konto: najwyżej raz na minutę. Katalog, newsy, oceny i rozmowy na głównej: najwyżej raz na 10 minut. Zawsze tylko po powrocie na kartę, nigdy w tle.
+// Rysujemy tylko wtedy, gdy coś się naprawdę zmieniło (bez migania). Błąd albo brak sieci = nic nie zmieniamy i próbujemy przy następnym powrocie.
+// To samo dla pasku w Aktualnościach, Tawernie i na stronach gier: aktualnosci/news.js (odsWroc).
+var ODS={k:Date.now(),kat:Date.now(),kt:0,b:0,st:0}; // k / kat = kiedy ostatnio sprawdzane konto / katalog, kt = czas wersji katalogu na ekranie (katalog-czas.json), st = ostatnia próba pobrania listy ze Steama (starsza niż 12 godz., najwyżej co godzinę)
+// Bez ważnego logowania baza odpowiada jak gościowi: pusta lista bez błędu. Wtedy wyglądałoby to jak „wszystko usunięte”, dlatego najpierw sprawdzamy sesję.
+async function odsSesja(u){var r=await sb.auth.getSession(),s=r.data&&r.data.session;return !!(s&&s.user&&s.user.id===u.id&&(!s.expires_at||s.expires_at*1000>Date.now()+5000)&&me()&&me().id===u.id)}
+async function odsFav(u){var f=FAV;if(!f.ok||f.u!==u.id||f.loading||Object.keys(f.busy).length)return;
+  var przed=JSON.stringify(f.m),r=await sb.from("favorites").select("game_key,created_at,seen").limit(2000);if(r.error||!r.data)throw r.error||0;
+  if(!me()||me().id!==u.id||FAV!==f||Object.keys(f.busy).length||JSON.stringify(f.m)!==przed)return; // w międzyczasie ktoś kliknął serduszko tutaj – ta odpowiedź jest już stara
+  var m=Object.create(null),zm=!!f.err;
+  r.data.forEach(function(x){var o=f.m[x.game_key],s=x.seen||"";if(o&&o.s>s)s=o.s;m[x.game_key]={c:favDay(x.created_at),t:x.created_at,s:s};if(!o||o.s!==s)zm=true}); // „przeczytane” tylko rośnie (zapis stąd mógł jeszcze nie dotrzeć do bazy)
+  Object.keys(f.m).forEach(function(k){if(!m[k])zm=true});if(!zm)return;
+  FAV={ok:true,u:u.id,m:m,busy:Object.create(null)};favUI();vsUsun(["#/ulubione","#/steam"])}
+async function odsSteam(u){if(!steamBooted||STEAM.loading||(STEAM.st!=="linked"&&STEAM.st!=="none"))return;
+  var pol=STEAM.st==="linked",r=await sb.from("steam_links").select("games_at").maybeSingle();if(r.error)throw r.error;
+  if(!me()||me().id!==u.id||STEAM.loading||(STEAM.st==="linked")!==pol)return;
+  if(!!r.data!==pol)return steamLoad(); // konto Steam połączone albo odłączone na innym urządzeniu
+  if(!pol)return;
+  await stSeenLoad(); // przeczytane nowości (kropki)
+  var stary=!r.data.games_at||Date.now()-new Date(r.data.games_at).getTime()>12*3600e3,w=null;
+  if(stary&&Date.now()-ODS.st>36e5){ODS.st=Date.now();var x=await sb.functions.invoke("steam",{body:{action:"games",refresh:false}});w=x&&x.data&&x.data.row}
+  else if(!stary&&r.data.games_at!==(STEAM.row&&STEAM.row.games_at)){var q=await sb.from("steam_links").select("steam_id,persona,avatar,games,is_private,games_at").maybeSingle();w=!q.error&&q.data}
+  if(w&&me()&&me().id===u.id&&STEAM.st==="linked"&&!STEAM.loading){STEAM.row=w;stCache(w);steamUI()}}
+async function odsKat(){if(!items.length||!KAT_PEL)return;
+  var kt=await katCzas();if(!kt)throw 0;if(kt<=ODS.kt)return;
+  var my=KAT_SEQ,a=await Promise.all([fetch(KAT_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}),CM?sb.rpc("approved_changes_od",{p_od:new Date(kt-7200000).toISOString()}):{data:[]}]);
+  if(a[1].error)throw a[1].error;if(my!==KAT_SEQ||!KAT_PEL)return; // w międzyczasie katalog wczytał się inną drogą
+  var d=JSON.parse(a[0]);if(!Array.isArray(d)||!d.length)return;
+  var przed=JSON.stringify(items);ODS.kt=kt;JSON_T=kt;baseItems=katNorm(d);items=a[1].data&&a[1].data.length?katNorm(mergeApproved(a[1].data)):baseItems;katZapisz(a[0],kt);
+  if(JSON.stringify(items)!==przed){odsStraz();refresh(true);katPel()}}
+function odsStraz(){["week","leader","news","wiesci","kombox","ocbox","stats"].forEach(function(i){htmlGuard($(i))})} // taka sama treść nie jest wstawiana drugi raz
+function odsWroc(){if(document.hidden)return;var t=Date.now(),u=me();
+  if(CM&&authReady&&u&&!ODS.b&&t-ODS.k>=6e4){ODS.k=t;ODS.b=1;
+    odsSesja(u).then(function(ok){if(!ok)throw 0;return Promise.all([odsFav(u),odsSteam(u)])}).catch(function(){ODS.k=0}).then(function(){ODS.b=0})}
+  if(t-ODS.kat>=6e5){ODS.kat=t;odsKat().catch(function(){ODS.kat=0});
+    if(CM){odsStraz();renderSide();loadWiesci();loadKom();if(!onOc)loadOceny()}}} // renderSide = „5 min temu” liczone od nowa; strona Ocen wczytuje swoje dane przy każdym wejściu
+document.addEventListener("visibilitychange",odsWroc);
 function favReady(g){return g.pl==="of"||g.status==="Gotowe"||g.status==="Beta"}
 function favTag(g){var s=g.status||"";if(g.pl==="of"||s==="Gotowe")return["ok","✓ Można grać po polsku"];if(s==="Beta")return["ok","✓ Można grać (wersja beta)"];
   if(s==="Zapowiedź"||s==="Premiera")return["wait","<i class=ik-cal></i> "+esc(s)];return["wip","<i class=ik-glass></i> "+esc((s||"W przygotowaniu")+(s==="W trakcie"&&g.prog?" "+g.prog+"%":""))]} // (4.12) tekst zabezpieczony tutaj, ikonka zostaje ikonką
@@ -5984,21 +6024,23 @@ function platJedna(v){var o=[];String(v||"").split(",").forEach(function(x){x=x.
 // Przy wejściu pokazujemy od razu zapamiętaną wersję, a w tle pobieramy świeżą (z serwera, ale przy braku zmian serwer odpowiada krótko „bez zmian”).
 // Jeśli świeża różni się od zapamiętanej, rysujemy katalog jeszcze raz i zapamiętujemy nową wersję.
 var KAT_CACHE="gp-katalog-v1",KAT_URL="/spolszczenia.json";
+function katNorm(d){d.forEach(function(g){if(g.status==="W toku")g.status="Beta";if(g.platform)g.platform=platJedna(g.platform)});return d}
 function katUse(d,kt){
   KAT_PEL=false; // (5.12) nowy katalog bez zatwierdzonych zmian – „nowe” przy Steamie liczymy dopiero po approved_changes (przy drugim wczytaniu katalogu migało „2”)
-  d.forEach(function(g){if(g.status==="W toku")g.status="Beta";if(g.platform)g.platform=platJedna(g.platform)});baseItems=d;items=d;refresh();if(window.scianaKat)scianaKat(d);if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
+  katNorm(d);baseItems=d;items=d;refresh();if(window.scianaKat)scianaKat(d);if(typeof steamUI==="function"){steamUI();if(onSteam)renderSteam()}
   try{if(onFav)renderFav();if(onProf)renderProf();if(onOc)renderOc();if(onPul&&PUL.baza)renderPul()}catch(e){}
   if(!CM)setTimeout(katPel,0); // bez bazy nie ma zatwierdzonych zmian – katalog jest od razu pełny
   // (9.12) z bazy tylko zmiany zatwierdzone po ostatnim przebiegu automatu (czas tej wersji katalogu, 2 godz. zapasu) – wcześniej za każdym wejściem cała lista (ok. 800 zmian, 420 KB)
   // kt = czas wersji katalogu (katalog-czas.json); 0 = nieznany → cała lista jak dawniej. Gdy funkcji approved_changes_od nie ma w bazie – też cała lista.
   var my=++KAT_SEQ,ktv=0;
-  if(CM)Promise.resolve(kt).then(function(v){ktv=+v||0;return ktv?sb.rpc("approved_changes_od",{p_od:new Date(ktv-7200000).toISOString()}):sb.rpc("approved_changes")}).then(function(r){return r.error&&ktv?sb.rpc("approved_changes"):r}).then(function(r){if(my!==KAT_SEQ)return; /* w międzyczasie przyszła nowsza wersja katalogu – ona sama dociągnie zmiany */JSON_T=ktv||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);if(my===KAT_SEQ)katPel()})}
+  if(CM)Promise.resolve(kt).then(function(v){ktv=+v||0;if(my===KAT_SEQ)ODS.kt=ktv;return ktv?sb.rpc("approved_changes_od",{p_od:new Date(ktv-7200000).toISOString()}):sb.rpc("approved_changes")}).then(function(r){return r.error&&ktv?sb.rpc("approved_changes"):r}).then(function(r){if(my!==KAT_SEQ)return; /* w międzyczasie przyszła nowsza wersja katalogu – ona sama dociągnie zmiany */JSON_T=ktv||Infinity;if(r.error){console.warn("approved_changes:",r.error.message);katPel();return}if(r.data&&r.data.length){items=mergeApproved(r.data);items.forEach(function(g){if(g.status==="W toku")g.status="Beta"});refresh()}katPel()}).catch(function(e){console.warn("approved_changes:",e);if(my===KAT_SEQ)katPel()})}
 var KAT_SEQ=0;
 // czas wersji katalogu z katalog-czas.json (pobierany od razu w <head>, jak spolszczenia.json); 0 = brak pliku / błąd
 function katCzas(){var p=window.__KCZ;window.__KCZ=null;return (p||fetch("/katalog-czas.json",{cache:"no-cache"})).then(function(x){return x.ok?x.json():null}).then(function(k){return (k&&Date.parse(k.t))||0}).catch(function(){return 0})}
 // (5.12) katalog razem z zatwierdzonymi zmianami (nowe wersje) – dopiero wtedy liczymy „nowe” przy grach ze Steama.
 // Wcześniej licznik liczył na starszych wersjach: mignęło np. „2”, które znikało po doczytaniu zmian.
 var KAT_PEL=false;function katPel(){KAT_PEL=true;if(typeof steamUI==="function"){steamUI();if(typeof onSteam!=="undefined"&&onSteam)renderSteam()}if(typeof favUI==="function"&&me())favUI()}
+function katZapisz(t,kt){try{if(window.caches)caches.open(KAT_CACHE).then(function(c){return c.put(KAT_URL,new Response(t,{headers:{"Content-Type":"application/json","x-kt":String(kt||0)}}))}).catch(function(){})}catch(e){}}
 function loadCatalog(){
   var pre=window.__SPJ,shown=null;window.__SPJ=null;
   var net=(pre||fetch("/spolszczenia.json",{cache:"no-cache"})).then(function(r){if(!r.ok)throw 0;return r.text()});
@@ -6007,7 +6049,7 @@ function loadCatalog(){
   cached.then(function(c){var t=c&&c.t;if(t&&shown===null){try{var d=JSON.parse(t);if(Array.isArray(d)&&d.length){shown=t;katUse(d,c.kt)}}catch(e){}}});
   return net.then(function(t){
     if(t!==shown){var d=JSON.parse(t);shown=t;katUse(d,ktNet)}
-    try{if(window.caches)ktNet.then(function(kt){return caches.open(KAT_CACHE).then(function(c){return c.put(KAT_URL,new Response(t,{headers:{"Content-Type":"application/json","x-kt":String(kt||0)}}))})}).catch(function(){})}catch(e){}
+    ktNet.then(function(kt){katZapisz(t,kt)});
   }).catch(function(){if(shown!==null)return;
     $("count").textContent="Nie udało się wczytać spolszczenia.json. Jeśli otwierasz plik z dysku, uruchom lokalny serwer (instrukcja w README) albo wgraj stronę na hosting."})}
 if(CM&&/type=recovery/.test(location.hash||"")){sb.auth.getSession().then(function(r){if(r.data&&r.data.session){history.replaceState(null,"",location.pathname);showNewPass()}})}

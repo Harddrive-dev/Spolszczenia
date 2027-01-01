@@ -10413,8 +10413,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.8",
-        "upd": "2026-12-31"
+        "ver": "1.9",
+        "upd": "2027-01-01"
       }
     ],
     "opis": "Kolejna odsłona wymagającej serii akcji Team Ninja w Japonii okresu Sengoku. Bohater może przełączać się między stylem samuraja i ninja.",
@@ -32897,5 +32897,24 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
+  },
+  {
+    "game": "Bayonetta Origins: Cereza and the Lost Demon",
+    "platform": "PC, Nintendo Switch",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "VetSpolszczenia",
+    "link": "https://vetspolszczenia.pl/projekt.html?id=bayonetta-origins-cereza-and-the-lost-demon",
+    "genre": "Akcja",
+    "dodano": "2027-01-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/bayonetta-origins-cereza-and-the-lost-demon-2bbb342f.webp",
+    "opis": "Bayonetta Origins: Cereza and the Lost Demon to przygodowa gra akcji, wydana w 2023 roku przez Nintendo na Nintendo Switch, stworzona przez studio PlatinumGames. Bohaterką jest młoda Cereza, która wyrusza do zakazanego Lasu Avalon, aby odnaleźć moc mogącą uratować jej uwięzioną matkę, a towarzyszy jej demon Cheshire zamieszkujący pluszową zabawkę w kształcie kota.",
+    "instrPaczka": 1,
+    "upd": "2027-01-01",
+    "tworcy": [
+      "Vetix"
+    ]
   }
 ]

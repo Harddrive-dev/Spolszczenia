@@ -32810,9 +32810,13 @@
     "link": "https://ryslaw.pl/lands-of-lore/",
     "genre": "RPG",
     "dodano": "2027-01-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/lands-of-lore-b29565cb.webp",
+    "img": "https://cdn.grypopolsku.pl/okladki/lands-of-lore-16950efa.webp",
     "opis": "Klasyczny dungeon crawler od twórców „Eye of the Beholder”. Poprowadź drużynę śmiałków przez lochy, lasy i bagna, znajdź lekarstwo dla umierającego króla Ryszarda i powstrzymaj wiedźmę Scotię.",
-    "upd": "2027-01-01"
+    "upd": "2027-01-01",
+    "zmiana": {
+      "kto": "Harddrive",
+      "dzien": "2027-01-01"
+    }
   },
   {
     "game": "Bayonetta Origins: Cereza and the Lost Demon",

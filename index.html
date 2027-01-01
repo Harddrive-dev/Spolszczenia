@@ -4266,6 +4266,7 @@ function pfPowiadomienia(h,pw,seen){var km=[],pk=[],sum=0,sn=seen?new Date(seen)
     var meta=gl(g)+(l?'<a class="pfbtn" href="'+esc(l)+'">'+(x.typ==="odp"?"↩ Odpowiedz":"Zobacz")+'</a>':'');
     if(x.typ==="like"){var o=grp[x.kom_id];if(o){o.n++;o.pkt+=x.pkt?1:0;o.nw=o.nw||nw;return}
       o=grp[x.kom_id]={like:1,n:1,pkt:x.pkt?1:0,t:t,nw:nw,q:x.moj,meta:meta,l:l};km.push(o)}
+    else if(x.typ==="wzm")km.push({t:t,nw:nw,h:item('@','po','<b>'+esc(x.kto||"Gracz")+'</b> wspomina o Tobie',cyt(x.tresc,110),'<span class="pfgr">we wpisie '+esc(cyt(x.moj,40))+'</span>'+meta,t,nw,l)});   // (1.01.2027) oznaczenie @nick
     else km.push({t:t,nw:nw,h:item('<i class=ik-chat></i>','po','<b>'+esc(x.kto||"Gracz")+'</b> odpowiada na Twój wpis',cyt(x.tresc,110),'<span class="pfgr">do '+esc(cyt(x.moj,40))+'</span>'+meta,t,nw,l)})});
   km.forEach(function(o){if(o.like)o.h=item('<i class=ik-kciuk></i>','pl','Twój wpis '+(o.n>1?'dostał <b>'+o.n+' × <i class=ik-kciuk></i></b>':'dostał <i class=ik-kciuk></i>')+(o.pkt?' <span class="pfpk">+'+o.pkt+' pkt</span>':''),cyt(o.q),o.meta,o.t,o.nw,o.l)});
   km.sort(function(a,b){return b.t-a.t});pk.sort(function(a,b){return b.t-a.t});
@@ -4669,9 +4670,10 @@ var WM={z:null,list:null,msgs:null,more:false,p:null,st:null,err:"",busy:false,u
 async function loadMsgN(){if(!CM||!me()){MSGN=0;powUI();return}if(!MSGN){MSGN=hdrC("msg");powUI()}try{var r=await sb.rpc("wiadomosci_nowe");if(!r.error&&me()){MSGN=+r.data||0;hdrC("msg",MSGN)}}catch(e){}powUI()}
 // powiadomienia i wiadomości: co 30 s + od razu po powrocie do karty (przeczytane na innym urządzeniu znikają bez odświeżania)
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&me()){loadPowN();loadMsgN()}});
-// (1.01.2027) NA ŻYWO: gdy działa połączenie z naszym serwerem (powiad.js, GPNZ), nowości przychodzą same, a baza jest pytana co 5 min zamiast co 30 s
+// (1.01.2027) NA ŻYWO: gdy działa połączenie z naszym serwerem (powiad.js, GPNZ), nowości przychodzą same, a baza jest pytana co 5 min zamiast co 30 s.
+// Sygnał „pow” dostają też admin i moderatorzy, gdy zmieni się coś w Zgłoszeniach, skargach albo szkicach newsów
 setInterval(function(){if(!document.hidden&&me()&&!(window.GPNZ&&GPNZ.pomin("glowna",3e5))){loadPowN();loadMsgN();komSync();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}},30000);
-document.addEventListener("gp-nazywo",function(e){var k=e.detail.k,w=k==="start";if(!me())return;if(w||k==="pow")loadPowN();if(w||k==="kom")komSync();if(w||k==="msg"){loadMsgN();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}});
+document.addEventListener("gp-nazywo",function(e){var k=e.detail.k,w=k==="start";if(!me())return;if(w||k==="pow"){loadPowN();if(isMod())loadSubCount()}if(w||k==="kom")komSync();if(w||k==="msg"){loadMsgN();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}});
 function wmKiedy(t){var d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):pfDzien(t)}
 function wmAv(url,n,cl){return /^https:\/\//i.test(url||"")?'<span class="wmav '+(cl||"")+'" style="background:hsl('+avHue(n)+',70%,70%)"><img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">'+esc(String(n||"?").charAt(0).toUpperCase())+'</span>':'<span class="wmav '+(cl||"")+'" style="background:hsl('+avHue(n)+',70%,70%)">'+esc(String(n||"?").charAt(0).toUpperCase())+'</span>'}
 function wmListHtml(d){var L=WM.list;if(!L)return '<p class="msg"><span class="spn"></span>Wczytywanie…</p>';

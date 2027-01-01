@@ -15,7 +15,7 @@
   window.gpLicznikStop=function(){try{localStorage.setItem("umami.disabled","1")}catch(e){}};   // Pulpit admina: ta przeglądarka przestaje się liczyć
 })();
 // 3) (3.12) podpowiedź „Twoje gry ze Steam” poza stroną główną – doczytywana tylko, gdy nikt jej jeszcze nie zamknął
-(function(){try{if(localStorage.getItem("steam.tip")||window.gpH||location.pathname==="/"||location.pathname==="/index.html")return;var s=document.createElement("script");s.src="/steamtip.js?v=5";s.defer=true;document.head.appendChild(s)}catch(e){}})();
+(function(){try{if(localStorage.getItem("steam.tip")||window.gpH||location.pathname==="/"||location.pathname==="/index.html")return;var s=document.createElement("script");s.src="/steamtip.js?v=6";s.defer=true;document.head.appendChild(s)}catch(e){}})();
 // 3b) (6.12) pulsujący napis „NOWOŚCI” nad przyciskiem Aktualności – (17.12) usunięty na prośbę właściciela; zostaje tylko miejsce nad paskiem (bez skoku układu)
 (function(){try{var st=document.createElement("style");st.textContent='.hbar .btns{padding-top:11px!important;margin-top:-7px}';document.head.appendChild(st)}catch(e){}})();
 // 4) (5.12) Tawerna w pasku u góry: liczba nowych wpisów od ostatniej wizyty w Tawernie („Tawerna 3”) + jeden błysk przycisku na wizytę.

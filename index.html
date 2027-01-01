@@ -242,6 +242,7 @@ textarea{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--lin
 .hql a.hqi:hover,.hql a.hqi.akt{background:rgba(255,255,255,.06)}.hql a.hqi:hover b,.hql a.hqi.akt b{color:var(--accent)}
 .hql .thumb{width:34px;height:50px;border-radius:5px;flex:none}.hql .hqt{min-width:0;display:flex;flex-direction:column;gap:1px}.hql .hqt b{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hql .hqt small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hql .hqw{display:block;width:100%;padding:10px 12px;background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;text-align:center}.hql .hqw:hover,.hql .hqw.akt{background:rgba(255,255,255,.06)}
+.hql .hqp{padding:10px 16px 8px;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}.hql .hqp b{color:var(--text)}.hql .hqd{padding:9px 12px 10px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}.hql .hqd button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}.hql .hqd button:hover{text-decoration:underline}
 .hql .hqn{padding:14px 12px;color:var(--muted);font-size:14px;text-align:center}.hql .hqn b{color:var(--text)}.hql .hqn button{margin-top:8px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}.hql .hqn button:hover{background:var(--accent);color:#1f1513}
 @media(max-width:600px){.hero{padding:12px 14px}.hero h2{font-size:21px}.hero p{font-size:14px}.hero .hb{padding:0 14px}.hero .hs{position:relative}.hero .hsw{position:static}}
 .featrow .feat{margin-bottom:0}
@@ -2114,15 +2115,41 @@ function spUpdKey(o,n){return !!(o&&n&&((o.ver&&o.ver!=="—"&&n.ver&&n.ver!=="�
 // Wyszukiwanie ignoruje wielkość liter, polskie znaki i interpunkcję; wszystkie słowa muszą wystąpić, w dowolnej kolejności.
 // Liczby rzymskie jako osobne słowa (II–XX) zamieniane na arabskie – „gta 6” znajdzie „Grand Theft Auto VI” i odwrotnie
 var SRCH_RZ={ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10,xi:11,xii:12,xiii:13,xiv:14,xv:15,xvi:16,xvii:17,xviii:18,xix:19,xx:20};
-function srchNorm(t){return String(t||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").map(function(w){return SRCH_RZ[w]?String(SRCH_RZ[w]):w}).join(" ")}
+function srchNorm(t){var o=[],r=[],d=function(){if(r.length>2)o.push(r.join(""));else o=o.concat(r);r=[]};String(t||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’`]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").forEach(function(w){if(w.length===1&&!/\d/.test(w))r.push(w);else{d();o.push(w)}});d();return o.map(function(w){return SRCH_RZ[w]?String(SRCH_RZ[w]):w}).join(" ")} // „S.T.A.L.K.E.R.” = „stalker”
 function srchWords(t){return srchNorm(t).split(" ").filter(Boolean)}
 // Skróty z pierwszych liter tytułu (liczby w całości): „wow” → World of Warcraft, „gta” → Grand Theft Auto, „rdr2” → Red Dead Redemption 2, „kcd” → Kingdom Come: Deliverance. Od 3 znaków.
 function srchInit(g){var w=srchWords(g.game);if(w[0]==="the"&&w.length>2)w=w.slice(1);return w.map(function(x){return /^\d+$/.test(x)?x:x.charAt(0)}).join("")}
-function srchIniHit(g,x){return x.length>=3&&/^[a-z0-9]+$/.test(x)&&srchInit(g).indexOf(x)===0}
-function srchHit(g,w){if(!w.length)return true;var h=srchNorm((g.game||"")+" "+(g.author||"")+" "+authorsOf(g).join(" ")+" "+grOsoby(g));return w.every(function(x){return h.indexOf(x)>-1||srchIniHit(g,x)})}
+// (1.01.2027) znormalizowany tytuł i autorzy gry trzymane przez 5 s – przy pisaniu liczymy to raz, a nie przy każdej literze
+var SRCHD={t:0,m:null};
+function srchDane(g){var t=Date.now();if(!SRCHD.m||t-SRCHD.t>5000)SRCHD={t:t,m:new WeakMap()};var l=SRCHD.m.get(g);if(l)return l;var n=srchNorm(g.game),a=srchNorm((g.author||"")+" "+authorsOf(g).join(" ")+" "+grOsoby(g));
+  l={n:n,s:n.replace(/ /g,""),w:n.split(" ").filter(Boolean),a:a.split(" ").filter(function(x,i,T){return x.length>3&&T.indexOf(x)===i}),h:n+" "+a,i:srchInit(g)};SRCHD.m.set(g,l);return l}
+function srchIniHit(g,x){return x.length>=3&&/^[a-z0-9]+$/.test(x)&&srchDane(g).i.indexOf(x)===0}
+function srchHit(g,w,raz){if(!w.length)return true;var l=srchDane(g);return w.every(function(x){return l.h.indexOf(x)>-1||raz&&x.length>5&&l.s.indexOf(x)>-1||srchIniHit(g,x)})} // raz = także tytuł pisany bez odstępów: „spiderman”, „halflife”, „farcry”
+// (1.01.2027) Literówki: gdy nic nie pasuje dokładnie, szukamy tytułów podobnych („residnet evil”, „holow knight”, „spiderman”). Wyniki dokładne (srchHit) zawsze mają pierwszeństwo.
+// Porównanie słowo po słowie (ile liter różnicy; dwie zamienione sąsiednie litery = jedna różnica) i całych nazw bez odstępów. Ostatnie słowo może być niedopisane.
+function litOdl(a,b,k,pre){var n=a.length,m=b.length,i,j,v,mn,best=99;if(n-m>k||!pre&&m-n>k)return 99;if(pre&&m>n+k)m=n+k;
+  var p2=null,p=[],c;for(j=0;j<=m;j++)p[j]=j;
+  for(i=1;i<=n;i++){c=[i];mn=i;for(j=1;j<=m;j++){v=a[i-1]===b[j-1]?p[j-1]:1+Math.min(p[j-1],p[j],c[j-1]);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]&&p2[j-2]+1<v)v=p2[j-2]+1;c[j]=v;if(v<mn)mn=v}if(mn>k)return 99;p2=p;p=c}
+  if(!pre)return p[m];for(j=0;j<=m;j++)if(p[j]<best)best=p[j];return best}
+// a = wpisane, b = z katalogu: do 3 liter bez pomyłek, 4–5 jedna, od 6 dwie, od 12 trzy; pomylona pierwsza litera = najwyżej ta jedna pomyłka i tylko w dłuższych słowach
+function litKara(a,b,k,pre){if(a[0]!==b[0]&&!(a[0]===b[1]&&a[1]===b[0])){if(a.length<6)return 99;k=Math.min(k,1)}if(!k)return 99;var d=litOdl(a,b,k,pre);return d>k?99:a[0]!==b[0]?d+.6:d}
+function srchLit(list,w){var q=w.join(""),L=w.length,o=[],pam=w.map(function(){return Object.create(null)});if(q.length<4||q.length>60)return o;
+  function slowo(i,y,aut){var x=w[i],n=x.length,P=pam[i],ost=i===L-1;if(y in P)return P[y];var k=n<4||L===1&&n<5?0:n<6?1:n<12?2:3;if(aut)k=Math.min(k,n<10?1:2);
+    return P[y]=x===y?0:y.indexOf(x)===0?(ost?.05:.3):/^\d+$/.test(x)||/^\d+$/.test(y)?99:n>3&&y.indexOf(x)>0?.4:Math.min(litKara(x,y,k),ost&&n>4&&!aut?litKara(x,y,n<9?1:2,true)+.1:99)}
+  list.forEach(function(g){var l=srchDane(g),s=0,na=0,i,j,v,m;
+    for(i=0;i<L&&s<99;i++){m=99;for(j=0;j<l.w.length;j++){v=slowo(i,l.w[j]);if(v<m)m=v}if(w[i].length>2&&l.i.indexOf(w[i])===0)m=Math.min(m,.2);
+      if(m===99){na=1;for(j=0;j<l.a.length;j++){v=slowo(i,l.a[j],1);if(v+.7<m)m=v+.7}}s=m===99?99:s+m}
+    if(s>0&&q.length>5)[l.s,l.w[0]==="the"?l.s.slice(3):""].forEach(function(t,z){if(!t)return;j=t.indexOf(q);if(j===0)s=Math.min(s,.1);else if(j>0)s=Math.min(s,.5);   // cała nazwa bez odstępów: „residentevil”
+      else{var k=Math.min(3,Math.floor(q.length/5));if(!(t.slice(0,q.length+k).match(/\d+/g)||[]).join().indexOf((q.match(/\d+/g)||[]).join())){v=litKara(q,t,k,true);if(v<99)s=Math.min(s,v+.2)}}});
+    if(s<99)o.push({g:g,na:na&&s>=.7,k:s+(l.n.slice(0,2)===w[0].slice(0,2)?0:.1)+Math.min(.09,Math.abs(l.s.length-q.length)/400)})});
+  o.sort(function(a,b){return a.k-b.k||(a.g.game||"").localeCompare(b.g.game||"","pl")});
+  var r=o.filter(function(x){return x.k<=o[0].k+1&&(o[0].na||!x.na)}).map(function(x){return x.g});r.k=o.length?o[0].k:99;return r}
+// wyniki dokładne, a gdy nie ma żadnego – podobne (r.lit)
+function srchZnajdz(list,w){var r=list.filter(function(g){return srchHit(g,w)});if(r.length||!w.length)return r;r=list.filter(function(g){return srchHit(g,w,1)});if(r.length)return r;r=srchLit(list,w);r.lit=r.length>0;return r}
+function srchMamy(w){return items.some(function(g){return srchHit(g,w)})||srchLit(items,w).k<1.4} // mamy taką grę, najwyżej z jedną pomyloną literą (Pulpit: „Szukane, a nieznalezione”)
 function filtered(){
-  var q=srchWords($("q").value),p=$("fp").value,t=$("ft").value,gn=$("fg").value,s=$("fs").value,so=$("sort").value,fz=$("fz").value;
-  var r=items.filter(function(g){return(VIEW==="all"||(VIEW==="lk"?hasLk(g):VIEW==="du"?hasDub(g):hasSp(g)))&&(!p||pcats(g).indexOf(p)>-1)&&(!t||spTyp(g,t))&&(!gn||g.genre===gn)&&(!s||spHas(g,"status",s))&&fzOk(g,fz)&&srchHit(g,q)});
+  var q=srchWords($("q").value),p=$("fp").value,t=$("ft").value,gn=$("fg").value,s=$("fs").value,so=$("sort").value,fz=$("fz").value,zn=q.length?srchZnajdz(items,q):items;
+  var r=zn.filter(function(g){return(VIEW==="all"||(VIEW==="lk"?hasLk(g):VIEW==="du"?hasDub(g):hasSp(g)))&&(!p||pcats(g).indexOf(p)>-1)&&(!t||spTyp(g,t))&&(!gn||g.genre===gn)&&(!s||spHas(g,"status",s))&&fzOk(g,fz)});r.lit=zn.lit&&r.length>0;if(r.lit&&so==="game")return r; // podobne tytuły zostają w kolejności trafności
   r.sort(function(a,b){if(so==="ocena"){var x=ocNaj(a),y=ocNaj(b);return (y?1:0)-(x?1:0)||(y&&x?y.a-x.a||y.n-x.n:0)||(a.game||"").localeCompare(b.game||"","pl")}return so==="game"?(a.game||"").localeCompare(b.game||"","pl"):so==="upd"?nk(b).localeCompare(nk(a))||(b.dodano||"").localeCompare(a.dodano||"")||items.indexOf(b)-items.indexOf(a):pct(b.prog)-pct(a.prog)});
   return r}
 var page=1,PS=25;
@@ -2191,11 +2218,11 @@ $("kath").addEventListener("click",function(e){var b=e.target.closest&&e.target.
 var SZ0={t:0,b:{}};
 function szukZero(ile){clearTimeout(SZ0.t);if(ile||!$("q"))return;var q=$("q").value,f=q.toLowerCase().replace(/\s+/g," ").trim();
   if(f.length<3||f.length>40||/[@/\\]|https?:|www\.|\d{6}|\d[\d -]{7}/.test(f)||SZ0.b[f])return;
-  SZ0.t=setTimeout(function(){var w=srchWords(f);if($("q").value!==q||!items.length||!w.length||SZ0.b[f]||items.some(function(g){return srchHit(g,w)}))return;SZ0.b[f]=1;if(window.gpZd)gpZd("szukane0",{q:f})},1500)}
+  SZ0.t=setTimeout(function(){var w=srchWords(f);if($("q").value!==q||!items.length||!w.length||SZ0.b[f]||srchMamy(w))return;SZ0.b[f]=1;if(window.gpZd)gpZd("szukane0",{q:f})},1500)}
 function render(){
   syncBar();var all=filtered(),pages=Math.max(1,Math.ceil(all.length/PS));if(page>pages)page=pages;if(page<1)page=1;saveF();
   var r=all.slice((page-1)*PS,page*PS);
-  $("count").textContent=all.length?"Wyświetlono "+((page-1)*PS+1)+"–"+((page-1)*PS+r.length)+" z "+all.length+(all.length!==items.length?" (wszystkich: "+items.length+")":"")+" gier":"Wyświetlono 0 z "+items.length+" gier";
+  $("count").textContent=(all.lit?"Nie znaleźliśmy „"+$("q").value.trim()+"”, pokazujemy podobne tytuły. ":"")+(all.length?"Wyświetlono "+((page-1)*PS+1)+"–"+((page-1)*PS+r.length)+" z "+all.length+(all.length!==items.length?" (wszystkich: "+items.length+")":"")+" gier":"Wyświetlono 0 z "+items.length+" gier");
   $("pager").innerHTML=pagerHtml(pages);
   szukZero(all.length);
   if(!all.length){setHtml($("tb"),'<tr><td colspan="7" class="empty">Brak wyników.</td></tr>');setHtml($("cards"),'<div class="empty">Brak wyników.</div>');return}
@@ -2210,11 +2237,11 @@ function stats(){
   function zamknij(){l.style.display="none";l.innerHTML="";akt=-1;q.setAttribute("aria-expanded","false")}
   function doKatalogu(){var v=q.value.trim();zamknij();if(typeof clearFlt==="function")clearFlt();$("q").value=v;page=1;render();var f=$("fbar");if(f)window.scrollTo({top:f.getBoundingClientRect().top+window.pageYOffset-(W2?92:70),behavior:"smooth"})}
   function rys(){var v=q.value.trim(),w=srchWords(v);if(v.length<2||!w.length||!items.length){zamknij();return}
-    var n=srchNorm(v),r=items.filter(function(g){return srchHit(g,w)});
-    r.sort(function(x,y){var a=srchNorm(x.game||""),c=srchNorm(y.game||""),p=(a.indexOf(n)===0?0:a.indexOf(n)>-1?1:2)-(c.indexOf(n)===0?0:c.indexOf(n)>-1?1:2);return p||(x.game||"").localeCompare(y.game||"","pl")});
-    var h=r.slice(0,6).map(function(g){var au=authorsOf(g).join(", ");
+    var n=srchNorm(v),r=srchZnajdz(items,w);
+    if(!r.lit)r.sort(function(x,y){var a=srchNorm(x.game||""),c=srchNorm(y.game||""),p=(a.indexOf(n)===0?0:a.indexOf(n)>-1?1:2)-(c.indexOf(n)===0?0:c.indexOf(n)>-1?1:2);return p||(x.game||"").localeCompare(y.game||"","pl")});
+    var h=(r.lit?'<div class="hqp">Nie znaleźliśmy „<b>'+esc(v)+'</b>”. Czy chodziło o:</div>':"")+r.slice(0,6).map(function(g){var au=authorsOf(g).join(", ");
       return '<a class="hqi" role="option" href="/gra/'+esc(keyOf(g))+'/">'+thumb(g)+'<span class="hqt"><b>'+esc(g.game)+'</b><small>'+esc(platSkrot(g.platform))+' · '+esc(g.pl==="of"&&!g.link?"Oficjalne PL":(g.type||"—")+(au?" · "+au:""))+'</small></span></a>'}).join("");
-    if(r.length)h+='<button type="button" class="hqw" data-hq="all">'+(r.length>6?"Pokaż wszystkie wyniki ("+r.length+") →":"Pokaż w katalogu →")+'</button>';
+    if(r.length)h+='<button type="button" class="hqw" data-hq="all">'+(r.length>6?"Pokaż wszystkie wyniki ("+r.length+") →":"Pokaż w katalogu →")+'</button>'+(r.lit?'<div class="hqd">To nie to? <button type="button" data-hq="dodaj">Zgłoś spolszczenie</button></div>':"");
     else h='<div class="hqn">Nie mamy jeszcze spolszczenia do „<b>'+esc(v)+'</b>”.<br><button type="button" data-hq="dodaj">Znasz takie? Zgłoś spolszczenie</button></div>';
     l.innerHTML=h;l.style.display="";akt=-1;q.setAttribute("aria-expanded","true")}
   function zaznacz(d){var e=l.querySelectorAll(".hqi,.hqw");if(!e.length)return;akt=(akt+d+e.length)%e.length;for(var i=0;i<e.length;i++)e[i].classList.toggle("akt",i===akt);e[akt].scrollIntoView({block:"nearest"})}
@@ -2321,8 +2348,8 @@ function fUI(){fDevUI();var st=$("f_status").value;$("f_progl").style.display=is
   var o=fLinkOwner($("f_link").value),lh=$("f_lhint");if(o){lh.innerHTML="<i class=ik-alert></i> Ten link jest już w katalogu ("+esc(o.g.game)+(o.a&&o.a!=="—"?", "+esc(o.a):"")+"). Jeśli to nowa wersja, nie musisz go zgłaszać, wystarczy „Zaproponuj zmianę” przy grze.";lh.style.display=""}else lh.style.display="none"}
 var fSugIdx=-1;
 function fSugg(){var box=$("f_sugg"),q=srchWords($("f_game").value),inp=$("f_game");if(!q.length||document.activeElement!==inp){box.style.display="none";inp.setAttribute("aria-expanded","false");return}
-  var r=(items||[]).filter(function(g){var t=srchNorm(g.game);return q.every(function(w){return t.indexOf(w)>-1})});
-  r.sort(function(a,b){var ta=srchNorm(a.game),tb=srchNorm(b.game),qa=q.join(" ");return (ta.indexOf(qa)===0?0:1)-(tb.indexOf(qa)===0?0:1)||ta.length-tb.length});r=r.slice(0,6);
+  var r=(items||[]).filter(function(g){var t=srchNorm(g.game);return q.every(function(w){return t.indexOf(w)>-1})}),pod=!r.length;if(pod){r=srchLit(items||[],q);if(r.k>=1.4)r=[]}   // literówka w nazwie: pokazujemy podobną grę, żeby nie powstał drugi wpis
+  if(!pod)r.sort(function(a,b){var ta=srchNorm(a.game),tb=srchNorm(b.game),qa=q.join(" ");return (ta.indexOf(qa)===0?0:1)-(tb.indexOf(qa)===0?0:1)||ta.length-tb.length});r=r.slice(0,6);
   if(!r.length||(r.length===1&&slug(r[0].game)===slug(inp.value))){box.style.display="none";inp.setAttribute("aria-expanded","false");return}
   fSugIdx=-1;box.innerHTML=r.map(function(g,i){var n=fCnt(g);return '<button type="button" role="option" data-i="'+i+'" data-g="'+esc(g.game)+'">'+esc(g.game)+'<small>w katalogu'+(n?' · '+fPl(n):'')+(g.platform&&g.platform!=="PC"?' · '+esc(g.platform):'')+'</small></button>'}).join("");box.style.display="";inp.setAttribute("aria-expanded","true")}
 function fPick(b){if(!b)return;$("f_game").value=b.getAttribute("data-g");$("f_sugg").style.display="none";$("f_game").setAttribute("aria-expanded","false");fUI();fSave();$("f_link").focus()}
@@ -2384,7 +2411,7 @@ if(FMOB.addEventListener)FMOB.addEventListener("change",syncBar);
 var lastPick=null;
 var RV={fp:"",fg:"",ft:"",fs:""};
 function rpool(){var q=srchWords($("q").value);
-  return items.filter(function(g){return(VIEW!=="lk"||hasLk(g))&&(!RV.fp||pcats(g).indexOf(RV.fp)>-1)&&(!RV.ft||spTyp(g,RV.ft))&&(!RV.fg||g.genre===RV.fg)&&(!RV.fs||spHas(g,"status",RV.fs))&&srchHit(g,q)})}
+  return (q.length?srchZnajdz(items,q):items).filter(function(g){return(VIEW!=="lk"||hasLk(g))&&(!RV.fp||pcats(g).indexOf(RV.fp)>-1)&&(!RV.ft||spTyp(g,RV.ft))&&(!RV.fg||g.genre===RV.fg)&&(!RV.fs||spHas(g,"status",RV.fs))})}
 var rfOpen=false,RF=[["fp","Platforma"],["fg","Gatunek"],["ft","Zakres"],["fs","Status"]];
 function rfBox(forceOpen){
   var act=RF.filter(function(x){return RV[x[0]]}),n=rpool().length;
@@ -4080,7 +4107,7 @@ function favCard(g){var t=favTag(g),k=keyOf(g),ur=favIsNew(g);
   return '<div class="fvc">'+c+'<button class="fvx" type="button" data-fk="'+esc(k)+'" title="Usuń z ulubionych" aria-label="Usuń '+esc(g.game)+' z ulubionych">'+HRT+'</button></div>'}
 function favPl(n,a,b,c){return n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c}
 function renderFavList(){var box=$("favlist");if(!box)return;htmlGuard(box);htmlGuard($("favtabs"));htmlGuard($("favnote"));
-  var fav=favGames(),w=srchWords(FAVV.q),all=fav.filter(function(g){return !w.length||srchHit(g,w)}),un=favUnread();
+  var fav=favGames(),w=srchWords(FAVV.q),all=w.length?srchZnajdz(fav,w):fav.slice(),un=favUnread();
   var tb=$("favtabs");if(tb)tb.innerHTML=FAV_TABS.map(function(t){var n=t[0]==="all"?fav.length:fav.filter(function(g){return favCat(g).indexOf(t[0])>-1}).length;var u=t[0]==="new"?un.length:0;
     return (n||t[0]==="all"||t[0]==="new"||FAVV.tab===t[0])?'<button type="button" data-fvtab="'+t[0]+'" class="'+(FAVV.tab===t[0]?"on":"")+'">'+t[1]+' '+n+(u?'<span class="tnew">'+u+' '+favPl(u,"nowa","nowe","nowych")+'</span>':'')+'</button>':""}).join("");
   document.querySelectorAll("#favview [data-fvsort]").forEach(function(b){b.classList.toggle("on",FAVV.sort===b.getAttribute("data-fvsort"))});
@@ -4175,9 +4202,9 @@ function nwYmd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"
 function nwMonAdd(m,k){var y=+m.slice(0,4),mo=+m.slice(5,7)-1+k;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+"-"+String(mo+1).padStart(2,"0")}
 function nwMonName(m){var s=NWMC[+m.slice(5,7)-1];return s.charAt(0).toUpperCase()+s.slice(1)+" "+m.slice(0,4)}
 function nwFirstMon(){var a=nwAll(),k=a.length?nk(a[a.length-1]):"";return /^\d{4}-\d{2}/.test(k)?k.slice(0,7):nwYmd(new Date()).slice(0,7)}
-function nwPass(g,w){return !(w.length&&!srchHit(g,w))&&(NWV.tab==="all"||nwKind(g)===NWV.tab)}
-function renderNwCal(w){var box=$("nwcal");if(!box)return;var today=nwYmd(new Date()),cur=today.slice(0,7),cm=NWV.cm||cur,cnt={};
-  nwAll().forEach(function(g){var k=nk(g);if(k.slice(0,7)===cm&&nwPass(g,w))cnt[k]=(cnt[k]||0)+1});
+function nwPass(g,zb){return !(zb&&zb.indexOf(g)<0)&&(NWV.tab==="all"||nwKind(g)===NWV.tab)}
+function renderNwCal(w){var box=$("nwcal");if(!box)return;var zb=w.length?srchZnajdz(nwAll(),w):null;var today=nwYmd(new Date()),cur=today.slice(0,7),cm=NWV.cm||cur,cnt={};
+  nwAll().forEach(function(g){var k=nk(g);if(k.slice(0,7)===cm&&nwPass(g,zb))cnt[k]=(cnt[k]||0)+1});
   var vals=Object.keys(cnt).map(function(k){return cnt[k]}).sort(function(a,b){return a-b}),p=function(x){return vals.length?vals[Math.floor(x*(vals.length-1))]:0},t1=p(.4),t2=p(.8);
   var y=+cm.slice(0,4),mo=+cm.slice(5,7)-1,first=new Date(y,mo,1,12),days=new Date(y,mo+1,0).getDate(),pad=(first.getDay()+6)%7,tot=0;
   var h='<div class="ct"><button type="button" class="nav" data-nwm="-1" aria-label="Poprzedni miesiąc"'+(cm<=nwFirstMon()?" disabled":"")+'>‹</button><b>'+esc(nwMonName(cm))+'</b><button type="button" class="nav" data-nwm="1" aria-label="Następny miesiąc"'+(cm>=cur?" disabled":"")+'>›</button></div><div class="cg">'+["Pn","Wt","Śr","Cz","Pt","So","Nd"].map(function(x){return '<div class="cw">'+x+'</div>'}).join("");
@@ -4188,8 +4215,8 @@ function renderNwCal(w){var box=$("nwcal");if(!box)return;var today=nwYmd(new Da
   h+='</div><div class="cs">'+(tot?"W tym miesiącu: <b>"+tot+"</b>":"W tym miesiącu brak zmian")+'</div>';
   box.innerHTML=h}
 function renderNwList(){var box=$("nwlist");if(!box)return;htmlGuard(box);if(!items.length&&box.children.length)return; // przed wczytaniem katalogu zostaje zapamiętany widok
-  var since=nwSince(),w=srchWords(NWV.q),c={all:0,"new":0,upd:0},L=[];
-  nwAll().forEach(function(g){var k=nk(g);if(NWV.d?k!==NWV.d:NWV.m?k.slice(0,7)!==NWV.m:k<since)return;if(w.length&&!srchHit(g,w))return;var t=nwKind(g);c.all++;c[t]++;if(NWV.tab==="all"||NWV.tab===t)L.push(g)});
+  var since=nwSince(),w=srchWords(NWV.q),zb=w.length?srchZnajdz(nwAll(),w):null,c={all:0,"new":0,upd:0},L=[];
+  nwAll().forEach(function(g){var k=nk(g);if(NWV.d?k!==NWV.d:NWV.m?k.slice(0,7)!==NWV.m:k<since)return;if(zb&&zb.indexOf(g)<0)return;var t=nwKind(g);c.all++;c[t]++;if(NWV.tab==="all"||NWV.tab===t)L.push(g)});
   ["all","new","upd"].forEach(function(t){var b=document.querySelector('[data-nwtab="'+t+'"]');if(b){b.classList.toggle("on",NWV.tab===t);b.querySelector(".tn").textContent=c[t]}});
   if(items.length&&KAT_PEL&&!w.length&&!NWV.d&&!NWV.m)try{localStorage.setItem("nw.tn",JSON.stringify(c))}catch(e){} // (17.12) liczby w zakładkach z pamięci przy następnym wejściu – bez skoku
   renderNwCal(w);
@@ -4926,7 +4953,7 @@ function pfGraOtworz(b){var w=b.closest(".pfgraw");if(!w)return;var st=w.querySe
   w.appendChild(p);setTimeout(function(){var q=$("pfgq");if(q)q.focus()},0)}
 function pfGraZamknij(){document.querySelectorAll(".pfgrp").forEach(function(x){x.remove()})}
 function pfGraSzukaj(){var box=$("pfgs"),inp=$("pfgq");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
-  box.innerHTML=(items||[]).filter(function(g){return srchHit(g,q)}).slice(0,6).map(function(g){return '<button type="button" data-pfgk="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
+  box.innerHTML=srchZnajdz(items||[],q).slice(0,6).map(function(g){return '<button type="button" data-pfgk="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
 async function pfGraZapisz(k){var d=PRF.data;if(!d||!d.wlasny||!me())return;var o=pfDod(d).omnie||{},er=$("pfgerr");
   document.querySelectorAll(".pfgrp button").forEach(function(x){x.disabled=true});
   try{var r=await sb.rpc("profil_omnie_zapisz",{p_opis:o.opis||"",p_platformy:o.platformy||[],p_gra:k,p_steam:o.steam||"",p_discord:o.discord||"",p_youtube:o.youtube||""});if(r.error)throw r.error;
@@ -4955,7 +4982,7 @@ function pfSerce(d){var x=pfDod(d),n=+x.serca||0;
 function pfDodZapisz(){var d=PRF.data;if(!d)return;if(d.wlasny)pfCache({data:d,hist:PRF.hist,pow:PRF.pow,seen:PRF.seen});else pfoSet(PRF.key||d.id,d)}
 function omCnt(){var t=$("omopis"),n=$("omn");if(t&&n)n.textContent=t.value.length+" / 400"}
 function omSug(){var box=$("omsg"),inp=$("omgra");if(!box||!inp)return;var q=srchWords(inp.value);if(!q.length){box.innerHTML="";return}
-  box.innerHTML=(items||[]).filter(function(g){return srchHit(g,q)}).slice(0,6).map(function(g){return '<button type="button" data-k="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
+  box.innerHTML=srchZnajdz(items||[],q).slice(0,6).map(function(g){return '<button type="button" data-k="'+esc(keyOf(g))+'"><span>'+esc(g.game)+'</span><small>'+esc(platSkrot(g.platform))+'</small></button>'}).join("")||'<small>Nie ma takiej gry w katalogu.</small>'}
 function omModal(){var d=PRF.data;if(!me()||!d||!d.wlasny)return;var o=pfDod(d).omnie||{},pl=o.platformy||[],g=o.gra&&gameByKey(o.gra);OMG=o.gra||"";
   openModal('<h2 class="avh"><i class=ik-pencil></i> O mnie</h2><p class="msg dsub">To widzą wszyscy na Twoim profilu. Każde pole możesz zostawić puste.</p>'+
     '<label class="oml">Opis <small id="omn"></small><textarea class="t" id="omopis" maxlength="400" rows="5" placeholder="Np. w co grasz, na czym i co lubisz">'+esc(o.opis||"")+'</textarea></label>'+
@@ -5240,7 +5267,7 @@ PUL.sz={q:"",w:null};
 function pulSzAutorzy(q){var m={};(items||[]).forEach(function(g){[String(g.author||"")].concat(g.tworcy||[]).forEach(function(a){a=String(a||"").trim();if(a&&a!=="—"&&srchNorm(a).indexOf(q)>-1)m[a]=(m[a]||0)+1})});
   return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,3).map(function(a){return [a,m[a]]})}
 function pulSzPodp(){if(PUL.sz.w)return "";var q=srchWords(PUL.sz.q),qa=srchNorm(PUL.sz.q||"").trim();if(!q.length)return "";
-  var g=(items||[]).filter(function(x){return srchHit(x,q)}).slice(0,6).map(function(x){return '<button type="button" data-psg="'+esc(keyOf(x))+'"><span>'+esc(x.game)+'</span><small>'+esc(platSkrot(x.platform))+'</small></button>'}).join("");
+  var g=srchZnajdz(items||[],q).slice(0,6).map(function(x){return '<button type="button" data-psg="'+esc(keyOf(x))+'"><span>'+esc(x.game)+'</span><small>'+esc(platSkrot(x.platform))+'</small></button>'}).join("");
   var a=qa.length>1?pulSzAutorzy(qa).map(function(x){return '<button type="button" data-psa="'+esc(x[0])+'"><span>'+esc(x[0])+'</span><small>autor, gier: '+x[1]+'</small></button>'}).join(""):"";
   return a+g||'<p>Nic nie znaleziono</p>'}
 function pulSzWynik(){var w=PUL.sz.w;if(!w)return "";var kaf=function(t,n){return '<div><b>'+(n==null?'…':n===false?'brak':pulN(n))+'</b><span>'+t+'</span></div>'},ok={"24h":"dziś","7d":"7 dni","30d":"30 dni","12m":"12 miesięcy","all":"cały czas"}[w.z],
@@ -5325,7 +5352,7 @@ function pxKonwHtml(){var K=pulKonw(),h='<div class="hd k"><h3>Od wejścia do po
   return h+'<div class="px-du"><b>'+pulN(Math.round(sr*100))+'</b><span>pobrań na 100 wejść</span></div><div class="px-li"><h4>Dużo wejść, mało pobrań. Warto zajrzeć</h4>'+(sl.map(function(x){var g=pulGra(x[0]);return '<a class="px-w" href="/gra/'+encodeURIComponent(x[0])+'/">'+pxGra(x[0])+'<span>'+esc(g.game)+'</span><small>'+pulN(x[1])+' wejść</small><b>'+Math.round(x[2]/x[1]*100)+'</b></a>'}).join("")||'<p class="px-u">Żadna gra nie odstaje od średniej.</p>')+'</div>'}
 function pxSzukHtml(){var U=PUL.U[PUL.zakres],S=U&&U.okres?U.okres.szukane:null,m={};(S||[]).forEach(function(x){var k=srchNorm(x[0]).trim();if(!k)return;if(!m[k])m[k]={t:x[0],n:0};m[k].n+=+x[1]||0});
   // pomijamy to, co w międzyczasie doszło do katalogu
-  var il=(items||[]).length,L=[];if(PUL.jeN!==il){PUL.jeN=il;PUL.je={}}Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).some(function(k){if(!(k in PUL.je)){var w=srchWords(k);PUL.je[k]=items.some(function(g){return srchHit(g,w)})}if(!PUL.je[k])L.push(m[k]);return L.length>=7});
+  var il=(items||[]).length,L=[];if(PUL.jeN!==il){PUL.jeN=il;PUL.je={}}Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).some(function(k){if(!(k in PUL.je)){var w=srchWords(k);PUL.je[k]=srchMamy(w)}if(!PUL.je[k])L.push(m[k]);return L.length>=7});
   return '<div class="hd k"><h3>Szukane, a nieznalezione</h3><small>czego gracze szukają, a my jeszcze nie mamy</small></div>'+(!U&&!PUL.umErr?pxLista(null):S===null?'<p class="px-u">Umami chwilowo nie odpowiada.</p>':pxLista(L,0,"Na razie nikt nie szukał gry, której nie mamy. Liczymy od 30 grudnia."))}
 function pxKimHtml(){var U=PUL.U[PUL.zakres],o=U&&U.okres,h='<div class="hd k"><h3>Kim są odwiedzający</h3><small>same liczby, bez nazwisk i kont</small></div>';if(!U)return h+(PUL.umErr?'<p class="px-u">Umami chwilowo nie odpowiada.</p>':pxLista(null));
   var P=[["Pierwszy raz",o.nowi,"Wracają",o.wraca],["Komputer",o.komputer,"Telefon i tablet",o.telefon],["Tylko jedna strona",o.jedna,"Kilka stron",(+o.wizyty||0)-(+o.jedna||0)]].map(function(x){var s=(+x[1]||0)+(+x[3]||0);if(!s)return '<div><p><span>'+x[0]+'</span><span>'+x[2]+'</span></p><small>Brak danych</small></div>';var a=Math.round(x[1]/s*100);
@@ -5896,8 +5923,9 @@ function renderVote(q0){
     // te same zasady co wyszukiwarka katalogu: bez polskich znaków i interpunkcji, słowa w dowolnej kolejności, autor, skróty (wow, gta, rdr2)
     var w=srchWords(vq.value),q=w.join(" ");if(!q){$("vres").innerHTML="";return}
     var hits=[];
-    items.forEach(function(g){if(!srchHit(g,w))return;var n=srchNorm(g.game),sc;
-      if(n.indexOf(q)===0)sc=0;
+    var zn=srchZnajdz(items,w);zn.forEach(function(g,i){var n=srchNorm(g.game),sc;
+      if(zn.lit)sc=10+i;   // podobne tytuły w kolejności trafności
+      else if(n.indexOf(q)===0)sc=0;
       else if((" "+n).indexOf(" "+q)>-1||(w.length===1&&srchIniHit(g,q)))sc=1;
       else if(w.every(function(x){return n.indexOf(x)>-1||srchIniHit(g,x)}))sc=2;else sc=3;
       hits.push({g:g,sc:sc,n:n})});

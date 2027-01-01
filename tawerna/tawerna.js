@@ -1614,7 +1614,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)czNo
 
 // ---------- (14.12) 🔥 Super okazje: dział „d:okazje” – promocje z okazje.json (VPS, co 30 min, tylko oficjalne sklepy) + czat okazji ----------
 // Najpierw z pamięci („ok.c” promocje, „ok.cz” czat – dane publiczne), plik i baza w tle; przerysowanie tylko przy zmianie (put).
-var OKK="d:okazje",OKURL="https://statystyki.grypopolsku.pl/okazje.json",OKD=null,OKO={p:false,h:false},OKT=0,OKTM=null,OKC=null,OKCT=0,OKCP=0,OKSEND=false;
+var OKK="d:okazje",OKURL="https://statystyki.grypopolsku.pl/okazje.json",OKD=null,OKO={p:false,h:false},OKT=0,OKTM=null,OKC=null,OKCT=0,OKCP=0,OKCNR=0,OKZB=false,OKSEND=false;
 try{OKD=JSON.parse(localStorage.getItem("ok.c")||"null")}catch(e){OKD=null}
 // (18.12, właściciel) powrót ze strony gry (Wstecz) = to samo miejsce na liście: przed wyjściem zapisujemy kliknięty kafelek (ok.p, sessionStorage),
 // po powrocie ustawiamy go w tym samym miejscu ekranu (kilka razy przez ~3 s, bo wyżej mogą dochodzić darmowe gry / ulubione); przewinięcie przez osobę przerywa
@@ -1919,7 +1919,7 @@ function okNowe(x){var u=me();if(OKU.tab!=="c"&&!(u&&x.user_id===u.id)){OKCN++;o
 function okPobierz(){OKT=Date.now();fetch(OKURL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d||!d.t||!Array.isArray(d.nasze)||!Array.isArray(d.hity)){if(!OKD){OKD={blad:1};okRys();OKD=null}return}
   OKDF=true;if(OKD&&OKD.t===d.t){if(OKCEL)okRys();return}OKD={t:d.t,nasze:d.nasze,hity:d.hity};try{localStorage.setItem("ok.c",JSON.stringify(OKD))}catch(e){}okRys()}).catch(function(){if(!OKD){OKD={blad:1};okRys();OKD=null}})}
-// czat okazji – jeden wspólny pokój (tabela okazje_czat), ostatnie 40 wiadomości; nowe od razu (Realtime, niżej), zapas: odpytywanie, co 2 min całość
+// czat okazji – jeden wspólny pokój (tabela okazje_czat), ostatnie 40 wiadomości; nowe od razu (sygnał z VPS, niżej), zapas: odpytywanie, co 2 min całość
 var OKPOLA="id,user_id,author,avatar_url,rola,ranga,tresc,created_at";
 function okMsg(x){var u=me(),moje=u&&x.user_id===u.id;
   return '<div class="okmsg'+(moje?' my':'')+'" data-okid="'+(+x.id)+'"><span class="okau">'+av(x.avatar_url,x.author)+'</span><div class="b"><small>'+
@@ -1940,23 +1940,20 @@ function okCzatRys(){var c=$("okczat");if(!c)return;var l=$("okml"),dol=!l||l.sc
   if(l&&c._h&&c._dol===okCzatDol()){var ml=h.match(/<div class="okml" id="okml">([\s\S]*)<\/div>(?:<form|<button|<p class="oknowe")/);if(ml){if(l.innerHTML!==ml[1])l.innerHTML=ml[1];c._h=h;if(dol)l.scrollTop=l.scrollHeight;return}}   // tylko lista – pole z wpisanym tekstem zostaje
   c.innerHTML=h;c._h=h;c._dol=okCzatDol();var i2=$("okci");if(i2){i2.value=v;if(fo)i2.focus()}l=$("okml");if(l)l.scrollTop=l.scrollHeight}
 function okCzatZap(){try{localStorage.setItem("ok.cz",JSON.stringify((OKC||[]).slice(-40)))}catch(e){}}
-function okCzatLaduj(cale){if(!sb)return;OKCT=Date.now();var last=!cale&&OKC&&OKC.length?OKC[OKC.length-1].id:0;
+function okCzatLaduj(cale,zyw){if(!sb)return;OKCT=Date.now();var ost=OKC&&OKC.length?OKC[OKC.length-1].id:0,last=cale?0:ost,nr=++OKCNR;   // zyw = sygnał na żywo: nowe wiadomości liczą się na zakładce „Czat”
   var q=sb.from("okazje_czat").select(OKPOLA);q=last?q.gt("id",last).order("id",{ascending:true}).limit(40):q.order("id",{ascending:false}).limit(40);
   var zle=function(){OKCB=true;if(!OKC)okCzatRys()};
-  q.then(function(r){if(r.error||!r.data)return zle();OKCB=false;var d=r.data;if(!last)OKCP=Date.now();d=d.slice().sort(function(x,y){return x.id-y.id});
-    if(last)d.filter(function(x){return x.id>last}).forEach(okNowe);var nowa=last?(OKC||[]).concat(d.filter(function(x){return x.id>last})).slice(-40):d,stare=JSON.stringify(OKC||null),nw=JSON.stringify(nowa);if(stare===nw)return;
+  q.then(function(r){if(nr!==OKCNR)return;if(r.error||!r.data)return zle();OKCB=false;var d=r.data;if(!last)OKCP=Date.now();d=d.slice().sort(function(x,y){return x.id-y.id});
+    if(last||zyw)d.filter(function(x){return x.id>ost}).forEach(okNowe);var nowa=last?(OKC||[]).concat(d.filter(function(x){return x.id>last})).slice(-40):d,stare=JSON.stringify(OKC||null),nw=JSON.stringify(nowa);if(stare===nw)return;
     OKC=nowa;okCzatZap();lvLoad(nowa.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});okCzatRys()},zle)}
-// (14.12) czat od razu: Supabase Realtime (INSERT/DELETE w okazje_czat); odpytywanie zostaje jako zapas – co 15 s bez połączenia, co minutę z nim
-var OKRT=null,OKRTOK=false;
-function okRtStart(){if(OKRT||!sb||!sb.channel)return;try{OKRT=sb.channel("okazje-czat").on("postgres_changes",{event:"INSERT",schema:"public",table:"okazje_czat"},function(p){var x=p&&p.new;if(!x||!x.id||(OKC||[]).some(function(w){return w.id===x.id}))return;
-    OKC=(OKC||[]).concat([x]).sort(function(a,b){return a.id-b.id}).slice(-40);okCzatZap();okNowe(x);lvLoad([x.user_id]).then(function(z){if(z)okCzatRys()});okCzatRys()})
-  .on("postgres_changes",{event:"DELETE",schema:"public",table:"okazje_czat"},function(p){var id=p&&p.old&&p.old.id;if(!id||!(OKC||[]).some(function(w){return w.id===id}))return;OKC=OKC.filter(function(w){return w.id!==id});okCzatZap();okCzatRys()})
-  .subscribe(function(st){var by=OKRTOK;OKRTOK=st==="SUBSCRIBED";if(OKRTOK&&!by&&okJest())okCzatLaduj(true)})}catch(e){OKRT=null}}   // po (ponownym) połączeniu dociągamy, co mogło umknąć
-function okRtStop(){if(!OKRT)return;try{sb.removeChannel(OKRT)}catch(e){}OKRT=null;OKRTOK=false}
-function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;okRtStop();return}okWypTik();if($("okcn")&&!okCzatOd())okCzatRys();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
-  if(document.hidden)return;if(!OKDR)okDarmoLad();okCzLad();if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(OKRTOK?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
+// (1.01.2027) czat od razu przez nasz VPS (powiad.js, GPNZ), wcześniej Supabase Realtime: sygnał „cza” = nowa albo usunięta wiadomość, treść zawsze z bazy.
+// Bez połączenia (goście, awaria VPS) pytamy bazę co 15 s, z połączeniem dla pewności co minutę.
+function okZywo(){return !!(window.GPNZ&&GPNZ.ok())}
+document.addEventListener("gp-nazywo",function(e){var k=e.detail.k;if((k==="cza"||k==="start")&&okJest())okCzatLaduj(true,true)});   // zaraz po połączeniu sprawdza to jeszcze raz okTik (OKZB)
+function okTik(){if(!okJest()){clearInterval(OKTM);OKTM=null;return}okWypTik();if($("okcn")&&!okCzatOd())okCzatRys();var o=$("okods");if(o){var h=okOds();if(o.innerHTML!==h)o.innerHTML=h}
+  if(document.hidden)return;var zy=okZywo();if(zy&&!OKZB)okCzatLaduj(true,true);OKZB=zy;if(!OKDR)okDarmoLad();okCzLad();if(Date.now()-OKT>600000){okPobierz();okFLaduj()}if(Date.now()-OKCT>=(okZywo()?60000:15000))okCzatLaduj(Date.now()-OKCP>120000)}
 function okStart(){okDarmoRys();okDarmoLad();okCzLad();okRys();okCzatRys();okTabsRys();if(OKC)lvLoad(OKC.map(function(x){return x.user_id})).then(function(z){if(z)okCzatRys()});
-  if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okRtStart();okFLaduj();okUlLaduj();okZapLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}
+  if(Date.now()-OKT>60000||!OKD)okPobierz();okCzatLaduj(true);okFLaduj();okUlLaduj();okZapLaduj();if(!OKTM)OKTM=setInterval(okTik,5000)}
 document.addEventListener("gp-auth",function(){if(!G.ready)return;var u=me();if(!u&&OKF.u){OKF.u="";OKF.m=Object.keys(OKF.m).reduce(function(z,k){z[k]=[OKF.m[k][0],false];return z},{});okFZap()}
   if(okJest()){okFLaduj();okUlLaduj();okZapLaduj();okFRys();okCzLad()}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&okJest())okTik()});

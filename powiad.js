@@ -212,7 +212,7 @@
   window.addEventListener("hashchange",function(){setTimeout(karRys,0)});
 
   // ---------- (1.01.2027) NA ŻYWO: nowe wiadomości i powiadomienia od razu, przez nasz serwer VPS (repo bota: vps/na-zywo) ----------
-  // Otwarta, widoczna strona zalogowanej osoby trzyma jedno połączenie. Przychodzi sam sygnał („msg” = wiadomości i reakcje, „pow” = powiadomienia, „kom” = przeczytane komentarze, wizyta w Tawernie i nowy wpis w niej),
+  // Otwarta, widoczna strona zalogowanej osoby trzyma jedno połączenie. Przychodzi sam sygnał („msg” = wiadomości i reakcje, „pow” = powiadomienia, „kom” = przeczytane komentarze, wizyta w Tawernie i nowy wpis w niej, „cza” = czat Okazji),
   // a strona pobiera dane z bazy tymi samymi funkcjami co zwykle (zdarzenie „gp-nazywo”: index.html, news.js, tawerna.js, licznik.js).
   // Gdy serwer nie odpowiada, nic się nie psuje: GPNZ.pomin() oddaje false i strony pytają bazę co 30 s jak dawniej. Z połączeniem pytają dla pewności co 5 min.
   var NZA=window.__nzAdres||"https://statystyki.grypopolsku.pl/na-zywo",NZ={c:null,u:null,ok:false,b:0,od:Date.now()+2000,zle:0,ile:0,hid:0,k:{},t:{}};

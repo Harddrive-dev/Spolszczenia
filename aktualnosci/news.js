@@ -94,7 +94,7 @@ function hdrC(id){try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");re
 document.addEventListener("visibilitychange",function(){var u=me();if(!document.hidden&&u)powFetch(u.id)});
 // (1.01.2027) NA ŻYWO (powiad.js, GPNZ): sygnał z naszego serwera = licznik od razu; baza pytana wtedy co 5 min. Obsługa strony dalej co minutę (liczba zgłoszeń nie przychodzi na żywo).
 setInterval(function(){var u=me();if(!document.hidden&&u&&(myRole==="mod"||myRole==="admin"||!(window.GPNZ&&GPNZ.pomin("pasek",3e5))))powFetch(u.id)},60000);
-document.addEventListener("gp-nazywo",function(e){var u=me();if(u&&e.detail.k!=="kom")powFetch(u.id)});
+document.addEventListener("gp-nazywo",function(e){var u=me();if(u&&e.detail.k!=="kom"&&e.detail.k!=="cza")powFetch(u.id)});
 // ====== POWRÓT NA KARTĘ BEZ F5 (1.01.2027, prośba właściciela) – to samo co odsWroc() w index.html ======
 // Najwyżej raz na minutę: liczby przy „Moje gry Steam” i „Moje ulubione”, serduszko gry, ♡ przy premierach, zwiastunach i newsach. Lista Aktualności: najwyżej raz na 10 minut (nowszeNewsy).
 // Zmieniamy tylko to, co się zmieniło. Błąd albo brak sieci = nic nie ruszamy, próbujemy przy następnym powrocie.

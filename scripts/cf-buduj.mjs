@@ -87,6 +87,24 @@ if (TRASY) {
 }
 fs.writeFileSync(path.join(OUT, "_redirects"), przek.join("\n") + "\n");
 
+// ---- (1.01.2027) Szybsze otwieranie stron: nagłówek Speculation-Rules ----
+// Przeglądarka pobiera samą stronę (HTML, ok. 15 KB) trochę wcześniej: gry i newsy po ok. 0,2 s z myszą na linku, resztę w chwili wciśnięcia. Sama decyduje, ile naraz, i nie robi tego przy oszczędzaniu danych lub baterii.
+// Tylko „prefetch”: skrypty pobranej strony ruszają dopiero po wejściu, więc odwiedziny liczą się jak dotąd („prerender” liczyłby strony, na które nikt nie wszedł).
+// Główna (ok. 300 KB) tylko przy wciśnięciu i tylko spoza niej: jej widoki i Tawerna przełączają się bez wczytywania. Wyłączenie: SZYBCIEJ = false.
+const SZYBCIEJ = true;
+let szybciej = "";
+if (SZYBCIEJ) {
+  const bez = [{ not: { selector_matches: "a[target=_blank], a[download]" } }], regula = (adresy, eagerness) => ({ where: { and: [{ href_matches: adresy }, ...bez] }, eagerness });
+  const lekkie = regula(["/gra/*", "/aktualnosci/*", "/platforma/*", "/tworca/*"], "moderate"), tawerna = regula(["/tawerna/*", "/okazje/"], "conservative"), glowna = regula(["/", ...(TRASY ? WIDOKI.map((w) => `/${w}/*`) : [])], "conservative");
+  const PLIKI = { glowna: [lekkie, tawerna], tawerna: [lekkie, glowna], strona: [lekkie, tawerna, glowna] };
+  const GDZIE = { glowna: ["/", ...(TRASY ? WIDOKI.map((w) => `/${w}/*`) : [])], tawerna: ["/tawerna/*", "/okazje/*"], strona: ["/gra/*", "/aktualnosci/*", "/platforma/*", "/tworca/*", "/archiwum/*"] };
+  for (const [n, r] of Object.entries(PLIKI)) {
+    fs.writeFileSync(path.join(OUT, `szybciej-${n}.json`), JSON.stringify({ prefetch: r }));
+    szybciej += `/szybciej-${n}.json\n  ! Content-Type\n  Content-Type: application/speculationrules+json\n  Cache-Control: public, max-age=3600\n`;
+    for (const u of GDZIE[n]) szybciej += `${u}\n  Speculation-Rules: "/szybciej-${n}.json"\n`;
+  }
+}
+
 // HTML i dane: przeglądarka zawsze pyta o nową wersję (na GitHubie stara wisiała do 10 min).
 // Skrypty i style: 10 min, jak dotąd. Biblioteki mają numer wersji w adresie, więc mogą leżeć rok.
 const naglowki = `/*.js
@@ -104,7 +122,8 @@ https://:projekt.pages.dev/*
   X-Robots-Tag: noindex
 https://:wersja.:projekt.pages.dev/*
   X-Robots-Tag: noindex
-`;
+${szybciej}`;
+if (naglowki.split("\n").filter((l) => l && l[0] !== " ").length > 100) blad("_headers ma ponad 100 reguł (limit Cloudflare)");
 fs.writeFileSync(path.join(OUT, "_headers"), naglowki);
 
 let ile = 0, bajty = 0;

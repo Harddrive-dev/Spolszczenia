@@ -70,12 +70,6 @@ textarea.twin{resize:vertical;min-height:110px;line-height:1.5}
 a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twp.kl:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .twp.pin{border-color:var(--warn)}
-.twv{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;width:36px}
-.twv b{font-size:15px;line-height:1.4}
-.twvb{background:none;border:1px solid transparent;border-radius:8px;color:var(--muted);padding:2px;cursor:pointer;display:grid;place-items:center;transition:color .15s,border-color .15s,background .15s}
-.twvb:hover{border-color:var(--accent);color:var(--accent)}
-.twvb.up.on{color:var(--accent)}
-.twvb.dn.on{color:var(--blue)}
 .twbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 .twmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
 .twrz{border-radius:999px;padding:1px 10px;font-weight:700;font-size:12.5px;background:color-mix(in srgb,currentColor 15%,transparent)}
@@ -124,9 +118,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twa.hl{animation:twhl 2.4s ease-out}
 @keyframes twhl{0%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
 .twa .cav{width:34px;height:34px;font-size:14px}
-.twa .twv{width:30px}
-.twa .twv b{font-size:13px}
-.twa .twvb svg{width:16px;height:16px}
 .twam{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .twrf{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .twrf textarea.twin{min-height:80px}
@@ -193,7 +184,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
   .twchips{display:flex}
   .twr{display:none}
   .twp{padding:12px;gap:10px}
-  .twv{width:30px}
   .twp h2{font-size:16.5px}
   .twgame img{width:96px}
   .twa.rep{margin-left:18px}
@@ -212,9 +202,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twddm :is(button,a):hover{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 
 /* zgodnie z projektem: pigułka głosów w stopce karty (na telefonie), „Pobierz spolszczenie →”, narzędzia pod polem wpisu */
-.twvp{display:none;flex-direction:row;align-items:center;gap:2px;width:auto;background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:999px;padding:2px 4px}
-.twvp b{font-size:14px;min-width:18px;text-align:center}
-.twvp .twvb svg{width:17px;height:17px}
 .twdl{margin-left:auto;color:var(--accent);font-weight:700;text-decoration:none;align-self:center}.twdl:hover{text-decoration:underline}
 .twtools{border-top:1px solid var(--line);padding-top:10px}
 .twtools .twpub{margin-left:auto}
@@ -229,8 +216,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twsolbox .twa:first-of-type{border-top:0}
 .twbn{display:none}
 @media (max-width:760px){
-  .twp>.twv,.twa>.twv{display:none}
-  .twvp{display:inline-flex}
   .twact{align-items:center}
   .twtools .twrb:nth-child(3){display:none}
   .twbn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
@@ -242,7 +227,6 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
   .twgh img{width:84px}
   .twgh .twgb{width:100%}
 }
-.twp .twvp,.twa .twvp{width:auto}
 .twgh .twgb{margin-left:auto}
 @media (max-width:760px){.twcomp.zw{display:none}.twp.kl .twsh{display:none}}
 .twsm{display:none}@media (max-width:760px){.twlg{display:none}.twsm{display:inline}}
@@ -407,7 +391,9 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twtgo b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .twtgo small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .twtgo.on,.twtgo:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
-/* Serduszka obok strzałek i pasek jak na X (1.12): ♥ = osobne „lubię to”, liczby przy ikonach, menu „Udostępnij” */
+/* (1.01.2027) kciuk w górę i w dół w jednym kafelku; pasek jak na X (1.12): liczby przy ikonach, menu „Udostępnij” */
+.twkc{display:inline-flex;flex:none;border-radius:11px}.twact .twkc .twab{border-radius:inherit}.twact .twkc .twser{border-start-end-radius:3px;border-end-end-radius:3px}.twact .twkc .twmin{border-start-start-radius:3px;border-end-start-radius:3px;margin-left:2px}
+.twmin b{font-size:13px;font-weight:600}.twact .twmin:hover,.twact .twmin:focus-visible{color:var(--blue);background:color-mix(in srgb,var(--blue) 15%,transparent)}.twmin.on{color:var(--blue)}.twmin.on svg{animation:twserce .3s ease-out}
 .twser b{font-size:13px;font-weight:600}
 .twact .twser:hover,.twact .twser:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
 .twser.on{color:var(--accent)}
@@ -421,7 +407,7 @@ a.twp,.twp.kl{cursor:pointer;color:inherit;text-decoration:none}
 .twshp a,.twshp button{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;transition:background-color .12s}
 .twshp small{font-weight:400;color:var(--muted)}
 .twshp a:hover,.twshp button:hover,.twshp a:focus-visible,.twshp button:focus-visible{background:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
-@media (prefers-reduced-motion:reduce){.twser.on svg{animation:none}}
+@media (prefers-reduced-motion:reduce){:is(.twser,.twmin).on svg{animation:none}}
 .twr ol .twtagi{flex:none;width:48px;height:auto;aspect-ratio:460/215;border-radius:6px;font-size:14px}
 @media (max-width:760px){.twp.kl .twsh,.twp.kl .twzap{display:inline-flex}.twact{gap:4px 6px}}
 

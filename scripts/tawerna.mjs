@@ -26,9 +26,9 @@ if(process.env.TAWERNA_FILE){const d=JSON.parse(fs.readFileSync(process.env.TAWE
 else{
   const get=async q=>{const r=await fetch(SB+"/rest/v1/"+q,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});const t=await r.text();
     if(!r.ok){if(r.status===404||/PGRST205|42P01|does not exist|schema cache/i.test(t)){console.log("Tawerna: brak tabel w Supabase – tylko strona główna Tawerny.");return null}throw new Error("Supabase "+r.status+" "+t.slice(0,200))}return JSON.parse(t)};
-  const wq=pj=>get("tawerna_wpisy?select=id,user_id,author,avatar_url,rola,ranga,rodzaj,gra,tytul,bez_tytulu,tresc,yt,zdjecia,przypiety,przypiety_wszedzie,rozwiazanie_id,glosy,odpowiedzi,ostatnia_akt,created_at,edited_at,trafne"+pj+"&order=created_at.desc&limit=5000");
+  const wq=pj=>get("tawerna_wpisy?select=id,user_id,author,avatar_url,rola,ranga,rodzaj,gra,tytul,bez_tytulu,tresc,yt,zdjecia,przypiety,przypiety_wszedzie,rozwiazanie_id,serca,odpowiedzi,ostatnia_akt,created_at,edited_at,trafne"+pj+"&order=created_at.desc&limit=5000");
   wpisy=await wq(",pj")||await wq("")||[];   // (22.12) pj = dane projektu twórcy; brak kolumny w bazie nie może wyczyścić stron wpisów
-  odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,glosy,created_at,typ,stan&order=created_at.asc&limit=20000")||[]):[];
+  odp=wpisy.length?(await get("tawerna_odp?select=id,wpis_id,parent_id,user_id,author,rola,ranga,tresc,serca,created_at,typ,stan&order=created_at.asc&limit=20000")||[]):[];
   dzialy=await get("tawerna_dzialy?select=slug,nazwa,ikona,opis,kolejnosc&ukryty=eq.false&order=kolejnosc.asc,nazwa.asc").catch(e=>{console.log("Tawerna: działy niedostępne ("+e.message.slice(0,80)+")");return null})||[];
   darmo=await get("rpc/darmowe_gry_teraz").catch(e=>{console.log("Okazje: darmowe gry niedostępne ("+e.message.slice(0,80)+")");return null});
 }
@@ -86,10 +86,7 @@ const imgU=u=>/^https:\/\//.test(u||"")?u:u?"/"+String(u).replace(/^\/+/,""):"";
 const hashtag=n=>"#"+String(n||"").replace(/\[[^\]]*\]/g," ").replace(/['’`]/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").split(/[^A-Za-z0-9]+/).filter(Boolean).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join("");
 const obsS=(k,t)=>'<button type="button" class="twsmall twobs" data-act="obs" data-g="'+esc(k)+'">'+t+'</button>';
 const wszS=(href,k,t)=>'<a class="twsmall" href="'+href+'" data-nav="g:'+esc(k)+'">'+t+'</a>';
-const IC_UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg>',
-  IC_DN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20l8-9h-5V4H9v7H4z"/></svg>',
-  IC_PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 4 3H6l4-3z"/><path d="M12 13v8"/></svg>';
-const voteS=x=>'<div class="twv"><button type="button" class="twvb up" aria-label="Głos w górę">'+IC_UP+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn" aria-label="Głos w dół">'+IC_DN+'</button></div>';
+const IC_PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 4 3H6l4-3z"/><path d="M12 13v8"/></svg>';
 function pjCardS(w,od){const k=w.gra,g=GRY[k]||{},ver=g.ver||"",upd=g.upd&&!isNaN(new Date(g.upd))?new Date(g.upd).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw"}):"",u="/gra/"+encodeURIComponent(k)+"/";
   let o=0,n=0;for(const x of od)if(x.typ==="blad"){if(x.stan==="otwarty")o++;else n++}
   return '<section class="pjc">'+(g.img?'<a class="pjim" href="'+u+'"><img src="'+esc(imgU(g.img))+'" alt=""></a>':'')+'<div class="pjci">'+
@@ -215,14 +212,14 @@ for(const w of wpisy){
   const odpHtml=(samo?'<div class="twbox twans" id="odpowiedzi">'+odpH+'</div>':'')+(solG?'<div class="twbox twsolbox" id="rozwiazanie"><div class="twsolh">✓ Rozwiązanie · ta odpowiedź pomogła</div>'+grupa(solG)+'</div>':'')+
     (samo?'':'<div class="twbox twans" id="odpowiedzi">'+odpH+reszta.map(grupa).join("")+'</div>');
   const nw=/^news:(.+)$/.exec(w.gra||""),nwT=nw?(ARTN[nw[1]]||"Artykuł "+nw[1].replace(/-/g," ")):"";
-  const art='<a class="twback" href="/tawerna/">← Tawerna</a><div id="twth" data-pre="1">'+headS(w,od)+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+voteS(w)+'<div class="twbody">'+
+  const art='<a class="twback" href="/tawerna/">← Tawerna</a><div id="twth" data-pre="1">'+headS(w,od)+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis"><div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC_PIN+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||"Wpis")+'</span>'+(g?'<a class="twga" href="/tawerna/gra/'+esc(w.gra)+'/">'+esc(g.n)+'</a>':dz?'<a class="twga twgadz" href="/tawerna/d/'+esc(dz.slug)+'/">'+esc(dz.ik+" "+dz.n)+'</a>':nw?'<a class="twga" href="/tawerna/artykul/'+esc(nw[1])+'/">📰 '+esc(nwT.length>42?nwT.slice(0,40)+"…":nwT)+'</a>':w.gra?'<a class="twga" href="/tawerna/gra/'+esc(w.gra)+'/">'+esc(w.gra)+'</a>':'')+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+(w.trafne?'<span class="twtraf">🏅 Trafne zgłoszenie</span>':'')+'</div>'+
     '<div class="twau">'+avS(w.avatar_url,w.author)+'<b>'+esc(w.author||"Gracz")+'</b>'+badge(w)+'<span class="d">· '+dataKr(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+(w.bez_tytulu?'<h1 class="twsr">':'<h1>')+esc(w.tytul)+'</h1>'+(w.tresc?'<div class="twtx">'+fmt(w.tresc,kodOk(w),zdj,w.tytul)+'</div>':'')+galeria+
     '</div></article>'+odpHtml+'</div>';
   // (2.12) Google (Search Console): autor wpisu/odpowiedzi musi mieć „url” – link do jego profilu w Tawernie
   const autorLd=x=>{const o={"@type":"Person",name:x.author||"Gracz"};if(/^[0-9a-f-]{36}$/i.test(x.user_id||""))o.url=SITE+"/tawerna/?profil="+x.user_id;return o};
   const ld={"@context":"https://schema.org","@type":"DiscussionForumPosting",headline:w.tytul,text:fmtPlain(w.tresc)||w.tytul,url,datePublished:w.created_at,dateModified:w.edited_at||w.ostatnia_akt||w.created_at,author:autorLd(w),inLanguage:"pl",
-    interactionStatistic:[{"@type":"InteractionCounter",interactionType:"https://schema.org/CommentAction",userInteractionCount:od.length},{"@type":"InteractionCounter",interactionType:"https://schema.org/LikeAction",userInteractionCount:Math.max(0,+w.glosy||0)}],
+    interactionStatistic:[{"@type":"InteractionCounter",interactionType:"https://schema.org/CommentAction",userInteractionCount:od.length},{"@type":"InteractionCounter",interactionType:"https://schema.org/LikeAction",userInteractionCount:+w.serca||0}],
     comment:od.slice(0,50).map(o=>({"@type":"Comment",text:fmtPlain(o.tresc),datePublished:o.created_at,author:autorLd(o)}))};
   if(g)ld.about={"@type":"VideoGame",name:g.n,url:SITE+"/gra/"+w.gra+"/"};
   const dir=path.join(OUT,s);fs.mkdirSync(dir,{recursive:true});

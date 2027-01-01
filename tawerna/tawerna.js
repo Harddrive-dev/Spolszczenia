@@ -1,5 +1,5 @@
 // Tawerna – wpisy graczy (etap 1): lista (Gorące / Nowe / Najlepsze / Bez odpowiedzi), rodzaje, filtr gry, pisanie wpisu,
-// wątek z odpowiedziami, głosy ▲▼, „✓ Rozwiązane”, przypinanie (ADMIN/moderator), „Zgłoś”, edycja i usuwanie swoich wpisów.
+// wątek z odpowiedziami, kciuki 👍👎, „✓ Rozwiązane”, przypinanie (ADMIN/moderator), „Zgłoś”, edycja i usuwanie swoich wpisów.
 // Logowanie, nick, zdjęcie i rola – z /aktualnosci/news.js (window.__gp). Baza: tabele i funkcje tawerna_* w Supabase.
 (function(){
 "use strict";
@@ -40,11 +40,9 @@ var IC={
   // (30.12, właściciel) „Lubię to” = kciuk; serduszko na całej stronie znaczy „zapisz do ulubionych”
   serce:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
   serceOn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
+  minus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>',
+  minusOn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>',
   udost:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M4.5 13.5v4a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-4"/></svg>',
-  up:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg>',
-  upOn:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg>',
-  dn:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20l8-9h-5V4H9v7H4z"/></svg>',
-  dnOn:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20l8-9h-5V4H9v7H4z"/></svg>',
   odp:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
   link:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
   flag:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
@@ -131,7 +129,6 @@ function lvLoad(ids){ids=ids.filter(function(i){return i&&!(i in LV)});if(!sb||!
 function lv(id){var v=LV[id]||LVZ[id];return v?'<span class="ulv">Lv '+v+'</span>':""}
 function autor(x){if(x.rola==="bot")return av(x.avatar_url,x.author)+'<b>'+esc(x.author||"Bot")+'</b>'+badge(x);   /* (10.12) wpis bota (Darmowe gry): bez profilu i poziomu */
   return av(x.avatar_url,x.author)+(x.user_id?'<a href="/tawerna/?profil='+esc(x.user_id)+'" data-nav="p:'+esc(x.user_id)+'" title="Profil w Tawernie">'+esc(x.author||"Gracz")+'</a>':'<b>'+esc(x.author||"Gracz")+'</b>')+lv(x.user_id)+badge(x)}
-function pill(kind,x,mine){var v=+mine||0;return '<div class="twv twvp" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
 function ytId(u){var m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/);return m?m[1]:""}
 // (2.12) Podgląd linku jak na X: pierwszy link we wpisie → karta (tylko gdy wpis nie ma własnych zdjęć ani filmu).
 // Artykuł w Aktualnościach: duży obrazek z tytułem na pasku i „Ze strony grypopolsku.pl” pod spodem (dane z tabeli „news”);
@@ -172,8 +169,6 @@ function lkFill(){document.querySelectorAll(".twlkw[data-lk]:not(.ok)").forEach(
       sb.functions.invoke("link-podglad",{body:{url:sl}}).then(function(f){var d=f&&f.data;gotowe(d&&d.t?d:{brak:1})},function(){gotowe({brak:1})})},function(){gotowe({brak:1})})})}
 var lkT=null;new MutationObserver(function(){if(!document.querySelector(".twlkw[data-lk]:not(.ok)"))return;clearTimeout(lkT);lkT=setTimeout(lkFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 function ytBox(id){return '<button type="button" class="twyt" data-yt="'+esc(id)+'" aria-label="Odtwórz film"><img src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button>'}
-function vote(kind,x,mine){var v=+mine||0;
-  return '<div class="twv" data-o="'+kind+'" data-id="'+x.id+'"><button type="button" class="twvb up'+(v===1?" on":"")+'" data-v="1" aria-label="Głos w górę" title="Dobre, przydatne">'+(v===1?IC.upOn:IC.up)+'</button><b>'+(+x.glosy||0)+'</b><button type="button" class="twvb dn'+(v===-1?" on":"")+'" data-v="-1" aria-label="Głos w dół" title="Nie na temat, słabe">'+(v===-1?IC.dnOn:IC.dn)+'</button></div>'}
 // (2.12) pamięć przeglądarki Tawerny: lista wpisów „tw.f”, wątki „tw.t”, profile „tw.pf” – pokazujemy od razu, baza sprawdza w tle,
 // przerysowanie tylko przy zmianie. Wpisy z danymi konta (moje głosy/serca, własny profil) mają „u” i znikają po wylogowaniu (pmCzysc).
 function pm(k,id,v,max){try{var m=JSON.parse(localStorage.getItem(k)||"{}")||{};if(v===undefined)return m[id]||null;delete m[id];if(v!==null)m[id]=v;
@@ -234,14 +229,22 @@ function meLoad(){var u=me();if(!u||!sb){ME={u:null,obs:[],zap:{},pn:0};return P
 function paintMine(){document.querySelectorAll("[data-act=zap]").forEach(function(b){var on=!!ME.zap[b.getAttribute("data-id")];b.classList.toggle("on",on);b.innerHTML=(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span>';b.title=on?"Zapisane":"Zapisz na później"});
   document.querySelectorAll("[data-act=obs]").forEach(function(b){var on=ME.obs.indexOf(b.getAttribute("data-g"))>=0;b.classList.toggle("on",on);b.textContent=on?"✓ Obserwujesz":obsTxt(b.getAttribute("data-g")||"")})}
 function zapBtn(id){var on=!!ME.zap[id];return '<button type="button" class="twab twzap'+(on?" on":"")+'" data-act="zap" data-id="'+id+'" title="'+(on?"Zapisane":"Zapisz na później")+'">'+(on?IC.zapOn:IC.zap)+'<span class="twlbl">'+(on?"Zapisane":"Zapisz")+'</span></button>'}
-function serBtn(kind,x,on){return '<button type="button" class="twab twser'+(on?" on":"")+'" data-act="serce" data-o="'+kind+'" data-id="'+x.id+'" aria-pressed="'+!!on+'" title="Lubię to">'+(on?IC.serceOn:IC.serce)+'<b>'+(+x.serca||0)+'</b></button>'}
-function doSerce(b){var u=me();if(!u){login();return}var o=b.getAttribute("data-o"),id=+b.getAttribute("data-id"),k=o+id;
-  var row=o==="w"?(S.view==="watek"&&S.wpis&&S.wpis.id===id?S.wpis:S.rows.find(function(x){return x.id===id})):S.odp.find(function(x){return x.id===id});
-  var prev=!!S.mojeS[k],old=+(b.querySelector("b")||{}).textContent||0,nv=!prev;
-  function paint(on,n){document.querySelectorAll('.twser[data-o="'+o+'"][data-id="'+id+'"]').forEach(function(x){x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.innerHTML=(on?IC.serceOn:IC.serce)+'<b>'+n+'</b>'});S.mojeS[k]=on;if(row){row.serca=n;if(o==="w")row.moje_serce=on}
-    if(o==="w")pmWpis(id,function(x,e){x.serca=n;x.moje_serce=on;e.s=(e.s||[]).filter(function(q){return q!==k});if(on)e.s.push(k);return x});thZapisz()}
-  paint(nv,Math.max(0,old+(nv?1:-1)));
-  sb.rpc("tawerna_serce",{p_obiekt:o,p_id:id,p_on:nv}).then(function(r){if(r.error)throw r.error;paint(nv,+r.data)}).catch(function(e){paint(prev,old);toast("Nie udało się polubić: "+plErr(e),true)})}
+// (1.01.2027, właściciel) kciuk w górę i w dół w jednym kafelku zamiast strzałek ▲▼: jedna osoba = jeden kciuk, pilnuje tego baza (tawerna_kciuk, SQL tawerna/kciuki.sql w repo bota).
+// Mój kciuk: S.mojeS / moje_serce = w górę, moj_glos albo S.mojeG: -1 = w dół, 1 = stara strzałka ▲ (liczy się jak w górę). Liczby: serca = w górę, minusy = w dół.
+function kcMoj(o,x,g){return S.mojeS[o+x.id]||x.moje_serce||g===1?1:g===-1?-1:0}
+function kcIn(v,g,d){return '<button type="button" class="twab twser'+(v===1?" on":"")+'" data-act="kciuk" data-v="1" aria-pressed="'+(v===1)+'" aria-label="Kciuk w górę: '+g+'" title="Lubię to">'+(v===1?IC.serceOn:IC.serce)+'<b>'+g+'</b></button>'+
+  '<button type="button" class="twab twmin'+(v===-1?" on":"")+'" data-act="kciuk" data-v="-1" aria-pressed="'+(v===-1)+'" aria-label="Kciuk w dół: '+d+'" title="Nie podoba mi się">'+(v===-1?IC.minusOn:IC.minus)+(d?'<b>'+d+'</b>':'')+'</button>'}
+function kcBtn(o,x,g){return '<span class="twkc" data-o="'+o+'" data-id="'+x.id+'">'+kcIn(kcMoj(o,x,g),+x.serca||0,+x.minusy||0)+'</span>'}
+function doKciuk(b){var u=me();if(!u){login();return}var bx=b.closest(".twkc"),o=bx.getAttribute("data-o"),id=+bx.getAttribute("data-id"),v=+b.getAttribute("data-v"),k=o+id;
+  var row=o==="w"?(S.view==="watek"&&S.wpis&&S.wpis.id===id?S.wpis:S.rows.find(function(x){return x.id===id})):S.odp.find(function(x){return x.id===id});if(!row)return;
+  if(v===-1&&row.user_id===u.id){toast("Nie można dać kciuka w dół swojemu wpisowi.",true);return}
+  var prev=kcMoj(o,row,o==="w"&&S.view!=="watek"?row.moj_glos:S.mojeG[k]),nv=prev===v?0:v,g0=+row.serca||0,d0=+row.minusy||0,nr=(S.kcNr=(S.kcNr||0)+1);S.kcO=S.kcO||{};S.kcO[k]=nr;
+  function set(x,val,g,d,th){x.serca=g;x.minusy=d;x.glosy=g-d;if(!th){x.moje_serce=val===1;x.moj_glos=val===-1?-1:null}return x}
+  function paint(val,g,d){document.querySelectorAll('.twkc[data-o="'+o+'"][data-id="'+id+'"]').forEach(function(x){var f=x.contains(document.activeElement)&&document.activeElement.getAttribute("data-v");x.innerHTML=kcIn(val,g,d);if(f)x.querySelector('[data-v="'+f+'"]').focus({preventScroll:true})});
+    S.mojeS[k]=val===1;S.mojeG[k]=val===-1?-1:0;set(row,val,g,d,o!=="w"||S.view==="watek");
+    if(o==="w")pmWpis(id,function(x,e,th){set(x,val,g,d,th);if(th){e.g=e.g||{};e.g[k]=S.mojeG[k];e.s=(e.s||[]).filter(function(q){return q!==k});if(val===1)e.s.push(k)}return x});thZapisz()}
+  paint(nv,Math.max(0,g0+(nv===1)-(prev===1)),Math.max(0,d0+(nv===-1)-(prev===-1)));
+  sb.rpc("tawerna_kciuk",{p_obiekt:o,p_id:id,p_k:nv}).then(function(r){if(r.error)throw r.error;if(S.kcO[k]===nr)paint(nv,+r.data.g||0,+r.data.d||0)}).catch(function(e){if(S.kcO[k]===nr)paint(prev,g0,d0);toast("Nie udało się zapisać kciuka: "+plErr(e),true)})}
 // moje serduszka (podświetlenie ♥) – dla wpisów spoza listy „tawerna_lista” i dla odpowiedzi w wątku
 function mojeSerca(o,ids){if(!sb||!me()||!ids.length)return Promise.resolve();return sb.from("tawerna_serca").select("obiekt,obiekt_id").eq("obiekt",o).in("obiekt_id",ids).then(function(r){(r.data||[]).forEach(function(x){S.mojeS[x.obiekt+x.obiekt_id]=true})},function(){})}
 function shBtn(u,t){return '<button type="button" class="twab twsh" data-act="udost" data-u="'+u+'" data-t="'+esc(t||"")+'" title="Udostępnij" aria-haspopup="true">'+IC.udost+'<span class="twlbl">Udostępnij</span></button>'}
@@ -340,7 +343,7 @@ function renderRight(){var r=$("twr");if(!r)return;
     r.innerHTML=(g?'<div class="twbox"><h3>O spolszczeniu</h3><p style="color:var(--text)">'+[g.ty,g.pl,g.st,g.ver?"wersja "+esc(g.ver):""].filter(Boolean).map(esc).join(" · ")+'</p>'+(g.au?'<p>Autor: '+esc(g.au)+'</p>':'')+'<a class="twnew" style="margin-top:10px;text-decoration:none" href="/gra/'+encodeURIComponent(S.gra)+'/">Pobierz spolszczenie</a></div>':'')+
       '<div class="twbox"><h3>Zanim napiszesz</h3><ul class="twrules"><li>Zajrzyj do instrukcji w paczce i do opisu na stronie gry.</li><li>Podaj wersję gry i spolszczenia oraz skąd masz grę (Steam, GOG…).</li><li>Zgłaszasz problem? Napisz, w którym miejscu gry go widać.</li></ul></div>';
     if(!g)gryLoad().then(function(){if(gra(S.gra))renderRight()});return}
-  r.innerHTML='<div class="twbox"><h3>🍺 Witaj w Tawernie!</h3><p>Pytaj o instalację, zgłaszaj problemy ze spolszczeniami, pokazuj zrzuty i dziel się poradnikami.</p><p>Dobre wpisy i odpowiedzi podbijaj strzałką ▲, a te, które Ci się podobają – kciukiem 👍. Autor pytania oznacza odpowiedź, która pomogła, jako <b style="color:var(--ok)">✓ Rozwiązane</b>.</p></div>'+
+  r.innerHTML='<div class="twbox"><h3>🍺 Witaj w Tawernie!</h3><p>Pytaj o instalację, zgłaszaj problemy ze spolszczeniami, pokazuj zrzuty i dziel się poradnikami.</p><p>Dobrym wpisom i odpowiedziom daj kciuk w górę 👍, a słabym albo nie na temat – w dół 👎. Autor pytania oznacza odpowiedź, która pomogła, jako <b style="color:var(--ok)">✓ Rozwiązane</b>.</p></div>'+
     (S.tryb==="czas"?'':'<div class="twbox" id="twtop"><h3>Na czasie</h3>'+(GRYTOP?topHtml():'<p>Wczytywanie…</p>')+'</div>')+
     '<div class="twbox"><h3>Zasady Tawerny</h3><ul class="twrules"><li>Tylko spolszczenia – bez linków do pirackich gier i plików ISO.</li><li>Szanujemy tłumaczy – błędy zgłaszamy rzeczowo.</li><li>Porządku pilnują ADMIN i moderatorzy. Coś nie tak? Kliknij „Zgłoś”.</li></ul></div>';
   if(!GRYTOP||!TOPSW)topLoad()}
@@ -521,10 +524,10 @@ function renderProfil(){var c=$("twc"),u=me();if(!c)return;
     done()})}
   profList()}
 function profList(){var id=S.prof,l=$("twlist");if(!l)return;
-  if(S.ptab==="o"){sb.from("tawerna_odp").select("id,wpis_id,tresc,glosy,created_at").eq("user_id",id).order("created_at",{ascending:false}).limit(50).then(function(r){var o=r.data||[];if(!o.length){l.innerHTML='<div class="twempty"><b>Brak odpowiedzi</b>Tu pojawią się odpowiedzi w Tawernie.</div>';return}
+  if(S.ptab==="o"){sb.from("tawerna_odp").select("id,wpis_id,tresc,serca,created_at").eq("user_id",id).order("created_at",{ascending:false}).limit(50).then(function(r){var o=r.data||[];if(!o.length){l.innerHTML='<div class="twempty"><b>Brak odpowiedzi</b>Tu pojawią się odpowiedzi w Tawernie.</div>';return}
       var ids=[];o.forEach(function(x){if(ids.indexOf(x.wpis_id)<0)ids.push(x.wpis_id)});
       sb.from("tawerna_wpisy").select("id,tytul,rozwiazanie_id").in("id",ids).then(function(t){var m={};(t.data||[]).forEach(function(x){m[x.id]=x});if(S.ptab!=="o"||S.prof!==id)return;
-        l.innerHTML='<div class="twbox twpwl">'+o.map(function(x){var w=m[x.wpis_id]||{id:x.wpis_id,tytul:"wpis"},sol=w.rozwiazanie_id===x.id;return '<a class="twpw" href="'+wUrl(w)+'#odp-'+x.id+'"><span class="twpi">'+(sol?"✅":"💬")+'</span><span class="twpx"><span>'+(sol?'<b style="color:var(--ok)">Rozwiązanie</b> w':'Odpowiedź w')+' <b>„'+esc(String(w.tytul).slice(0,90))+'”</b></span><span class="twpq">„'+esc(String(x.tresc).replace(/\s+/g," ").slice(0,160))+'”</span><span class="d">▲ '+(+x.glosy||0)+' · '+ago(x.created_at)+'</span></span></a>'}).join("")+'</div>'})},function(){});return}
+        l.innerHTML='<div class="twbox twpwl">'+o.map(function(x){var w=m[x.wpis_id]||{id:x.wpis_id,tytul:"wpis"},sol=w.rozwiazanie_id===x.id;return '<a class="twpw" href="'+wUrl(w)+'#odp-'+x.id+'"><span class="twpi">'+(sol?"✅":"💬")+'</span><span class="twpx"><span>'+(sol?'<b style="color:var(--ok)">Rozwiązanie</b> w':'Odpowiedź w')+' <b>„'+esc(String(w.tytul).slice(0,90))+'”</b></span><span class="twpq">„'+esc(String(x.tresc).replace(/\s+/g," ").slice(0,160))+'”</span><span class="d">👍 '+(+x.serca||0)+' · '+ago(x.created_at)+'</span></span></a>'}).join("")+'</div>'})},function(){});return}
   // wpisy (albo zapisane) – zwykła lista kart
   S.tok=(S.tok||0)+1;S.rows=[];S.od=0;S.koniec=false;S.busy=false;loadMore(true)}
 // ---------- lista wpisów ----------
@@ -617,12 +620,12 @@ function poTab(){return '<div class="pjtab potab"><div class="pjth" aria-hidden=
 function odpBtn(w,u){var k=+w.odpowiedzi>0&&w._kt||[],t=k.length?"Ostatnio odpowiadali: "+k.map(function(x){return x.n}).join(", "):"Odpowiedzi";
   return '<a class="twab twodb" href="'+u+'#odpowiedzi" aria-label="'+esc(odpN(w.odpowiedzi)+(k.length?". "+t:""))+'" title="'+esc(t)+'">'+(k.length?'<span class="twkt" aria-hidden="true">'+k.map(function(x){return av(x.a,x.n)}).join("")+'</span>':'')+IC.odp+(+w.odpowiedzi||0)+'</a>'}
 function card(w){var u=wUrl(w),s=w.rozwiazanie_id&&S.sol[w.rozwiazanie_id],y=w.yt?ytBox(w.yt):"";
-  return '<article class="twp kl'+(przyp(w)?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'">'+vote("w",w,w.moj_glos)+'<div class="twbody">'+
+  return '<article class="twp kl'+(przyp(w)?" pin":"")+'" data-href="'+u+'" data-w="'+w.id+'"><div class="twbody">'+
     '<div class="twmeta">'+(przyp(w)?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span></div>'+
     (w.bez_tytulu?'':'<h2><a href="'+u+'">'+esc(w.tytul)+'</a></h2>')+(lkTekst(w)?'<p class="twtx twcut'+(w.bez_tytulu?' twbt':'')+'">'+tx(fmtPlain(lkTekst(w)))+'</p>':'')+galHtml(w.zdjecia)+y+lkBox(w)+
     (s?'<div class="twsol"><div class="h"><b>Rozwiązanie</b><span class="d">od</span><b>'+esc(s.author)+'</b>'+badge(s)+'</div><p class="twcut">'+tx(String(s.tresc).slice(0,400))+'</p></div>':'')+
-    '<div class="twact">'+pill("w",w,w.moj_glos)+odpBtn(w,u)+serBtn("w",w,S.mojeS["w"+w.id]||w.moje_serce)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&(w.rodzaj!=="projekt"||w.przypiety)&&(GRY?gra(w.gra)&&!/^(news|d):/.test(w.gra):w._gx)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
+    '<div class="twact">'+odpBtn(w,u)+kcBtn("w",w,w.moj_glos)+zapBtn(w.id)+shBtn(u,w.tytul)+(w.gra&&(w.rodzaj!=="projekt"||w.przypiety)&&(GRY?gra(w.gra)&&!/^(news|d):/.test(w.gra):w._gx)?'<a class="twdl" href="/gra/'+encodeURIComponent(w.gra)+'/"><span class="twlg">Pobierz spolszczenie →</span><span class="twsm">Pobierz →</span></a>':'')+'</div></div></article>'}
 
 // ---------- pisanie wpisu ----------
 // (2.12) pole wpisu od razu z pamięci („tw.cp”: nick + zdjęcie), zanim wczyta się logowanie – bez skoku „Zaloguj się” → pole i bez mrugania zdjęcia
@@ -1114,10 +1117,10 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   var topW=pj&&S.pjf?top.filter(pjOk):top;   // (15.12) filtr w temacie projektu (błędy / wydania)
   if(pj&&(S.pjf==="wyd"||S.pjf==="akt"))topW=topW.slice().reverse();   // (20.12, właściciel) zakładka „Wydania” od najnowszej wersji (reszta rozmowy – po kolei)
   function one(o,rep){var sol=o.id===w.rozwiazanie_id;
-    return '<div class="twa'+(rep?" rep":"")+(o.typ==="wydanie"||o.typ==="nowosc"?" pjrel":o.typ==="blad"&&o.stan!=="otwarty"?" pjfx":"")+'" id="odp-'+o.id+'">'+vote("o",o,S.mojeG["o"+o.id])+'<div class="twam">'+
+    return '<div class="twa'+(rep?" rep":"")+(o.typ==="wydanie"||o.typ==="nowosc"?" pjrel":o.typ==="blad"&&o.stan!=="otwarty"?" pjfx":"")+'" id="odp-'+o.id+'"><div class="twam">'+
       '<div class="twau">'+autor(o)+pjLab(o)+(o.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne</span>':'')+'<span class="d">· '+ago(o.created_at)+'</span>'+(o.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
       '<div class="twtx" data-tx="o'+o.id+'">'+fmt(o.tresc,kodOk(o),zdjOk(o.zdjecia))+'</div>'+galHtml(o.zdjecia,o.tresc)+   // (2.12) zdjęcia w odpowiedzi
-      '<div class="twact">'+pill("o",o,S.mojeG["o"+o.id])+serBtn("o",o,S.mojeS["o"+o.id])+'<button type="button" class="twab" data-act="odpodp" data-id="'+o.id+'">'+IC.odp+'Odpowiedz</button>'+
+      '<div class="twact">'+kcBtn("o",o,S.mojeG["o"+o.id])+'<button type="button" class="twab" data-act="odpodp" data-id="'+o.id+'">'+IC.odp+'Odpowiedz</button>'+
       (canSol?'<button type="button" class="twab'+(sol?" ok":"")+'" data-act="rozw" data-id="'+o.id+'">'+IC.ok+(sol?"Cofnij rozwiązanie":"To rozwiązanie")+'</button>':'')+
       dd((pjMod&&o.typ!=="wydanie"&&o.typ!=="nowosc"?(o.typ!=="blad"?'<button type="button" data-act="pjbl" data-s="otwarty" data-id="'+o.id+'">🐞 Oznacz jako błąd</button>':
         (o.stan!=="naprawiony"?'<button type="button" data-act="pjbl" data-s="naprawiony" data-id="'+o.id+'">✅ Naprawione w…</button>':'')+(o.stan!=="nieodtw"?'<button type="button" data-act="pjbl" data-s="nieodtw" data-id="'+o.id+'">🔁 Nie da się odtworzyć</button>':'')+
@@ -1129,11 +1132,11 @@ function drawThread(){var w=S.wpis,t=$("twth");if(!w||!t)return;try{pm("tw.t","w
   function grp(o){var k=kids[o.id]||[];return '<div class="twog'+(o.typ==="wydanie"||o.typ==="nowosc"?" rel":"")+'">'+one(o,false)+(k.length?'<div class="twod">'+k.map(function(x){return one(x,true)}).join("")+'</div>':'')+'</div>'}
   var samo=!!solO&&!pj&&!top.length;   // wszystko pod rozwiązaniem – nagłówek „Odpowiedzi” nad nim, nie pusty pod spodem
   var g=w.gra?gra(w.gra):null,ped=t.querySelector(".pjed");   // (22.12) otwarta edycja projektu zostaje z wpisanym tekstem
-  t.innerHTML=(pj&&w.pj?pjCardT(w):pj&&w.gra?pjCard(w):w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis">'+vote("w",w,S.mojeG["w"+w.id])+'<div class="twbody">'+
+  t.innerHTML=(pj&&w.pj?pjCardT(w):pj&&w.gra?pjCard(w):w.gra?gameHead(w.gra,false):'')+'<article class="twp'+(w.przypiety?" pin":"")+'" id="wpis"><div class="twbody">'+
     '<div class="twmeta">'+(w.przypiety?'<span class="twpinl">'+IC.pin+(w.gra&&!w.przypiety_wszedzie?' Przypięte przy '+(/^news:/.test(w.gra)?"artykule":"grze"):' Przypięte')+'</span>':'')+'<span class="twrz r-'+esc(w.rodzaj)+'">'+esc(RZ[w.rodzaj]||w.rodzaj)+'</span>'+gaChip(w)+(w.rozwiazanie_id?'<span class="twok">✓ Rozwiązane</span>':'')+(w.trafne?'<span class="twtraf" title="ADMIN uznał to zgłoszenie za trafne">🏅 Trafne zgłoszenie</span>':'')+'</div>'+
     '<div class="twau">'+autor(w)+'<span class="d">· '+ago(w.created_at)+'</span>'+(w.edited_at?'<span class="twed">(edytowano)</span>':'')+'</div>'+
     (w.bez_tytulu?'<h1 class="twsr">'+esc(w.tytul)+'</h1>':'<h1 data-tx="t">'+esc(w.tytul)+'</h1>')+(w.tresc?'<div class="twtx" data-tx="w">'+fmt(lkTekst(w),kodOk(w),zdjOk(w.zdjecia))+'</div>':'<div class="twtx" data-tx="w"></div>')+galHtml(w.zdjecia,w.tresc)+(w.yt?ytBox(w.yt):'')+lkBox(w)+
-    '<div class="twact">'+pill("w",w,S.mojeG["w"+w.id])+serBtn("w",w,S.mojeS["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
+    '<div class="twact">'+kcBtn("w",w,S.mojeG["w"+w.id])+zapBtn(w.id)+shBtn(wUrl(w),w.tytul)+
     (canEdit(w)?'<button type="button" class="twab" '+(w.pj?'data-act="pjokno" data-t="edycja"':'data-act="edw"')+'>'+IC.ed+'Edytuj</button>':'')+
     dd((canEdit(w)?'<button type="button" data-act="delw">'+IC.del+'Usuń wpis</button>':'')+
     (isMod()?(w.przypiety?'<button type="button" data-act="pin" data-p="0">'+IC.pin+'Odepnij</button>'+(w.gra?(w.przypiety_wszedzie?'<button type="button" data-act="pin" data-p="1">'+IC.pin+'Tylko przy '+(/^news:/.test(w.gra)?"artykule":"grze")+'</button>':'<button type="button" data-act="pin" data-p="2">'+IC.pin+'Przypnij też na głównej</button>'):''):
@@ -1243,17 +1246,6 @@ function dzForm(k){if(!isAdmin())return;var d=k?gra(k):null,o=document.createEle
       .catch(function(e2){b.disabled=false;err("Nie udało się: "+plErr(e2))})};
   document.addEventListener("keydown",kd);document.body.appendChild(o);var u0=$("dzu");if(u0&&d&&d.ukryty)u0.checked=true;$("dzn").focus();o.oninput()}
 
-// ---------- głosy ----------
-function doVote(b){var u=me();if(!u){login();return}var box=b.closest(".twv"),o=box.getAttribute("data-o"),id=+box.getAttribute("data-id"),v=+b.getAttribute("data-v");
-  var row=o==="w"?(S.view==="watek"&&S.wpis&&S.wpis.id===id?S.wpis:S.rows.find(function(x){return x.id===id})):S.odp.find(function(x){return x.id===id});
-  if(row&&row.user_id===u.id){toast("Na swój wpis nie można głosować.",true);return}
-  var prev=o==="w"&&S.view==="feed"?(+(row&&row.moj_glos)||0):(+S.mojeG[o+id]||0),nv=prev===v?0:v,cnt=box.querySelector("b"),old=+cnt.textContent||0;
-  function paint(val,n){document.querySelectorAll('.twv[data-o="'+o+'"][data-id="'+id+'"]').forEach(function(bx){var up=bx.querySelector(".up"),dn=bx.querySelector(".dn");up.classList.toggle("on",val===1);dn.classList.toggle("on",val===-1);up.innerHTML=val===1?IC.upOn:IC.up;dn.innerHTML=val===-1?IC.dnOn:IC.dn;bx.querySelector("b").textContent=n})}
-  function keep(val,n){if(row){row.glosy=n;if(o==="w"&&S.view==="feed")row.moj_glos=val}S.mojeG[o+id]=val;
-    if(o==="w")pmWpis(id,function(x,e,th){x.glosy=n;if(th){e.g=e.g||{};e.g["w"+id]=val}else x.moj_glos=val;return x});thZapisz()}
-  paint(nv,old-prev+nv);keep(nv,old-prev+nv);
-  sb.rpc("tawerna_glosuj",{p_obiekt:o,p_id:id,p_glos:nv}).then(function(r){if(r.error)throw r.error;paint(nv,+r.data);keep(nv,+r.data)}).catch(function(e){paint(prev,old);keep(prev,old);toast("Nie udało się zagłosować: "+plErr(e),true)})}
-
 // ---------- edycja / usuwanie / rozwiązanie / przypięcie / zgłoszenie ----------
 function editInline(kind,id){var x=kind==="w"?S.wpis:S.odp.find(function(o){return o.id===id});if(!x)return;var el=document.querySelector('[data-tx="'+(kind==="w"?"w":"o"+id)+'"]');if(!el)return;
   var h=kind==="w"?document.querySelector('[data-tx="t"]'):null,moje=x.user_id===(me()||{}).id,ILE=kind==="w"?MAXW:MAXZ;
@@ -1341,7 +1333,6 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
   var gi=t.closest(".twgi");if(gi){e.preventDefault();e.stopPropagation();galOpen(gi);return}
   // zdjęcie w czacie – to samo okienko co zdjęcia we wpisach (strzałki = pozostałe zdjęcia z tej rozmowy)
   var ci=t.closest(".twczmi");if(ci){e.preventDefault();e.stopPropagation();var cw=[].slice.call((ci.closest(".twczp")||document).querySelectorAll(".twczmi"));lbOpen(cw.map(function(x){return x.href}),Math.max(0,cw.indexOf(ci)));return}
-  var vb=t.closest(".twvb");if(vb){e.preventDefault();e.stopPropagation();doVote(vb);return}
   var hs=t.closest("[data-tag]");if(hs&&hs.closest("#tw")){e.preventDefault();e.stopPropagation();szIdz("#"+hs.getAttribute("data-tag"),true);window.scrollTo(0,0);return}
   var nav=t.closest("[data-nav]");if(nav&&nav.closest("#tw,.twfab,#twbn,#twczp")){e.preventDefault();e.stopPropagation();var ns=nav.getAttribute("data-nav");
     // widoki tylko dla zalogowanych: o logowaniu decydujemy przy kliknięciu (kafelki rysują się, zanim wróci sesja)
@@ -1376,7 +1367,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("
       case "grax":S.graSel="";var d4={t:$("twt").value,b:$("twb").value,y:$("twy")?$("twy").value:"",rz:S.rz,g:S.graSel||""};store(dKey(),d4);renderComp();return;
       case "kopiuj":e.preventDefault();e.stopPropagation();kopiuj(a.getAttribute("data-u"));return;
       case "udost":e.preventDefault();e.stopPropagation();udost(a);return;
-      case "serce":e.preventDefault();e.stopPropagation();doSerce(a);return;
+      case "kciuk":e.preventDefault();e.stopPropagation();doKciuk(a);return;
       case "wstecz":e.preventDefault();if(history.state&&history.state.tw&&history.length>1&&S.cameFromFeed){history.back()}else go(feedUrl(),true);return;
       case "wyslij":sendReply(a);return;
       case "odpodp":var bx=$("rf-"+id);if(bx){if(bx.firstChild){bx.innerHTML="";bx.className=""}else{bx.className="twrf";replyForm(bx,id)}}return;

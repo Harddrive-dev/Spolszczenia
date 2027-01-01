@@ -429,11 +429,9 @@ html.wyg2 :is(.twrz-row .twrbok,.twchip.twchok).on{background:var(--ok);color:#0
 /* (30.12, właściciel) wpisy i odpowiedzi na kartach, tak jak „Rozmowy o grze” na stronie gry (news.css). --rzp / --rzh = przyciski i pola na karcie */
 html.wyg2 .main.tw{--rzp:color-mix(in srgb,var(--text) 7%,var(--surface));--rzh:color-mix(in srgb,var(--text) 14%,var(--surface))}
 html.wyg2 #twlist{gap:14px!important}
-html.wyg2 .main.tw .twp{background:var(--surface);border:0;border-radius:22px;box-shadow:none;transform:none;padding:22px 24px 20px 18px;gap:18px}
+html.wyg2 .main.tw .twp{background:var(--surface);border:0;border-radius:22px;box-shadow:none;transform:none;padding:22px 24px 20px}
 html.wyg2 .main.tw .twp.pin{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--warn) 45%,transparent)}
 html.wyg2 .main.tw .twp.kl:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 60%,transparent)}
-html.wyg2 .twp>.twv{width:44px;align-self:flex-start;background:var(--rzp);border-radius:14px;padding:7px 0}
-html.wyg2 .twp>.twv b{font-size:16.5px;line-height:1.5}html.wyg2 .twp .twvb{padding:4px 6px}
 html.wyg2 .twbody{gap:11px}
 html.wyg2 .twmeta{font-size:14.5px;gap:8px 10px}
 html.wyg2 :is(.twrz,.twok,.twtraf,.pjet,.pjl){border:0;border-radius:7px;padding:4px 10px;font-size:13px;font-weight:600}
@@ -447,11 +445,10 @@ html.wyg2 .twsol{border:0;border-radius:14px;padding:14px 18px;background:color-
 html.wyg2 :is(.twgal,.twyt,.twlk){border-color:transparent;border-radius:18px}html.wyg2 .twlk{background:var(--rzp,var(--surface))}html.wyg2 .twlk:hover{border-color:var(--accent)}
 html.wyg2 .twact{gap:8px;padding-top:6px}
 html.wyg2 .twact .twab{background:var(--rzp,var(--surface));border-radius:11px;padding:8px 13px;font-size:14px;min-height:38px}
-html.wyg2 .twact .twab:hover{background:var(--rzh,var(--hov))}html.wyg2 .main.tw .twact .twser:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}html.wyg2 .main.tw .twa .twact .twser.on{color:var(--accent)}
+html.wyg2 .twact .twab:hover{background:var(--rzh,var(--hov))}html.wyg2 .main.tw .twact .twser:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}html.wyg2 .main.tw .twa .twact .twab.twser:is(.on,:hover){color:var(--accent)}html.wyg2 .main.tw .twact .twmin:hover{color:var(--blue);background:color-mix(in srgb,var(--blue) 17%,transparent)}html.wyg2 .main.tw .twa .twact .twab.twmin:is(.on,:hover){color:var(--blue)}
 html.wyg2 .twact .twdd>.twab{font-size:18px}
 html.wyg2 .twact .twdl{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:11px;background:var(--accent);color:var(--onacc);font-size:14.5px;font-weight:700;transition:transform .15s,box-shadow .15s}
 html.wyg2 .twact .twdl:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
-html.wyg2 .twvp{background:var(--rzp,var(--surface));border-radius:11px;padding:3px 5px}
 html.wyg2 .main.tw .twmore{border-color:transparent;border-radius:13px;padding:13px 30px;font-size:16px;margin:16px auto 0}html.wyg2 .main.tw .twmore:hover{border-color:var(--accent)}
 html.wyg2 .main.tw .twempty{border:0;background:none;border-top:1px solid var(--line);border-radius:0;padding:54px 16px;font-size:16px}html.wyg2 .twempty b{font-size:21px;letter-spacing:-.02em}
 html.wyg2 .main.tw .twsk{border:0;border-radius:20px;margin-top:14px}
@@ -461,10 +458,10 @@ html.wyg2 .main.tw :is(#wpis,.pjc,.twgame:has(+#wpis)){margin-bottom:16px}html.w
 html.wyg2 .main.tw .twans.twbox{display:flex;flex-direction:column;gap:16px;background:none;border:0;border-radius:0;padding:0}html.wyg2 .main.tw .twans:has(+.twsolbox){margin-bottom:16px}html.wyg2 .twans h3{font-size:24px;letter-spacing:-.025em;margin:0}html.wyg2 .twans>:is(p,.pjbugs,.twchips){margin-block:0!important}
 html.wyg2 .main.tw .twog{background:var(--surface);border-radius:22px;padding:22px 24px 18px}html.wyg2 .main.tw .twog.rel{background:color-mix(in srgb,var(--ok) 11%,var(--surface))}html.wyg2 .main.tw .twsolbox>.twog{background:none;border-radius:0;padding:0}
 html.wyg2 .main.tw .twod{display:flex;flex-direction:column;gap:18px;margin:16px 0 4px;padding:20px 22px 14px;border-radius:18px;background:var(--bg)}
-html.wyg2 .main.tw .twa{border:0;border-radius:14px;padding:0;margin:0;background:none}html.wyg2 .twa>.twv{display:none}html.wyg2 .main.tw .twa.hl{animation:twhl2 2.6s ease-out}@keyframes twhl2{0%,55%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent);background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{box-shadow:0 0 0 6px transparent;background:transparent}}
+html.wyg2 .main.tw .twa{border:0;border-radius:14px;padding:0;margin:0;background:none}html.wyg2 .main.tw .twa.hl{animation:twhl2 2.6s ease-out}@keyframes twhl2{0%,55%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent);background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{box-shadow:0 0 0 6px transparent;background:transparent}}
 html.wyg2 .twam{gap:4px}html.wyg2 .main.tw .twa .cav{width:40px;height:40px}html.wyg2 .twa .twau{min-height:40px}html.wyg2 .main.tw #twth[data-pre] .twa .twau{min-height:0}
 html.wyg2 .twa .twau:has(>.cav){position:relative;padding-left:50px}html.wyg2 .twa .twau>.cav{position:absolute;left:0;top:0}html.wyg2 .twa .twam:has(>.twau>.cav)>:not(.twau){margin-left:50px}html.wyg2 .main.tw .twbox .twtx p{color:inherit}html.wyg2 .main.tw .twa .twact{gap:2px;padding-top:0}html.wyg2 .main.tw .twa .twam:has(>.twau>.cav)>.twact{margin-left:41px}
-html.wyg2 .main.tw .twa .twact :is(.twab,.twvp){background:transparent;color:var(--muted)}html.wyg2 .main.tw .twa .twvp{display:inline-flex;padding:0}html.wyg2 .main.tw .twa .twvp b{color:inherit}
+html.wyg2 .main.tw .twa .twact .twab{background:transparent;color:var(--muted)}
 html.wyg2 .main.tw .twa .twact .twab:hover{background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text)}html.wyg2 .main.tw .twa .twact .twab.ok{color:var(--ok)}
 html.wyg2 .main.tw .twa .twrf{background:var(--rzp)}html.wyg2 .main.tw .twa .twrf .twpub{margin-left:0}html.wyg2 .twrfx-zal{align-self:center}
 html.wyg2 .main.tw #twrf0{border-color:transparent;border-radius:22px;padding:16px 20px}html.wyg2 .main.tw #twrf0:is(.on,:focus-within){border-color:var(--accent)}

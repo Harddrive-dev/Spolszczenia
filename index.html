@@ -4250,7 +4250,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   NWV.tab=t.getAttribute("data-nwtab");NWV.n=60;renderNwList()});
 // ====== PROFIL (#/profil – mój, #/profil/<nick lub id> – czyjś): punkty, poziomy, statystyki (11.2026) ======
 // Dane: funkcje „profil” i „poziomy” oraz tabela „punkty” (własna historia). Punkty przyznają automaty w bazie:
-// głos na grę tygodnia +5 (raz w tygodniu), ocena spolszczenia +2 (raz na spolszczenie, do 3 dziennie), ▲ podbicie Twojego wpisu +3, ❤️ pod Twoim wpisem +1 (2.12; wcześniej ❤️ = +3).
+// głos na grę tygodnia +5 (raz w tygodniu), ocena spolszczenia +2 (raz na spolszczenie, do 3 dziennie), kciuk w górę pod Twoim wpisem w Tawernie +1 (do 1.01.2027 osobno ▲ podbicie +3; stare punkty zostają).
 var PHASH="#/profil",onProf=false,PFBAR={},PRF={key:null,data:null,hist:null,err:false,t:0},MYLV=null;
 function lvInfo(p){p=+p||0;var b=[0,30,80,150,250],l=1;while(l<5&&p>=b[l])l++;if(l<5)return{lv:l,od:b[l-1],"do":b[l]};var od=250,gap=150,lv=5;while(p>=od+gap){od+=gap;gap+=50;lv++}return{lv:lv,od:od,"do":od+gap}}
 // Poziom zapamiętany w przeglądarce (jak licznik „Moje gry Steam”) – plakietka „Lv” pokazuje się od razu, a w tle sprawdzamy, czy się nie zmienił
@@ -4404,7 +4404,7 @@ function pgZdob(d){var a=PRF.akt||{},z=a.oc==null?null:Math.max(0,3-a.oc),g=a.gl
       :'<div class="pgz"><b>+2</b><span>Oceń spolszczenie na stronie gry<small>'+(z==null?"do 3 dziennie":"dziś zostało: "+z+" z 3")+'</small></span></div>')+
     '<a class="pgz" href="#/dodaj"><b>+10</b><span>Zgłoś nową grę albo poprawkę<small>punkty po zatwierdzeniu</small></span></a>'+
     '<a class="pgz" href="https://discord.gg/XUC3zP7C6Q" target="_blank" rel="noopener"><b>+4</b><span>Zgadnij grę na naszym Discordzie<small>codziennie o 18:00, im szybciej, tym więcej (1–4 pkt)</small></span></a>'+
-    '<p class="pgn">W Tawernie: +3 za każde ▲ i +1 za każdy kciuk pod Twoim wpisem.</p></div>'}
+    '<p class="pgn">W Tawernie: +1 za każdy kciuk w górę pod Twoim wpisem albo odpowiedzią.</p></div>'}
 function renderProf(){var v=$("profview");if(!v)return;var hd=""; // (4.12) bez „← Wróć do katalogu” na profilach – do katalogu prowadzi „Katalog gier” w pasku u góry
   if(!CM){v.innerHTML=hd+'<div class="pfc"><p class="msg">Profile są chwilowo niedostępne.</p></div>';return}
   if(window.__PSNON){if(!items.length||!PRF.data)return;window.__PSNON=0} // (5.12) na ekranie jest migawka – czekamy na katalog i dane, żeby nie rysować profilu „bez połowy” (skakało)
@@ -5048,7 +5048,7 @@ function rgMoje(){var R=RK.rows,m=(R||[]).filter(function(r){return r.ja})[0],k=
   if(!R)return h+'<div class="rgmj"><span class="wmav skb"></span><div><b><span class="skb">0. miejsce</span></b><small><span class="skb">0 pkt</span></small></div></div><span class="rgbar"></span><p class="rgce"><span class="skb">Jeszcze 0 pkt</span></p></section>';
   return h+'<p>'+(RK.okres==="all"?'Nie masz jeszcze punktów.':'Nie masz jeszcze punktów '+k+'.')+' Najszybciej zdobędziesz je, głosując na grę tygodnia.</p><a class="btn on" href="#/glosowanie">Zagłosuj, +5 pkt</a></section>'}
 function rgPop(){if(RK.okres!=="tydzien"||!RK.pop||!RK.pop.length)return '';return '<section class="rgb" data-rgs="pop"><h3>Poprzednie tygodnie</h3>'+RK.pop.map(function(r){return '<a class="rgz" href="'+rgWpis(r)+'">'+wmAv(r.avatar,r.nick)+'<span><b>'+esc(r.nick||"Gracz")+'</b><small>'+rgZakres(r.od,r["do"])+'</small></span><b>'+(+r.punkty||0)+' pkt</b></a>'}).join("")+'</section>'}
-var RG_JAK=[["Przyjęte zgłoszenie",10,"#/dodaj"],["Rozwiązanie problemu w Tawernie",10,"/tawerna/"],["Głos na grę tygodnia",5,"#/glosowanie"],["Podbicie Twojego wpisu",3,"/tawerna/"],["Ocena spolszczenia",2,"#/oceny"],["Kciuk od gracza",1,"/tawerna/"]];
+var RG_JAK=[["Przyjęte zgłoszenie",10,"#/dodaj"],["Rozwiązanie problemu w Tawernie",10,"/tawerna/"],["Głos na grę tygodnia",5,"#/glosowanie"],["Ocena spolszczenia",2,"#/oceny"],["Kciuk w górę od gracza",1,"/tawerna/"]];
 function rgHtml(){var R=RK.rows,o=RK.okres,d=rgDzis(),T={tydzien:"Liga tygodnia",miesiac:"Liga miesiąca",all:"Wszech czasów"}[o],od=rgKlucz(o),op;
   if(o==="tydzien"){var kon=new Date(od+"T00:00:00Z");kon.setUTCDate(kon.getUTCDate()+6);op=rgZakres(od,rgIso(kon))+". W poniedziałek wszyscy zaczynają od zera."}
   else if(o==="miesiac")op=NWMC[d.getUTCMonth()].replace(/^./,function(x){return x.toUpperCase()})+" "+d.getUTCFullYear()+". 1 "+MONTHS[(d.getUTCMonth()+1)%12]+" wszyscy zaczynają od zera.";

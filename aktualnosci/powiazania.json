@@ -1,5 +1,5 @@
 {
- "valkyria-chronicles": [
+ "lollipop-chainsaw-repop": [
   {
    "slug": "lollipop-chainsaw-world-of-final-fantasy-i-valkyria-chronicles-po-polsku",
    "title": "Lollipop Chainsaw, World of Final Fantasy i Valkyria Chronicles po polsku",
@@ -15,6 +15,14 @@
    "date": "2026-12-31"
   }
  ],
+ "valkyria-chronicles": [
+  {
+   "slug": "lollipop-chainsaw-world-of-final-fantasy-i-valkyria-chronicles-po-polsku",
+   "title": "Lollipop Chainsaw, World of Final Fantasy i Valkyria Chronicles po polsku",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-31"
+  }
+ ],
  "snatcher": [
   {
    "slug": "snatcher-i-resident-evil-3-po-polsku-na-playstation",
@@ -23,7 +31,31 @@
    "date": "2026-12-31"
   }
  ],
- "final-fantasy": [
+ "resident-evil-3-nemesis-psx": [
+  {
+   "slug": "snatcher-i-resident-evil-3-po-polsku-na-playstation",
+   "title": "Snatcher i Resident Evil 3 po polsku na PlayStation",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-31"
+  }
+ ],
+ "resident-evil-3-nemesis-dreamcast": [
+  {
+   "slug": "snatcher-i-resident-evil-3-po-polsku-na-playstation",
+   "title": "Snatcher i Resident Evil 3 po polsku na PlayStation",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-31"
+  }
+ ],
+ "sea-of-stars-sunset-edition": [
+  {
+   "slug": "sea-of-stars-po-polsku-pc-i-switch",
+   "title": "Sea of Stars po polsku na PC i Nintendo Switch",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-31"
+  }
+ ],
+ "final-fantasy-tactics-the-ivalice-chronicles": [
   {
    "slug": "final-fantasy-tactics-co-pokaza-w-2027-roku",
    "title": "Final Fantasy Tactics: co twórcy szykują na 2027 rok?",
@@ -31,7 +63,47 @@
    "date": "2026-12-30"
   }
  ],
- "prince-of-persia": [
+ "nox": [
+  {
+   "slug": "szesc-klasykow-po-polsku-od-na100procent",
+   "title": "Nox, Drakan i Prince of Persia po polsku. Sześć klasyków od Na100procent",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-30"
+  }
+ ],
+ "drakan-order-of-the-flame": [
+  {
+   "slug": "szesc-klasykow-po-polsku-od-na100procent",
+   "title": "Nox, Drakan i Prince of Persia po polsku. Sześć klasyków od Na100procent",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-30"
+  }
+ ],
+ "prince-of-persia-1989-macintosh-remastered": [
+  {
+   "slug": "szesc-klasykow-po-polsku-od-na100procent",
+   "title": "Nox, Drakan i Prince of Persia po polsku. Sześć klasyków od Na100procent",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-30"
+  }
+ ],
+ "revenant": [
+  {
+   "slug": "szesc-klasykow-po-polsku-od-na100procent",
+   "title": "Nox, Drakan i Prince of Persia po polsku. Sześć klasyków od Na100procent",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-30"
+  }
+ ],
+ "blackthorne": [
+  {
+   "slug": "szesc-klasykow-po-polsku-od-na100procent",
+   "title": "Nox, Drakan i Prince of Persia po polsku. Sześć klasyków od Na100procent",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-30"
+  }
+ ],
+ "dark-vengeance": [
   {
    "slug": "szesc-klasykow-po-polsku-od-na100procent",
    "title": "Nox, Drakan i Prince of Persia po polsku. Sześć klasyków od Na100procent",
@@ -55,6 +127,42 @@
    "date": "2026-12-29"
   }
  ],
+ "grand-theft-auto1-definitive-retro-edition-gta-1-london-69-london-61": [
+  {
+   "slug": "carmageddon-ii-cala-kampania-po-polsku",
+   "title": "Carmageddon II: Carpocalypse Now. Cała kampania już po polsku",
+   "category": "Aktualizacja",
+   "date": "2026-12-29"
+  },
+  {
+   "slug": "gta-1-i-gta-2-po-polsku-w-nowych-wersjach-na100procent",
+   "title": "GTA 1 i GTA 2 po polsku w nowych wersjach. Na100procent odświeżył oba klasyki",
+   "category": "Aktualizacja",
+   "date": "2026-12-21"
+  }
+ ],
+ "gta-2-definitive-retro-edition": [
+  {
+   "slug": "carmageddon-ii-cala-kampania-po-polsku",
+   "title": "Carmageddon II: Carpocalypse Now. Cała kampania już po polsku",
+   "category": "Aktualizacja",
+   "date": "2026-12-29"
+  },
+  {
+   "slug": "gta-1-i-gta-2-po-polsku-w-nowych-wersjach-na100procent",
+   "title": "GTA 1 i GTA 2 po polsku w nowych wersjach. Na100procent odświeżył oba klasyki",
+   "category": "Aktualizacja",
+   "date": "2026-12-21"
+  }
+ ],
+ "captain-tsubasa-rise-of-new-champions": [
+  {
+   "slug": "captain-tsubasa-i-duke-nukem-3d-po-polsku",
+   "title": "Captain Tsubasa: Rise of New Champions i Duke Nukem 3D: 20th Anniversary World Tour po polsku",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  }
+ ],
  "duke-nukem-3d-20th-anniversary-world-tour": [
   {
    "slug": "captain-tsubasa-i-duke-nukem-3d-po-polsku",
@@ -63,10 +171,70 @@
    "date": "2026-12-28"
   }
  ],
- "captain-tsubasa-rise-of-new-champions": [
+ "yakuza-like-a-dragon": [
   {
-   "slug": "captain-tsubasa-i-duke-nukem-3d-po-polsku",
-   "title": "Captain Tsubasa: Rise of New Champions i Duke Nukem 3D: 20th Anniversary World Tour po polsku",
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  }
+ ],
+ "like-a-dragon-infinite-wealth": [
+  {
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  },
+  {
+   "slug": "spolszczenia-tygodnia-22-28-grudnia-2026",
+   "title": "Spolszczenia tygodnia: Infinite Wealth, Crusader Kings II i ponad 30 innych (22–28 grudnia)",
+   "category": "Podsumowanie",
+   "date": "2026-12-28"
+  }
+ ],
+ "yakuza-0-director-s-cut": [
+  {
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  }
+ ],
+ "yakuza-4-remastered": [
+  {
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  }
+ ],
+ "yakuza-5-remastered": [
+  {
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  }
+ ],
+ "yakuza-6-the-song-of-life": [
+  {
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-28"
+  },
+  {
+   "slug": "yakuza-6-kiwami-po-polsku",
+   "title": "Yakuza 6 po polsku już jest, Yakuza Kiwami w drodze",
+   "category": "Nowe spolszczenie",
+   "date": "2026-12-22"
+  }
+ ],
+ "like-a-dragon-gaiden-the-man-who-erased-his-name": [
+  {
+   "slug": "yakuza-i-like-a-dragon-po-polsku-w-co-juz-zagrasz",
+   "title": "Yakuza i Like a Dragon po polsku. W co już zagrasz?",
    "category": "Nowe spolszczenie",
    "date": "2026-12-28"
   }
@@ -103,7 +271,7 @@
    "date": "2026-12-22"
   }
  ],
- "ifsunsets": [
+ "homeworld-remastered-collection": [
   {
    "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
    "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
@@ -119,20 +287,60 @@
    "date": "2026-12-22"
   }
  ],
+ "ifsunsets": [
+  {
+   "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
+   "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
+   "category": "Podsumowanie",
+   "date": "2026-12-22"
+  }
+ ],
+ "tom-clancy-s-rainbow-six-3-raven-shield-gold-edition": [
+  {
+   "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
+   "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
+   "category": "Podsumowanie",
+   "date": "2026-12-22"
+  }
+ ],
+ "black-desert": [
+  {
+   "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
+   "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
+   "category": "Podsumowanie",
+   "date": "2026-12-22"
+  }
+ ],
+ "lost-ark": [
+  {
+   "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
+   "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
+   "category": "Podsumowanie",
+   "date": "2026-12-22"
+  }
+ ],
+ "nioh-3": [
+  {
+   "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
+   "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
+   "category": "Podsumowanie",
+   "date": "2026-12-22"
+  }
+ ],
+ "fable-anniversary": [
+  {
+   "slug": "nowe-spolszczenia-homeworld-islands-ifsunsets",
+   "title": "Nowe spolszczenia: Homeworld, Islands of Insight, IfSunSets i Rainbow Six 3",
+   "category": "Podsumowanie",
+   "date": "2026-12-22"
+  }
+ ],
  "yakuza-kiwami": [
   {
    "slug": "yakuza-6-kiwami-po-polsku",
    "title": "Yakuza 6 po polsku już jest, Yakuza Kiwami w drodze",
    "category": "Nowe spolszczenie",
    "date": "2026-12-22"
-  }
- ],
- "grand-theft-auto-2": [
-  {
-   "slug": "gta-1-i-gta-2-po-polsku-w-nowych-wersjach-na100procent",
-   "title": "GTA 1 i GTA 2 po polsku w nowych wersjach. Na100procent odświeżył oba klasyki",
-   "category": "Aktualizacja",
-   "date": "2026-12-21"
   }
  ],
  "grand-theft-auto-vi": [
@@ -223,6 +431,26 @@
    "title": "007 First Light sprzedało się w ponad 5 mln egzemplarzy. Jest też darmowy dodatek",
    "category": "Newsy",
    "date": "2026-12-12"
+  }
+ ],
+ "world-of-warcraft-forever": [
+  {
+   "slug": "wow-forever-tryb-hardcore-od-4-lutego-rajdy-latwiejsze",
+   "title": "WoW Forever: tryb Hardcore od 4 lutego, a rajdy są łatwiejsze",
+   "category": "Newsy",
+   "date": "2026-12-18"
+  },
+  {
+   "slug": "world-of-warcraft-forever-z-polskim-lektorem-spoken-i-wowpopolsku-dzialaja-razem",
+   "title": "World of Warcraft: Forever z polskim dubbingiem! Spoken i WoWPoPolsku działają razem!",
+   "category": "Nowe spolszczenie",
+   "date": "2026-11-07"
+  },
+  {
+   "slug": "world-of-warcraft-forever-startuje-juz-dzis-o-polnocy-do-azeroth-wejdziesz-po-polsku",
+   "title": "World of Warcraft: Forever startuje już dziś o północy. Do Azeroth wejdziesz po polsku!",
+   "category": "Premiera",
+   "date": "2026-11-04"
   }
  ],
  "the-long-dark": [
@@ -327,26 +555,10 @@
    "date": "2026-12-13"
   }
  ],
- "unreal": [
-  {
-   "slug": "nowy-batman-arkham-unreal-engine-5-roger-craig-smith-koniec-2028",
-   "title": "Nowy Batman: Arkham pod koniec 2028? Przeciek o Unreal Engine 5 i nowym głosie Batmana",
-   "category": "Plotka",
-   "date": "2026-12-13"
-  }
- ],
  "hollow-knight-silksong": [
   {
    "slug": "hollow-knight-silksong-sea-of-sorrow-ponad-250-tys-graczy",
    "title": "Hollow Knight: Silksong – darmowy dodatek Sea of Sorrow przyciągnął ponad 250 tys. graczy",
-   "category": "Newsy",
-   "date": "2026-12-12"
-  }
- ],
- "final-fantasy-vii": [
-  {
-   "slug": "final-fantasy-vii-revelation-wymagania-pc-250-gb",
-   "title": "Final Fantasy VII Revelation zajmie 250 GB. Są wymagania na PC",
    "category": "Newsy",
    "date": "2026-12-12"
   }
@@ -359,7 +571,7 @@
    "date": "2026-12-11"
   }
  ],
- "the-alters": [
+ "mass-effect-edycja-legendarna": [
   {
    "slug": "ps-plus-extra-w-grudniu-astro-bot-mass-effect-edycja-legendarna-i-polskie-the-alters",
    "title": "PS Plus Extra w grudniu: Astro Bot, Mass Effect: Edycja legendarna i polskie The Alters",
@@ -367,7 +579,7 @@
    "date": "2026-12-10"
   }
  ],
- "mass-effect-edycja-legendarna": [
+ "the-alters": [
   {
    "slug": "ps-plus-extra-w-grudniu-astro-bot-mass-effect-edycja-legendarna-i-polskie-the-alters",
    "title": "PS Plus Extra w grudniu: Astro Bot, Mass Effect: Edycja legendarna i polskie The Alters",
@@ -381,20 +593,6 @@
    "title": "Call of Juarez: Gunslinger za darmo na Steamie. Techland świętuje 35. urodziny",
    "category": "Newsy",
    "date": "2026-12-09"
-  }
- ],
- "world-of-warcraft-forever": [
-  {
-   "slug": "world-of-warcraft-forever-z-polskim-lektorem-spoken-i-wowpopolsku-dzialaja-razem",
-   "title": "World of Warcraft: Forever z polskim dubbingiem! Spoken i WoWPoPolsku działają razem!",
-   "category": "Nowe spolszczenie",
-   "date": "2026-11-07"
-  },
-  {
-   "slug": "world-of-warcraft-forever-startuje-juz-dzis-o-polnocy-do-azeroth-wejdziesz-po-polsku",
-   "title": "World of Warcraft: Forever startuje już dziś o północy. Do Azeroth wejdziesz po polsku!",
-   "category": "Premiera",
-   "date": "2026-11-04"
   }
  ]
 }

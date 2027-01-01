@@ -32592,9 +32592,9 @@
     "game": "Submerged",
     "platform": "PC",
     "type": "Napisy",
-    "status": "Testy",
-    "prog": 30,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=submerged",
     "genre": "Przygodowa",
@@ -32607,7 +32607,8 @@
     "tworcy": [
       "Vetix",
       "Kamilek005"
-    ]
+    ],
+    "ukonczono": "2027-01-01"
   },
   {
     "game": "Shadows of the afterland",
@@ -32707,7 +32708,7 @@
     "platform": "PC",
     "type": "Napisy",
     "status": "Testy",
-    "prog": 30,
+    "prog": 45,
     "ver": "—",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=dirt-5",

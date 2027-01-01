@@ -19,10 +19,10 @@
 // 3b) (6.12) pulsujący napis „NOWOŚCI” nad przyciskiem Aktualności – (17.12) usunięty na prośbę właściciela; zostaje tylko miejsce nad paskiem (bez skoku układu)
 (function(){try{var st=document.createElement("style");st.textContent='.hbar .btns{padding-top:11px!important;margin-top:-7px}';document.head.appendChild(st)}catch(e){}})();
 // 4) (5.12) Tawerna w pasku u góry: liczba nowych wpisów od ostatniej wizyty w Tawernie („Tawerna 3”) + jeden błysk przycisku na wizytę.
-//    Najpierw liczba z pamięci (tw.nw), baza w tle najwyżej co 3 min (samo „ile”, zapytanie HEAD – bez treści). Błąd = nic nie zmieniamy.
+//    Najpierw liczba z pamięci (tw.nw), potem baza w tle (samo „ile”, bez treści). Błąd = nic nie zmieniamy.
 //    Kto nie był jeszcze w Tawernie – liczymy wpisy z ostatnich 7 dni. Wejście do Tawerny zeruje licznik (tw.byl).
 (function(){try{
-  var U="https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/tawerna_wpisy",K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",teraz=Date.now(),ls=localStorage;
+  var K="sb_publishable_0StDDiTyHHv_ZIW0nh590g_ij3wNMTV",teraz=Date.now(),ls=localStorage;
   function get(k){try{return JSON.parse(ls.getItem(k))}catch(e){return null}}
   function set(k,v){try{ls.setItem(k,JSON.stringify(v))}catch(e){}}
   // (6.12) zalogowany: „ostatnia wizyta” pamięta też serwer (tawerna_bylem / tawerna_nowe) – wspólna dla urządzeń; token sesji z pamięci przeglądarki
@@ -47,15 +47,18 @@
   var od=+get("tw.byl")||teraz-7*864e5,c=get("tw.nw");
   if(!tok())maluj(0);   // (6.12) kółko z liczbą tylko dla zalogowanych
   else if(c&&c.od===od)maluj(+c.n||0);
-  if(!c||c.od!==od||teraz-(+c.t||0)>18e4){
-    // zalogowany – liczy serwer (od późniejszej wizyty: na koncie albo w tej przeglądarce); błąd = nic nie zmieniamy
-    var zr=rpc("tawerna_nowe",{p_od:get("tw.byl")?new Date(od).toISOString():null});
-    if(zr){zr.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){if(!x||x.n==null)return;var o=Math.max(Date.parse(x.od)||0,+get("tw.byl")||0)||od;
-      if(get("tw.byl")||Date.parse(x.od)>teraz-7*864e5+6e4){var by=+get("tw.byl")||0;set("tw.byl",o);if(o!==by)try{dispatchEvent(new Event("gp-twbyl"))}catch(e){}}/* (17.12) strona główna przelicza „nowe” w Ostatnich rozmowach */set("tw.nw",{n:+x.n||0,t:Date.now(),od:+get("tw.byl")||od});maluj(+x.n||0)}).catch(function(){});}
-    else if(false){   // (6.12) goście – bez liczby (było: zapytanie HEAD o nowe wpisy)
-    var ja=get("ja.c"),q="?select=id&created_at=gt."+encodeURIComponent(new Date(od).toISOString())+(ja&&/^[0-9a-f-]{36}$/.test(ja.id||"")?"&user_id=neq."+ja.id:"");
-    fetch(U+q,{method:"HEAD",headers:{apikey:K,Authorization:"Bearer "+K,Prefer:"count=exact"}}).then(function(r){
-      var m=r.ok&&/\/(\d+)$/.exec(r.headers.get("content-range")||"");if(!m)return;var n=+m[1];set("tw.nw",{n:n,t:Date.now(),od:od});maluj(n)}).catch(function(){})}}
+  // zalogowany – liczy serwer (od późniejszej wizyty: na koncie albo w tej przeglądarce); błąd = nic nie zmieniamy; gość – bez liczby i bez pytania
+  var nr=0,ost=0;
+  function pytaj(){var b0=+get("tw.byl")||0,zr=rpc("tawerna_nowe",{p_od:b0?new Date(b0).toISOString():null}),m=++nr;if(!zr)return;ost=Date.now();
+    zr.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){if(!x||x.n==null||m!==nr)return;var by=+get("tw.byl")||0,o=Date.parse(x.od)||0;
+      if(by>o&&o)return;   // w międzyczasie Tawerna otwarta w innej karcie – ta odpowiedź jest już stara
+      if(o&&(by||o>Date.now()-7*864e5+6e4)){set("tw.byl",o);if(o!==by)try{dispatchEvent(new Event("gp-twbyl"))}catch(e){}}   // (17.12) strona główna przelicza „nowe” w Ostatnich rozmowach
+      set("tw.nw",{n:+x.n||0,t:Date.now(),od:+get("tw.byl")||od});maluj(+x.n||0)}).catch(function(){})}
+  if(!c||c.od!==od)pytaj();else setTimeout(function(){if(!document.hidden)pytaj()},Math.max(0,6e4-(teraz-(+c.t||0))));   // przy szybkim chodzeniu po stronie: liczba z pamięci, pytanie najwyżej co minutę
+  // (1.01.2027) NA ŻYWO (powiad.js, GPNZ): wizyta w Tawernie na innym urządzeniu i nowy wpis zmieniają kółko od razu. Bez połączenia: po powrocie na kartę i co 3 min.
+  document.addEventListener("gp-nazywo",function(e){var k=e.detail.k;if(k==="kom"||k==="start")pytaj()});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-ost>5e3)pytaj()});
+  setInterval(function(){if(!document.hidden&&!(window.GPNZ&&GPNZ.pomin("tawerna",6e5)))pytaj()},18e4);
   // (5.12) Pulpit: klik w przycisk Tawerna, gdy było przy nim kółko z liczbą nowych wpisów (tw_kol)
   document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".btns a.btn.twnav");var kb=a&&a.querySelector(".twnw");if(!kb||kb.style.display==="none")return; // (6.12) kółko jest zawsze w przycisku – liczy się tylko widoczne
     try{if(navigator.webdriver||ls.getItem("gp.ja")==="1")return;if(window.gpZd&&gpZd("tw_kol"))return;fetch("https://qbozpokxgtspwdxvbevv.supabase.co/rest/v1/rpc/zdarzenie",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_nazwa:"tw_kol"})}).catch(function(){})}catch(x){}},true);

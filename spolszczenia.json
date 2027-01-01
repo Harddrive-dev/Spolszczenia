@@ -32873,5 +32873,20 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
+  },
+  {
+    "game": "Lands of Lore",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "Rysław",
+    "link": "https://ryslaw.pl/lands-of-lore/",
+    "genre": "RPG",
+    "dodano": "2027-01-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/lands-of-lore-b29565cb.webp",
+    "opis": "Klasyczny dungeon crawler od twórców „Eye of the Beholder”. Poprowadź drużynę śmiałków przez lochy, lasy i bagna, znajdź lekarstwo dla umierającego króla Ryszarda i powstrzymaj wiedźmę Scotię.",
+    "upd": "2026-12-31"
   }
 ]

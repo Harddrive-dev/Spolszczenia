@@ -32857,5 +32857,21 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
+  },
+  {
+    "game": "Wandering Sword",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1",
+    "author": "Bodyn500",
+    "link": "https://www.nexusmods.com/wanderingsword/mods/139",
+    "genre": "RPG",
+    "dodano": "2026-12-31",
+    "img": "https://cdn.grypopolsku.pl/okladki/wandering-sword-6eb6c6bc.webp",
+    "opis": "Wandering Sword to chińska gra RPG inspirowana wuxia, w której gracz wciela się w młodego szermierza wplątanego w waśń. Akcja toczy się w starożytnych Chinach, na ponad 75 lokacjach w pięciu regionach. Walka odbywa się na planszy kafelkowej i można przełączać się między trybem turowym a czasu rzeczywistego.",
+    "steam": 1876890,
+    "upd": "2026-12-31"
   }
 ]

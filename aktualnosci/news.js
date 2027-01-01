@@ -92,7 +92,9 @@ var POWN={u:null,n:0,m:0};
 function hdrC(id){try{var c=JSON.parse(localStorage.getItem("hdr.c")||"null");return c&&c.u===id?c:{u:id}}catch(e){return {u:id}}}
 // liczniki przy nicku: po powrocie do karty i co minutę (przeczytane na telefonie gaśnie też na komputerze)
 document.addEventListener("visibilitychange",function(){var u=me();if(!document.hidden&&u)powFetch(u.id)});
-setInterval(function(){var u=me();if(!document.hidden&&u)powFetch(u.id)},60000);
+// (1.01.2027) NA ŻYWO (powiad.js, GPNZ): sygnał z naszego serwera = licznik od razu; baza pytana wtedy co 5 min. Obsługa strony dalej co minutę (liczba zgłoszeń nie przychodzi na żywo).
+setInterval(function(){var u=me();if(!document.hidden&&u&&(myRole==="mod"||myRole==="admin"||!(window.GPNZ&&GPNZ.pomin("pasek",3e5))))powFetch(u.id)},60000);
+document.addEventListener("gp-nazywo",function(e){var u=me();if(u&&e.detail.k!=="kom")powFetch(u.id)});
 // ====== POWRÓT NA KARTĘ BEZ F5 (1.01.2027, prośba właściciela) – to samo co odsWroc() w index.html ======
 // Najwyżej raz na minutę: liczby przy „Moje gry Steam” i „Moje ulubione”, serduszko gry, ♡ przy premierach, zwiastunach i newsach. Lista Aktualności: najwyżej raz na 10 minut (nowszeNewsy).
 // Zmieniamy tylko to, co się zmieniło. Błąd albo brak sieci = nic nie ruszamy, próbujemy przy następnym powrocie.
@@ -159,7 +161,7 @@ if(!window.liczUstaw){window.liczUstaw=liczUstaw;window.liczRysuj=liczRysuj}
 function pdIk(pn,mn){var B=function(n,k){return liczSpan(k,n,"bn")};
   return '<a class="hic" data-pd="pow" href="/tawerna/?widok=powiadomienia" title="Powiadomienia'+(pn?" – nowe: "+pn:"")+'" aria-label="Powiadomienia'+(pn?", nowe: "+pn:"")+'">'+PD_DZW+B(pn,"pow")+'</a>'+
     '<a class="hic" data-pd="msg" href="/tawerna/?czat=1" title="Wiadomości'+(mn?" – nowe: "+mn:"")+'" aria-label="Wiadomości'+(mn?", nowe: "+mn:"")+'">'+PD_KOP+B(mn,"msg")+'</a>'}
-var PDV="22";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
+var PDV="23";function pdLoad(){if(window.GPPD||document.getElementById("pdjs"))return;var sc=document.createElement("script");sc.id="pdjs";sc.src="/powiad.js?v="+PDV;document.head.appendChild(sc)}
 function pdHook(){if(window.GPPD)GPPD.przeczytane=function(k){var u=me();if(k!=="pow"||!u)return;POWN.n=0;try{var c=hdrC(u.id);c.pow=0;localStorage.setItem("hdr.c",JSON.stringify(c))}catch(e){}renderUser()}}
 document.addEventListener("gppd",pdHook);
 // budowa paska bez liczb i opisów (porównanie: czy trzeba wstawiać od nowa)

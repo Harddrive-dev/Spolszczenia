@@ -211,6 +211,32 @@
   document.addEventListener("visibilitychange",function(){if(!document.hidden)karSpr()});
   window.addEventListener("hashchange",function(){setTimeout(karRys,0)});
 
+  // ---------- (1.01.2027) NA ŻYWO: nowe wiadomości i powiadomienia od razu, przez nasz serwer VPS (repo bota: vps/na-zywo) ----------
+  // Otwarta, widoczna strona zalogowanej osoby trzyma jedno połączenie. Przychodzi sam sygnał („msg” = wiadomości i reakcje, „pow” = powiadomienia, „kom” = przeczytane komentarze),
+  // a strona pobiera dane z bazy tymi samymi funkcjami co zwykle (zdarzenie „gp-nazywo”: index.html, news.js, tawerna.js).
+  // Gdy serwer nie odpowiada, nic się nie psuje: GPNZ.pomin() oddaje false i strony pytają bazę co 30 s jak dawniej. Z połączeniem pytają dla pewności co 5 min.
+  var NZA=window.__nzAdres||"https://statystyki.grypopolsku.pl/na-zywo",NZ={c:null,u:null,ok:false,b:0,od:Date.now()+2000,zle:0,ile:0,hid:0,k:{},t:{}};
+  function nzDaj(k){if(NZ.t[k])return;NZ.t[k]=setTimeout(function(){NZ.t[k]=0;if(uid()&&!document.hidden)try{document.dispatchEvent(new CustomEvent("gp-nazywo",{detail:{k:k}}))}catch(e){}},150)}
+  // ponownie: po zwykłym końcu za chwilę, po błędach coraz rzadziej (5 s, 15 s, 45 s… najwyżej 5 min); losowo, żeby po restarcie serwera nie wszyscy naraz
+  function nzStop(c,blad){if(NZ.c!==c)return;NZ.c=null;NZ.ok=false;try{c.abort()}catch(e){}NZ.zle=blad?NZ.zle+1:0;NZ.od=Date.now()+(blad?Math.min(3e5,5000*Math.pow(3,NZ.zle-1)):1000)*(1+Math.random()*.5)}
+  async function nzStart(){var c=NZ.c=new AbortController(),zyl=false;NZ.u=uid();NZ.b=Date.now();
+    try{var s=await db().auth.getSession();s=s&&s.data&&s.data.session;if(!s||!s.access_token)throw 0;if(NZ.c!==c)return;
+      var r=await fetch(NZA,{headers:{Authorization:"Bearer "+s.access_token},signal:c.signal,cache:"no-store",credentials:"omit"});if(!r.ok||!r.body)throw 0;
+      var rd=r.body.getReader(),dc=new TextDecoder(),buf="",x,i,m;
+      while(NZ.c===c&&!(x=await rd.read()).done){NZ.b=Date.now();buf+=dc.decode(x.value,{stream:true});
+        while((i=buf.indexOf("\n\n"))>=0){m=/^data: (.*)$/m.exec(buf.slice(0,i));buf=buf.slice(i+2);if(!m)continue;m=JSON.parse(m[1]).k;
+          if(m!=="start")nzDaj(m);else{zyl=NZ.ok=true;NZ.zle=0;if(NZ.ile++)nzDaj("start")}}}   // po przerwie w połączeniu sprawdź wszystko raz
+      nzStop(c,!zyl)}catch(e){nzStop(c,!zyl)}}
+  function nzPilnuj(){var t=Date.now(),u=uid();NZ.hid=document.hidden?NZ.hid||t:0;
+    if(NZ.c){if(NZ.u!==u||NZ.hid&&t-NZ.hid>6e4)nzStop(NZ.c,false);else if(t-NZ.b>(NZ.ok?7e4:2e4))nzStop(NZ.c,!NZ.ok)}   // inne konto / karta w tle od minuty / cisza
+    else if(u&&!document.hidden&&t>NZ.od&&db()&&db().auth&&window.AbortController&&window.TextDecoder&&navigator.onLine!==false)nzStart()}
+  setInterval(nzPilnuj,2000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){if(!NZ.zle)NZ.od=0;nzPilnuj()}});
+  window.addEventListener("online",function(){NZ.od=0;NZ.zle=0});
+  window.addEventListener("pagehide",function(){if(NZ.c)nzStop(NZ.c,false)});   // otwarte połączenie nie pozwalałoby wrócić „Wstecz” bez ładowania
+  // pomin("nazwa",ms): true = połączenie działa, a o „nazwę” pytaliśmy bazę mniej niż ms temu, więc tym razem nie trzeba
+  window.GPNZ={ok:function(){return NZ.ok},pomin:function(n,ms){var t=Date.now();if(NZ.ok&&NZ.k[n]&&t-NZ.k[n]<ms)return true;NZ.k[n]=t;return false}};
+
   window.GPPD={zamknij:zamknij,przeczytane:null};
   try{document.dispatchEvent(new Event("gppd"))}catch(e){}
   // strona gry: klik w 🔔 / ✉️ był, zanim ten plik się wczytał

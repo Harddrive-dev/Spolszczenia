@@ -1440,7 +1440,7 @@ function czOtworz(on,z){if(!me()){login();return}CZ.bezFok=!!CZ.przyw;CZ.przyw=f
   if(z!==undefined){CZ.z=z;CZ.nowa=false}
   var c=czC();if(c&&!CZ.list&&c.list)CZ.list=c.list;
   if(CZ.z&&!CZ.msgs){var cv=c&&c.conv[CZ.z];CZ.msgs=cv?cv.msgs:null;CZ.rk=(cv&&cv.rk)||{};CZ.rkz=CZ.z;CZ.p=cv?cv.p:null;CZ.st=cv?cv.st:null}
-  czZnLoad();czStan();czRys(true);czLaduj(true);clearInterval(CZ.t);CZ.t=setInterval(function(){if(!document.hidden&&CZ.open)czLaduj(false)},8000);czBtn()}
+  czZnLoad();czStan();czRys(true);czLaduj(true);clearInterval(CZ.t);CZ.t=setInterval(function(){if(!document.hidden&&CZ.open&&!(window.GPNZ&&GPNZ.pomin("czat",6e4)))czLaduj(false)},8000);czBtn()}
 function czHd(lewa,srodek,prawa){return '<header class="twczhd">'+lewa+'<div class="twczhm">'+srodek+'</div>'+prawa+
   '<a class="twczi" href="/#/profil/'+esc(me().id)+'/wiadomosci'+(CZ.z?"/"+esc(CZ.z):"")+'" title="Otwórz na pełnej stronie" aria-label="Otwórz na pełnej stronie">'+czIk("full",18)+'</a>'+
   '<button type="button" class="twczi" data-cz="zwin" title="Zwiń" aria-label="Zwiń czat">'+czIk("dol",20)+'</button></header>'}
@@ -1601,7 +1601,9 @@ function czAuth(){var u=me();if(!u){CZ=czPusty();try{sessionStorage.removeItem("
   // (3.12) ✉️ z paska u góry na innych stronach: /tawerna/?czat=1 (lista), ?czat=nowa (nowa rozmowa), ?czat=<id osoby> (rozmowa z nią)
   if(czParam())return;
   if(u&&!CZ.open){var s0=null;try{s0=JSON.parse(sessionStorage.getItem("cz.s")||"null")}catch(e){}if(s0&&s0.u===u.id&&!matchMedia("(max-width:760px)").matches){CZ.przyw=true;czOtworz(true,s0.z||null)}}}
-setInterval(function(){if(!document.hidden)czNowe()},30000);
+setInterval(function(){if(!document.hidden&&!(window.GPNZ&&GPNZ.pomin("czatn",3e5)))czNowe()},30000);
+// (1.01.2027) NA ŻYWO (powiad.js, GPNZ): nowa wiadomość, przeczytanie albo reakcja pokazuje się w otwartym czacie od razu, a nie po 8 s
+document.addEventListener("gp-nazywo",function(e){var k=e.detail.k;if(!me()||k!=="msg"&&k!=="start")return;czNowe();if(CZ.open)czLaduj(false)});
 function czParam(){var u=me(),qc=null;try{qc=new URLSearchParams(location.search).get("czat")}catch(e){}if(!u||!qc)return false;
   try{var U=new URL(location.href);U.searchParams.delete("czat");history.replaceState(history.state,"",U.pathname+U.search+U.hash)}catch(e){}
   window.__twCzat(/^[0-9a-f-]{36}$/i.test(qc)?qc:null,qc==="nowa");return true}

@@ -1973,7 +1973,7 @@ var HSNAP=["week","leader","news","wiesci","kombox","ocbox","stats","tb","cards"
 })();
 </script>
 <script src="/lib/supabase-js-2.58.0/supabase.js"></script>
-<script src="/powiad.js?v=22" defer></script><script src="/ulub.js?v=6" defer></script>
+<script src="/powiad.js?v=23" defer></script><script src="/ulub.js?v=7" defer></script>
 <script>
 // ====== USTAWIENIA ======
 // Wpisz swój login i nazwę repozytorium na GitHubie, np. "jankowalski/spolszczenia"
@@ -4669,7 +4669,9 @@ var WM={z:null,list:null,msgs:null,more:false,p:null,st:null,err:"",busy:false,u
 async function loadMsgN(){if(!CM||!me()){MSGN=0;powUI();return}if(!MSGN){MSGN=hdrC("msg");powUI()}try{var r=await sb.rpc("wiadomosci_nowe");if(!r.error&&me()){MSGN=+r.data||0;hdrC("msg",MSGN)}}catch(e){}powUI()}
 // powiadomienia i wiadomości: co 30 s + od razu po powrocie do karty (przeczytane na innym urządzeniu znikają bez odświeżania)
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&me()){loadPowN();loadMsgN()}});
-setInterval(function(){if(!document.hidden&&me()){loadPowN();loadMsgN();komSync();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}},30000);
+// (1.01.2027) NA ŻYWO: gdy działa połączenie z naszym serwerem (powiad.js, GPNZ), nowości przychodzą same, a baza jest pytana co 5 min zamiast co 30 s
+setInterval(function(){if(!document.hidden&&me()&&!(window.GPNZ&&GPNZ.pomin("glowna",3e5))){loadPowN();loadMsgN();komSync();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}},30000);
+document.addEventListener("gp-nazywo",function(e){var k=e.detail.k,w=k==="start";if(!me())return;if(w||k==="pow")loadPowN();if(w||k==="kom")komSync();if(w||k==="msg"){loadMsgN();if(onProf&&PRF.sub==="wiadomosci")wmLoad(false)}});
 function wmKiedy(t){var d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):pfDzien(t)}
 function wmAv(url,n,cl){return /^https:\/\//i.test(url||"")?'<span class="wmav '+(cl||"")+'" style="background:hsl('+avHue(n)+',70%,70%)"><img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">'+esc(String(n||"?").charAt(0).toUpperCase())+'</span>':'<span class="wmav '+(cl||"")+'" style="background:hsl('+avHue(n)+',70%,70%)">'+esc(String(n||"?").charAt(0).toUpperCase())+'</span>'}
 function wmListHtml(d){var L=WM.list;if(!L)return '<p class="msg"><span class="spn"></span>Wczytywanie…</p>';

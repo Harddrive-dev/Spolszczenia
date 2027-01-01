@@ -497,7 +497,7 @@ function rzUrl(w){var s=stSlug(w.tytul||"");if(s.length>60){s=s.slice(0,61);s=s.
 function rzOdpN(n){return n===1?"odpowiedź":"odpowiedzi"}
 function rzBadge(x){var r=x.rola;if(r==="admin")return '<span class="modb">Admin</span>';if(r==="mod")return '<span class="modb">Moderator</span>';if(r==="dev"||x.ranga==="DEV")return '<span class="devb">DEV</span>';if(x.ranga)return '<span class="opb">'+esc(x.ranga)+'</span>';return ''}
 function rzKto(x){return '<b>'+(x.user_id?'<a class="cnick" href="/#/profil/'+esc(x.user_id)+'" title="Zobacz profil">'+esc(x.author||"Gracz")+'</a>':esc(x.author||"Gracz"))+'</b>'+lvBadge(x.user_id)+rzBadge(x)}
-function rzSerce(k,x){var on=!!MS[k+x.id];return '<button type="button" data-a="serce" data-o="'+k+'" data-i="'+x.id+'" class="lkh'+(on?' liked':'')+'" aria-pressed="'+on+'" title="Lubię to">'+(on?SERCE_ON:SERCE)+'<span>'+(+x.serca||0)+'</span></button>'}
+function rzSerce(k,x){var on=!!MS[k+x.id];return '<button type="button" data-a="serce" data-o="'+k+'" data-i="'+x.id+'" class="lkh'+(on?' liked':'')+'" aria-pressed="'+on+'" title="Lubię to">'+(on?SERCE_ON:SERCE)+(+x.serca?'<span>'+(+x.serca)+'</span>':'')+'</button>'}
 // (30.12, właściciel wybrał makietę „Karty”) rozmowa = osobna karta, odpowiedzi od razu widoczne w ciemniejszym bloku, „Usuń” pod „⋯”
 function rzI(d,s){return '<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 var RZI={dol:'<path d="M6 9l6 6 6-6"/>',gora:'<path d="M6 15l6-6 6 6"/>',odp:'<path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.5a8 8 0 1 1 15-4z"/>',kropki:'<path d="M6 12h.1M12 12h.1M18 12h.1" stroke-width="2.8"/>'};

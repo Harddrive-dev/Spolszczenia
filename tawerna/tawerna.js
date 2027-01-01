@@ -232,7 +232,7 @@ function zapBtn(id){var on=!!ME.zap[id];return '<button type="button" class="twa
 // (1.01.2027, właściciel) kciuk w górę i w dół w jednym kafelku zamiast strzałek ▲▼: jedna osoba = jeden kciuk, pilnuje tego baza (tawerna_kciuk, SQL tawerna/kciuki.sql w repo bota).
 // Mój kciuk: S.mojeS / moje_serce = w górę, moj_glos albo S.mojeG: -1 = w dół, 1 = stara strzałka ▲ (liczy się jak w górę). Liczby: serca = w górę, minusy = w dół.
 function kcMoj(o,x,g){return S.mojeS[o+x.id]||x.moje_serce||g===1?1:g===-1?-1:0}
-function kcIn(v,g,d){return '<button type="button" class="twab twser'+(v===1?" on":"")+'" data-act="kciuk" data-v="1" aria-pressed="'+(v===1)+'" aria-label="Kciuk w górę: '+g+'" title="Lubię to">'+(v===1?IC.serceOn:IC.serce)+'<b>'+g+'</b></button>'+
+function kcIn(v,g,d){return '<button type="button" class="twab twser'+(v===1?" on":"")+'" data-act="kciuk" data-v="1" aria-pressed="'+(v===1)+'" aria-label="Kciuk w górę: '+g+'" title="Lubię to">'+(v===1?IC.serceOn:IC.serce)+(g?'<b>'+g+'</b>':'')+'</button>'+   // zero = sam kciuk, bez liczby (też w dół)
   '<button type="button" class="twab twmin'+(v===-1?" on":"")+'" data-act="kciuk" data-v="-1" aria-pressed="'+(v===-1)+'" aria-label="Kciuk w dół: '+d+'" title="Nie podoba mi się">'+(v===-1?IC.minusOn:IC.minus)+(d?'<b>'+d+'</b>':'')+'</button>'}
 function kcBtn(o,x,g){return '<span class="twkc" data-o="'+o+'" data-id="'+x.id+'">'+kcIn(kcMoj(o,x,g),+x.serca||0,+x.minusy||0)+'</span>'}
 function doKciuk(b){var u=me();if(!u){login();return}var bx=b.closest(".twkc"),o=bx.getAttribute("data-o"),id=+bx.getAttribute("data-id"),v=+b.getAttribute("data-v"),k=o+id;

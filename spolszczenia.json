@@ -20986,10 +20986,10 @@
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "2.17",
+    "ver": "2.18",
     "genre": "Akcja",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDRf2wf3WheTJ-2iPZ5ihhFAVnwv1Sa-P8pK_kV4cwDma8",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQB90ABHGRVPRb_muhr5eS4gAVdOqjf8P17RlZtxT3ZwSv8",
     "dodano": "2026-10-18",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-1-definitive-retro-edition-gta-1-london-69-london-61-322eadcb.webp",
     "id": "gta-1-definitive-retro-edition-gta-1-london-69-london-61",
@@ -21001,9 +21001,9 @@
       "dzien": "2027-01-01"
     },
     "opis": "To zestaw zawierający pierwszą grę Grand Theft Auto z 1997 roku oraz dodatki London 1969 i London 1961. W klasycznym GTA, oglądanym z góry, gracz jest drobnym przestępcą, który wykonuje zlecenia gangów w trzech fikcyjnych miastach. Kradnie samochody, ucieka przed policją i zdobywa punkty potrzebne do przejścia dalej. Dodatki przenoszą akcję do Londynu z lat 60.",
-    "upd": "2027-01-01",
-    "zmiany": "Poprawiłem obsługę gazu, cofania i ruchu po skosie na padzie w GTA 1 oraz obu dodatkach London. Dodałem osobny przełącznik synchronizacji pionowej dla każdej kampanii. Okna ustawień i sterowania dopasowują się do skali ekranu, a dłuższe listy można przewijać. Poprawiłem też filtrowanie obrazu w OpenGL, w tym w 4K. Starter sprawdza kopię ustawień przed zapisem i wskazuje brakujące pliki. Przed aktualizacją zrób kopię zapisów i rozpakuj całą paczkę do nowego folderu.",
-    "zmianyV": "2.17",
+    "upd": "2027-01-02",
+    "zmiany": "Poprawiłem odczyt spustów i krzyżaka pada w GTA 1 oraz obu dodatkach London. Gra mogła przeoczyć zwolnienie przycisku i zignorować kolejne naciśnięcie. Usunąłem też z biblioteki graficznej GTA 1 zapisywanie i usuwanie wpisów kodeków Indeo w rejestrze Windows. Starter nie blokuje już gry, jeśli te kodeki są zainstalowane. Nie trzeba niczego usuwać z rejestru.\n\nPoprawiłem 22 polskie podpisy pojazdów. Skróciłem nazwy, które wychodziły poza ramkę, i przywróciłem m.in. oryginalne nazwy Garden Shed i Sweets Van.",
+    "zmianyV": "2.18",
     "linki": [
       {
         "t": "💬 Pomoc i zgłaszanie błędów",
@@ -27246,15 +27246,15 @@
     "type": "Dubbing + napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "1.41",
+    "ver": "1.42",
     "author": "Na100procent",
-    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQDOAA6YbXZ8QYxEFfJTHdMqAc39uyaqhsbiD_5x4rSJe2Q",
+    "link": "https://1drv.ms/u/c/5e4d82f5b78c87a4/IQC1DDc8WDSTTKjZ80W096eFAc19wdwKoLfkp4E_dm0Vu00",
     "yt": "https://www.youtube.com/watch?v=STfeKDAafc0",
     "genre": "Akcja",
     "dodano": "2026-11-28",
     "img": "https://cdn.grypopolsku.pl/okladki/gta-2-definitive-retro-edition-312c9d81.webp",
     "opis": "W Anywhere City dzwoni telefon. Odbierasz i już masz zlecenie od jednego z miejscowych gangów. Im więcej dla niego zrobisz, tym większy szacunek zdobędziesz u jego ludzi. Uważaj tylko, żeby nie narazić się rywalom.\n\nDefinitive Retro Edition to odświeżona przez fanów wersja Grand Theft Auto 2 z 1999 roku. Polskie wydanie na PC zawiera napisy i opcjonalny dubbing komentatora. Możesz też korzystać z minimapy, zapisywać postępy między misjami i słuchać własnej muzyki w samochodzie.",
-    "upd": "2027-01-01",
+    "upd": "2027-01-02",
     "zmiana": {
       "kto": "Na100procent",
       "dzien": "2027-01-01"
@@ -27266,8 +27266,8 @@
       }
     ],
     "instr": "Przygotowałem wydanie PL 1.41 z polskim i angielskim interfejsem oraz tekstami gry. Domyślnie wybrany jest język polski. W ustawieniach dźwięku możesz włączyć archiwalne polskie głosy komentatora. Ta opcja dotyczy komunikatów w grze. Film i radio zachowują oryginalną ścieżkę dźwiękową.\n\nRozpakuj całe archiwum do nowego folderu z prawem zapisu. Uruchom GTA2_DRE_Starter.exe i kliknij „Graj”. Gra wymaga 64-bitowego systemu Windows. W starterze F1 otwiera instrukcję, a F2 wyświetla podziękowania. Licencje znajdziesz w pliku LICENCJE.txt.\n\nAby przenieść postępy, zamknij grę i starter. Zachowaj starsze wydanie, zrób kopię folderu player i przenieś zapisy do nowej instalacji. Pozostaw nowe pliki konfiguracyjne.",
-    "zmiany": "Poprawiłem wyznaczanie trasy przy ogrodzeniach, m.in. w pobliżu Mobile RV Park. Kiedy jesteś już na tym samym podwórku co cel, przerywana linia może wskazać dojście pieszo. Odległość uwzględnia zakręty. W misji „Sink or Swim!” dźwig może ponowić próbę podniesienia taksówki. Dopóki hak jej nie zaczepi, możesz poprawić ustawienie auta. Przed aktualizacją zrób kopię folderu player i rozpakuj paczkę do nowego folderu.",
-    "zmianyV": "1.41"
+    "zmiany": "W misji „Sink or Swim!” poprawiłem działanie dźwigu. Teraz może podnieść taksówkę także wtedy, gdy zatrzymasz ją tuż pod osią obrotu ramienia. Po wyjściu z auta poczekaj, aż zamkną się drzwi.\n\nPoprawiłem też znikanie auta przy telefonie rozpoczynającym misję w więzieniu. Przy włączonych opcjach „Ponawianie zleceń” i „Parkowanie klawiszem K” nowy punkt kontrolny może zapamiętać ostatnie prowadzone przez Ciebie auto, jeśli stoi puste blisko telefonu. Nie musisz naciskać K. Pojazd oznaczony wcześniej tym klawiszem ma pierwszeństwo. Zmiana nie przywróci auta, którego brakuje w starszym zapisie.",
+    "zmianyV": "1.42"
   },
   {
     "game": "Dino Crisis 2",

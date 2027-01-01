@@ -32480,10 +32480,10 @@
       "kto": "Na100procent",
       "dzien": "2027-01-01"
     },
-    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-e5dced39.webp",
     "zmiany": "Przywróciłem oryginalne proporcje 4:3. Na szerokim monitorze obraz wypełnia wysokość ekranu, a czarne pasy pozostają po bokach. Poprawiłem też tryb okienkowy. Rozmiar okna zależy od wybranej rozdzielczości, a kliknięcie w obszar gry nie przełącza jej na pełny ekran.\n\nW Starterze 2.5 dodałem opcję „Auto (monitor)”, która dopasowuje limit klatek do odświeżania wybranego w Windows. Powyżej 60 kl./s gra wygładza ruch kamery i części modeli w kampanii bez przyspieszania walki. Poprawiłem też skalowanie obrazu i filtrowanie tekstur.\n\nRozpakuj wydanie do nowego folderu. Ze starej wersji przenieś tylko zapisy z folderu Gra (DVSAVE*.SAV). Uruchom Starter.exe.",
     "zmianyV": "1.07",
-    "instrPaczka": 1
+    "instrPaczka": 1,
+    "img": "https://cdn.grypopolsku.pl/okladki/dark-vengeance-e5dced39.webp"
   },
   {
     "game": "Drakan: Order of the Flame",

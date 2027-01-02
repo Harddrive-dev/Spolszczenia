@@ -1557,32 +1557,13 @@
     ]
   },
   {
-    "game": "Cognition: An Erica Reed Thriller (GOG)",
+    "game": "Cognition: An Erica Reed Thriller",
     "img": "https://cdn.grypopolsku.pl/okladki/cognition-an-erica-reed-thriller-epizod-ii-steam-8cb09f57.webp",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "Annica88 i inni",
-    "link": "https://grajpopolsku.pl/download/cognition-gog/",
-    "genre": "Przygodowa",
-    "dodano": "2026-10-28",
-    "opis": "Przygodówka kryminalna, w której agentka FBI Erica Reed ściga seryjnego mordercę, wykorzystując zdolność odczytywania śladów z przeszłości.",
-    "steam": 242780,
-    "tworcy": [
-      "Annica88",
-      "Pikor"
-    ]
-  },
-  {
-    "game": "Cognition: An Erica Reed Thriller (Steam)",
-    "img": "https://cdn.grypopolsku.pl/okladki/cognition-an-erica-reed-thriller-epizod-ii-steam-8cb09f57.webp",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
+    "ver": "Steam",
     "author": "Annica88 i inni",
     "link": "https://grajpopolsku.pl/download/cognition-steam/",
     "genre": "Przygodowa",
@@ -1592,34 +1573,34 @@
     "tworcy": [
       "Annica88",
       "Pikor"
+    ],
+    "id": "cognition-an-erica-reed-thriller-steam",
+    "spolszczenia": [
+      {
+        "id": "cognition-an-erica-reed-thriller-steam--annica88-i-inni",
+        "author": "Annica88 i inni",
+        "link": "https://grajpopolsku.pl/download/cognition-gog/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "GOG",
+        "upd": "",
+        "dodano": "2026-10-28"
+      }
+    ],
+    "aliasy": [
+      "cognition-an-erica-reed-thriller-gog",
+      "cognition-an-erica-reed-thriller-steam"
     ]
   },
   {
-    "game": "Cognition: An Erica Reed Thriller – epizod II (GOG)",
+    "game": "Cognition: An Erica Reed Thriller – epizod II",
     "img": "https://cdn.grypopolsku.pl/okladki/cognition-an-erica-reed-thriller-epizod-ii-steam-8cb09f57.webp",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "Annica88 i inni",
-    "link": "https://grajpopolsku.pl/download/cognition_ep2_gog/",
-    "genre": "Przygodowa",
-    "dodano": "2026-10-28",
-    "opis": "Druga część przygody agentki FBI Eriki Reed, w której musi powstrzymać kolejnego przestępcę.",
-    "tworcy": [
-      "Annica88",
-      "Pikor"
-    ]
-  },
-  {
-    "game": "Cognition: An Erica Reed Thriller – epizod II (Steam)",
-    "img": "https://cdn.grypopolsku.pl/okladki/cognition-an-erica-reed-thriller-epizod-ii-steam-8cb09f57.webp",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
+    "ver": "Steam",
     "author": "Annica88 i inni",
     "link": "https://grajpopolsku.pl/download/cognition_ep2_steam/",
     "genre": "Przygodowa",
@@ -1628,6 +1609,24 @@
     "tworcy": [
       "Annica88",
       "Pikor"
+    ],
+    "id": "cognition-an-erica-reed-thriller-epizod-ii-steam",
+    "spolszczenia": [
+      {
+        "id": "cognition-an-erica-reed-thriller-epizod-ii-steam--annica88-i-inni",
+        "author": "Annica88 i inni",
+        "link": "https://grajpopolsku.pl/download/cognition_ep2_gog/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "GOG",
+        "upd": "",
+        "dodano": "2026-10-28"
+      }
+    ],
+    "aliasy": [
+      "cognition-an-erica-reed-thriller-epizod-ii-gog",
+      "cognition-an-erica-reed-thriller-epizod-ii-steam"
     ]
   },
   {
@@ -3046,47 +3045,13 @@
     }
   },
   {
-    "game": "Firewatch (GOG)",
+    "game": "Firewatch",
     "img": "https://cdn.grypopolsku.pl/okladki/firewatch-steam-44e91290.webp",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "Izzie i inni",
-    "link": "https://grajpopolsku.pl/download/firewatch-gog/",
-    "genre": "Przygodowa",
-    "dodano": "2026-10-28",
-    "opis": "Henry zostaje obserwatorem pożarów w Wyoming i próbuje uciec od własnych problemów. Przygodowa gra eksploracyjna z fabułą opartą na rozmowach przez radio.",
-    "steam": 383870,
-    "tworcy": [
-      "Izzie",
-      "Norek",
-      "Bartek Musajew",
-      "dinosaur",
-      "GreenScream",
-      "Geras",
-      "Aleksun",
-      "Querida",
-      "Quo",
-      "Radek Czerniak",
-      "JoelStobbart",
-      "Grottman",
-      "Michał Rzeźnik",
-      "Andrzej Dominowski",
-      "roobin",
-      "MasterAlvaro",
-      "mziab"
-    ]
-  },
-  {
-    "game": "Firewatch (Steam)",
-    "img": "https://cdn.grypopolsku.pl/okladki/firewatch-steam-44e91290.webp",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
+    "ver": "Steam",
     "author": "Izzie i inni",
     "link": "https://grajpopolsku.pl/download/firewatch/",
     "genre": "Przygodowa",
@@ -3111,6 +3076,24 @@
       "roobin",
       "MasterAlvaro",
       "mziab"
+    ],
+    "id": "firewatch-steam",
+    "spolszczenia": [
+      {
+        "id": "firewatch-steam--izzie-i-inni",
+        "author": "Izzie i inni",
+        "link": "https://grajpopolsku.pl/download/firewatch-gog/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "GOG",
+        "upd": "",
+        "dodano": "2026-10-28"
+      }
+    ],
+    "aliasy": [
+      "firewatch-gog",
+      "firewatch-steam"
     ]
   },
   {
@@ -3320,33 +3303,37 @@
     "opis": "Gra akcji na podstawie serii G.I. Joe, w której dowodzisz oddziałem żołnierzy."
   },
   {
-    "game": "Gabriel Knight: Grzechy Ojców 2014 (GOG)",
+    "game": "Gabriel Knight: Grzechy Ojców 2014",
     "img": "https://cdn.grypopolsku.pl/okladki/gabriel-knight-sins-of-the-fathers-5955d726.webp",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "—",
-    "link": "https://grajpopolsku.pl/download/grzechy-ojcow-gog/",
-    "genre": "Przygodowa",
-    "dodano": "2026-10-28",
-    "opis": "Odświeżona wersja klasycznej przygodówki. Pisarz Gabriel Knight bada serię tajemniczych zabójstw związanych z voodoo."
-  },
-  {
-    "game": "Gabriel Knight: Grzechy Ojców 2014 (Steam)",
-    "img": "https://cdn.grypopolsku.pl/okladki/gabriel-knight-sins-of-the-fathers-5955d726.webp",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
+    "ver": "Steam",
     "author": "—",
     "link": "https://grajpopolsku.pl/download/grzechy-ojcow-steam/",
     "genre": "Przygodowa",
     "dodano": "2026-10-28",
     "opis": "Odświeżona wersja klasycznej przygodówki. Pisarz Gabriel Knight bada serię tajemniczych zabójstw związanych z voodoo.",
-    "steam": 262000
+    "steam": 262000,
+    "id": "gabriel-knight-grzechy-ojcow-2014-steam",
+    "spolszczenia": [
+      {
+        "id": "gabriel-knight-grzechy-ojcow-2014-steam--autor",
+        "author": "—",
+        "link": "https://grajpopolsku.pl/download/grzechy-ojcow-gog/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "GOG",
+        "upd": "",
+        "dodano": "2026-10-28"
+      }
+    ],
+    "aliasy": [
+      "gabriel-knight-grzechy-ojcow-2014-gog",
+      "gabriel-knight-grzechy-ojcow-2014-steam"
+    ]
   },
   {
     "game": "Gabriel Knight: Sins of the Fathers",
@@ -4031,42 +4018,13 @@
     ]
   },
   {
-    "game": "I Have No Mouth, and I Must Scream (GOG)",
+    "game": "I Have No Mouth, and I Must Scream",
     "img": "https://cdn.grypopolsku.pl/okladki/i-have-no-mouth-and-i-must-scream-steam-cc1fede9.webp",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "Izzie i inni",
-    "link": "https://grajpopolsku.pl/download/i-have-no-mouth-and-i-must-scream-gog/",
-    "genre": "Przygodowa",
-    "dodano": "2026-10-28",
-    "opis": "Klasyczna przygodówka, w której pięcioro ocalałych trafia do świata superkomputera, który torturuje ludzi.",
-    "steam": 245390,
-    "tworcy": [
-      "Izzie",
-      "dinosaur",
-      "JoelStobbart",
-      "Sniqs",
-      "Querida",
-      "Quo",
-      "Outernationalist",
-      "Baasu",
-      "Norek",
-      "mziab",
-      "Manuel Czaszka",
-      "goliat"
-    ]
-  },
-  {
-    "game": "I Have No Mouth, and I Must Scream (STEAM)",
-    "img": "https://cdn.grypopolsku.pl/okladki/i-have-no-mouth-and-i-must-scream-steam-cc1fede9.webp",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
+    "ver": "Steam",
     "author": "Izzie i inni",
     "link": "https://grajpopolsku.pl/download/i-have-no-mouth-and-i-must-scream-steam/",
     "genre": "Przygodowa",
@@ -4086,6 +4044,24 @@
       "mziab",
       "Manuel Czaszka",
       "goliat"
+    ],
+    "id": "i-have-no-mouth-and-i-must-scream-steam",
+    "spolszczenia": [
+      {
+        "id": "i-have-no-mouth-and-i-must-scream-steam--izzie-i-inni",
+        "author": "Izzie i inni",
+        "link": "https://grajpopolsku.pl/download/i-have-no-mouth-and-i-must-scream-gog/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "GOG",
+        "upd": "",
+        "dodano": "2026-10-28"
+      }
+    ],
+    "aliasy": [
+      "i-have-no-mouth-and-i-must-scream-gog",
+      "i-have-no-mouth-and-i-must-scream-steam"
     ]
   },
   {
@@ -7926,42 +7902,13 @@
     }
   },
   {
-    "game": "This is the Police (GOG)",
+    "game": "This is the Police",
     "img": "https://cdn.grypopolsku.pl/okladki/this-is-the-police-steam-df4b5479.webp",
     "platform": "PC",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "—",
-    "author": "Norek i inni",
-    "link": "https://grajpopolsku.pl/download/titp_gog/",
-    "genre": "Strategia",
-    "dodano": "2026-10-28",
-    "opis": "Gra strategiczna, w której jako szef policji w mieście ogarniętym korupcją musisz podejmować trudne decyzje.",
-    "steam": 443810,
-    "tworcy": [
-      "Norek",
-      "arszanka",
-      "dinosaur",
-      "Marta Konieczna",
-      "Agnieszka Bazan",
-      "Sniqs",
-      "Predator",
-      "Modliszka",
-      "Robin",
-      "flyflyTom",
-      "MasterAlvaro",
-      "mziab"
-    ]
-  },
-  {
-    "game": "This is the Police (Steam)",
-    "img": "https://cdn.grypopolsku.pl/okladki/this-is-the-police-steam-df4b5479.webp",
-    "platform": "PC",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "—",
+    "ver": "Steam",
     "author": "Norek i inni",
     "link": "https://grajpopolsku.pl/download/titp_steam/",
     "genre": "Strategia",
@@ -7981,6 +7928,24 @@
       "flyflyTom",
       "MasterAlvaro",
       "mziab"
+    ],
+    "id": "this-is-the-police-steam",
+    "spolszczenia": [
+      {
+        "id": "this-is-the-police-steam--norek-i-inni",
+        "author": "Norek i inni",
+        "link": "https://grajpopolsku.pl/download/titp_gog/",
+        "type": "Napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "GOG",
+        "upd": "",
+        "dodano": "2026-10-28"
+      }
+    ],
+    "aliasy": [
+      "this-is-the-police-gog",
+      "this-is-the-police-steam"
     ]
   },
   {

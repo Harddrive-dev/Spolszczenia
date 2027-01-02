@@ -3,6 +3,7 @@
 // Lokalnie: node scripts/cf-buduj.mjs && npx wrangler pages dev _site
 import fs from "node:fs";
 import path from "node:path";
+import { eventy } from "./event.mjs";
 
 const OUT = "_site";
 // dane/ zostaje: bot Discord na VPS czyta z żywej strony /dane/zwiastuny-kanaly.json
@@ -41,6 +42,15 @@ const blad = (t) => { console.error("Adresy widoków: " + t); process.exit(1) };
 const raz = (s, a, b) => { const c = s.split(a); if (c.length !== 2) blad(`„${String(a).slice(0, 80)}” jest w index.html ${c.length - 1} razy, ma być 1`); return c.join(b) };
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const ustaw = (s, re, w) => { if (!re.test(s)) blad("w index.html nie ma " + re); return s.replace(re, (_, p, k) => p + w + k) };
+// (2.01.2027) „Tydzień z twórcą”: gry i znaczek wpisane od razu w stronę główną, żeby były od pierwszej klatki
+{
+  let E = [];
+  try { E = eventy() } catch (e) { console.log("::warning title=Tydzień z twórcą::" + (e?.message || e)) }
+  const G = path.join(OUT, "index.html");
+  fs.writeFileSync(G, raz(fs.readFileSync(G, "utf8"), "var EVN=[];", "var EVN=" + JSON.stringify(E).replace(/</g, "\\u003c") + ";"));
+  fs.writeFileSync(path.join(OUT, "dane", "event-gry.json"), JSON.stringify(E));
+  console.log("Tydzień z twórcą: " + (E.map((e) => `${e.nazwa}, ${e.gry.length} gier, od ${new Date(e.od).toISOString()}`).join(" | ") || "nic w kolejce"));
+}
 if (TRASY) {
   const LISTA = [...WIDOKI, "dyskusje", "ostatnie-komentarze"].join("|");
   // linki w gotowych stronach i skryptach: /#/oceny → /oceny/ (w plikach w repo zostają po staremu, bo działają na obu hostingach)

@@ -1618,7 +1618,7 @@ textarea::-webkit-resizer{background:linear-gradient(135deg,transparent 0 40%,va
 </style>
 <script>
 /* (24.12) NOWY WYGLĄD – dla wszystkich; ?nowy=0 pokazuje stary (pamięć „wyg2” = "0"), ?nowy=1 wraca do nowego. Kod jest w 2 miejscach: index.html i aktualnosci/theme.js; po zmianie nowy.css podnieść W2V w obu. */
-(function(){try{var W2V="9",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="0")localStorage.setItem("wyg2","0");else localStorage.removeItem("wyg2")}
+(function(){try{var W2V="10",q=location.search.match(/[?&]nowy=([01])/),h=document.documentElement;if(q){if(q[1]==="0")localStorage.setItem("wyg2","0");else localStorage.removeItem("wyg2")}
   if(localStorage.getItem("wyg2")==="0")return;h.classList.add("wyg2");if(localStorage.getItem("kat.w")==="l")h.classList.add("katl");
   document.write('<link rel="preload" href="/czcionki/onest-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/czcionki/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/nowy.css?v='+W2V+'">')}catch(e){}})();
 // Motyw: jasny / ciemny / Halloween / Jesień. Halloween jest domyślny 24.10–2.11 (podgląd: ?halloween=1, wyłączenie: ?halloween=0),
@@ -1784,25 +1784,39 @@ try{var hb=document.querySelector("header.hbar");if(hb)hb.classList.add("dwa")}c
    Komputer: nowa gra na chwilę wychodzi ze swojego miejsca przed ścianę z nazwą i tam wraca, po najechaniu tak samo każda okładka, klik = strona gry. Telefon: linijka „Odkryj” pod platformami.
    Oszczędnie: najwyżej 40 (telefon 15) zmian na wizytę, pauza w tle, po przewinięciu i przy szukaniu. */
 var W2=document.documentElement.classList.contains("wyg2");
+// (2.01.2027) „Tydzień z twórcą”: bohater tygodnia wpisywany przy budowaniu strony (dane/event.json → scripts/event.mjs). W czasie eventu ściana pokazuje tylko jego gry, a w rogu stoi znaczek.
+// Start i koniec liczy przeglądarka (też na otwartej stronie); M.e = czyja jest zapamiętana ściana, obca nigdy się nie pokaże. Podgląd przed startem: /?event=1 (nic nie zapamiętuje).
+var EVN=[];
 if(W2)(function(){
   var hero=document.getElementById("hero"),w=document.getElementById("hwall"),KL="wall.d",M={},G=[],K=null,ile=0,karta=null,kT=null,kP=null,hT=null,
       mysz=matchMedia("(hover:hover) and (min-width:1180px)"),ruch=!matchMedia("(prefers-reduced-motion:reduce)").matches,siec=navigator.connection&&navigator.connection.saveData,
-      h=document.createElement("a");
+      h=document.createElement("a"),EVP=/[?&]event=1(&|$)/.test(location.search),E=null,zn=document.createElement("a");
+  function teraz(){var t=Date.now();return EVN.filter(function(e){return EVP||e.od<=t&&t<e.do})[0]||null}
+  function ek(e){return e?e.nazwa+"|"+e.od:""}
+  function losuj(l){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=l[i];l[i]=l[j];l[j]=x}return l}
+  function znaczek(){if(!E){zn.remove();return}zn.className="hev";if(E.link)zn.href=E.link;else zn.removeAttribute("href");
+    zn.title="Do "+new Date(E.do).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+    zn.innerHTML=(E.logo?'<img alt="" src="'+es(E.logo)+'" onerror="this.remove()">':"")+'<span><small>'+es(E.napis)+'</small><b>'+es(E.nazwa)+'</b></span>';hero.insertBefore(zn,hero.firstChild)}
+  // ściana od początku: z pamięci, jeśli jest z tego samego tygodnia, inaczej nowa
+  function ustaw(){E=teraz();if((M.e||"")!==ek(E)||!Array.isArray(M.l)||M.l.length<(E?1:10))M={l:E?losuj(E.gry).slice(0,76).map(function(x){return {i:x[1],k:x[0]}}):zPopularnych(),s:M.s,p:M.p,e:ek(E)};
+    if(E){var B={};E.gry.forEach(function(x){B[x[1]]=1});var n=M.l.filter(function(x){return B[x.i]});if(!n.length)n=losuj(E.gry).slice(0,76).map(function(x){return {i:x[1],k:x[0]}});if(n.length!==M.l.length){M.l=n;M.b=0}}
+    znaczek();rysuj();if(E)zapisz()}
   function es(t){return String(t==null?"":t).replace(/[&"<>]/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
   function img(x,k){return '<img alt="" decoding="async"'+(k?' class="'+k+'"':"")+' onerror="this.style.visibility=\'hidden\'" src="'+es(x.i)+'">'}
-  function zapisz(){try{localStorage.setItem(KL,JSON.stringify(M))}catch(e){}}
+  function zapisz(){if(!EVP)try{localStorage.setItem(KL,JSON.stringify(M))}catch(e){}}
   function zeStrony(){var o=[],b={};document.querySelectorAll("#popA .pci img,#week .cv img,#news img.thumb,#cards img.thumb").forEach(function(i){var u=i.getAttribute("src")||"";if(/^https:/.test(u)&&!b[u]&&o.length<30){b[u]=1;o.push({i:u})}});return o}
   function zPopularnych(){var o=[],b={};try{var d=JSON.parse(localStorage.getItem("pop.c")).d;(d.d1||[]).concat(d.d7||[]).forEach(function(x){if(x.img&&!b[x.img]){b[x.img]=1;o.push({i:x.img,n:x.n,k:x.gra})}})}catch(e){}return o}
   function poleN(){var t=innerWidth<=760;return Math.min(t?24:76,Math.ceil((innerWidth+200)/(t?104:164))*4)}
-  function rysuj(){var l=M.l;if(!l||l.length<10)return;var n=poleN(),b=w.querySelector(".hwi");if(b&&b.childElementCount>=n)return;
+  function rysuj(){var l=M.l;if(!l||l.length<(E?1:10))return;var n=poleN(),b=w.querySelector(".hwi");if(b&&b.childElementCount>=n)return;
     var baza=M.b||(M.b=l.length);while(l.length<n)l.push(l[l.length%baza]);
     w.innerHTML='<div class="hwi">'+l.slice(0,n).map(function(x){return "<i>"+img(x)+"</i>"}).join("")+"</div>"}
   // kolejka: katalog ułożony losowo, ale zawsze tak samo dla tego ziarna; bez gier, których spolszczenia jeszcze nie ma, i bez gry dla dorosłych
   function los(t){var a=M.s|0;for(var i=0;i<t.length;i++)a=Math.imul(a^t.charCodeAt(i),16777619);a^=a>>>13;a=Math.imul(a,1540483477);return (a^a>>>15)>>>0}
-  window.scianaKat=function(d){if(!M.s)M.s=1+Math.floor(Math.random()*2e9);var P={};zPopularnych().forEach(function(x){P[x.i]=1});
-    G=d.filter(function(g){return g&&g.game&&/^https:/.test(g.img||"")&&!P[g.img]&&g.status!=="W trakcie"&&g.status!=="Zapowiedź"&&!/^The Yakyuuken Special/.test(g.game)}).map(function(g){return {g:g,o:los(keyOf(g))}}).sort(function(a,b){return a.o-b.o});
+  window.scianaKat=function(d){if(!M.s)M.s=1+Math.floor(Math.random()*2e9);var P={},T=null;if(E){T={};E.gry.forEach(function(x){T[x[0]]=1})}else zPopularnych().forEach(function(x){P[x.i]=1});
+    G=d.filter(function(g){return g&&(!T||T[g.osobna&&g.id?g.id:slug(g.game||"")])&&g.game&&/^https:/.test(g.img||"")&&!P[g.img]&&g.status!=="W trakcie"&&g.status!=="Zapowiedź"&&!/^The Yakyuuken Special/.test(g.game)}).map(function(g){return {g:g,o:los(keyOf(g))}}).sort(function(a,b){return a.o-b.o});
     K=d;nazwij();
-    if(!M.x&&G.length)odkryj(nast())};
+    if(!M.x&&G.length)odkryj(nast()||naScianie())};
+  function naScianie(){var l=(M.l||[]).filter(function(x){return x.k&&x.n&&!(M.x&&M.x.i===x.i)});return l[Math.floor(Math.random()*l.length)]||null} // mało gier: wszystkie już wiszą, więc pokazujemy którąś z nich
   // nazwy i adresy okładek zawsze z bieżącego katalogu (gra mogła zmienić nazwę albo zniknąć)
   function nazwij(){if(!K||!M.l)return;var N={};K.forEach(function(g){if(g&&g.img)N[g.img]=g});M.l.forEach(function(x){var g=N[x.i];if(g){x.n=g.game;x.k=keyOf(g);x.o=opis(g)}else x.k=""});
     if(M.x){var g=N[M.x.i];if(!g)M.x=null;else if(M.x.k!==keyOf(g)||M.x.n!==g.game){M.x.k=keyOf(g);M.x.n=g.game;odkryj(M.x)}}}
@@ -1817,6 +1831,7 @@ if(W2)(function(){
   function gdzie(t){var W=w.getBoundingClientRect(),b=t.getBoundingClientRect(),s=srodek(),sz=176,wy=235,x=b.left+b.width/2-sz/2,y=b.top+b.height/2-wy/2;
     var L=6,P=document.documentElement.clientWidth-sz-6,x0=x;if(x+sz>s.left-14&&x<s.right+14)x=x+sz/2<(s.left+s.right)/2?s.left-14-sz:s.right+14; // odsuń od wyszukiwarki
     x=Math.max(L,Math.min(P,x));y=Math.max(W.top+16,Math.min(W.bottom-wy-36,y));
+    if(E){var z=zn.getBoundingClientRect();if(x<z.right+12&&x+sz>z.left-12&&y<z.bottom+12&&y+wy>z.top-12)return null} // znaczek tygodnia zostaje odkryty
     if(Math.abs(y+wy/2-(b.top+b.height/2))>95||Math.abs(x-x0)>105||x+sz>s.left-13&&x<s.right+13)return null;return {x:x-W.left,y:y-W.top}}
   // karta wychodzi dokładnie z miejsca swojej okładki (ten sam obrót i wielkość) i tam wraca; najechana w trakcie powrotu wychodzi znowu
   function schowaj(){clearTimeout(kT);var k=karta;if(!k)return;karta=kP=null;k.classList.remove("on");k.zt=setTimeout(function(){k.remove();if(k.t.k===k)k.t.k=null},800)}
@@ -1833,13 +1848,15 @@ if(W2)(function(){
     // najpierw okładki, które się powtarzają, potem dowolne; na komputerze takie, przy których zmieści się karta z nazwą
     var T=[].slice.call(w.querySelector(".hwi").children),V=T.filter(function(t){if(mysz.matches)return gdzie(t);var b=t.getBoundingClientRect(),W=w.getBoundingClientRect();return b.right>20&&b.left<innerWidth-20&&b.bottom>W.top+20&&b.top<W.bottom-20}),
         ost=(M.q||[]),C=V.filter(function(t){return ost.indexOf(T.indexOf(t))<0});if(!C.length)C=V;if(!C.length)return;var D=C.filter(function(t){var i=T.indexOf(t);return M.l.some(function(x,j){return j!==i&&j<T.length&&x.i===M.l[i].i})});if(D.length)C=D;
-    var t=C[Math.floor(Math.random()*C.length)],nr=T.indexOf(t),x=nast(),n=new Image();if(!x)return;ile++;n.src=x.i;
+    var t=C[Math.floor(Math.random()*C.length)],nr=T.indexOf(t),x=nast(),n=new Image();ile++;if(!x){if(mysz.matches)pokaz(t,4300);else{odkryj(naScianie());zapisz()}return}n.src=x.i;
     (n.decode?n.decode():new Promise(function(a,b){n.onload=a;n.onerror=b})).then(function(){if(!t.isConnected)return;
       M.l[nr]=x;M.q=[nr].concat(ost).slice(0,8);zapisz();n.alt="";n.className="nw";var st=t.firstChild;t.appendChild(n);setTimeout(function(){if(st)st.remove();n.className=""},1900);
       if(mysz.matches)setTimeout(function(){if(!karta&&!zajete())pokaz(t,4300)},1000);else{odkryj(x);zapisz()}}).catch(function(){})}
   try{M=JSON.parse(localStorage.getItem(KL))||{}}catch(e){M={}}
-  if(!Array.isArray(M.l)||M.l.length<10)M={l:zPopularnych(),s:M.s,p:M.p};
-  rysuj();hero.insertBefore(h,w);odkryj(M.x);
+  if(EVP)M={};
+  ustaw();hero.insertBefore(h,w);odkryj(M.x);
+  // niedziela 18:00 na otwartej stronie: nowa ściana i znaczek bez odświeżania
+  setInterval(function(){if(ek(teraz())===ek(E))return;schowaj();w.innerHTML="";h.textContent="";h.removeAttribute("href");ustaw();if(K)scianaKat(K);zapisz()},15000);
   addEventListener("resize",function(){clearTimeout(rysuj.t);rysuj.t=setTimeout(function(){schowaj();rysuj()},200)});
   setTimeout(function(){if(!w.firstChild){M.l=zeStrony();M.b=0;nazwij();rysuj()}zapisz()},2500);
   w.addEventListener("mouseover",function(e){var t=mysz.matches&&e.target.closest&&e.target.closest(".hwi>i");clearTimeout(hT);if(!t||document.activeElement===document.getElementById("hq"))return;hT=setTimeout(function(){pokaz(t)},90)});

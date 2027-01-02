@@ -836,7 +836,7 @@ html{-webkit-tap-highlight-color:transparent}
 .pt-nic{color:var(--muted);margin:0 0 6px;line-height:1.5}
 .pt-os{list-style:none;margin:0;padding:0}.pt-os li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.pt-os li:last-child{border-bottom:0}.pt-os small{display:block;color:var(--muted);margin-top:2px}.pt-os a{color:var(--text);text-decoration:none;font-weight:600}.pt-os a:hover{color:var(--accent)}
 .pt-oi{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 8%,transparent);flex:none;font-size:14px}
-.pt-tb{margin-top:14px}.pt-cnt{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle}.pt-tb #dstq{max-width:260px;flex:1}.pt-hint{color:var(--muted);margin:-4px 0 10px;font-size:14px}
+.pt-tb,.pt-sz{margin-top:14px}.pt-sz .px-li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}@media(max-width:700px){.pt-sz .px-li{grid-template-columns:minmax(0,1fr)}}.pt-cnt{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle}.pt-tb #dstq{max-width:260px;flex:1}.pt-hint{color:var(--muted);margin:-4px 0 10px;font-size:14px}
 .pt-tw{overflow-x:auto}.pt-tb table{width:100%;min-width:0;border-collapse:collapse;font-size:14.5px}.pt-tb th{text-align:left;border-bottom:1px solid var(--line);padding:0 6px;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.pt-tb th>span{display:block;padding:8px 0}
 .pt-tb th button{all:unset;cursor:pointer;display:block;padding:8px 6px;margin:0 -6px;border-radius:6px}.pt-tb th button:hover,.pt-tb th button:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.pt-tb th button.on{color:var(--text)}
 .pt-tb td{padding:12px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:middle}.pt-tb tbody tr{transition:background .15s}.pt-tb tbody tr:hover{background:color-mix(in srgb,var(--text) 4%,transparent)}.pt-tb td.nu,.pt-tb th.nu{text-align:left}
@@ -5350,9 +5350,11 @@ function pxKanalHtml(){var h=pxTab("ka",[["zm","Zmiany w katalogu"],["ro","Rozmo
 function pxKonwHtml(){var K=pulKonw(),h='<div class="hd k"><h3>Od wejścia do pobrania</h3><small>strony gier, które mają u nas plik</small></div>';if(K===null)return h+pxLista(null);var w=0,p=0;K.forEach(function(x){w+=x[1];p+=x[2]});if(!w)return h+'<p class="px-u">Brak danych w tym okresie.</p>';
   var sr=p/w,pr=PUL.zakres==="24h"?8:20,sl=K.filter(function(x){return x[1]>=pr&&x[2]/x[1]<sr*.75}).sort(function(a,b){return (b[1]*sr-b[2])-(a[1]*sr-a[2])}).slice(0,4);
   return h+'<div class="px-du"><b>'+pulN(Math.round(sr*100))+'</b><span>pobrań na 100 wejść</span></div><div class="px-li"><h4>Dużo wejść, mało pobrań. Warto zajrzeć</h4>'+(sl.map(function(x){var g=pulGra(x[0]);return '<a class="px-w" href="/gra/'+encodeURIComponent(x[0])+'/">'+pxGra(x[0])+'<span>'+esc(g.game)+'</span><small>'+pulN(x[1])+' wejść</small><b>'+Math.round(x[2]/x[1]*100)+'</b></a>'}).join("")||'<p class="px-u">Żadna gra nie odstaje od średniej.</p>')+'</div>'}
-function pxSzukHtml(){var U=PUL.U[PUL.zakres],S=U&&U.okres?U.okres.szukane:null,m={};(S||[]).forEach(function(x){var k=srchNorm(x[0]).trim();if(!k)return;if(!m[k])m[k]={t:x[0],n:0};m[k].n+=+x[1]||0});
+// wspólne dla Pulpitu i Panelu twórcy: [[fraza, ile]…] → lista {t, n} bez tego, co mamy w katalogu
+function szukBrak(S,ile){var m={};(S||[]).forEach(function(x){var k=srchNorm(x[0]).trim();if(!k)return;if(!m[k])m[k]={t:x[0],n:0};m[k].n+=+x[1]||0});
   // pomijamy to, co w międzyczasie doszło do katalogu
-  var il=(items||[]).length,L=[];if(PUL.jeN!==il){PUL.jeN=il;PUL.je={}}Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).some(function(k){if(!(k in PUL.je)){var w=srchWords(k);PUL.je[k]=srchMamy(w)}if(!PUL.je[k])L.push(m[k]);return L.length>=7});
+  var il=(items||[]).length,L=[];if(PUL.jeN!==il){PUL.jeN=il;PUL.je={}}Object.keys(m).sort(function(a,b){return m[b].n-m[a].n}).some(function(k){if(!(k in PUL.je)){var w=srchWords(k);PUL.je[k]=srchMamy(w)}if(!PUL.je[k])L.push(m[k]);return L.length>=ile});return L}
+function pxSzukHtml(){var U=PUL.U[PUL.zakres],S=U&&U.okres?U.okres.szukane:null,L=szukBrak(S,7);
   return '<div class="hd k"><h3>Szukane, a nieznalezione</h3><small>czego gracze szukają, a my jeszcze nie mamy</small></div>'+(!U&&!PUL.umErr?pxLista(null):S===null?'<p class="px-u">Umami chwilowo nie odpowiada.</p>':pxLista(L,0,"Na razie nikt nie szukał gry, której nie mamy. Liczymy od 30 grudnia."))}
 function pxKimHtml(){var U=PUL.U[PUL.zakres],o=U&&U.okres,h='<div class="hd k"><h3>Kim są odwiedzający</h3><small>same liczby, bez nazwisk i kont</small></div>';if(!U)return h+(PUL.umErr?'<p class="px-u">Umami chwilowo nie odpowiada.</p>':pxLista(null));
   var P=[["Pierwszy raz",o.nowi,"Wracają",o.wraca],["Komputer",o.komputer,"Telefon i tablet",o.telefon],["Tylko jedna strona",o.jedna,"Kilka stron",(+o.wizyty||0)-(+o.jedna||0)]].map(function(x){var s=(+x[1]||0)+(+x[3]||0);if(!s)return '<div><p><span>'+x[0]+'</span><span>'+x[2]+'</span></p><small>Brak danych</small></div>';var a=Math.round(x[1]/s*100);
@@ -5515,7 +5517,7 @@ async function dstLaduj(){var z=dstKl(),ok=DST.okres,gr=DST.gr||"";if(!CM||!me()
   try{try{localStorage.setItem("gp.ja","1")}catch(e){}if(window.gpLicznikStop)window.gpLicznikStop();   // przeglądarka twórcy nie nabija sobie wejść
     var r=await sb.functions.invoke("statystyki",{body:gr?{okres:ok,grupa:gr}:{okres:ok}});
     if(r.error||!r.data||r.data.error)throw new Error((r.data&&r.data.error)||(r.error&&r.error.message)||"Błąd funkcji");
-    var sg=function(x){x=x||{};return JSON.stringify([x.gry,x.grupy,x.grupa,x.alarmy,x.linki,x.bezOdp])},zm=sg(r.data)!==sg(DST.d[z]);DST.d[z]=r.data;DST.err="";dstPam(1);if(zm&&onDst)renderDst()}
+    var sg=function(x){x=x||{};return JSON.stringify([x.gry,x.grupy,x.grupa,x.alarmy,x.linki,x.bezOdp,x.szukane])},zm=sg(r.data)!==sg(DST.d[z]);if(DST.d[z])r.data.szg=DST.d[z].szg;DST.d[z]=r.data;DST.err="";dstPam(1);if(zm&&onDst)renderDst()}
   catch(e){DST.err=String(e&&e.message||e);if(onDst)renderDst();setTimeout(function(){DST.ld[z]=0},30000);return}
   setTimeout(function(){DST.ld[z]=0},300000)}
 function dstOcena(G){var s=0,n=0,nw=0;G.forEach(function(g){if(g.oc){s+=g.oc.s*g.oc.n;n+=g.oc.n;nw+=g.oc.nw||0}});return {s:n?Math.round(s/n*10)/10:0,n:n,nw:nw}}
@@ -5554,6 +5556,9 @@ function dstWykres(dni,P,Wj){var mx=1,n=dni.length;P.concat(Wj).forEach(function
 function dstHost(u){try{var h=new URL(u).hostname.replace(/^www\./,"");return h==="cdn.grypopolsku.pl"||h==="pliki.grypopolsku.pl"?"":h}catch(e){return ""}}
 function dstOkl(x,n){var s=x&&x.img?String(x.img):"";if(s&&!/^https?:/i.test(s))s="/"+s.replace(/^\/+/,"");var l=esc(String(n||"?").replace(/^[^\p{L}\p{N}]+/u,"").charAt(0).toUpperCase()||"?");
   return '<span class="pt-cv"'+(s?'':' data-l="'+l+'"')+'>'+(s?'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async" onerror="this.parentNode.setAttribute(\'data-l\',\''+l+'\');this.remove()">':'')+'</span>'}
+// (2.01.2027, prośba właściciela) „Szukane, a nieznalezione” także dla twórców: ta sama lista co na Pulpicie, zawsze z 30 dni (pole „szukane” z funkcji „statystyki”).
+// szg = lista po odsianiu gier z katalogu, zapamiętana: po F5 rysuje się od razu, zanim wczyta się katalog
+function dstSzuk(D){if(!items.length||!D.szukane)return D.szukane===null?null:D.szg;var L=szukBrak(D.szukane,10);if(JSON.stringify(L)!==JSON.stringify(D.szg)){D.szg=L;dstPam(1)}return L}
 function renderDst(){var v=$("dstview");if(!v)return;
   if(onStw()&&CM&&(me()||authWait())&&(!roleLoaded||dstMa())){if(window.GPSTW)GPSTW.pokaz();else{v._h="";if(!v.firstChild||!$("stwjs"))v.innerHTML='<p class="msg"><span class="spn"></span>Wczytuję stronę…</p>';stwJs()}return}
   var D=DST.d[dstKl()];
@@ -5595,6 +5600,7 @@ function renderDst(){var v=$("dstview");if(!v)return;
   h+='<div class="pt-mid"><div class="pt-c pt-wyk"><div class="pt-ct"><h3>Pobrania i wejścia</h3><small>'+(DST.okres==="7d"||DST.okres==="1d"?"ostatnie 7 dni":"ostatnie 30 dni")+'</small></div>'+dstWykres(dni,P,Wj)+'</div>'+
     '<div class="pt-rc"><div class="pt-c pt-uw"><h3>Wymaga uwagi</h3>'+(uw||'<p class="pt-nic">✔ Nic nie czeka – pliki i linki są w porządku, a wpisy w Tawernie mają odpowiedzi.</p>')+'</div>'+
     '<div class="pt-c pt-osc"><h3>Ostatnio</h3>'+(os?'<div class="pt-osw"><ul class="pt-os">'+os+'</ul></div>':'<p class="pt-nic">W ostatnich 2 tygodniach nie było nowych ocen ani wpisów.</p>')+'</div></div></div>';
+  if(D.szukane!==undefined){var sz=dstSzuk(D);h+='<div class="pt-c pt-sz"><div class="pt-ct"><h3>Szukane, a nieznalezione</h3><small>ostatnie 30 dni</small></div><p class="pt-hint">Tych gier gracze szukali u nas w katalogu i ich nie znaleźli. Może któraś czeka na Twoje spolszczenie?</p><div class="px">'+(sz===null?'<p class="px-u">Lista jest chwilowo niedostępna.</p>':pxLista(sz||null,0,"Na razie nikt nie szukał gry, której nie mamy."))+'</div></div>'}
   // tabela „Moje spolszczenia”
   var q=DST.q.trim().toLowerCase(),L=G.filter(function(g){return !q||g.n.toLowerCase().indexOf(q)>=0}),so=DST.sort,
     wart=function(g){return so==="n"?g.n:so==="oc"?(g.oc?g.oc.s*1000+g.oc.n:-1):(+g[so]||0)};

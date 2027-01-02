@@ -5849,8 +5849,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.0",
-        "upd": "2026-12-29",
+        "ver": "1.1",
+        "upd": "2027-01-02",
         "dodano": "2026-12-29"
       }
     ],
@@ -25529,8 +25529,8 @@
         "type": "Napisy",
         "status": "Gotowe",
         "prog": 100,
-        "ver": "1.01",
-        "upd": "2026-10-28",
+        "ver": "1.0",
+        "upd": "2027-01-01",
         "dodano": "2026-10-28"
       }
     ]
@@ -28841,7 +28841,7 @@
     "type": "Napisy",
     "status": "Beta",
     "prog": 0,
-    "ver": "Pre2.0",
+    "ver": "2",
     "author": "Overdash",
     "link": "https://www.nexusmods.com/starbound/mods/944",
     "genre": "RPG",
@@ -28849,7 +28849,7 @@
     "img": "https://cdn.grypopolsku.pl/okladki/starbound-9b9d3a5a.webp",
     "opis": "Starbound to dwuwymiarowa gra typu sandbox w kosmicznym wydaniu. Stworzyło ją brytyjskie studio Chucklefish, wydawca Stardew Valley. Gra trafiła do wczesnego dostępu pod koniec 2013 roku, a pełna wersja ukazała się w 2016 roku na PC.",
     "steam": 211820,
-    "upd": "2024-01-02"
+    "upd": "2027-01-01"
   },
   {
     "game": "Kenshi",

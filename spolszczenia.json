@@ -32859,6 +32859,21 @@
     "upd": "2027-01-01"
   },
   {
+    "game": "Tales of the Abyss Definitive Edition",
+    "platform": "Sony PS2",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-abyss",
+    "genre": "RPG",
+    "dodano": "2027-01-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/tales-of-the-abyss-definitive-edition-f78f850b.webp",
+    "opis": "Luke, szlachcic bez wspomnień, trafia do świata rządzonego przepowiednią i próbuje odmienić swój los. Klasyczny jRPG z PS2 z dynamiczną walką w czasie rzeczywistym.",
+    "upd": "2027-01-02"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32943,20 +32958,5 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
-  },
-  {
-    "game": "Tales of the Abyss Definitive Edition",
-    "platform": "Sony PS2",
-    "type": "Napisy",
-    "status": "Gotowe",
-    "prog": 100,
-    "ver": "1.0",
-    "author": "TalesOfManiac",
-    "link": "https://talesofmaniac.pl/#projekt-abyss",
-    "genre": "RPG",
-    "dodano": "2027-01-02",
-    "img": "https://cdn.grypopolsku.pl/okladki/tales-of-the-abyss-definitive-edition-f78f850b.webp",
-    "opis": "Luke, szlachcic bez wspomnień, trafia do świata rządzonego przepowiednią i próbuje odmienić swój los. Klasyczny jRPG z PS2 z dynamiczną walką w czasie rzeczywistym.",
-    "upd": "2027-01-02"
   }
 ]

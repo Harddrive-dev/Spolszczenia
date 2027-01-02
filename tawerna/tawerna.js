@@ -90,13 +90,17 @@ var OKP=/^\/okazje(\/|$)/.test(location.pathname),OKH={d:"#za-darmo",o:"#w-promo
 function okHashTab(){var h=location.hash;for(var t in OKH)if(OKH[t]===h)return t;return ""}
 function hdrPri(){var k=OKP?"/okazje/":"/tawerna/";
   document.querySelectorAll('header a.btn[href^="/tawerna/"],header a.btn[href^="/okazje/"]').forEach(function(a){var on=a.getAttribute("href")===k;a.classList.toggle("pri",on);a.classList.toggle("on",on)})}
-dzUstaw([]);try{var dzc=JSON.parse(localStorage.getItem("tw.dz")||"null");if(dzc)dzUstaw(dzc)}catch(e){}
+// pierwsza wizyta (bez pamięci): „Prośby” są na górze menu, więc muszą tam być od razu, inaczej reszta zjeżdżałaby po odpowiedzi bazy
+dzUstaw([{slug:"prosby",nazwa:"Prośby o spolszczenia",ikona:"🙏",opis:"Nie ma spolszczenia do Twojej gry? Poproś o nie. Twórcy zobaczą tu, na co gracze czekają najbardziej. Prośba nie oznacza, że spolszczenie powstanie: o tym decydują twórcy."}]);try{var dzc=JSON.parse(localStorage.getItem("tw.dz")||"null");if(dzc)dzUstaw(dzc)}catch(e){}
 function dzLoad(){if(!sb)return Promise.resolve();return sb.from("tawerna_dzialy").select("slug,nazwa,ikona,opis,kolejnosc,ukryty").order("kolejnosc").order("nazwa").then(function(r){
   if(r.error||!r.data)return;var j=JSON.stringify(r.data),zm=j!==localStorage.getItem("tw.dz");dzUstaw(r.data);try{localStorage.setItem("tw.dz",j)}catch(e){}
   if(zm){var cz=$("twchdz");if(cz)cz.innerHTML=dzChips()}if(zm&&$("twl")){renderLeft();if(S.view==="feed"&&jestDz(dzTen()))dzOdswiez()}},function(){})}
 function dzOdswiez(){renderRight();var h=$("twdzh");if(h)h.outerHTML=gameHead(dzTen(),true)}   // nagłówek i prawa kolumna działu po zmianie nazwy / opisu
 // (10.12) telefon: działy jako kafelki w rzędzie pod zakładkami (lewego menu tam nie ma)
-function dzChips(){return ["g","t"].map(function(d){return '<button type="button" class="twchip'+(pjD()===d?" on":"")+'" data-nav="pj'+d+'">'+esc(DZ[PJK[d]].ik+' '+DZ[PJK[d]].n)+'</button>'}).join("")+DZL.map(function(d){return '<button type="button" class="twchip'+(S.gra===d.k?" on":"")+'" data-nav="g:'+esc(d.k)+'">'+esc(d.ik)+' '+esc(d.n)+'</button>'}).join("")}
+// (2.01.2027, właściciel) kolejność działów w menu, w kafelkach i przy „+ Obserwuj grę”: najpierw Prośby o spolszczenia, potem projekty, reszta jak w bazie
+function dzKol(){return DZL.filter(function(d){return d.k===PRO}).concat([DZ[PJK.g],DZ[PJK.t]],DZL.filter(function(d){return d.k!==PRO}))}
+function dzNav(k){return pjZk(k)?"pj"+pjZk(k):"g:"+k}
+function dzChips(){var t=dzTen();return dzKol().map(function(d){return '<button type="button" class="twchip'+(t===d.k?" on":"")+'" data-nav="'+esc(dzNav(d.k))+'">'+esc(d.ik)+' '+esc(d.n)+'</button>'}).join("")}
 function jestDz(k){return /^d:/.test(k||"")}
 function jestPj(k){return /^p:\d+$/.test(k||"")}   // (22.12) obserwowany projekt twórcy: „p:<numer wpisu>”
 // (10.12) ładne adresy list: dział /tawerna/d/<adres>/, artykuł /tawerna/artykul/<adres>/, gra /tawerna/gra/<adres>/ (stare „?gra=” działają i są zamieniane)
@@ -341,7 +345,7 @@ function renderLeft(){var l=$("twl");if(!l)return;if(!DZ0){DZ0=true;dzLoad()}var
     (isMod()?'<a class="twmi" href="/#/moderacja">'+li("zgl")+'<span>Moderacja</span>'+(ZGLN?'<span class="twbd">'+ZGLN+'</span>':'')+'</a>':'')+
     it("profil",f&&(S.tryb==="profil"||(S.tryb==="osoba"&&u&&S.prof===u.id)),"prof","Mój profil")+
     '</nav><button type="button" class="twnew" data-act="nowy">Napisz wpis</button>'+
-    ('<div class="twsec">Działy</div><div class="twnav">'+["g","t"].map(function(d){return '<a class="twmi twtag twdz'+(pjD()===d?" on":"")+'" href="'+pjUrl(d)+'" data-nav="pj'+d+'" title="'+esc(PJD[d].t)+'"><span class="twdzi" aria-hidden="true">'+esc(DZ[PJK[d]].ik)+'</span><span>'+esc(DZ[PJK[d]].n)+'</span>'+(u&&ME.obs.indexOf(PJK[d])>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+DZL.map(function(d){return '<a class="twmi twtag twdz'+(f&&S.gra===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="g:'+esc(d.k)+'" title="'+esc(d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
+    ('<div class="twsec">Działy</div><div class="twnav">'+dzKol().map(function(d){var z=pjZk(d.k);return '<a class="twmi twtag twdz'+(f&&dzTen()===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="'+esc(dzNav(d.k))+'" title="'+esc(z?PJD[z].t:d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
       (isAdmin()?'<button type="button" class="twmi twmut" data-act="dznowy">+ Nowy dział</button>':'')+'</div>')+
     '<div class="twsec">Obserwowane gry</div><div class="twnav">'+obsList+
     (u?'<button type="button" class="twmi twmut" data-act="obsdodaj">+ Obserwuj grę</button><div class="twgpick" id="twobox" hidden><input class="twin" id="twog" type="search" autocomplete="off" placeholder="Nazwa gry albo działu…" aria-label="Wyszukaj grę albo dział do obserwowania"><div class="twglist" id="twogl" hidden></div></div>':'<button type="button" class="twmi twmut" data-act="zaloguj">Zaloguj się, żeby obserwować gry</button>')+'</div>'
@@ -714,7 +718,7 @@ function openComp(){if(pjD()||proD()){navTo("");setTimeout(openComp,60);return}i
   if(!$("twbox"))renderComp();compOpen();var c=$("twcomp");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){var t=$("twt");if(t)t.focus({preventScroll:true})},250)}
 var gIdx=-1;
 // wyszukiwarka gier z katalogu (pole „Gra” przy pisaniu wpisu i „+ Obserwuj grę” w menu)
-function dzDoW(g){return g.id==="twog"?[DZ[PJK.g],DZ[PJK.t]].concat(DZL):DZL.filter(function(d){return !d.wirt&&d.k!==PRO})}
+function dzDoW(g){return g.id==="twog"?dzKol():DZL.filter(function(d){return !d.wirt&&d.k!==PRO})}
 function gpick(e){var g=e&&e.target&&e.target.id?e.target:$("twg");if(!g)return;var l=$(g.id+"l"),attr=g.id==="twog"?"data-gko":"data-gk";if(!l)return;var q=slug(g.value).replace(/-/g," ").trim();
   // (10.12) działy: puste pole = lista działów, przy wpisywaniu – pasujące działy na górze
   function dzBtn(d){return '<button type="button" '+attr+'="'+esc(d.k)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+' <small style="color:var(--muted)">· dział</small></span></button>'}

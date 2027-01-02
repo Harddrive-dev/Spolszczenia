@@ -32927,5 +32927,21 @@
       "kto": "Na100procent",
       "dzien": "2026-12-31"
     }
+  },
+  {
+    "game": "Vampire: The Masquerade - Redemption",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.4",
+    "author": "korzychxp",
+    "link": "https://www.nexusmods.com/vampireredemption/mods/24",
+    "genre": "RPG",
+    "dodano": "2027-01-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/vampire-the-masquerade-redemption-2c4575ea.webp",
+    "opis": "Vampire: The Masquerade – Redemption to gra fabularna z 2000 roku, oparta na papierowym RPG Vampire: The Masquerade. Bohaterem jest Christof Romuald, francuski krzyżowiec z XII wieku, który po śmierci zostaje przywrócony do życia jako wampir. Akcja rozgrywa się w różnych epokach, od Pragi i Wiednia XII wieku po Londyn i Nowy Jork z końca XX wieku.",
+    "steam": 559680,
+    "upd": "2027-01-01"
   }
 ]

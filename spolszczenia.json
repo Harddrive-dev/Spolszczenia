@@ -18153,6 +18153,19 @@
     "instrPaczka": 1,
     "tworcy": [
       "Vetix"
+    ],
+    "spolszczenia": [
+      {
+        "id": "dead-rising-3--patryk-pawlik",
+        "author": "Patryk Pawlik",
+        "link": "https://drive.google.com/file/d/1U7qyp4JhEoz83qHPpsajObJOMZXY5dXk/view?usp=drive_link",
+        "type": "Dubbing + napisy",
+        "status": "Gotowe",
+        "prog": 100,
+        "ver": "1.15.6",
+        "upd": "2027-01-02",
+        "dodano": "2027-01-02"
+      }
     ]
   },
   {

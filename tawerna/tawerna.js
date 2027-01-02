@@ -69,11 +69,20 @@ function gryLoad(){if(GRYP)return GRYP;var np=newsLoad();GRYP=fetch("/spolszczen
 var DZ=null,DZL=[],DZ0=false;
 // (30.12, prośba właściciela) dział „Poradniki” sam zbiera wpisy rodzaju „Poradnik” – także te przy grach (wpis zostaje przy swojej grze, nic się nie przenosi).
 // Nie ma go w tabeli tawerna_dzialy i żaden wpis nie ma gra = „d:poradniki”: lista pyta bazę o rodzaj. graD() = prawdziwa gra / dział listy (pusta w Poradnikach).
-var PRK="d:poradniki",PRD={k:PRK,dz:1,wirt:1,slug:"poradniki",n:"Poradniki",ik:"📖",opis:"Instalacja spolszczeń, ustawienia i obejścia problemów krok po kroku. Trafia tu każdy wpis rodzaju „Poradnik”, także ten napisany przy grze.",ukryty:false,img:""};
+var PRK="d:poradniki",PRN={n:"Poradniki",ik:"📖",o:"Instalacja spolszczeń, ustawienia i obejścia problemów krok po kroku. Trafia tu każdy wpis rodzaju „Poradnik”, także ten napisany przy grze."};
+var PJD={t:{u:"w-trakcie",ik:"🛠️",n:"Projekty w trakcie",o:"Gry, które twórcy właśnie tłumaczą. Śledź postępy i pomagaj w testach.",t:"Tłumaczenia, nad którymi ktoś właśnie pracuje"},
+  g:{u:"ukonczone",ik:"📦",n:"Projekty ukończone",o:"Gotowe spolszczenia od twórców. Pobierz, zagraj i zgłoś, jeśli coś nie działa.",t:"Projekty, które mają już gotowe spolszczenie"}};
+// (2.01.2027, właściciel: „spójne dla zwykłego użytkownika”) każdy dział ma ten sam nagłówek z „Obserwuj dział”. Poradniki i dwa działy projektów zbierają wpisy po rodzaju, więc nie mają własnych wpisów z gra = „d:…”;
+// klucze PJK służą tylko do obserwowania i edycji. Wiersz o takim adresie w tawerna_dzialy (powstaje po „Edytuj dział”) zmienia samą nazwę, ikonę i opis.
+var PJK={t:"d:projekty-w-trakcie",g:"d:projekty-ukonczone"};
+function pjZk(k){return k===PJK.t?"t":k===PJK.g?"g":""}
+function dzTen(){return pjD()?PJK[pjD()]:S.gra||""}   // dział, na którego liście jesteśmy
 var PRO="d:prosby";   // (2.01.2027) „Prośby o spolszczenia” – zwykły dział z bazy, ale z własną tabelą i formularzem (proD, renderProsby)
 function graD(){return S.gra===PRK?"":S.gra||""}
 function rodzD(){return S.gra===PRK?"poradnik":S.rodzaj||""}
-function dzUstaw(a){var m={},l=[PRD];m[PRK]=PRD;(a||[]).forEach(function(d){if(!d||!d.slug)return;var k="d:"+d.slug;if(k===PRK)return;m[k]={k:k,dz:1,slug:d.slug,n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",ukryty:!!d.ukryty,img:""};if(!d.ukryty&&!POZA[k])l.push(m[k])});DZ=m;DZL=l}
+function dzUstaw(a){var m={},l=[],W={};(a||[]).forEach(function(d){if(d&&d.slug)W["d:"+d.slug]=d});
+  [[PRK,PRN],[PJK.t,PJD.t],[PJK.g,PJD.g]].forEach(function(x){var d=W[x[0]];m[x[0]]={k:x[0],dz:1,wirt:1,slug:x[0].slice(2),n:d&&d.nazwa||x[1].n,ik:d&&d.ikona||x[1].ik,opis:d?d.opis||"":x[1].o,ukryty:false,img:""}});l.push(m[PRK]);
+  (a||[]).forEach(function(d){if(!d||!d.slug)return;var k="d:"+d.slug;if(m[k])return;m[k]={k:k,dz:1,slug:d.slug,n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",ukryty:!!d.ukryty,img:""};if(!d.ukryty&&!POZA[k])l.push(m[k])});DZ=m;DZL=l}
 // (16.12, prośba właściciela) Super okazje i Darmowe gry = jeden przycisk „🔥 Okazje” na pasku u góry (zakładki „🎁 Za darmo” i „W promocji”) – nie ma ich w „Działach” ani na głównej liście Tawerny (adresy /tawerna/d/… bez zmian)
 var POZA={"d:okazje":1,"d:darmowe-gry":1};
 // (16.12, właściciel: „osobna strona, nie w Tawernie”) Okazje mają własny adres /okazje/ (generuje scripts/tawerna.mjs) – ten sam kod, bez bocznych kolumn Tawerny; zakładki w #za-darmo, #w-promocji, #czat, #wpisy
@@ -84,13 +93,14 @@ function hdrPri(){var k=OKP?"/okazje/":"/tawerna/";
 dzUstaw([]);try{var dzc=JSON.parse(localStorage.getItem("tw.dz")||"null");if(dzc)dzUstaw(dzc)}catch(e){}
 function dzLoad(){if(!sb)return Promise.resolve();return sb.from("tawerna_dzialy").select("slug,nazwa,ikona,opis,kolejnosc,ukryty").order("kolejnosc").order("nazwa").then(function(r){
   if(r.error||!r.data)return;var j=JSON.stringify(r.data),zm=j!==localStorage.getItem("tw.dz");dzUstaw(r.data);try{localStorage.setItem("tw.dz",j)}catch(e){}
-  if(zm){var cz=$("twchdz");if(cz)cz.innerHTML=dzChips()}if(zm&&$("twl")){renderLeft();if(S.view==="feed"&&jestDz(S.gra)){renderRight();var h=$("twdzh");if(h)h.outerHTML=gameHead(S.gra,true)}}},function(){})}
+  if(zm){var cz=$("twchdz");if(cz)cz.innerHTML=dzChips()}if(zm&&$("twl")){renderLeft();if(S.view==="feed"&&jestDz(dzTen()))dzOdswiez()}},function(){})}
+function dzOdswiez(){renderRight();var h=$("twdzh");if(h)h.outerHTML=gameHead(dzTen(),true)}   // nagłówek i prawa kolumna działu po zmianie nazwy / opisu
 // (10.12) telefon: działy jako kafelki w rzędzie pod zakładkami (lewego menu tam nie ma)
-function dzChips(){return ["g","t"].map(function(d){return '<button type="button" class="twchip'+(pjD()===d?" on":"")+'" data-nav="pj'+d+'">'+PJD[d].ik+' '+PJD[d].n+'</button>'}).join("")+DZL.map(function(d){return '<button type="button" class="twchip'+(S.gra===d.k?" on":"")+'" data-nav="g:'+esc(d.k)+'">'+esc(d.ik)+' '+esc(d.n)+'</button>'}).join("")}
+function dzChips(){return ["g","t"].map(function(d){return '<button type="button" class="twchip'+(pjD()===d?" on":"")+'" data-nav="pj'+d+'">'+esc(DZ[PJK[d]].ik+' '+DZ[PJK[d]].n)+'</button>'}).join("")+DZL.map(function(d){return '<button type="button" class="twchip'+(S.gra===d.k?" on":"")+'" data-nav="g:'+esc(d.k)+'">'+esc(d.ik)+' '+esc(d.n)+'</button>'}).join("")}
 function jestDz(k){return /^d:/.test(k||"")}
 function jestPj(k){return /^p:\d+$/.test(k||"")}   // (22.12) obserwowany projekt twórcy: „p:<numer wpisu>”
 // (10.12) ładne adresy list: dział /tawerna/d/<adres>/, artykuł /tawerna/artykul/<adres>/, gra /tawerna/gra/<adres>/ (stare „?gra=” działają i są zamieniane)
-function dzUrl(k){k=String(k||"");if(POZA[k])return k==="d:darmowe-gry"?"/okazje/#za-darmo":"/okazje/";return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
+function dzUrl(k){k=String(k||"");if(pjZk(k))return pjUrl(pjZk(k));if(POZA[k])return k==="d:darmowe-gry"?"/okazje/#za-darmo":"/okazje/";return jestDz(k)?"/tawerna/d/"+encodeURIComponent(k.slice(2))+"/":/^news:/.test(k)?"/tawerna/artykul/"+encodeURIComponent(k.slice(5))+"/":"/tawerna/gra/"+encodeURIComponent(k)+"/"}
 function isAdmin(){var r=role();if(!r&&!G.ready&&typeof MEC!=="undefined"&&MEC)return !!MEC.adm;return r==="admin"}   // (10.12) jak isMod – do czasu sprawdzenia roli z pamięci („+ Nowy dział” nie przesuwa menu)
 function gra(k){return GRY&&GRY[k]||(NEWS&&NEWS[k])||(DZ&&DZ[k])||null}
 // (16.12) karta tematu projektu od razu z pamięci (tw.pjg), zanim wczyta się spolszczenia.json – bez skoku po F5
@@ -187,7 +197,7 @@ var ILE=20;
 // widoki z lewego paska: obserwowane gry, na czasie, zapisane, moje wpisy (adres ?widok=…)
 var TRYB={szukaj:"szukaj",obs:"obserwowane",czas:"na-czasie",zap:"zapisane",moje:"moje",pow:"powiadomienia",profil:"profil"};
 var TRYBN={szukaj:"Szukaj",obs:"Obserwowane",czas:"Na czasie",zap:"Zapisane",moje:"Moje wpisy"};
-var TRYBD={szukaj:"",obs:"Wpisy o grach, które obserwujesz",czas:"Gry i #tagi, o których teraz najwięcej się mówi",zap:"Wpisy, które zapisałeś na później",moje:"Wszystko, co napisałeś w Tawernie"};
+var TRYBD={szukaj:"",obs:"Wpisy z gier i działów, które obserwujesz",czas:"Gry i #tagi, o których teraz najwięcej się mówi",zap:"Wpisy, które zapisałeś na później",moje:"Wszystko, co napisałeś w Tawernie"};
 // moje dane: obserwowane gry, zapisane wpisy, nowe powiadomienia
 var ME={u:null,obs:[],zap:{},pn:0,tw:[],twn:0};
 function powN(){return Math.max(ME.pn||0,ME.twn||0)}   // (2.12) powiadomienia strony liczą już te same zdarzenia z Tawerny – bez sumowania (było podwójnie)
@@ -212,7 +222,7 @@ function twOdpLoad(){var u=me();if(!u||!sb)return Promise.resolve([]);
 function readUrl(){var p=new URLSearchParams(location.search),m=location.pathname.match(/^\/tawerna\/(\d+)(?:-[^\/]*)?\/?$/),w=p.get("w")||(m&&m[1])||document.body.getAttribute("data-w");
   if(w&&/^\d+$/.test(w)){S.view="watek";S.wid=+w}else{S.view="feed";S.wid=null}
   var so=p.get("sort")||store("tw.sort");S.sort=SORTS.some(function(x){return x[0]===so})?so:"gorace";   // (3.12) bez wyboru w adresie – ostatnio wybrana zakładka (jak na X)
-  var r=p.get("rodzaj");S.rodzaj=RZ[r]?r:"";var pjp=p.get("projekty");S.pjd=pjp===PJD.t.u?"t":pjp===PJD.g.u?"g":"";if(S.rodzaj==="projekt"){S.rodzaj="";S.pjd=S.pjd||"g"}S.roz=p.get("roz")==="1";S.gra=(p.get("gra")||"").slice(0,200);var dm=location.pathname.match(/^\/tawerna\/(d|gra|artykul)\/([^\/]+)\/?$/);if(dm&&!S.gra){var dk=decodeURIComponent(dm[2]).slice(0,195);S.gra=dm[1]==="d"?"d:"+dk:dm[1]==="artykul"?"news:"+dk:dk}
+  var r=p.get("rodzaj");S.rodzaj=RZ[r]?r:"";var pjp=p.get("projekty");S.pjd=pjp===PJD.t.u?"t":pjp===PJD.g.u?"g":"";if(S.rodzaj==="projekt"){S.rodzaj="";S.pjd=S.pjd||"g"}S.roz=p.get("roz")==="1";S.gra=(p.get("gra")||"").slice(0,200);var dm=location.pathname.match(/^\/tawerna\/(d|gra|artykul)\/([^\/]+)\/?$/);if(dm&&!S.gra){var dk=decodeURIComponent(dm[2]).slice(0,195);S.gra=dm[1]==="d"?"d:"+dk:dm[1]==="artykul"?"news:"+dk:dk}if(pjZk(S.gra)){S.pjd=pjZk(S.gra);S.gra=""}
   if(OKP){S.view="feed";S.wid=null;S.gra="d:okazje";S.okd=okHashTab()||(S.okd||0);if(S.okd==="d"||S.okd==="w"||S.okd===1)S.okd="o"}
   else if(POZA[S.gra]&&S.view==="feed"){location.replace("/okazje/"+location.search+(S.gra==="d:darmowe-gry"?"#za-darmo":location.hash));S.gra="d:okazje"}
   if(S.gra==="d:darmowe-gry"){S.gra="d:okazje";S.okd=1}   // (16.12) stary adres działu Darmowe gry (linki z Discorda) = Okazje, zakładka „🎁 Za darmo”
@@ -261,7 +271,7 @@ function pmNowy(w){var u=me();if(!u)return;var x=wPam(w);x.moj_glos=null;x.moje_
   try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(k){var e=m[k];if(!e||!e.rows||e.u&&e.u!==u.id)return;var p=new URLSearchParams(k.split("?")[1]||""),wd=p.get("widok"),pr=p.get("profil"),tb=p.get("tab"),ok=false,km=/^\/tawerna\/(d|gra|artykul)\/([^\/?]+)/.exec(k),kg=km?(km[1]==="d"?"d:":km[1]==="artykul"?"news:":"")+decodeURIComponent(km[2]):p.get("gra")||"";   /* (30.12) lista gry / działu z ładnego adresu – nowy wpis wchodził do pamięci każdej z nich */
     
     if(wd==="moje"||(wd==="profil"&&!tb)||(pr===u.id&&!tb))ok=true;
-    else if(wd==="obserwowane")ok=!!(w.gra&&ME.obs.indexOf(w.gra)>=0);
+    else if(wd==="obserwowane")ok=obsMa(w);
     else if(!wd&&!pr&&!p.get("szukaj")){var so=p.get("sort")||"gorace";ok=so!=="najlepsze"&&(!p.get("rodzaj")||p.get("rodzaj")===w.rodzaj)&&(kg===PRK?w.rodzaj==="poradnik":!kg||kg===w.gra)}
     if(!ok)return;var i=0;if(!wd&&!pr)while(i<e.rows.length&&e.rows[i].przypiety)i++;e.rows=e.rows.filter(function(y){return y.id!==w.id});e.rows.splice(i,0,x);if(e.rows.length>ILE){e.rows.length=ILE;e.k=false}z=true});
     if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
@@ -275,11 +285,18 @@ function zapPam(id,dodaj){var w=null;if(dodaj){w=(S.wpis&&S.wpis.id===id?S.wpis:
   if(!dodaj&&zapWidok()){var n=S.rows.length;S.rows=S.rows.filter(function(x){return x.id!==id});if(S.rows.length!==n){S.od=Math.max(0,S.od-1);drawList()}}}
 function toggleZap(id){if(!me()){login();return}var on=!!ME.zap[id];if(on)delete ME.zap[id];else ME.zap[id]=1;paintMine();zapPam(id,!on);meZapisz();
   (on?sb.from("tawerna_zapisane").delete().eq("wpis_id",id):sb.from("tawerna_zapisane").insert({wpis_id:id})).then(function(r){if(r.error)throw r.error;toast(on?"Usunięto z zapisanych.":"Zapisano – znajdziesz to w „Zapisane”.")}).catch(function(e){if(on)ME.zap[id]=1;else delete ME.zap[id];paintMine();zapPam(id,on);meZapisz();toast("Nie udało się: "+plErr(e),true)})}
-function obsPam(k,dodaj){try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(q){if(!/[?&]widok=obserwowane(&|$)/.test(q)||!m[q])return;z=true;if(dodaj)delete m[q];else{m[q].rows=(m[q].rows||[]).filter(function(x){return x.gra!==k&&"p:"+x.id!==k})}});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
-  if(!dodaj&&S.view==="feed"&&S.tryb==="obs"){var n=S.rows.length;S.rows=S.rows.filter(function(x){return x.gra!==k&&"p:"+x.id!==k});if(S.rows.length!==n)drawList()}}   // (9.12) nowa gra: wpisy dojdą z bazy (zamiast starej listy)
-// (22.12) wpisy o obserwowanych grach / działach + obserwowane projekty twórców
-function obsFiltr(T){var pi=ME.obs.filter(jestPj).map(function(k){return k.slice(2)}),g=ME.obs.filter(function(k){return !jestPj(k)});if(!pi.length)return T.in("gra",g);if(!g.length)return T.in("id",pi);
-  return T.or("id.in.("+pi.join(",")+"),gra.in.("+g.map(function(k){return '"'+k.replace(/["\\]/g,"")+'"'}).join(",")+")")}
+function obsPam(k,dodaj){try{var m=JSON.parse(localStorage.getItem("tw.f")||"{}")||{},z=false;Object.keys(m).forEach(function(q){if(!/[?&]widok=obserwowane(&|$)/.test(q)||!m[q])return;z=true;if(dodaj)delete m[q];else{m[q].rows=(m[q].rows||[]).filter(obsMa)}});if(z)localStorage.setItem("tw.f",JSON.stringify(m))}catch(e){}
+  if(!dodaj&&S.view==="feed"&&S.tryb==="obs"){var n=S.rows.length;S.rows=S.rows.filter(obsMa);if(S.rows.length!==n)drawList()}}   // (9.12) nowa gra: wpisy dojdą z bazy (zamiast starej listy)
+// (22.12) wpisy o obserwowanych grach / działach + obserwowane projekty twórców; (2.01.2027) także Poradniki (rodzaj) i działy projektów (etap zna lista projektów, bo starsze biorą go z katalogu)
+function pjEtap(w){var x=(PJL||[]).find(function(y){return y.id===w.id});return (x||pjWiersz(w)).e==="gotowe"?"g":"t"}
+function obsMa(w){var O=ME.obs;return !!(w.gra&&O.indexOf(w.gra)>=0||O.indexOf("p:"+w.id)>=0||w.rodzaj==="poradnik"&&O.indexOf(PRK)>=0||w.rodzaj==="projekt"&&O.indexOf(PJK[pjEtap(w)])>=0)}
+function obsFiltr(T){var c=[],pi=[],g=[],t=ME.obs.indexOf(PJK.t)>=0,k=ME.obs.indexOf(PJK.g)>=0;
+  ME.obs.forEach(function(o){if(jestPj(o))pi.push(+o.slice(2));else if(o===PRK)c.push("rodzaj.eq.poradnik");else if(!pjZk(o))g.push(o)});
+  if(t&&k)c.push("rodzaj.eq.projekt");else if(t||k)(PJL||[]).forEach(function(x){if((x.e==="gotowe")===k&&pi.indexOf(x.id)<0)pi.push(x.id)});
+  if(!c.length&&!pi.length&&g.length)return T.in("gra",g);if(!c.length&&!g.length)return T.in("id",pi);
+  if(pi.length)c.push("id.in.("+pi.join(",")+")");if(g.length)c.push("gra.in.("+g.map(function(x){return '"'+x.replace(/["\\]/g,"")+'"'}).join(",")+")");return T.or(c.join(","))}
+function obsLista(T){var pj=ME.obs.filter(pjZk).length===1;   // jeden dział projektów = najpierw lista projektów (z niej etapy)
+  function q(){return obsFiltr(T).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1)}return pj?pjLaduj().then(q):q()}
 function obsTxt(k){return /^news:/.test(k)?"Obserwuj":jestDz(k)?"Obserwuj dział":jestPj(k)?"Obserwuj projekt":"Obserwuj grę"}
 function toggleObs(k){if(!me()){login();return}var i=ME.obs.indexOf(k),on=i>=0;if(on)ME.obs.splice(i,1);else ME.obs.push(k);paintMine();renderLeft();obsPam(k,!on);
   (on?sb.from("tawerna_obserwuj").delete().eq("gra",k):sb.from("tawerna_obserwuj").insert({gra:k})).then(function(r){if(r.error)throw r.error;toast(jestPj(k)?(on?"Nie obserwujesz już tego projektu.":"Obserwujesz projekt – dostaniesz 🔔 o nowej wersji i postępach."):on?(jestDz(k)?"Nie obserwujesz już działu "+graNazwa(k)+".":"Nie obserwujesz już tej gry."):"Obserwujesz "+graNazwa(k)+" – wpisy znajdziesz w „Obserwowane”.")}).catch(function(e){var j=ME.obs.indexOf(k);if(on&&j<0)ME.obs.push(k);if(!on&&j>=0)ME.obs.splice(j,1);paintMine();renderLeft();obsPam(k,true);toast("Nie udało się: "+plErr(e),true)})}
@@ -324,10 +341,11 @@ function renderLeft(){var l=$("twl");if(!l)return;if(!DZ0){DZ0=true;dzLoad()}var
     (isMod()?'<a class="twmi" href="/#/moderacja">'+li("zgl")+'<span>Moderacja</span>'+(ZGLN?'<span class="twbd">'+ZGLN+'</span>':'')+'</a>':'')+
     it("profil",f&&(S.tryb==="profil"||(S.tryb==="osoba"&&u&&S.prof===u.id)),"prof","Mój profil")+
     '</nav><button type="button" class="twnew" data-act="nowy">Napisz wpis</button>'+
-    ('<div class="twsec">Działy</div><div class="twnav">'+["g","t"].map(function(d){return '<a class="twmi twtag twdz'+(pjD()===d?" on":"")+'" href="'+pjUrl(d)+'" data-nav="pj'+d+'" title="'+PJD[d].t+'"><span class="twdzi" aria-hidden="true">'+PJD[d].ik+'</span><span>'+PJD[d].n+'</span></a>'}).join("")+DZL.map(function(d){return '<a class="twmi twtag twdz'+(f&&S.gra===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="g:'+esc(d.k)+'" title="'+esc(d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
+    ('<div class="twsec">Działy</div><div class="twnav">'+["g","t"].map(function(d){return '<a class="twmi twtag twdz'+(pjD()===d?" on":"")+'" href="'+pjUrl(d)+'" data-nav="pj'+d+'" title="'+esc(PJD[d].t)+'"><span class="twdzi" aria-hidden="true">'+esc(DZ[PJK[d]].ik)+'</span><span>'+esc(DZ[PJK[d]].n)+'</span>'+(u&&ME.obs.indexOf(PJK[d])>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+DZL.map(function(d){return '<a class="twmi twtag twdz'+(f&&S.gra===d.k?" on":"")+'" href="'+dzUrl(d.k)+'" data-nav="g:'+esc(d.k)+'" title="'+esc(d.opis||d.n)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+'</span>'+(u&&ME.obs.indexOf(d.k)>=0?'<span class="twdzo" title="Obserwujesz">✓</span>':'')+'</a>'}).join("")+
       (isAdmin()?'<button type="button" class="twmi twmut" data-act="dznowy">+ Nowy dział</button>':'')+'</div>')+
     '<div class="twsec">Obserwowane gry</div><div class="twnav">'+obsList+
-    (u?'<button type="button" class="twmi twmut" data-act="obsdodaj">+ Obserwuj grę</button><div class="twgpick" id="twobox" hidden><input class="twin" id="twog" type="search" autocomplete="off" placeholder="Nazwa gry albo działu…" aria-label="Wyszukaj grę albo dział do obserwowania"><div class="twglist" id="twogl" hidden></div></div>':'<button type="button" class="twmi twmut" data-act="zaloguj">Zaloguj się, żeby obserwować gry</button>')+'</div>'}
+    (u?'<button type="button" class="twmi twmut" data-act="obsdodaj">+ Obserwuj grę</button><div class="twgpick" id="twobox" hidden><input class="twin" id="twog" type="search" autocomplete="off" placeholder="Nazwa gry albo działu…" aria-label="Wyszukaj grę albo dział do obserwowania"><div class="twglist" id="twogl" hidden></div></div>':'<button type="button" class="twmi twmut" data-act="zaloguj">Zaloguj się, żeby obserwować gry</button>')+'</div>'
+  var hd=$("twdzh");if(hd&&f&&jestDz(dzTen())&&!!hd.querySelector("[data-act=dzedytuj]")!==isAdmin())hd.outerHTML=gameHead(dzTen(),true)}   // (2.01.2027) rola przyszła po narysowaniu nagłówka – „Edytuj dział” bez odświeżania
 var GRYTOP=null,CZAS=null,TOPSW=false;
 // (2.12) „Na czasie” od razu z pamięci („tw.top”, publiczne: nazwy i okładki gier), świeże liczby w tle – bez skakania prawej kolumny
 try{GRYTOP=JSON.parse(localStorage.getItem("tw.top")||"null")}catch(e){GRYTOP=null}
@@ -560,9 +578,9 @@ function newsHead(k,feed){var g=gra(k)||{n:graNazwa(k),slug:String(k).slice(5)},
   return '<div class="twgame twgh twnh twhg">'+(g.img?'<img src="'+esc(g.img)+'" alt="">':'<span class="twini">📰</span>')+
     '<div class="twgt"><span class="d">'+(feed?"Wpisy o artykule":"Wpis o artykule")+' · 📰 Aktualności'+(d?' · '+esc(d):'')+'</span><h2>'+esc(g.n)+'</h2>'+(g.kat?'<span class="d">'+esc(g.kat)+'</span>':'')+'</div>'+
     '<div class="twgb"><a class="twsmall" href="/aktualnosci/'+encodeURIComponent(g.slug)+'/">Czytaj artykuł</a>'+obsBtn(k)+(feed?'<button type="button" class="twpub" data-act="nowy">Napisz wpis</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy o artykule</a>')+'</div></div>'}
-function dzHead(k,feed){var d=gra(k)||{n:graNazwa(k),ik:"💬",opis:""};   // (10.12) nagłówek działu (jak subreddit)
-  return '<div class="twgame twgh twdzh'+(k===PRO?" twdzpr":"")+'" id="twdzh"><span class="twini twdzik" aria-hidden="true">'+esc(d.ik)+'</span><div class="twgt"><span class="d">'+(feed?"Dział Tawerny":"Wpis w dziale")+'</span><h2>'+esc(d.n)+'</h2></div>'+
-    '<div class="twgb">'+(k===PRK?'':obsBtn(k))+(feed&&k!==PRK&&isAdmin()?'<button type="button" class="twsmall" data-act="dzedytuj" data-g="'+esc(k)+'">Edytuj dział</button>':'')+(feed?'<button type="button" class="twpub" data-act="'+(k===PRO?'pronowa':'nowy')+'">'+(k===PRK?'Napisz poradnik':k===PRO?'Poproś o spolszczenie':'Napisz wpis')+'</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy w dziale</a>')+'</div>'+(feed&&d.opis?'<p class="twdzop">'+esc(d.opis)+'</p>':'')+'</div>'}
+function dzHead(k,feed){var d=gra(k)||{n:graNazwa(k),ik:"💬",opis:""},pj=pjZk(k);   // (10.12) nagłówek działu (jak subreddit); (2.01.2027) na liście w każdym dziale ten sam układ: nazwa, rząd przycisków, opis
+  return '<div class="twgame twgh twdzh'+(feed?" twdzl":"")+'" id="twdzh"><span class="twini twdzik" aria-hidden="true">'+esc(d.ik)+'</span><div class="twgt"><span class="d">'+(feed?"Dział Tawerny":"Wpis w dziale")+'</span><h2>'+esc(d.n)+'</h2></div>'+
+    '<div class="twgb">'+obsBtn(k)+(feed&&isAdmin()?'<button type="button" class="twsmall" data-act="dzedytuj" data-g="'+esc(k)+'">Edytuj dział</button>':'')+(feed?'<button type="button" class="twpub" data-act="'+(pj?'pjnowy':k===PRO?'pronowa':'nowy')+'">'+(pj?'Załóż projekt':k===PRK?'Napisz poradnik':k===PRO?'Poproś o spolszczenie':'Napisz wpis')+'</button>':'<a class="twsmall" href="'+dzUrl(k)+'" data-nav="g:'+esc(k)+'">Wszystkie wpisy w dziale</a>')+'</div>'+(feed&&d.opis?'<p class="twdzop">'+esc(d.opis)+'</p>':'')+'</div>'}
 function gameHead(k,feed){if(/^news:/.test(k||""))return newsHead(k,feed);if(jestDz(k))return dzHead(k,feed);var g=gra(k);
   if(g&&GRY&&GRY[k])ghZap(k,g);else if(!g)g=GH[k]||PJG[k]||null;
   if(!g&&!GRY)return '<div class="twgame twgh twhg twhgsk"><span class="twini"></span><div class="twgt"><span class="d">'+(feed?"Wpisy o grze":"Wpis o grze")+'</span><h2>&nbsp;</h2><span class="d">&nbsp;</span></div>'+   // (17.12) gra jeszcze nieznana – szkielet zamiast adresu
@@ -583,7 +601,7 @@ function loadMore(first){if(S.busy||S.koniec||S.tryb==="czas"||proD())return;   
   else if(S.tryb==="osoba"||S.tryb==="profil")q=T.eq("user_id",S.prof).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1);
   else if(S.tryb==="szukaj")q=szZapytanie(T);
   else if(S.tryb==="moje")q=T.eq("user_id",me().id).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1);
-  else if(S.tryb==="obs")q=ME.obs.length?obsFiltr(T).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1):Promise.resolve({data:[]});
+  else if(S.tryb==="obs")q=ME.obs.length?obsLista(T):Promise.resolve({data:[]});
   else if(S.tryb==="zap")q=zid.length?T.in("id",zid).order("created_at",{ascending:false}).range(S.od,S.od+ILE-1):Promise.resolve({data:[]});
   else if(S.roz){var Q=T.not("rozwiazanie_id","is",null);if(graD())Q=Q.eq("gra",graD());if(rodzD())Q=Q.eq("rodzaj",rodzD());q=Q.order(S.sort==="top"?"glosy":"created_at",{ascending:false}).order("id",{ascending:false}).range(S.od,S.od+ILE-1)}   // (20.12) ✓ Rozwiązane – tylko wpisy z rozwiązaniem
   else q=sb.rpc("tawerna_lista",{p_sort:S.sort,p_gra:graD()||null,p_rodzaj:rodzD()||null,p_od:S.od,p_ile:ILE});
@@ -600,7 +618,7 @@ function loadMore(first){if(S.busy||S.koniec||S.tryb==="czas"||proD())return;   
 function drawList(){var l=$("twlist");if(!l)return;l.style.minHeight="";ghRows(S.rows.slice(0,ILE));
   if(S.view==="feed"&&S.tryb!=="szukaj"&&S.tryb!=="czas"&&S.rows.length){var r=S.rows.slice(0,ILE).map(function(w){if(!w.gra||!GRY)return w;var g=gra(w.gra),x={};for(var k in w)x[k]=w[k];x._gn=g?g.n:"";x._gx=!!(g&&!g.news&&!g.dz);x._gi=g&&g.img||"";x._gp=g&&g.pl||"";return x}),sol={},sr=[];r.forEach(function(w){if(w.rozwiazanie_id&&S.sol[w.rozwiazanie_id])sol[w.rozwiazanie_id]=S.sol[w.rozwiazanie_id];if(S.mojeS["w"+w.id])sr.push("w"+w.id)});
     pm("tw.f",feedUrl(),{u:me()?me().id:"",rows:r,k:S.koniec&&S.rows.length<=ILE,sol:sol,s:sr},12)}   // (2.12) pierwsza strona listy do pamięci
-  if(!S.rows.length){put(l,'<div class="twempty"><b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Brak zapisanych wpisów":"Brak wpisów w Tawernie"):S.tryb==="szukaj"?(S.q.length<2?"Wpisz, czego szukasz":"Nic nie znaleziono dla „"+esc(S.q)+"”"):S.tryb==="moje"?"Nie masz jeszcze wpisów":S.tryb==="obs"?(ME.obs.length?"Na razie brak wpisów o obserwowanych grach":"Nie obserwujesz jeszcze żadnej gry"):S.tryb==="zap"?"Nie masz zapisanych wpisów":S.gra?(jestDz(S.gra)?"W tym dziale nikt jeszcze nie pisał":"O tej grze nikt jeszcze nie pisał"):S.sort==="bez"?"Wszystkie wpisy mają odpowiedzi 🎉":"Tu jeszcze pusto")+'</b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":me()&&me().id===S.prof?"Kliknij „Napisz wpis”, żeby zacząć.":"Ten gracz jeszcze nic tu nie napisał."):S.tryb==="obs"?"Wejdź w grę i kliknij „Obserwuj grę” albo użyj „+ Obserwuj grę” w menu.":S.tryb==="zap"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":S.tryb==="szukaj"?(S.q.length<2?"Wpisz co najmniej 2 litery.":"Spróbuj innego słowa albo nazwy gry."):S.sort==="bez"?"Zajrzyj później.":"Bądź pierwszy – kliknij „Napisz wpis”.")+'</div>');return}
+  if(!S.rows.length){put(l,'<div class="twempty"><b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Brak zapisanych wpisów":"Brak wpisów w Tawernie"):S.tryb==="szukaj"?(S.q.length<2?"Wpisz, czego szukasz":"Nic nie znaleziono dla „"+esc(S.q)+"”"):S.tryb==="moje"?"Nie masz jeszcze wpisów":S.tryb==="obs"?(ME.obs.length?"Na razie brak wpisów w obserwowanych grach i działach":"Nie obserwujesz jeszcze żadnej gry ani działu"):S.tryb==="zap"?"Nie masz zapisanych wpisów":S.gra?(jestDz(S.gra)?"W tym dziale nikt jeszcze nie pisał":"O tej grze nikt jeszcze nie pisał"):S.sort==="bez"?"Wszystkie wpisy mają odpowiedzi 🎉":"Tu jeszcze pusto")+'</b>'+(S.tryb==="osoba"||S.tryb==="profil"?(S.ptab==="z"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":me()&&me().id===S.prof?"Kliknij „Napisz wpis”, żeby zacząć.":"Ten gracz jeszcze nic tu nie napisał."):S.tryb==="obs"?"Wejdź w grę albo dział i kliknij „Obserwuj”. Możesz też użyć „+ Obserwuj grę” w menu.":S.tryb==="zap"?"Kliknij „Zapisz” pod wpisem, żeby wrócić do niego później.":S.tryb==="szukaj"?(S.q.length<2?"Wpisz co najmniej 2 litery.":"Spróbuj innego słowa albo nazwy gry."):S.sort==="bez"?"Zajrzyj później.":"Bądź pierwszy – kliknij „Napisz wpis”.")+'</div>');return}
   if(S.gra===PRK&&!S.tryb){put(l,poTab()+(S.koniec?'':'<button type="button" class="twmore" data-act="wiecej">Pokaż więcej poradników</button>'));return}
   put(l,S.rows.map(card).join("")+(S.koniec?'':'<button type="button" class="twmore" data-act="wiecej">Pokaż więcej wpisów</button>'))}
 // (2.12) znaczek przy wpisie: gra (filtr Tawerny) albo 📰 wpis w Aktualnościach (rozmowy spod wpisu – gra = „news:<adres>”)
@@ -615,7 +633,7 @@ function ktLoad(rows,stare){var ids=rows.filter(function(w){return +w.odpowiedzi
 // (30.12, właściciel) dział „Poradniki” jako tabela – ta sama co w „Projektach” (.pjtab)
 function poTab(){return '<div class="pjtab potab"><div class="pjth" aria-hidden="true"><span>Poradnik</span><span title="Kciuki">👍</span><span title="Odpowiedzi">💬</span><span>Ostatnio</span></div>'+S.rows.map(function(w){
     var g=w.gra?gra(w.gra):null,n=!w.gra?"":g?g.n:w._gn||graNazwa(w.gra),im=g?g.img:w._gi,p=g?g.pl:w._gp,kd=ago(w.ostatnia_akt||w.created_at),se=+w.serca||0,od=+w.odpowiedzi||0;
-    return '<a class="pjrw" data-w="'+w.id+'" href="'+wUrl(w)+'"><span class="pjrg">'+(im?'<img class="pjkf" src="'+esc(imgAbs(im))+'" alt="" loading="lazy">':'<span class="pjkf czik" aria-hidden="true">'+(g&&g.ik||PRD.ik)+'</span>')+
+    return '<a class="pjrw" data-w="'+w.id+'" href="'+wUrl(w)+'"><span class="pjrg">'+(im?'<img class="pjkf" src="'+esc(imgAbs(im))+'" alt="" loading="lazy">':'<span class="pjkf czik" aria-hidden="true">'+(g&&g.ik||DZ[PRK].ik)+'</span>')+
       '<span class="pjrt"><b>'+esc(w.tytul||'Poradnik'+(n?' – '+n:''))+'</b><span class="pjra">'+(p?'<span class="pjpf">'+esc(pjPlk(p))+'</span>':'')+(n?'<span class="pogr">'+esc(n)+'</span>':'')+'<span class="poau">'+esc(w.author||"Gracz")+badge(w)+'</span>'+(przyp(w)?'<span class="twpinl">'+IC.pin+' Przypięte</span>':'')+
       '<span class="pjtel">👍 '+se+' · 💬 '+od+' · '+kd+'</span></span></span></span>'+
       '<span class="pjrn'+(se?"":" z")+'" title="Kciuki">'+se+'</span><span class="pjrn'+(od?"":" z")+'" title="Odpowiedzi">'+od+'</span><span class="pjrd">'+kd+'</span></a>'}).join("")+'</div>'}
@@ -696,11 +714,12 @@ function openComp(){if(pjD()||proD()){navTo("");setTimeout(openComp,60);return}i
   if(!$("twbox"))renderComp();compOpen();var c=$("twcomp");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){var t=$("twt");if(t)t.focus({preventScroll:true})},250)}
 var gIdx=-1;
 // wyszukiwarka gier z katalogu (pole „Gra” przy pisaniu wpisu i „+ Obserwuj grę” w menu)
+function dzDoW(g){return g.id==="twog"?[DZ[PJK.g],DZ[PJK.t]].concat(DZL):DZL.filter(function(d){return !d.wirt&&d.k!==PRO})}
 function gpick(e){var g=e&&e.target&&e.target.id?e.target:$("twg");if(!g)return;var l=$(g.id+"l"),attr=g.id==="twog"?"data-gko":"data-gk";if(!l)return;var q=slug(g.value).replace(/-/g," ").trim();
   // (10.12) działy: puste pole = lista działów, przy wpisywaniu – pasujące działy na górze
   function dzBtn(d){return '<button type="button" '+attr+'="'+esc(d.k)+'"><span class="twdzi" aria-hidden="true">'+esc(d.ik)+'</span><span>'+esc(d.n)+' <small style="color:var(--muted)">· dział</small></span></button>'}
-  if(q.length<2){var DZP=DZL.filter(function(d){return !d.wirt&&(d.k!==PRO||g.id==="twog")});if(DZP.length){gIdx=-1;l.innerHTML='<div class="twglh">Działy Tawerny</div>'+DZP.map(dzBtn).join("");l.hidden=false}else l.hidden=true;return}
-  var wq=q.split(" "),dzt=DZL.filter(function(d){if(d.wirt||d.k===PRO&&g.id!=="twog")return false;var n=slug(d.n).replace(/-/g," ");return wq.every(function(x){return n.indexOf(x)>=0})});
+  if(q.length<2){var DZP=dzDoW(g);if(DZP.length){gIdx=-1;l.innerHTML='<div class="twglh">Działy Tawerny</div>'+DZP.map(dzBtn).join("");l.hidden=false}else l.hidden=true;return}
+  var wq=q.split(" "),dzt=dzDoW(g).filter(function(d){var n=slug(d.n).replace(/-/g," ");return wq.every(function(x){return n.indexOf(x)>=0})});
   gryLoad().then(function(m){var w=q.split(" "),a=[];for(var k in m){var x=m[k];if(w.every(function(p){return x.q.indexOf(p)>=0}))a.push(x);if(a.length>60)break}
     a.sort(function(A,B){return(A.q.indexOf(q)===0?0:1)-(B.q.indexOf(q)===0?0:1)||A.n.length-B.n.length});a=a.slice(0,8);gIdx=-1;
     l.innerHTML=a.length||dzt.length?dzt.map(dzBtn).join("")+a.map(function(x){return '<button type="button" '+attr+'="'+esc(x.k)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'')+'<span>'+esc(x.n)+'</span></button>'}).join(""):'<div style="padding:10px;color:var(--muted);font-size:14px">Nie ma takiej gry w katalogu ani takiego działu.</div>';l.hidden=false})}
@@ -921,8 +940,6 @@ function pjBlad(b){var id=+b.getAttribute("data-id"),st=b.getAttribute("data-s")
 // Kolumna pj wpisu: {etap: trakcie|testy|gotowe, proc, wer, link, nazwa, plat, co, zm}; puste pj = projekt DEV-a z katalogu (jak dotąd).
 // Dwa działy: „Projekty w trakcie” (?projekty=w-trakcie: tłumaczenie i testy) i „Projekty ukończone” (?projekty=ukonczone) – po „Gotowe” projekt przechodzi sam.
 // Lista: RPC tawerna_projekty (pamięć „tw.pjl”), zmiany autora: RPC tawerna_projekt_zapisz. SQL: repo bota tawerna/projekty-tworcow.sql.
-var PJD={t:{u:"w-trakcie",ik:"🛠️",n:"Projekty w trakcie",o:"Gry, które twórcy właśnie tłumaczą. Śledź postępy i pomagaj w testach.",t:"Tłumaczenia, nad którymi ktoś właśnie pracuje"},
-  g:{u:"ukonczone",ik:"📦",n:"Projekty ukończone",o:"Gotowe spolszczenia od twórców. Pobierz, zagraj i zgłoś, jeśli coś nie działa.",t:"Projekty, które mają już gotowe spolszczenie"}};
 var PJE={trakcie:"W trakcie",testy:"Testy",gotowe:"Gotowe"},PJCO={napisy:"Napisy",dubbing:"Dubbing",grafiki:"Grafiki"},PJPL=["PC","NES / Famicom","Nintendo SNES","Nintendo 64","Nintendo NDS","Nintendo 3DS","Nintendo Switch","Nintendo Wii","Nintendo GameCube","Game Boy Advance","Game Boy / GBC","Sony PSX","Sony PS2","Sony PS3","Sony PSP","Xbox","Xbox 360","Dreamcast","Sega Mega Drive","Amiga","Android","Java (telefony)","Meta Quest"];
 var PJILE=25,PJS={f:"",s:"akt",n:PJILE},PJL=store("tw.pjl")||null,PJL_T=0,PJL_P=null;
 function pjD(){return S.view==="feed"&&!S.tryb&&!S.gra?S.pjd||"":""}
@@ -940,9 +957,8 @@ function pjWiersz(r){var p=r.pj,g=r.gra?pjG(r.gra)||GH[r.gra]||null:null,x={id:r
 function pjLaduj(swieze){if(!sb)return Promise.reject(new Error("Tawerna jest chwilowo niedostępna."));if(PJL_P)return PJL_P;if(!swieze&&PJL_T&&Date.now()-PJL_T<15000)return Promise.resolve(PJL);
   PJL_P=Promise.all([sb.rpc("tawerna_projekty"),gryLoad()]).then(function(a){PJL_P=null;if(a[0].error)throw a[0].error;PJL=(a[0].data||[]).map(pjWiersz).sort(function(x,y){return new Date(y.k)-new Date(x.k)});PJL_T=Date.now();store("tw.pjl",PJL.slice(0,120));return PJL},function(e){PJL_P=null;throw e});return PJL_P}
 function pjNazwa(k){var id=+String(k).slice(2),x=(PJL||[]).find(function(y){return y.id===id});if(x)return x.n;var w=S.wpis;return w&&w.id===id&&w.pj?w.pj.nazwa:""}
-function pjHead(d){return '<div class="twgame twgh pjfh"><span class="twini" aria-hidden="true">'+PJD[d].ik+'</span><div class="twgt"><h2>'+PJD[d].n+'</h2><span class="d">'+PJD[d].o+'</span></div><button type="button" class="twpub" data-act="pjnowy">+ Załóż projekt</button></div>'}
-function renderProj(){var c=$("twc"),d=pjD();if(!c||!d)return;document.title=PJD[d].n+" – Tawerna – GryPoPolsku.pl";
-  c.innerHTML=szBox("twszm")+pjHead(d)+'<div class="twchips"><button type="button" class="twchip" data-nav="">Dla Ciebie</button><span id="twchdz" class="twchdz">'+dzChips()+'</span></div><div id="pjform"></div><div id="pjlist"></div>';
+function renderProj(){var c=$("twc"),d=pjD();if(!c||!d)return;document.title=graNazwa(PJK[d])+" – Tawerna – GryPoPolsku.pl";
+  c.innerHTML='<a class="twback" href="/tawerna/" data-nav="">← Wszystkie wpisy</a>'+gameHead(PJK[d],true)+szBox("twszm")+'<div class="twchips"><button type="button" class="twchip" data-nav="">Dla Ciebie</button><span id="twchdz" class="twchdz">'+dzChips()+'</span></div><div id="pjform"></div><div id="pjlist"></div>';
   var ch=c.querySelector(".twchips"),on=ch&&ch.querySelector(".twchip.on");if(on&&ch.scrollWidth>ch.clientWidth)ch.scrollLeft=Math.max(0,on.offsetLeft-ch.offsetLeft-(ch.clientWidth-on.offsetWidth)/2);   // telefon: wybrany dział widać w całości
   if(!PJL)$("pjlist").innerHTML='<div class="twsk"></div><div class="twsk"></div>';else pjRys();
   if(S.pjnowy)pjNowy();
@@ -1348,7 +1364,7 @@ function dzForm(k){if(!isAdmin())return;var d=k?gra(k):null,o=document.createEle
   o.innerHTML='<div class="twdlg twdzdlg" role="dialog" aria-modal="true" aria-label="'+(d?"Edytuj dział":"Nowy dział")+'"><h3>'+(d?"Edytuj dział":"Nowy dział")+'</h3>'+
     '<div class="twdzr"><label class="twdzf twdzfi">Ikona<input class="twin" id="dzi" maxlength="8" value="'+esc(d?d.ik:"💬")+'"></label><label class="twdzf">Nazwa<input class="twin" id="dzn" maxlength="40" value="'+esc(d?d.n:"")+'" placeholder="np. Darmowe gry"></label></div>'+
     '<label class="twdzf">Opis – widać go w nagłówku działu<textarea class="twin" id="dzo" maxlength="300" rows="3" placeholder="O czym się tu pisze?">'+esc(d?d.opis:"")+'</textarea></label>'+
-    (d?'<label class="twdzch"><input type="checkbox" id="dzu"> Schowaj dział (znika z menu, wpisy zostają)</label>':'<p class="twdza" id="dza"></p>')+
+    (d&&d.wirt?'':d?'<label class="twdzch"><input type="checkbox" id="dzu"> Schowaj dział (znika z menu, wpisy zostają)</label>':'<p class="twdza" id="dza"></p>')+
     '<p class="twerr" id="dze" hidden></p><div class="twrow"><button type="button" class="twsmall" data-k="0">Anuluj</button><button type="button" class="twpub" data-k="1">'+(d?"Zapisz":"Utwórz dział")+'</button></div></div>';
   function end(){document.removeEventListener("keydown",kd);o.remove()}function kd(e){if(e.key==="Escape")end()}
   function adr(){return slug($("dzn").value).slice(0,40).replace(/-+$/,"")}
@@ -1357,9 +1373,9 @@ function dzForm(k){if(!isAdmin())return;var d=k?gra(k):null,o=document.createEle
   o.onclick=function(e){if(e.target===o){end();return}var b=e.target.closest("[data-k]");if(!b)return;if(b.getAttribute("data-k")!=="1"){end();return}
     var n=$("dzn").value.replace(/\s+/g," ").trim(),ik=$("dzi").value.trim()||"💬",op=$("dzo").value.replace(/\s+/g," ").trim(),s2=d?d.slug:adr();
     if(n.length<2)return err("Nazwa musi mieć co najmniej 2 znaki.");if(!s2||s2.length<2)return err("Nazwa musi mieć litery albo cyfry.");if(!d&&DZ&&DZ["d:"+s2])return err("Dział o takim adresie już jest.");
-    var row={nazwa:n,ikona:ik.slice(0,8),opis:op.slice(0,300)};if(d)row.ukryty=!!($("dzu")&&$("dzu").checked);else{row.slug=s2;row.kolejnosc=(DZL.length+1)*10}
-    b.disabled=true;(d?sb.from("tawerna_dzialy").update(row).eq("slug",d.slug):sb.from("tawerna_dzialy").insert(row)).then(function(r){if(r.error)throw r.error;end();
-      return dzLoad().then(function(){renderLeft();toast(d?"Zapisano dział „"+n+"”.":"Dział „"+n+"” gotowy.");if(!d)navTo("g:d:"+s2);else if(S.view==="feed"&&S.gra===k){renderRight();var h=$("twdzh");if(h)h.outerHTML=gameHead(k,true)}})})
+    var row={nazwa:n,ikona:ik.slice(0,8),opis:op.slice(0,300)};if(d&&d.wirt)row.slug=d.slug;else if(d)row.ukryty=!!($("dzu")&&$("dzu").checked);else{row.slug=s2;row.kolejnosc=(DZL.length+1)*10}
+    b.disabled=true;(d&&d.wirt?sb.from("tawerna_dzialy").upsert(row,{onConflict:"slug"}):d?sb.from("tawerna_dzialy").update(row).eq("slug",d.slug):sb.from("tawerna_dzialy").insert(row)).then(function(r){if(r.error)throw r.error;end();
+      return dzLoad().then(function(){renderLeft();toast(d?"Zapisano dział „"+n+"”.":"Dział „"+n+"” gotowy.");if(!d)navTo("g:d:"+s2);else if(S.view==="feed"&&dzTen()===k)dzOdswiez()})})
       .catch(function(e2){b.disabled=false;err("Nie udało się: "+plErr(e2))})};
   document.addEventListener("keydown",kd);document.body.appendChild(o);var u0=$("dzu");if(u0&&d&&d.ukryty)u0.checked=true;$("dzn").focus();o.oninput()}
 
@@ -1439,7 +1455,7 @@ function kopiuj(u){var full=location.origin+u;function ok(){toast("Skopiowano li
 function go(url,push){if(OKP!==/^\/okazje(\/|$|\?|#)/.test(url)){location.href=url;return}
   if(push&&S.view==="feed"&&S.rows.length>ILE&&S.tryb!=="czas"&&!pjD())S.snap={u:feedUrl(),kto:(me()||{}).id||"",rows:S.rows,od:S.od,k:S.koniec};if(push)history.pushState({tw:1},"",url);readUrl();route(true)}
 function route(scroll){shell();hdrPri();var szi=$("twsz");if(szi&&document.activeElement!==szi){szi.value=S.view==="feed"&&S.tryb==="szukaj"?S.q||"":"";var szx=szi.parentNode.querySelector(".twszx");if(szx)szx.hidden=!szi.value}if(S.view==="watek"){if(scroll)window.scrollTo(0,0);renderThread()}   /* (2.12) najpierw na górę, potem wątek – z pamięci rysuje się od razu i sam przewija do #odp-… z powiadomienia */else{document.title=(S.gra?graNazwa(S.gra)+" – ":"")+"Tawerna – GryPoPolsku.pl";renderFeed();if(scroll){var c=$("tw");if(c&&window.pageYOffset>c.offsetTop)window.scrollTo(0,Math.max(0,c.offsetTop-12))}}var f=$("twfab");if(f){f.style.display=S.view==="feed"?"":"none";f.setAttribute("aria-label",pjD()?"Załóż projekt":proD()?"Poproś o spolszczenie":"Napisz wpis")}if(!pjD()&&!(proD()&&S.pronowy))document.body.classList.remove("pjfon")}
-function navTo(spec){S.ptab="w";S.pjd="";if(spec!=="pjt"&&spec!=="pjg")S.pjnowy=false;S.pronowy=false;S.pronaz="";PROS.nowe=0;PROS.f="";PROS.n=PJILE;PJS.f="";PJS.n=PJILE;if(spec==="roz"){S.roz=!S.roz;S.tryb=""}else if(spec==="rozall"){S.roz=true;S.gra="";S.rodzaj="";S.tryb=""}else if(spec==="rall"){S.rodzaj="";S.tryb=""}else if(spec==="pjt"||spec==="pjg"){S.pjd=spec.slice(2);S.rodzaj="";S.gra="";S.tryb="";S.roz=false}else if(spec.indexOf("p:")===0){S.tryb="osoba";S.prof=spec.slice(2);S.rodzaj="";S.gra=""}else if(spec===""){S.rodzaj="";S.gra="";S.tryb="";S.roz=false}else if(TRYB[spec]){S.tryb=spec;S.rodzaj="";S.gra="";S.roz=false}else if(spec.indexOf("r:")===0){S.rodzaj=spec.slice(2);S.tryb="";S.gra=graD()}else if(spec.indexOf("g:")===0){S.gra=spec.slice(2);S.tryb="";S.rodzaj="";S.roz=false;if(S.gra==="d:darmowe-gry"){S.gra="d:okazje";S.okd=1}}
+function navTo(spec){S.ptab="w";S.pjd="";if(spec!=="pjt"&&spec!=="pjg")S.pjnowy=false;S.pronowy=false;S.pronaz="";PROS.nowe=0;PROS.f="";PROS.n=PJILE;PJS.f="";PJS.n=PJILE;if(/^g:/.test(spec)&&pjZk(spec.slice(2)))spec="pj"+pjZk(spec.slice(2));if(spec==="roz"){S.roz=!S.roz;S.tryb=""}else if(spec==="rozall"){S.roz=true;S.gra="";S.rodzaj="";S.tryb=""}else if(spec==="rall"){S.rodzaj="";S.tryb=""}else if(spec==="pjt"||spec==="pjg"){S.pjd=spec.slice(2);S.rodzaj="";S.gra="";S.tryb="";S.roz=false}else if(spec.indexOf("p:")===0){S.tryb="osoba";S.prof=spec.slice(2);S.rodzaj="";S.gra=""}else if(spec===""){S.rodzaj="";S.gra="";S.tryb="";S.roz=false}else if(TRYB[spec]){S.tryb=spec;S.rodzaj="";S.gra="";S.roz=false}else if(spec.indexOf("r:")===0){S.rodzaj=spec.slice(2);S.tryb="";S.gra=graD()}else if(spec.indexOf("g:")===0){S.gra=spec.slice(2);S.tryb="";S.rodzaj="";S.roz=false;if(S.gra==="d:darmowe-gry"){S.gra="d:okazje";S.okd=1}}
   S.view="feed";S.comp=false;var fu=feedUrl();if(OKP!==/^\/okazje\//.test(fu)){location.href=fu+(S.okd&&S.okd!==1?"":S.okd?"#za-darmo":"");return}history.pushState({tw:1},"",fu);route(true)}
 
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!$("tw"))return;

@@ -1091,7 +1091,9 @@ main.tw{min-height:100vh}
 .pjdot{font-style:normal}
 @media (max-width:700px){.pjh .n{display:flex;width:100%}.pjdot{display:none}}
 /* (22.12) Projekty twórców: działy „w trakcie” / „ukończone”, gęsta lista, formularz, karta projektu */
-.pjfh{flex-wrap:wrap}.pjfh .twgt{flex:1;min-width:220px}.pjfh .twpub{white-space:nowrap;padding:11px 20px;font-size:15px;margin:0}
+/* (2.01.2027) nagłówek działu na liście: nazwa, pod nią rząd przycisków, opis na całą szerokość – w każdym dziale tak samo */
+.twdzl .twgb{flex:1 1 100%;justify-content:flex-end}.twdzl .twgb .twpub{white-space:nowrap;margin-left:0}
+@media (max-width:420px){html .main.tw .twgame.twdzl h2{font-size:22px}}
 .pjfil{display:flex;gap:10px;align-items:center;margin:0 0 12px}.pjfc{display:flex;gap:8px;flex-wrap:wrap;min-width:0}.pjfc .pjch{padding:6px 14px;font-size:13.5px;white-space:nowrap}
 .pjso{margin-left:auto;flex:none}.pjso select{background:none;border:1px solid transparent;border-radius:999px;color:var(--muted);font:inherit;font-size:13.5px;padding:6px 8px;cursor:pointer;transition:border-color .15s,color .15s}.pjso select:hover,.pjso select:focus{border-color:var(--accent);color:var(--text)}.pjso option{background:var(--surface);color:var(--text)}
 .pjtab{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
@@ -1122,7 +1124,7 @@ main.tw{min-height:100vh}
 .pjau2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.pjau2 .twpub{margin:0}.pjl.akt{background:color-mix(in srgb,#4fb3ff 18%,transparent);color:#7cc6ff}
 html[data-theme=light] .pjtw,html[data-theme=light] .pjl.akt{color:#0b62a5}
 @media (max-width:760px){.pjfon .twfab,.pjfon .twcz,body:has(.pjed) .twfab,body:has(.pjed) .twcz{display:none}}
-@media (max-width:700px){.pjfh .twgt{min-width:0}.pjfh .twpub{width:100%}.pjfil{align-items:flex-start;flex-wrap:wrap}.pjfc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.pjso{margin-left:-4px}
+@media (max-width:700px){.twdzl .twpub{flex:1 1 100%}.pjfil{align-items:flex-start;flex-wrap:wrap}.pjfc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.pjso{margin-left:-4px}
   .pjth{display:none}.pjrw{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 12px}.pjth+.pjrw{border-top:0}.pjrg{gap:10px}.pjrg .pjkf{width:64px}.pjrt b{font-size:15px}.pjrn,.pjrd{display:none}.pjtel{display:inline}.pjra{font-size:12.5px;gap:1px 6px}
   .pjre{text-align:right;max-width:96px}.pjrp{display:block;width:74px}.pjrp .pjbar{margin-bottom:4px}.pjre small{display:block;margin:2px 0 0}
   .pjf2{grid-template-columns:1fr;gap:0}.pjfk{flex-wrap:wrap}.pjfk p{width:100%}.pjfk p:empty{display:none}.pjkf.duzy{font-size:26px}}
@@ -1169,5 +1171,4 @@ html .twp.kl .twact:has(.twkt) .twab{padding-inline:10px}
 .prow>i{font-style:normal;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}a.prow{transition:background .15s}a.prow:hover,a.prow:focus-visible{background:color-mix(in srgb,var(--accent) 9%,transparent);outline:none}
 .pjed .propod{margin-top:-4px}.prokar .prob{min-height:40px;font-size:14.5px}
 @media (max-width:700px){.prof2{grid-template-columns:minmax(0,1fr)}.propod{margin-top:0}.protab .pjrw{grid-template-columns:minmax(0,1fr) auto;gap:9px 10px}.protab .pjrg{grid-column:1/-1}.protab .prosl{text-align:left;padding-left:102px;align-self:center}.prosl b{display:none}.prosl small{display:block;font-size:13.5px;font-weight:700}.protab .prob{min-height:38px}}
-@media (max-width:420px){.prow{flex-wrap:wrap}.prow .prob{margin-left:76px}.twdzpr .twpub{flex:1 1 100%}}
-@media (min-width:701px){.twdzpr .twgt{min-width:300px}}
+@media (max-width:420px){.prow{flex-wrap:wrap}.prow .prob{margin-left:76px}}

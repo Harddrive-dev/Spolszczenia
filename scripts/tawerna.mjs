@@ -34,10 +34,10 @@ else{
   darmo=await get("rpc/darmowe_gry_teraz").catch(e=>{console.log("Okazje: darmowe gry niedostępne ("+e.message.slice(0,80)+")");return null});
 }
 // (10.12) działy Tawerny (jak subreddity): wpis w dziale ma gra = „d:<adres>”, dział ma stronę /tawerna/d/<adres>/
-dzialy=dzialy.filter(d=>d&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug||""));
+dzialy=dzialy.filter(d=>d&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug||"")&&!/^projekty-(w-trakcie|ukonczone)$/.test(d.slug));   // (2.01.2027) wiersze działów projektów to tylko nazwa i opis z „Edytuj dział” – lista jest pod /tawerna/?projekty=…
 const DZ={};for(const d of dzialy)DZ["d:"+d.slug]={n:d.nazwa||d.slug,ik:d.ikona||"💬",opis:d.opis||"",slug:d.slug};
 // (30.12) dział „Poradniki” = wszystkie wpisy rodzaju „Poradnik”, także te przy grach (nie ma go w tabeli działów; to samo co PRK w tawerna.js)
-const PRK="d:poradniki";DZ[PRK]={n:"Poradniki",ik:"📖",opis:"Instalacja spolszczeń, ustawienia i obejścia problemów krok po kroku. Trafia tu każdy wpis rodzaju „Poradnik”, także ten napisany przy grze.",slug:"poradniki"};
+const PRK="d:poradniki";DZ[PRK]=DZ[PRK]||{n:"Poradniki",ik:"📖",opis:"Instalacja spolszczeń, ustawienia i obejścia problemów krok po kroku. Trafia tu każdy wpis rodzaju „Poradnik”, także ten napisany przy grze.",slug:"poradniki"};
 const wDziale=(w,k)=>k===PRK?w.rodzaj==="poradnik":w.gra===k;
 const gaNazwa=k=>/^news:/.test(k)?"📰 Aktualności":DZ[k]?DZ[k].ik+" "+DZ[k].n:/^d:/.test(k)?"Tawerna":GRY[k]?GRY[k].n:k;
 wpisy=wpisy.filter(w=>w&&Number.isInteger(+w.id)&&w.tytul);

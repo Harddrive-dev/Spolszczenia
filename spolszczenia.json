@@ -32722,9 +32722,9 @@
     "game": "Dirt 5",
     "platform": "PC",
     "type": "Napisy",
-    "status": "W trakcie",
-    "prog": 99,
-    "ver": "—",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "1.0",
     "author": "VetSpolszczenia",
     "link": "https://vetspolszczenia.pl/projekt.html?id=dirt-5",
     "genre": "Sportowa / wyścigi",
@@ -32733,11 +32733,12 @@
     "opis": "DIRT 5 to wyścigowa gra komputerowa studia Codemasters, trzynasta odsłona serii Dirt. Gracze ścigają się w wyścigach terenowych i rajdowych na ponad 70 trasach w 10 lokalizacjach na całym świecie, m.in. w Nowym Jorku, Brazylii i Norwegii. Gra zawiera tryb kariery, rozgrywkę na podzielonym ekranie dla czterech graczy oraz tryb online dla 12 osób.",
     "steam": 1038250,
     "instrPaczka": 1,
-    "upd": "2027-01-01",
+    "upd": "2027-01-02",
     "tworcy": [
       "Vetix",
       "Kamilek005"
-    ]
+    ],
+    "ukonczono": "2027-01-02"
   },
   {
     "game": "Mary Skelter: Nightmares",

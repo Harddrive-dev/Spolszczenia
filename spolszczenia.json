@@ -32843,6 +32843,22 @@
     ]
   },
   {
+    "game": "Vampire: The Masquerade - Redemption",
+    "platform": "PC",
+    "type": "Napisy",
+    "status": "Gotowe",
+    "prog": 100,
+    "ver": "0.4",
+    "author": "korzychxp",
+    "link": "https://www.nexusmods.com/vampireredemption/mods/24",
+    "genre": "RPG",
+    "dodano": "2027-01-01",
+    "img": "https://cdn.grypopolsku.pl/okladki/vampire-the-masquerade-redemption-2c4575ea.webp",
+    "opis": "Vampire: The Masquerade – Redemption to gra fabularna z 2000 roku, oparta na papierowym RPG Vampire: The Masquerade. Bohaterem jest Christof Romuald, francuski krzyżowiec z XII wieku, który po śmierci zostaje przywrócony do życia jako wampir. Akcja rozgrywa się w różnych epokach, od Pragi i Wiednia XII wieku po Londyn i Nowy Jork z końca XX wieku.",
+    "steam": 559680,
+    "upd": "2027-01-01"
+  },
+  {
     "game": "The Seven Deadly Sins: Origin",
     "platform": "PC",
     "type": "Napisy",
@@ -32929,19 +32945,18 @@
     }
   },
   {
-    "game": "Vampire: The Masquerade - Redemption",
-    "platform": "PC",
+    "game": "Tales of the Abyss Definitive Edition",
+    "platform": "Sony PS2",
     "type": "Napisy",
     "status": "Gotowe",
     "prog": 100,
-    "ver": "0.4",
-    "author": "korzychxp",
-    "link": "https://www.nexusmods.com/vampireredemption/mods/24",
+    "ver": "1.0",
+    "author": "TalesOfManiac",
+    "link": "https://talesofmaniac.pl/#projekt-abyss",
     "genre": "RPG",
-    "dodano": "2027-01-01",
-    "img": "https://cdn.grypopolsku.pl/okladki/vampire-the-masquerade-redemption-2c4575ea.webp",
-    "opis": "Vampire: The Masquerade – Redemption to gra fabularna z 2000 roku, oparta na papierowym RPG Vampire: The Masquerade. Bohaterem jest Christof Romuald, francuski krzyżowiec z XII wieku, który po śmierci zostaje przywrócony do życia jako wampir. Akcja rozgrywa się w różnych epokach, od Pragi i Wiednia XII wieku po Londyn i Nowy Jork z końca XX wieku.",
-    "steam": 559680,
-    "upd": "2027-01-01"
+    "dodano": "2027-01-02",
+    "img": "https://cdn.grypopolsku.pl/okladki/tales-of-the-abyss-definitive-edition-f78f850b.webp",
+    "opis": "Luke, szlachcic bez wspomnień, trafia do świata rządzonego przepowiednią i próbuje odmienić swój los. Klasyczny jRPG z PS2 z dynamiczną walką w czasie rzeczywistym.",
+    "upd": "2027-01-02"
   }
 ]

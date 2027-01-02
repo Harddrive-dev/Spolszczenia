@@ -1154,3 +1154,20 @@ html .twp.kl .twact:has(.twkt) .twab{padding-inline:10px}
 .pogr{flex:1 1 140px;min-width:0;max-width:max-content;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.poau{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.poau .modb,.poau .devb{font-size:9.5px;padding:1px 7px;margin:0}
 .prkc:not(:has(.twcomp.on)){display:none}
 @media (max-width:700px){.potab .pjrw{grid-template-columns:minmax(0,1fr)}.potab .pjtel{flex-basis:100%}}
+/* (2.01.2027) Prośby o spolszczenia: tabela, przycisk „Też czekam”, formularz z podpowiedziami, karta prośby */
+.protab .pjth,.protab .pjrw{grid-template-columns:minmax(0,1fr) 50px 30px 138px}.protab .pjth span:nth-child(2){text-align:center}
+.protab .pjrw{position:relative}.prou{display:block;font-size:15.5px;font-weight:800;line-height:1.25;color:var(--text);text-decoration:none;overflow-wrap:anywhere}.prou:after{content:"";position:absolute;inset:0}.prou:focus-visible{outline:none}.pjrw:has(.prou:focus-visible){background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:inset 3px 0 0 var(--accent)}
+.protab .pjrw.nowa{background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:inset 3px 0 0 var(--accent)}
+.prosl{text-align:center;font-size:17px;font-weight:800;color:var(--accent)}.prosl small{display:none}.protab .prob{position:relative;z-index:1;justify-self:end}
+.prob{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:none;color:var(--text);font:inherit;font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,transform .15s,background .15s}
+.prob:hover:not([disabled]){border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}.prob svg{width:17px;height:17px;flex:none}
+.prob.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}.prob[disabled]{cursor:default}.prob.jest{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}.prob.jest:hover{border-color:var(--ok);color:var(--ok)}
+.prst{font-size:12.5px;font-weight:700;color:var(--ok)}.prst.tlum{color:var(--warn,#f0b04a)}.pjr .prst{align-self:center}.prob b{font-weight:800}.twact .prob{min-height:38px;padding:0 12px}
+.proform{margin-bottom:16px}.prof2{grid-template-columns:minmax(0,1fr) 220px}.propod:empty{display:none}.propod{margin:-4px 0 16px;display:grid;gap:12px}
+.prog{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}.prog>b{display:block;font-size:12.5px;color:var(--muted);padding:8px 12px 6px}
+.prow{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;min-width:0}.prow>span:not(.pjkf){flex:1;min-width:0}.prow .pjkf{width:64px}.prow a,.prow b{font-weight:700;font-size:14.5px;color:var(--text);text-decoration:none;overflow-wrap:anywhere}.prow a:hover{color:var(--accent)}.prow small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.prow>i{font-style:normal;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}a.prow{transition:background .15s}a.prow:hover,a.prow:focus-visible{background:color-mix(in srgb,var(--accent) 9%,transparent);outline:none}
+.pjed .propod{margin-top:-4px}.prokar .prob{min-height:40px;font-size:14.5px}
+@media (max-width:700px){.prof2{grid-template-columns:minmax(0,1fr)}.propod{margin-top:0}.protab .pjrw{grid-template-columns:minmax(0,1fr) auto;gap:9px 10px}.protab .pjrg{grid-column:1/-1}.protab .prosl{text-align:left;padding-left:102px;align-self:center}.prosl b{display:none}.prosl small{display:block;font-size:13.5px;font-weight:700}.protab .prob{min-height:38px}}
+@media (max-width:420px){.prow{flex-wrap:wrap}.prow .prob{margin-left:76px}.twdzpr .twpub{flex:1 1 100%}}
+@media (min-width:701px){.twdzpr .twgt{min-width:300px}}
